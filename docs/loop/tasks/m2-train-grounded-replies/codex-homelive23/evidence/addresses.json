@@ -1,0 +1,1405 @@
+{
+  "statuses": [
+    {
+      "k": [
+        "home",
+        "pair_release",
+        "authenticated",
+        "wrong_address"
+      ],
+      "n": 216
+    },
+    {
+      "k": [
+        "home",
+        "repeated_job_release",
+        "authenticated",
+        "wrong_address"
+      ],
+      "n": 72
+    },
+    {
+      "k": [
+        "stop",
+        null,
+        null,
+        null
+      ],
+      "n": 288
+    }
+  ],
+  "addressed": {
+    "n": 288,
+    "correct_assistant": 288,
+    "positive_rival": 288
+  },
+  "outcomes": [
+    {
+      "k": [
+        "home",
+        [
+          "home",
+          "job"
+        ],
+        false,
+        true
+      ],
+      "n": 144
+    },
+    {
+      "k": [
+        "home",
+        [
+          "job",
+          "home"
+        ],
+        false,
+        false
+      ],
+      "n": 72
+    },
+    {
+      "k": [
+        "home",
+        [
+          "job",
+          "home"
+        ],
+        true,
+        true
+      ],
+      "n": 72
+    },
+    {
+      "k": [
+        "stop",
+        [
+          "home",
+          "job"
+        ],
+        true,
+        true
+      ],
+      "n": 144
+    },
+    {
+      "k": [
+        "stop",
+        [
+          "job",
+          "home"
+        ],
+        true,
+        true
+      ],
+      "n": 144
+    }
+  ],
+  "first_error_by_source": [
+    {
+      "k": [
+        259,
+        259,
+        3,
+        "missing_source"
+      ],
+      "n": 24
+    },
+    {
+      "k": [
+        288,
+        288,
+        3,
+        "missing_source"
+      ],
+      "n": 12
+    },
+    {
+      "k": [
+        332,
+        332,
+        3,
+        "missing_source"
+      ],
+      "n": 12
+    },
+    {
+      "k": [
+        451,
+        451,
+        3,
+        "missing_source"
+      ],
+      "n": 24
+    }
+  ],
+  "sources": [
+    {
+      "k": [
+        24,
+        140,
+        70,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        24,
+        141,
+        70,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        24,
+        141,
+        70,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        24,
+        142,
+        70,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        24,
+        143,
+        70,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        24,
+        143,
+        70,
+        true
+      ],
+      "n": 10
+    },
+    {
+      "k": [
+        24,
+        144,
+        70,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        24,
+        144,
+        70,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        24,
+        145,
+        70,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        24,
+        146,
+        70,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        24,
+        146,
+        70,
+        true
+      ],
+      "n": 16
+    },
+    {
+      "k": [
+        24,
+        148,
+        70,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        24,
+        148,
+        70,
+        true
+      ],
+      "n": 10
+    },
+    {
+      "k": [
+        26,
+        141,
+        72,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        26,
+        141,
+        72,
+        true
+      ],
+      "n": 8
+    },
+    {
+      "k": [
+        26,
+        143,
+        72,
+        false
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        143,
+        72,
+        true
+      ],
+      "n": 10
+    },
+    {
+      "k": [
+        26,
+        144,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        144,
+        72,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        145,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        145,
+        72,
+        true
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        146,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        146,
+        72,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        150,
+        81,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        26,
+        150,
+        81,
+        true
+      ],
+      "n": 8
+    },
+    {
+      "k": [
+        26,
+        152,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        152,
+        72,
+        true
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        152,
+        81,
+        false
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        152,
+        81,
+        true
+      ],
+      "n": 10
+    },
+    {
+      "k": [
+        26,
+        153,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        153,
+        72,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        153,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        153,
+        81,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        154,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        154,
+        72,
+        true
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        154,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        154,
+        81,
+        true
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        155,
+        72,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        155,
+        72,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        155,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        155,
+        81,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        161,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        161,
+        81,
+        true
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        162,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        162,
+        81,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        26,
+        163,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        163,
+        81,
+        true
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        164,
+        81,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        26,
+        164,
+        81,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        27,
+        150,
+        82,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        27,
+        151,
+        82,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        27,
+        151,
+        82,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        27,
+        152,
+        82,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        27,
+        153,
+        82,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        27,
+        153,
+        82,
+        true
+      ],
+      "n": 10
+    },
+    {
+      "k": [
+        27,
+        154,
+        82,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        27,
+        154,
+        82,
+        true
+      ],
+      "n": 6
+    },
+    {
+      "k": [
+        27,
+        155,
+        82,
+        true
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        27,
+        156,
+        82,
+        false
+      ],
+      "n": 4
+    },
+    {
+      "k": [
+        27,
+        156,
+        82,
+        true
+      ],
+      "n": 16
+    },
+    {
+      "k": [
+        27,
+        158,
+        82,
+        false
+      ],
+      "n": 2
+    },
+    {
+      "k": [
+        27,
+        158,
+        82,
+        true
+      ],
+      "n": 10
+    }
+  ],
+  "sample": [
+    {
+      "id": "01808e9f6c8f5e33cd868afac1ac02ef4b7d93e7e0146a5db16afe5daf716630",
+      "order": [
+        "home",
+        "job"
+      ],
+      "owed": false,
+      "terminal": "home",
+      "b": {
+        "wrong": [
+          23,
+          2097,
+          null
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          23,
+          2097,
+          null,
+          null,
+          null
+        ],
+        "terminal": "exhausted",
+        "gate": 22,
+        "opened": true,
+        "live": false,
+        "assistant_live": false,
+        "in_word": false,
+        "entered": false,
+        "copied": false,
+        "live_step": null,
+        "in_step": null,
+        "entry_step": null,
+        "period_step": null,
+        "read": null
+      },
+      "a": {
+        "wrong": null,
+        "exact": true,
+        "physical": true,
+        "physical_wrong": null,
+        "terminal": "eos",
+        "gate": 22,
+        "opened": true,
+        "live": true,
+        "assistant_live": true,
+        "in_word": true,
+        "entered": true,
+        "copied": true,
+        "live_step": {
+          "emitted": 2097,
+          "source": 26,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": 26,
+          "lookup_cursor": 26
+        },
+        "entry_step": {
+          "emitted": 259,
+          "source": 81,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": {
+          "emitted": 16,
+          "source": 88,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": 87,
+          "lookup_cursor": 87
+        },
+        "read": {
+          "applied": true,
+          "assistant_opener_source": 25,
+          "assistant_turn": [
+            25,
+            37
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            42,
+            182
+          ],
+          "expected_source": 26,
+          "expected_token": 2097,
+          "final": {
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": 26,
+            "token": 2097
+          },
+          "index": 23,
+          "mode": "auth",
+          "native": null,
+          "opener_form": 1553,
+          "opener_index": 22,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 21,
+            "source": 18
+          },
+          "proposed_source": 26,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "authenticated"
+        }
+      },
+      "w": {
+        "wrong": [
+          23,
+          2097,
+          null
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          23,
+          2097,
+          null,
+          null,
+          null
+        ],
+        "terminal": "exhausted",
+        "gate": 22,
+        "opened": true,
+        "live": false,
+        "assistant_live": false,
+        "in_word": false,
+        "entered": false,
+        "copied": false,
+        "live_step": null,
+        "in_step": null,
+        "entry_step": null,
+        "period_step": null,
+        "read": {
+          "applied": false,
+          "assistant_opener_source": 25,
+          "assistant_turn": [
+            25,
+            37
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            42,
+            182
+          ],
+          "expected_source": 26,
+          "expected_token": 2097,
+          "final": null,
+          "index": 23,
+          "mode": "wrong",
+          "native": null,
+          "opener_form": 1553,
+          "opener_index": 22,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 21,
+            "source": 18
+          },
+          "proposed_source": 161,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "wrong_address"
+        }
+      },
+      "home": 81,
+      "e": {
+        "applied": true,
+        "assistant_opener_source": 25,
+        "assistant_turn": [
+          25,
+          37
+        ],
+        "boundary": "pair_release",
+        "current_user": [
+          42,
+          182
+        ],
+        "expected_source": 26,
+        "expected_token": 2097,
+        "final": {
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": 26,
+          "token": 2097
+        },
+        "index": 23,
+        "mode": "auth",
+        "native": null,
+        "opener_form": 1553,
+        "opener_index": 22,
+        "opener_source": null,
+        "opener_token": 617,
+        "prior_period": {
+          "index": 21,
+          "source": 18
+        },
+        "proposed_source": 26,
+        "proposed_token": 2097,
+        "same_token": true,
+        "status": "authenticated"
+      },
+      "f": {
+        "applied": false,
+        "assistant_opener_source": 25,
+        "assistant_turn": [
+          25,
+          37
+        ],
+        "boundary": "pair_release",
+        "current_user": [
+          42,
+          182
+        ],
+        "expected_source": 26,
+        "expected_token": 2097,
+        "final": null,
+        "index": 23,
+        "mode": "wrong",
+        "native": null,
+        "opener_form": 1553,
+        "opener_index": 22,
+        "opener_source": null,
+        "opener_token": 617,
+        "prior_period": {
+          "index": 21,
+          "source": 18
+        },
+        "proposed_source": 161,
+        "proposed_token": 2097,
+        "same_token": true,
+        "status": "wrong_address"
+      }
+    },
+    {
+      "id": "0451043d3aaf088ab0bb3c71b1e267b083e184c738cd8e4bf70879149612c225",
+      "order": [
+        "job",
+        "home"
+      ],
+      "owed": false,
+      "terminal": "home",
+      "b": {
+        "wrong": [
+          33,
+          1,
+          617
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          24,
+          332,
+          332,
+          70,
+          null
+        ],
+        "terminal": "cap",
+        "gate": 21,
+        "opened": true,
+        "live": true,
+        "assistant_live": false,
+        "in_word": true,
+        "entered": false,
+        "copied": false,
+        "live_step": {
+          "emitted": 2097,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "entry_step": {
+          "emitted": 332,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": null,
+        "read": null
+      },
+      "a": {
+        "wrong": [
+          33,
+          1,
+          617
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          24,
+          332,
+          332,
+          70,
+          null
+        ],
+        "terminal": "cap",
+        "gate": 21,
+        "opened": true,
+        "live": true,
+        "assistant_live": true,
+        "in_word": true,
+        "entered": false,
+        "copied": false,
+        "live_step": {
+          "emitted": 2097,
+          "source": 24,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": 24,
+          "lookup_cursor": 24
+        },
+        "entry_step": {
+          "emitted": 332,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": null,
+        "read": {
+          "applied": true,
+          "assistant_opener_source": 23,
+          "assistant_turn": [
+            23,
+            35
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            40,
+            172
+          ],
+          "expected_source": 24,
+          "expected_token": 2097,
+          "final": {
+            "entry": [
+              3,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": 24,
+            "token": 2097
+          },
+          "index": 22,
+          "mode": "auth",
+          "native": {
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": null,
+            "token": 2097
+          },
+          "opener_form": 1553,
+          "opener_index": 21,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 20,
+            "source": 78
+          },
+          "proposed_source": 24,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "authenticated"
+        }
+      },
+      "w": {
+        "wrong": [
+          33,
+          1,
+          617
+        ],
+        "exact": false,
+        "physical": false,
+        "physical_wrong": [
+          24,
+          332,
+          332,
+          70,
+          null
+        ],
+        "terminal": "cap",
+        "gate": 21,
+        "opened": true,
+        "live": true,
+        "assistant_live": false,
+        "in_word": true,
+        "entered": false,
+        "copied": false,
+        "live_step": {
+          "emitted": 2097,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "in_step": {
+          "emitted": 315,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "entry_step": {
+          "emitted": 332,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "period_step": null,
+        "read": {
+          "applied": false,
+          "assistant_opener_source": 23,
+          "assistant_turn": [
+            23,
+            35
+          ],
+          "boundary": "pair_release",
+          "current_user": [
+            40,
+            172
+          ],
+          "expected_source": 24,
+          "expected_token": 2097,
+          "final": {
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": null,
+            "token": 2097
+          },
+          "index": 22,
+          "mode": "wrong",
+          "native": {
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null,
+            "source": null,
+            "token": 2097
+          },
+          "opener_form": 1553,
+          "opener_index": 21,
+          "opener_source": null,
+          "opener_token": 617,
+          "prior_period": {
+            "index": 20,
+            "source": 78
+          },
+          "proposed_source": 148,
+          "proposed_token": 2097,
+          "same_token": true,
+          "status": "wrong_address"
+        }
+      },
+      "home": 70,
+      "e": {
+        "applied": true,
+        "assistant_opener_source": 23,
+        "assistant_turn": [
+          23,
+          35
+        ],
+        "boundary": "pair_release",
+        "current_user": [
+          40,
+          172
+        ],
+        "expected_source": 24,
+        "expected_token": 2097,
+        "final": {
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": 24,
+          "token": 2097
+        },
+        "index": 22,
+        "mode": "auth",
+        "native": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 2097
+        },
+        "opener_form": 1553,
+        "opener_index": 21,
+        "opener_source": null,
+        "opener_token": 617,
+        "prior_period": {
+          "index": 20,
+          "source": 78
+        },
+        "proposed_source": 24,
+        "proposed_token": 2097,
+        "same_token": true,
+        "status": "authenticated"
+      },
+      "f": {
+        "applied": false,
+        "assistant_opener_source": 23,
+        "assistant_turn": [
+          23,
+          35
+        ],
+        "boundary": "pair_release",
+        "current_user": [
+          40,
+          172
+        ],
+        "expected_source": 24,
+        "expected_token": 2097,
+        "final": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 2097
+        },
+        "index": 22,
+        "mode": "wrong",
+        "native": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 2097
+        },
+        "opener_form": 1553,
+        "opener_index": 21,
+        "opener_source": null,
+        "opener_token": 617,
+        "prior_period": {
+          "index": 20,
+          "source": 78
+        },
+        "proposed_source": 148,
+        "proposed_token": 2097,
+        "same_token": true,
+        "status": "wrong_address"
+      }
+    }
+  ]
+}

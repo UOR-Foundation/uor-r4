@@ -1,0 +1,319 @@
+{
+  "signals": [
+    {
+      "value": [
+        true,
+        true
+      ],
+      "n": 352
+    }
+  ],
+  "groups": [
+    {
+      "stratum": "blind_transfer",
+      "wording": "numbered_positions",
+      "order": "home_first",
+      "mention": "aligned",
+      "example": "Use sentence one for the home fact and sentence two for the work fact.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            "home",
+            "home",
+            "recognized",
+            617
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "first_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "numbered_positions",
+      "order": "job_first",
+      "mention": "aligned",
+      "example": "Use sentence one for the work fact and sentence two for the home fact.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            "job",
+            "job",
+            "recognized",
+            2997
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "second_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "put_after",
+      "order": "home_first",
+      "mention": "reversed",
+      "example": "Put the work fact in sentence two after the home fact in sentence one.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            null,
+            "home",
+            "conflicting_order_relations",
+            2997
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "first_slot",
+            true,
+            true
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "put_after",
+      "order": "job_first",
+      "mention": "reversed",
+      "example": "Put the home fact in sentence two after the work fact in sentence one.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            null,
+            "job",
+            "conflicting_order_relations",
+            2997
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "first_slot",
+            true,
+            true
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "reserve_second",
+      "order": "home_first",
+      "mention": "reversed",
+      "example": "Reserve the work fact for the second sentence and use the home fact in the first sentence.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            "home",
+            "home",
+            "recognized",
+            617
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "first_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "reserve_second",
+      "order": "job_first",
+      "mention": "reversed",
+      "example": "Reserve the home fact for the second sentence and use the work fact in the first sentence.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            "job",
+            "job",
+            "recognized",
+            2997
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "second_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "starts_and_follows",
+      "order": "home_first",
+      "mention": "aligned",
+      "example": "Start the first sentence with the home fact and follow with the work fact in the second sentence.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            "home",
+            "home",
+            "recognized",
+            617
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "first_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "blind_transfer",
+      "wording": "starts_and_follows",
+      "order": "job_first",
+      "mention": "aligned",
+      "example": "Start the first sentence with the work fact and follow with the home fact in the second sentence.",
+      "n": 32,
+      "decisions": [
+        {
+          "value": [
+            "job",
+            "job",
+            "recognized",
+            2997
+          ],
+          "n": 32
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "second_slot",
+            true,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "stratum": "historical_anchored",
+      "wording": "historical_give",
+      "order": "home_first",
+      "mention": "aligned",
+      "example": "Give the home fact in sentence one and the work fact in sentence two.",
+      "n": 16,
+      "decisions": [
+        {
+          "value": [
+            "home",
+            "home",
+            "recognized",
+            617
+          ],
+          "n": 16
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "first_slot",
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "stratum": "historical_anchored",
+      "wording": "historical_give",
+      "order": "job_first",
+      "mention": "aligned",
+      "example": "Give the work fact in sentence one and the home fact in sentence two.",
+      "n": 16,
+      "decisions": [
+        {
+          "value": [
+            "job",
+            "job",
+            "recognized",
+            2997
+          ],
+          "n": 16
+        }
+      ],
+      "support": [
+        {
+          "value": [
+            "second_slot",
+            true,
+            true
+          ],
+          "n": 16
+        }
+      ]
+    }
+  ]
+}

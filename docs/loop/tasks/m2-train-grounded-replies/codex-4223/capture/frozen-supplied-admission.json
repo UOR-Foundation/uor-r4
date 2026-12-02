@@ -1,0 +1,27 @@
+[
+  {
+    "assertion": "bare",
+    "admissible": true,
+    "rows": 40
+  },
+  {
+    "assertion": "canonical",
+    "admissible": true,
+    "rows": 40
+  },
+  {
+    "assertion": "held",
+    "admissible": true,
+    "rows": 40
+  },
+  {
+    "assertion": "my_home",
+    "admissible": false,
+    "rows": 40
+  },
+  {
+    "assertion": "now",
+    "admissible": true,
+    "rows": 40
+  }
+]

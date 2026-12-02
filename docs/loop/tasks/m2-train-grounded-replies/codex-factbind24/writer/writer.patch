@@ -1,0 +1,148 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -42,6 +42,9 @@
+ #[path = "persistent_cursor_diagnostic.rs"]
+ mod persistent_cursor_diagnostic;
+ pub use assistant_next::AssistantNextMode;
++#[path = "fact_source.rs"]
++mod fact_source;
++pub use fact_source::{BoundFact, FactRole};
+ #[path = "home_handoff.rs"]
+ mod home_handoff;
+ pub use home_handoff::{HomeHandoffMode, HomeSeed};
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -90,6 +90,7 @@
+ 
+ #[derive(Clone, Copy)]
+ pub enum CursorArm {
++    Fact(super::BoundFact),
+     Promoted,
+     Current,
+     Entry(usize),
+@@ -1746,7 +1747,7 @@
+             return None;
+         }
+         match self.arm {
+-            CursorArm::Combined(_) => Some(FormState::Baseline),
++            CursorArm::Combined(_) | CursorArm::Fact(_) => Some(FormState::Baseline),
+             CursorArm::Nothing(_) => Some(FormState::Nothing),
+             CursorArm::Home(_) => Some(FormState::Home),
+             _ => None,
+@@ -2303,6 +2304,8 @@
+             }
+         }
+         let expected_copy = match (action, active_before, self.arm) {
++            ("entry_latch", None, CursorArm::Fact(fact)) => Some(fact.span[0]),
++            ("continue", Some(active), CursorArm::Fact(_)) => active.checked_add(1),
+             (
+                 "entry_latch",
+                 None,
+@@ -2330,6 +2333,7 @@
+         eos: u32,
+     ) -> (&'static str, Option<usize>) {
+         let (entry, continuation) = match self.arm {
++            CursorArm::Fact(fact) => (Some(fact.span[0]), true),
+             CursorArm::Promoted => return ("disabled", None),
+             CursorArm::Current => return self.current(named, entering, &tokens[..start]),
+             CursorArm::Entry(source) => (Some(source), false),
+@@ -2348,13 +2352,17 @@
+         let (source, action) = if let Some(active) = self.active.take() {
+             (active.checked_add(1), "continue")
+         } else {
+-            if reply.len() < JOB_OPENER.len() {
++            let opener = match self.arm {
++                CursorArm::Fact(fact) => fact.role.opener(),
++                _ => &JOB_OPENER,
++            };
++            if reply.len() < opener.len() {
+                 return ("before_slot", None);
+             }
+-            if reply.len() > JOB_OPENER.len() {
++            if reply.len() > opener.len() {
+                 return ("released", None);
+             }
+-            if reply != JOB_OPENER {
++            if reply != opener {
+                 return ("opener_mismatch", None);
+             }
+             match entry {
+@@ -2366,6 +2374,9 @@
+         let Some(source) = source else {
+             return ("source_missing", None);
+         };
++        if matches!(self.arm, CursorArm::Fact(fact) if source > fact.span[1]) {
++            return ("source_boundary", Some(source));
++        }
+         let Some(&token) = prompt.get(source) else {
+             return ("source_outside_prompt", Some(source));
+         };
+@@ -2383,7 +2394,7 @@
+         if token == PERIOD
+             && matches!(
+                 self.arm,
+-                CursorArm::Combined(_)
++                CursorArm::Fact(_) | CursorArm::Combined(_)
+                     | CursorArm::Signal(_)
+                     | CursorArm::Forced(_)
+                     | CursorArm::Nothing(_)
+--- a/crates/uor-r4-integer/src/bin/uor-chat.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat.rs
+@@ -2115,6 +2115,10 @@
+         Ok(())
+     }
+ }
++
++#[cfg(feature = "reader-serving")]
++#[path = "factbind/serving.rs"]
++mod factbind;
+ 
+ #[cfg(feature = "reader-serving")]
+ fn run_discrete_question_script(
+@@ -2161,9 +2165,22 @@
+         if history.len() > model.shape().context as usize {
+             return Err(IntegerError::Invalid("discrete script exceeds model context".into()));
+         }
+-        let reply = model.question_reply(&history, cli.max_tokens)?;
++        // The first turn uses the stock decoder. Every follow-up uses this client's own history.
++        let fact_binding = if has_history {
++            Some(factbind::serve(model, &history, cli.max_tokens, None, None)
++                .map_err(|error| IntegerError::Invalid(error.to_string()))?)
++        } else {
++            None
++        };
++        let reply = match &fact_binding {
++            Some(binding) => binding.reply.clone(),
++            None => model.question_reply(&history, cli.max_tokens)?,
++        };
+         let visible = reply.strip_suffix(&[protocol.eos_id]);
+-        let stop = reader_stop(visible.is_some(), reply.len(), cli.max_tokens);
++        let stop = match fact_binding.as_ref().map(|b| b.terminal) {
++            Some("abstained") => "abstained",
++            _ => reader_stop(visible.is_some(), reply.len(), cli.max_tokens),
++        };
+         transcript.push(serde_json::json!({
+             "user": turn.user,
+             "prompt_ids": history,
+@@ -2171,6 +2188,9 @@
+             "reply_text": tokenizer.decode(visible.unwrap_or(&reply)),
+             "stop": stop,
+         }));
++        if let Some(binding) = fact_binding {
++            transcript.last_mut().unwrap()["fact_binding"] = serde_json::to_value(binding)?;
++        }
+         if visible.is_none() {
+             break;
+         }
+--- a/docs/labs/question-causal-state/direct-retry/Cargo.toml
++++ b/docs/labs/question-causal-state/direct-retry/Cargo.toml
+@@ -7,6 +7,9 @@
+ [[bin]]
+ name = "direct-retry-writer"
+ path = "main.rs"
++[[bin]]
++name = "factbind-batch"
++path = "../../../../crates/uor-r4-integer/src/bin/factbind/batch.rs"
+ [dependencies]
+ uor-r4-integer = { path = "../../../../crates/uor-r4-integer", features = ["reader-serving"] }
+ serde = { version = "1", features = ["derive"] }

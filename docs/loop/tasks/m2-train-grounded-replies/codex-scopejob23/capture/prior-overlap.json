@@ -1,0 +1,13 @@
+{
+  "new_rows": 1024,
+  "prior_rows": 36992,
+  "common_values": [],
+  "common_turns": [],
+  "common_ids": [],
+  "alternate_scope_hits": [],
+  "alternate_job_hits": [],
+  "alternate_instruction_hits": [],
+  "recurring_openings": 4,
+  "recurring_plain_familiar_instructions": 4,
+  "recurring_terminal_instructions": 2
+}

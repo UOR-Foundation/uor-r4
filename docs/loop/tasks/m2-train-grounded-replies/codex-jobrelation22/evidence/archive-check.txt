@@ -1,0 +1,18 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1948
+Linked:                   16 files
+Compared:                 0 xattrs
+Compared:                 19 files
+Saved:                    851.43 MiB
+Duration:                 1.019145 seconds
+prior-handoff-key.json: OK
+handoff-key.json: OK
+relation-veto.json: OK
+relation-source.json: OK
+relation-wrong.json: OK
+    92 /mnt/plexpool/uor-r4-corpus/archives/codex-job-relation-20261122/changed-source
+  1948 /mnt/plexpool/uor-r4-corpus/archives/codex-job-relation-20261122/members
+  2040 total
+16353130 /mnt/plexpool/uor-r4-corpus/archives/codex-job-relation-20261122/evidence.tar.zst

@@ -1,0 +1,10 @@
+prior-literal.json: OK
+supplied.json: OK
+literal.json: OK
+relation.json: OK
+literal-negative.json: OK
+relation-negative.json: OK
+joined.json: OK
+summary.json: OK
+literal-parity.check: OK
+Six raw output arrays, joined grades, summary and readback manifest reproduced byte for byte.

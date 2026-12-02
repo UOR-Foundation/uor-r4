@@ -7,6 +7,7 @@ description = "Exact SpiralCore/FBS learning proposals and shared geometric vect
 
 [features]
 default = []
+home-release-dev = []
 cuda = ["dep:cudarc"]
 qualification = []
 # Independent raw-count reference for the P1 GPU-to-D11 replay instrument.

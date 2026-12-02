@@ -1,0 +1,11 @@
+# Teach which occurrence an instruction governs
+
+Codex. Grounded reply training [#2853](https://github.com/UOR-Foundation/uor-r4/issues/2853), M2 [#2030](https://github.com/UOR-Foundation/uor-r4/issues/2030).
+
+The previous equal-byte fit already won every training pair. Its held reader still bound the wrong earlier occurrence on every newly worded conversation. The correct original source spans gave the unchanged writer an exact grounded answer. This unit changes the TRAIN examples and keeps the geometric representation, objective, proposer, writer, retry and D11 budget fixed. The training and held authors work independently.
+
+Keep the later noun and the facts fixed on each opposed pair. Change which earlier occurrence the instruction makes operative. Preserve its original byte address, native token address and independently authored label. Require a physical measurement of starting-reader losses in both directions before fitting. Compare the fit to the actual starting reader on untouched wording families, correct and exchanged span controls, and the 16 unassisted historical dialogues. Use the outcome and the transfer criteria in [the registration](PRE-RUN.md) to choose the next mechanism.
+
+The native state holds three scope banks of 96 signed i16 coordinates per point, four unchanged action banks, original tape and cursor addresses, and the signed writer rows. The device fitter updates the stored integer coordinates directly by ordered, bounded discrete moves. The native reader and its SM89 differential sum the same three nearest L1 distances, abstaining on equal costs at different addresses. D11 carries the unchanged native representation and matched parent. Check the query projections, routes, selected source addresses, and ordinary emitted IDs through the terminal token. Compare action banks, parent and writer bytes separately.
+
+Start at the verified research integration `d11c4be6d7e0886b134e63028b548d7cca60d5f6`; `main` records the preceding result at `b2c458e7b7fef943fb6bfd32b4980d1811d2dd57`. The signed product default and its open M2 gates retain their own evaluation. Wick handles builds, fit, replay, serving and preservation. This lab owns only this study and its notebook entry.

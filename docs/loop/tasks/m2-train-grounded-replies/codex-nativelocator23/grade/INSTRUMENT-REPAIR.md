@@ -1,0 +1,3 @@
+# Post-run candidate-span membership check
+
+The frozen scorer verified the raw streams and projected all four graded arms. The original join then raised an invalid-candidate alert on `0007ac6cd29711cb4b8879e7fa5a5991319587083fd036ce9f3429d2c6583d67`. The independently recovered and observed spans both equal `[[43,73],[74,89],[90,116],[117,128]]`. The original jq expression used `index($span)` on an array of arrays. For an array argument, jq searches a subsequence of elements. The corrected predicate explicitly compares each candidate with a complete eligible pair. The original FIT, raw streams and projections remain available. The corrected join reruns grading on the same sealed inputs with the same acceptance checks and grades.

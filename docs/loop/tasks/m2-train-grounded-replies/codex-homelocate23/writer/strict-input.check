@@ -1,0 +1,16 @@
+Rejected pending-home-locate-auth.supplied-null
+Rejected pending-home-locate-auth.supplied-address
+Rejected pending-home-locate-auth.alias-address
+Rejected pending-home-locate-auth.unknown-metadata
+Rejected pending-home-locate-auth.extra-top-level
+Rejected pending-home-locate-auth.missing-job
+Rejected pending-home-locate-auth.forged-ordinary
+Rejected pending-home-locate-auth.sidecar
+Rejected pending-home-locate-wrong.supplied-null
+Rejected pending-home-locate-wrong.supplied-address
+Rejected pending-home-locate-wrong.alias-address
+Rejected pending-home-locate-wrong.unknown-metadata
+Rejected pending-home-locate-wrong.extra-top-level
+Rejected pending-home-locate-wrong.missing-job
+Rejected pending-home-locate-wrong.forged-ordinary
+Rejected pending-home-locate-wrong.sidecar

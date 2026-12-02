@@ -1,0 +1,36 @@
+{
+  "rows": 128,
+  "first_steps": 3352,
+  "extra_steps": 872,
+  "retry": {
+    "rows": 32,
+    "miss_patterns": [
+      {
+        "value": [
+          [
+            2,
+            1223,
+            "no_bound_stand"
+          ],
+          [
+            2,
+            33,
+            "no_bound_stand"
+          ],
+          [
+            2,
+            9,
+            "no_bound_stand"
+          ]
+        ],
+        "n": 32
+      }
+    ],
+    "entry_patterns": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ]
+  }
+}

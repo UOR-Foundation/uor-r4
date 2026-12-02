@@ -1,0 +1,267 @@
+{
+  "kind": "full",
+  "conversations": 2560,
+  "field_selections": 7680,
+  "sealed_fit_cuda_words": 74240,
+  "linked_fit_cuda_words": 74240,
+  "lanes": [
+    {
+      "arm": "learned",
+      "cohort": "dev",
+      "conversations": 512,
+      "carrier_status": {
+        "defer": 160,
+        "take": 158,
+        "unresolved_fields": 194
+      },
+      "terminal": {
+        "eos": 380,
+        "max_tokens": 128,
+        "reader_exhausted": 4
+      },
+      "stock_reader_returns": 354,
+      "stock_reader_retries": 354,
+      "source_bound_writer_steps": 5078,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 158,
+      "with_original_third_release": 158,
+      "field_status": [
+        {
+          "chosen": 424,
+          "tied": 88
+        },
+        {
+          "chosen": 262,
+          "no_witness": 88,
+          "tied": 162
+        },
+        {
+          "chosen": 392,
+          "no_witness": 88,
+          "tied": 32
+        }
+      ]
+    },
+    {
+      "arm": "learned-first-role",
+      "cohort": "dev",
+      "conversations": 512,
+      "carrier_status": {
+        "defer": 256,
+        "take": 146,
+        "unresolved_fields": 110
+      },
+      "terminal": {
+        "eos": 374,
+        "max_tokens": 138
+      },
+      "stock_reader_returns": 366,
+      "stock_reader_retries": 366,
+      "source_bound_writer_steps": 4850,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 146,
+      "with_original_third_release": 146,
+      "field_status": [
+        {
+          "supplied": 512
+        },
+        {
+          "chosen": 292,
+          "tied": 220
+        },
+        {
+          "supplied": 512
+        }
+      ]
+    },
+    {
+      "arm": "learned-first-role",
+      "cohort": "natural",
+      "conversations": 128,
+      "carrier_status": {
+        "defer": 64,
+        "take": 48,
+        "unresolved_fields": 16
+      },
+      "terminal": {
+        "eos": 128
+      },
+      "stock_reader_returns": 80,
+      "stock_reader_retries": 80,
+      "source_bound_writer_steps": 1752,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 48,
+      "with_original_third_release": 48,
+      "field_status": [
+        {
+          "supplied": 128
+        },
+        {
+          "chosen": 96,
+          "tied": 32
+        },
+        {
+          "supplied": 128
+        }
+      ]
+    },
+    {
+      "arm": "learned",
+      "cohort": "natural",
+      "conversations": 128,
+      "carrier_status": {
+        "defer": 16,
+        "take": 32,
+        "unresolved_fields": 80
+      },
+      "terminal": {
+        "eos": 128
+      },
+      "stock_reader_returns": 96,
+      "stock_reader_retries": 96,
+      "source_bound_writer_steps": 1200,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 32,
+      "with_original_third_release": 32,
+      "field_status": [
+        {
+          "chosen": 72,
+          "tied": 56
+        },
+        {
+          "chosen": 48,
+          "no_witness": 56,
+          "tied": 24
+        },
+        {
+          "chosen": 72,
+          "no_witness": 56
+        }
+      ]
+    },
+    {
+      "arm": "learned-pending",
+      "cohort": "dev",
+      "conversations": 512,
+      "carrier_status": {
+        "defer": 256,
+        "take": 256
+      },
+      "terminal": {
+        "eos": 394,
+        "max_tokens": 100,
+        "reader_exhausted": 18
+      },
+      "stock_reader_returns": 256,
+      "stock_reader_retries": 256,
+      "source_bound_writer_steps": 8530,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 256,
+      "with_original_third_release": 256,
+      "field_status": [
+        {
+          "supplied": 512
+        },
+        {
+          "supplied": 512
+        },
+        {
+          "chosen": 476,
+          "tied": 36
+        }
+      ]
+    },
+    {
+      "arm": "learned-pending",
+      "cohort": "natural",
+      "conversations": 128,
+      "carrier_status": {
+        "defer": 64,
+        "take": 64
+      },
+      "terminal": {
+        "eos": 128
+      },
+      "stock_reader_returns": 64,
+      "stock_reader_retries": 64,
+      "source_bound_writer_steps": 2560,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 64,
+      "with_original_third_release": 64,
+      "field_status": [
+        {
+          "supplied": 128
+        },
+        {
+          "supplied": 128
+        },
+        {
+          "chosen": 128
+        }
+      ]
+    },
+    {
+      "arm": "learned-scope",
+      "cohort": "dev",
+      "conversations": 512,
+      "carrier_status": {
+        "defer": 160,
+        "take": 264,
+        "unresolved_fields": 88
+      },
+      "terminal": {
+        "eos": 420,
+        "max_tokens": 92
+      },
+      "stock_reader_returns": 248,
+      "stock_reader_retries": 248,
+      "source_bound_writer_steps": 8692,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 264,
+      "with_original_third_release": 264,
+      "field_status": [
+        {
+          "chosen": 424,
+          "tied": 88
+        },
+        {
+          "supplied": 512
+        },
+        {
+          "supplied": 512
+        }
+      ]
+    },
+    {
+      "arm": "learned-scope",
+      "cohort": "natural",
+      "conversations": 128,
+      "carrier_status": {
+        "defer": 16,
+        "take": 56,
+        "unresolved_fields": 56
+      },
+      "terminal": {
+        "eos": 128
+      },
+      "stock_reader_returns": 72,
+      "stock_reader_retries": 72,
+      "source_bound_writer_steps": 1864,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 56,
+      "with_original_third_release": 56,
+      "field_status": [
+        {
+          "chosen": 72,
+          "tied": 56
+        },
+        {
+          "supplied": 128
+        },
+        {
+          "supplied": 128
+        }
+      ]
+    }
+  ]
+}

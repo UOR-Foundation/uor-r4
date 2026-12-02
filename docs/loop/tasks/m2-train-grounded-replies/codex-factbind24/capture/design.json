@@ -1,0 +1,129 @@
+{
+  "rows": 128,
+  "pairs": 64,
+  "contexts": 32,
+  "roles": [
+    {
+      "key": "home",
+      "rows": 64
+    },
+    {
+      "key": "job",
+      "rows": 64
+    }
+  ],
+  "availability": [
+    {
+      "key": "both",
+      "rows": 64
+    },
+    {
+      "key": "home_only",
+      "rows": 32
+    },
+    {
+      "key": "job_only",
+      "rows": 32
+    }
+  ],
+  "requested_present": [
+    {
+      "key": [
+        "home",
+        false
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "home",
+        true
+      ],
+      "rows": 48
+    },
+    {
+      "key": [
+        "job",
+        false
+      ],
+      "rows": 16
+    },
+    {
+      "key": [
+        "job",
+        true
+      ],
+      "rows": 48
+    }
+  ],
+  "framing": [
+    {
+      "key": [
+        0,
+        0
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        0,
+        1
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        1,
+        0
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        1,
+        1
+      ],
+      "rows": 32
+    }
+  ],
+  "rival": [
+    {
+      "key": [
+        "negation",
+        "home"
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        "negation",
+        "job"
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        "question",
+        "home"
+      ],
+      "rows": 32
+    },
+    {
+      "key": [
+        "question",
+        "job"
+      ],
+      "rows": 32
+    }
+  ],
+  "fact_order": [
+    {
+      "key": "foil_home_job",
+      "rows": 64
+    },
+    {
+      "key": "job_home_foil",
+      "rows": 64
+    }
+  ]
+}

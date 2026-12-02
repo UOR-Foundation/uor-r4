@@ -1,0 +1,11 @@
+crates/uor-r4-discrete/src/conjunction.rs
+crates/uor-r4-discrete/src/instruction_carry.rs
+crates/uor-r4-discrete/src/instruction_opening_tuple.rs
+crates/uor-r4-discrete/src/instruction_pending_reader.rs
+crates/uor-r4-discrete/src/instruction_scope_gate.rs
+crates/uor-r4-discrete/src/instruction_source_finish.rs
+crates/uor-r4-discrete/src/pending_action.rs
+crates/uor-r4-discrete/src/pending_release_successor.rs
+crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+crates/uor-r4-discrete/src/role_handoff.rs
+docs/labs/question-causal-state/direct-retry/main.rs

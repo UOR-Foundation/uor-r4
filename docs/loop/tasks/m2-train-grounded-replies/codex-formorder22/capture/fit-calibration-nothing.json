@@ -1,0 +1,20 @@
+{
+  "passes": 192,
+  "retry": 64,
+  "distinct_ids": 128,
+  "terminal_pointer_tokens": [
+    {
+      "id": 960,
+      "passes": 64
+    },
+    {
+      "id": 1541,
+      "passes": 64
+    },
+    {
+      "id": 2911,
+      "passes": 64
+    }
+  ],
+  "physical_pointer_wins": 192
+}

@@ -1,0 +1,285 @@
+{
+  "matching_ordinary_paths": 3,
+  "absolute_user_starts": [
+    30,
+    4,
+    4
+  ],
+  "artifact_sha256": "7861c3b1ce9716c77b2e31af2bf34604efd83e81ec484a5702c308e081e654e0",
+  "relative_witness": {
+    "origin": "learned",
+    "status": "take",
+    "scope": {
+      "affirmed": {
+        "end": 103,
+        "start": 96
+      },
+      "excluded": {
+        "end": 81,
+        "start": 77
+      },
+      "referenced": {
+        "end": 188,
+        "start": 181
+      }
+    },
+    "first_role": "home",
+    "pending": "stop",
+    "sources": [
+      {
+        "bytes": {
+          "end": 103,
+          "start": 96
+        },
+        "tokens": {
+          "start": 33,
+          "end": 36
+        }
+      },
+      {
+        "bytes": {
+          "end": 81,
+          "start": 77
+        },
+        "tokens": {
+          "start": 27,
+          "end": 29
+        }
+      },
+      {
+        "bytes": {
+          "end": 188,
+          "start": 181
+        },
+        "tokens": {
+          "start": 61,
+          "end": 64
+        }
+      }
+    ],
+    "original_first_copy": {
+      "action": {
+        "a": 2097,
+        "b": 315,
+        "kind": 2
+      },
+      "period": 25,
+      "source": 21,
+      "token": 2220
+    },
+    "verified_first_copy": {
+      "action": {
+        "a": 2097,
+        "b": 315,
+        "kind": 2
+      },
+      "period": 25,
+      "source": 21,
+      "token": 2220
+    },
+    "released_copy": {
+      "action": {
+        "a": 2097,
+        "b": 315,
+        "kind": 2
+      },
+      "period": 25,
+      "source": 21,
+      "token": 2220
+    },
+    "release_status": "stop",
+    "initial_route": 0,
+    "released_route": 0,
+    "stop": "eos",
+    "reply_ids": [
+      617,
+      2097,
+      315,
+      2220,
+      1717,
+      79,
+      2681,
+      16,
+      2997,
+      1541,
+      435,
+      2220,
+      2046,
+      259,
+      357,
+      284,
+      16,
+      617,
+      2097,
+      315,
+      2220,
+      1717,
+      79,
+      2681,
+      16,
+      1
+    ],
+    "copy_steps": [
+      {
+        "action": {
+          "a": 2097,
+          "b": 315,
+          "kind": 2
+        },
+        "period": 25,
+        "source": 21,
+        "token": 2220
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 22,
+        "token": 1717
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 23,
+        "token": 79
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 24,
+        "token": 2681
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 25,
+        "token": 16
+      },
+      {
+        "action": {
+          "a": 1541,
+          "b": 435,
+          "kind": 2
+        },
+        "period": 12,
+        "source": 7,
+        "token": 2220
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 12,
+        "source": 8,
+        "token": 2046
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 12,
+        "source": 9,
+        "token": 259
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 12,
+        "source": 10,
+        "token": 357
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 12,
+        "source": 11,
+        "token": 284
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 12,
+        "source": 12,
+        "token": 16
+      },
+      {
+        "action": {
+          "a": 2097,
+          "b": 315,
+          "kind": 2
+        },
+        "period": 25,
+        "source": 21,
+        "token": 2220
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 22,
+        "token": 1717
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 23,
+        "token": 79
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 24,
+        "token": 2681
+      },
+      {
+        "action": {
+          "a": 0,
+          "b": 0,
+          "kind": 4
+        },
+        "period": 25,
+        "source": 25,
+        "token": 16
+      }
+    ]
+  }
+}

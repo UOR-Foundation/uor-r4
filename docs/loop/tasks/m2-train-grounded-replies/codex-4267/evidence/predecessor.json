@@ -1,0 +1,41 @@
+{
+  "schema": "uor-r4.admission-phase-predecessor/1",
+  "artifact": "0cb1cfa3560f20b5b02a4421dbc125bb15701897ed1cacaa9c1e1549e4743cd1",
+  "trace_comparisons": 3,
+  "original_user_spans": [
+    [
+      37,
+      44
+    ],
+    [
+      53,
+      60
+    ],
+    [
+      37,
+      44
+    ],
+    [
+      53,
+      60
+    ]
+  ],
+  "stop_error": {
+    "offset": 33,
+    "expected": 1,
+    "actual": 617
+  },
+  "continuation_exact_through_eos": true,
+  "prior_fact_turn": {
+    "requested": 2,
+    "issued": 1,
+    "completed": 0,
+    "stop": "reader_exhausted",
+    "text": " You live in brown oak village. Your job is"
+  },
+  "supplied_key_probe": {
+    "release": 29,
+    "stop": 1,
+    "continue": 617
+  }
+}

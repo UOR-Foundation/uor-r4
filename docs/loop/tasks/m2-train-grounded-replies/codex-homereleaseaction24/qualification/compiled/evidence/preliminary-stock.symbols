@@ -1,0 +1,5 @@
+0000000000118250 t <uor_r4_reader_runtime::conjunction::ordinary_release::HomeWords>::from_tokens::<uor_chat::question_reader_turn::{closure#2}>
+0000000000343c50 T <uor_r4_reader_runtime::conjunction::ordinary_release::Tag>::of
+0000000000344a30 t <uor_r4_reader_runtime::conjunction::ordinary_release::Attempt>::select
+0000000000344ff0 t <uor_r4_reader_runtime::conjunction::ordinary_release::Attempt>::witness
+0000000000345510 t <uor_r4_reader_runtime::conjunction::ordinary_release::Decision>::observe

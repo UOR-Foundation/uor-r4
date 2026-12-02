@@ -1,0 +1,56 @@
+[
+  {
+    "arm": "baseline",
+    "pairs": 288,
+    "both_returned": 72,
+    "both_initial": 72,
+    "outcomes": [
+      {
+        "home": false,
+        "stop": true,
+        "n": 216
+      },
+      {
+        "home": true,
+        "stop": true,
+        "n": 72
+      }
+    ]
+  },
+  {
+    "arm": "auth",
+    "pairs": 288,
+    "both_returned": 216,
+    "both_initial": 216,
+    "outcomes": [
+      {
+        "home": false,
+        "stop": true,
+        "n": 72
+      },
+      {
+        "home": true,
+        "stop": true,
+        "n": 216
+      }
+    ]
+  },
+  {
+    "arm": "wrong",
+    "pairs": 288,
+    "both_returned": 72,
+    "both_initial": 72,
+    "outcomes": [
+      {
+        "home": false,
+        "stop": true,
+        "n": 216
+      },
+      {
+        "home": true,
+        "stop": true,
+        "n": 72
+      }
+    ]
+  }
+]

@@ -1,0 +1,14 @@
+{
+  "rows": 128,
+  "targeted": 32,
+  "untargeted_identical": 96,
+  "same_reader_prompt": 128,
+  "same_steps_through_live": 128,
+  "same_live_receipt": 128,
+  "wrong_trace_equal_minus_endpoint_receipt": 128,
+  "fixed_retry_predicate": 128,
+  "wrong_rejected": 32,
+  "correct_accepted": 32,
+  "both_retried": 32,
+  "both_retried_second_pass_identical": 32
+}

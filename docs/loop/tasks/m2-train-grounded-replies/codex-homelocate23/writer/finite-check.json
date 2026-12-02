@@ -1,0 +1,43 @@
+{
+  "historical": {
+    "historical_rows": 138,
+    "predecessor_baseline_bytes": true,
+    "predecessor_supplied_bytes": true,
+    "predecessor_late_wrong_bytes": true,
+    "discovery_matches_supplied_without_receipt": true
+  },
+  "finite_cases": 17,
+  "finite_auth_statuses": [
+    {
+      "status": "accepted",
+      "rows": 7
+    },
+    {
+      "status": "ambiguous",
+      "rows": 2
+    },
+    {
+      "status": "missing",
+      "rows": 8
+    }
+  ],
+  "finite_early_wrong_statuses": [
+    {
+      "status": "ambiguous",
+      "rows": 2
+    },
+    {
+      "status": "missing",
+      "rows": 8
+    },
+    {
+      "status": "rival_unavailable",
+      "rows": 1
+    },
+    {
+      "status": "wrong_address",
+      "rows": 6
+    }
+  ],
+  "relabeled_id_parity": true
+}

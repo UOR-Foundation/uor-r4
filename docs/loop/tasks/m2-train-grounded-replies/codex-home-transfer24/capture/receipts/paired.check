@@ -1,0 +1,17 @@
+{
+  "pairs": 32,
+  "attempts": 64,
+  "reached": 64,
+  "reached_pairs": 32,
+  "distinct_job_home_pairs": 8,
+  "families": [
+    "first-then",
+    "number-the-topics",
+    "return-to-it",
+    "three-in-order"
+  ],
+  "distinct_mid_turn_user_openers": 64,
+  "decoy_successor_ids": [
+    1589
+  ]
+}

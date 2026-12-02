@@ -1,0 +1,291 @@
+{
+  "pairs": 256,
+  "unique_paired_geometries": 240,
+  "all": {
+    "sides": 512,
+    "exact": 369,
+    "tied_for_first": 0,
+    "strictly_lost": 143,
+    "unsaturated": 406,
+    "median_rank": 1,
+    "median_gap": 24
+  },
+  "objective": {
+    "both_strict": 166,
+    "strict_sides": 369,
+    "tied_sides": 0,
+    "clipped_margin": 7516
+  },
+  "per_side": [
+    {
+      "side": 0,
+      "sides": 256,
+      "exact": 193,
+      "tied_for_first": 0,
+      "strictly_lost": 63,
+      "unsaturated": 204,
+      "median_rank": 1,
+      "median_gap": 31
+    },
+    {
+      "side": 1,
+      "sides": 256,
+      "exact": 176,
+      "tied_for_first": 0,
+      "strictly_lost": 80,
+      "unsaturated": 202,
+      "median_rank": 1,
+      "median_gap": 22
+    }
+  ],
+  "families": [
+    {
+      "family": 0,
+      "objective": {
+        "both_strict": 14,
+        "strict_sides": 42,
+        "tied_sides": 0,
+        "clipped_margin": 508
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 20,
+          "tied_for_first": 0,
+          "strictly_lost": 12,
+          "unsaturated": 24,
+          "median_rank": 1,
+          "median_gap": 16
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 22,
+          "tied_for_first": 0,
+          "strictly_lost": 10,
+          "unsaturated": 28,
+          "median_rank": 1,
+          "median_gap": 25
+        }
+      ]
+    },
+    {
+      "family": 1,
+      "objective": {
+        "both_strict": 16,
+        "strict_sides": 32,
+        "tied_sides": 0,
+        "clipped_margin": -568
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 16,
+          "tied_for_first": 0,
+          "strictly_lost": 16,
+          "unsaturated": 24,
+          "median_rank": 25,
+          "median_gap": -42
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 16,
+          "tied_for_first": 0,
+          "strictly_lost": 16,
+          "unsaturated": 26,
+          "median_rank": 31.5,
+          "median_gap": -52
+        }
+      ]
+    },
+    {
+      "family": 2,
+      "objective": {
+        "both_strict": 18,
+        "strict_sides": 38,
+        "tied_sides": 0,
+        "clipped_margin": 460
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 20,
+          "tied_for_first": 0,
+          "strictly_lost": 12,
+          "unsaturated": 28,
+          "median_rank": 1,
+          "median_gap": 6
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 18,
+          "tied_for_first": 0,
+          "strictly_lost": 14,
+          "unsaturated": 20,
+          "median_rank": 1,
+          "median_gap": 11
+        }
+      ]
+    },
+    {
+      "family": 3,
+      "objective": {
+        "both_strict": 32,
+        "strict_sides": 64,
+        "tied_sides": 0,
+        "clipped_margin": 2660
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 32,
+          "tied_for_first": 0,
+          "strictly_lost": 0,
+          "unsaturated": 18,
+          "median_rank": 1,
+          "median_gap": 47
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 32,
+          "tied_for_first": 0,
+          "strictly_lost": 0,
+          "unsaturated": 24,
+          "median_rank": 1,
+          "median_gap": 40
+        }
+      ]
+    },
+    {
+      "family": 4,
+      "objective": {
+        "both_strict": 12,
+        "strict_sides": 30,
+        "tied_sides": 0,
+        "clipped_margin": -474
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 18,
+          "tied_for_first": 0,
+          "strictly_lost": 14,
+          "unsaturated": 22,
+          "median_rank": 1,
+          "median_gap": 26
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 12,
+          "tied_for_first": 0,
+          "strictly_lost": 20,
+          "unsaturated": 32,
+          "median_rank": 4,
+          "median_gap": -25
+        }
+      ]
+    },
+    {
+      "family": 5,
+      "objective": {
+        "both_strict": 20,
+        "strict_sides": 45,
+        "tied_sides": 0,
+        "clipped_margin": 866
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 23,
+          "tied_for_first": 0,
+          "strictly_lost": 9,
+          "unsaturated": 28,
+          "median_rank": 1,
+          "median_gap": 12
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 22,
+          "tied_for_first": 0,
+          "strictly_lost": 10,
+          "unsaturated": 28,
+          "median_rank": 1,
+          "median_gap": 14
+        }
+      ]
+    },
+    {
+      "family": 6,
+      "objective": {
+        "both_strict": 28,
+        "strict_sides": 60,
+        "tied_sides": 0,
+        "clipped_margin": 2312
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 32,
+          "tied_for_first": 0,
+          "strictly_lost": 0,
+          "unsaturated": 32,
+          "median_rank": 1,
+          "median_gap": 40
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 28,
+          "tied_for_first": 0,
+          "strictly_lost": 4,
+          "unsaturated": 20,
+          "median_rank": 1,
+          "median_gap": 34
+        }
+      ]
+    },
+    {
+      "family": 7,
+      "objective": {
+        "both_strict": 26,
+        "strict_sides": 58,
+        "tied_sides": 0,
+        "clipped_margin": 1752
+      },
+      "per_side": [
+        {
+          "side": 0,
+          "sides": 32,
+          "exact": 32,
+          "tied_for_first": 0,
+          "strictly_lost": 0,
+          "unsaturated": 28,
+          "median_rank": 1,
+          "median_gap": 43
+        },
+        {
+          "side": 1,
+          "sides": 32,
+          "exact": 26,
+          "tied_for_first": 0,
+          "strictly_lost": 6,
+          "unsaturated": 24,
+          "median_rank": 1,
+          "median_gap": 22
+        }
+      ]
+    }
+  ]
+}

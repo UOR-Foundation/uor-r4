@@ -1,0 +1,10 @@
+Unchanged inherited source crates/uor-r4-discrete/src/pending_home_live.rs
+Unchanged inherited source crates/uor-r4-discrete/src/pending_home_value.rs
+Unchanged inherited source crates/uor-r4-discrete/src/pending_action.rs
+Unchanged inherited source crates/uor-r4-discrete/src/fourth_home.rs
+Unchanged inherited source crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+Unchanged inherited source crates/uor-r4-discrete/src/instruction_carry.rs
+Reviewed strict blind schema and conversion to a source-less internal row.
+Reviewed current-role token inspection, unique declaration/period and unconditional refusal without a verified proposal.
+Reviewed unchanged form promotion and run_arm inputs apart from the now-located home address.
+Verified ordinary replay is used only as a custody check. Locator admission uses prompt and the scoped job operand.

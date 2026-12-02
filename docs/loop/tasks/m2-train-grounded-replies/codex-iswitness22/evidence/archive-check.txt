@@ -1,0 +1,12 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+prior-nothing.json: OK
+prior-home.json: OK
+baseline-nothing.json: OK
+baseline-home.json: OK
+authenticated-nothing.json: OK
+authenticated-home.json: OK
+wrong-nothing.json: OK
+wrong-home.json: OK
+    54 /mnt/plexpool/uor-r4-corpus/archives/codex-is-witness-20261122/changed-source
+  1995 /mnt/plexpool/uor-r4-corpus/archives/codex-is-witness-20261122/members
+  2049 total

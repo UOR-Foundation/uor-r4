@@ -1,0 +1,24 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1549
+Linked:                   37 files
+Compared:                 0 xattrs
+Compared:                 43 files
+Saved:                    2.33 GiB
+Duration:                 3.152937 seconds
+prior-nothing.json: OK
+prior-home.json: OK
+baseline-nothing.json: OK
+baseline-home.json: OK
+form-nothing.json: OK
+form-home.json: OK
+advance-nothing.json: OK
+advance-home.json: OK
+both-nothing.json: OK
+both-home.json: OK
+    81 /mnt/plexpool/uor-r4-corpus/archives/codex-direct-retry-20261122/writer.changed
+    81 /mnt/plexpool/uor-r4-corpus/archives/codex-direct-retry-20261122/writer-v2.changed
+  1549 /mnt/plexpool/uor-r4-corpus/archives/codex-direct-retry-20261122/members
+  1711 total
+52279267 /mnt/plexpool/uor-r4-corpus/archives/codex-direct-retry-20261122/evidence.tar.zst

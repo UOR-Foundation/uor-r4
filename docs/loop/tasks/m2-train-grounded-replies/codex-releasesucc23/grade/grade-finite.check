@@ -1,0 +1,7 @@
+Independent release fixtures exercised veto, destination, both, wrong address, unresolved and protected retention.
+Rejected bad-crossing: Initial stock lookup
+Rejected authentic-as-foil: same-token foil
+Rejected wrong-as-authentic: same-token foil
+Rejected unresolved-veto: Veto request
+Rejected protected-fact-veto: period+1
+Rejected final-source-corruption: Final source address

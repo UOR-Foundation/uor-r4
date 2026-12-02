@@ -1,0 +1,17 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    2555
+Linked:                   5 files
+Compared:                 0 xattrs
+Compared:                 6 files
+Saved:                    493.94 MiB
+Duration:                 0.610458 seconds
+prior-slot-bind.json: OK
+slot-bind.json: OK
+pending-force-true.json: OK
+pending-force-false.json: OK
+    94 /mnt/plexpool/uor-r4-corpus/archives/codex-restate-pending-20261122/changed-source
+  2555 /mnt/plexpool/uor-r4-corpus/archives/codex-restate-pending-20261122/members
+  2649 total
+22772002 /mnt/plexpool/uor-r4-corpus/archives/codex-restate-pending-20261122/evidence.tar.zst

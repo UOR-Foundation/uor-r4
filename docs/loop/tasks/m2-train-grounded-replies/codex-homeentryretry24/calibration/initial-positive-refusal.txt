@@ -1,0 +1,2 @@
+jq: error (at raw/rows.jsonl:9): invalid revised replay 8aff91769eef851223d9cb2eeecd4bce7da85a0641325289af9aa686b8a3a965 revised-opener
+exit=5

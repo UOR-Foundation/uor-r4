@@ -1,0 +1,2 @@
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/grade/preflight.VvIaPP/finite-packet.json:1): original home, original-job equal-token foil or entry authentication disagrees for 054deaa0c2a1450a41c660b44747b08f213538e82478ec3bfbfbef9ec7518001
+jq: error (at /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homevalue/grade/preflight.VvIaPP/finite-packet.json:1): raw cursor or persisted cursor disagrees for 3a22254359fe89fd9b39e138d9d3ba8e8930eb2bc0e1f2cfa34c58327f69c54f

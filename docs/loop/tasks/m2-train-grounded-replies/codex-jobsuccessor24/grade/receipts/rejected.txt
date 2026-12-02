@@ -1,0 +1,10 @@
+forged-token
+substituted-user-address
+fake-read-kind
+extended-window
+changed-incoming-cursor
+widened-native-connector
+forged-stop
+opener-raw-drift
+crossed-original-intervals
+forged-at-opener-cap

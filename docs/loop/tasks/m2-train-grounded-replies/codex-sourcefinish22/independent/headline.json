@@ -1,0 +1,494 @@
+[
+  {
+    "arm": "bound-negator",
+    "stratum": "blind_transfer",
+    "rows": 512,
+    "exact": 96,
+    "retry": 0,
+    "expected_prefix": 256,
+    "row_witness": 512,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 256,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 256,
+        "exact": 96,
+        "expected_prefix": 256
+      }
+    ],
+    "queued": 0,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 0,
+    "parsed_finish": 0,
+    "ordinal_exchange": 0,
+    "control_status": [
+      {
+        "status": null,
+        "rows": 512
+      }
+    ]
+  },
+  {
+    "arm": "bound-negator",
+    "stratum": "historical_anchor",
+    "rows": 128,
+    "exact": 16,
+    "retry": 0,
+    "expected_prefix": 64,
+    "row_witness": 128,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 64,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 64,
+        "exact": 16,
+        "expected_prefix": 64
+      }
+    ],
+    "queued": 0,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 0,
+    "parsed_finish": 0,
+    "ordinal_exchange": 0,
+    "control_status": [
+      {
+        "status": null,
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "arm": "defer-finish",
+    "stratum": "blind_transfer",
+    "rows": 512,
+    "exact": 96,
+    "retry": 0,
+    "expected_prefix": 256,
+    "row_witness": 512,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 256,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 256,
+        "exact": 96,
+        "expected_prefix": 256
+      }
+    ],
+    "queued": 0,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 256,
+    "ordinal_exchange": 128,
+    "control_status": [
+      {
+        "status": "bound_negator_fallback",
+        "rows": 512
+      }
+    ]
+  },
+  {
+    "arm": "defer-finish",
+    "stratum": "historical_anchor",
+    "rows": 128,
+    "exact": 48,
+    "retry": 0,
+    "expected_prefix": 64,
+    "row_witness": 128,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 64,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 64,
+        "exact": 48,
+        "expected_prefix": 64
+      }
+    ],
+    "queued": 64,
+    "physically_released": 64,
+    "finish_consumed": 64,
+    "deferred_eos": 64,
+    "correct_deferred_eos": 48,
+    "parsed_copy": 128,
+    "parsed_finish": 96,
+    "ordinal_exchange": 96,
+    "control_status": [
+      {
+        "status": "bound_negator_fallback",
+        "rows": 64
+      },
+      {
+        "status": "copy_released",
+        "rows": 64
+      }
+    ]
+  },
+  {
+    "arm": "early-finish",
+    "stratum": "blind_transfer",
+    "rows": 512,
+    "exact": 96,
+    "retry": 0,
+    "expected_prefix": 256,
+    "row_witness": 512,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 256,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 256,
+        "exact": 96,
+        "expected_prefix": 256
+      }
+    ],
+    "queued": 0,
+    "physically_released": 128,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 256,
+    "ordinal_exchange": 128,
+    "control_status": [
+      {
+        "status": "bound_negator_fallback",
+        "rows": 384
+      },
+      {
+        "status": "copy_released",
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "arm": "early-finish",
+    "stratum": "historical_anchor",
+    "rows": 128,
+    "exact": 32,
+    "retry": 0,
+    "expected_prefix": 64,
+    "row_witness": 128,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 64,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 64,
+        "exact": 32,
+        "expected_prefix": 64
+      }
+    ],
+    "queued": 0,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 96,
+    "ordinal_exchange": 96,
+    "control_status": [
+      {
+        "status": "bound_copy_negator_stop",
+        "rows": 32
+      },
+      {
+        "status": "bound_negator_fallback",
+        "rows": 32
+      },
+      {
+        "status": "finish_at_restore",
+        "rows": 64
+      }
+    ]
+  },
+  {
+    "arm": "resolve-source",
+    "stratum": "blind_transfer",
+    "rows": 512,
+    "exact": 96,
+    "retry": 0,
+    "expected_prefix": 256,
+    "row_witness": 512,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 256,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 256,
+        "exact": 96,
+        "expected_prefix": 256
+      }
+    ],
+    "queued": 0,
+    "physically_released": 128,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 256,
+    "ordinal_exchange": 128,
+    "control_status": [
+      {
+        "status": "bound_negator_fallback",
+        "rows": 384
+      },
+      {
+        "status": "copy_released",
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "arm": "resolve-source",
+    "stratum": "historical_anchor",
+    "rows": 128,
+    "exact": 32,
+    "retry": 0,
+    "expected_prefix": 64,
+    "row_witness": 128,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 64,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 64,
+        "exact": 32,
+        "expected_prefix": 64
+      }
+    ],
+    "queued": 0,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 96,
+    "ordinal_exchange": 96,
+    "control_status": [
+      {
+        "status": "bound_copy_negator_stop",
+        "rows": 32
+      },
+      {
+        "status": "bound_negator_fallback",
+        "rows": 96
+      }
+    ]
+  },
+  {
+    "arm": "source-finish",
+    "stratum": "blind_transfer",
+    "rows": 512,
+    "exact": 96,
+    "retry": 0,
+    "expected_prefix": 256,
+    "row_witness": 512,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 256,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 256,
+        "exact": 96,
+        "expected_prefix": 256
+      }
+    ],
+    "queued": 0,
+    "physically_released": 128,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 256,
+    "ordinal_exchange": 128,
+    "control_status": [
+      {
+        "status": "bound_negator_fallback",
+        "rows": 384
+      },
+      {
+        "status": "copy_released",
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "arm": "source-finish",
+    "stratum": "historical_anchor",
+    "rows": 128,
+    "exact": 64,
+    "retry": 0,
+    "expected_prefix": 64,
+    "row_witness": 128,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 64,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 64,
+        "exact": 64,
+        "expected_prefix": 64
+      }
+    ],
+    "queued": 64,
+    "physically_released": 64,
+    "finish_consumed": 64,
+    "deferred_eos": 64,
+    "correct_deferred_eos": 48,
+    "parsed_copy": 128,
+    "parsed_finish": 96,
+    "ordinal_exchange": 96,
+    "control_status": [
+      {
+        "status": "bound_copy_negator_stop",
+        "rows": 32
+      },
+      {
+        "status": "bound_negator_fallback",
+        "rows": 32
+      },
+      {
+        "status": "copy_released",
+        "rows": 64
+      }
+    ]
+  },
+  {
+    "arm": "wrong-address",
+    "stratum": "blind_transfer",
+    "rows": 512,
+    "exact": 76,
+    "retry": 0,
+    "expected_prefix": 256,
+    "row_witness": 512,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 256,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 256,
+        "exact": 76,
+        "expected_prefix": 256
+      }
+    ],
+    "queued": 0,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 256,
+    "ordinal_exchange": 128,
+    "control_status": [
+      {
+        "status": "bound_negator_fallback",
+        "rows": 384
+      },
+      {
+        "status": "opener_mismatch",
+        "rows": 128
+      }
+    ]
+  },
+  {
+    "arm": "wrong-address",
+    "stratum": "historical_anchor",
+    "rows": 128,
+    "exact": 48,
+    "retry": 0,
+    "expected_prefix": 64,
+    "row_witness": 128,
+    "orders": [
+      {
+        "order": "home_first",
+        "rows": 64,
+        "exact": 0,
+        "expected_prefix": 0
+      },
+      {
+        "order": "job_first",
+        "rows": 64,
+        "exact": 48,
+        "expected_prefix": 64
+      }
+    ],
+    "queued": 64,
+    "physically_released": 0,
+    "finish_consumed": 0,
+    "deferred_eos": 0,
+    "correct_deferred_eos": 0,
+    "parsed_copy": 128,
+    "parsed_finish": 96,
+    "ordinal_exchange": 96,
+    "control_status": [
+      {
+        "status": "bound_copy_negator_stop",
+        "rows": 32
+      },
+      {
+        "status": "bound_negator_fallback",
+        "rows": 32
+      },
+      {
+        "status": "opener_mismatch",
+        "rows": 64
+      }
+    ]
+  }
+]

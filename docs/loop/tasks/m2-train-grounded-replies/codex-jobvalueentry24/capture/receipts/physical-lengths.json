@@ -1,0 +1,139 @@
+{
+  "rows": 64,
+  "first_prompt_tokens": {
+    "minimum": 13,
+    "maximum": 13,
+    "distinct": [
+      13
+    ]
+  },
+  "first_reply_tokens_through_eos": {
+    "minimum": 13,
+    "maximum": 13,
+    "distinct": [
+      13
+    ]
+  },
+  "second_prompt_tokens": {
+    "minimum": 124,
+    "maximum": 145,
+    "distinct": [
+      124,
+      125,
+      126,
+      128,
+      129,
+      130,
+      131,
+      132,
+      133,
+      134,
+      135,
+      136,
+      137,
+      138,
+      139,
+      140,
+      141,
+      142,
+      143,
+      144,
+      145
+    ]
+  },
+  "second_user_tokens": {
+    "minimum": 88,
+    "maximum": 109,
+    "distinct": [
+      88,
+      89,
+      90,
+      92,
+      93,
+      94,
+      95,
+      96,
+      97,
+      98,
+      99,
+      100,
+      101,
+      102,
+      103,
+      104,
+      105,
+      106,
+      107,
+      108,
+      109
+    ]
+  },
+  "job_tokens_through_period": {
+    "minimum": 7,
+    "maximum": 11,
+    "distinct": [
+      7,
+      9,
+      11
+    ]
+  },
+  "home_tokens_through_period": {
+    "minimum": 4,
+    "maximum": 7,
+    "distinct": [
+      4,
+      5,
+      6,
+      7
+    ]
+  },
+  "reference_tokens_through_eos": {
+    "minimum": 18,
+    "maximum": 38,
+    "distinct": [
+      18,
+      19,
+      20,
+      22,
+      23,
+      24,
+      28,
+      29,
+      30,
+      34,
+      35,
+      38
+    ]
+  },
+  "physical_discriminator": {
+    "attempted": 64,
+    "reached": 64,
+    "distinct_color_codes": 8,
+    "length_combinations": [
+      [
+        7,
+        4
+      ],
+      [
+        7,
+        5
+      ],
+      [
+        7,
+        6
+      ],
+      [
+        9,
+        6
+      ],
+      [
+        9,
+        7
+      ],
+      [
+        11,
+        6
+      ]
+    ]
+  }
+}

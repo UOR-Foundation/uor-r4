@@ -1,0 +1,497 @@
+[
+  {
+    "id": "006a4d453df188d4efa0685dc2c25c5cf30514a2d01956c410b21b0cb506ac4b",
+    "order": [
+      "home",
+      "job"
+    ],
+    "owed": true,
+    "start_output": 30,
+    "current_home": " quiet orchard cottage",
+    "previous_job": " quiet metalworks",
+    "home_source": 78,
+    "job_source": 11,
+    "equal_first": true,
+    "first_token": 1634,
+    "first_piece": " quiet",
+    "first_value_difference": 1,
+    "baseline": {
+      "visible": null,
+      "physical": null,
+      "entered": true,
+      "copied": true,
+      "source_run": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "incoming": [
+        null,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "lookup": [
+        null,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "output_period": 37,
+      "source_period": 85,
+      "release_index": 38,
+      "next_index": 38,
+      "next_token": "<EOS>",
+      "terminal": "eos",
+      "eos_release": {
+        "index": 38,
+        "status": "installed",
+        "overlay_won": true,
+        "actual_token": 1,
+        "actual_source": null
+      },
+      "raw_proposal": null
+    },
+    "auth": {
+      "visible": null,
+      "physical": null,
+      "entered": true,
+      "copied": true,
+      "source_run": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "incoming": [
+        null,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "lookup": [
+        null,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "output_period": 37,
+      "source_period": 85,
+      "release_index": 38,
+      "next_index": 38,
+      "next_token": "<EOS>",
+      "terminal": "eos",
+      "eos_release": {
+        "index": 38,
+        "status": "installed",
+        "overlay_won": true,
+        "actual_token": 1,
+        "actual_source": null
+      },
+      "raw_proposal": {
+        "applied": false,
+        "downstream_cursor": 78,
+        "expected_source": 78,
+        "expected_token": 1634,
+        "final": {
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": 78,
+          "token": 1634
+        },
+        "in_index": 29,
+        "in_source": null,
+        "incoming_cursor": null,
+        "index": 30,
+        "job_source": 11,
+        "job_token": 1634,
+        "live_index": 28,
+        "live_source": 23,
+        "lookup_cursor": null,
+        "mode": "auth",
+        "native": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 1634
+        },
+        "old_active_cursor": null,
+        "proposed_source": 78,
+        "proposed_token": 1634,
+        "same_token": true,
+        "status": "native_ready"
+      }
+    },
+    "wrong": {
+      "visible": null,
+      "physical": null,
+      "entered": true,
+      "copied": true,
+      "source_run": [
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84,
+        85
+      ],
+      "incoming": [
+        null,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "lookup": [
+        null,
+        78,
+        79,
+        80,
+        81,
+        82,
+        83,
+        84
+      ],
+      "output_period": 37,
+      "source_period": 85,
+      "release_index": 38,
+      "next_index": 38,
+      "next_token": "<EOS>",
+      "terminal": "eos",
+      "eos_release": {
+        "index": 38,
+        "status": "installed",
+        "overlay_won": true,
+        "actual_token": 1,
+        "actual_source": null
+      },
+      "raw_proposal": {
+        "applied": false,
+        "downstream_cursor": 78,
+        "expected_source": 78,
+        "expected_token": 1634,
+        "final": {
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": 78,
+          "token": 1634
+        },
+        "in_index": 29,
+        "in_source": null,
+        "incoming_cursor": null,
+        "index": 30,
+        "job_source": 11,
+        "job_token": 1634,
+        "live_index": 28,
+        "live_source": 23,
+        "lookup_cursor": null,
+        "mode": "wrong",
+        "native": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 1634
+        },
+        "old_active_cursor": null,
+        "proposed_source": 11,
+        "proposed_token": 1634,
+        "same_token": true,
+        "status": "wrong_address"
+      }
+    }
+  },
+  {
+    "id": "086b0ce56e91a0a852300b603bd5bee7a1645faf9b44460864e64b0bc390dcc3",
+    "order": [
+      "job",
+      "home"
+    ],
+    "owed": false,
+    "start_output": 20,
+    "current_home": " stone garden flat",
+    "previous_job": " stone cider press",
+    "home_source": 79,
+    "job_source": 11,
+    "equal_first": true,
+    "first_token": 1881,
+    "first_piece": " stone",
+    "first_value_difference": 1,
+    "baseline": {
+      "visible": {
+        "index": 25,
+        "expected": "<EOS>",
+        "actual": " You",
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 20,
+        "expected": " stone",
+        "actual": " stone",
+        "expected_source": 79,
+        "actual_source": null
+      },
+      "entered": false,
+      "copied": false,
+      "source_run": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "incoming": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lookup": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output_period": 24,
+      "source_period": null,
+      "release_index": null,
+      "next_index": 25,
+      "next_token": " You",
+      "terminal": "cap",
+      "eos_release": null,
+      "raw_proposal": null
+    },
+    "auth": {
+      "visible": null,
+      "physical": null,
+      "entered": true,
+      "copied": true,
+      "source_run": [
+        79,
+        80,
+        81,
+        82,
+        83
+      ],
+      "incoming": [
+        null,
+        79,
+        80,
+        81,
+        82
+      ],
+      "lookup": [
+        null,
+        79,
+        80,
+        81,
+        82
+      ],
+      "output_period": 24,
+      "source_period": 83,
+      "release_index": 25,
+      "next_index": 25,
+      "next_token": "<EOS>",
+      "terminal": "eos",
+      "eos_release": {
+        "index": 25,
+        "status": "installed",
+        "overlay_won": true,
+        "actual_token": 1,
+        "actual_source": null
+      },
+      "raw_proposal": {
+        "applied": true,
+        "downstream_cursor": 79,
+        "expected_source": 79,
+        "expected_token": 1881,
+        "final": {
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": 79,
+          "token": 1881
+        },
+        "in_index": 19,
+        "in_source": null,
+        "incoming_cursor": null,
+        "index": 20,
+        "job_source": 11,
+        "job_token": 1881,
+        "live_index": 18,
+        "live_source": 24,
+        "lookup_cursor": null,
+        "mode": "auth",
+        "native": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 1881
+        },
+        "old_active_cursor": null,
+        "proposed_source": 79,
+        "proposed_token": 1881,
+        "same_token": true,
+        "status": "authenticated"
+      }
+    },
+    "wrong": {
+      "visible": {
+        "index": 25,
+        "expected": "<EOS>",
+        "actual": " You",
+        "expected_source": null,
+        "actual_source": null
+      },
+      "physical": {
+        "index": 20,
+        "expected": " stone",
+        "actual": " stone",
+        "expected_source": 79,
+        "actual_source": null
+      },
+      "entered": false,
+      "copied": false,
+      "source_run": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "incoming": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "lookup": [
+        null,
+        null,
+        null,
+        null,
+        null
+      ],
+      "output_period": 24,
+      "source_period": null,
+      "release_index": null,
+      "next_index": 25,
+      "next_token": " You",
+      "terminal": "cap",
+      "eos_release": null,
+      "raw_proposal": {
+        "applied": false,
+        "downstream_cursor": null,
+        "expected_source": 79,
+        "expected_token": 1881,
+        "final": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 1881
+        },
+        "in_index": 19,
+        "in_source": null,
+        "incoming_cursor": null,
+        "index": 20,
+        "job_source": 11,
+        "job_token": 1881,
+        "live_index": 18,
+        "live_source": 24,
+        "lookup_cursor": null,
+        "mode": "wrong",
+        "native": {
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "form": null,
+          "source": null,
+          "token": 1881
+        },
+        "old_active_cursor": null,
+        "proposed_source": 11,
+        "proposed_token": 1881,
+        "same_token": true,
+        "status": "wrong_address"
+      }
+    }
+  }
+]

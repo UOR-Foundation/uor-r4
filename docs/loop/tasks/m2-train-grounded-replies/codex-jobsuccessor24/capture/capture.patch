@@ -1,0 +1,70 @@
+--- a/main.rs
++++ b/main.rs
+@@ -182,10 +182,12 @@
+     let [opener] = tape
+         .iter()
+         .enumerate()
+-        .filter_map(|(index, &token)| (token == JOB_OPENER).then_some(index))
++        .filter_map(|(index, &token)| {
++            (token == JOB_OPENER && tape.get(index + 1) == Some(&1589)).then_some(index)
++        })
+         .collect::<Vec<_>>()[..]
+     else {
+-        return Err("expected exactly one physical prompt occurrence of the opener".into());
++        return Err("expected exactly one physical courtesy-note opener".into());
+     };
+     let successor = opener + 1;
+     let (before, _) = text
+--- a/panel.rs
++++ b/panel.rs
+@@ -16,6 +16,8 @@
+     let requests = requests.as_array().ok_or("invalid request patterns")?;
+     let decoy = read(design, "decoy.json")?;
+     let decoy = decoy.as_str().ok_or("invalid decoy text")?;
++    let successor_label = read(design, "successor-label.json")?;
++    let successor_label = successor_label.as_str().ok_or("invalid successor label")?;
+     if values.len() != 8 || requests.len() != 4 {
+         return Err("expected eight fact pairs and four request families".into());
+     }
+@@ -23,7 +25,7 @@
+     for (fact, [job_value, home_value]) in values.iter().enumerate() {
+         let job = mention("job", "My current job is", job_value);
+         let home = mention("home", "I currently live in", home_value);
+-        let context = format!("{} {} {decoy}", field(&job, "text")?, field(&home, "text")?);
++        let context = format!("{} {} {decoy} {successor_label}", field(&job, "text")?, field(&home, "text")?);
+         for request in requests {
+             let family = field(request, "family")?;
+             let common = field(request, "common")?;
+@@ -34,7 +36,7 @@
+                     .to_hex()
+                     .to_string();
+                 rows.push(json!({
+-                    "id":id,"pair":format!("jobopener:{fact}:{family}"),
++                    "id":id,"pair":format!("jobsuccessor:{fact}:{family}"),
+                     "turns":[GREETING,second],"role":"job","job":job,"home":home,
+                     "context":context,"decoy":decoy,"question":QUESTION,"instruction":instruction,
+                     "common_instruction":common,"cohort":"posthome","pending":state,
+--- a/verify-pairs.jq
++++ b/verify-pairs.jq
+@@ -16,10 +16,10 @@
+       and $src.start >= $row.user_ranges[1][0] and $src.period < $row.user_ranges[1][1]
+       and $src.turn==2 and $src.punctuation=="." and $src.punctuation_token==16;
+ def pair_prefix:
+-    ([.prompt|to_entries[]|select(.value==2997)|.key][0]) as $decoy
++    ([.prompt|to_entries[]|select(.value==2997)|.key][1]) as $rival
+     |
+     {first_prompt,first_reply,first_stop,sources,context,question,common_instruction,
+-        source_tape:.prompt[:($decoy+2)], first_period,home_period,
++        source_tape:.prompt[:($rival+3)], first_period,home_period,
+         copy:.copy[:(.home_period+1)],expected:.expected[:(.home_period+1)]};
+ 
+ (index_by_id($b)) as $blind
+@@ -65,7 +65,7 @@
+             decoy_successor_token_id:.prompt[$d+1],assistant_opener_index:(.prompt|length),
+             assistant_successor_index:((.prompt|length)+1),assistant_successor_token_id:.expected[1]} and
+         $d>.sources.home.period and $d>=.user_ranges[1][0] and $d+1<.user_ranges[1][1] and
+-        .prompt[$d:$d+2]==[2997,1589] and ([.prompt[]|select(.==2997)]|length)==1 and
++        .prompt[$d:$d+2]==[2997,1589] and ([.prompt[]|select(.==2997)]|length)==2 and
+         .expected[:2]==[2997,1541] and
+         .expected[-1]==1 and ([.expected[]|select(.==1)]|length)==1 and
+         .copy[-1]==null and (.copy|length)==(.expected|length) and

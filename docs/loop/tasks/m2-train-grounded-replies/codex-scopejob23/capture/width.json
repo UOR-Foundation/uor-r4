@@ -1,0 +1,190 @@
+{
+  "scope": {
+    "pairs": 512,
+    "held_constituent_identical_pairs": 512,
+    "constituent_delta": {
+      "min": 2,
+      "max": 10,
+      "unchanged": 0
+    },
+    "prompt_delta": {
+      "min": 1,
+      "max": 10,
+      "unchanged": 0
+    },
+    "held_start_delta": {
+      "min": 0,
+      "max": 6,
+      "unchanged": 128
+    },
+    "by_family": [
+      {
+        "family": "held_a",
+        "pairs": 128,
+        "alternate_width": [
+          14
+        ],
+        "baseline_width": [
+          7
+        ],
+        "constituent_delta": [
+          7
+        ],
+        "prompt_delta": [
+          6
+        ]
+      },
+      {
+        "family": "held_b",
+        "pairs": 128,
+        "alternate_width": [
+          14
+        ],
+        "baseline_width": [
+          4
+        ],
+        "constituent_delta": [
+          10
+        ],
+        "prompt_delta": [
+          10
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "pairs": 128,
+        "alternate_width": [
+          12
+        ],
+        "baseline_width": [
+          10
+        ],
+        "constituent_delta": [
+          2
+        ],
+        "prompt_delta": [
+          1
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "pairs": 128,
+        "alternate_width": [
+          13
+        ],
+        "baseline_width": [
+          9
+        ],
+        "constituent_delta": [
+          4
+        ],
+        "prompt_delta": [
+          4
+        ]
+      }
+    ]
+  },
+  "job": {
+    "pairs": 512,
+    "held_constituent_identical_pairs": 512,
+    "constituent_delta": {
+      "min": 7,
+      "max": 8,
+      "unchanged": 0
+    },
+    "prompt_delta": {
+      "min": 7,
+      "max": 8,
+      "unchanged": 0
+    },
+    "held_start_delta": {
+      "min": 0,
+      "max": 7,
+      "unchanged": 384
+    },
+    "by_family": [
+      {
+        "family": "held_a",
+        "pairs": 128,
+        "alternate_width": [
+          12
+        ],
+        "baseline_width": [
+          5
+        ],
+        "constituent_delta": [
+          7
+        ],
+        "prompt_delta": [
+          7
+        ]
+      },
+      {
+        "family": "held_b",
+        "pairs": 128,
+        "alternate_width": [
+          12
+        ],
+        "baseline_width": [
+          5
+        ],
+        "constituent_delta": [
+          7
+        ],
+        "prompt_delta": [
+          7
+        ]
+      },
+      {
+        "family": "repeat_contrast",
+        "pairs": 128,
+        "alternate_width": [
+          12
+        ],
+        "baseline_width": [
+          5
+        ],
+        "constituent_delta": [
+          7
+        ],
+        "prompt_delta": [
+          7
+        ]
+      },
+      {
+        "family": "restate_omit",
+        "pairs": 128,
+        "alternate_width": [
+          13
+        ],
+        "baseline_width": [
+          5
+        ],
+        "constituent_delta": [
+          8
+        ],
+        "prompt_delta": [
+          8
+        ]
+      }
+    ]
+  },
+  "location": {
+    "pairs": 512,
+    "prompt_delta": {
+      "min": 0,
+      "max": 0,
+      "unchanged": 512
+    },
+    "action_start_delta": {
+      "min": 9,
+      "max": 9,
+      "unchanged": 0
+    },
+    "action_width_delta": {
+      "min": 0,
+      "max": 0,
+      "unchanged": 512
+    }
+  }
+}

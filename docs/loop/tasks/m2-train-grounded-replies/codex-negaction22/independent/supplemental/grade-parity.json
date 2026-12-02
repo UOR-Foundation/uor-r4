@@ -1,0 +1,6 @@
+{
+  "rows": 512,
+  "arms": 7,
+  "rows_across_arms": 3584,
+  "passes": 3584
+}

@@ -37,6 +37,10 @@ pub mod e_means;
 pub mod equal_count;
 #[cfg(feature = "cuda")]
 pub mod equal_count_device;
+#[cfg(feature = "cuda")]
+pub mod reader_read_device;
+#[cfg(feature = "cuda")]
+pub mod reader_train_device;
 pub mod kn_ceiling;
 pub mod kn_filter;
 #[cfg(all(test, feature = "cuda"))]
@@ -81,7 +85,6 @@ pub mod reader_train_device;
 pub mod rows_source;
 pub mod rowsk_source;
 pub mod rowskb_source;
-pub mod s3_state_rows;
 pub mod snapshot;
 pub mod stage_t;
 #[cfg(all(test, feature = "cuda"))]

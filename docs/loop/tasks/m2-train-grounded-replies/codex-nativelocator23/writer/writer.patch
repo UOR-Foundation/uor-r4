@@ -1,0 +1,641 @@
+diff --git a/crates/uor-r4-discrete/src/instruction_clause_locator.rs b/crates/uor-r4-discrete/src/instruction_clause_locator.rs
+index fef7bc4a3..75becc33a 100644
+--- a/crates/uor-r4-discrete/src/instruction_clause_locator.rs
++++ b/crates/uor-r4-discrete/src/instruction_clause_locator.rs
+@@ -12,6 +12,18 @@ pub(super) struct Clause {
+     status: &'static str,
+ }
+ 
++type Pieces = Vec<(usize, &'static [u8])>;
++type Content<'a> = Option<(usize, &'a [u32])>;
++
++pub(super) struct PendingSentence {
++    pub(super) span: [usize; 2],
++    pub(super) clause: Clause,
++}
++
++fn sentence_end(byte: &u8) -> bool {
++    matches!(byte, b'.' | b'!' | b'?')
++}
++
+ fn trim(bytes: &[u8]) -> Option<Range<usize>> {
+     let start = bytes.iter().position(|byte| !byte.is_ascii_whitespace())?;
+     let end = bytes.iter().rposition(|byte| !byte.is_ascii_whitespace())? + 1;
+@@ -19,7 +31,6 @@ fn trim(bytes: &[u8]) -> Option<Range<usize>> {
+ }
+ 
+ fn clause_bytes(bytes: &[u8]) -> Result<Range<usize>, &'static str> {
+-    let sentence_end = |byte: &u8| matches!(byte, b'.' | b'!' | b'?');
+     let end = trim(bytes)
+         .filter(|range| bytes[range.end - 1] == b'?')
+         .ok_or("terminal_question_absent")?
+@@ -68,33 +79,54 @@ impl Clause {
+         })
+     }
+ 
+-    pub(super) fn addressed_pending(content: Option<(usize, &[u32])>, span: [usize; 2]) -> Self {
++    pub(super) fn addressed_pending(content: Content<'_>, span: [usize; 2]) -> Self {
+         let origin = content.map_or(0, |(start, _)| start);
+         Self::locate_with(content, |bytes, pieces| {
+             let invalid = "invalid_pending_clause_span";
+             let first = span[0].checked_sub(origin).ok_or(invalid)?;
+             let end = span[1].checked_sub(origin).ok_or(invalid)?;
+-            let &(first_base, first_piece) = pieces.get(first).ok_or(invalid)?;
+-            let &(end_base, delimiter) = pieces.get(end).ok_or(invalid)?;
+-            if first >= end || delimiter != b"." {
+-                return Err(invalid);
++            pending_range(bytes, pieces, first, end, || Ok(clause_bytes(bytes)?.start))
++        })
++    }
++
++    // Enumerate complete, source-addressable period sentences before the terminal instruction.
++    // A rejected source endpoint is retained as evidence and cannot enter the binder.
++    pub(super) fn pending_sentences(
++        content: Content<'_>,
++    ) -> Result<Vec<PendingSentence>, &'static str> {
++        let (origin, tokens) = content.ok_or("role_fence_absent")?;
++        let (bytes, pieces) = tape_pieces(tokens)?;
++        let before = clause_bytes(&bytes)?.start;
++        let mut candidates = Vec::new();
++        let mut previous = 0;
++        for (end, &(period, delimiter)) in pieces
++            .iter()
++            .enumerate()
++            .take_while(|(_, (base, _))| *base < before)
++        {
++            if delimiter != b"." {
++                continue;
+             }
+-            let &(last_base, last_piece) = pieces.get(end - 1).ok_or(invalid)?;
+-            let start_byte = first_base + trim(first_piece).ok_or(invalid)?.start;
+-            let end_byte = last_base + trim(last_piece).ok_or(invalid)?.end;
+-            let sentence_end = |byte: &u8| matches!(byte, b'.' | b'!' | b'?');
+-            let preceding = bytes[..start_byte]
++            let sentence = &bytes[previous..period];
++            let start = sentence
+                 .iter()
+                 .rposition(sentence_end)
+-                .map_or(0, |index| index + 1);
+-            if end_base >= clause_bytes(bytes)?.start
+-                || trim(&bytes[preceding..start_byte]).is_some()
+-                || bytes[start_byte..end_byte].iter().any(sentence_end)
+-            {
+-                return Err(invalid);
++                .map_or(previous, |index| previous + index + 1);
++            previous = period + 1;
++            let Some(visible) = trim(&bytes[start..period]) else {
++                continue;
++            };
++            let start = start + visible.start;
++            let first = pieces[..end].partition_point(|(base, piece)| base + piece.len() <= start);
++            let span = [origin + first, origin + end];
++            let mut clause = Self::unselected(content, "invalid_pending_clause_span");
++            match pending_range(&bytes, &pieces, first, end, || Ok(before)) {
++                Ok(range) => clause.set_range(&pieces[first..end], range, span[0]),
++                Err(status) => clause.status = status,
+             }
+-            Ok(start_byte..end_byte)
+-        })
++            candidates.push(PendingSentence { span, clause });
++        }
++        Ok(candidates)
+     }
+ 
+     pub(super) fn selects_span(&self, [start, end]: [usize; 2]) -> bool {
+@@ -107,50 +139,95 @@ impl Clause {
+                 == Some(end)
+     }
+ 
++    pub(super) fn status(&self) -> &'static str {
++        self.status
++    }
++
+     fn locate_with(
+         content: Option<(usize, &[u32])>,
+         locate: impl FnOnce(&[u8], &[(usize, &[u8])]) -> Result<Range<usize>, &'static str>,
+     ) -> Self {
+-        let mut clause = Self {
+-            current_user_start: content.map(|(start, _)| start),
+-            current_user_end: content.map(|(start, tokens)| start + tokens.len()),
+-            byte_start: None,
+-            byte_end: None,
+-            token_offsets: Vec::new(),
+-            status: "role_fence_absent",
+-        };
++        let mut clause = Self::unselected(content, "role_fence_absent");
+         let Some((start, tokens)) = content else {
+             return clause;
+         };
+-        let mut bytes = Vec::new();
+-        let mut pieces = Vec::with_capacity(tokens.len());
+-        for &token in tokens {
+-            let Some(piece) = piece(token) else {
+-                clause.status = "unknown_token_piece";
+-                return clause;
+-            };
+-            pieces.push((bytes.len(), piece));
+-            bytes.extend_from_slice(piece);
+-        }
+-        let range = match locate(&bytes, &pieces) {
+-            Ok(range) => range,
++        let (bytes, pieces) = match tape_pieces(tokens) {
++            Ok(tape) => tape,
+             Err(status) => {
+                 clause.status = status;
+                 return clause;
+             }
+         };
+-        clause.byte_start = Some(range.start);
+-        clause.byte_end = Some(range.end);
+-        clause.token_offsets = eligible_offsets(&pieces, range, start);
+-        clause.status = if clause.token_offsets.is_empty() {
++        match locate(&bytes, &pieces) {
++            Ok(range) => clause.set_range(&pieces, range, start),
++            Err(status) => clause.status = status,
++        }
++        clause
++    }
++
++    pub(super) fn unselected(content: Content<'_>, status: &'static str) -> Self {
++        Self {
++            current_user_start: content.map(|(start, _)| start),
++            current_user_end: content.map(|(start, tokens)| start + tokens.len()),
++            byte_start: None,
++            byte_end: None,
++            token_offsets: Vec::new(),
++            status,
++        }
++    }
++
++    fn set_range(&mut self, pieces: &[(usize, &[u8])], range: Range<usize>, start: usize) {
++        self.byte_start = Some(range.start);
++        self.byte_end = Some(range.end);
++        self.token_offsets = eligible_offsets(pieces, range, start);
++        self.status = if self.token_offsets.is_empty() {
+             "no_eligible_tokens"
+         } else {
+             "selected"
+         };
+-        clause
+     }
+ }
+ 
++fn tape_pieces(tokens: &[u32]) -> Result<(Vec<u8>, Pieces), &'static str> {
++    let mut bytes = Vec::new();
++    let mut pieces = Vec::with_capacity(tokens.len());
++    for &token in tokens {
++        let piece = piece(token).ok_or("unknown_token_piece")?;
++        pieces.push((bytes.len(), piece));
++        bytes.extend_from_slice(piece);
++    }
++    Ok((bytes, pieces))
++}
++
++fn pending_range(
++    bytes: &[u8],
++    pieces: &[(usize, &[u8])],
++    first: usize,
++    end: usize,
++    before: impl FnOnce() -> Result<usize, &'static str>,
++) -> Result<Range<usize>, &'static str> {
++    let invalid = "invalid_pending_clause_span";
++    let &(first_base, first_piece) = pieces.get(first).ok_or(invalid)?;
++    let &(period, delimiter) = pieces.get(end).ok_or(invalid)?;
++    if first >= end || delimiter != b"." {
++        return Err(invalid);
++    }
++    let &(last_base, last_piece) = pieces.get(end - 1).ok_or(invalid)?;
++    let start = first_base + trim(first_piece).ok_or(invalid)?.start;
++    let stop = last_base + trim(last_piece).ok_or(invalid)?.end;
++    let preceding = bytes[..start]
++        .iter()
++        .rposition(sentence_end)
++        .map_or(0, |index| index + 1);
++    if period >= before()?
++        || trim(&bytes[preceding..start]).is_some()
++        || bytes[start..stop].iter().any(sentence_end)
++    {
++        return Err(invalid);
++    }
++    Ok(start..stop)
++}
++
+ pub(super) fn piece(token: u32) -> Option<&'static [u8]> {
+     TOKEN_PIECES
+         .get(token as usize)
+diff --git a/crates/uor-r4-discrete/src/instruction_pending_reader.rs b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+index d80ecb1cf..fdd7f0ad3 100644
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -13,20 +13,27 @@ pub(in crate::conjunction) enum ReaderMode {
+     JobReference,
+     ScopeAndJobReference,
+     ScopeAndJobReferenceAt([usize; 2]),
++    Content,
+ }
+ 
+ impl ReaderMode {
+     fn has_scope(self) -> bool {
+         matches!(
+             self,
+-            Self::Scope | Self::ScopeAndJobReference | Self::ScopeAndJobReferenceAt(_)
++            Self::Scope
++                | Self::ScopeAndJobReference
++                | Self::ScopeAndJobReferenceAt(_)
++                | Self::Content
+         )
+     }
+ 
+     fn has_job_reference(self) -> bool {
+         matches!(
+             self,
+-            Self::JobReference | Self::ScopeAndJobReference | Self::ScopeAndJobReferenceAt(_)
++            Self::JobReference
++                | Self::ScopeAndJobReference
++                | Self::ScopeAndJobReferenceAt(_)
++                | Self::Content
+         )
+     }
+ }
+@@ -46,6 +53,24 @@ pub(in crate::conjunction) struct ReaderInference {
+     scope_evidence: Option<ScopeEvidence>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     job_reference_evidence: Option<JobReferenceEvidence>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    locator: Option<LocatorReceipt>,
++}
++
++#[derive(Serialize)]
++struct LocatorReceipt {
++    status: &'static str,
++    conflict: bool,
++    selected_span: Option<[usize; 2]>,
++    candidates: Vec<CandidateReceipt>,
++}
++
++#[derive(Serialize)]
++struct CandidateReceipt {
++    span: [usize; 2],
++    status: &'static str,
++    bit: Option<bool>,
++    admission: &'static str,
+ }
+ 
+ #[derive(Serialize)]
+@@ -87,12 +112,21 @@ impl ReaderInference {
+     ) -> Self {
+         let content = current_content(prompt, bos, eos);
+         let clause = match mode {
++            ReaderMode::Content => return Self::locate_content(content),
+             ReaderMode::ScopeAndJobReferenceAt(span) => {
+                 locator::Clause::addressed_pending(content, span)
+             }
+             _ => locator::Clause::before_terminal(content),
+         };
+-        let mut reader = Self {
++        let mut reader = Self::unbound(mode, clause);
++        if let Some(tape) = content.and_then(|(start, ids)| Tape::read(start, ids)) {
++            reader.bind_clause(&tape);
++        }
++        reader
++    }
++
++    fn unbound(mode: ReaderMode, clause: locator::Clause) -> Self {
++        Self {
+             bit: None,
+             status: "clause_unavailable",
+             clause,
+@@ -107,24 +141,105 @@ impl ReaderInference {
+                 status: "command_unavailable",
+                 role: None,
+             }),
++            locator: None,
++        }
++    }
++
++    fn locate_content(content: Option<(usize, &[u32])>) -> Self {
++        let mut receipt = LocatorReceipt {
++            status: "clause_unavailable",
++            conflict: false,
++            selected_span: None,
++            candidates: Vec::new(),
+         };
+-        let Some(tape) = content.and_then(|(start, ids)| Tape::read(start, ids)) else {
+-            return reader;
++        let mut selected = None;
++        if let (Ok(sentences), Some(tape)) = (
++            locator::Clause::pending_sentences(content),
++            content.and_then(|(start, ids)| Tape::read(start, ids)),
++        ) {
++            let mut admitted = 0;
++            let mut bits = [false; 2];
++            let mut unresolved = false;
++            let mut address_unavailable = false;
++            for locator::PendingSentence { span, clause } in sentences {
++                let mut candidate = Self::unbound(ReaderMode::Content, clause);
++                let admission = if !candidate.clause.selects_span(span) {
++                    address_unavailable = true;
++                    candidate.status = candidate.clause.status();
++                    "address_unavailable"
++                } else {
++                    candidate.bind_clause(&tape);
++                    if let Some(bit) = candidate.bit {
++                        admitted += 1;
++                        bits[usize::from(bit)] = true;
++                        "admitted"
++                    } else if candidate.verb.is_some()
++                        || matches!(
++                            candidate.status,
++                            "ambiguous_action_or_object"
++                                | "job_referent_unbound"
++                                | "source_evidence_unavailable"
++                                | "unsupported_scope_or_count"
++                        )
++                    {
++                        unresolved = true;
++                        "unresolved_command"
++                    } else {
++                        "no_command"
++                    }
++                };
++                receipt.candidates.push(CandidateReceipt {
++                    span,
++                    status: candidate.status,
++                    bit: candidate.bit,
++                    admission,
++                });
++                if admitted == 1 && candidate.bit.is_some() {
++                    selected = Some((span, candidate));
++                }
++            }
++            receipt.conflict = bits == [true, true];
++            receipt.status = match admitted {
++                0 if unresolved => "unresolved_command",
++                0 if address_unavailable => "clause_unavailable",
++                0 => "no_action",
++                1 => "unique_action",
++                _ if receipt.conflict => "conflicting_actions",
++                _ => "multiple_agreeing_actions",
++            };
++            if admitted != 1 {
++                selected = None;
++            }
++        }
++        let mut reader = if let Some((span, candidate)) = selected {
++            receipt.selected_span = Some(span);
++            candidate
++        } else {
++            let mut reader = Self::unbound(
++                ReaderMode::Content,
++                locator::Clause::unselected(content, receipt.status),
++            );
++            reader.status = receipt.status;
++            reader
+         };
+-        let Some(range) = reader.clause.byte_range() else {
+-            return reader;
++        reader.locator = Some(receipt);
++        reader
++    }
++
++    fn bind_clause(&mut self, tape: &Tape<'_>) {
++        let Some(range) = self.clause.byte_range() else {
++            return;
+         };
+         if range.len() > 240 {
+-            reader.status = "unsupported_scope";
+-            return reader;
++            self.status = "unsupported_scope";
++            return;
+         }
+         let evidence = words(&tape.bytes, range.clone());
+         if evidence.len() > 32 {
+-            reader.status = "unsupported_scope";
+-            return reader;
++            self.status = "unsupported_scope";
++            return;
+         }
+-        reader.bind(&tape, range, &evidence);
+-        reader
++        self.bind(tape, range, &evidence);
+     }
+ 
+     pub(in crate::conjunction) fn consume(&mut self, index: usize) -> Option<bool> {
+@@ -700,6 +815,156 @@ mod tests {
+         }
+     }
+ 
++    #[test]
++    fn content_projects_the_unique_addressed_binding_in_either_order() {
++        let neutral = "I thought about the job sentence";
++        for (command, bit) in [
++            (
++                "After the initial pair, repeat the sentence about where I am employed",
++                true,
++            ),
++            (
++                "After the initial pair, do not repeat the sentence about where I am employed",
++                false,
++            ),
++        ] {
++            for (first, second) in [(command, neutral), (neutral, command)] {
++                let prompt = fenced(
++                    "Repeat the job sentence. What now?",
++                    &format!("{first}. {second}. Repeat the job sentence. What now?"),
++                );
++                let origin = current_content(&prompt, 0, 1).unwrap().0;
++                let first_span = [origin, origin + first.len()];
++                let second_span = [first_span[1] + 2, first_span[1] + 2 + second.len()];
++                let expected = if first == command {
++                    first_span
++                } else {
++                    second_span
++                };
++                let mut addressed = ReaderInference::read(
++                    &prompt,
++                    0,
++                    1,
++                    ReaderMode::ScopeAndJobReferenceAt(expected),
++                );
++                let mut content = ReaderInference::read(&prompt, 0, 1, ReaderMode::Content);
++                assert_eq!(content.consume(41), Some(bit));
++                assert_eq!(content.bit, addressed.consume(41));
++                let receipt = content.locator.take().unwrap();
++                assert_eq!(receipt.status, "unique_action");
++                assert!(!receipt.conflict);
++                assert_eq!(receipt.selected_span, Some(expected));
++                assert_eq!(receipt.candidates.len(), 2);
++                for (candidate, span) in receipt.candidates.iter().zip([first_span, second_span]) {
++                    assert_eq!(candidate.span, span);
++                    assert_eq!(candidate.bit, (span == expected).then_some(bit));
++                    assert_eq!(
++                        candidate.admission,
++                        if span == expected {
++                            "admitted"
++                        } else {
++                            "no_command"
++                        }
++                    );
++                }
++                assert_eq!(
++                    serde_json::to_vec(&content).unwrap(),
++                    serde_json::to_vec(&addressed).unwrap()
++                );
++            }
++        }
++    }
++
++    #[test]
++    fn content_records_competing_actions_and_abstains_without_using_order() {
++        let repeat = "Repeat the job sentence";
++        let omit = "Do not repeat the job sentence";
++        for (first, second, expected_bits, status, conflict) in [
++            (repeat, omit, [true, false], "conflicting_actions", true),
++            (omit, repeat, [false, true], "conflicting_actions", true),
++            (
++                repeat,
++                repeat,
++                [true, true],
++                "multiple_agreeing_actions",
++                false,
++            ),
++        ] {
++            let prompt = fenced("", &format!("{first}. {second}. Finish. What now?"));
++            let mut reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::Content);
++            assert_eq!(reader.status, status);
++            assert_eq!(reader.clause.status(), status);
++            assert!(reader.clause.token_offsets.is_empty());
++            assert_eq!(reader.consume(41), None);
++            let receipt = reader.locator.unwrap();
++            assert_eq!(receipt.status, status);
++            assert_eq!(receipt.conflict, conflict);
++            assert_eq!(receipt.selected_span, None);
++            assert_eq!(receipt.candidates.len(), 2);
++            for (candidate, bit) in receipt.candidates.iter().zip(expected_bits) {
++                let addressed = ReaderInference::read(
++                    &prompt,
++                    0,
++                    1,
++                    ReaderMode::ScopeAndJobReferenceAt(candidate.span),
++                );
++                assert_eq!(candidate.admission, "admitted");
++                assert_eq!(candidate.bit, Some(bit));
++                assert_eq!(candidate.bit, addressed.bit);
++            }
++        }
++    }
++
++    #[test]
++    fn content_distinguishes_unresolved_commands_from_job_mentions() {
++        for (clauses, expected, statuses) in [
++            (
++                "I considered the job sentence",
++                "no_action",
++                vec!["no_command"],
++            ),
++            (
++                "Give my job detail three times",
++                "unresolved_command",
++                vec!["unresolved_command"],
++            ),
++            (
++                "Repeat the home sentence. I considered the job sentence",
++                "unresolved_command",
++                vec!["unresolved_command", "no_command"],
++            ),
++            (
++                "Give my job detail three times. Repeat the job sentence",
++                "unique_action",
++                vec!["unresolved_command", "admitted"],
++            ),
++        ] {
++            let prompt = fenced("", &format!("{clauses}. Finish. What now?"));
++            let reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::Content);
++            let receipt = reader.locator.unwrap();
++            assert_eq!(receipt.status, expected);
++            assert_eq!(
++                receipt
++                    .candidates
++                    .iter()
++                    .map(|candidate| candidate.admission)
++                    .collect::<Vec<_>>(),
++                statuses
++            );
++        }
++        let prompt = fenced("Repeat the job sentence. Finish. What now?", "What now?");
++        for input in [
++            &prompt[..],
++            &prompt[..prompt.len() - ASSISTANT_MARKER.len()],
++        ] {
++            let receipt = ReaderInference::read(input, 0, 1, ReaderMode::Content)
++                .locator
++                .unwrap();
++            assert_eq!(receipt.status, "clause_unavailable");
++            assert!(receipt.candidates.is_empty());
++        }
++    }
++
+     #[test]
+     fn pending_scope_and_job_reference_are_independent_and_compose() {
+         let yes = Some(true);
+diff --git a/crates/uor-r4-discrete/src/role_handoff.rs b/crates/uor-r4-discrete/src/role_handoff.rs
+index a066920b6..53756e7ac 100644
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -39,6 +39,7 @@ pub enum RoleHandoffMode {
+     PendingJobRef,
+     PendingScopeJob,
+     PendingScopeJobAt([usize; 2]),
++    PendingContent,
+ }
+ 
+ impl RoleHandoffMode {
+@@ -51,7 +52,8 @@ impl RoleHandoffMode {
+             | Self::PendingScope
+             | Self::PendingJobRef
+             | Self::PendingScopeJob
+-            | Self::PendingScopeJobAt(_) => SlotMode::SlotBind,
++            | Self::PendingScopeJobAt(_)
++            | Self::PendingContent => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -74,6 +76,7 @@ impl RoleHandoffMode {
+             Self::PendingJobRef => Some(ReaderMode::JobReference),
+             Self::PendingScopeJob => Some(ReaderMode::ScopeAndJobReference),
+             Self::PendingScopeJobAt(span) => Some(ReaderMode::ScopeAndJobReferenceAt(span)),
++            Self::PendingContent => Some(ReaderMode::Content),
+             _ => None,
+         }
+     }
+@@ -98,7 +101,8 @@ impl RoleHandoffMode {
+             | Self::PendingScope
+             | Self::PendingJobRef
+             | Self::PendingScopeJob
+-            | Self::PendingScopeJobAt(_) => FirstRoleMode::Eligible,
++            | Self::PendingScopeJobAt(_)
++            | Self::PendingContent => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+diff --git a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+index 80e6ae7c6..5d8bb4162 100644
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -358,7 +358,7 @@ fn main() -> Result<()> {
+     let args: Vec<_> = env::args().collect();
+     if !(5..=6).contains(&args.len()) {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|pending-content|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
+                 .into(),
+         );
+     }
+@@ -399,6 +399,7 @@ fn main() -> Result<()> {
+         "pending-scope" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScope),
+         "pending-job-ref" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingJobRef),
+         "pending-scope-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob),
++        "pending-content" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingContent),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

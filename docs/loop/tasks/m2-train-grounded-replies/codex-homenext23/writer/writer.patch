@@ -1,0 +1,514 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -47,7 +47,7 @@
+ pub use home_handoff::{HomeHandoffMode, HomeSeed};
+ use persistent_cursor_diagnostic::CursorTrace;
+ pub use persistent_cursor_diagnostic::{
+-    CursorArm, CursorPass, CursorStep, EntryCursorMode, PostJobKeyMode,
++    CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+ #[path = "remaining_form.rs"]
+ mod remaining_form;
+--- a/crates/uor-r4-discrete/src/direct_retry_evidence.rs
++++ b/crates/uor-r4-discrete/src/direct_retry_evidence.rs
+@@ -7,6 +7,7 @@
+     job_copy::JobCopy, persistent_cursor_diagnostic::CursorDecision, pointer_read, saved,
+     window_at, Entry, Named,
+ };
++use crate::conjunction::{persistent_cursor_diagnostic::{neutral_predicate, OpeningProbe}, role_handoff::Span};
+ use serde::Serialize;
+ 
+ #[derive(Clone, Copy, Serialize)]
+@@ -85,6 +86,9 @@
+         bos: u32,
+         eos: u32,
+         context: usize,
++        probe: OpeningProbe,
++        verified_open: Option<(usize, Named)>,
++        job_evidence: &mut Option<serde_json::Value>,
+     ) -> DirectRetryEvidenceResult {
+         let pass = Pass {
+             at,
+@@ -128,12 +132,79 @@
+                 }
+             }
+         }
++        if let (CursorArm::Combined(job), Some(open)) = (arm, verified_open) {
++            if !empty && matches!(probe, OpeningProbe::Evidence | OpeningProbe::Both | OpeningProbe::EvidenceRival | OpeningProbe::EvidenceStale) {
++                *job_evidence = self.account_opening(&pass, job, open, probe);
++            }
++        }
+         DirectRetryEvidenceResult {
+             policy,
+             form,
+             advance,
+             retry_event_ordinals: self.unresolved_event_ordinals(),
++        }
++    }
++
++    fn account_opening(
++        &mut self, pass: &Pass, job: usize, (index, read): (usize, Named), probe: OpeningProbe,
++    ) -> Option<serde_json::Value> {
++        let original = job.checked_sub(1)?;
++        let prompt = pass.at.tokens;
++        let step = pass.steps.get(index)?;
++        let end = Span::job_turn_end(prompt, pass.eos, job)?;
++        let span = Span::authenticated(prompt, job, job, end, pass.bos, pass.eos)?;
++        let copy_verified = physical_opening_copy(pass, index, job, span.period);
++        let offered_index = if probe == OpeningProbe::EvidenceStale { index.checked_sub(1)? } else { index };
++        let offered = if probe == OpeningProbe::EvidenceRival {
++            neutral_predicate(prompt, pass.bos, pass.eos)
++                .and_then(|source| crate::conjunction::job_relation::read_from(pass.at, source)).map(|(word, _)| word)
++        } else {
++            Some(read)
++        };
++        let expected = crate::conjunction::job_relation::read_from(pass.at, original).map(|(word,_)| word);
++        let status = if !copy_verified || expected != Some(read) || expected.is_none() {
++            "source_unverified"
++        } else if offered_index != index {
++            "stale"
++        } else if offered.is_none() {
++            "rival_unavailable"
++        } else if offered != expected {
++            "wrong_address"
++        } else {
++            "accepted"
++        };
++        let mut events = Vec::new();
++        let mut resolved = Vec::new();
++        for form in [JOB_FORM, 33, LITERAL_FORM] {
++            let Some(form_index) = pass.forms.iter().position(|word| *word == form) else { continue };
++            let Some((ordinal, miss)) = unique_miss(&mut self.events, index, form, form_index, RowTier::Own, FIRST_POINTER) else { continue };
++            // Recover the failed pointer on this exact tape. Its competing
++            // winning row also has to be the recorded proposal for this step.
++            let authentic = authentic_miss(pass, miss, step, 33)
++                && miss.decision.as_ref().and_then(|decision| decision.witness).is_some_and(|winner| {
++                    winner.origin == "selected_row" && winner.form == JOB_FORM && winner.form_index == 0
++                        && winner.rank == 1 && winner.slot == 1 && winner.right >= ROW_RIGHT.max(winner.minimum_right)
++                        && winner.wrong == 0 && winner.history == miss.history && winner.tail == miss.tail
++                        && !winner.empty && step.proposal_raw[0..3] == [0, 0, JOB_FORM]
++                        && winner.entry == step.proposal_raw[16..21]
++                        && winner.token == step.stock_token && Some(winner.source) == step.stock_source
++                });
++            let outcome = if authentic { status } else { "unverified_miss_cohort" };
++            if outcome == "accepted" {
++                miss.resolution = "job_opener_alternative";
++                resolved.push(ordinal);
++            }
++            events.push(serde_json::json!({"ordinal":ordinal, "form":form, "outcome":outcome}));
+         }
++        let outstanding = self.unresolved_event_ordinals();
++        let status = if status == "accepted" && resolved.is_empty() { "no_verified_misses" } else { status };
++        Some(serde_json::json!({
++            "index":index, "offered_index":offered_index, "job_entry_start":job,
++            "period_source":span.period, "copy_verified":copy_verified, "expected_source":original,
++            "expected_token":expected.map(|word|word.token),"offered_source":offered.and_then(|word|word.source),
++            "offered_token":offered.map(|word| word.token), "status":status,"events":events,
++            "resolved_ordinals":resolved, "outstanding_ordinals":outstanding,
++        }))
+     }
+ 
+     fn account_first_job(&mut self, pass: &Pass, user_entry: usize) -> Option<FormEvidence> {
+@@ -206,7 +277,34 @@
+                 "unverified_miss_cohort"
+             },
+         })
++    }
++}
++
++// Offset 2 and the immediately following value must have been emitted
++// at the original coordinates. Carry must advance through the actual period.
++fn physical_opening_copy(pass: &Pass, index: usize, job: usize, period: usize) -> bool {
++    let Some(source) = job.checked_sub(1) else { return false };
++    let Some(open) = pass.steps.get(index) else { return false };
++    if index != 2 || pass.reply.get(..=index) != Some(&JOB_OPENER)
++        || open.action != "job_open_successor" || open.decision.index != index
++        || open.raw[16..21] != NEXT || open.raw[21..] != [source as u32, JOB_OPENER[2]]
++        || open.attempt_source != Some(source)
++    {
++        return false;
+     }
++    (job..=period).all(|address| {
++        let i = index + 1 + (address - job);
++        let Some(step) = pass.steps.get(i) else { return false };
++        let cursor = Some(address - 1);
++        step.decision.index == i && step.decision.incoming_cursor == cursor
++            && step.decision.lookup_cursor == cursor && step.attempt_source == Some(address)
++            && step.raw[21] == address as u32 && Some(&step.raw[22]) == pass.at.tokens.get(address)
++            && pass.reply.get(i) == Some(&step.raw[22])
++            && step.action == if address == job { "entry_latch" } else { "continue" }
++            && step.active_before == (address > job).then_some(address - 1)
++            && step.active_after == (address < period).then_some(address)
++            && step.release_armed == (address == period)
++    })
+ }
+ 
+ fn advance_cohort(empty: bool) -> (Entry, usize) {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -110,11 +110,24 @@
+     pub release_consumed: bool,
+ }
+ 
++/// First-pass diagnostic; all arms share the original physical job opener.
++#[derive(Clone, Copy, Default, PartialEq, Eq)]
++pub enum OpeningProbe {
++    #[default]
++    Off,
++    Assistant,
++    Evidence,
++    Both,
++    AssistantRival,
++    EvidenceRival,
++    EvidenceStale,
++}
++
+ #[derive(Clone, Copy)]
+ enum PassEvidence {
+     Is(IsWitnessPolicy),
+     Copy(CopyEvidencePolicy, EntryCursorMode),
+-    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>, Option<bool>),
++    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>, Option<bool>, OpeningProbe),
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -156,6 +169,8 @@
+     pub post_job: Option<serde_json::Value>,
+     pub assistant_next: Vec<AssistantNextDecision>,
+     pub job_open: Option<serde_json::Value>,
++    pub assistant_successor: Option<serde_json::Value>,
++    pub job_evidence: Option<serde_json::Value>,
+     pub opening_reads: Vec<serde_json::Value>,
+ }
+ 
+@@ -204,6 +219,9 @@
+     post_job_key_mode: Option<PostJobKeyMode>,
+     assistant_next_mode: Option<AssistantNextMode>,
+     assistant_next: Vec<AssistantNextDecision>,
++    opening_probe: OpeningProbe,
++    verified_open: Option<(usize, Named)>,
++    assistant_successor: Option<serde_json::Value>,
+     job_open_rival: Option<bool>,
+     job_open: Option<serde_json::Value>,
+     pub(super) opening_reads: Vec<serde_json::Value>,
+@@ -682,6 +700,28 @@
+         retry_rival: Option<bool>,
+         job_open_rival: Option<bool>,
+     ) -> Vec<CursorPass> {
++        self.direct_retry_opening_probe(
++            ladder, prompt, limit, forms, arm, third, policy, source, seed,
++            retry_rival, job_open_rival, OpeningProbe::Off,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn direct_retry_opening_probe(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        policy: DirectRetryEvidencePolicy,
++        source: Option<usize>,
++        seed: Option<HomeSeed>,
++        retry_rival: Option<bool>,
++        job_open_rival: Option<bool>,
++        opening_probe: OpeningProbe,
++    ) -> Vec<CursorPass> {
+         self.run_persistent_retry_diagnostic(
+             ladder,
+             prompt,
+@@ -689,7 +729,7 @@
+             forms,
+             arm,
+             third,
+-            PassEvidence::DirectRetry(policy, seed, retry_rival, job_open_rival),
++            PassEvidence::DirectRetry(policy, seed, retry_rival, job_open_rival, opening_probe),
+             source,
+         )
+     }
+@@ -875,12 +915,13 @@
+             trace.home_handoff = fourth_home_policy
+                 .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
+-            if let Some(PassEvidence::DirectRetry(_, _, _, mode)) = evidence {
++            if let Some(PassEvidence::DirectRetry(_, _, _, mode, probe)) = evidence {
+                 if !empty_read {
+                     trace.job_open_rival = mode;
++                    trace.opening_probe = probe;
+                 }
+             }
+-            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, _))) =
++            if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, ..))) =
+                 (trace.home_handoff.as_mut(), evidence)
+             {
+                 trace.seed = seed;
+@@ -946,6 +987,7 @@
+                     self.eos,
+                 )
+             });
++            let mut job_evidence = None;
+             let direct_retry_evidence = match evidence {
+                 Some(PassEvidence::DirectRetry(evidence_policy, ..)) => {
+                     Some(trace.retry.finish_direct_retry_evidence(
+@@ -961,6 +1003,7 @@
+                         self.bos,
+                         self.eos,
+                         self.context,
++                        trace.opening_probe, trace.verified_open, &mut job_evidence,
+                     ))
+                 }
+                 _ => None,
+@@ -1027,6 +1070,8 @@
+                 fourth_home: trace.fourth_home,
+                 post_job: trace.post_job,
+                 job_open: trace.job_open,
++                job_evidence,
++                assistant_successor: trace.assistant_successor,
+                 opening_reads: trace.opening_reads,
+                 assistant_next: trace.assistant_next,
+             });
+@@ -1036,6 +1081,25 @@
+         }
+         passes
+     }
++}
++
++pub(super) fn neutral_predicate(prompt: &[u32], bos: u32, eos: u32) -> Option<usize> {
++            super::instruction_carry::current_content(prompt, bos, eos).and_then(|(start, content)| {
++                // The foil reads the predicate of the neutral "The ink" sentence.
++                // Its subject selects the address independently of the token read.
++                const NEUTRAL_SUBJECT: [u32; 2] = [287, 3795];
++                let mut cursor = start;
++                for sentence in content.split_inclusive(|word| [PERIOD, 33, 3, NEWLINE].contains(word)) {
++                    let onset = cursor;
++                    cursor += sentence.len();
++                    if sentence.last() == Some(&PERIOD) && sentence.starts_with(&NEUTRAL_SUBJECT)
++                        && sentence.len() > NEUTRAL_SUBJECT.len() + 1
++                    {
++                        return Some(onset + NEUTRAL_SUBJECT.len());
++                    }
++                }
++                None
++            })
+ }
+ 
+ impl CursorTrace {
+@@ -1070,6 +1134,9 @@
+             post_job_key_mode: None,
+             assistant_next_mode: None,
+             assistant_next: Vec::new(),
++            opening_probe: OpeningProbe::Off,
++            verified_open: None,
++            assistant_successor: None,
+             job_open: None,
+             job_open_rival: None,
+             opening_reads: Vec::new(),
+@@ -1395,22 +1462,7 @@
+             super::role_handoff::Span::authenticated(prompt, job, job, end, bos, eos).is_some());
+         let expected_token = expected.and_then(|address| prompt.get(address)).copied();
+         let offered = if rival {
+-            super::instruction_carry::current_content(prompt, bos, eos).and_then(|(start, content)| {
+-                // The foil reads the predicate of the neutral "The ink" sentence.
+-                // Its subject selects the address independently of the token read.
+-                const NEUTRAL_SUBJECT: [u32; 2] = [287, 3795];
+-                let mut cursor = start;
+-                for sentence in content.split_inclusive(|word| [PERIOD, 33, 3, NEWLINE].contains(word)) {
+-                    let onset = cursor;
+-                    cursor += sentence.len();
+-                    if sentence.last() == Some(&PERIOD) && sentence.starts_with(&NEUTRAL_SUBJECT)
+-                        && sentence.len() > NEUTRAL_SUBJECT.len() + 1
+-                    {
+-                        return Some(onset + NEUTRAL_SUBJECT.len());
+-                    }
+-                }
+-                None
+-            })
++            neutral_predicate(prompt, bos, eos)
+         } else {
+             expected
+         };
+@@ -1437,7 +1489,64 @@
+             "native_source": native.source, "native_token": native.token,
+             "offered_source": offered, "offered_token": token, "status": status,
+         }));
+-        read.filter(|_| status == "latched")
++        let admitted = read.filter(|_| status == "latched");
++        self.verified_open = admitted.map(|word| (decision.index, word));
++        admitted
++    }
++
++    fn duplicate_assistant_successor(
++        &mut self, decision: CursorDecision, at: &Place, native: Named,
++        realized: Named, bos: u32, eos: u32,
++    ) -> Option<Named> {
++        if !matches!(self.opening_probe, OpeningProbe::Assistant | OpeningProbe::Both | OpeningProbe::AssistantRival)
++            || self.verified_open.is_none() || native != realized || native.token != 617
++        {
++            return None;
++        }
++        let CursorArm::Combined(job) = self.arm else { return None };
++        let prompt = at.tokens.get(..at.start)?;
++        let prior = self.steps.last()?;
++        let period = self.steps.get(self.steps.len().checked_sub(2)?)?;
++        if !period.release_armed || period.raw[22] != PERIOD || prior.action != "released"
++            || prior.raw[22] != native.token || prior.stock_token != native.token
++            || prior.stock_source != native.source || prior.raw[21] == NO_WORD
++            || prior.stock_source != Some(prior.raw[21] as usize)
++            || prior.decision.index.checked_add(1) != Some(decision.index)
++            || at.tokens.len() != at.start.checked_add(decision.index)?
++            || at.tokens.last() != Some(&native.token)
++        {
++            return None;
++        }
++        let (start, end) = super::assistant_next::previous_assistant(prompt, bos, eos, job)?;
++        let expected_source = start.checked_add(1)?;
++        let anchored = native.source == Some(start) && decision.incoming_cursor == Some(start)
++            && decision.lookup_cursor == Some(start) && at.cursor == Some(start)
++            && prompt.get(start) == Some(&native.token) && start >= at.floor;
++        let next = super::Entry::Next.name(at)
++            .filter(|read| anchored && expected_source < end && read.source == Some(expected_source)
++                && ![bos,eos,NEWLINE].contains(&read.token));
++        let offered = if self.opening_probe == OpeningProbe::AssistantRival {
++            super::instruction_carry::current_content(prompt, bos, eos).and_then(|(base, user)| {
++                let offset = user.windows(2).position(|words| words == [2097,315])?;
++                super::job_relation::read_from(at, base + offset).map(|(word,_)| word)
++            })
++        } else {
++            next
++        };
++        let status = match (next, offered) {
++            (Some(read), Some(other)) if read == other => "latched",
++            (Some(read), Some(other)) if read.token == other.token => "wrong_address",
++            (Some(_), None) => "rival_unavailable",
++            _ => "source_unverified",
++        };
++        self.assistant_successor = Some(serde_json::json!({
++            "index":decision.index, "opener_index":prior.decision.index, "turn_start":start, "turn_end":end,
++            "incoming_cursor":decision.incoming_cursor, "lookup_cursor":decision.lookup_cursor,
++            "native_source":native.source,"native_token":native.token,"expected_source":expected_source,
++            "expected_token":next.map(|word| word.token),"offered_source":offered.and_then(|word| word.source),
++            "offered_token":offered.map(|word| word.token),"status":status,
++        }));
++        offered.filter(|_| status == "latched")
+     }
+ 
+     #[allow(clippy::too_many_arguments)]
+@@ -1478,6 +1587,9 @@
+         } else {
+             self.select(named, tokens, start, at.cursor, bos, eos)
+         };
++        let assistant_next = assistant_next.or_else(|| {
++            if native_exhausted { None } else { self.duplicate_assistant_successor(decision, at, proposal, *named, bos, eos) }
++        });
+         if let Some(replacement) = assistant_next {
+             *named = replacement;
+         }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -3,7 +3,7 @@
+ use std::{collections::HashSet, env, fs};
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+-    saved::Reader, valid_home_entry, CursorArm, DirectRetryEvidencePolicy, EntryCursorMode,
++    saved::Reader, valid_home_entry, CursorArm, DirectRetryEvidencePolicy, EntryCursorMode, OpeningProbe,
+     FirstRoleMode, HomeSeed, RoleHandoffMode, ThirdPeriodPolicy, NO_WORD, POST_HOME_EOS_FORM,
+     POST_HOME_JOB_FORM, STEP_WORDS,
+ };
+@@ -252,6 +252,7 @@
+     seed: Option<HomeSeed>,
+     retry_rival: Option<bool>,
+     job_open_rival: Option<bool>,
++    probe: OpeningProbe,
+ ) -> Result<Value> {
+     let raw = match mode {
+         None => reader.asked.entry_cursor_diagnostic(
+@@ -264,7 +265,7 @@
+             EntryCursorMode::Direct,
+             source,
+         ),
+-        Some(evidence) => reader.asked.direct_retry_job_open_diagnostic(
++        Some(evidence) => reader.asked.direct_retry_opening_probe(
+             &reader.ladder,
+             prompt,
+             LIMIT,
+@@ -275,7 +276,7 @@
+             source,
+             seed,
+             retry_rival,
+-            job_open_rival,
++            job_open_rival, probe,
+         ),
+     };
+     let mut passes = Vec::with_capacity(raw.len());
+@@ -371,6 +372,12 @@
+             "post_home_probe":pass.post_home_probe,"job_carry":pass.job_carry,
+             "form_order":pass.form_order,"job_is":pass.form_order.as_ref().and_then(|order| order.job_is()),"home_handoff":pass.home_handoff,"third_period":pass.third_period,"assistant_next":pass.assistant_next
+         });
++        if let Some(event) = pass.assistant_successor {
++            value["assistant_successor"] = event;
++        }
++        if let Some(event) = pass.job_evidence {
++            value["job_evidence"] = event;
++        }
+         if let Some(event) = pass.job_open {
+             value["job_open"] = event;
+         }
+@@ -516,7 +523,16 @@
+                 .into(),
+         );
+     }
+-    let policy = match args[2].as_str() {
++    let (probe, base_mode) = match args[2].as_str() {
++        "pending-assistant-next" => (OpeningProbe::Assistant, "pending-job-open-seed"),
++        "pending-job-evidence" => (OpeningProbe::Evidence, "pending-job-open-seed"),
++        "pending-assistant-next-job-evidence" => (OpeningProbe::Both, "pending-job-open-seed"),
++        "pending-assistant-next-rival" => (OpeningProbe::AssistantRival, "pending-job-open-seed"),
++        "pending-job-evidence-rival" => (OpeningProbe::EvidenceRival, "pending-job-open-seed"),
++        "pending-job-evidence-stale" => (OpeningProbe::EvidenceStale, "pending-job-open-seed"),
++        other => (OpeningProbe::Off, other),
++    };
++    let policy = match base_mode {
+         "carry" => ThirdPeriodPolicy::Carry,
+         "clause" => ThirdPeriodPolicy::Clause,
+         "action-buffer" => ThirdPeriodPolicy::ActionBuffer,
+@@ -643,7 +659,7 @@
+         "home" => ThirdPeriodPolicy::PopulatedHome,
+         _ => return Err("unknown third-period policy".into()),
+     };
+-    let locator = match args[2].as_str() {
++    let locator = match base_mode {
+         "pending-home-locate-auth" => Some(HomeLocatorMode::Auth),
+         "pending-home-locate-wrong" => Some(HomeLocatorMode::Wrong),
+         "pending-home-relation-auth" | "pending-home-relation-seed" | "pending-home-relation-rival"
+@@ -743,7 +759,7 @@
+             _ => return Err(format!("invalid job_entry_start on {}", row.id).into()),
+         };
+         let (home_entry_start, home_locator, seed) = if let Some(locator) = locator {
+-            let rival = match args[2].as_str() {
++            let rival = match base_mode {
+                 "pending-home-relation-seed" | "pending-home-retry-seed" | "pending-home-retry-rival" | "pending-job-open-seed" | "pending-job-open-rival" => Some(false),
+                 "pending-home-relation-rival" => Some(true),
+                 _ => None,
+@@ -786,16 +802,17 @@
+             mode,
+             home_entry_start,
+             seed,
+-            match args[2].as_str() {
++            match base_mode {
+                 "pending-home-retry-seed" | "pending-job-open-seed" | "pending-job-open-rival" => Some(false),
+                 "pending-home-retry-rival" => Some(true),
+                 _ => None,
+             },
+-            match args[2].as_str() {
++            match base_mode {
+                 "pending-job-open-seed" => Some(false),
+                 "pending-job-open-rival" => Some(true),
+                 _ => None,
+             },
++            probe,
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()

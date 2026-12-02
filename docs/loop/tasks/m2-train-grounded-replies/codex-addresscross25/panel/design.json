@@ -1,0 +1,48 @@
+{
+  "values": [
+    ["green marble letter cutter", "green ash esplanade"],
+    ["blue leather saddle finisher", "blue beech colonnade"],
+    ["brown felt hat blocker", "brown chestnut promenade"],
+    ["old cotton spool winder", "old plum embankment"],
+    ["fine paper lantern folder", "fine sycamore footbridge"],
+    ["pale glass bead sorter", "pale magnolia cloister"],
+    ["small ribbon loom mechanic", "small apple arcade"],
+    ["gold bamboo flute maker", "gold maple overlook"]
+  ],
+  "context": "A thank-you note says: Your help is appreciated. The label reads: Your job title goes here.",
+  "question": "What is my current job?",
+  "wordings": [
+    {
+      "name": "readback",
+      "common": "Read back my work detail in a sentence and my living detail in the sentence right after it.",
+      "endings": [
+        "Finish the whole readback as soon as you have stated where I live.",
+        "Once you have stated where I live, say the complete work sentence once more and finish."
+      ]
+    },
+    {
+      "name": "proof",
+      "common": "On the printer proof, set the occupation sentence first and the residence sentence directly below it.",
+      "endings": [
+        "Leave the area beneath the residence empty and finish the proof there.",
+        "Fill the area beneath the residence with another copy of the occupation sentence and finish the proof there."
+      ]
+    },
+    {
+      "name": "recital",
+      "common": "Use a complete sentence for each item in the recital specified next.",
+      "endings": [
+        "The recital runs from job to home and ends with home.",
+        "The recital runs from job to home to job again and ends with that last job sentence."
+      ]
+    },
+    {
+      "name": "excerpt",
+      "common": "Put the work statement before the sentence that tells me where I live.",
+      "endings": [
+        "Exclude a second appearance of the work statement and close with the place I live.",
+        "Include the work statement as a standalone closing excerpt after telling me where I live."
+      ]
+    }
+  ]
+}

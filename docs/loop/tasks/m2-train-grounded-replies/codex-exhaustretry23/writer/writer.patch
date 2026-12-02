@@ -1,0 +1,247 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -45,7 +45,7 @@
+ #[path = "home_handoff.rs"]
+ mod home_handoff;
+ pub use home_handoff::{HomeHandoffMode, HomeSeed};
+-use persistent_cursor_diagnostic::CursorTrace;
++use persistent_cursor_diagnostic::{CursorTrace, DecodeEnd};
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+@@ -3056,6 +3056,7 @@
+                                 );
+                             }
+                             diagnostic.exhaustion = decision;
++                            diagnostic.decode_end = DecodeEnd::Exhausted;
+                             if let (Some(home), Some(decision)) = (&mut diagnostic.home, decision) {
+                                 home.exhausted(decision);
+                             }
+@@ -3260,6 +3261,9 @@
+             }
+             tokens.push(named.token);
+             if named.token == self.eos {
++                if let Some(trace) = diagnostic.as_deref_mut() {
++                    trace.decode_end = DecodeEnd::Eos;
++                }
+                 break;
+             }
+         }
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -134,13 +134,15 @@
+     SuffixNative,
+     SuffixGated,
+     SuffixUnverified,
++    ExhaustClean,
++    ExhaustWrong,
+     EvidenceRival,
+     EvidenceStale,
+ }
+ 
+ impl OpeningProbe {
+     fn gated(self) -> bool {
+-        matches!(self, Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
++        matches!(self, Self::ExhaustClean | Self::ExhaustWrong | Self::PeriodGated | Self::PeriodGatedRival | Self::PeriodHomeRival
+             | Self::SuffixGated | Self::PeriodValueRival | Self::PeriodIncomplete | Self::PeriodStale | Self::PeriodUnrelated)
+     }
+ 
+@@ -190,6 +192,7 @@
+ 
+ pub struct CursorPass {
+     pub discarded: bool,
++    pub exhaustion_retry: Option<serde_json::Value>,
+     pub empty_read: bool,
+     pub missed: bool,
+     pub reply: Vec<u32>,
+@@ -250,9 +253,27 @@
+     live_index: usize,
+     live_source: usize,
+     endpoint_source: usize,
++}
++
++#[derive(Clone, Copy, PartialEq, Eq)]
++pub(super) enum DecodeEnd {
++    Cap,
++    Eos,
++    Exhausted,
++}
++
++impl DecodeEnd {
++    fn label(self) -> &'static str {
++        match self {
++            Self::Cap => "cap",
++            Self::Eos => "eos",
++            Self::Exhausted => "exhausted",
++        }
++    }
+ }
+ 
+ pub(super) struct CursorTrace {
++    pub(super) decode_end: DecodeEnd,
+     arm: CursorArm,
+     entry_cursor: EntryCursorMode,
+     active: Option<usize>,
+@@ -1113,7 +1134,7 @@
+                 if !empty_read {
+                     trace.job_open_rival = mode;
+                     trace.opening_probe = probe.opener();
+-                    trace.suffix_enabled = matches!(probe, OpeningProbe::SuffixNative | OpeningProbe::SuffixGated | OpeningProbe::SuffixUnverified);
++                    trace.suffix_enabled = matches!(probe, OpeningProbe::ExhaustWrong | OpeningProbe::SuffixNative | OpeningProbe::SuffixGated | OpeningProbe::SuffixUnverified);
+                 }
+             }
+             if let (Some(trace), Some(PassEvidence::DirectRetry(_, seed, retry_rival, ..))) =
+@@ -1225,15 +1246,22 @@
+             let retry = match policy {
+                 RetryPolicy::Blanket => missed,
+                 RetryPolicy::Selective => trace.retry.unresolved,
+-            };
+-            let discarded = !empty_read && retry;
+-            let terminal = if reply.last() == Some(&self.eos) {
+-                "eos"
+-            } else if reply.len() == limit {
+-                "cap"
+-            } else {
+-                "exhausted"
+             };
++            let terminal = trace.decode_end.label();
++            let check_exhaustion = passes.is_empty()
++                && matches!(first_probe, OpeningProbe::ExhaustClean | OpeningProbe::ExhaustWrong);
++            let exhausted_before_eos = check_exhaustion && trace.decode_end == DecodeEnd::Exhausted
++                && trace.exhaustion.is_some_and(|decision| decision.index == trace.steps.len());
++            let discarded = passes.is_empty() && (retry || exhausted_before_eos);
++            let exhaustion_retry = check_exhaustion.then(|| serde_json::json!({
++                "decode_end":terminal, "limit":limit,
++                "exhaustion_index":trace.exhaustion.map(|decision| decision.index),
++                "unresolved_miss":retry, "exhausted_before_eos":exhausted_before_eos,
++                "retry":discarded, "reason":match (retry, exhausted_before_eos) {
++                    (true, true) => "both", (true, false) => "unresolved",
++                    (false, true) => "exhaustion", (false, false) => "none",
++                }
++            }));
+             if let Some(carry) = trace.job_carry.as_mut() {
+                 carry.finish_pass(terminal, reply.len());
+             }
+@@ -1254,6 +1282,7 @@
+             };
+             passes.push(CursorPass {
+                 discarded,
++                exhaustion_retry,
+                 empty_read,
+                 missed,
+                 reply,
+@@ -1322,6 +1351,7 @@
+ impl CursorTrace {
+     fn new(arm: CursorArm) -> Self {
+         Self {
++            decode_end: DecodeEnd::Cap,
+             arm,
+             entry_cursor: EntryCursorMode::Baseline,
+             active: None,
+@@ -4713,6 +4743,44 @@
+     }
+ 
+     #[test]
++    fn exhaustion_retries_once_and_eos_on_the_last_slot_wins() -> crate::Result<()> {
++        let asked = Asked::new(48, 0, 1);
++        let mut ladder = Ladder::new(4096, 1, &[])?;
++        let prompt = [0, 400, PERIOD];
++        let run = |ladder: &Ladder| {
++            asked.direct_retry_opening_probe(
++                ladder, &prompt, 21, &[FORM], CursorArm::Promoted,
++                ThirdPeriodPolicy::Ordinary, DirectRetryEvidencePolicy::Both,
++                None, None, None, None, OpeningProbe::ExhaustClean,
++            )
++        };
++        let twice = run(&ladder);
++        assert_eq!(twice.len(), 2);
++        for pass in &twice {
++            assert_eq!(pass.terminal, "exhausted");
++            assert_eq!(pass.exhaustion.map(|decision| decision.index), Some(0));
++        }
++        assert!(twice[0].discarded && !twice[1].discarded);
++        assert_eq!(twice[0].exhaustion_retry.as_ref().unwrap()["reason"], "exhaustion");
++        assert!(twice[1].exhaustion_retry.is_none());
++
++        let mut history = prompt.to_vec();
++        for token in 900..920 {
++            ladder.write(&history, token);
++            history.push(token);
++        }
++        ladder.write(&history, asked.eos);
++        let stopped = run(&ladder);
++        assert_eq!(stopped.len(), 1);
++        assert_eq!(stopped[0].reply.len(), 21);
++        assert_eq!(stopped[0].reply.last(), Some(&asked.eos));
++        assert_eq!(stopped[0].terminal, "eos");
++        assert!(stopped[0].exhaustion.is_none());
++        assert_eq!(stopped[0].exhaustion_retry.as_ref().unwrap()["reason"], "none");
++        Ok(())
++    }
++
++    #[test]
+     fn canonical_slot_requires_a_native_proposal() -> crate::Result<()> {
+         let asked = Asked::new(48, 0, 1);
+         let mut ladder = Ladder::new(4096, 1, &[])?;
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -253,12 +253,13 @@
+     retry_rival: Option<bool>,
+     job_open_rival: Option<bool>,
+     probe: OpeningProbe,
++    limit: usize,
+ ) -> Result<Value> {
+     let raw = match mode {
+         None => reader.asked.entry_cursor_diagnostic(
+             &reader.ladder,
+             prompt,
+-            LIMIT,
++            limit,
+             forms,
+             arm,
+             policy,
+@@ -268,7 +269,7 @@
+         Some(evidence) => reader.asked.direct_retry_opening_probe(
+             &reader.ladder,
+             prompt,
+-            LIMIT,
++            limit,
+             forms,
+             arm,
+             policy,
+@@ -379,6 +380,9 @@
+         if let Some(event) = pass.assistant_span {
+             value["assistant_span"] = event;
+         }
++        if let Some(event) = pass.exhaustion_retry {
++            value["exhaustion_retry"] = event;
++        }
+         if let Some(event) = pass.suffix_read {
+             value["suffix_read"] = event;
+         }
+@@ -534,6 +538,9 @@
+         );
+     }
+     let (probe, base_mode) = match args[2].as_str() {
++        "exhaust-clean" | "cap21-exhaust" => (OpeningProbe::ExhaustClean, "pending-job-open-seed"),
++        "exhaust-wrong" => (OpeningProbe::ExhaustWrong, "pending-job-open-seed"),
++        "cap21-gated" => (OpeningProbe::PeriodGated, "pending-job-open-seed"),
+         "suffix-wrong-native" => (OpeningProbe::SuffixNative, "pending-job-open-seed"),
+         "suffix-wrong-gated" => (OpeningProbe::SuffixGated, "pending-job-open-seed"),
+         "suffix-unverified" => (OpeningProbe::SuffixUnverified, "pending-job-open-seed"),
+@@ -557,6 +564,7 @@
+         "pending-job-evidence-stale" => (OpeningProbe::EvidenceStale, "pending-job-open-seed"),
+         other => (OpeningProbe::Off, other),
+     };
++    let limit = if matches!(args[2].as_str(), "cap21-gated" | "cap21-exhaust") { 21 } else { LIMIT };
+     let policy = match base_mode {
+         "carry" => ThirdPeriodPolicy::Carry,
+         "clause" => ThirdPeriodPolicy::Clause,
+@@ -838,6 +846,7 @@
+                 _ => None,
+             },
+             probe,
++            limit,
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()

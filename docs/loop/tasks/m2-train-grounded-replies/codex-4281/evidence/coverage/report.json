@@ -1,0 +1,911 @@
+{
+  "annotations_sha256": "8ad99096a84bccc53375df7ba50468a0d56c47f08eeb61ebb319ecfd06df49e3",
+  "head_order": [
+    "affirmed",
+    "excluded",
+    "referenced"
+  ],
+  "held": {
+    "dev": {
+      "coverage": {
+        "distinct_comparisons": 82,
+        "exact_comparisons_seen_in_train": 0,
+        "gold": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 144,
+              "max": 212,
+              "min": 64,
+              "upper_median": 148,
+              "zero": 0
+            },
+            {
+              "lower_median": 160,
+              "max": 244,
+              "min": 112,
+              "upper_median": 160,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 32,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 480
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 144,
+              "max": 212,
+              "min": 64,
+              "upper_median": 148,
+              "zero": 0
+            },
+            {
+              "lower_median": 160,
+              "max": 244,
+              "min": 112,
+              "upper_median": 160,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 32,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 480
+            }
+          ],
+          "rows": 512,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            480,
+            32
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            480,
+            32
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            480
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            480
+          ]
+        },
+        "largest_comparison_multiplicity": 8,
+        "proposals_cross_checked": 22464,
+        "rows_in_repeated_comparisons": 512,
+        "wrong_address_rivals_equal_to_gold_coordinates": 0,
+        "wrong_positive_gold_geometry": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 144,
+              "max": 212,
+              "min": 64,
+              "upper_median": 144,
+              "zero": 0
+            },
+            {
+              "lower_median": 152,
+              "max": 220,
+              "min": 112,
+              "upper_median": 152,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 32,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 248
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 144,
+              "max": 212,
+              "min": 64,
+              "upper_median": 144,
+              "zero": 0
+            },
+            {
+              "lower_median": 152,
+              "max": 220,
+              "min": 112,
+              "upper_median": 152,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 32,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 248
+            }
+          ],
+          "rows": 256,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            248,
+            8
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            248,
+            8
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            248
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            248
+          ]
+        },
+        "wrong_positive_selected_geometry": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 144,
+              "max": 212,
+              "min": 64,
+              "upper_median": 156,
+              "zero": 0
+            },
+            {
+              "lower_median": 108,
+              "max": 136,
+              "min": 104,
+              "upper_median": 112,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 32,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 248
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 144,
+              "max": 212,
+              "min": 64,
+              "upper_median": 156,
+              "zero": 0
+            },
+            {
+              "lower_median": 108,
+              "max": 136,
+              "min": 104,
+              "upper_median": 112,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 32,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 248
+            }
+          ],
+          "rows": 256,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            104,
+            144,
+            8
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            248,
+            8
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            104,
+            248
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            248
+          ]
+        },
+        "wrong_positives_by_type": {
+          "take_instead_of_defer": 120,
+          "take_with_wrong_ordered_address": 136
+        }
+      },
+      "fold_rows": [
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        64,
+        0
+      ],
+      "ids_in_excluded_train_family": 512,
+      "physical_words_sha256": "0080c77128fdac52db9c4aa2fab3a96443528a1f474bc4902f7fdeddc8e68d80",
+      "query_packet_sha256": "0830fa1fc1dae1138dc1baee6fedfa0e0da9f52e854145457260483685703d3f",
+      "reference_sha256": "53794f8cc669895ce038f73b8e7e3238717854023c551fe1d31de8a4ebef3037"
+    },
+    "fresh": {
+      "coverage": {
+        "distinct_comparisons": 44,
+        "exact_comparisons_seen_in_train": 0,
+        "gold": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 128,
+              "max": 208,
+              "min": 128,
+              "upper_median": 208,
+              "zero": 0
+            },
+            {
+              "lower_median": 216,
+              "max": 220,
+              "min": 216,
+              "upper_median": 220,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 0,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 256
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 128,
+              "max": 208,
+              "min": 128,
+              "upper_median": 208,
+              "zero": 0
+            },
+            {
+              "lower_median": 216,
+              "max": 220,
+              "min": 216,
+              "upper_median": 220,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 0,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 256
+            }
+          ],
+          "rows": 256,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            256,
+            0
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            256,
+            0
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            256
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            256
+          ]
+        },
+        "largest_comparison_multiplicity": 16,
+        "proposals_cross_checked": 23616,
+        "rows_in_repeated_comparisons": 256,
+        "wrong_address_rivals_equal_to_gold_coordinates": 0,
+        "wrong_positive_gold_geometry": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 128,
+              "max": 208,
+              "min": 128,
+              "upper_median": 208,
+              "zero": 0
+            },
+            {
+              "lower_median": 216,
+              "max": 220,
+              "min": 216,
+              "upper_median": 220,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 0,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 192
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 128,
+              "max": 208,
+              "min": 128,
+              "upper_median": 208,
+              "zero": 0
+            },
+            {
+              "lower_median": 216,
+              "max": 220,
+              "min": 216,
+              "upper_median": 220,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 0,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 192
+            }
+          ],
+          "rows": 192,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            192,
+            0
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            192,
+            0
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            192
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            192
+          ]
+        },
+        "wrong_positive_selected_geometry": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 208,
+              "max": 212,
+              "min": 128,
+              "upper_median": 208,
+              "zero": 0
+            },
+            {
+              "lower_median": 112,
+              "max": 128,
+              "min": 96,
+              "upper_median": 120,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 0,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 192
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 208,
+              "max": 212,
+              "min": 128,
+              "upper_median": 208,
+              "zero": 0
+            },
+            {
+              "lower_median": 112,
+              "max": 128,
+              "min": 96,
+              "upper_median": 120,
+              "zero": 0
+            },
+            {
+              "lower_median": 0,
+              "max": 0,
+              "min": 0,
+              "upper_median": 0,
+              "zero": 192
+            }
+          ],
+          "rows": 192,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            192,
+            0
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            192,
+            0
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            192
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            192
+          ]
+        },
+        "wrong_positives_by_type": {
+          "take_instead_of_defer": 80,
+          "take_with_wrong_ordered_address": 112
+        }
+      },
+      "fold_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        256
+      ],
+      "ids_in_excluded_train_family": 0,
+      "physical_words_sha256": "a2ed80f74275c3178dcfbb071b557b108d0122b94d09f5fd7da5507e156bae43",
+      "query_packet_sha256": "31d4cccbceeb1d4172c15956e0b5c4f7f1c49d3755871389e153ec2c944665dc",
+      "reference_sha256": "c4637817c7e6de833fb0c5023296e7187d2d08042a50df34b96f458b21fd3c3c"
+    },
+    "natural": {
+      "coverage": {
+        "distinct_comparisons": 92,
+        "exact_comparisons_seen_in_train": 0,
+        "gold": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 112,
+              "max": 216,
+              "min": 112,
+              "upper_median": 144,
+              "zero": 0
+            },
+            {
+              "lower_median": 168,
+              "max": 200,
+              "min": 96,
+              "upper_median": 192,
+              "zero": 0
+            },
+            {
+              "lower_median": 88,
+              "max": 88,
+              "min": 88,
+              "upper_median": 88,
+              "zero": 0
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 112,
+              "max": 216,
+              "min": 112,
+              "upper_median": 144,
+              "zero": 0
+            },
+            {
+              "lower_median": 168,
+              "max": 200,
+              "min": 96,
+              "upper_median": 192,
+              "zero": 0
+            },
+            {
+              "lower_median": 88,
+              "max": 88,
+              "min": 88,
+              "upper_median": 88,
+              "zero": 0
+            }
+          ],
+          "rows": 128,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            0,
+            128
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            0,
+            128
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            0
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            0
+          ]
+        },
+        "largest_comparison_multiplicity": 4,
+        "proposals_cross_checked": 16852,
+        "rows_in_repeated_comparisons": 48,
+        "wrong_address_rivals_equal_to_gold_coordinates": 0,
+        "wrong_positive_gold_geometry": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 112,
+              "max": 216,
+              "min": 112,
+              "upper_median": 112,
+              "zero": 0
+            },
+            {
+              "lower_median": 192,
+              "max": 200,
+              "min": 168,
+              "upper_median": 192,
+              "zero": 0
+            },
+            {
+              "lower_median": 88,
+              "max": 88,
+              "min": 88,
+              "upper_median": 88,
+              "zero": 0
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 112,
+              "max": 216,
+              "min": 112,
+              "upper_median": 112,
+              "zero": 0
+            },
+            {
+              "lower_median": 192,
+              "max": 200,
+              "min": 168,
+              "upper_median": 192,
+              "zero": 0
+            },
+            {
+              "lower_median": 88,
+              "max": 88,
+              "min": 88,
+              "upper_median": 88,
+              "zero": 0
+            }
+          ],
+          "rows": 56,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            0
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wrong_positive_selected_geometry": {
+          "nearest_baseline_prototype_distance_by_head": [
+            {
+              "lower_median": 112,
+              "max": 136,
+              "min": 112,
+              "upper_median": 112,
+              "zero": 0
+            },
+            {
+              "lower_median": 104,
+              "max": 128,
+              "min": 88,
+              "upper_median": 104,
+              "zero": 0
+            },
+            {
+              "lower_median": 88,
+              "max": 96,
+              "min": 88,
+              "upper_median": 88,
+              "zero": 0
+            }
+          ],
+          "nearest_train_gold_distance_by_head": [
+            {
+              "lower_median": 112,
+              "max": 136,
+              "min": 112,
+              "upper_median": 112,
+              "zero": 0
+            },
+            {
+              "lower_median": 104,
+              "max": 128,
+              "min": 88,
+              "upper_median": 104,
+              "zero": 0
+            },
+            {
+              "lower_median": 88,
+              "max": 96,
+              "min": 88,
+              "upper_median": 88,
+              "zero": 0
+            }
+          ],
+          "rows": 56,
+          "rows_with_0_1_2_3_unseen_train_candidate_heads": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "rows_with_0_1_2_3_unseen_train_gold_heads": [
+            0,
+            0,
+            0,
+            56
+          ],
+          "seen_as_ordered_train_candidate_triple": 0,
+          "seen_as_ordered_train_gold_triple": 0,
+          "seen_as_train_candidate_point_by_head": [
+            0,
+            0,
+            0
+          ],
+          "seen_as_train_gold_point_by_head": [
+            0,
+            0,
+            0
+          ]
+        },
+        "wrong_positives_by_type": {
+          "take_instead_of_defer": 20,
+          "take_with_wrong_ordered_address": 36
+        }
+      },
+      "fold_rows": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        128
+      ],
+      "ids_in_excluded_train_family": 0,
+      "physical_words_sha256": "cb722c0daaddaa845cfb51a0375627422ae5df90bb88b115353b79651fbb6829",
+      "query_packet_sha256": "a74fc460f80dbd62de03ee7408e1b39f8295a75d899c014d26f6efc0c4715850",
+      "reference_sha256": "a4d7891f334b412f903bd6ffb1ed232cc0636adf5dfb046e72fa89b0769ead1d"
+    }
+  },
+  "schema": 1,
+  "train_by_fold": [
+    {
+      "candidate_points_by_head": [
+        353,
+        353,
+        27
+      ],
+      "candidate_triples": 1474,
+      "comparisons": 70,
+      "gold_points_by_head": [
+        19,
+        19,
+        5
+      ],
+      "gold_triples": 19,
+      "pair_signatures": 35,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        355,
+        355,
+        30
+      ],
+      "candidate_triples": 1620,
+      "comparisons": 74,
+      "gold_points_by_head": [
+        18,
+        18,
+        4
+      ],
+      "gold_triples": 18,
+      "pair_signatures": 37,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        359,
+        359,
+        30
+      ],
+      "candidate_triples": 1648,
+      "comparisons": 74,
+      "gold_points_by_head": [
+        18,
+        18,
+        5
+      ],
+      "gold_triples": 18,
+      "pair_signatures": 37,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        349,
+        349,
+        28
+      ],
+      "candidate_triples": 1574,
+      "comparisons": 74,
+      "gold_points_by_head": [
+        19,
+        19,
+        5
+      ],
+      "gold_triples": 19,
+      "pair_signatures": 37,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        339,
+        339,
+        29
+      ],
+      "candidate_triples": 1584,
+      "comparisons": 66,
+      "gold_points_by_head": [
+        18,
+        18,
+        5
+      ],
+      "gold_triples": 18,
+      "pair_signatures": 33,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        357,
+        357,
+        29
+      ],
+      "candidate_triples": 1614,
+      "comparisons": 74,
+      "gold_points_by_head": [
+        19,
+        19,
+        5
+      ],
+      "gold_triples": 19,
+      "pair_signatures": 37,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        352,
+        352,
+        30
+      ],
+      "candidate_triples": 1630,
+      "comparisons": 74,
+      "gold_points_by_head": [
+        18,
+        18,
+        5
+      ],
+      "gold_triples": 18,
+      "pair_signatures": 37,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        349,
+        349,
+        25
+      ],
+      "candidate_triples": 1372,
+      "comparisons": 68,
+      "gold_points_by_head": [
+        18,
+        18,
+        5
+      ],
+      "gold_triples": 18,
+      "pair_signatures": 34,
+      "rows": 3584
+    },
+    {
+      "candidate_points_by_head": [
+        401,
+        401,
+        32
+      ],
+      "candidate_triples": 1788,
+      "comparisons": 82,
+      "gold_points_by_head": [
+        21,
+        21,
+        5
+      ],
+      "gold_triples": 21,
+      "pair_signatures": 41,
+      "rows": 4096
+    }
+  ],
+  "train_packet_sha256": "5c839432291d5c23466221d70f0bc758fe05a424f56ff352dfaa4aae88b4f2c2"
+}

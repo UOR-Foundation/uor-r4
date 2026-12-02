@@ -1,0 +1,320 @@
+--- a/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
++++ b/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
+@@ -87,6 +87,8 @@
+     supplied: Option<Tuple>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     addressed: Option<Addressed>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    unique: Option<Unique>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -110,18 +112,40 @@
+     Bound,
+ }
+ 
++#[derive(Clone, Serialize)]
++struct Field<T> {
++    span: Span,
++    value: T,
++}
++
++#[derive(Default, Serialize)]
++struct Unique {
++    status: UniqueStatus,
++    referent_candidates: Vec<Field<Referent>>,
++    relation_candidates: Vec<Field<Relation>>,
++    selected_referent: Option<Field<Referent>>,
++    selected_relation: Option<Field<Relation>>,
++}
++
++#[derive(Default, Serialize)]
++#[serde(rename_all = "snake_case")]
++enum UniqueStatus {
++    #[default]
++    NotReached,
++    ZeroCandidates,
++    MultipleCandidates,
++    UnsupportedQualifier,
++    MissingNativeTarget,
++    Bound,
++}
++
+ impl Evidence {
+     pub(super) fn native_result(&self) -> Option<bool> {
+         self.native_result
+     }
+ 
+-    pub(super) fn read(
+-        tape: &Tape<'_>,
+-        clause: &locator::Clause,
+-        words: &[Word],
+-        opening_family: bool,
+-    ) -> Self {
+-        let mut out = Self {
++    fn new() -> Self {
++        Self {
+             status: Status::NotOpening,
+             referent: None,
+             referent_span: None,
+@@ -133,7 +157,21 @@
+             applied_result: None,
+             supplied: None,
+             addressed: None,
+-        };
++            unique: None,
++        }
++    }
++
++    pub(super) fn waiting_unique() -> Self {
++        Self { unique: Some(Unique::default()), ..Self::new() }
++    }
++
++    pub(super) fn read(
++        tape: &Tape<'_>,
++        clause: &locator::Clause,
++        words: &[Word],
++        opening_family: bool,
++    ) -> Self {
++        let mut out = Self::new();
+         if !opening_family {
+             return out;
+         }
+@@ -238,6 +276,34 @@
+         self.addressed = Some(addressed);
+     }
+ 
++    pub(super) fn read_unique(&mut self, tape: &Tape<'_>, clause: &locator::Clause, words: &[Word]) {
++        let mut unique = Unique::default();
++        if !matches!(self.status, Status::NotOpening) && positive_marker(words) {
++            unique.referent_candidates = source_fields(tape, clause, words, opening_referent).collect();
++            unique.relation_candidates = source_fields(tape, clause, words, comparison_relation).collect();
++            unique.status = match (
++                unique.referent_candidates.as_slice(),
++                unique.relation_candidates.as_slice(),
++            ) {
++                ([_, _, ..], _) | (_, [_, _, ..]) => UniqueStatus::MultipleCandidates,
++                ([], _) | (_, []) => UniqueStatus::ZeroCandidates,
++                ([referent], [relation])
++                    if !words.iter().any(|word| matches!(word.key.as_slice(), b"and" | b"or")) =>
++                {
++                    unique.selected_referent = Some(referent.clone());
++                    unique.selected_relation = Some(relation.clone());
++                    if self.target.is_some() {
++                        UniqueStatus::Bound
++                    } else {
++                        UniqueStatus::MissingNativeTarget
++                    }
++                }
++                ([_], [_]) => UniqueStatus::UnsupportedQualifier,
++            };
++        }
++        self.unique = Some(unique);
++    }
++
+     pub(super) fn evaluate(
+         &mut self,
+         completed: usize,
+@@ -258,9 +324,20 @@
+             .as_ref()
+             .filter(|evidence| matches!(evidence.status, AddressStatus::Bound))
+             .and_then(|evidence| Some(Tuple::new(evidence.relation?, self.target?)));
+-        self.applied_result = selected
+-            .then(|| supplied.or(addressed).or(native).map(|tuple| tuple.evaluate(completed)))
+-            .flatten();
++        let applied = if let Some(unique) = &self.unique {
++            // Only a bound source pair can supply a predicate in this mode.
++            match unique.status {
++                UniqueStatus::Bound => unique
++                    .selected_relation
++                    .as_ref()
++                    .zip(self.target)
++                    .map(|(field, target)| Tuple::new(field.value, target)),
++                _ => None,
++            }
++        } else {
++            supplied.or(addressed).or(native)
++        };
++        self.applied_result = applied.filter(|_| selected).map(|tuple| tuple.evaluate(completed));
+         self.applied_result
+     }
+ }
+@@ -299,6 +376,24 @@
+     owners.next().is_none().then_some(owner)
+ }
+ 
++fn source_fields<'a, T>(
++    tape: &'a Tape<'_>,
++    clause: &'a locator::Clause,
++    words: &'a [Word],
++    read: impl Fn(&[Word]) -> Option<T> + 'a,
++) -> impl Iterator<Item = Field<T>> + 'a {
++    (1..=4)
++        .flat_map(|length| words.windows(length))
++        .filter_map(move |phrase| {
++            let value = read(phrase)?;
++            if !has_white_gaps(tape, phrase) {
++                return None;
++            }
++            let span = tape.span(phrase.first()?.range.start..phrase.last()?.range.end, clause)?;
++            Some(Field { span, value })
++        })
++}
++
+ fn addressed_field<T>(
+     tape: &Tape<'_>,
+     clause: &locator::Clause,
+@@ -306,18 +401,10 @@
+     address: [usize; 2],
+     read: impl Fn(&[Word]) -> Option<T>,
+ ) -> Option<(Span, T)> {
+-    let mut fields = (1..=4)
+-        .flat_map(|length| words.windows(length))
+-        .filter_map(|phrase| {
+-            let value = read(phrase)?;
+-            if !has_white_gaps(tape, phrase) {
+-                return None;
+-            }
+-            let span = tape.span(phrase.first()?.range.start..phrase.last()?.range.end, clause)?;
+-            (span.token_range() == address).then_some((span, value))
+-        });
++    let mut fields = source_fields(tape, clause, words, read)
++        .filter(|field| field.span.token_range() == address);
+     let field = fields.next()?;
+-    fields.next().is_none().then_some(field)
++    fields.next().is_none().then_some((field.span, field.value))
+ }
+ 
+ fn opening_referent(words: &[Word]) -> Option<Referent> {
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -172,7 +172,7 @@
+             }),
+             locator: None,
+             scope_gate_mode,
+-            scope_gate: scope_gate_mode.map(|_| scope_gate::Evidence::new()),
++            scope_gate: scope_gate_mode.map(scope_gate::Evidence::new),
+         }
+     }
+ 
+--- a/crates/uor-r4-discrete/src/instruction_scope_gate.rs
++++ b/crates/uor-r4-discrete/src/instruction_scope_gate.rs
+@@ -14,6 +14,7 @@
+     Withhold,
+     OpeningTuple,
+     OpeningOwner,
++    OpeningOwnerUnique,
+     OpeningAddressed {
+         owner: bool,
+         addresses: [Option<[usize; 2]>; 2],
+@@ -34,6 +35,7 @@
+             Mode::Withhold => "withhold",
+             Mode::OpeningTuple => "opening_tuple",
+             Mode::OpeningOwner => "opening_owner",
++            Mode::OpeningOwnerUnique => "opening_owner_unique",
+             Mode::OpeningAddressed { owner: false, .. } => "opening_addressed",
+             Mode::OpeningAddressed { owner: true, .. } => "opening_owner_addressed",
+             Mode::OpeningEq1 => "opening_eq_1",
+@@ -65,7 +67,10 @@
+     }
+ 
+     fn owns_comparison_negator(self) -> bool {
+-        matches!(self, Self::OpeningOwner | Self::OpeningAddressed { owner: true, .. })
++        matches!(
++            self,
++            Self::OpeningOwner | Self::OpeningOwnerUnique | Self::OpeningAddressed { owner: true, .. }
++        )
+     }
+ }
+ 
+@@ -113,7 +118,7 @@
+ }
+ 
+ impl Evidence {
+-    pub(super) fn new() -> Self {
++    pub(super) fn new(mode: Mode) -> Self {
+         Self {
+             structure: "unavailable",
+             scope: None,
+@@ -122,7 +127,8 @@
+             required_completed: None,
+             native_applicability: Applicability::NotEvaluated,
+             application: "gate_not_reached",
+-            opening_tuple: None,
++            opening_tuple: matches!(mode, Mode::OpeningOwnerUnique)
++                .then(opening_tuple::Evidence::waiting_unique),
+             comparison_negator_owner: None,
+             family: None,
+         }
+@@ -275,8 +281,12 @@
+                 qualifier_words,
+                 is_opening_family(group),
+             );
+-            if let Mode::OpeningAddressed { addresses, .. } = mode {
+-                tuple.read_addressed(tape, clause, qualifier_words, addresses);
++            match mode {
++                Mode::OpeningAddressed { addresses, .. } => {
++                    tuple.read_addressed(tape, clause, qualifier_words, addresses);
++                }
++                Mode::OpeningOwnerUnique => tuple.read_unique(tape, clause, qualifier_words),
++                _ => {}
+             }
+             self.opening_tuple = Some(tuple);
+         }
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -45,6 +45,7 @@
+     PendingScopeWithhold,
+     PendingOpeningTuple,
+     PendingOpeningOwner,
++    PendingOpeningOwnerUnique,
+     PendingOpeningAddressed {
+         owner: bool,
+         addresses: [Option<[usize; 2]>; 2],
+@@ -80,6 +81,7 @@
+             | Self::PendingScopeWithhold
+             | Self::PendingOpeningTuple
+             | Self::PendingOpeningOwner
++            | Self::PendingOpeningOwnerUnique
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+@@ -115,6 +117,9 @@
+             Self::PendingScopeWithhold => Some(ReaderMode::ContentScope(ScopeGateMode::Withhold)),
+             Self::PendingOpeningTuple => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningTuple)),
+             Self::PendingOpeningOwner => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwner)),
++            Self::PendingOpeningOwnerUnique => {
++                Some(ReaderMode::ContentScope(ScopeGateMode::OpeningOwnerUnique))
++            }
+             Self::PendingOpeningAddressed { owner, addresses } => {
+                 Some(ReaderMode::ContentScope(ScopeGateMode::OpeningAddressed {
+                     owner,
+@@ -158,6 +163,7 @@
+             | Self::PendingScopeWithhold
+             | Self::PendingOpeningTuple
+             | Self::PendingOpeningOwner
++            | Self::PendingOpeningOwnerUnique
+             | Self::PendingOpeningAddressed { .. }
+             | Self::PendingOpeningEq1
+             | Self::PendingOpeningEq2
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -407,7 +407,7 @@
+     if !(5..=6).contains(&args.len()) {
+         return Err(
+             "usage: direct-retry-writer ARTIFACT POLICY baseline|form|advance|both INPUT [ADDRESSES_JSONL]\n\
+-             opening policies: pending-opening-tuple, pending-opening-owner, pending-opening-addressed, pending-opening-owner-addressed, pending-opening-eq-1 through pending-opening-eq-3, pending-opening-ge-1 through pending-opening-ge-3"
++             opening policies: pending-opening-tuple, pending-opening-owner, pending-opening-owner-unique, pending-opening-addressed, pending-opening-owner-addressed, pending-opening-eq-1 through pending-opening-eq-3, pending-opening-ge-1 through pending-opening-ge-3"
+                 .into(),
+         );
+     }
+@@ -462,6 +462,9 @@
+         "pending-opening-owner" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningOwner)
+         }
++        "pending-opening-owner-unique" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningOwnerUnique)
++        }
+         "pending-opening-addressed" | "pending-opening-owner-addressed" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningAddressed {
+                 owner: args[2] == "pending-opening-owner-addressed",

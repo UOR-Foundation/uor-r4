@@ -1,0 +1,481 @@
+{
+  "away": {
+    "n": 64,
+    "anchored": 32,
+    "discarded": 64,
+    "exact_first": 6,
+    "exact_returned": 0,
+    "through_text_first": 32,
+    "through_text_returned": 0,
+    "returned": [
+      {
+        "value": [
+          2,
+          " is",
+          " and"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          2,
+          " is",
+          " in"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          7,
+          " You",
+          "\n"
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          7,
+          " You",
+          "<EOS>"
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          8,
+          " You",
+          "\n"
+        ],
+        "n": 14
+      },
+      {
+        "value": [
+          9,
+          " You",
+          "\n"
+        ],
+        "n": 2
+      }
+    ],
+    "terminal": [
+      {
+        "value": "cap",
+        "n": 22
+      },
+      {
+        "value": "eos",
+        "n": 42
+      }
+    ],
+    "among_anchored": {
+      "n": 32,
+      "aliases": 2,
+      "fully_sourced": 32,
+      "discarded": 32,
+      "first_wrong": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 6
+        },
+        {
+          "value": [
+            21,
+            "<EOS>",
+            " You"
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            22,
+            "<EOS>",
+            " You"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            23,
+            "<EOS>",
+            " You"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            24,
+            "<EOS>",
+            " You"
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            25,
+            "<EOS>",
+            " You"
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            26,
+            "<EOS>",
+            " You"
+          ],
+          "n": 2
+        }
+      ],
+      "returned": [
+        {
+          "value": [
+            2,
+            " is",
+            " and"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            " is",
+            " in"
+          ],
+          "n": 16
+        }
+      ],
+      "remaining_misses": [
+        {
+          "value": 1,
+          "n": 32
+        }
+      ],
+      "target_resolutions": [
+        {
+          "value": [
+            "unresolved"
+          ],
+          "n": 32
+        }
+      ],
+      "target_certificates": [
+        {
+          "value": [
+            "policy_off"
+          ],
+          "n": 32
+        }
+      ]
+    }
+  },
+  "continue": {
+    "n": 64,
+    "anchored": 32,
+    "discarded": 64,
+    "exact_first": 0,
+    "exact_returned": 0,
+    "through_text_first": 32,
+    "through_text_returned": 0,
+    "returned": [
+      {
+        "value": [
+          2,
+          " is",
+          " and"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          2,
+          " is",
+          " in"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          7,
+          " You",
+          "\n"
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          7,
+          " You",
+          "<EOS>"
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          8,
+          " You",
+          "\n"
+        ],
+        "n": 14
+      },
+      {
+        "value": [
+          9,
+          " You",
+          "\n"
+        ],
+        "n": 2
+      }
+    ],
+    "terminal": [
+      {
+        "value": "cap",
+        "n": 22
+      },
+      {
+        "value": "eos",
+        "n": 42
+      }
+    ],
+    "among_anchored": {
+      "n": 32,
+      "aliases": 2,
+      "fully_sourced": 32,
+      "discarded": 32,
+      "first_wrong": [
+        {
+          "value": [
+            14,
+            "<EOS>",
+            " Your"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            15,
+            "<EOS>",
+            " Your"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            16,
+            "<EOS>",
+            " Your"
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            17,
+            "<EOS>",
+            " Your"
+          ],
+          "n": 4
+        }
+      ],
+      "returned": [
+        {
+          "value": [
+            2,
+            " is",
+            " and"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            2,
+            " is",
+            " in"
+          ],
+          "n": 16
+        }
+      ],
+      "remaining_misses": [
+        {
+          "value": 1,
+          "n": 32
+        }
+      ],
+      "target_resolutions": [
+        {
+          "value": [
+            "unresolved"
+          ],
+          "n": 32
+        }
+      ],
+      "target_certificates": [
+        {
+          "value": [
+            "policy_off"
+          ],
+          "n": 32
+        }
+      ]
+    }
+  },
+  "near": {
+    "n": 64,
+    "anchored": 32,
+    "discarded": 64,
+    "exact_first": 6,
+    "exact_returned": 0,
+    "through_text_first": 32,
+    "through_text_returned": 0,
+    "returned": [
+      {
+        "value": [
+          2,
+          " is",
+          " s"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          7,
+          " You",
+          "\n"
+        ],
+        "n": 10
+      },
+      {
+        "value": [
+          7,
+          " You",
+          "<EOS>"
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          8,
+          " You",
+          "\n"
+        ],
+        "n": 14
+      },
+      {
+        "value": [
+          9,
+          " You",
+          "\n"
+        ],
+        "n": 2
+      }
+    ],
+    "terminal": [
+      {
+        "value": "cap",
+        "n": 22
+      },
+      {
+        "value": "eos",
+        "n": 42
+      }
+    ],
+    "among_anchored": {
+      "n": 32,
+      "aliases": 2,
+      "fully_sourced": 32,
+      "discarded": 32,
+      "first_wrong": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 6
+        },
+        {
+          "value": [
+            21,
+            "<EOS>",
+            " You"
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            22,
+            "<EOS>",
+            " You"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            23,
+            "<EOS>",
+            " You"
+          ],
+          "n": 8
+        },
+        {
+          "value": [
+            24,
+            "<EOS>",
+            " You"
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            25,
+            "<EOS>",
+            " You"
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            26,
+            "<EOS>",
+            " You"
+          ],
+          "n": 2
+        }
+      ],
+      "returned": [
+        {
+          "value": [
+            2,
+            " is",
+            " s"
+          ],
+          "n": 32
+        }
+      ],
+      "remaining_misses": [
+        {
+          "value": 1,
+          "n": 32
+        }
+      ],
+      "target_resolutions": [
+        {
+          "value": [
+            "unresolved"
+          ],
+          "n": 32
+        }
+      ],
+      "target_certificates": [
+        {
+          "value": [
+            "policy_off"
+          ],
+          "n": 32
+        }
+      ]
+    }
+  }
+}

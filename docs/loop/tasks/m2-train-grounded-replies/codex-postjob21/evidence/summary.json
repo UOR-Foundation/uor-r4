@@ -1,0 +1,521 @@
+{
+  "rows": 128,
+  "matched_pairs": 64,
+  "by_wording": [
+    {
+      "wording": "w0",
+      "rows": 32,
+      "exact_stop": 16,
+      "exact_continue": 16,
+      "exact_pairs": 16,
+      "first_exact": 32,
+      "retried": 0,
+      "returned_wrong": [],
+      "first_wrong": [],
+      "first_keys": [
+        {
+          "value": {
+            "symbols": [
+              2997,
+              4096,
+              4096,
+              4096
+            ],
+            "history": [
+              0,
+              0,
+              1432256,
+              33558528,
+              0,
+              0,
+              0,
+              1
+            ],
+            "forms": [
+              1223,
+              907,
+              178,
+              123,
+              67,
+              33,
+              9
+            ],
+            "tail": 201
+          },
+          "count": 32
+        }
+      ],
+      "retained_rows": [
+        {
+          "value": {
+            "rows": 7,
+            "occupied": 5,
+            "qualified_you": 15,
+            "outcome": "form",
+            "actual": 617
+          },
+          "count": 32
+        }
+      ],
+      "offset1_sources": [
+        {
+          "value": true,
+          "count": 32
+        }
+      ],
+      "unresolved": [
+        {
+          "value": null,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "rows": 32,
+      "exact_stop": 16,
+      "exact_continue": 16,
+      "exact_pairs": 16,
+      "first_exact": 32,
+      "retried": 0,
+      "returned_wrong": [],
+      "first_wrong": [],
+      "first_keys": [
+        {
+          "value": {
+            "symbols": [
+              2997,
+              4096,
+              4096,
+              4096
+            ],
+            "history": [
+              0,
+              0,
+              1432256,
+              33558528,
+              0,
+              0,
+              0,
+              1
+            ],
+            "forms": [
+              1223,
+              907,
+              178,
+              123,
+              67,
+              33,
+              9
+            ],
+            "tail": 201
+          },
+          "count": 32
+        }
+      ],
+      "retained_rows": [
+        {
+          "value": {
+            "rows": 7,
+            "occupied": 5,
+            "qualified_you": 15,
+            "outcome": "form",
+            "actual": 617
+          },
+          "count": 32
+        }
+      ],
+      "offset1_sources": [
+        {
+          "value": true,
+          "count": 32
+        }
+      ],
+      "unresolved": [
+        {
+          "value": null,
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "rows": 32,
+      "exact_stop": 0,
+      "exact_continue": 0,
+      "exact_pairs": 0,
+      "first_exact": 0,
+      "retried": 32,
+      "returned_wrong": [
+        {
+          "value": {
+            "offset": 6,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 8
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 4
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 9,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 2
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": {
+            "offset": 6,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 8
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 4
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 9,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 2
+        }
+      ],
+      "first_keys": [
+        {
+          "value": {
+            "symbols": [
+              2997,
+              1541,
+              435,
+              4096
+            ],
+            "history": [
+              0,
+              0,
+              1432216,
+              339111936,
+              0,
+              0,
+              0,
+              1
+            ],
+            "forms": [
+              1223,
+              907,
+              178,
+              123,
+              67,
+              33,
+              9
+            ],
+            "tail": 201
+          },
+          "count": 32
+        }
+      ],
+      "retained_rows": [
+        {
+          "value": {
+            "rows": 28,
+            "occupied": 0,
+            "qualified_you": 0,
+            "outcome": "ladder",
+            "actual": 1
+          },
+          "count": 18
+        },
+        {
+          "value": {
+            "rows": 28,
+            "occupied": 0,
+            "qualified_you": 0,
+            "outcome": "ladder",
+            "actual": 201
+          },
+          "count": 14
+        }
+      ],
+      "offset1_sources": [
+        {
+          "value": false,
+          "count": 32
+        }
+      ],
+      "unresolved": [
+        {
+          "value": {
+            "index": 1,
+            "form": 123,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          },
+          "count": 32
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "rows": 32,
+      "exact_stop": 0,
+      "exact_continue": 0,
+      "exact_pairs": 0,
+      "first_exact": 0,
+      "retried": 32,
+      "returned_wrong": [
+        {
+          "value": {
+            "offset": 6,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 8
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 4
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 9,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 2
+        }
+      ],
+      "first_wrong": [
+        {
+          "value": {
+            "offset": 6,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 8
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 4
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 1
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 7,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 8,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 6
+        },
+        {
+          "value": {
+            "offset": 9,
+            "expected": 617,
+            "actual": 201
+          },
+          "count": 2
+        }
+      ],
+      "first_keys": [
+        {
+          "value": {
+            "symbols": [
+              2997,
+              1541,
+              435,
+              4096
+            ],
+            "history": [
+              0,
+              0,
+              1432216,
+              339111936,
+              0,
+              0,
+              0,
+              1
+            ],
+            "forms": [
+              1223,
+              907,
+              178,
+              123,
+              67,
+              33,
+              9
+            ],
+            "tail": 201
+          },
+          "count": 32
+        }
+      ],
+      "retained_rows": [
+        {
+          "value": {
+            "rows": 28,
+            "occupied": 0,
+            "qualified_you": 0,
+            "outcome": "ladder",
+            "actual": 1
+          },
+          "count": 18
+        },
+        {
+          "value": {
+            "rows": 28,
+            "occupied": 0,
+            "qualified_you": 0,
+            "outcome": "ladder",
+            "actual": 201
+          },
+          "count": 14
+        }
+      ],
+      "offset1_sources": [
+        {
+          "value": false,
+          "count": 32
+        }
+      ],
+      "unresolved": [
+        {
+          "value": {
+            "index": 1,
+            "form": 123,
+            "entry": [
+              2,
+              0,
+              2,
+              0,
+              1085
+            ],
+            "reason": "no_bound_stand"
+          },
+          "count": 32
+        }
+      ]
+    }
+  ],
+  "first_exact": 64,
+  "retained_exact": 64,
+  "fully_exact_pairs": 32,
+  "changed_first_error_on_retry": 0,
+  "changed_tokens_on_retry": 0
+}

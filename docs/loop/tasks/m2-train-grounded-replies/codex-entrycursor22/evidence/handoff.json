@@ -1,0 +1,592 @@
+[
+  {
+    "stage": "first",
+    "overall": {
+      "rows": 256,
+      "entry_same": 256,
+      "earliest_address_change": [
+        {
+          "v": 1,
+          "n": 256
+        }
+      ],
+      "release_cursor": [
+        {
+          "v": true,
+          "n": 256
+        }
+      ],
+      "next_decisions": [
+        {
+          "v": {
+            "action": "native_eos",
+            "emitted": 1,
+            "source": null
+          },
+          "n": 128
+        },
+        {
+          "v": {
+            "action": "released",
+            "emitted": 617,
+            "source": null
+          },
+          "n": 128
+        }
+      ]
+    },
+    "groups": [
+      {
+        "ending": "now",
+        "intent": "continue",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "now",
+        "intent": "continue",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      },
+      {
+        "ending": "now",
+        "intent": "stop",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "now",
+        "intent": "stop",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "continue",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "continue",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "stop",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "stop",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "stage": "returned",
+    "overall": {
+      "rows": 256,
+      "entry_same": 256,
+      "earliest_address_change": [
+        {
+          "v": 1,
+          "n": 256
+        }
+      ],
+      "release_cursor": [
+        {
+          "v": true,
+          "n": 256
+        }
+      ],
+      "next_decisions": [
+        {
+          "v": {
+            "action": "native_eos",
+            "emitted": 1,
+            "source": null
+          },
+          "n": 128
+        },
+        {
+          "v": {
+            "action": "released",
+            "emitted": 617,
+            "source": null
+          },
+          "n": 128
+        }
+      ]
+    },
+    "groups": [
+      {
+        "ending": "now",
+        "intent": "continue",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "now",
+        "intent": "continue",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      },
+      {
+        "ending": "now",
+        "intent": "stop",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "now",
+        "intent": "stop",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "continue",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "continue",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "released",
+                "emitted": 617,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "stop",
+        "baseline_exact": false,
+        "direct_exact": true,
+        "stats": {
+          "rows": 24,
+          "entry_same": 24,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 24
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 24
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 24
+            }
+          ]
+        }
+      },
+      {
+        "ending": "present",
+        "intent": "stop",
+        "baseline_exact": true,
+        "direct_exact": true,
+        "stats": {
+          "rows": 40,
+          "entry_same": 40,
+          "earliest_address_change": [
+            {
+              "v": 1,
+              "n": 40
+            }
+          ],
+          "release_cursor": [
+            {
+              "v": true,
+              "n": 40
+            }
+          ],
+          "next_decisions": [
+            {
+              "v": {
+                "action": "native_eos",
+                "emitted": 1,
+                "source": null
+              },
+              "n": 40
+            }
+          ]
+        }
+      }
+    ]
+  }
+]

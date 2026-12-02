@@ -1,0 +1,4260 @@
+[
+  {
+    "arm": "current",
+    "causes": [
+      {
+        "value": "exact",
+        "n": 240
+      },
+      {
+        "value": "exhausted after terminal home opener",
+        "n": 48
+      },
+      {
+        "value": "next action after two",
+        "n": 96
+      },
+      {
+        "value": "wrong opening token",
+        "n": 128
+      }
+    ],
+    "by_order": [
+      {
+        "value": [
+          "home_first",
+          "home",
+          "exact"
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "exhausted after terminal home opener"
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "next action after two"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "exact"
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "exhausted after terminal home opener"
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "next action after two"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "next action after two"
+        ],
+        "n": 32
+      }
+    ],
+    "by_action": [
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "exhausted after terminal home opener"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "exhausted after terminal home opener"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "exact"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          false,
+          "exact"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          false,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "next action after two"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "exhausted after terminal home opener"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "next action after two"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "wrong opening token"
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          true,
+          "exact"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          true,
+          "wrong opening token"
+        ],
+        "n": 16
+      }
+    ],
+    "examples": [
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 30,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0bc52176411d8865027556735f01f4a9ec2c691a99956724bc68403dd7a4134d",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "15c79844c0d575ad5cac257fb8e1a5c547f1c71ad4e88f433efcbaa748b3a070",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0ab865d076af844c7924c1e76275aa217ea629f8ab8de9d97cbb57a8ad82b951",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0d6c408a78ecdbafdfa451775e4dc140348a4c2bc2f9853721462984e600ebb1",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 30,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "12bddf7a3dbbac948ecad60bd996302da94d0c84fb5d708eaa78be9be8f2fde0",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "247091cfb1c8b589e675f7013106bea1e1d7f818358bec21807e697feb2970a6",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "125434e861a1b65f3e4e07921f73c350cb2e8dacab4ed09f63cdfbd0cd65665f",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          19,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          29,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 28,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0a51c9ca73bf31b5b5efa6a7f7c215869546b5d84943755795e0c196166e100f",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 20,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 17,
+          "lookup_cursor": 17
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 20,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "1ac7d091b46067b9303b6dd9235348727e68fc9fc3968cf5f800519400536286",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 30,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "317a966da3a003e50815ed4bf5748e4f623de4b63ea71c80ada0787c25aabe53",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "1bd6bdab30b9447182b997bbfc39b79b77a66fc078622aac0b906509cc975a65",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 30,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "wrong_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 30,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "wrong_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      }
+    ]
+  },
+  {
+    "arm": "bound",
+    "causes": [
+      {
+        "value": "exact",
+        "n": 288
+      },
+      {
+        "value": "exhausted after terminal home opener",
+        "n": 96
+      },
+      {
+        "value": "next action after two",
+        "n": 128
+      }
+    ],
+    "by_order": [
+      {
+        "value": [
+          "home_first",
+          "home",
+          "exact"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "exhausted after terminal home opener"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "exact"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "exhausted after terminal home opener"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "next action after two"
+        ],
+        "n": 32
+      }
+    ],
+    "by_action": [
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          false,
+          "exact"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          true,
+          "exact"
+        ],
+        "n": 64
+      }
+    ],
+    "examples": [
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 30,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0bc52176411d8865027556735f01f4a9ec2c691a99956724bc68403dd7a4134d",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 20,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          29,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 28,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0a51c9ca73bf31b5b5efa6a7f7c215869546b5d84943755795e0c196166e100f",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 20,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 17,
+          "lookup_cursor": 17
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 20,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0635890a612878af5512e079d665240e5a71b01801b878a7988ca79ee0adeda1",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "wrong_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "wrong_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 30,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "wrong_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      }
+    ]
+  },
+  {
+    "arm": "correct",
+    "causes": [
+      {
+        "value": "exact",
+        "n": 288
+      },
+      {
+        "value": "exhausted after terminal home opener",
+        "n": 96
+      },
+      {
+        "value": "next action after two",
+        "n": 128
+      }
+    ],
+    "by_order": [
+      {
+        "value": [
+          "home_first",
+          "home",
+          "exact"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "exhausted after terminal home opener"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "home",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "exact"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "exhausted after terminal home opener"
+        ],
+        "n": 48
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "exact"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "next action after two"
+        ],
+        "n": 32
+      }
+    ],
+    "by_action": [
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          false,
+          "exact"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "exhausted after terminal home opener"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "exact"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "next action after two"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          true,
+          "exact"
+        ],
+        "n": 64
+      }
+    ],
+    "examples": [
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 30,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0bc52176411d8865027556735f01f4a9ec2c691a99956724bc68403dd7a4134d",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0b201836818faeac98002ee819d93beb47a487b75e9186c033b9a61fe2c5c4ec",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 18,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          21,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 20,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exhausted after terminal home opener",
+        "wrong": [
+          29,
+          2097,
+          null
+        ],
+        "wrong_step": null,
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 28,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0a51c9ca73bf31b5b5efa6a7f7c215869546b5d84943755795e0c196166e100f",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 20,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 17,
+          "lookup_cursor": 17
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 20,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "home"
+      },
+      {
+        "id": "0635890a612878af5512e079d665240e5a71b01801b878a7988ca79ee0adeda1",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "wrong_step": {
+          "index": 19,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 16,
+          "lookup_cursor": 16
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "287961564704bd5c3ada60b4b33c5b77ba613113cb2955bb19785077b39d11e0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "059be6a98b19ca43b1edbf517091e93e9b8f4e47b897c738a1f4dfb89b3fc087",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          20,
+          1,
+          2997
+        ],
+        "wrong_step": {
+          "index": 20,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 92,
+          "lookup_cursor": 92
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 30,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 19,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "033ca31a1b2280cee5bed1277c0e8c169ab655ee3f69fb45aaa54e885305ea84",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "exact",
+        "wrong": null,
+        "wrong_step": null,
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "job"
+      },
+      {
+        "id": "0b20ce9484ba4013f7ba899f76926faa601a11080136dfdea47f002ffe964634",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "next action after two",
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 18,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 84,
+          "lookup_cursor": 84
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 27,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "next action after two",
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "wrong_step": {
+          "index": 19,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 76,
+          "lookup_cursor": 76
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": true,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      }
+    ]
+  },
+  {
+    "arm": "swapped",
+    "causes": [
+      {
+        "value": "wrong opening token",
+        "n": 512
+      }
+    ],
+    "by_order": [
+      {
+        "value": [
+          "home_first",
+          "home",
+          "wrong opening token"
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          "home_first",
+          "job",
+          "wrong opening token"
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          "job_first",
+          "home",
+          "wrong opening token"
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          "job_first",
+          "job",
+          "wrong opening token"
+        ],
+        "n": 128
+      }
+    ],
+    "by_action": [
+      {
+        "value": [
+          false,
+          "home",
+          null,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          false,
+          "home",
+          false,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          null,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          false,
+          "stop",
+          false,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          true,
+          "home",
+          null,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          true,
+          "home",
+          true,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          null,
+          "wrong opening token"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          true,
+          "stop",
+          true,
+          "wrong opening token"
+        ],
+        "n": 64
+      }
+    ],
+    "examples": [
+      {
+        "id": "15bcd9a0ae71640f3fee13b839d06dbf140741e8b92e87de86eadff194eb5b96",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 29,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": "home"
+      },
+      {
+        "id": "06312cb5fbb56ecf9225f5556689e4c18a1d4111888276d24ca5b7554b49f74f",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "home"
+      },
+      {
+        "id": "08849fd8d8b7e89e45a8adc6f4bc6450236a093956bdf080c1ae976f8ea9f71e",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 30,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": "home"
+      },
+      {
+        "id": "0970a844c90b3687b03831525680a4a8e75141938819949bcb6939c47c7c7bf3",
+        "order": "home_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "home"
+      },
+      {
+        "id": "06dacefe9f634595170f0c0292170a66a5c4cb81dba66e246d95d13654f39a94",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 30,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0908225fe67ef393b51295aa9b6f03d6547bcd96d27f4094b75ef420e6f15800",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 30,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 30,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": "home"
+      },
+      {
+        "id": "0291d21a3036f92ae6789c400444a7cdbc651acb990e0955d02dd20d165b5b42",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_give",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": 70,
+          "control_row_won": true,
+          "opener_matched": 3,
+          "restore_index": 28,
+          "status": "entered"
+        },
+        "actual_first": "job",
+        "legacy": "home"
+      },
+      {
+        "id": "04abe0d74b4bc0fd55c968b015c05b700faf7183c9f7a5f84f9646e292811ad4",
+        "order": "home_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          617,
+          2997
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "job",
+        "legacy": null
+      },
+      {
+        "id": "0cd0c8d423d2d817c97fcea298ddfb7b04c3d2f44dd6c95693fce89ca41f7b4a",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 18,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 18,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "047c24c233d381b896552b6a3133be3f52d7bec69666348421cd14d7067906c0",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "location_then_instruction",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 20,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 20,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "job"
+      },
+      {
+        "id": "0811dff7328ecbc35b8e144ae8fb558ce5ca158ba47190a6f349060530004acb",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "exhausted",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 27,
+        "home_gate": {
+          "authenticated_start": 79,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 27,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "0f024da6377881ec477352422d2606d3d867097aad04d5556b79a96d61426112",
+        "order": "job_first",
+        "mention_first": "home",
+        "wording": "role_then_assignment",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 28,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 28,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "0300441ac6493fec560f33f6c0a1e8d8efba26902edbffa92a98cf3079f2a1cf",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "exhausted",
+        "pending_bit": false,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 71,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "01cebe929990e83967e9b7b73d5cb622c81713c1a877763d7ecfe13f0829baf9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "historical_put_after",
+        "owed": false,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 19,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": null
+      },
+      {
+        "id": "005d3d48f207e0f8f4226e2a11c7a5b6df12068c5e33e49604b18f76b3fc3143",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "home",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "exhausted",
+        "pending_bit": null,
+        "pending_status": "job_action_unrecognized",
+        "physical_two": false,
+        "terminal_index": 19,
+        "home_gate": {
+          "authenticated_start": 86,
+          "control_row_won": true,
+          "opener_matched": 1,
+          "restore_index": 19,
+          "status": "opening"
+        },
+        "actual_first": "home",
+        "legacy": "job"
+      },
+      {
+        "id": "02bbeddc8c63adcdfc3e43d271e52bfcc2d282e7c28f985a9ac2aebff2e245e9",
+        "order": "job_first",
+        "mention_first": "job",
+        "wording": "location_then_instruction",
+        "owed": true,
+        "terminal_action": "stop",
+        "cause": "wrong opening token",
+        "wrong": [
+          0,
+          2997,
+          617
+        ],
+        "wrong_step": {
+          "index": 0,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "before_slot",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        "terminal": "eos",
+        "pending_bit": true,
+        "pending_status": "job_action_bound",
+        "physical_two": false,
+        "terminal_index": 29,
+        "home_gate": {
+          "authenticated_start": null,
+          "control_row_won": false,
+          "opener_matched": 0,
+          "restore_index": 29,
+          "status": "control_row_did_not_win"
+        },
+        "actual_first": "home",
+        "legacy": "job"
+      }
+    ]
+  }
+]

@@ -1,0 +1,252 @@
+{
+  "historical": {
+    "historical_rows": 138,
+    "inherited_streams": 6,
+    "legacy_streams_byte_identical": true,
+    "oracle_matches_old_supplied_bytes": true,
+    "relation_matches_old_literal_bytes": true
+  },
+  "fixture": {
+    "cases": 32,
+    "relation_matches_supplied_without_receipt": true,
+    "statuses": [
+      {
+        "id": "finite-canonical",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-now",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-simple",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-possessive",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-relocated_possessive",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-negated_and_asserted",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-embedded_and_asserted",
+        "status": "accepted"
+      },
+      {
+        "id": "finite-declarative_question",
+        "status": "missing"
+      },
+      {
+        "id": "finite-possessive_question",
+        "status": "missing"
+      },
+      {
+        "id": "finite-interrogative",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_subject",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_predicate",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_value",
+        "status": "missing"
+      },
+      {
+        "id": "finite-canonical_negated_value",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_possessive",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_tail",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_ascii_contraction",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_unicode_contraction",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_upper",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_title",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_never",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_nowhere",
+        "status": "missing"
+      },
+      {
+        "id": "finite-negated_no",
+        "status": "missing"
+      },
+      {
+        "id": "finite-second_person",
+        "status": "missing"
+      },
+      {
+        "id": "finite-third_person",
+        "status": "missing"
+      },
+      {
+        "id": "finite-embedded",
+        "status": "missing"
+      },
+      {
+        "id": "finite-empty",
+        "status": "missing"
+      },
+      {
+        "id": "finite-unterminated",
+        "status": "missing"
+      },
+      {
+        "id": "finite-ambiguous_same",
+        "status": "ambiguous"
+      },
+      {
+        "id": "finite-ambiguous_distinct",
+        "status": "ambiguous"
+      },
+      {
+        "id": "finite-absent",
+        "status": "missing"
+      },
+      {
+        "id": "finite-earlier_role",
+        "status": "missing"
+      }
+    ],
+    "admitted": [
+      {
+        "id": "finite-canonical",
+        "span": {
+          "declaration_start": 70,
+          "value_end": 85,
+          "value_start": 78
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": true,
+        "final_home_physical": true,
+        "home_value_statuses": [
+          "native_ready"
+        ]
+      },
+      {
+        "id": "finite-now",
+        "span": {
+          "declaration_start": 70,
+          "value_end": 81,
+          "value_start": 74
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": true,
+        "final_home_physical": true,
+        "home_value_statuses": [
+          "native_ready"
+        ]
+      },
+      {
+        "id": "finite-simple",
+        "span": {
+          "declaration_start": 70,
+          "value_end": 80,
+          "value_start": 73
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": true,
+        "final_home_physical": true,
+        "home_value_statuses": [
+          "native_ready"
+        ]
+      },
+      {
+        "id": "finite-possessive",
+        "span": {
+          "declaration_start": 70,
+          "value_end": 80,
+          "value_start": 73
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": false,
+        "final_home_physical": false,
+        "home_value_statuses": [
+          null
+        ]
+      },
+      {
+        "id": "finite-relocated_possessive",
+        "span": {
+          "declaration_start": 39,
+          "value_end": 49,
+          "value_start": 42
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": false,
+        "final_home_physical": false,
+        "home_value_statuses": [
+          null
+        ]
+      },
+      {
+        "id": "finite-negated_and_asserted",
+        "span": {
+          "declaration_start": 79,
+          "value_end": 94,
+          "value_start": 87
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": true,
+        "final_home_physical": true,
+        "home_value_statuses": [
+          "native_ready"
+        ]
+      },
+      {
+        "id": "finite-embedded_and_asserted",
+        "span": {
+          "declaration_start": 86,
+          "value_end": 101,
+          "value_start": 94
+        },
+        "passes": 1,
+        "returned_eos": true,
+        "initial_home_physical": true,
+        "final_home_physical": true,
+        "home_value_statuses": [
+          "native_ready"
+        ]
+      }
+    ]
+  },
+  "legacy_on_new_fixtures_byte_identical": true,
+  "relabeled_id_parity": true
+}

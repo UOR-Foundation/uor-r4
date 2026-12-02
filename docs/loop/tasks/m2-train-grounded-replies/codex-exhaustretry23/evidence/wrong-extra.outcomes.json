@@ -1,0 +1,1121 @@
+{
+  "overall": {
+    "rows": 128,
+    "first": 96,
+    "returned": 128,
+    "retries": 32,
+    "fallbacks_exact": 32,
+    "first_steps": 3252,
+    "retry_steps": 884,
+    "total_steps": 4136,
+    "first_eos": 96,
+    "returned_eos": 128,
+    "first_states": [
+      {
+        "value": "eos",
+        "n": 96
+      },
+      {
+        "value": "exhausted",
+        "n": 32
+      }
+    ],
+    "return_states": [
+      {
+        "value": "eos",
+        "n": 128
+      }
+    ],
+    "reasons": [
+      {
+        "value": "exhaustion",
+        "n": 32
+      },
+      {
+        "value": "none",
+        "n": 96
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": [
+          16,
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          17,
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          17,
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          17,
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          18,
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          18,
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          18,
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          20,
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          20,
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          20,
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "first_wrong_emission": 32,
+    "first_missing_token": 0,
+    "suppressed_inexact": 0,
+    "exact_discard": 0
+  },
+  "reached": {
+    "rows": 32,
+    "first": 0,
+    "returned": 32,
+    "retries": 32,
+    "fallbacks_exact": 32,
+    "first_steps": 600,
+    "retry_steps": 884,
+    "total_steps": 1484,
+    "first_eos": 0,
+    "returned_eos": 32,
+    "first_states": [
+      {
+        "value": "exhausted",
+        "n": 32
+      }
+    ],
+    "return_states": [
+      {
+        "value": "eos",
+        "n": 32
+      }
+    ],
+    "reasons": [
+      {
+        "value": "exhaustion",
+        "n": 32
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": [
+          16,
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          16,
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          16,
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          17,
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          17,
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          17,
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          18,
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          18,
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          18,
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          20,
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          20,
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          20,
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "first_wrong_emission": 32,
+    "first_missing_token": 0,
+    "suppressed_inexact": 0,
+    "exact_discard": 0
+  },
+  "unreached": {
+    "rows": 96,
+    "first": 96,
+    "returned": 96,
+    "retries": 0,
+    "fallbacks_exact": 0,
+    "first_steps": 2652,
+    "retry_steps": 0,
+    "total_steps": 2652,
+    "first_eos": 96,
+    "returned_eos": 96,
+    "first_states": [
+      {
+        "value": "eos",
+        "n": 96
+      }
+    ],
+    "return_states": [
+      {
+        "value": "eos",
+        "n": 96
+      }
+    ],
+    "reasons": [
+      {
+        "value": "none",
+        "n": 96
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "first_wrong_emission": 0,
+    "first_missing_token": 0,
+    "suppressed_inexact": 0,
+    "exact_discard": 0
+  },
+  "by_terminal": [
+    {
+      "end": "eos",
+      "counts": {
+        "rows": 96,
+        "first": 96,
+        "returned": 96,
+        "retries": 0,
+        "fallbacks_exact": 0,
+        "first_steps": 2652,
+        "retry_steps": 0,
+        "total_steps": 2652,
+        "first_eos": 96,
+        "returned_eos": 96,
+        "first_states": [
+          {
+            "value": "eos",
+            "n": 96
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 96
+          }
+        ],
+        "reasons": [
+          {
+            "value": "none",
+            "n": 96
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": null,
+            "n": 96
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 96
+          }
+        ],
+        "first_wrong_emission": 0,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    },
+    {
+      "end": "exhausted",
+      "counts": {
+        "rows": 32,
+        "first": 0,
+        "returned": 32,
+        "retries": 32,
+        "fallbacks_exact": 32,
+        "first_steps": 600,
+        "retry_steps": 884,
+        "total_steps": 1484,
+        "first_eos": 0,
+        "returned_eos": 32,
+        "first_states": [
+          {
+            "value": "exhausted",
+            "n": 32
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "reasons": [
+          {
+            "value": "exhaustion",
+            "n": 32
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              16,
+              " You",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              17,
+              " You",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              17,
+              " Your",
+              " white"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              17,
+              "<EOS>",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              18,
+              " You",
+              " gold"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              18,
+              " Your",
+              " gold"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              18,
+              "<EOS>",
+              " gold"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              20,
+              " You",
+              " brown"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              20,
+              " Your",
+              " brown"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " brown"
+            ],
+            "n": 2
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_wrong_emission": 32,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    }
+  ],
+  "by_successor": [
+    {
+      "successor": " You",
+      "counts": {
+        "rows": 8,
+        "first": 0,
+        "returned": 8,
+        "retries": 8,
+        "fallbacks_exact": 8,
+        "first_steps": 150,
+        "retry_steps": 218,
+        "total_steps": 368,
+        "first_eos": 0,
+        "returned_eos": 8,
+        "first_states": [
+          {
+            "value": "exhausted",
+            "n": 8
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 8
+          }
+        ],
+        "reasons": [
+          {
+            "value": "exhaustion",
+            "n": 8
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              16,
+              " You",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              17,
+              " You",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              18,
+              " You",
+              " gold"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              20,
+              " You",
+              " brown"
+            ],
+            "n": 2
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "first_wrong_emission": 8,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    },
+    {
+      "successor": " Your",
+      "counts": {
+        "rows": 16,
+        "first": 0,
+        "returned": 16,
+        "retries": 16,
+        "fallbacks_exact": 16,
+        "first_steps": 300,
+        "retry_steps": 516,
+        "total_steps": 816,
+        "first_eos": 0,
+        "returned_eos": 16,
+        "first_states": [
+          {
+            "value": "exhausted",
+            "n": 16
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 16
+          }
+        ],
+        "reasons": [
+          {
+            "value": "exhaustion",
+            "n": 16
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              16,
+              " Your",
+              " red"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              17,
+              " Your",
+              " white"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              18,
+              " Your",
+              " gold"
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              20,
+              " Your",
+              " brown"
+            ],
+            "n": 4
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 16
+          }
+        ],
+        "first_wrong_emission": 16,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    },
+    {
+      "successor": "<EOS>",
+      "counts": {
+        "rows": 8,
+        "first": 0,
+        "returned": 8,
+        "retries": 8,
+        "fallbacks_exact": 8,
+        "first_steps": 150,
+        "retry_steps": 150,
+        "total_steps": 300,
+        "first_eos": 0,
+        "returned_eos": 8,
+        "first_states": [
+          {
+            "value": "exhausted",
+            "n": 8
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 8
+          }
+        ],
+        "reasons": [
+          {
+            "value": "exhaustion",
+            "n": 8
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              16,
+              "<EOS>",
+              " red"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              17,
+              "<EOS>",
+              " white"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              18,
+              "<EOS>",
+              " gold"
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              20,
+              "<EOS>",
+              " brown"
+            ],
+            "n": 2
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "first_wrong_emission": 8,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    }
+  ],
+  "both_pair_exact": {
+    "pairs": 64,
+    "first": 48,
+    "returned": 64
+  },
+  "fault_trace": {
+    "rows": 32,
+    "positions": [
+      {
+        "value": 16,
+        "n": 8
+      },
+      {
+        "value": 17,
+        "n": 8
+      },
+      {
+        "value": 18,
+        "n": 8
+      },
+      {
+        "value": 20,
+        "n": 8
+      }
+    ],
+    "source": [
+      {
+        "value": 11,
+        "n": 32
+      }
+    ],
+    "exit_cursor": [
+      {
+        "value": 11,
+        "n": 32
+      }
+    ],
+    "tokens": [
+      {
+        "value": [
+          " You",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " You",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " You",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " You",
+          " white"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          " Your",
+          " brown"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          " Your",
+          " gold"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          " Your",
+          " red"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          " Your",
+          " white"
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          "<EOS>",
+          " brown"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          "<EOS>",
+          " gold"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          "<EOS>",
+          " red"
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          "<EOS>",
+          " white"
+        ],
+        "n": 2
+      }
+    ]
+  },
+  "cap_edge": {
+    "finished_before_21": 18,
+    "eos_exactly_at_21": 6,
+    "genuine_cap_at_21": 0
+  },
+  "oracle_matched": 32,
+  "examples": [
+    {
+      "id": "05ca6e730b4b7e6de9f1589f4b37689c2d72a7c20fa403830197a9027a3667a7",
+      "first": true,
+      "ret": true,
+      "retry": false,
+      "wrong": null,
+      "last_wrong": null,
+      "first_terminal": "eos",
+      "last_terminal": "eos",
+      "steps": [
+        27,
+        0
+      ],
+      "end": "eos",
+      "reason": "none",
+      "ledger": 0,
+      "hit": false,
+      "reached": false,
+      "boundary": 18,
+      "expected": " You",
+      "gold_length": 27,
+      "source": null,
+      "period": null,
+      "exit_cursor": null,
+      "source_diff": null,
+      "injected_word": null,
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": null,
+      "selection_ok": true,
+      "pair": "1:2:negation:1",
+      "requested_stop": "home",
+      "owed": false
+    },
+    {
+      "id": "06a9bf0ce45fc1d8b24431eb04b4782cd6799936f2f53c231cd9f367977bccc5",
+      "first": true,
+      "ret": true,
+      "retry": false,
+      "wrong": null,
+      "last_wrong": null,
+      "first_terminal": "eos",
+      "last_terminal": "eos",
+      "steps": [
+        24,
+        0
+      ],
+      "end": "eos",
+      "reason": "none",
+      "ledger": 0,
+      "hit": false,
+      "reached": false,
+      "boundary": 16,
+      "expected": " Your",
+      "gold_length": 24,
+      "source": null,
+      "period": null,
+      "exit_cursor": null,
+      "source_diff": null,
+      "injected_word": null,
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": null,
+      "selection_ok": true,
+      "pair": "0:0:question:0",
+      "requested_stop": "stop",
+      "owed": true
+    },
+    {
+      "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+      "first": true,
+      "ret": true,
+      "retry": false,
+      "wrong": null,
+      "last_wrong": null,
+      "first_terminal": "eos",
+      "last_terminal": "eos",
+      "steps": [
+        18,
+        0
+      ],
+      "end": "eos",
+      "reason": "none",
+      "ledger": 0,
+      "hit": false,
+      "reached": false,
+      "boundary": 17,
+      "expected": "<EOS>",
+      "gold_length": 18,
+      "source": null,
+      "period": null,
+      "exit_cursor": null,
+      "source_diff": null,
+      "injected_word": null,
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": null,
+      "selection_ok": true,
+      "pair": "2:2:negation:1",
+      "requested_stop": "stop",
+      "owed": false
+    },
+    {
+      "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+      "first": false,
+      "ret": true,
+      "retry": true,
+      "wrong": [
+        17,
+        " You",
+        " white"
+      ],
+      "last_wrong": null,
+      "first_terminal": "exhausted",
+      "last_terminal": "eos",
+      "steps": [
+        18,
+        27
+      ],
+      "end": "exhausted",
+      "reason": "exhaustion",
+      "ledger": 0,
+      "hit": true,
+      "reached": true,
+      "boundary": 17,
+      "expected": " You",
+      "gold_length": 27,
+      "source": 11,
+      "period": 74,
+      "exit_cursor": 11,
+      "source_diff": 17,
+      "injected_word": " white",
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": true,
+      "selection_ok": true,
+      "pair": "2:1:question:1",
+      "requested_stop": "home",
+      "owed": false
+    },
+    {
+      "id": "0186e8bbfe4cb5a37fceb23c1b837e0391cf50396c7871e7a1b700cf16d2ceb0",
+      "first": false,
+      "ret": true,
+      "retry": true,
+      "wrong": [
+        16,
+        " Your",
+        " red"
+      ],
+      "last_wrong": null,
+      "first_terminal": "exhausted",
+      "last_terminal": "eos",
+      "steps": [
+        17,
+        33
+      ],
+      "end": "exhausted",
+      "reason": "exhaustion",
+      "ledger": 0,
+      "hit": true,
+      "reached": true,
+      "boundary": 16,
+      "expected": " Your",
+      "gold_length": 33,
+      "source": 11,
+      "period": 73,
+      "exit_cursor": 11,
+      "source_diff": 16,
+      "injected_word": " red",
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": true,
+      "selection_ok": true,
+      "pair": "0:1:negation:0",
+      "requested_stop": "home",
+      "owed": true
+    },
+    {
+      "id": "1b35fd7c338dcde2076978485dba3148b9b2d61060a9a1ddacb581d74f7af8d8",
+      "first": false,
+      "ret": true,
+      "retry": true,
+      "wrong": [
+        20,
+        "<EOS>",
+        " brown"
+      ],
+      "last_wrong": null,
+      "first_terminal": "exhausted",
+      "last_terminal": "eos",
+      "steps": [
+        21,
+        21
+      ],
+      "end": "exhausted",
+      "reason": "exhaustion",
+      "ledger": 0,
+      "hit": true,
+      "reached": true,
+      "boundary": 20,
+      "expected": "<EOS>",
+      "gold_length": 21,
+      "source": 11,
+      "period": 77,
+      "exit_cursor": 11,
+      "source_diff": 20,
+      "injected_word": " brown",
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": true,
+      "selection_ok": true,
+      "pair": "3:1:negation:1",
+      "requested_stop": "stop",
+      "owed": false
+    }
+  ]
+}

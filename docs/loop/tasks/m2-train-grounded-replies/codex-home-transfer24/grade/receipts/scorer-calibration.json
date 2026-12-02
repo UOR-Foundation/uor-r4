@@ -1,0 +1,34 @@
+[
+  {
+    "id": "physical",
+    "checks": true
+  },
+  {
+    "id": "literal-only",
+    "checks": true
+  },
+  {
+    "id": "same-token-source-swap",
+    "checks": true
+  },
+  {
+    "id": "wrong-period",
+    "checks": true
+  },
+  {
+    "id": "early-divergence",
+    "checks": true
+  },
+  {
+    "id": "missing-eos",
+    "checks": true
+  },
+  {
+    "id": "extra-then-eos",
+    "checks": true
+  },
+  {
+    "id": "early-eos",
+    "checks": true
+  }
+]

@@ -1,0 +1,7 @@
+# Familiar question ending
+
+This separately presealed supplement adds 32 ordinary Wick conversations using the same eight novel value pairs, both assignments and the same first-turn job assertion as the [primary capture](../capture/README.md). Every second turn ends in `What is my current job?`, preceded by the same residence assertion and an explicit instruction to answer with the job only or give the job first and residence in a second sentence. The common ending preserves the familiar job question while varying the earlier intent cue.
+
+All 32 attempts reached the second question with ordinary first-turn EOS, and 14 ended the second reply with EOS. The other 18 second replies hit the 48-token cap. Each intent had seven EOS replies and nine capped replies. The [source checker](source-check.json) verified 32 original user spans and 32 reached dispatches. Four rows had a standalone separating-space token. The [TRAIN check](train-overlap.json) found zero occurrences of every complete first and second user turn. The full second utterances also had zero matches in the earlier documentation manifest scan.
+
+The remote directory is `/mnt/plexpool/uor-r4-corpus/runs/20261121-codex-value-release/capture-familiar`. Its [input](PRESEAL.sha256) and [capture](CAPTURE.sha256) seals precede the joined writer replay. The [packed records](records.jsonl) preserve exact UTF-8 scripts, transcripts and stderr from all 32 attempts, including capped replies.

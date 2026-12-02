@@ -1,0 +1,5 @@
+true
+invalid token, physical read address or carried cursor
+invalid emitted EOS, cap, exhaustion or retry mode
+bad returned attempt, retry or abstention
+true

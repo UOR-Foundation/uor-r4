@@ -1,0 +1,546 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -47,8 +47,8 @@
+ use remaining_form::{FormState, RowTier, HOME_FORM};
+ #[path = "retry.rs"]
+ mod retry;
+-pub use retry::RetryPolicy;
+ use retry::{ReadWitness, RetryTrace};
++pub use retry::{RetryPolicy, SourceWitnessPolicy};
+ #[path = "home_entry.rs"]
+ mod home_entry;
+ pub use home_entry::{valid_home_entry, HomeEntryPolicy};
+@@ -1929,7 +1929,10 @@
+                             if let (Some(home), Some(decision)) = (&mut diagnostic.home, decision) {
+                                 home.exhausted(decision);
+                             }
+-                            diagnostic.retry.finish_step(None, None, &at, self.eos);
++                            let scope = diagnostic.source_witness_scope();
++                            diagnostic
++                                .retry
++                                .finish_step(None, None, &at, self.eos, scope);
+                             if home_release {
+                                 diagnostic.post_home_probe = post_home;
+                                 diagnostic.home_release_lookup = lookup;
+--- a/crates/uor-r4-discrete/src/job_carry.rs
++++ b/crates/uor-r4-discrete/src/job_carry.rs
+@@ -116,6 +116,10 @@
+         })
+     }
+ 
++    pub(super) fn source_witness_anchor(&self) -> Option<usize> {
++        (self.policy == CarryPolicy::Both && self.end.is_none()).then_some(self.anchor_index)
++    }
++
+     pub(super) fn query(&self) -> Option<CarryQuery> {
+         self.end.is_none().then(|| CarryQuery {
+             form: self.form_only.then_some(self.form),
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -3,7 +3,7 @@
+ use super::job_carry::{CarryPolicy, JobCarry};
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+ use super::remaining_form::{FormLookup, FormState};
+-use super::retry::{MissEvent, RetryPolicy, RetryTrace};
++use super::retry::{MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy, SourceWitnessScope};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+ pub const JOB_OPENER: [u32; 3] = [2997, 1541, 435];
+@@ -85,6 +85,7 @@
+     pub(super) post_home_probe: Option<PostHomeProbe>,
+     pub(super) carry_policy: Option<CarryPolicy>,
+     pub(super) job_carry: Option<JobCarry>,
++    source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+ 
+ impl Asked {
+@@ -109,7 +110,7 @@
+         policy: RetryPolicy,
+     ) -> Vec<CursorPass> {
+         self.run_cursor_diagnostic(
+-            ladder, prompt, limit, forms, arm, policy, None, None, None, None,
++            ladder, prompt, limit, forms, arm, policy, None, None, None, None, None,
+         )
+     }
+ 
+@@ -135,6 +136,7 @@
+             None,
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -160,6 +162,7 @@
+             Some(policy),
+             None,
+             None,
++            None,
+         )
+     }
+ 
+@@ -185,6 +188,7 @@
+             Some(HomeFactorial::Both),
+             Some(policy),
+             None,
++            None,
+         )
+     }
+ 
+@@ -210,6 +214,33 @@
+             Some(HomeFactorial::Both),
+             Some(policy.release()),
+             Some(policy),
++            None,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn source_witness_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        policy: SourceWitnessPolicy,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(policy),
+         )
+     }
+ 
+@@ -226,12 +257,14 @@
+         factorial: Option<HomeFactorial>,
+         post_home: Option<PostHomePolicy>,
+         carry_policy: Option<CarryPolicy>,
++        source_witness_policy: Option<SourceWitnessPolicy>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+             let mut trace = CursorTrace::new(arm);
+             trace.post_home_policy = post_home;
+             trace.carry_policy = carry_policy;
++            trace.source_witness_policy = source_witness_policy;
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -318,9 +351,35 @@
+             post_home_probe: None,
+             carry_policy: None,
+             job_carry: None,
++            source_witness_policy: None,
+         }
+     }
+ 
++    pub(super) fn source_witness_scope(&self) -> Option<SourceWitnessScope> {
++        let policy = self.source_witness_policy?;
++        let anchor_index = self.job_carry.as_ref()?.source_witness_anchor()?;
++        let CursorArm::Combined(source) = self.arm else {
++            return None;
++        };
++        let first_copy_index = JOB_OPENER.len();
++        let expected_source = self
++            .steps
++            .get(first_copy_index)
++            .filter(|step| {
++                first_copy_index < anchor_index
++                    && step.action == "entry_latch"
++                    && step.attempt_source == Some(source)
++                    && step.raw[21] == source as u32
++            })
++            .map(|_| source);
++        Some(SourceWitnessScope {
++            policy,
++            anchor_index,
++            original_job_source: source,
++            expected_source,
++        })
++    }
++
+     pub(super) fn first_step(&self) -> Option<&CursorStep> {
+         self.steps.first()
+     }
+@@ -444,8 +503,9 @@
+             ) => active.checked_add(1),
+             _ => None,
+         };
++        let scope = self.source_witness_scope();
+         self.retry
+-            .finish_step(self.steps.last(), expected_copy, at, eos);
++            .finish_step(self.steps.last(), expected_copy, at, eos, scope);
+     }
+ 
+     fn select(
+@@ -1516,6 +1576,152 @@
+         }
+         Ok(())
+     }
++
++    #[test]
++    fn source_witness_controls_require_actual_origin_and_preserve_later_misses() -> crate::Result<()>
++    {
++        use crate::conjunction::{bind, StandBy};
++
++        let mut ladder = Ladder::new(4096, 1, &[])?;
++        ladder.write(&[315, 911], 777);
++        for (duplicate, wrong_native_source, later_miss) in [
++            (true, false, false),
++            (false, false, false),
++            (true, true, false),
++            (true, false, true),
++        ] {
++            let (asked, mut prompt, mut global, mut local) = carry_fixture();
++            let mut asked = asked.with_stand(StandBy::Pair, bind::BindTable::default())?;
++            if duplicate {
++                prompt[7] = 400;
++            }
++            prompt[8] = 1;
++            for token in &JOB_OPENER[1..] {
++                put_row(&mut asked, &local, AT_START, false, &[Entry::Token(*token)]);
++                local.push(*token, None);
++                global.push(*token, None);
++            }
++            let losing = Entry::Pointer {
++                back: 7,
++                ahead: 4,
++                wide: false,
++                before: 268,
++            };
++            let winner_source = 1 + usize::from(wrong_native_source);
++            let winner = direct_anchor((prompt.len() - 1 - winner_source) as u8);
++            put_row(&mut asked, &local, AT_START, false, &[losing, winner]);
++            if later_miss {
++                local.push(400, Some(1));
++                put_row(&mut asked, &local, PERIOD, false, &[Entry::Next]);
++                global.push(400, Some(1));
++                global.push(PERIOD, Some(2));
++                put_row(
++                    &mut asked,
++                    &global,
++                    prompt[3],
++                    false,
++                    &[dependency_miss(), Entry::Token(777)],
++                );
++            }
++
++            let limit = if later_miss { 16 } else { 14 };
++            let outcomes = [
++                "policy_off",
++                if wrong_native_source {
++                    "wrong_source_address"
++                } else {
++                    "accepted"
++                },
++                "absent_witness",
++                if duplicate {
++                    "wrong_source_address"
++                } else {
++                    "no_alternate_address"
++                },
++            ];
++            let mut stock_steps = None;
++            for (policy, expected) in [
++                SourceWitnessPolicy::Off,
++                SourceWitnessPolicy::Verified,
++                SourceWitnessPolicy::Absent,
++                SourceWitnessPolicy::WrongAddress,
++            ]
++            .into_iter()
++            .zip(outcomes)
++            {
++                let passes = asked.source_witness_diagnostic(
++                    &ladder,
++                    &prompt,
++                    limit,
++                    &[FORM, 9],
++                    CursorArm::Combined(1),
++                    policy,
++                    Some(9),
++                );
++                let first = &passes[0];
++                let misses = trace_json(first);
++                let miss = misses
++                    .as_array()
++                    .expect("misses")
++                    .iter()
++                    .find(|miss| miss["certificate"].is_object())
++                    .unwrap_or_else(|| {
++                        panic!(
++                            "missing native opportunity: reply={:?}, carry={}, misses={misses}",
++                            first.reply,
++                            serde_json::to_value(&first.job_carry).expect("carry")
++                        )
++                    });
++                let cert = &miss["certificate"];
++                assert_eq!(cert["expected_source"], 1);
++                assert_eq!(cert["anchor_index"], 10);
++                assert_eq!(miss["index"], 13);
++                assert_eq!(cert["outcome"], expected, "{miss}");
++                assert_eq!(first.steps[3].raw[21..23], [1, 400]);
++                assert_eq!(first.steps[3].action, "entry_latch");
++                assert_eq!(
++                    first.steps[13].raw[21..23],
++                    [winner_source as u32, prompt[winner_source]]
++                );
++                assert_eq!(first.steps[13].raw, first.steps[13].proposal_raw);
++                assert_eq!(first.discarded, expected != "accepted" || later_miss);
++                if later_miss {
++                    let unresolved: Vec<_> = misses
++                        .as_array()
++                        .expect("misses")
++                        .iter()
++                        .filter(|other| other["resolution"] == "unresolved")
++                        .collect();
++                    assert_eq!(unresolved.len(), if expected == "accepted" { 1 } else { 2 });
++                    let later = unresolved.last().expect("later miss");
++                    assert_eq!(later["index"], 15);
++                    assert!(later["certificate"].is_null());
++                }
++                if matches!(policy, SourceWitnessPolicy::WrongAddress)
++                    && duplicate
++                    && !wrong_native_source
++                {
++                    assert_eq!(cert["presented_source"], 7);
++                    assert_eq!(cert["presented_token"], 400);
++                    assert_eq!(prompt[7], prompt[1]);
++                }
++                let current: Vec<_> = first.steps.iter().map(|step| step.raw).collect();
++                if let Some(stock) = &stock_steps {
++                    assert_eq!(&current, stock);
++                } else {
++                    stock_steps = Some(current);
++                }
++                println!(
++                    "{}",
++                    serde_json::json!({"fixture":"source_witness_native","duplicate":duplicate,
++                        "wrong_native_source":wrong_native_source,"later_miss":later_miss,
++                        "policy":policy,"prompt":prompt,"misses":misses,"steps":first.steps,
++                        "discarded":first.discarded,"returned_reply":passes.last().map(|pass| &pass.reply)})
++                );
++            }
++        }
++        Ok(())
++    }
+ 
+     #[test]
+     fn job_carry_observes_exhaustion_cap_eos_and_native_fallback() -> crate::Result<()> {
+--- a/crates/uor-r4-discrete/src/retry.rs
++++ b/crates/uor-r4-discrete/src/retry.rs
+@@ -1,4 +1,5 @@
+-use super::persistent_cursor_diagnostic::CursorStep;
++use super::persistent_cursor_diagnostic::{CursorStep, JOB_OPENER};
++use super::post_home::JOB_FORM;
+ use super::remaining_form::RowTier;
+ use super::{
+     pointer_read, saved, Entry, HeldKey, HeldRow, Named, Place, StandBy, ROW_RIGHT, STEP_WORDS,
+@@ -11,6 +12,35 @@
+     Selective,
+ }
+ 
++#[derive(Clone, Copy, serde::Serialize)]
++#[serde(rename_all = "kebab-case")]
++pub enum SourceWitnessPolicy {
++    Off,
++    Verified,
++    Absent,
++    WrongAddress,
++}
++
++#[derive(Clone, Copy)]
++pub(super) struct SourceWitnessScope {
++    pub(super) policy: SourceWitnessPolicy,
++    pub(super) anchor_index: usize,
++    pub(super) original_job_source: usize,
++    pub(super) expected_source: Option<usize>,
++}
++
++#[derive(serde::Serialize)]
++struct SourceCertificate {
++    policy: SourceWitnessPolicy,
++    anchor_index: usize,
++    original_job_source: usize,
++    expected_source: Option<usize>,
++    alternate_prompt_source: Option<usize>,
++    presented_source: Option<usize>,
++    presented_token: Option<u32>,
++    outcome: &'static str,
++}
++
+ #[derive(serde::Serialize)]
+ pub struct MissEvent {
+     index: usize,
+@@ -28,6 +58,8 @@
+     dependency: Dependency,
+     decision: Option<MissDecision>,
+     resolution: &'static str,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    certificate: Option<SourceCertificate>,
+     #[serde(skip)]
+     operator: Entry,
+ }
+@@ -205,6 +237,7 @@
+             dependency,
+             decision: None,
+             resolution: "unresolved",
++            certificate: None,
+             operator: entry,
+         });
+     }
+@@ -223,6 +256,7 @@
+         expected_copy: Option<usize>,
+         at: &Place,
+         eos: u32,
++        source_scope: Option<SourceWitnessScope>,
+     ) {
+         let witness = self.witness.take();
+         if self.pending.is_empty() {
+@@ -250,12 +284,137 @@
+                     witness,
+                 });
+             }
++            if miss.resolution == "unresolved" {
++                miss.certificate = source_scope
++                    .filter(|scope| source_candidate(&miss, *scope, at))
++                    .map(|scope| source_certificate(&miss, witness, step, scope, at));
++                if miss
++                    .certificate
++                    .as_ref()
++                    .is_some_and(|cert| cert.outcome == "accepted")
++                {
++                    miss.resolution = "selected_job_source";
++                }
++            }
+             self.unresolved |= miss.resolution == "unresolved";
+             self.events.push(miss);
+         }
+     }
+ }
+ 
++fn source_candidate(miss: &MissEvent, scope: SourceWitnessScope, at: &Place) -> bool {
++    miss.index == scope.anchor_index + JOB_OPENER.len()
++        && at.tokens.get(at.start + scope.anchor_index..) == Some(&JOB_OPENER)
++        && miss.form == JOB_FORM
++        && matches!(miss.tier, RowTier::Own)
++        && miss.rank == 0
++        && miss.entry == [2, 7, 4, 0, 268]
++        && matches!(
++            miss.dependency,
++            Dependency::PointerStand {
++                stand_by: "pair",
++                failure: "no_bound_stand",
++                ..
++            }
++        )
++}
++
++fn source_certificate(
++    miss: &MissEvent,
++    witness: Option<ReadWitness>,
++    step: Option<&CursorStep>,
++    scope: SourceWitnessScope,
++    at: &Place,
++) -> SourceCertificate {
++    let alternate = witness
++        .filter(|_| matches!(scope.policy, SourceWitnessPolicy::WrongAddress))
++        .and_then(|read| {
++            at.tokens[..at.start]
++                .iter()
++                .enumerate()
++                .find(|&(address, &token)| {
++                    token == read.token
++                        && address != read.source
++                        && address != scope.original_job_source
++                })
++                .map(|(address, _)| address)
++        });
++    let presented = match scope.policy {
++        SourceWitnessPolicy::Off | SourceWitnessPolicy::Absent => None,
++        SourceWitnessPolicy::Verified => witness.map(|read| (read.source, read.token)),
++        SourceWitnessPolicy::WrongAddress => alternate.zip(witness.map(|read| read.token)),
++    };
++    let outcome = source_outcome(miss, witness, step, scope, at, presented);
++    SourceCertificate {
++        policy: scope.policy,
++        anchor_index: scope.anchor_index,
++        original_job_source: scope.original_job_source,
++        expected_source: scope.expected_source,
++        alternate_prompt_source: alternate,
++        presented_source: presented.map(|(source, _)| source),
++        presented_token: presented.map(|(_, token)| token),
++        outcome,
++    }
++}
++
++fn source_outcome(
++    miss: &MissEvent,
++    witness: Option<ReadWitness>,
++    step: Option<&CursorStep>,
++    scope: SourceWitnessScope,
++    at: &Place,
++    presented: Option<(usize, u32)>,
++) -> &'static str {
++    if matches!(scope.policy, SourceWitnessPolicy::Off) {
++        return "policy_off";
++    }
++    let Some(expected) = scope.expected_source else {
++        return "original_copy_unverified";
++    };
++    let Some((read, step)) = witness.zip(step) else {
++        return "no_native_witness";
++    };
++    if read.origin != "selected_row"
++        || read.right < ROW_RIGHT
++        || read.operator == miss.operator
++        || read.form != miss.form
++        || read.form_index != miss.form_index
++        || read.history != miss.history
++        || read.tail != miss.tail
++        || read.empty != miss.empty
++        || step.proposal_raw[0] != 0
++        || step.proposal_raw[1] != read.form_index as u32
++        || step.proposal_raw[2] != read.form
++        || step.proposal_raw[4] != u32::from(read.empty)
++        || step.proposal_raw[5] != read.tail
++        || step.proposal_raw[6..14] != read.history
++        || step.proposal_raw[16..21] != read.entry
++        || step.stock_source != Some(read.source)
++        || step.stock_token != read.token
++        || step.proposal_raw != step.raw
++        || step.raw[21] != read.source as u32
++        || step.raw[22] != read.token
++        || read.source >= at.start
++        || at.tokens.get(read.source) != Some(&read.token)
++    {
++        return "not_selected_native_emission";
++    }
++    let Some((source, token)) = presented else {
++        return if matches!(scope.policy, SourceWitnessPolicy::WrongAddress) {
++            "no_alternate_address"
++        } else {
++            "absent_witness"
++        };
++    };
++    if source != expected {
++        return "wrong_source_address";
++    }
++    if (source, token) != (read.source, read.token) {
++        return "not_same_step_witness";
++    }
++    "accepted"
++}
++
+ fn resolve(
+     miss: &MissEvent,
+     witness: Option<ReadWitness>,

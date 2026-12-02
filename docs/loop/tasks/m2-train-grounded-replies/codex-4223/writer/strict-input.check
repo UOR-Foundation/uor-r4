@@ -1,0 +1,11 @@
+Rejected supplied-null
+Rejected supplied-address
+Rejected alias-address
+Rejected unknown-metadata
+Rejected extra-top-level
+Rejected missing-job
+Rejected forged-ordinary
+Rejected sidecar
+Rejected original-oracle-possessive
+Rejected oracle-prior-role
+Rejected oracle-no-period

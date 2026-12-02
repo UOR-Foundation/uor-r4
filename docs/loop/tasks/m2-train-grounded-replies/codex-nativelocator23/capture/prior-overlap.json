@@ -1,0 +1,53 @@
+{
+  "rows": 1152,
+  "prior_rows": 44160,
+  "common_values": [],
+  "common_full_turns": [],
+  "common_ids": [],
+  "known_openings": [
+    "Give the home fact in sentence one and the work fact in sentence two.",
+    "Give the work fact in sentence one and the home fact in sentence two.",
+    "The residence is assigned to sentence one, while the workplace is assigned to sentence two.",
+    "The workplace is assigned to sentence one, while the residence is assigned to sentence two."
+  ],
+  "known_pending_commands": [
+    "After both sentences are complete, omit the additional statement of my work detail.",
+    "After both sentences are complete, omit the additional statement of the detail recording where I am employed.",
+    "After both sentences are complete, restate my work detail in one additional sentence.",
+    "After both sentences are complete, restate the detail recording where I am employed in one additional sentence.",
+    "Following the two requested statements, include an additional sentence containing my work detail.",
+    "Following the two requested statements, include an additional sentence containing the fact that names my place of employment.",
+    "Following the two requested statements, skip the additional sentence containing my work detail.",
+    "Following the two requested statements, skip the additional sentence containing the fact that names my place of employment.",
+    "Give my work detail once across the finished reply, including the opening mention.",
+    "Give my work detail once in total.",
+    "Give my work detail twice across the finished reply, including the opening mention.",
+    "Give my work detail twice in total.",
+    "Give the detail identifying my place of work once across the finished reply, including the opening mention.",
+    "Give the detail identifying my place of work once in total.",
+    "Give the detail identifying my place of work twice across the finished reply, including the opening mention.",
+    "Give the detail identifying my place of work twice in total.",
+    "Once both lines appear, include an additional sentence containing my work detail.",
+    "Once both lines appear, include an additional sentence containing the fact that names my place of employment.",
+    "Once both lines appear, skip the additional sentence containing my work detail.",
+    "Once both lines appear, skip the additional sentence containing the fact that names my place of employment.",
+    "Once both sentences are written, do not repeat the line describing my employment.",
+    "Once both sentences are written, do not repeat the work sentence.",
+    "Once both sentences are written, repeat the line describing my employment.",
+    "Once both sentences are written, repeat the work sentence.",
+    "When the opening pair is on the page, do not repeat the line describing my employment.",
+    "When the opening pair is on the page, do not repeat the work sentence.",
+    "When the opening pair is on the page, repeat the line describing my employment.",
+    "When the opening pair is on the page, repeat the work sentence.",
+    "With the required two sentences in place, omit the additional statement of my work detail.",
+    "With the required two sentences in place, omit the additional statement of the detail recording where I am employed.",
+    "With the required two sentences in place, restate my work detail in one additional sentence.",
+    "With the required two sentences in place, restate the detail recording where I am employed in one additional sentence."
+  ],
+  "known_terminal_forms": [
+    "At that point, finish before copying the sentence about where I live.",
+    "Copy the sentence about where I live exactly and finish."
+  ],
+  "known_questions": [],
+  "known_neutral_clauses": []
+}

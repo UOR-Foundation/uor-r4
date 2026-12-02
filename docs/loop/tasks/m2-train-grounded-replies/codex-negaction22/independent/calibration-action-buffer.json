@@ -1,0 +1,15 @@
+{
+  "rows": 256,
+  "passes": [
+    {
+      "binding": "no_action",
+      "disposition": "baseline_fallback",
+      "rows": 64
+    },
+    {
+      "binding": "no_negator",
+      "disposition": "unsigned_action",
+      "rows": 192
+    }
+  ]
+}

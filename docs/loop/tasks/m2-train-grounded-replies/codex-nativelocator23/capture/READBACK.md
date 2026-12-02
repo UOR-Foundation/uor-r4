@@ -1,0 +1,3 @@
+# Capture readback correction
+
+After `collect.sh collect`, run `bash readback-corrected-wick.sh` as the final replay step. The original supplementary checker remains in the pre-stock seal with its rejected result recorded. It compared the full copied source IDs from the value-only start and used the wrong name for the stock client's token cap. Both new values encode the leading space as token 223 at the source entry. The corrected checker reads the complete source range from that entry, verifies the standalone separator between the two starts, and requires `max_tokens` for the 48-token cap. The correction is sealed in the final capture manifest with the original checker and stock artifacts intact.

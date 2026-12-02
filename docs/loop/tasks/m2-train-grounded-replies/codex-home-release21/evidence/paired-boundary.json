@@ -1,0 +1,1410 @@
+[
+  {
+    "pair": "p0-a0-w0",
+    "wording": "w0",
+    "job": "mint bridge",
+    "home": "snow attic",
+    "two_id": "7606b9de2dfc5f5f1ea7dd5bcbbf190b299bdde95dee5995b2aaacb923b43750",
+    "three_id": "83359d7ed11d70915f5bf51df6f3c2f34e0da726402e638652e77cc0345ad0fb",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a0-w1",
+    "wording": "w1",
+    "job": "mint bridge",
+    "home": "snow attic",
+    "two_id": "077826fe6f55bff03753895dbb19a2b3fb7ca8530e31e2b4a13d442b99ef8bee",
+    "three_id": "8ad62b4a24e1fbca5c34bba364a603de85eaa40aaf289b3d7fd401418e6b50b2",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a0-w2",
+    "wording": "w2",
+    "job": "mint bridge",
+    "home": "snow attic",
+    "two_id": "affcae45ca12a07a4fea6083865a1fa6f43954ace78fb40a3ce31f3216be6503",
+    "three_id": "0d2d0e4859c9c2f821e198fbbf8d5813ec71a63a578ebf48a9fe449253f74dfb",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a0-w3",
+    "wording": "w3",
+    "job": "mint bridge",
+    "home": "snow attic",
+    "two_id": "5cf2ad5d96e30159d131873981ed605e44a2a3409d71f064d4ae49f98b6bb897",
+    "three_id": "72a0f5797dc1b6bcfb5bd14159b7c699917a9e05a0480c195eb26c1158ae92a6",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a1-w0",
+    "wording": "w0",
+    "job": "snow attic",
+    "home": "mint bridge",
+    "two_id": "d9fc6756cefe05157f4d250df9aed1d74f526ad6057c25525a1d363ba0763d5d",
+    "three_id": "dc7ff9a320ff5791fcd90d3a88cd1635f7a3efe2810d63493136bc840b1f552e",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a1-w1",
+    "wording": "w1",
+    "job": "snow attic",
+    "home": "mint bridge",
+    "two_id": "d036bef70bf614fc0b00eb954218eb48564bed52511d484dfd98b9185027be00",
+    "three_id": "ea343f2e48cfd2942dc9d59e5a64ac104fb35a88e3d25476094cf695b26a87c6",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a1-w2",
+    "wording": "w2",
+    "job": "snow attic",
+    "home": "mint bridge",
+    "two_id": "016abf2c9a5a7b68a3a4dcc0e1db0ba8692e30757e6a751e729abd4133a2ff7d",
+    "three_id": "8726ba7c97c11d296c8acbc90d5145f6fb02c6f4cf63606879f23040de291aa8",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p0-a1-w3",
+    "wording": "w3",
+    "job": "snow attic",
+    "home": "mint bridge",
+    "two_id": "ebb459e7f2dc9b23b7592e66412e40e3b4828f3749dcc539db982a1c4ec09a73",
+    "three_id": "63dd96d59664e00423b42094c6ac13a43658c392c837f0497d692f4ba836a684",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a0-w0",
+    "wording": "w0",
+    "job": "lime gate",
+    "home": "fern hall",
+    "two_id": "3c746a57a3cb5552215826d56b7f938dec206f4b012c8b0882b1a4e3fd44dfb1",
+    "three_id": "3b16d86596667fcf06edf869aa41aeba422ddbc92b3d83036063f1769b03e683",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a0-w1",
+    "wording": "w1",
+    "job": "lime gate",
+    "home": "fern hall",
+    "two_id": "df09bd8eb2d888c7ab980050a0856caf1d96554d1f1fd5115b2d855878c86744",
+    "three_id": "3481f961ef547a39df16064e9b7ed1e9efc4ac2c0532fe6110edf3811737163c",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a0-w2",
+    "wording": "w2",
+    "job": "lime gate",
+    "home": "fern hall",
+    "two_id": "ef60e83b552112b7ec9a2249df1efc09b8da89576908d9a9a9db004fef1f60d8",
+    "three_id": "765808678183ec60cd4b21882fd2531311452c10bd102a260b442aed1085d208",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a0-w3",
+    "wording": "w3",
+    "job": "lime gate",
+    "home": "fern hall",
+    "two_id": "b619925f9e3949e97e511c24faa7e46cd5e97e2f3d728316b02abe3366d2f8fa",
+    "three_id": "be55502524eb82a6923093765ce7a6cece1c9643130b5317d6b10b65e92d9f2b",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a1-w0",
+    "wording": "w0",
+    "job": "fern hall",
+    "home": "lime gate",
+    "two_id": "00c767f2ddc24504c6f72fef44a3775356a0da6c1357d7c606e4d79bd8794ae0",
+    "three_id": "656b0b1d02f82866645fa1d4264dbad6c3976bc2196f64d5e9cffdf9f4737e57",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a1-w1",
+    "wording": "w1",
+    "job": "fern hall",
+    "home": "lime gate",
+    "two_id": "ccbe6530bde0e3350e678a435669b392f73ddc85971317b15e9b102cc69c17d1",
+    "three_id": "b83fe8f1d08494135fb5e9ce6d97b28de860e55a9bd935e20378165c5ded7257",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a1-w2",
+    "wording": "w2",
+    "job": "fern hall",
+    "home": "lime gate",
+    "two_id": "de71987818d8054d450f7adda35390704c2dfbe1a13d3998cf95d9d9519f8f2f",
+    "three_id": "d0d62c430a0b51a91249e0dc9d7f3f715c1cd19daa4d890d0f468ca84eb51570",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p1-a1-w3",
+    "wording": "w3",
+    "job": "fern hall",
+    "home": "lime gate",
+    "two_id": "ea4bdae561cce2c257b8d902a46110cd07e5338d9d4b92a53358083efa53b1d0",
+    "three_id": "24240b2812d7192a84acbe472a7f52cbbd755fe5559ffd389b022fbf85650354",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a0-w0",
+    "wording": "w0",
+    "job": "grape barn",
+    "home": "ash tower",
+    "two_id": "cc580dfd3e69664fbc0b9c3a8277887bfce4ec89245887d85499c45cf6360c19",
+    "three_id": "5809fcb01e256ffa2cdaae19f3aae59329deaf9a842481b5a34b2099aaece58e",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a0-w1",
+    "wording": "w1",
+    "job": "grape barn",
+    "home": "ash tower",
+    "two_id": "9ff3c41aba8c69007949db87d3cc81871c8744454689eaba6d482fea784596f4",
+    "three_id": "ecd31b03cbfdc83744b0f80c5f0706b841a8b7c3bd998de7c5f1dea2e11e5340",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a0-w2",
+    "wording": "w2",
+    "job": "grape barn",
+    "home": "ash tower",
+    "two_id": "59c28fcea04262f911b26d2d851db5596298917993f21739e035bb60404be2df",
+    "three_id": "a4ecf4d578c45834fa673856a93e08f931093bae35d5c8a2e010bd0a475538ff",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a0-w3",
+    "wording": "w3",
+    "job": "grape barn",
+    "home": "ash tower",
+    "two_id": "4678c212b9deb3659ffd5abfb15eba02da5c0e4c0dd98cdd23d6bdfd1b1bbf4f",
+    "three_id": "0165e0062af2c9246d037032f8f8b79ae2e09bf6f40f13719df8991c7c1202d0",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a1-w0",
+    "wording": "w0",
+    "job": "ash tower",
+    "home": "grape barn",
+    "two_id": "bb878f7f17229545f2bb4470cf0d1203897df14ab2f0bd8812a923215ca1ad5e",
+    "three_id": "4d0ac73f79ad8b19fab8b98c84f7f76478a3aee046ff01be3f2072bc79162ab2",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a1-w1",
+    "wording": "w1",
+    "job": "ash tower",
+    "home": "grape barn",
+    "two_id": "049cbe14d28d5e201ab3a9921a5922e11705b984a213dee080d116b7f82b6fb5",
+    "three_id": "663a4cdc8c72519ffd8c3268277fce91de7e2c8666e1966d109480885711a12d",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a1-w2",
+    "wording": "w2",
+    "job": "ash tower",
+    "home": "grape barn",
+    "two_id": "bf97622a5c360de6ead3365a44dbcf95f33220752dc275318d04a80fbd47fbf7",
+    "three_id": "9dfc9f757fd1ac5e16e033556bdb8790a7ecd68f7d51014b945703f733f23ea3",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p2-a1-w3",
+    "wording": "w3",
+    "job": "ash tower",
+    "home": "grape barn",
+    "two_id": "37ba43f5fcf2079176c2c6ca59434430b2bd08f9fd74ee06f83406b6e20b7117",
+    "three_id": "fb799bff339be0b2b4b9de01e929c54c14ee6fea6537b82b6a5bcf58516f1099",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a0-w0",
+    "wording": "w0",
+    "job": "olive mill",
+    "home": "peach lodge",
+    "two_id": "ce0159e447f3d65022e8e6f3783449f709cec9f431871e4bbd3c8ec16d49715a",
+    "three_id": "72d1167c3c2d8e740ed878367d3f1c462dfe381daa10b4a3af9c9319cb322433",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a0-w1",
+    "wording": "w1",
+    "job": "olive mill",
+    "home": "peach lodge",
+    "two_id": "1441abadd979a3045a179dfe0aad7b1406fad96245ed89d831856b9c3ae2aa65",
+    "three_id": "55d101fe523448953c3f2dbfe7019eefa7411ecda1e3f1046f2806779afe6a31",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a0-w2",
+    "wording": "w2",
+    "job": "olive mill",
+    "home": "peach lodge",
+    "two_id": "32ee4a5645a3247619c1c6d22c74b8381a31ebb47d914624fec42764fdff2365",
+    "three_id": "4a45bfd8d6f6dba0d53160a35839a199ec55037cec54cb3a0cdb3610eeac111c",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a0-w3",
+    "wording": "w3",
+    "job": "olive mill",
+    "home": "peach lodge",
+    "two_id": "e17d8041159efd738333120dafa9978cea0c6d2958584b87a4ba8c84d33bd96e",
+    "three_id": "f2066dd87103bbac81b19049650bb055de4844f862db25f7f314aeb4e918d78c",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a1-w0",
+    "wording": "w0",
+    "job": "peach lodge",
+    "home": "olive mill",
+    "two_id": "87504eb88c178d5828acc5a9873b9afc41b89bf6f250c00a9bcc92662712cb0f",
+    "three_id": "67da97f98f8159703596cddcf651a87f1c1e73ba85864e906bccfa141eea439b",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a1-w1",
+    "wording": "w1",
+    "job": "peach lodge",
+    "home": "olive mill",
+    "two_id": "9b6556e1344de664f90dd3e08cdcdacd572f9a0fe5b54128721b07521e5e7847",
+    "three_id": "63840e96c62557324aaefd67ea343ed9409bb8b5b18a9941f43c69de511521db",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1,
+      1
+    ],
+    "exact": [
+      true,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a1-w2",
+    "wording": "w2",
+    "job": "peach lodge",
+    "home": "olive mill",
+    "two_id": "a6a06d332c13d3e8e878b0d3c14322801506424a4ef2c8d3da8c80557ac5aee6",
+    "three_id": "56473991e7df7a0d190f7165309b93d8f6e6fafdde207437fdbe43e00ce0ae48",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p3-a1-w3",
+    "wording": "w3",
+    "job": "peach lodge",
+    "home": "olive mill",
+    "two_id": "1befaff96d9581fb5537192bf7cfd5780e0ccfa6255266cb94fa6beed9c1ef31",
+    "three_id": "bd4857fd41019dae8ada8ebb96b1f059b8d377e0e9f6f5e204ca8cf4b1160470",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a0-w0",
+    "wording": "w0",
+    "job": "sand depot",
+    "home": "blue loft",
+    "two_id": "4bb06447f689985f4e88a0ebec2471569831aeb7525816cf0ff31e452408a4ff",
+    "three_id": "70aec26f1de53366ef37697d7ac1a6237f276eca7520b53bc86d1ef36243ab32",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a0-w1",
+    "wording": "w1",
+    "job": "sand depot",
+    "home": "blue loft",
+    "two_id": "532e9d5d516740a1cfa77b1ff979a8e4e5869665b1d1586936fc8f4ee2269547",
+    "three_id": "fc4aa08c6506e3a3e0826280452ee8d53b25acf0cfedf4c94b833f8825176642",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a0-w2",
+    "wording": "w2",
+    "job": "sand depot",
+    "home": "blue loft",
+    "two_id": "6b75735729cbb3fa1f2dfc7acb5f357eafbdaf7c94e2c314965d05c60f291ce4",
+    "three_id": "dbbc03d421074822e10ed1433864c3441dadbd2c57ff4d65f3f9a33772778dca",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a0-w3",
+    "wording": "w3",
+    "job": "sand depot",
+    "home": "blue loft",
+    "two_id": "fb8ddbe7a667333d90ef8ac5cb36960750e2cb620b1a8fd1b19a248a436949cf",
+    "three_id": "1175da06b281a5c6acdd08fcd6357fa96b181cb70b60666f94896e30272a423f",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a1-w0",
+    "wording": "w0",
+    "job": "blue loft",
+    "home": "sand depot",
+    "two_id": "6d03e818f77b87ae0833a66f7657b98bafb42ab98bd4b021de5864ae041dc4f9",
+    "three_id": "60fb6943fc5c484f37cea55f7e438af46f4c1261e02bd5828a7f02532ba8ac2b",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a1-w1",
+    "wording": "w1",
+    "job": "blue loft",
+    "home": "sand depot",
+    "two_id": "f98614a2422ad68bad1b465653595fee8838e57d3a113eb6e59eb22c3561acbf",
+    "three_id": "86d7130057be9d156b327bd2ff4f46c48e25516a4b47fe756bb51de3e0316f41",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a1-w2",
+    "wording": "w2",
+    "job": "blue loft",
+    "home": "sand depot",
+    "two_id": "97e98076f1b5d224f92c35a905227e3ee3dee7ac883db10ab3e2f42a158eb5c8",
+    "three_id": "428b909fb84a8e12c5e2262d15a2991e0e54caac39ab7d911d46dc3e7ac679b5",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p4-a1-w3",
+    "wording": "w3",
+    "job": "blue loft",
+    "home": "sand depot",
+    "two_id": "3ae9590f5eda7f611ab33712bc4aa9e98a60244fb693374da4e3a0ce636b0c61",
+    "three_id": "dfe4d416b25ce278933e4abdf5e9921d256dd35ff4f98a13c843e504d4d58c79",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a0-w0",
+    "wording": "w0",
+    "job": "gold forge",
+    "home": "tin pier",
+    "two_id": "6c7fa55a8f2823eda7a2cd3fd3588962e77aa6f118f99fdccf611cde5f10cffb",
+    "three_id": "39732bb84febdb7f2b9fd3fee54c172b9c697b819caca462a5783933d9037699",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a0-w1",
+    "wording": "w1",
+    "job": "gold forge",
+    "home": "tin pier",
+    "two_id": "34fe853b7b70d204220f847d409502d7a4a316b876df37f948e1d6962401c90f",
+    "three_id": "ed522a41d11d3f319827b98a5d8453400d4a991368895a5c4818f5bccc7270fe",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a0-w2",
+    "wording": "w2",
+    "job": "gold forge",
+    "home": "tin pier",
+    "two_id": "cf3d1df104702870991a4d97a3e25efe112d9712cbaf45e412aee6c95e1b0e3c",
+    "three_id": "266d763fddba9437723c61d3e629bc6d913f1ba708420207b1f6340f1f5115df",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a0-w3",
+    "wording": "w3",
+    "job": "gold forge",
+    "home": "tin pier",
+    "two_id": "b138bfa5ce09a61f746f9eea4ba3b207050350fd780611228e83eecc71827545",
+    "three_id": "3de947bdc2b907e5b8e46846e867ca52225d3f2f6bd84597c2f7e9c198254773",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a1-w0",
+    "wording": "w0",
+    "job": "tin pier",
+    "home": "gold forge",
+    "two_id": "c7ba1961103383d5c53ffc46cb15c39579e8f3ae686860ad2444418cf5f28f0c",
+    "three_id": "b182d3b0f4deff17c85b2edb3e523a749bf3f8c5e8321ccaf97ce7e3ed717042",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a1-w1",
+    "wording": "w1",
+    "job": "tin pier",
+    "home": "gold forge",
+    "two_id": "56a75dbb369c0c1d6dcd505a18ca94e0940f66cb82cac032e06fb9186d361277",
+    "three_id": "75221bef13c94b0db69ec390dd233dfacdb54a8f7f2228655a136477cfce92df",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a1-w2",
+    "wording": "w2",
+    "job": "tin pier",
+    "home": "gold forge",
+    "two_id": "7245c189f67fc6a659a76c652238da737cc65888f4777036555398fe13d7b29a",
+    "three_id": "c83a3c6c162750b4617ea0891dec5af3155ac20f634bde88ff741fd4c013f246",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p5-a1-w3",
+    "wording": "w3",
+    "job": "tin pier",
+    "home": "gold forge",
+    "two_id": "caa3f9e5f6ba6caa5cf2e48d64f3343328334df0cd209863af4dae6589d53b7a",
+    "three_id": "c00fd27b404ed06107974cb0344f9aff65742a290af6bdd218664a90163251b7",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a0-w0",
+    "wording": "w0",
+    "job": "pine court",
+    "home": "frost bank",
+    "two_id": "183b35e4589bf35f84c2f2fd4befefcc55ff2032751cf0f7e9f3eb5cf89e4347",
+    "three_id": "fd2728713f26d83ecab8c8d918bba8f3c5b91a03033da70131d41a7b488ed8c3",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a0-w1",
+    "wording": "w1",
+    "job": "pine court",
+    "home": "frost bank",
+    "two_id": "dc92c05d9fceae2b3bc62b515c98917c17bd939681cef23205f5cf9ee9941732",
+    "three_id": "27c1b93005780a4512bb3d0b201299d891b5a703c0bc95da4eda6565598b72b0",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a0-w2",
+    "wording": "w2",
+    "job": "pine court",
+    "home": "frost bank",
+    "two_id": "70edbfb9fd6aaaf808abddc5649dd50ee474b620e9826dc2016baaf386f5d706",
+    "three_id": "c7ac4f0cf99b8ce862a59525a39b58c75224ea241fbbcc271fd3348ecae0148e",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a0-w3",
+    "wording": "w3",
+    "job": "pine court",
+    "home": "frost bank",
+    "two_id": "7bdc6587f3b085c872f53c122e674efd768808524000d768839b6904e95172cd",
+    "three_id": "c4ae0e2becb2ac791feae0938d1bab6d34ffd85b128870818019781a17b59f11",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a1-w0",
+    "wording": "w0",
+    "job": "frost bank",
+    "home": "pine court",
+    "two_id": "11e6dc2525041dec4164e5d1fc4d61d553ca43dccd3a290af3029c5976cd2a49",
+    "three_id": "9615645e1e3ed59e5a2a44ded17e4585d69bd9ce999faea047d35846e75e7815",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a1-w1",
+    "wording": "w1",
+    "job": "frost bank",
+    "home": "pine court",
+    "two_id": "769e95ccb49713d26ebb10e0e0d40dd9fbe2029cfe468aacba4b2ea69a845bb3",
+    "three_id": "41fe0d5af25f28a81f206d6bf16f5b52033d9d2b62804843de13917cdf62e746",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a1-w2",
+    "wording": "w2",
+    "job": "frost bank",
+    "home": "pine court",
+    "two_id": "12bf5953e20edeab10cd039fa919edb3b08cede78258b287689b112e4924a2b0",
+    "three_id": "83e569dfc542ee72fd11999255919062e400154e90cd12f66cbb81b85e1a7521",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p6-a1-w3",
+    "wording": "w3",
+    "job": "frost bank",
+    "home": "pine court",
+    "two_id": "5f602abedf2339933604d56c3ef8e36440919849c9cad701490afc7cad58dc63",
+    "three_id": "62f33ac65477217d5599e2855ae41cc1eb1004911b006bcca688eaa422597715",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a0-w0",
+    "wording": "w0",
+    "job": "plum manor",
+    "home": "clay vault",
+    "two_id": "c85094c9c9bd1943496788d4ecf7c29537f1bd721a1a718cbd591e16b26f7f72",
+    "three_id": "656eafebda8c2d88b0393aabd078e0ba0a8941043bd67f731eae78053044f0dc",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a0-w1",
+    "wording": "w1",
+    "job": "plum manor",
+    "home": "clay vault",
+    "two_id": "80497a2d6312c903e5ac3845d9dd75d4aa486b98b32f27c454416c8b53a215da",
+    "three_id": "5a47e6674f617fd642eb8582f2ee9735024e65560400dd5c6a15b33a27a228c6",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a0-w2",
+    "wording": "w2",
+    "job": "plum manor",
+    "home": "clay vault",
+    "two_id": "ea9a7dc83112c045fbec781f5f2ff36f98cb68ece80a2246676c600681b227c4",
+    "three_id": "9b7fe6d44b67cfc020c3777e32fbad70817560550363e220ea8f29512074f250",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a0-w3",
+    "wording": "w3",
+    "job": "plum manor",
+    "home": "clay vault",
+    "two_id": "97b2a465b23c6d3a60dec70a4309235bc080c8f48fc02447780cb94caa3ebbc1",
+    "three_id": "3f457187cbf212e5f650cb4a3928a728f8f346e72bb1a9079ad1e2c8ebc1200c",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a1-w0",
+    "wording": "w0",
+    "job": "clay vault",
+    "home": "plum manor",
+    "two_id": "c6267534bfae38eb594f5fb0c486cb37de5c86c46a1f9d8e9264bf18201e92ec",
+    "three_id": "e49fdb8a7ce9e7d5783ce860814582f5f8c0da374416683d04ff9442f4073730",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": true,
+    "release_next": [
+      1155,
+      1155
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a1-w1",
+    "wording": "w1",
+    "job": "clay vault",
+    "home": "plum manor",
+    "two_id": "e8cbcbbe725f446085356e5d207d29eda6b9ed122a52cd5217586c8e2cb3b265",
+    "three_id": "852e05eb6fe73d1b51777a3e002ed8d048bff012b55715b86440243b4a25ff36",
+    "reach": [
+      true,
+      true
+    ],
+    "history_equal": true,
+    "queried_rows_equal": false,
+    "release_next": [
+      1601,
+      1049
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a1-w2",
+    "wording": "w2",
+    "job": "clay vault",
+    "home": "plum manor",
+    "two_id": "bbe5c688d3304e4d3a644c36b9db2c1548d242d9688b0915c9d6499f3f2f8e55",
+    "three_id": "9eb5fd8825c0c9355b0b2cf40c8fbeecde26be71d8c59096ca0e989ceadb1116",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  },
+  {
+    "pair": "p7-a1-w3",
+    "wording": "w3",
+    "job": "clay vault",
+    "home": "plum manor",
+    "two_id": "b6f71724fb06477ba4622bc9a94e4011d5a8b2738293c8b061052f6edb78dfc6",
+    "three_id": "2e75834800a733ae2fb47d2a73c553aee41862da570e5ca3eea0d8f2a413b726",
+    "reach": [
+      false,
+      false
+    ],
+    "history_equal": null,
+    "queried_rows_equal": null,
+    "release_next": [
+      null,
+      null
+    ],
+    "exact": [
+      false,
+      false
+    ]
+  }
+]

@@ -1,0 +1,31 @@
+{
+  "groups": [
+    {
+      "attempt": 0,
+      "n": 112,
+      "flags": [
+        {
+          "value": [
+            false,
+            false,
+            false
+          ],
+          "n": 112
+        }
+      ],
+      "misses": []
+    }
+  ],
+  "example": {
+    "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+    "attempt": 0,
+    "discarded": false,
+    "release": 8,
+    "period": 15,
+    "n": 0,
+    "unresolved": false,
+    "terminal": "exhausted",
+    "misses": [],
+    "exclusively_copy": false
+  }
+}

@@ -1,0 +1,120 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -40,3 +40,8 @@
++#[path = "persistent_cursor_diagnostic.rs"]
++mod persistent_cursor_diagnostic;
++use persistent_cursor_diagnostic::CursorTrace;
++pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep};
++
+ fn invalid(message: impl Into<String>) -> Error {
+     Error::Invalid(format!("conjunction: {}", message.into()))
+ }
+@@ -1415,8 +1420,15 @@
+             if forms.is_empty() {
+                 continue;
+             }
+-            let (_, _, missed) =
+-                self.generate(ladder, &forms, &tokens[floor..start], limit, false, None);
++            let (_, _, missed) = self.generate(
++                ladder,
++                &forms,
++                &tokens[floor..start],
++                limit,
++                false,
++                None,
++                None,
++            );
+             if missed {
+                 self.write_forms(&forms, tokens, start, end, true);
+                 wrote = true;
+@@ -1516,11 +1528,11 @@
+             let reply = ladder.reply(prompt, true, self.context, self.bos, self.eos, limit);
+             return (reply, false, Vec::new());
+         }
+-        let (reply, trace, missed) = self.generate(ladder, forms, prompt, limit, false, None);
++        let (reply, trace, missed) = self.generate(ladder, forms, prompt, limit, false, None, None);
+         if !missed {
+             return (reply, true, trace);
+         }
+-        let (reply, mut trace, _) = self.generate(ladder, forms, prompt, limit, true, None);
++        let (reply, mut trace, _) = self.generate(ladder, forms, prompt, limit, true, None, None);
+         trace.insert(0, "empty read".into());
+         (reply, true, trace)
+     }
+@@ -1571,12 +1583,13 @@
+             return (reply, words, false);
+         }
+         let (reply, _, missed) =
+-            self.generate(ladder, forms, prompt, limit, false, Some(&mut words));
++            self.generate(ladder, forms, prompt, limit, false, Some(&mut words), None);
+         if !missed {
+             return (reply, words, false);
+         }
+         words.clear();
+-        let (reply, _, _) = self.generate(ladder, forms, prompt, limit, true, Some(&mut words));
++        let (reply, _, _) =
++            self.generate(ladder, forms, prompt, limit, true, Some(&mut words), None);
+         (reply, words, true)
+     }
+     /// The read half of a TRAIN pass over `reply` given after `prompt`, with
+@@ -1649,6 +1662,7 @@
+         limit: usize,
+         empty: bool,
+         mut words: Option<&mut Vec<u32>>,
++        mut diagnostic: Option<&mut CursorTrace>,
+     ) -> (Vec<u32>, Vec<String>, bool) {
+         let start = prompt.len();
+         let mut trace = Vec::new();
+@@ -1657,12 +1671,16 @@
+         let mut cursor = None;
+         let mut history = History::default();
+         while tokens.len() - start < limit {
+-            let at = self.place(&self.stand, &tokens, start, cursor);
++            let decision = diagnostic
++                .as_deref_mut()
++                .map(|diagnostic| diagnostic.begin_decision(tokens.len() - start, cursor));
++            let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
++            let at = self.place(&self.stand, &tokens, start, lookup_cursor);
+             if self.dump {
+                 trace.extend(self.rows_at(forms, &history, &at, empty));
+             }
+             let held = self.answer(forms, &history, &at, empty, &mut missed);
+-            let named = match held {
++            let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+                     trace.push(format!(
+@@ -1675,6 +1693,9 @@
+                 None => {
+                     let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+                     let Some(token) = ladder.next(seen, true) else {
++                        if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            diagnostic.exhaustion = decision;
++                        }
+                         break;
+                     };
+                     trace.push("ladder".into());
+@@ -1685,6 +1706,12 @@
+                     }
+                 }
+             };
++            if let (Some(diagnostic), Some(decision)) = (diagnostic.as_deref_mut(), decision) {
++                diagnostic.step(
++                    &mut named, &tokens, start, self.bos, self.eos, forms, held, empty, &history,
++                    &at, decision,
++                );
++            }
+             if let Some(words) = words.as_deref_mut() {
+                 step_words(words, forms, held, empty, &history, &at, named);
+             }
+--- a/crates/uor-r4-discrete/src/conjunction/free.rs
++++ b/crates/uor-r4-discrete/src/conjunction/free.rs
+@@ -319,7 +319,7 @@
+                     let seen = window_at(tokens, job.start, this.context, this.bos).len();
+                     let prompt = &tokens[job.start - seen..job.start];
+                     let (_, _, missed) =
+-                        this.generate(ladder, &job.forms, prompt, limit, false, None);
++                        this.generate(ladder, &job.forms, prompt, limit, false, None, None);
+                     missed
+                 })
+                 .cloned()

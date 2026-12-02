@@ -1,0 +1,18 @@
+[package]
+name = "uor-r4-statement-reader-probe"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[[bin]]
+name = "native-statement-reader"
+path = "reader.rs"
+
+[dependencies]
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1.0"
+sha2 = "0.10.8"
+uor-r4-reader-runtime = { path = "../../20261124-codex-factbind/reader/src/crates/uor-r4-discrete/reader-runtime" }
+uor-r4-tokenizer = { path = "../../20261124-codex-factbind/reader/src/crates/uor-r4-tokenizer" }
+
+[workspace]

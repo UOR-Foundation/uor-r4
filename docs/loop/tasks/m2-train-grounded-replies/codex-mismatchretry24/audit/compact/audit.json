@@ -1,0 +1,42 @@
+{
+  "review": "post-dispatch grading audit",
+  "original_fit_sha256": "0b676766ab2d1bc98eadb505ee5a5320e10eb0346453294c39803fe6f12bdff6",
+  "original_raw_manifest_sha256": "d1461f85b65e6df3e58f05697003bc5e8f6baf8da4fadf163282ca9c16dfb4aa",
+  "identical_report_sha256": "f88bdcd9c81a8617045ab22a93f7cc61a5f3d57c1ea32f3e3bb435bada8408ed",
+  "sealed_original_verified_before_and_after": true,
+  "writer_executables_replayed": 2,
+  "raw_streams_identical": 9,
+  "arms_identical_original": 6,
+  "arms_identical_replay": 6,
+  "rows_per_arm": 128,
+  "mutations": [
+    {
+      "case": "reversed-roles",
+      "id": "0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5",
+      "original": "accepted",
+      "hardened": "rejected",
+      "reason": "checker disagrees with actual row, bounded source copy or emitted EOS"
+    },
+    {
+      "case": "erased-site",
+      "id": "0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5",
+      "original": "accepted",
+      "hardened": "rejected",
+      "reason": "missing check or expected swap at independently reached terminal row"
+    },
+    {
+      "case": "wrong-object",
+      "id": "0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5",
+      "original": "accepted",
+      "hardened": "rejected",
+      "reason": "checker disagrees with actual row, bounded source copy or emitted EOS"
+    },
+    {
+      "case": "shifted-byte",
+      "id": "0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5",
+      "original": "accepted",
+      "hardened": "rejected",
+      "reason": "checker disagrees with actual row, bounded source copy or emitted EOS"
+    }
+  ]
+}

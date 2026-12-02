@@ -1,0 +1,869 @@
+[
+  {
+    "ending": "job",
+    "passes": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "native",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "current_user",
+              "prompt",
+              "prompt",
+              [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [],
+        "target_relative_error": []
+      },
+      {
+        "arm": "native",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "native",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "current_user",
+              "prompt",
+              "prompt",
+              [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [],
+        "target_relative_error": []
+      },
+      {
+        "arm": "successor",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "first_assistant_is",
+              "first assistant is",
+              "prompt",
+              [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 18,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 22,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "not_reached",
+            "n": 128
+          }
+        ],
+        "addresses": [],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 2,
+            "n": 128
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "not_reached",
+            "n": 128
+          }
+        ],
+        "addresses": [],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 2,
+            "n": 128
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "now",
+    "passes": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "native",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "current_user",
+              "prompt",
+              "none",
+              [
+                1,
+                0,
+                0,
+                0,
+                3910
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 14,
+            "n": 16
+          },
+          {
+            "value": 17,
+            "n": 32
+          },
+          {
+            "value": 18,
+            "n": 16
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 0,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "native",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "first_assistant_is",
+              "first assistant is",
+              "prompt",
+              [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 18,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 22,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "first_assistant_is",
+              "first assistant is",
+              "none",
+              [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 18,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 22,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "present",
+    "passes": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "native",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "current_user",
+              "prompt",
+              "none",
+              [
+                1,
+                0,
+                0,
+                0,
+                3910
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 14,
+            "n": 16
+          },
+          {
+            "value": 17,
+            "n": 32
+          },
+          {
+            "value": 18,
+            "n": 16
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 0,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "native",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "first_assistant_is",
+              "first assistant is",
+              "prompt",
+              [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 18,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 22,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "first_assistant_is",
+              "first assistant is",
+              "none",
+              [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              false
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 128,
+        "absolute_first_error": [
+          {
+            "value": 15,
+            "n": 16
+          },
+          {
+            "value": 18,
+            "n": 32
+          },
+          {
+            "value": 19,
+            "n": 16
+          },
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 22,
+            "n": 48
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "first",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "retained",
+        "guards": [
+          {
+            "value": "supplied",
+            "n": 128
+          }
+        ],
+        "addresses": [
+          {
+            "value": [
+              "none",
+              "none",
+              "none",
+              [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              true
+            ],
+            "n": 128
+          }
+        ],
+        "entry_failures": 0,
+        "absolute_first_error": [
+          {
+            "value": 20,
+            "n": 16
+          },
+          {
+            "value": 21,
+            "n": 16
+          },
+          {
+            "value": 23,
+            "n": 16
+          }
+        ],
+        "target_relative_error": [
+          {
+            "value": 2,
+            "n": 48
+          }
+        ]
+      }
+    ]
+  }
+]

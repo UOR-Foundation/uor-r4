@@ -1,0 +1,14 @@
+{
+  "registered_primary": "capped fixed-window quartet fit",
+  "retention_exact_through_eos": 5,
+  "retention_required": 16,
+  "strict_quoted_pairs": 0,
+  "strict_negated_pairs": 0,
+  "strict_opening_role_pairs": 8,
+  "strict_ending_pairs": 8,
+  "pairs_per_axis": 128,
+  "new_panel_prompts_materialized": 0,
+  "new_panel_prompts_served": 0,
+  "fresh_status": "NOT_RUN",
+  "default_changed": false
+}

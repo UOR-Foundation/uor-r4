@@ -1,0 +1,1129 @@
+{
+  "overall": {
+    "rows": 128,
+    "first": 32,
+    "returned": 32,
+    "retries": 16,
+    "fallbacks_exact": 0,
+    "first_steps": 2616,
+    "retry_steps": 336,
+    "total_steps": 2952,
+    "first_eos": 32,
+    "returned_eos": 32,
+    "first_states": [
+      {
+        "value": "cap",
+        "n": 96
+      },
+      {
+        "value": "eos",
+        "n": 32
+      }
+    ],
+    "return_states": [
+      {
+        "value": "cap",
+        "n": 96
+      },
+      {
+        "value": "eos",
+        "n": 32
+      }
+    ],
+    "reasons": [
+      {
+        "value": "none",
+        "n": 112
+      },
+      {
+        "value": "unresolved",
+        "n": 16
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": null,
+        "n": 32
+      },
+      {
+        "value": [
+          21,
+          " gold",
+          null
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          21,
+          " job",
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          21,
+          " live",
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " re",
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " stone",
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          21,
+          " wh",
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " yard",
+          null
+        ],
+        "n": 16
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 32
+      },
+      {
+        "value": [
+          21,
+          " gold",
+          null
+        ],
+        "n": 24
+      },
+      {
+        "value": [
+          21,
+          " job",
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          21,
+          " live",
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " re",
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " stone",
+          null
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          21,
+          " wh",
+          null
+        ],
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " yard",
+          null
+        ],
+        "n": 16
+      }
+    ],
+    "first_wrong_emission": 0,
+    "first_missing_token": 96,
+    "suppressed_inexact": 80,
+    "exact_discard": 0
+  },
+  "reached": {
+    "rows": 32,
+    "first": 8,
+    "returned": 8,
+    "retries": 4,
+    "fallbacks_exact": 0,
+    "first_steps": 654,
+    "retry_steps": 84,
+    "total_steps": 738,
+    "first_eos": 8,
+    "returned_eos": 8,
+    "first_states": [
+      {
+        "value": "cap",
+        "n": 24
+      },
+      {
+        "value": "eos",
+        "n": 8
+      }
+    ],
+    "return_states": [
+      {
+        "value": "cap",
+        "n": 24
+      },
+      {
+        "value": "eos",
+        "n": 8
+      }
+    ],
+    "reasons": [
+      {
+        "value": "none",
+        "n": 28
+      },
+      {
+        "value": "unresolved",
+        "n": 4
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": null,
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " gold",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " job",
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          21,
+          " live",
+          null
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          21,
+          " re",
+          null
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          21,
+          " stone",
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          21,
+          " wh",
+          null
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          21,
+          " yard",
+          null
+        ],
+        "n": 4
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 8
+      },
+      {
+        "value": [
+          21,
+          " gold",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " job",
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          21,
+          " live",
+          null
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          21,
+          " re",
+          null
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          21,
+          " stone",
+          null
+        ],
+        "n": 4
+      },
+      {
+        "value": [
+          21,
+          " wh",
+          null
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          21,
+          " yard",
+          null
+        ],
+        "n": 4
+      }
+    ],
+    "first_wrong_emission": 0,
+    "first_missing_token": 24,
+    "suppressed_inexact": 20,
+    "exact_discard": 0
+  },
+  "unreached": {
+    "rows": 96,
+    "first": 24,
+    "returned": 24,
+    "retries": 12,
+    "fallbacks_exact": 0,
+    "first_steps": 1962,
+    "retry_steps": 252,
+    "total_steps": 2214,
+    "first_eos": 24,
+    "returned_eos": 24,
+    "first_states": [
+      {
+        "value": "cap",
+        "n": 72
+      },
+      {
+        "value": "eos",
+        "n": 24
+      }
+    ],
+    "return_states": [
+      {
+        "value": "cap",
+        "n": 72
+      },
+      {
+        "value": "eos",
+        "n": 24
+      }
+    ],
+    "reasons": [
+      {
+        "value": "none",
+        "n": 84
+      },
+      {
+        "value": "unresolved",
+        "n": 12
+      }
+    ],
+    "first_wrong": [
+      {
+        "value": null,
+        "n": 24
+      },
+      {
+        "value": [
+          21,
+          " gold",
+          null
+        ],
+        "n": 18
+      },
+      {
+        "value": [
+          21,
+          " job",
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          21,
+          " live",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " re",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " stone",
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          21,
+          " wh",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " yard",
+          null
+        ],
+        "n": 12
+      }
+    ],
+    "returned_wrong": [
+      {
+        "value": null,
+        "n": 24
+      },
+      {
+        "value": [
+          21,
+          " gold",
+          null
+        ],
+        "n": 18
+      },
+      {
+        "value": [
+          21,
+          " job",
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          21,
+          " live",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " re",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " stone",
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          21,
+          " wh",
+          null
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          21,
+          " yard",
+          null
+        ],
+        "n": 12
+      }
+    ],
+    "first_wrong_emission": 0,
+    "first_missing_token": 72,
+    "suppressed_inexact": 60,
+    "exact_discard": 0
+  },
+  "by_terminal": [
+    {
+      "end": "cap",
+      "counts": {
+        "rows": 96,
+        "first": 0,
+        "returned": 0,
+        "retries": 16,
+        "fallbacks_exact": 0,
+        "first_steps": 2016,
+        "retry_steps": 336,
+        "total_steps": 2352,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_states": [
+          {
+            "value": "cap",
+            "n": 96
+          }
+        ],
+        "return_states": [
+          {
+            "value": "cap",
+            "n": 96
+          }
+        ],
+        "reasons": [
+          {
+            "value": "none",
+            "n": 80
+          },
+          {
+            "value": "unresolved",
+            "n": 16
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              21,
+              " gold",
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              21,
+              " job",
+              null
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              21,
+              " live",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              21,
+              " re",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              21,
+              " stone",
+              null
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              21,
+              " wh",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              21,
+              " yard",
+              null
+            ],
+            "n": 16
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": [
+              21,
+              " gold",
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              21,
+              " job",
+              null
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              21,
+              " live",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              21,
+              " re",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              21,
+              " stone",
+              null
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              21,
+              " wh",
+              null
+            ],
+            "n": 8
+          },
+          {
+            "value": [
+              21,
+              " yard",
+              null
+            ],
+            "n": 16
+          }
+        ],
+        "first_wrong_emission": 0,
+        "first_missing_token": 96,
+        "suppressed_inexact": 80,
+        "exact_discard": 0
+      }
+    },
+    {
+      "end": "eos",
+      "counts": {
+        "rows": 32,
+        "first": 32,
+        "returned": 32,
+        "retries": 0,
+        "fallbacks_exact": 0,
+        "first_steps": 600,
+        "retry_steps": 0,
+        "total_steps": 600,
+        "first_eos": 32,
+        "returned_eos": 32,
+        "first_states": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 32
+          }
+        ],
+        "reasons": [
+          {
+            "value": "none",
+            "n": 32
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_wrong_emission": 0,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    }
+  ],
+  "by_successor": [
+    {
+      "successor": " You",
+      "counts": {
+        "rows": 8,
+        "first": 0,
+        "returned": 0,
+        "retries": 0,
+        "fallbacks_exact": 0,
+        "first_steps": 168,
+        "retry_steps": 0,
+        "total_steps": 168,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_states": [
+          {
+            "value": "cap",
+            "n": 8
+          }
+        ],
+        "return_states": [
+          {
+            "value": "cap",
+            "n": 8
+          }
+        ],
+        "reasons": [
+          {
+            "value": "none",
+            "n": 8
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              21,
+              " gold",
+              null
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " live",
+              null
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " re",
+              null
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " wh",
+              null
+            ],
+            "n": 2
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": [
+              21,
+              " gold",
+              null
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " live",
+              null
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " re",
+              null
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              21,
+              " wh",
+              null
+            ],
+            "n": 2
+          }
+        ],
+        "first_wrong_emission": 0,
+        "first_missing_token": 8,
+        "suppressed_inexact": 8,
+        "exact_discard": 0
+      }
+    },
+    {
+      "successor": " Your",
+      "counts": {
+        "rows": 16,
+        "first": 0,
+        "returned": 0,
+        "retries": 4,
+        "fallbacks_exact": 0,
+        "first_steps": 336,
+        "retry_steps": 84,
+        "total_steps": 420,
+        "first_eos": 0,
+        "returned_eos": 0,
+        "first_states": [
+          {
+            "value": "cap",
+            "n": 16
+          }
+        ],
+        "return_states": [
+          {
+            "value": "cap",
+            "n": 16
+          }
+        ],
+        "reasons": [
+          {
+            "value": "none",
+            "n": 12
+          },
+          {
+            "value": "unresolved",
+            "n": 4
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": [
+              21,
+              " gold",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              21,
+              " job",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              21,
+              " stone",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              21,
+              " yard",
+              null
+            ],
+            "n": 4
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": [
+              21,
+              " gold",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              21,
+              " job",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              21,
+              " stone",
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              21,
+              " yard",
+              null
+            ],
+            "n": 4
+          }
+        ],
+        "first_wrong_emission": 0,
+        "first_missing_token": 16,
+        "suppressed_inexact": 12,
+        "exact_discard": 0
+      }
+    },
+    {
+      "successor": "<EOS>",
+      "counts": {
+        "rows": 8,
+        "first": 8,
+        "returned": 8,
+        "retries": 0,
+        "fallbacks_exact": 0,
+        "first_steps": 150,
+        "retry_steps": 0,
+        "total_steps": 150,
+        "first_eos": 8,
+        "returned_eos": 8,
+        "first_states": [
+          {
+            "value": "eos",
+            "n": 8
+          }
+        ],
+        "return_states": [
+          {
+            "value": "eos",
+            "n": 8
+          }
+        ],
+        "reasons": [
+          {
+            "value": "none",
+            "n": 8
+          }
+        ],
+        "first_wrong": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "returned_wrong": [
+          {
+            "value": null,
+            "n": 8
+          }
+        ],
+        "first_wrong_emission": 0,
+        "first_missing_token": 0,
+        "suppressed_inexact": 0,
+        "exact_discard": 0
+      }
+    }
+  ],
+  "both_pair_exact": {
+    "pairs": 64,
+    "first": 0,
+    "returned": 0
+  },
+  "fault_trace": {
+    "rows": 0,
+    "positions": [],
+    "source": [],
+    "exit_cursor": [],
+    "tokens": []
+  },
+  "cap_edge": {
+    "finished_before_21": 24,
+    "eos_exactly_at_21": 8,
+    "genuine_cap_at_21": 96
+  },
+  "oracle_matched": 0,
+  "examples": [
+    {
+      "id": "00e7ccfed0a94076ef0f3e7ba57e5d545afa699be0b7b2f8ac2185cc117d86f9",
+      "first": false,
+      "ret": false,
+      "retry": false,
+      "wrong": [
+        21,
+        " re",
+        null
+      ],
+      "last_wrong": [
+        21,
+        " re",
+        null
+      ],
+      "first_terminal": "cap",
+      "last_terminal": "cap",
+      "steps": [
+        21,
+        0
+      ],
+      "end": "cap",
+      "reason": "none",
+      "ledger": 0,
+      "hit": false,
+      "reached": true,
+      "boundary": 17,
+      "expected": " You",
+      "gold_length": 27,
+      "source": null,
+      "period": null,
+      "exit_cursor": null,
+      "source_diff": null,
+      "injected_word": null,
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": null,
+      "selection_ok": true,
+      "pair": "2:1:question:1",
+      "requested_stop": "home",
+      "owed": false
+    },
+    {
+      "id": "0186e8bbfe4cb5a37fceb23c1b837e0391cf50396c7871e7a1b700cf16d2ceb0",
+      "first": false,
+      "ret": false,
+      "retry": true,
+      "wrong": [
+        21,
+        " yard",
+        null
+      ],
+      "last_wrong": [
+        21,
+        " yard",
+        null
+      ],
+      "first_terminal": "cap",
+      "last_terminal": "cap",
+      "steps": [
+        21,
+        21
+      ],
+      "end": "cap",
+      "reason": "unresolved",
+      "ledger": 1,
+      "hit": false,
+      "reached": true,
+      "boundary": 16,
+      "expected": " Your",
+      "gold_length": 33,
+      "source": null,
+      "period": null,
+      "exit_cursor": null,
+      "source_diff": null,
+      "injected_word": null,
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": null,
+      "selection_ok": true,
+      "pair": "0:1:negation:0",
+      "requested_stop": "home",
+      "owed": true
+    },
+    {
+      "id": "0589882148c262cd52c7afb60a9e189203e08e472e64cbb6eb4a28b373301ca6",
+      "first": true,
+      "ret": true,
+      "retry": false,
+      "wrong": null,
+      "last_wrong": null,
+      "first_terminal": "eos",
+      "last_terminal": "eos",
+      "steps": [
+        18,
+        0
+      ],
+      "end": "eos",
+      "reason": "none",
+      "ledger": 0,
+      "hit": false,
+      "reached": false,
+      "boundary": 17,
+      "expected": "<EOS>",
+      "gold_length": 18,
+      "source": null,
+      "period": null,
+      "exit_cursor": null,
+      "source_diff": null,
+      "injected_word": null,
+      "cap_prefix_ok": true,
+      "same_first": true,
+      "cap_fallback_equal": true,
+      "no_fault_on_fallback": true,
+      "oracle_equal": null,
+      "selection_ok": true,
+      "pair": "2:2:negation:1",
+      "requested_stop": "stop",
+      "owed": false
+    }
+  ]
+}

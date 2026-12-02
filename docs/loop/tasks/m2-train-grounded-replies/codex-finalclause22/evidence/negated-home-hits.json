@@ -1,0 +1,317 @@
+{
+  "whole": [
+    {
+      "wording": "w0",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "home",
+              "location": "before",
+              "overlaps_negation": false,
+              "ids": [
+                2708,
+                300
+              ],
+              "bytes": [
+                32,
+                119,
+                111,
+                114,
+                100,
+                105,
+                110,
+                103
+              ],
+              "text": " wording"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "stop",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                3296,
+                463
+              ],
+              "bytes": [
+                32,
+                114,
+                101,
+                112,
+                108,
+                121
+              ],
+              "text": " reply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "home",
+              "location": "before",
+              "overlaps_negation": false,
+              "ids": [
+                265,
+                1875
+              ],
+              "bytes": [
+                32,
+                116,
+                104,
+                101,
+                32,
+                115,
+                97,
+                109,
+                101
+              ],
+              "text": " the same"
+            },
+            {
+              "vote": "home",
+              "location": "before",
+              "overlaps_negation": false,
+              "ids": [
+                306,
+                265
+              ],
+              "bytes": [
+                111,
+                114,
+                32,
+                116,
+                104,
+                101
+              ],
+              "text": "or the"
+            },
+            {
+              "vote": "home",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                459,
+                1257
+              ],
+              "bytes": [
+                32,
+                115,
+                101,
+                99,
+                111
+              ],
+              "text": " seco"
+            },
+            {
+              "vote": "home",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                1257,
+                264
+              ],
+              "bytes": [
+                99,
+                111,
+                110,
+                100
+              ],
+              "text": "cond"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "home",
+              "location": "before",
+              "overlaps_negation": false,
+              "ids": [
+                459,
+                1257
+              ],
+              "bytes": [
+                32,
+                115,
+                101,
+                99,
+                111
+              ],
+              "text": " seco"
+            },
+            {
+              "vote": "home",
+              "location": "before",
+              "overlaps_negation": false,
+              "ids": [
+                1257,
+                264
+              ],
+              "bytes": [
+                99,
+                111,
+                110,
+                100
+              ],
+              "text": "cond"
+            },
+            {
+              "vote": "home",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                3742,
+                299
+              ],
+              "bytes": [
+                32,
+                114,
+                101,
+                112,
+                101,
+                97,
+                116
+              ],
+              "text": " repeat"
+            }
+          ]
+        }
+      ]
+    }
+  ],
+  "clause": [
+    {
+      "wording": "w0",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": []
+        }
+      ]
+    },
+    {
+      "wording": "w1",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "stop",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                3296,
+                463
+              ],
+              "bytes": [
+                32,
+                114,
+                101,
+                112,
+                108,
+                121
+              ],
+              "text": " reply"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w2",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "home",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                459,
+                1257
+              ],
+              "bytes": [
+                32,
+                115,
+                101,
+                99,
+                111
+              ],
+              "text": " seco"
+            },
+            {
+              "vote": "home",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                1257,
+                264
+              ],
+              "bytes": [
+                99,
+                111,
+                110,
+                100
+              ],
+              "text": "cond"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "wording": "w3",
+      "patterns": [
+        {
+          "rows": 32,
+          "hits": [
+            {
+              "vote": "home",
+              "location": "in",
+              "overlaps_negation": false,
+              "ids": [
+                3742,
+                299
+              ],
+              "bytes": [
+                32,
+                114,
+                101,
+                112,
+                101,
+                97,
+                116
+              ],
+              "text": " repeat"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

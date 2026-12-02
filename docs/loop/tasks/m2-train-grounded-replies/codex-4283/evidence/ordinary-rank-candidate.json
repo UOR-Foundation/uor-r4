@@ -1,0 +1,10 @@
+{
+  "linked_conversations": 256,
+  "linked_selection_words": 7424,
+  "original_verified_copies": 120,
+  "carrier": {
+    "defer": 88,
+    "take": 120,
+    "unresolved_fields": 48
+  }
+}

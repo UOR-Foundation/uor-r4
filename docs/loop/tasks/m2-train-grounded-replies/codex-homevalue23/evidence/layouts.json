@@ -1,0 +1,101 @@
+[
+  {
+    "arm": "baseline",
+    "cohorts": [
+      {
+        "predecessor": "home_live_repair",
+        "n": 144,
+        "exact_initial": 144,
+        "exact_returned": 144,
+        "entered": 144
+      },
+      {
+        "predecessor": "home_pass",
+        "n": 72,
+        "exact_initial": 48,
+        "exact_returned": 72,
+        "entered": 72
+      },
+      {
+        "predecessor": "home_value_gap",
+        "n": 72,
+        "exact_initial": 0,
+        "exact_returned": 0,
+        "entered": 0
+      },
+      {
+        "predecessor": "stop_pass",
+        "n": 288,
+        "exact_initial": 252,
+        "exact_returned": 288,
+        "entered": 0
+      }
+    ]
+  },
+  {
+    "arm": "auth",
+    "cohorts": [
+      {
+        "predecessor": "home_live_repair",
+        "n": 144,
+        "exact_initial": 144,
+        "exact_returned": 144,
+        "entered": 144
+      },
+      {
+        "predecessor": "home_pass",
+        "n": 72,
+        "exact_initial": 48,
+        "exact_returned": 72,
+        "entered": 72
+      },
+      {
+        "predecessor": "home_value_gap",
+        "n": 72,
+        "exact_initial": 60,
+        "exact_returned": 72,
+        "entered": 72
+      },
+      {
+        "predecessor": "stop_pass",
+        "n": 288,
+        "exact_initial": 252,
+        "exact_returned": 288,
+        "entered": 0
+      }
+    ]
+  },
+  {
+    "arm": "wrong",
+    "cohorts": [
+      {
+        "predecessor": "home_live_repair",
+        "n": 144,
+        "exact_initial": 144,
+        "exact_returned": 144,
+        "entered": 144
+      },
+      {
+        "predecessor": "home_pass",
+        "n": 72,
+        "exact_initial": 48,
+        "exact_returned": 72,
+        "entered": 72
+      },
+      {
+        "predecessor": "home_value_gap",
+        "n": 72,
+        "exact_initial": 0,
+        "exact_returned": 0,
+        "entered": 0
+      },
+      {
+        "predecessor": "stop_pass",
+        "n": 288,
+        "exact_initial": 252,
+        "exact_returned": 288,
+        "entered": 0
+      }
+    ]
+  }
+]

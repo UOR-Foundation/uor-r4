@@ -1,0 +1,17 @@
+5e05bdf87967a303ffc9f3327d1ebbfe484d24c2933180517c200a512213778e  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/independent/target/release/grade-release
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /home/callard/uor-codex/20261118-diagnostics/inputs/tokenizer.json
+195846d75631326422d81e1b3144a93cd40c2ddb626b2fa3ea6061cc8a1b0c29  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/capture/manifest.json
+a7c0ae66cfef38139bfe50ff640eed1d86d2386bc789ab5e262bf9df2b632732  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/capture/home-writer-input.json
+af2cbdf26041a70e68bd5b35488a778e6516eddac4c7dcdcc2b5e2531653aad6  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/results/baseline.json
+c4da69fa2ae259b2881a7df0b71e0b31d30e6cafec4d471c1f72f1f0427e5c8e  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/results/copy.json
+f02aa2ef8e2d077bb87d221b6d5796ee1a8dee20d31c8fa529d6714e74849e36  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/results/release.json
+80b85f3e9e5818269b4c572117a5e53281f959bad70da806d377689ec1c5532f  /mnt/plexpool/uor-r4-corpus/runs/20261121-codex-home-release-factorial/results/both.json
+11f557ec38d39801d4fe1531954a40fcea95ff3d77272fcaf7817cfc5cdfccaf  grades.json
+8cfc1049df524ae67041cd5786d4c97384f7a59f6a057bb46974ee668f83f8d8  overview.json
+ab09b4b3982773154cc4b0f48652705c530f388c5a4b3f822221da05cade1a9a  job-source.json
+c93827aa531dad6870500dc39ad25771b2f1c40f5afc14cc8cadd14d4443186e  findings.json
+2d3e5ef630449f2a5040c29123814f6663c86be91181c0fc6f9349d4b9a60be2  paired-boundary.json
+109f0d6e0ca1d61aad27cff74fcc668c7b97c4fff3c5d0037c6b4cb2dc5c29b9  ./baseline-reads.json
+4c72203573a9ac112a0b9bf22bf98a4f14af77938e2fd255f68bbe678259bb5b  ./both-reads.json
+7cda9f1fc9a70ef2bba834d004a056b9bfbf7484a24eb3fde29590bae95148c3  ./copy-reads.json
+7046722749d8f7aef2deeee203b270c831fdd5c0750d7d43e4ac8cbfbc61c353  ./release-reads.json

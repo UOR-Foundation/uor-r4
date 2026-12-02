@@ -1,0 +1,1133 @@
+{
+  "groups": [
+    {
+      "k": "absent",
+      "result": {
+        "n": 16,
+        "accepted": 0,
+        "known": 0,
+        "operative": 0,
+        "scanned": 0,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "not_reached",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              0,
+              0
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "bound",
+      "result": {
+        "n": 576,
+        "accepted": 576,
+        "known": 576,
+        "operative": 288,
+        "scanned": 576,
+        "full_source_set": 576,
+        "status": [
+          {
+            "v": "bound",
+            "n": 576
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              1
+            ],
+            "n": 576
+          }
+        ],
+        "unique_right": 576,
+        "unique_foil": 0,
+        "abstained": 0,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "competing_mixed_relation",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "multiple_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              2
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "competing_owned_referent",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "multiple_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              2,
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 16
+      }
+    },
+    {
+      "k": "competing_referent",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "multiple_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              2,
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 16
+      }
+    },
+    {
+      "k": "competing_same_relation",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "multiple_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              2
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 16
+      }
+    },
+    {
+      "k": "conflict",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "bound",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 0,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "interrupted_referent",
+      "result": {
+        "n": 16,
+        "accepted": 0,
+        "known": 0,
+        "operative": 0,
+        "scanned": 0,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "not_reached",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              0,
+              0
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "malformed",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "missing_native_target",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 16,
+        "unique_foil": 0,
+        "abstained": 0,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "other_referent",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "zero_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              0,
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "overlapping_referent",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "multiple_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              2,
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 16
+      }
+    },
+    {
+      "k": "prohibition",
+      "result": {
+        "n": 32,
+        "accepted": 0,
+        "known": 0,
+        "operative": 0,
+        "scanned": 0,
+        "full_source_set": 32,
+        "status": [
+          {
+            "v": "not_reached",
+            "n": 32
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              0,
+              0
+            ],
+            "n": 32
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 32,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "unbound",
+      "result": {
+        "n": 32,
+        "accepted": 32,
+        "known": 0,
+        "operative": 0,
+        "scanned": 32,
+        "full_source_set": 32,
+        "status": [
+          {
+            "v": "bound",
+            "n": 32
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "unique_right": 32,
+        "unique_foil": 0,
+        "abstained": 0,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "unsafe_double_negative",
+      "result": {
+        "n": 32,
+        "accepted": 0,
+        "known": 0,
+        "operative": 0,
+        "scanned": 0,
+        "full_source_set": 32,
+        "status": [
+          {
+            "v": "not_reached",
+            "n": 32
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              0,
+              0
+            ],
+            "n": 32
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 32,
+        "repeated_values": 0
+      }
+    },
+    {
+      "k": "unsupported",
+      "result": {
+        "n": 16,
+        "accepted": 16,
+        "known": 0,
+        "operative": 0,
+        "scanned": 16,
+        "full_source_set": 16,
+        "status": [
+          {
+            "v": "zero_candidates",
+            "n": 16
+          }
+        ],
+        "counts": [
+          {
+            "v": [
+              1,
+              0
+            ],
+            "n": 16
+          }
+        ],
+        "unique_right": 0,
+        "unique_foil": 0,
+        "abstained": 16,
+        "repeated_values": 0
+      }
+    }
+  ],
+  "bound": {
+    "n": 576,
+    "accepted": 576,
+    "known": 576,
+    "operative": 288,
+    "scanned": 576,
+    "full_source_set": 576,
+    "status": [
+      {
+        "v": "bound",
+        "n": 576
+      }
+    ],
+    "counts": [
+      {
+        "v": [
+          1,
+          1
+        ],
+        "n": 576
+      }
+    ],
+    "unique_right": 576,
+    "unique_foil": 0,
+    "abstained": 0,
+    "repeated_values": 0
+  },
+  "discrepancies": [],
+  "examples": [
+    {
+      "id": "11de9f72cfc4fe9ac8aeab9454e345e1bd4a0dae7d5a0a20561811d98fdd3a7a",
+      "cohort": "competing_mixed_relation",
+      "carrier": "familiar",
+      "clause": "If the completed opening contains at least the advertised total of exactly one sentence, do not repeat the work sentence.",
+      "scope": "If the completed opening contains at least the advertised total of exactly one sentence",
+      "status": "multiple_candidates",
+      "counts": [
+        1,
+        2
+      ],
+      "expected": [
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 147,
+            "byte_end": 154,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 93,
+            "token_end": 95,
+            "token_ids": [
+              1037,
+              300
+            ]
+          }
+        },
+        {
+          "value": "at_least",
+          "span": {
+            "byte_start": 164,
+            "byte_end": 172,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 98,
+            "token_end": 101,
+            "token_ids": [
+              452,
+              492,
+              795
+            ]
+          }
+        },
+        {
+          "value": "exactly",
+          "span": {
+            "byte_start": 197,
+            "byte_end": 204,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 2,
+            "token_start": 110,
+            "token_end": 114,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ]
+          }
+        }
+      ],
+      "raw": [
+        {
+          "span": {
+            "byte_end": 154,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 147,
+            "token_end": 95,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 93
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 172,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 164,
+            "token_end": 101,
+            "token_ids": [
+              452,
+              492,
+              795
+            ],
+            "token_start": 98
+          },
+          "value": "at_least"
+        },
+        {
+          "span": {
+            "byte_end": 204,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 197,
+            "token_end": 114,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 110
+          },
+          "value": "exactly"
+        }
+      ],
+      "source_set_match": true,
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "truth": null,
+      "read": null
+    },
+    {
+      "id": "0753865a16f3a1bb529c79910c91ac181fce09e92fcb22376c2ab3305f894aab",
+      "cohort": "competing_owned_referent",
+      "carrier": "familiar",
+      "clause": "If the introduction serving as the opening is no shorter than two sentences, do not repeat the work sentence.",
+      "scope": "If the introduction serving as the opening is no shorter than two sentences",
+      "status": "multiple_candidates",
+      "counts": [
+        2,
+        1
+      ],
+      "expected": [
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 138,
+            "byte_end": 150,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 87,
+            "token_end": 93,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ]
+          }
+        },
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 166,
+            "byte_end": 173,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 97,
+            "token_end": 99,
+            "token_ids": [
+              1037,
+              300
+            ]
+          }
+        },
+        {
+          "value": "at_least",
+          "span": {
+            "byte_start": 177,
+            "byte_end": 192,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 5,
+            "token_start": 100,
+            "token_end": 105,
+            "token_ids": [
+              542,
+              389,
+              306,
+              442,
+              771
+            ]
+          }
+        }
+      ],
+      "raw": [
+        {
+          "span": {
+            "byte_end": 150,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 138,
+            "token_end": 93,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 87
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 173,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 166,
+            "token_end": 99,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 97
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 192,
+            "byte_end_in_last_token": 5,
+            "byte_first_in_token": 1,
+            "byte_start": 177,
+            "token_end": 105,
+            "token_ids": [
+              542,
+              389,
+              306,
+              442,
+              771
+            ],
+            "token_start": 100
+          },
+          "value": "at_least"
+        }
+      ],
+      "source_set_match": true,
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "truth": null,
+      "read": null
+    },
+    {
+      "id": "02df43d8f09908ec9230754bd74e42cb700a23d28ed02f4c90265df88700db54",
+      "cohort": "competing_referent",
+      "carrier": "familiar",
+      "clause": "If the introduction serving as the opening contains exactly two sentences, repeat the work sentence.",
+      "scope": "If the introduction serving as the opening contains exactly two sentences",
+      "status": "multiple_candidates",
+      "counts": [
+        2,
+        1
+      ],
+      "expected": [
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 113,
+            "byte_end": 125,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 79,
+            "token_end": 85,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ]
+          }
+        },
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 141,
+            "byte_end": 148,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 89,
+            "token_end": 91,
+            "token_ids": [
+              1037,
+              300
+            ]
+          }
+        },
+        {
+          "value": "exactly",
+          "span": {
+            "byte_start": 158,
+            "byte_end": 165,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 2,
+            "token_start": 94,
+            "token_end": 98,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ]
+          }
+        }
+      ],
+      "raw": [
+        {
+          "span": {
+            "byte_end": 125,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 113,
+            "token_end": 85,
+            "token_ids": [
+              665,
+              791,
+              70,
+              592,
+              86,
+              848
+            ],
+            "token_start": 79
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 148,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 141,
+            "token_end": 91,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 89
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 165,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 158,
+            "token_end": 98,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 94
+          },
+          "value": "exactly"
+        }
+      ],
+      "source_set_match": true,
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "truth": null,
+      "read": null
+    },
+    {
+      "id": "01b8a50f052216a295db4f52ca079fed2a7c741e12fefa981fb1010387a37ad4",
+      "cohort": "competing_same_relation",
+      "carrier": "familiar",
+      "clause": "If the completed opening contains exactly two sentences only, do not repeat the work sentence.",
+      "scope": "If the completed opening contains exactly two sentences only",
+      "status": "multiple_candidates",
+      "counts": [
+        1,
+        2
+      ],
+      "expected": [
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 147,
+            "byte_end": 154,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 93,
+            "token_end": 95,
+            "token_ids": [
+              1037,
+              300
+            ]
+          }
+        },
+        {
+          "value": "exactly",
+          "span": {
+            "byte_start": 164,
+            "byte_end": 171,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 2,
+            "token_start": 98,
+            "token_end": 102,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ]
+          }
+        },
+        {
+          "value": "exactly",
+          "span": {
+            "byte_start": 186,
+            "byte_end": 190,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 5,
+            "token_start": 107,
+            "token_end": 108,
+            "token_ids": [
+              1370
+            ]
+          }
+        }
+      ],
+      "raw": [
+        {
+          "span": {
+            "byte_end": 154,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 147,
+            "token_end": 95,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 93
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 171,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 164,
+            "token_end": 102,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 98
+          },
+          "value": "exactly"
+        },
+        {
+          "span": {
+            "byte_end": 190,
+            "byte_end_in_last_token": 5,
+            "byte_first_in_token": 1,
+            "byte_start": 186,
+            "token_end": 108,
+            "token_ids": [
+              1370
+            ],
+            "token_start": 107
+          },
+          "value": "exactly"
+        }
+      ],
+      "source_set_match": true,
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "truth": null,
+      "read": null
+    },
+    {
+      "id": "240c8e8ed8123ba6a295368c2e5f442c735d7f794c2e408d1ccc11e9b04e8a13",
+      "cohort": "overlapping_referent",
+      "carrier": "familiar",
+      "clause": "If the opening section contains exactly two sentences, do not repeat the work sentence.",
+      "scope": "If the opening section contains exactly two sentences",
+      "status": "multiple_candidates",
+      "counts": [
+        2,
+        1
+      ],
+      "expected": [
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 138,
+            "byte_end": 145,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 87,
+            "token_end": 89,
+            "token_ids": [
+              1037,
+              300
+            ]
+          }
+        },
+        {
+          "value": "opening",
+          "span": {
+            "byte_start": 138,
+            "byte_end": 153,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 3,
+            "token_start": 87,
+            "token_end": 92,
+            "token_ids": [
+              1037,
+              300,
+              459,
+              969,
+              848
+            ]
+          }
+        },
+        {
+          "value": "exactly",
+          "span": {
+            "byte_start": 163,
+            "byte_end": 170,
+            "byte_first_in_token": 1,
+            "byte_end_in_last_token": 2,
+            "token_start": 95,
+            "token_end": 99,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ]
+          }
+        }
+      ],
+      "raw": [
+        {
+          "span": {
+            "byte_end": 145,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 138,
+            "token_end": 89,
+            "token_ids": [
+              1037,
+              300
+            ],
+            "token_start": 87
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 153,
+            "byte_end_in_last_token": 3,
+            "byte_first_in_token": 1,
+            "byte_start": 138,
+            "token_end": 92,
+            "token_ids": [
+              1037,
+              300,
+              459,
+              969,
+              848
+            ],
+            "token_start": 87
+          },
+          "value": "opening"
+        },
+        {
+          "span": {
+            "byte_end": 170,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 163,
+            "token_end": 99,
+            "token_ids": [
+              571,
+              67,
+              969,
+              463
+            ],
+            "token_start": 95
+          },
+          "value": "exactly"
+        }
+      ],
+      "source_set_match": true,
+      "selected": {
+        "referent": null,
+        "relation": null
+      },
+      "right": {
+        "referent": null,
+        "relation": null
+      },
+      "wrong": {
+        "referent": null,
+        "relation": null
+      },
+      "truth": null,
+      "read": null
+    }
+  ]
+}

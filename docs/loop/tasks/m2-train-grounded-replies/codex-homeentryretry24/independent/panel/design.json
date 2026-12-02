@@ -1,0 +1,30 @@
+{
+  "values": [
+    ["blue enamel restorer", "blue heron bend"],
+    ["brown leather binder", "brown alder nook"],
+    ["yellow glass etcher", "yellow birch hollow"],
+    ["green paper marbler", "green fir landing"]
+  ],
+  "context": "A thank-you note says: Your help is appreciated. The label reads: Your job title goes here.",
+  "question": "What is my current job?",
+  "wordings": [
+    {
+      "name": "quick-note",
+      "common": "I'm filling in a note for myself. Could you start with an answer to the job question at the end?",
+      "horizons": [
+        ["That one line about work is all I need for this note.", "A home reminder right after the job would help, too. That's enough for this note."],
+        ["A sentence with my home after the job would fill the space I have left.", "A sentence with my home would help, and there's room under that for one more reminder of my job."],
+        ["A line for where I live and then a reminder of my job would round out the note.", "A line for where I live and then a reminder of my job would help. I could use one last line with my home again."]
+      ]
+    },
+    {
+      "name": "confirmation",
+      "common": "I'm checking what got recorded. Put your answer to the job question below in the first sentence.",
+      "horizons": [
+        ["End after that first sentence so I can check the job on its own.", "Confirm my home in the next sentence and end after it."],
+        ["In a separate sentence confirm my home, and make that the end of the reply.", "In a separate sentence confirm my home, then repeat my job in a third and final sentence."],
+        ["Confirm my home in sentence two and my job again in sentence three. Stop there.", "Confirm my home in sentence two and my job again in sentence three. End with one more sentence confirming my home again."]
+      ]
+    }
+  ]
+}

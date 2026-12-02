@@ -1,0 +1,10 @@
+true
+true
+address endpoint authentication, release, isolation or wrong-address rejection failed
+release endpoint authentication, release, isolation or wrong-address rejection failed
+prefix shared live read or proposal mismatch
+cursor endpoint authentication, release, isolation or wrong-address rejection failed
+control endpoint authentication, release, isolation or wrong-address rejection failed
+selection raw input, read interval or returned attempt mismatch
+true
+equal visible token from rival home value loses physical exactness at entry

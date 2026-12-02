@@ -1,0 +1,21 @@
+{
+  "rows": 128,
+  "all_misses_precede_refusal": 128,
+  "matching_physical_events": 128,
+  "events": 532,
+  "unresolved_events": 436,
+  "rows_with_unresolved": 80,
+  "final_causes": [
+    {
+      "causes": [],
+      "n": 48
+    },
+    {
+      "causes": [
+        "unresolved"
+      ],
+      "n": 80
+    }
+  ],
+  "third_attempt": 0
+}

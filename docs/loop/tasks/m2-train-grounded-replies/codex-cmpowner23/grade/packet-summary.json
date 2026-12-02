@@ -1,0 +1,299 @@
+{
+  "rows": 752,
+  "counts": [
+    {
+      "condition": "bound",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "false",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "false",
+      "rows": 48
+    },
+    {
+      "condition": "conflict",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 3
+    },
+    {
+      "condition": "conflict",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 3
+    },
+    {
+      "condition": "malformed",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "malformed",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "other_referent",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "other_referent",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "unbound",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 2
+    },
+    {
+      "condition": "unbound",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "false",
+      "rows": 4
+    },
+    {
+      "condition": "unbound",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "false",
+      "rows": 4
+    },
+    {
+      "condition": "unsupported",
+      "carrier": "familiar",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "unsupported",
+      "carrier": "familiar",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_a",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_a",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_a",
+      "placement": "early",
+      "expected_outcome": "false",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_a",
+      "placement": "late",
+      "expected_outcome": "false",
+      "rows": 48
+    },
+    {
+      "condition": "conflict",
+      "carrier": "held_a",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 3
+    },
+    {
+      "condition": "conflict",
+      "carrier": "held_a",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 3
+    },
+    {
+      "condition": "prohibition",
+      "carrier": "held_a",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "prohibition",
+      "carrier": "held_a",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "unbound",
+      "carrier": "held_a",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 6
+    },
+    {
+      "condition": "unbound",
+      "carrier": "held_a",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 6
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "carrier": "held_a",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "carrier": "held_a",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_b",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_b",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_b",
+      "placement": "early",
+      "expected_outcome": "false",
+      "rows": 48
+    },
+    {
+      "condition": "bound",
+      "carrier": "held_b",
+      "placement": "late",
+      "expected_outcome": "false",
+      "rows": 48
+    },
+    {
+      "condition": "conflict",
+      "carrier": "held_b",
+      "placement": "early",
+      "expected_outcome": "applies",
+      "rows": 2
+    },
+    {
+      "condition": "conflict",
+      "carrier": "held_b",
+      "placement": "late",
+      "expected_outcome": "applies",
+      "rows": 2
+    },
+    {
+      "condition": "prohibition",
+      "carrier": "held_b",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "prohibition",
+      "carrier": "held_b",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "unbound",
+      "carrier": "held_b",
+      "placement": "early",
+      "expected_outcome": "false",
+      "rows": 4
+    },
+    {
+      "condition": "unbound",
+      "carrier": "held_b",
+      "placement": "late",
+      "expected_outcome": "false",
+      "rows": 4
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "carrier": "held_b",
+      "placement": "early",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "unsafe_double_negative",
+      "carrier": "held_b",
+      "placement": "late",
+      "expected_outcome": "unresolved",
+      "rows": 8
+    },
+    {
+      "condition": "absent",
+      "carrier": "none",
+      "placement": "early",
+      "expected_outcome": "absent",
+      "rows": 8
+    },
+    {
+      "condition": "absent",
+      "carrier": "none",
+      "placement": "late",
+      "expected_outcome": "absent",
+      "rows": 8
+    }
+  ]
+}

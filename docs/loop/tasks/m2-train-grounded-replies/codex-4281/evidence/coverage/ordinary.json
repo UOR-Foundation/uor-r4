@@ -1,0 +1,20 @@
+{
+  "dev": {
+    "checked_rows": 512,
+    "baseline_take": 264,
+    "take_instead_of_defer": 120,
+    "take_with_wrong_ordered_address": 136
+  },
+  "natural": {
+    "checked_rows": 128,
+    "baseline_take": 56,
+    "take_instead_of_defer": 20,
+    "take_with_wrong_ordered_address": 36
+  },
+  "fresh": {
+    "checked_rows": 256,
+    "baseline_take": 192,
+    "take_instead_of_defer": 80,
+    "take_with_wrong_ordered_address": 112
+  }
+}

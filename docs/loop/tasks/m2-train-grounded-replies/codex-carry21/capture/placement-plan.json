@@ -1,0 +1,6530 @@
+[
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 189,
+      "id": "97f4fb670a79faf8d89fef94923171d5f5b9e95280cbcb7a533ff562d5d49526",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "e0c59d357cdf151fb3827f7eaaf59b6b5d85b7ada0b78be00f996b1b55030e2b",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "cb62cd3a4cf6f1593c39f85f6361fd7624b555b09af42bc73aff35b30ccf4050",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p0-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 196,
+      "id": "534db7559cbec1172c7397c78fa3e4912202d53da5522eef99888fa7dac0bc0a",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "9a9db7195dcf0e01502452496fb7d492991ae3eaf11cf6c1f04b9f91d36abdd1",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "3f45cf286b9a16d9d2984a51e5e8a35eab742f3eaf6abbf8a2a050b9a03a4ce5",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p0-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 199,
+      "id": "95f4d1b1ab70c9c4c37f8786ec0c31b263e08c3b3db599e049a9c1535a4b92ee",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "36132fb1412e2dfb4e8b1845d2ceea9a714009fb67e760c89362269459451e43",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "02ce2a6c41bc34260b6ab3caf0efc250f197fc4eacb66cbc1396596747a23016",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p0-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 225,
+      "id": "5672254c74b538c54147904104baeb9a310d71a66912381518db566f7faa6058",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "5093c99160a6d72f1c179a5568422ab6997c52ceee18107a1bf53a399a5b713d",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "5d7be51015feaad90859ecc2c2da9c6a1ec2b4c3f3313793a1cc267e159e9889",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p0-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 190,
+      "id": "59b245b4f394e7ff5702ac2ce78a1065ee08206139698a8c997fd846cbbc8b41",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 129,
+      "id": "2afe6bff5ea348ec34123f3698bf7ddcb5a5ada4c9d94e7adcc7a6f3fd2c84a3",
+      "insertion": null,
+      "suffix_tokens": 65
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 129,
+      "id": "691887f920e9742e19b736640fe88fa096f9ec80ce28d49b280a5271533020fb",
+      "insertion": {
+        "current_user_byte_range": [
+          130,
+          191
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "pair_id": "p0-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 74,
+      "home_period_user_byte": 197,
+      "id": "4cffcac95e3051461d2eaef756da40ccbec20a6074556b23ac2cf8d514bb9773",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 136,
+      "id": "e402c5b9fe083b45e192b6e93de55e6dadb6dc14c1b9636038ccf3023234522e",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 136,
+      "id": "b1dfb2a501f9a7cabb882f2b9a17645f59e0a4eb6f765e1d245ac4dd15e07287",
+      "insertion": {
+        "current_user_byte_range": [
+          137,
+          198
+        ],
+        "suffix_token_range": [
+          53,
+          75
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p0-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 200,
+      "id": "99206f537248750f449ab9a849ec5aef90b4a290fbafacd4f5c9689b39220f54",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 139,
+      "id": "a58dd59801a4b41c9d185e71a96fa0dc8027c2e15540964804b8324987987bd7",
+      "insertion": null,
+      "suffix_tokens": 70
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 139,
+      "id": "b9380d2fdd4c76e62152b4ee783c96b6b1d9281be91505360a6744624111ace3",
+      "insertion": {
+        "current_user_byte_range": [
+          140,
+          201
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "pair_id": "p0-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 83,
+      "home_period_user_byte": 226,
+      "id": "5a229fb91e484a74f95585cbbf2bcabe665030e0a8a706307f6028ca840358e9",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 165,
+      "id": "4152d21647f7e18f0f97e40634723808a5c1128c0b85584b6d3af8e5f4c5a991",
+      "insertion": null,
+      "suffix_tokens": 77
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 165,
+      "id": "72492e53835f85ef0dbf1dfe476cb849eb1b0d54a5f6160eb863bbd0749b4132",
+      "insertion": {
+        "current_user_byte_range": [
+          166,
+          227
+        ],
+        "suffix_token_range": [
+          62,
+          84
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "pair_id": "p0-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 190,
+      "id": "c4e52061572a3ff8e61ebcfd1405992a684d8f01faaf290114da5a81c63ca6d1",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 129,
+      "id": "6166e928f675c49da52608ce917db7ecfb6b97d9dca7a2640c74640951ec82fe",
+      "insertion": null,
+      "suffix_tokens": 65
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 129,
+      "id": "7e8204711a57d9c5362c513a06a036d00faf93da6f3c39f89a099d44a84c5a27",
+      "insertion": {
+        "current_user_byte_range": [
+          130,
+          191
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "pair_id": "p1-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 74,
+      "home_period_user_byte": 197,
+      "id": "f1ee975f91b82f95bf8e4a67d35efed6ae798ad62832086bceef55f9dcdf9f2d",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 136,
+      "id": "78bebbd980741ac6b4413d20f0f2ff13aad2af281b10c70af0c119e7bf35402f",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 136,
+      "id": "b3099b6fdede4c354713c76a74399513660cc4ad4d27d935f3a302df30e456a1",
+      "insertion": {
+        "current_user_byte_range": [
+          137,
+          198
+        ],
+        "suffix_token_range": [
+          53,
+          75
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p1-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 200,
+      "id": "2780cbf8f0b3cef720ff2e123a5a9b4ddd29ec94255f1e75229744d1c571b905",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 139,
+      "id": "e37c208c4b35f656c85aa7e7ca49d69ceb30091464915451231260a8742bf051",
+      "insertion": null,
+      "suffix_tokens": 70
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 139,
+      "id": "bfa562c6aa67b7be02264033578c5a76d52987aff9390addb82c063e92ca53f8",
+      "insertion": {
+        "current_user_byte_range": [
+          140,
+          201
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "pair_id": "p1-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 83,
+      "home_period_user_byte": 226,
+      "id": "d332bfeb0065e6cd199e57ef59e14dc7a48a8edf0df92465fbf70c17db34a996",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 165,
+      "id": "897057213ba9b5d00e08985f1dc5d8c7d71cadd27520221b01ca6a939063fab9",
+      "insertion": null,
+      "suffix_tokens": 77
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 165,
+      "id": "d2bd837f039979c8f62021e6969f23e60271b7dd0b94538bd0adb95bb3470f84",
+      "insertion": {
+        "current_user_byte_range": [
+          166,
+          227
+        ],
+        "suffix_token_range": [
+          62,
+          84
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "pair_id": "p1-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 190,
+      "id": "cd23c9c70c2869d643f4ad746591d120044d4f37a32093de5b3df2d024dde95d",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "07e29992ece1f8c0224f72b07978e279a24f6f3470bc1a7cebe3288bc6101b4f",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "aa530de6a57c24744a0111ac7be9ee08ed17c4b91c0d8bc4960d1b3c8f7ba28e",
+      "insertion": {
+        "current_user_byte_range": [
+          130,
+          191
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p1-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 197,
+      "id": "1d1cba8159c43e9aced33402e6973d48d7ee1943c79b8aaff4319e55eb6de8e3",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "65d036dc6d79de13e9b0632bdb7e5c0c70d9a333723a3bf69ca0f3962e6639f4",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "71b132561afd7ab6c8824d2dbe822e9a07fb4407c5f5e285ca30d7f33bc62209",
+      "insertion": {
+        "current_user_byte_range": [
+          137,
+          198
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p1-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 200,
+      "id": "4d38e11b5633fd9d11b07779de70646ed6732452a5585842de54ea525a09a9e0",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "e2f5e9463c394f945f2f0ea4542294b78284e0b98e8a93a67d8bf226cb97faf8",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "e1d4ab90a813637322534a33ff968b3793569719f88d8297b3c7b583c3b50f03",
+      "insertion": {
+        "current_user_byte_range": [
+          140,
+          201
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p1-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 226,
+      "id": "061a811812d77f3eeb356871b4446b16d50594793e0e0bbd3f4e0d9b0e38afbc",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "662914c2e35fc7fb65f483bb4460801fb2291276da7f18cbce6ec3238a1c474d",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "2a702b2516e0113f463db1610ce4a35a3f1b0f54ece7de9f4c4d9b4549700c85",
+      "insertion": {
+        "current_user_byte_range": [
+          166,
+          227
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p1-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 190,
+      "id": "7d1dc2facb3102fed0fcf715ac32dc44b2d01a020d571716c44ac8affe6ce12c",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "21da287e880c81b1dcf9a09a36e715bff0c9405d2adba46f9828372969f316f3",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "6e21759eba22df7e36f717656d885d55382552efffe7d3fe5993aeb5f12c1709",
+      "insertion": {
+        "current_user_byte_range": [
+          130,
+          191
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p2-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 197,
+      "id": "96f7619535c6426fb5e388ddf429514553f2fbf5c4496b283319933bb57e73ab",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "b721b5a108320b22b5fcd3579428b2107157c85f9b48b7342f7a587071439869",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "8a8dd97871a8243d89c294755cf287ba3f17518ba66c3bac663ae620b13acaef",
+      "insertion": {
+        "current_user_byte_range": [
+          137,
+          198
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p2-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 200,
+      "id": "af8d5132246d9293ea4f31f31fcbb93781da1e783daf8a4de9afbd7ccb7f27b7",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "0ba11cd3cbbbf169c402d8c8a6664a82f2abf3995e7a9c83ddaaa135ac879fc4",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "2a8471a8aa6464084df2b90395383ac530f2571eeb8a0e6ef2087c6fd80d1278",
+      "insertion": {
+        "current_user_byte_range": [
+          140,
+          201
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p2-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 226,
+      "id": "ca6d3c581611aa30be8a1db69507576f76ac4bab209ce1b5d9443e536bef3772",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "8466489d96c2aeb5674edec6e81e135ccfc4c941b076ed02e53dec746190c7c2",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "a2707df0745670cf8c2e8e8251782839f8d01684b8bdf11583ec26edf9be5ca7",
+      "insertion": {
+        "current_user_byte_range": [
+          166,
+          227
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p2-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 191,
+      "id": "638ccdbcab11f6c1b45b4dbe8db452846b45dd800017a15bd1d2f7503e3c0781",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 130,
+      "id": "0f16d408d9ab0a0b8194ee7957ad0157d30251d65369a9812d106c84688a8dd9",
+      "insertion": null,
+      "suffix_tokens": 65
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 130,
+      "id": "533388b6393574c54e961687945285d6228f5a3b7a36aa71752c2c2eceb90890",
+      "insertion": {
+        "current_user_byte_range": [
+          131,
+          192
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "pair_id": "p2-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 74,
+      "home_period_user_byte": 198,
+      "id": "6ed8572bfd0d84b01fffeb92da4e5568f3416d9cdc25082c33571571fd1557a5",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 137,
+      "id": "0e4889fcc0a3f13010f9b60cd5e2181749ceb3f1ab2eb52db397ce66b74be4fa",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 137,
+      "id": "b24f4dc3a1d13cc6a556a0e9ef5cae68bee44ee41940616ac3bcff3dc1610f05",
+      "insertion": {
+        "current_user_byte_range": [
+          138,
+          199
+        ],
+        "suffix_token_range": [
+          53,
+          75
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p2-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 201,
+      "id": "6aa539cff72b9a517e802e4a8c061910c1024d569f37d1597be9e8a393079606",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 140,
+      "id": "30238529744dea1b4d36a484f6bde6fd5e91a4be8a4ed9a1937fd1995b67c2c6",
+      "insertion": null,
+      "suffix_tokens": 70
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 140,
+      "id": "5588dfaefeba64d5a84bc4f7ccc45a26d96075879742d0ba7a9ebf4f5b6dc4d5",
+      "insertion": {
+        "current_user_byte_range": [
+          141,
+          202
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "pair_id": "p2-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 83,
+      "home_period_user_byte": 227,
+      "id": "3f0b0f3eaac833fdbfbfa796f993fe99b80113edd4e9f48ea75516f83ee40bc8",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 166,
+      "id": "efc5c5b2afd5d7f244068f363f26bf71ef0d2a8fc4df30065d9378d9bb7e5d78",
+      "insertion": null,
+      "suffix_tokens": 77
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 166,
+      "id": "3318b1570c6d9e6efd02e742795f5d07485b5e1f33e8fb0dcb4463cfdac163b5",
+      "insertion": {
+        "current_user_byte_range": [
+          167,
+          228
+        ],
+        "suffix_token_range": [
+          62,
+          84
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "pair_id": "p2-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 189,
+      "id": "5a0f04962e34cfc1cf2a0ed9fa697bc1f32c6150b69a0d47bd948ce770d4a61c",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "f4d3b8fbf851faee16af60c0ee82c41f5411ef83389f36d4b3d1b4baaed2c313",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "8cae6963eda04db30e0347eaea1474f30193849a145906e1260e1ceedc92f3b1",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p3-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 196,
+      "id": "628a837dbf6034b70fdcaf1fd05695172737eada5608b3097bc4fb6fb270170e",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "7366520dae82dc5844e4b28b99ba393495ca2fb356baf8717429599c196a7b11",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "c99787c63d100b813797f644a3ea10889bdc109d5a8ed0a447e2d4c12b0fa418",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p3-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 199,
+      "id": "1b37d9bba64cf1dc27d3faec96a9a1060d0c43b783ec2c2b26b1b0732df68fac",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "52ac34fb6bd074138ec2821e5955aa6edef7b011eee55662cce84095a6a636b5",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "068d5d6460b9461b5284ad1b9dd3807d684b2304df2027be09ba3ecac476fd1d",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p3-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 225,
+      "id": "5278331c2cfcb1cc8c25bde4e910d12aed3a240201f896275064050b39fbc2d0",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "8b2c13f9788a7d9818e1c4b59119dc037a4e553d37bf41d083eba7501558613c",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "d48ae44d0c0fa8fff4a0d043c2a349098bdc2704dba8c317b1fe4047ebda3281",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p3-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 190,
+      "id": "2d60f53d5082b923857dc92c3c38368da1ad793832d7185c0a79c8387b7ef098",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "33ecaf3a7dd3b79c9f37f16061b7461421fedd49ec8bf382887bd0a6390f9bf6",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "8966820e6c0b05dfdeb150f33b6aa8c60bbffc77d02fdb786abde6815e06fbfe",
+      "insertion": {
+        "current_user_byte_range": [
+          130,
+          191
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p3-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 197,
+      "id": "1eb4402a7a32bcbfb412d939db1571c060c77dffc48e3e08b14920e502c502ff",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "a3285760c669a6caccfce53e2450cb85515a112cc9b907669b870d9605b89d8b",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "348a8a3ec9544043dc8f0895cf9b99fbc6af6aacfa5096f88ba0881f708e330f",
+      "insertion": {
+        "current_user_byte_range": [
+          137,
+          198
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p3-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 200,
+      "id": "2086d21ad5c571f65462f33a8d1f94175781bc60cd015a70e4dc7baaf252aa62",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "cc4e815230a0c940c674b6c2a6840856a01534f624d75ebae66fed1c26bf8a33",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "bb68ad261a0909fcad8f07f765129f65c7f5bcdea2edc7906d95948d0828f05e",
+      "insertion": {
+        "current_user_byte_range": [
+          140,
+          201
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p3-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 226,
+      "id": "84a014553eb3eae4f8cf75ccfd2cd6a544fa0229fb36587f5126febf047362b2",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "3b42444ad1c5a1f001b461adcf2e158d3aec8847a4398d1c51ac5b2e65c744a7",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "fe19d2a8d51798ad618898d309ce4d0342a7f4531f212d83402fb17c7495e9b5",
+      "insertion": {
+        "current_user_byte_range": [
+          166,
+          227
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p3-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 189,
+      "id": "0fa02bd836b58c5d1e056d8e85c75897f4a6f2fed7012b5bd996cadc0950e518",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "f3060f7c8915ab133721621e7ed437abe204d69b9b84beb5b62f6ea1625a9471",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "ac7808382f0f1041ed58d21c83c787d938c6be8c1bbdbfe1e30c5716becd6ce3",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p4-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 196,
+      "id": "9fb39d413a423161e72290d80663a4b410da6b6a57c039ea1a19e564c008ebb7",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "79c9aae41bfe1887f42c5d992f3866391d7a13e24682116fcdca890169292900",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "3e8b9261c24e5205020627bbee51ffc735e61b82a5eebb1c00b28fa58e098401",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p4-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 199,
+      "id": "6f4026f446f803605fb9d7a35ad4a181eb149bb61651446a653adc85e4f71ec3",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "4968fd229df5a0ebb3d2995b7bddf0caa0503ba4afdb710d6f01069b5c0b04bf",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "0a7bd64d49625cd543c436b6e3164b3f7a978cfb0570e155ed3546261122b2d3",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p4-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 225,
+      "id": "7d5353644c1439d9350648fd994a9a96f47107a7d141e5b5eae4bd96dca60cad",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "d2856e4630b8248144e4dcaded48099b963dbd89db63287896bfce38211b0992",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "41318bff5cb59714f5cc26235c4e29d3f612e2d83d849d8e2f2cf136c161dce7",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p4-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 69,
+      "home_period_user_byte": 189,
+      "id": "a5597fec1bcbc55bada5dcc1f39dfa287ce2575f532b7534c0230a1eece1db01",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 85
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 128,
+      "id": "6dda40ef6d4a6a7fc7b0dc360b3bfd8d5ab11cfafe74492de5d92e0bf3296b9e",
+      "insertion": null,
+      "suffix_tokens": 63
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 128,
+      "id": "bee24dc4cfe8a9be7b8890d492d79aa2ae00e5e66f858d0fb8d52cd7bb62e93f",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          48,
+          70
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 85
+    },
+    "pair_id": "p4-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 72,
+      "home_period_user_byte": 196,
+      "id": "8962958d82cca2b89f6b0d42021eab1ef0f78d31ec491843d72a58a97e2522ba",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 88
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 50,
+      "home_period_user_byte": 135,
+      "id": "802023f18635277d6ea1b402fbeddda8f11ef4ba76471989f565445562ed03de",
+      "insertion": null,
+      "suffix_tokens": 66
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 50,
+      "home_period_user_byte": 135,
+      "id": "df9f6586ae934e959891d691ff11aaa90fdea066e7bc72f86ab72fc9f15ef718",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          51,
+          73
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 88
+    },
+    "pair_id": "p4-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 69,
+      "home_period_user_byte": 199,
+      "id": "9314955c968f78f2fd532ad1cc4661d3274e7df1d7fafb5c8e469bacf75377c6",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 138,
+      "id": "ad94ea47d7ca4399ca100d31357d81b3cb9cf3b087cf525e8d31a1b1d59fe3d2",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 138,
+      "id": "2b3a779ed7686da54fe47168f5c2ced13b1d07eef361148811b0edb5db9dd975",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          48,
+          70
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p4-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 81,
+      "home_period_user_byte": 225,
+      "id": "67d382343902e6695986a493b525b929ef9f29afc49956afcefb866bf113f7f4",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 97
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 59,
+      "home_period_user_byte": 164,
+      "id": "412dae3761cd01026f03f9f6161efbd8c93d7dd407602028592492c71cb5bf9d",
+      "insertion": null,
+      "suffix_tokens": 75
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 59,
+      "home_period_user_byte": 164,
+      "id": "62bcad42609f07b7576ade12a084648359a688ec0340c2effa0c7fc16d35a798",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          60,
+          82
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 97
+    },
+    "pair_id": "p4-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 191,
+      "id": "8c02ed5c4202a06faf8349a43db879d400d35ea4f7fa2cdbb0b7e32340f33633",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 130,
+      "id": "e15af0355b6fa7c549917bbc0e0a77adfe6daddd0c895c0ecb275189ba144319",
+      "insertion": null,
+      "suffix_tokens": 65
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 130,
+      "id": "adb5e9cc3fd6fee8e61a5e2e85d8eab003439dd4fd1c58dfbbf27a328873143a",
+      "insertion": {
+        "current_user_byte_range": [
+          131,
+          192
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "pair_id": "p5-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 74,
+      "home_period_user_byte": 198,
+      "id": "e21b1240fd6f5cd64ab23a891580a5cc221c9fea4133e47a704aa8db20deae25",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 137,
+      "id": "8be3be89cc780add3bd07f6ef0532a7e3977ac74e3c85b7594eef94e160f45c1",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 137,
+      "id": "1a1e98b7e089106597f47ce25fc0ff7db151927a1c3d43a3f7479f88f1c5a222",
+      "insertion": {
+        "current_user_byte_range": [
+          138,
+          199
+        ],
+        "suffix_token_range": [
+          53,
+          75
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p5-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 201,
+      "id": "4f9f577fe01a7e83d6e7d926ea158948c6279a115069558169318da00352bf2e",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 140,
+      "id": "da4d08ecb17bbb37ac461e110c4cd84ad37581b8689c66a0779f73bec7700f9d",
+      "insertion": null,
+      "suffix_tokens": 70
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 140,
+      "id": "cdde0fb63d0252b4d26f942a3407887127cfdc7be67e94d70f31479f89ecc40d",
+      "insertion": {
+        "current_user_byte_range": [
+          141,
+          202
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "pair_id": "p5-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 83,
+      "home_period_user_byte": 227,
+      "id": "a037ad4f8acd017967b3ad8c83c78e3ffed6a0d478b5b65cedd4652ea53c9d29",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 166,
+      "id": "22f5b35c61282ef965a33b3aae133e65232830ce9bcbc62bff16224ec9782f0b",
+      "insertion": null,
+      "suffix_tokens": 77
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 166,
+      "id": "6fae2d042ac133539d6d2ccd8bbf2abf255b8590bee051493a868ba361d83f88",
+      "insertion": {
+        "current_user_byte_range": [
+          167,
+          228
+        ],
+        "suffix_token_range": [
+          62,
+          84
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "pair_id": "p5-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 189,
+      "id": "a233530feba92242aa515dae4a7fe519a627401b0d8b56f4fe8201a5d9d2ff0d",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "e5a7e65ef2e5076a958a41cf95f1beaa24bcf66c44a16e7791dbd2fcd5979124",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "21d2a92d7be3384f9f808dfa860121e2e319e596440e3cee8fcf080150c74251",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p5-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 196,
+      "id": "caf7ada2c7d41d73aed41c763a144432d9ef063465224e9e2ee63f2dc19f3928",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "0d6cde415ea2c6b29ee6a229fd83af79da317f819bf30538c48d46da70abd6af",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "76218f22528495e634d88f849d29e0b75f817878cc510328032b3809c09b2918",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p5-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 199,
+      "id": "e6d97f2765ccf670a67b1d6a1bae824b12b00b431d72265c5e635ebf43fbe75f",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "8cf89a4012938b55896232e61a0154448849cec9a08cf80b05c34a3344c91441",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "7dafbb446a527b4374ce309531c7597c74f0a8918dae3e6ba6da1bd7604f7233",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p5-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 225,
+      "id": "148493afbc8e57ab9db801e58c1c357131ec40e3cd6ead6937e2ceb4cf359dac",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "82aeb51438e8f6bb8bc903b7f63ec6d65957386de26728ea14187ba74d480783",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "769f55f8bc022a590b7e61559367657f9599c03b4bfd86342e62a341051c87c9",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p5-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 189,
+      "id": "f37d65940320b477032378ea7417841394bbb211a716f8dc6500d4facbb1df79",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 128,
+      "id": "68df07771c8f11fbd1a89de111ea245519dfbbb306aad940ea93d345bad74fd8",
+      "insertion": null,
+      "suffix_tokens": 65
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 128,
+      "id": "8c79f29d0e8020230f5fab88f065717930a9fed546f3e28f5bf35afcf4ceb584",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 87
+    },
+    "pair_id": "p6-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 74,
+      "home_period_user_byte": 196,
+      "id": "623bf7d25eafdcaa815119a27870f8bfff3eeb3e52b9f15f61b75ba579011360",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 135,
+      "id": "6bc1e0e7366fd3d84bb024dd8ceca25ef870988275dc692692e3a8a7d4c6617a",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 52,
+      "home_period_user_byte": 135,
+      "id": "060d268fd42e9e8c3a161d24c1262a1593d03ef76a3a39409c437e004da78e8e",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          53,
+          75
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p6-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 71,
+      "home_period_user_byte": 199,
+      "id": "739fb31163908ffc415f84130bc3e8ca1ee9950befcb107c3695e43ede7b760f",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 138,
+      "id": "46daf1ebf987275f1fc86616e3e2af4509c3995864345c3b067953fbd9f3a0f6",
+      "insertion": null,
+      "suffix_tokens": 70
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 49,
+      "home_period_user_byte": 138,
+      "id": "edb268b71544734980f3612286d4f54782ca7d52a72d963cfbfc2290c2d7d45e",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          50,
+          72
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 92
+    },
+    "pair_id": "p6-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 83,
+      "home_period_user_byte": 225,
+      "id": "66871ef96f0c9b9e46279bfb079e053910bf91d24b3f26478c6645c5b0c95396",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 164,
+      "id": "8ee6b4af466775d9261dc7fe113c4452235736ec6ff0f0aa569d00535dd092d3",
+      "insertion": null,
+      "suffix_tokens": 77
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 61,
+      "home_period_user_byte": 164,
+      "id": "e61cfcc9e279488ba3a0c8edcc4083a44b5513e5db604ec211766a2da343571c",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          62,
+          84
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 99
+    },
+    "pair_id": "p6-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 69,
+      "home_period_user_byte": 188,
+      "id": "4280117dfedbb79618f1e8e5502dd19684e22543f4f9fe6c89bc56c379efe8b8",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 85
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 127,
+      "id": "63aad61ec2d7a6675813ca38d4d860b7a00e7c868d4143620e3e21b5a7cdbc3f",
+      "insertion": null,
+      "suffix_tokens": 63
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 127,
+      "id": "6d53ca1fa37769ef605f60ab8f03a9926a8adf6360526b9b0486306a78a720bb",
+      "insertion": {
+        "current_user_byte_range": [
+          128,
+          189
+        ],
+        "suffix_token_range": [
+          48,
+          70
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 85
+    },
+    "pair_id": "p6-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 72,
+      "home_period_user_byte": 195,
+      "id": "9e9fa09a04f84a55846cddcc401605ba3fbc26cef93783dc5b74cc2ffa37346d",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 88
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 50,
+      "home_period_user_byte": 134,
+      "id": "de01281bc23d7143083b7d53c0b4b492d88a81017bf3f18279e98059abac2bc4",
+      "insertion": null,
+      "suffix_tokens": 66
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 50,
+      "home_period_user_byte": 134,
+      "id": "024081c5a3e71d9633e0da8ed515d7de155bcbb7a72d320eb235fbc6b13e29cd",
+      "insertion": {
+        "current_user_byte_range": [
+          135,
+          196
+        ],
+        "suffix_token_range": [
+          51,
+          73
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 88
+    },
+    "pair_id": "p6-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 69,
+      "home_period_user_byte": 198,
+      "id": "4bc6fbbc02bf1946c7417ea9e3644cc47b2d836e405bd82d6a4117f967a5c3be",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 137,
+      "id": "b62cf1d30381ad6f2721add3ff8c347e8e8d0959f465c592b58d40f5f13585eb",
+      "insertion": null,
+      "suffix_tokens": 68
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 47,
+      "home_period_user_byte": 137,
+      "id": "4acd06bc93af8c795865b048f3bb484d914579e8528c474892f10ef36420443c",
+      "insertion": {
+        "current_user_byte_range": [
+          138,
+          199
+        ],
+        "suffix_token_range": [
+          48,
+          70
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 90
+    },
+    "pair_id": "p6-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 81,
+      "home_period_user_byte": 224,
+      "id": "26e751012968edfa75b2ac2d33dedf44800487ea1d1782b197dbdaac51f2ab34",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 97
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 59,
+      "home_period_user_byte": 163,
+      "id": "487ee73a67c6abcb5b7928b3e29f5d36a743dd308681c5f37c1dca2171a31943",
+      "insertion": null,
+      "suffix_tokens": 75
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 59,
+      "home_period_user_byte": 163,
+      "id": "e4603996f8abbe3543ffeaa953010d2c20c7cfd6cf0d12c824d0aa63fe588feb",
+      "insertion": {
+        "current_user_byte_range": [
+          164,
+          225
+        ],
+        "suffix_token_range": [
+          60,
+          82
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 97
+    },
+    "pair_id": "p6-a1-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 189,
+      "id": "8e722196ee090352d0bdf84276f1e6c36e4c3e74d8be54f4a676acb9d4dd948c",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "e30463ad288553a921b21c5c8c102a6f4edab9d3dfdf9af3b3ee422a70846599",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 128,
+      "id": "41a1d25806cbef1e62adbe345aa90b58a85fc0217d84ae25beca11b67e442eea",
+      "insertion": {
+        "current_user_byte_range": [
+          129,
+          190
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p7-a0-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 196,
+      "id": "39f0ca544dc54986bc279de2a617770e0cf7714683fc1be0bc01ad94b95ac477",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "c62f0d4866f0eecd233198e2042e54021ba06698e863b7b78af7830756cd1582",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 135,
+      "id": "46fcdf31f9f444eb7b80782d6af99c8a0e1cdc515ab24b4102095f932278e653",
+      "insertion": {
+        "current_user_byte_range": [
+          136,
+          197
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p7-a0-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 199,
+      "id": "6f8bc6fb17af2ec741be57e1c093444405de0f5a5e7edec5ff74226d396fa5aa",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "6519e8fa8616ff9cd840095949cc3cc56bf0f5493867c311c47d207676d2fe6a",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 138,
+      "id": "f66e8002ac8f3c0c5274f8bb9513cbb28cf74ffd655a170d74ea079256d40ba0",
+      "insertion": {
+        "current_user_byte_range": [
+          139,
+          200
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p7-a0-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 225,
+      "id": "f4479d50b256eae891e1258f0f094cdab732f75cba796e688168ae2f0a218a1b",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "b6a531eeb43c89f04ba86c8e00b7fe42e2668b7ea54fdf06c4f79b921cc4efea",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 164,
+      "id": "9fe31892baedb80dc7fd8739d96877fa10ba08e98773ce7fe11f4b28bf17712b",
+      "insertion": {
+        "current_user_byte_range": [
+          165,
+          226
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p7-a0-w3",
+    "wording": "w3"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 190,
+      "id": "8708978933be993e16f71f7fa7e988e5f78dfce50db9341e214e1e8e9c7a7ccd",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "09762d5480af65334d4e118e57246b3e064470beb15e8351a80ca9bed17ef471",
+      "insertion": null,
+      "suffix_tokens": 64
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 129,
+      "id": "8e6b8f347ba5ac6ae3962c0946ae2c02dd0764e59028ffaaaa839c593f0fea6c",
+      "insertion": {
+        "current_user_byte_range": [
+          130,
+          191
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 86
+    },
+    "pair_id": "p7-a1-w0",
+    "wording": "w0"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 73,
+      "home_period_user_byte": 197,
+      "id": "af8cbf07ec4cbcd0583a05be72c8dfc6f059f4b1c89c086b08e6acafb883277b",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "78330ac765f13399f1288493b27d33bd3ba9d352e0807175199a2c3ae8cd51f8",
+      "insertion": null,
+      "suffix_tokens": 67
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 51,
+      "home_period_user_byte": 136,
+      "id": "b55e88bc99813781210dd8bc4874572b58c99b84bced8b70f1d4836e22cf9cfc",
+      "insertion": {
+        "current_user_byte_range": [
+          137,
+          198
+        ],
+        "suffix_token_range": [
+          52,
+          74
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 89
+    },
+    "pair_id": "p7-a1-w1",
+    "wording": "w1"
+  },
+  {
+    "away": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 70,
+      "home_period_user_byte": 200,
+      "id": "6be4294ff97e78ffbfd9832e42b9a5e83beb009f8883a893fbb3f33086a7f0a2",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "continue": {
+      "home_next_id": 1044,
+      "home_next_text": " Wh",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "8e1de3599c6f939b62cc1c90dc6e7d4c47b2bd314e578e057a0be6613c39f252",
+      "insertion": null,
+      "suffix_tokens": 69
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 48,
+      "home_period_user_byte": 139,
+      "id": "44953ba9a2cf37129935cd92691d742ee05fb6ee731667d19723baf7ee3ce781",
+      "insertion": {
+        "current_user_byte_range": [
+          140,
+          201
+        ],
+        "suffix_token_range": [
+          49,
+          71
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 91
+    },
+    "pair_id": "p7-a1-w2",
+    "wording": "w2"
+  },
+  {
+    "away": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 82,
+      "home_period_user_byte": 226,
+      "id": "2dc92e790af435bb2bf91df0df5b6933efbe8271a35ab9b831ffca1529ed4bdd",
+      "insertion": {
+        "current_user_byte_range": [
+          36,
+          97
+        ],
+        "suffix_token_range": [
+          17,
+          39
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "continue": {
+      "home_next_id": 1601,
+      "home_next_text": " What",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "0c818ce4d0913dd8eac2167e46e1238c3e9ae0f3428a676867c383439d4f5d31",
+      "insertion": null,
+      "suffix_tokens": 76
+    },
+    "near": {
+      "home_next_id": 1049,
+      "home_next_text": " R",
+      "home_period_id": 16,
+      "home_period_suffix_token": 60,
+      "home_period_user_byte": 165,
+      "id": "13e2ba5bc24a2753ba58c493d982426019d5b4a4dbaf81fedfea69735c6e699c",
+      "insertion": {
+        "current_user_byte_range": [
+          166,
+          227
+        ],
+        "suffix_token_range": [
+          61,
+          83
+        ],
+        "text": " Repeat the first job sentence exactly as the third sentence.",
+        "token_ids": [
+          1049,
+          612,
+          71,
+          299,
+          265,
+          1180,
+          1541,
+          262,
+          380,
+          1691,
+          571,
+          67,
+          969,
+          463,
+          450,
+          265,
+          312,
+          419,
+          262,
+          380,
+          1691,
+          16
+        ]
+      },
+      "suffix_tokens": 98
+    },
+    "pair_id": "p7-a1-w3",
+    "wording": "w3"
+  }
+]

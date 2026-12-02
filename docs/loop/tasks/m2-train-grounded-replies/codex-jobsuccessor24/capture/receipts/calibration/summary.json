@@ -1,0 +1,32 @@
+[
+  {
+    "pending": "job",
+    "attempted": 32,
+    "passes": 32,
+    "failures": [],
+    "successor_token_ids": [
+      259
+    ],
+    "replies": [
+      {
+        "terminal": "exhausted",
+        "count": 32
+      }
+    ]
+  },
+  {
+    "pending": "stop",
+    "attempted": 32,
+    "passes": 32,
+    "failures": [],
+    "successor_token_ids": [
+      259
+    ],
+    "replies": [
+      {
+        "terminal": "eos",
+        "count": 32
+      }
+    ]
+  }
+]

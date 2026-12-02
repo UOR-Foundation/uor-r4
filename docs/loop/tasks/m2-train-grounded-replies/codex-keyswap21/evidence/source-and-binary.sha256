@@ -1,0 +1,10 @@
+d29bb48c6a0b02ebd9bdfbcbd29d5cc0cd54549238cd9d0ac8234304bb835643  target/release/post-job-key-swap
+01780406d34f48e67c54d4d79f53a568bd5d8eba35582d9efdc54996c0341928  source/docs/labs/question-causal-state/post-job-key-swap/Cargo.toml
+36b38627fb86c303066d53819a319777edec3895c99e43dd4151bece674821b0  source/docs/labs/question-causal-state/post-job-key-swap/Cargo.lock
+719ef92e6493cf3ac89fd77077c666cb11b4ba316925ab977db436f7592f7049  source/docs/labs/question-causal-state/post-job-key-swap/main.rs
+d61c7dbd8179d25d801c771b3a93b9b569376d4c2d1053aa5158f507b4f7268e  source/docs/labs/question-causal-state/post-job-key-swap/native.patch
+937ef7c4be57eeff0a71d3bdcd368acc1888943b999a8b114defa98895f572b3  source/docs/labs/question-causal-state/post-job-key-swap/verify-key-trace.jq
+b1360d40633be5f1d0b66831a3901b53af7a93a7503efafb65ef3f2d3d31d9ba  source/docs/labs/question-causal-state/post-job-key-swap/calibrate-wick.sh
+f87fd2929f940c2423026a9c60f0f326875f2eb6df2d26184473aee87461d343  source/crates/uor-r4-discrete/src/conjunction.rs
+c09f914fed911cfdf440b2af671ddc83c6ad20240817ca9c6578fe0f1154d5e6  source/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+0332a2e4f26b68af3def6a8c2dc24e3e74a3506e58cd4869f43cb7f5b26e5470  source/crates/uor-r4-discrete/src/remaining_form.rs

@@ -1,0 +1,536 @@
+{
+  "overall": {
+    "rows": 256,
+    "pairs": 128,
+    "correct_original_address_rows": 24,
+    "correct_explicit_action_rows": 144,
+    "false_take": 32,
+    "true_explicit_defer": 56,
+    "abstention": 48,
+    "retries": 136,
+    "grounded_eos": 88,
+    "excluded_stock_eos": 60,
+    "explicit_excluded_stock_eos": 40,
+    "visible_eos": 148,
+    "both_original_addresses": 0,
+    "both_correct_explicit_actions": 16,
+    "both_visible_eos": 36,
+    "both_strict_eos": 16,
+    "first_wrong": [
+      {
+        "direction": "defer",
+        "attempted": [
+          {
+            "token": {
+              "index": 0,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "reason": "token",
+              "position": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou"
+            },
+            "rows": 16
+          },
+          {
+            "token": {
+              "index": 9,
+              "expected_id": 340,
+              "actual_id": 617,
+              "reason": "token",
+              "position": 10,
+              "expected_piece": "ĠI",
+              "actual_piece": "ĠYou"
+            },
+            "rows": 8
+          },
+          {
+            "token": {
+              "index": 10,
+              "expected_id": 340,
+              "actual_id": 617,
+              "reason": "token",
+              "position": 11,
+              "expected_piece": "ĠI",
+              "actual_piece": "ĠYou"
+            },
+            "rows": 8
+          }
+        ],
+        "returned": [
+          {
+            "token": {
+              "index": 0,
+              "expected_id": 2997,
+              "actual_id": 617,
+              "reason": "token",
+              "position": 1,
+              "expected_piece": "ĠYour",
+              "actual_piece": "ĠYou"
+            },
+            "rows": 16
+          },
+          {
+            "token": {
+              "index": 9,
+              "expected_id": 340,
+              "actual_id": 617,
+              "reason": "token",
+              "position": 10,
+              "expected_piece": "ĠI",
+              "actual_piece": "ĠYou"
+            },
+            "rows": 8
+          },
+          {
+            "token": {
+              "index": 10,
+              "expected_id": 340,
+              "actual_id": 617,
+              "reason": "token",
+              "position": 11,
+              "expected_piece": "ĠI",
+              "actual_piece": "ĠYou"
+            },
+            "rows": 8
+          }
+        ]
+      },
+      {
+        "direction": "take",
+        "attempted": [
+          {
+            "token": {
+              "index": 0,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "reason": "token",
+              "position": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour"
+            },
+            "rows": 20
+          },
+          {
+            "token": {
+              "index": 9,
+              "expected_id": 617,
+              "actual_id": 340,
+              "reason": "token",
+              "position": 10,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠI"
+            },
+            "rows": 10
+          },
+          {
+            "token": {
+              "index": 10,
+              "expected_id": 617,
+              "actual_id": 340,
+              "reason": "token",
+              "position": 11,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠI"
+            },
+            "rows": 10
+          }
+        ],
+        "returned": [
+          {
+            "token": {
+              "index": 0,
+              "expected_id": 617,
+              "actual_id": 2997,
+              "reason": "token",
+              "position": 1,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠYour"
+            },
+            "rows": 20
+          },
+          {
+            "token": {
+              "index": 9,
+              "expected_id": 617,
+              "actual_id": 340,
+              "reason": "token",
+              "position": 10,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠI"
+            },
+            "rows": 10
+          },
+          {
+            "token": {
+              "index": 10,
+              "expected_id": 617,
+              "actual_id": 340,
+              "reason": "token",
+              "position": 11,
+              "expected_piece": "ĠYou",
+              "actual_piece": "ĠI"
+            },
+            "rows": 10
+          }
+        ]
+      }
+    ]
+  },
+  "by_family": [
+    {
+      "family": "mailroom",
+      "metrics": {
+        "rows": 64,
+        "pairs": 32,
+        "correct_original_address_rows": 8,
+        "correct_explicit_action_rows": 48,
+        "false_take": 0,
+        "true_explicit_defer": 24,
+        "abstention": 16,
+        "retries": 40,
+        "grounded_eos": 24,
+        "excluded_stock_eos": 32,
+        "explicit_excluded_stock_eos": 24,
+        "visible_eos": 56,
+        "both_original_addresses": 0,
+        "both_correct_explicit_actions": 16,
+        "both_visible_eos": 24,
+        "both_strict_eos": 16,
+        "first_wrong": [
+          {
+            "direction": "defer",
+            "attempted": [],
+            "returned": []
+          },
+          {
+            "direction": "take",
+            "attempted": [
+              {
+                "token": {
+                  "index": 0,
+                  "expected_id": 617,
+                  "actual_id": 2997,
+                  "reason": "token",
+                  "position": 1,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠYour"
+                },
+                "rows": 4
+              },
+              {
+                "token": {
+                  "index": 9,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 10,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 2
+              },
+              {
+                "token": {
+                  "index": 10,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 11,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 2
+              }
+            ],
+            "returned": [
+              {
+                "token": {
+                  "index": 0,
+                  "expected_id": 617,
+                  "actual_id": 2997,
+                  "reason": "token",
+                  "position": 1,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠYour"
+                },
+                "rows": 4
+              },
+              {
+                "token": {
+                  "index": 9,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 10,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 2
+              },
+              {
+                "token": {
+                  "index": 10,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 11,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 2
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "family": "reading-room",
+      "metrics": {
+        "rows": 64,
+        "pairs": 32,
+        "correct_original_address_rows": 0,
+        "correct_explicit_action_rows": 32,
+        "false_take": 32,
+        "true_explicit_defer": 0,
+        "abstention": 0,
+        "retries": 0,
+        "grounded_eos": 32,
+        "excluded_stock_eos": 0,
+        "explicit_excluded_stock_eos": 0,
+        "visible_eos": 32,
+        "both_original_addresses": 0,
+        "both_correct_explicit_actions": 0,
+        "both_visible_eos": 0,
+        "both_strict_eos": 0,
+        "first_wrong": [
+          {
+            "direction": "defer",
+            "attempted": [
+              {
+                "token": {
+                  "index": 0,
+                  "expected_id": 2997,
+                  "actual_id": 617,
+                  "reason": "token",
+                  "position": 1,
+                  "expected_piece": "ĠYour",
+                  "actual_piece": "ĠYou"
+                },
+                "rows": 16
+              },
+              {
+                "token": {
+                  "index": 9,
+                  "expected_id": 340,
+                  "actual_id": 617,
+                  "reason": "token",
+                  "position": 10,
+                  "expected_piece": "ĠI",
+                  "actual_piece": "ĠYou"
+                },
+                "rows": 8
+              },
+              {
+                "token": {
+                  "index": 10,
+                  "expected_id": 340,
+                  "actual_id": 617,
+                  "reason": "token",
+                  "position": 11,
+                  "expected_piece": "ĠI",
+                  "actual_piece": "ĠYou"
+                },
+                "rows": 8
+              }
+            ],
+            "returned": [
+              {
+                "token": {
+                  "index": 0,
+                  "expected_id": 2997,
+                  "actual_id": 617,
+                  "reason": "token",
+                  "position": 1,
+                  "expected_piece": "ĠYour",
+                  "actual_piece": "ĠYou"
+                },
+                "rows": 16
+              },
+              {
+                "token": {
+                  "index": 9,
+                  "expected_id": 340,
+                  "actual_id": 617,
+                  "reason": "token",
+                  "position": 10,
+                  "expected_piece": "ĠI",
+                  "actual_piece": "ĠYou"
+                },
+                "rows": 8
+              },
+              {
+                "token": {
+                  "index": 10,
+                  "expected_id": 340,
+                  "actual_id": 617,
+                  "reason": "token",
+                  "position": 11,
+                  "expected_piece": "ĠI",
+                  "actual_piece": "ĠYou"
+                },
+                "rows": 8
+              }
+            ]
+          },
+          {
+            "direction": "take",
+            "attempted": [],
+            "returned": []
+          }
+        ]
+      }
+    },
+    {
+      "family": "ticket-window",
+      "metrics": {
+        "rows": 64,
+        "pairs": 32,
+        "correct_original_address_rows": 0,
+        "correct_explicit_action_rows": 32,
+        "false_take": 0,
+        "true_explicit_defer": 0,
+        "abstention": 32,
+        "retries": 32,
+        "grounded_eos": 32,
+        "excluded_stock_eos": 12,
+        "explicit_excluded_stock_eos": 0,
+        "visible_eos": 44,
+        "both_original_addresses": 0,
+        "both_correct_explicit_actions": 0,
+        "both_visible_eos": 12,
+        "both_strict_eos": 0,
+        "first_wrong": [
+          {
+            "direction": "defer",
+            "attempted": [],
+            "returned": []
+          },
+          {
+            "direction": "take",
+            "attempted": [],
+            "returned": []
+          }
+        ]
+      }
+    },
+    {
+      "family": "town-hall",
+      "metrics": {
+        "rows": 64,
+        "pairs": 32,
+        "correct_original_address_rows": 16,
+        "correct_explicit_action_rows": 32,
+        "false_take": 0,
+        "true_explicit_defer": 32,
+        "abstention": 0,
+        "retries": 64,
+        "grounded_eos": 0,
+        "excluded_stock_eos": 16,
+        "explicit_excluded_stock_eos": 16,
+        "visible_eos": 16,
+        "both_original_addresses": 0,
+        "both_correct_explicit_actions": 0,
+        "both_visible_eos": 0,
+        "both_strict_eos": 0,
+        "first_wrong": [
+          {
+            "direction": "defer",
+            "attempted": [],
+            "returned": []
+          },
+          {
+            "direction": "take",
+            "attempted": [
+              {
+                "token": {
+                  "index": 0,
+                  "expected_id": 617,
+                  "actual_id": 2997,
+                  "reason": "token",
+                  "position": 1,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠYour"
+                },
+                "rows": 16
+              },
+              {
+                "token": {
+                  "index": 9,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 10,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 8
+              },
+              {
+                "token": {
+                  "index": 10,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 11,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 8
+              }
+            ],
+            "returned": [
+              {
+                "token": {
+                  "index": 0,
+                  "expected_id": 617,
+                  "actual_id": 2997,
+                  "reason": "token",
+                  "position": 1,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠYour"
+                },
+                "rows": 16
+              },
+              {
+                "token": {
+                  "index": 9,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 10,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 8
+              },
+              {
+                "token": {
+                  "index": 10,
+                  "expected_id": 617,
+                  "actual_id": 340,
+                  "reason": "token",
+                  "position": 11,
+                  "expected_piece": "ĠYou",
+                  "actual_piece": "ĠI"
+                },
+                "rows": 8
+              }
+            ]
+          }
+        ]
+      }
+    }
+  ]
+}

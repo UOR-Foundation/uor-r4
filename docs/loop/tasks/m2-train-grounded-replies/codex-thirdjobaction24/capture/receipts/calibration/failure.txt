@@ -1,0 +1,1 @@
+Initial calibration assumed every overflow reached the cap. Archived row 107940f14ce89c9c448a261195c2ffa8819855939309c3438546f94e5255f56b emitted a late EOS after the wrong fourth opener.

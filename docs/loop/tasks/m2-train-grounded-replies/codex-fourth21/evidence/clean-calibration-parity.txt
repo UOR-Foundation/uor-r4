@@ -1,0 +1,8 @@
+nothing-base byte-identical
+nothing-entry byte-identical
+nothing-eos byte-identical
+nothing-both byte-identical
+home-base byte-identical
+home-entry byte-identical
+home-eos byte-identical
+home-both byte-identical

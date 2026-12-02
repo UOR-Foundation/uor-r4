@@ -1,0 +1,8 @@
+768299b4f48035000001666fb6120f788a7a4e8ef872afc78c370ac875aa92b7  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/fixture.json
+d3f5e919d6124aca4233d1f8bbacf81ce9cee377b9f267841e5fe6e6e1a583ee  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/finite.json
+c3e79eebe0af74659c4768b0e2965d190169b59910f253e6bf881b54f2b6a6d3  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/authentic-as-foil.stderr
+6616b7b51dd2d0e7ec51799df658f0418cfbe0628e56624bd85abffb58c3255a  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/bad-crossing.stderr
+b04439674dc635e70f5314c339fdb5dca5a8645017b7971f8d61fc03c6a39b23  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/final-source-corruption.stderr
+42b01183df3a57a6f4d3e099828238fb79c8d13955b194a09616056a1a20a2a5  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/protected-fact-veto.stderr
+6f221e93a9da0521157fc8e22ff3a738bbf9a265785879629a1af50b48b453af  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/unresolved-veto.stderr
+228cc646f5759c3a7429a272903a5ebd6b9c314dd61c9298ee0b37891fddec0f  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-releasesucc/grade/grade-finite.F360Ig/wrong-as-authentic.stderr

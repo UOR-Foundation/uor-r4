@@ -1,0 +1,17 @@
+prior.json: OK
+baseline.json: OK
+block.json: OK
+handoff.json: OK
+both.json: OK
+wrong.json: OK
+address.json: OK
+chronology.check: OK
+postrun-fit.check: OK
+postrun-raw.check: OK
+baseline-parity.check: OK
+joined.json: OK
+summary.json: OK
+coverage.check: OK
+summary-recovery.check: OK
+summary-recovery.sha256: OK
+All seven raw streams, joined physical grades and aggregate grades reproduced byte for byte.

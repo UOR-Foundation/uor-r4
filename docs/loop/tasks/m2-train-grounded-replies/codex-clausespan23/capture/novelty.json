@@ -1,0 +1,12 @@
+{
+  "rows": 1024,
+  "prior_rows": 41088,
+  "common_values": [],
+  "common_full_turns": [],
+  "common_ids": [],
+  "known_questions": [],
+  "known_neutral_clauses": [],
+  "known_openings": 4,
+  "known_pending_commands": 32,
+  "known_terminal_forms": 2
+}

@@ -1,0 +1,7810 @@
+[
+  {
+    "id": "03cf195cd967be993a88f7b1ffd900b6f9dc3a0a088d1c0c7f24ee1e75834ef6",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 142,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "04349ddf8ee655501f23fce6f3797b66daf27fd888d07eb1523ea6e63272a664",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0632f5a97a3022a76018cdbe08f55075831c97f8cee0bb4d397cb20cbff4ee9d",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 153,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "06faf0eee2d87f4d91f4a5135461e060542aef86eb1fa0ae3d023a0d8cb59a57",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 117,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0848eda977da7c95eadfa4622e50799162ec873dc5195cecb47b50617dab1511",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 155,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "08f507ce231ce362da584ca11155c0a1fee64e7fb8b1484818e3ff562da9e7cb",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 138,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0923cc8e37c3c94a695937c906977d208ede4b630342920fb29372b6bec365b0",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 123,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0d918ab9cef9a6199f90f6935cbfcb8cc579bc944b160f536120c000367f045f",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 150,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0e9052f0db0ab745d5231b75d60f35bf69d507aa537e5010708c424458c6a6d7",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 155,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "0fe772345fae917e04e8380e8c48239831138af661e11614741cd3051bc96f01",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 128,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "17d58c810cbc0acf20d3a1f633c22b4a215ed462204461b4a82fc0ce95f41870",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 148,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "1b6c1f23c4410fdd79465def1f9c639631445f0f26adac9db3de7401c31c8974",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 117,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "1f6f54c8b366383ee0203b42003a12e4259d416c00005e53eba391173dc586eb",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 126,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "21344af8cc2fd8d4767dbf7c272fcddd8cc2f3b92edd9104f238455f3fec2dec",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 138,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2503f5fab442c328e06ff21a80ad791fc3d7d9f232432a1f4ae3cf5371f0b2e0",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 132,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "265938e6acb861dd333c9b478b3c6e06d9abc96b2686053c3155227d3a058a1d",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 141,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "26ec7d99aa5a741c2b3628b243097115b212c0dc552cb061c67e834115daa746",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 119,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2722e6c5b17a771732a963ee6ad3d69d50102fba36e4d018ffab8e4ad82b2342",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 126,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2b478a5362d88e0e4c7367e835ceb11f061153e78249c0677a4a7c3f7c99d7b8",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 131,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2b9c916c0f53f435be2bdeda1ffb65a235c1c622a9563dbbdf079e482ec7bab1",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2dac717a6bbbee0e506944939bfd4320aae712cd1f939fb26d227dc8a821f9c1",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 123,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2db35034543b65bfc4b620d5ca55adc41418f71f766b8c42bb4304c9683c58f6",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 122,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "2ec89616f4beddb35d6a5341ea98e83c5c66583e2a20baee51863246aad7ea7a",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "36d37e6ca222bdc7665b3670b11c90c407b884950b4be8823bb3defed3cc0182",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 143,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "39aa679859276b93dd6d3c4799a57945311fc414362c96be6b55c997af962bd5",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 155,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "3a748b039d71ab5ecb3893047cf8dffe69cbfb87d98cb57599be002fbe6fb606",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 154,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "3d17c37a8b50ee9a5cc81d6734b2ce3da4f8c7a02e7c8edd9920a2f6d557260f",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 123,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "3dccfdd165bbfeb40a3a97150ed5597c170ea990ad0d3463d9bbed51a5391e3f",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "400ad0bb89c43bf7991df8fb302de9ee8ac1f252102b2d31f4d717043fcde1a5",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 143,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "42943e411ac9bcdfabd14464469808ec7fb792522f10859dda336bf1f3b54d12",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "433abc9b6a70b7c823a925edfd973a3c5c5aac3ccea439b23707cda0d50ce188",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 133,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "454e860ef06867668b0857143464c05012b099188ae9acc0d7f082cd1ce82c86",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 121,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "48e9b764629b0e267314b107b35cefc36242cd02e2e80b480588b8ee32c04242",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 123,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "49891f29726d99729a048823be19e12b5f4d39a74660ffc0b2a06893d2b9b40f",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 133,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "49a362e3f4aeb91565e5da03cdd443d5e99941597eee0b225730793ec47c3d26",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 120,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "4ac413d7fd378bcea9e5adccec2c7f30a2c5aae847eaeedce16bef4e4146d8f8",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 148,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "4c4983563ce5f15f23030ea4ffdf36dd006402cdd99890bb599aff2d4589196a",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 128,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "4dea86163f988c44fbfea6af32aec5186ff6e8b1cb827d4004c000298b1b8637",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 141,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "50cc75fac34934d7a5318ee7ac01fc70394b749581ce5e153947dc5c887ca34e",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 120,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "52e7def6d888e93ef5e7a7255c4aabe7f97837b39ed8d38ef0c7d27fb6430b25",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 135,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "535947a775c586826d1d34a65a7f00c3386636ee3187edfd33ce5ee428529907",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 141,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "55aa1ab553d7a8f02a571b43bf03e69e358472ff64e60accfa4c86b76cc69148",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 153,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "57aa127a0f864cd7a6bc2b83773d1ed146467d45fd5ea7629c0692ebf6463637",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 119,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "5d546cf70354d42e1c6462a137e2d41fe32189744d39006f2e8f206b1f78130b",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "5efb646866fa62b20c596c7ca2161e9af8f28706c0305a765b988e7c1b8211ea",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "65a6c2546da2e0e8151f54247785a9a96a7df1aa3ca050290832c6935678e177",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 139,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "662632f481f9152e8a176d889b90f8b709d453db7d8a03a01bf452d717c88660",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 143,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "67f5316374607d640aa52403acff1aa9e03c3f46f79592e33d8a9ce591eaa200",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "69e91b2b2735787f58699b78c63ed57b2ae4aaa9b018232f4dbef48afe104e18",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 144,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "6b1ebb9495f662e9431e4f6f23cdba32e1b3998f34c56e36fc93d74d08bb83d8",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 135,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "6c54b54bfe5793493ad2fbeca108f4862565a14cc6854a4c7426b91bc5b5af96",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 144,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "70beb696e2d673a9d2f348c739324cf62e7efd869f4c76e980a457d37da84075",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 144,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "726619356a3890234b304caa35f92013e7c2e020c5fc3039f57894e2f46da8f4",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "736b434dde6146cf13acae36733941bee6b1b81f9f673119fa419bb85e2e861f",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "7b9351dc23d383abba4668b657cf9751657f8bf1cc9fdaad1e0306c871e87ce3",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 143,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "7f566d9b64b61ad69573aec682fef53d9caa8ff807b771600136539e815bed46",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 147,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "8110dae1d2b15deb9152585d99651be76b1c0b93f31942a9983dc38480a90c94",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 143,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "81124f1dfe00068fd627226fbfecda86c2db81a935bde12926319360b5bd5644",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 144,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "8174c2f875cabe513d09a23c57721fb2cedcce40d77ee87394097d6e73f3c5c5",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 129,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "822bcfa9cd86a9e11f73d03f2eec8b7fc94b20d1310e48eb6c20d141e7a8fc80",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 148,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "83aa19c2bb4f43b552f1eda25a3cd7f86aae78a0e3081480885095cb95573e43",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 119,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "8668a02f9651918eae0513578fb318410f073075f9e769e80e6fa1fe847bce04",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 150,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "88bf6dd55ed228a958b7c003b7e928a3d4acab48880f8f107e58c7d4b3576e33",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "8c9f35d31f109c2d102448f9da0088603bb54c19a89d0d009a9ca6c373d96b92",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 148,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "8d151af5ef40c55d170ae777d2b5d6a78b48500f00178ec4499fb035009f46dd",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "8d4d84d2c25ad378ffb590bd5d9aace4410d966ee782e4075d7f7abda3658033",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 121,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "90d9ee554f4e91e1ab29a91e928e7e5f5a05b2d0a5d6c793aaa309fc204e02e4",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "9109300245944499ca05ef429bbb64c3008f543d0abe0817be90de0d39998286",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 121,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "91a1604c5a86fdb6c208cbbf1e114fc54b07a84a70531197c2dbf6fa8fa4346e",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 122,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "94aef1cca4ab4cf05f99f5b44db18ded3118cd7dbe1e2280e7ef7fb0556a9861",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 142,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "958428eeca3a621c255ad255fa5a4512672c1a8d8906cd6b82425276c2581334",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 155,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "996888f16b581123664c893d4a4403ec1be107d888669d595678e85b5430c6f1",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 144,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "9d1d63d5aabde47e9bd321f833ae56d3cf66cbc6f78eb11aca42ab13a1d2346b",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 128,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "9e8ea25bbbbd08efed892238c2ba32c1f037d0c5fb3143797c29be41e1d4588d",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 145,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "a108289f1d37a4a8e4c299d33624cbabf4a5b3a3f2e4c968dcc66f3d7a5719e9",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 129,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "a2b7df8160eb3f96ed7433a93c4935df48dd3d1e1a9364a4f5329ef30e6543cc",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 157,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "a359036795eb7a5e38ff3c5f4e8432b9caf1825ebab5e2b6d04d100705fee28d",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 120,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "a4f0240b34f1d1a393234a888b112cef2972397bafab38a9fde79cfc9e0a85cd",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 142,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "a7a35a63360bf5b226f6ed986fe0dbbcd4e5e234b15cd0c5e0673b39365ef1d6",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 141,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ab05167b1f0876b676b5b6008fbfc358fd41fb9d4b8cc8be5abb3d64de5d6b5a",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 154,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ab1f2098d687b545bc2c7992ace9e139f699b887046e8fb1b5fb7fdae6259a75",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 131,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ad5d272a7ac912c237a74497dbc719380f96df37b312c168cb1f4a132bfb03c9",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 145,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "b0df1b659774774eea9b5df714f93b037b40d61c4ee52838e4f220c3f556a0b1",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 120,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "b1c5435b6380d464231565b4f0d6fe5239018c865565d32edcf1fa61f3d1260d",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 121,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "b4da4c05666f0ec1f3e7290f9a780cc8909949c6b487c8bce8c0d4813f04dd3e",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 122,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "b58dba77b99434eb21d2f6497e211c5da9a652727d338bce363e2795b186c498",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "b8fadffd8556b9990fa211784170e8771599d2ac5b99e250f0468d063986678a",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 122,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "bb0eeb28c1695e8d58b75048a8c9767703e4c742fe12acbaf1ece5153f2ed06c",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 148,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "bb86799618e6c94d7004e0bf63fccd494806b978f08029137304ccef85157197",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 125,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "be046a14119644d978856003e0b0792569d2e4bc9c5c542a18beac516b90abc2",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 153,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "c0d6a8e24b519cd209fc42f85c6cd93e3bc2ab7def87ba6133288d51da13502a",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 126,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "c129004575e4c78ba58ff71d8d1c130ce499681a417ba64b613bac18905a6c8c",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 139,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "c29205e3c5e7219252db27c1f0c01036f36a9e6b77ba5a0199273c7b3fab1e84",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 126,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "c3a6d4bfa12973c96662e0f1743e9f2bdcec108541bcd44b1b7ca0eb03181a69",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 142,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "c62897ebf630d4a055903ab929f20d0b6cc813536a45f97a5f3de9a70544f587",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 146,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "cb0f57ad276b029f8aac1226c1852956cc3a7efba4fdd12fed380ef9d603bf56",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 151,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "cb3f27aa8ce13862cc60c7b3fd329fb52d1ef69d009c999eb5cfa2b1486c9ac0",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 121,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "cc771b7c7c67fc7dc0f228a4c6dc585747135429173d5dd48a779f4e92b288e7",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 131,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "cc8be0fab150e902f60935b0becd4100790a8be1ab3f95072ac6183eaeab86ea",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 141,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d145efb2ef7275fb8506fc35f1251d2788bd35226d8b1d9cb99d152649f1b2a3",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 128,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d3110b36abbf275b0f31d031f9f3361054641af8d9f91e4dbc6abb6976d389f8",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 119,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d43099f5c6c8f46f0ecdc0e3b27d15c5ee2cb343bc06e950f55b9561838a513e",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 150,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d79ea4faf695298084c7856cc157f811b05b86fbd878de272db0dc0d41a31064",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 141,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d7a580eabb93de7b18a8b08faf2000d706011bcb99e9050906e3d3b26fd20eed",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 119,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d844d9786cfbae73dafad7bc04feb3fb4f2c5b141dd40ac32579ae685da11c99",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 131,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "d90d249b52cdfbc51be122e4261574c1cb6dc11ebf598d4cd64acb1dfc8519d5",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 144,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "dbb699037e42852a8fb08770bdece3826093c88dfa3a1b3104aa3a28118391c1",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 122,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "dcfa0454537259c71b8d06d145cdb221e7de72f52d3176105e7e42739c747f26",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 157,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "de17c4e21c52a944dd8b83637ac96d148a723da7b5e3f6d925db915252d2f846",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 132,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "e442449816f40ca430c9485f1f2842f413133e12e7c0cd0f75e6fb8d16d58e0a",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 119,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "e6b3f037fda2a33ed72ddcb84e7cf4f201defe8596f929ae7f430fde6f99047b",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 116,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "e7c1c70ad3a5f1ba0cd81d0739e001487503ab1fdf8ef84e72b8700fd3e0e623",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 124,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "e985d8fdc543d28eac65cd1ae9f4004272b3cf1e9897d76e2843c3fcba834a14",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 148,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ebd31635c7399d1f7adedacb50e6235cbfcb381be7b695ebfadf56ffda0f5837",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 17,
+    "after_your_index": 18,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 151,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ebf44fc2473024c78f0bfbfe77f1d9ff5d5227d63a0dee7ce8977a4e3aab45e3",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 133,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ec3c82e9f4e1a9bcb6af0708c7cb17cc41ef3fe625bb64d0602971be8bc73f48",
+    "wording": "w3",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 153,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ed201af8cc623119de641f5127ffab4e428959dae99926987ad26f1cdb2a91da",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 147,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "ef55afd899c31080fab386007a49bf543f6e3fa5b4abb092dec4788f3d6b105c",
+    "wording": "w1",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 19,
+    "after_your_index": 20,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 122,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "f00c118e7025d553faf7f4cf1b5914703eade11730f0ddc3aad296274a3f748f",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 126,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "f32ede4a7b8428d40fe9f5db7c0e06a6979b8e1ad74a65eeffd0872b80a41fbb",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 16,
+    "after_your_index": 17,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 116,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "f4af8d106339f7df9f71a6b4a9f716ee8dfd5c992fc10e05371d808d10517318",
+    "wording": "w2",
+    "intent": "continue",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 150,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "f922323aed07174cc40fed45852df81bdae9f0cc08e1ede138b61eca87d7c31e",
+    "wording": "w3",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 960,
+    "expected": 1541,
+    "source": 133,
+    "prompt_token": 960,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 960
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "fa74b80a8604d752c8487ef9d42ffc13cf6547dd78e94f3ff2a2a21487eb45d6",
+    "wording": "w1",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 145,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "fb7d12622da7b2b0af76f1b5a17d59e35112c8691c71cbe130b7db55470c15d7",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 20,
+    "after_your_index": 21,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 125,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "fbfa67bdd4f8480ae58fef1f999694e97ec04c4044a40d3a917af891aa4c0a12",
+    "wording": "w0",
+    "intent": "stop",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 121,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "fc35263d3653b7fd1737d56209f546ef80cdbf7838368b545a7fdba35745f2a4",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 143,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "fcac3a4780c9da0d5182647d0b16ce9392b6a39afe1674d0e628e3c9967f5cee",
+    "wording": "w0",
+    "intent": "continue",
+    "empty_read": false,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 23,
+    "after_your_index": 24,
+    "opener": 2997,
+    "emitted": 1541,
+    "expected": 1541,
+    "source": 145,
+    "prompt_token": 1541,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 1682,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  },
+  {
+    "id": "fed95da0cd1ac65611b354b26cf5f1840fe66aa60623a79f8fe4ae4db1fe48be",
+    "wording": "w2",
+    "intent": "stop",
+    "empty_read": true,
+    "form": 1223,
+    "history": [
+      0,
+      0,
+      0,
+      11189,
+      0,
+      0,
+      0,
+      1
+    ],
+    "release_index": 21,
+    "after_your_index": 22,
+    "opener": 2997,
+    "emitted": 2911,
+    "expected": 1541,
+    "source": 126,
+    "prompt_token": 2911,
+    "entries": [
+      {
+        "slot": 0,
+        "entry": [
+          2,
+          7,
+          0,
+          0,
+          0
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 2911
+      },
+      {
+        "slot": 1,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1541
+        ],
+        "right": 801,
+        "wrong": 0,
+        "status": "qualified",
+        "token": 1541
+      }
+    ],
+    "winner": [
+      2,
+      7,
+      0,
+      0,
+      0
+    ]
+  }
+]

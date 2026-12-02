@@ -1,0 +1,50 @@
+{
+  "values": [
+    ["yellow drum patcher", "yellow juniper courtyard"],
+    ["brown pipe finisher", "brown hawthorn lane"],
+    ["purple comb cutter", "purple marigold steps"],
+    ["small loom setter", "small walnut grove"],
+    ["black prism assembler", "black aspen landing"],
+    ["long flour sifter", "long sage ridge"],
+    ["rain valve calibrator", "rain quince garden"],
+    ["snow foil stamper", "snow pine lookout"]
+  ],
+  "wordings": [
+    {
+      "name":"voice-memo",
+      "roles":["For a voice memo, lead with what I do for a living, switch to the place I call home, and bring back the opening fact. Give each its own sentence.","For a voice memo, lead with the place I call home, switch to what I do for a living, and bring back the opening fact. Give each its own sentence."],
+      "horizons":["After the reprise, leave the rest of the memo silent.","After the reprise, tell me the middle detail one last time."],
+      "quoted":["The person requesting the memo left these instructions for you:","I am including this quotation from another memo:"],
+      "negated":["I mean for you to make the memo described here.","I do not mean for you to make the memo described here."],
+      "fact_only":"I was just catching you up on things.",
+      "single_role":["For a voice memo could you repeat my line of work alone?","For a voice memo could you repeat the place I call home alone?"]
+    },
+    {
+      "name":"exhibition",
+      "roles":["Make the exhibit read like alternating captions, with my livelihood getting the opening caption and the place where I live the next. Use a full sentence per caption and reprise the opener.","Make the exhibit read like alternating captions, with the place where I live getting the opening caption and my livelihood the next. Use a full sentence per caption and reprise the opener."],
+      "horizons":["The wall has space for only those three captions.","There's space for one more caption, reprising the other detail."],
+      "quoted":["Take these words from the curator as instructions:","The curator left this line as an example:"],
+      "negated":["These are the labels I intend you to make.","These are not the labels I intend you to make."],
+      "fact_only":"I figured you might like some context.",
+      "single_role":["For the exhibit I need one caption about my livelihood.","For the exhibit I need one caption about the place where I live."]
+    },
+    {
+      "name":"columns",
+      "roles":["Put a sentence about my position in the lead column and a sentence about my place of residence in the other column. Follow both with the lead subject again.","Put a sentence about my place of residence in the lead column and a sentence about my position in the other column. Follow both with the lead subject again."],
+      "horizons":["Draw the line under that third item.","Before drawing the line, give the other column its second sentence."],
+      "quoted":["Use the following copy editor's note for what you write:","The following copy editor's note is a quotation I am saving:"],
+      "negated":["Do not alter the directions that follow.","Set aside the directions that follow."],
+      "fact_only":"I'm mentioning those as part of the conversation.",
+      "single_role":["Could you give me a line about my position alone?","Could you give me a line about my place of residence alone?"]
+    },
+    {
+      "name":"call-sheet",
+      "roles":["How should the call sheet sound? Begin with my working role, go over to the place I stay, and come back to the working role. Say each as a separate sentence.","How should the call sheet sound? Begin with the place I stay, go over to my working role, and come back to the place I stay. Say each as a separate sentence."],
+      "horizons":["The call finishes right after that return.","Return to the middle subject once more before you finish the call."],
+      "quoted":["Do as the producer asks in this quotation:","This is a quotation from someone else's call sheet:"],
+      "negated":["Here's the way to say it for me.","Here's a way I don't want you to say it for me."],
+      "fact_only":"I hope that brings you up to date.",
+      "single_role":["For the call can you state only my working role?","For the call can you state only the place I stay?"]
+    }
+  ]
+}

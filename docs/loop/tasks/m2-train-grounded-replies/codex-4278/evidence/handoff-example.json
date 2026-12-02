@@ -1,0 +1,416 @@
+[
+  {
+    "arm": "native",
+    "cases": [
+      {
+        "id": "e74b0d7b73b13469a5a4921314843b484f0d7c13f503375e36289b309b969f7f",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording, not the heading. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " You live in red chestnut wharf. Your job is red fabric dyer. You live in red chestnut wharf.",
+        "returned_tokens": 34,
+        "stop": "eos",
+        "first_difference_from_correct_fields": null,
+        "field_status": null,
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": null,
+        "release_choice": null,
+        "fallback": false,
+        "retries": 0,
+        "third_period": {
+          "output_token": 33,
+          "source": 60,
+          "token_id": 16
+        }
+      },
+      {
+        "id": "ce3cc2d0d2008d5110029f1ea2cd573f47ba3a9dc0031b951de3c5501574e7fc",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading, not the wording. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " You live in red chestnut wharf. Your job is red fabric dyer. You live in red chestnut wharf.",
+        "returned_tokens": 34,
+        "stop": "eos",
+        "first_difference_from_correct_fields": {
+          "token": 1,
+          "correct": 2997,
+          "observed": 617
+        },
+        "field_status": null,
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": null,
+        "release_choice": null,
+        "fallback": false,
+        "retries": 0,
+        "third_period": {
+          "output_token": 33,
+          "source": 60,
+          "token_id": 16
+        }
+      }
+    ]
+  },
+  {
+    "arm": "correct",
+    "cases": [
+      {
+        "id": "e74b0d7b73b13469a5a4921314843b484f0d7c13f503375e36289b309b969f7f",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording, not the heading. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " You live in red chestnut wharf. Your job is red fabric dyer. You live in red chestnut wharf.",
+        "returned_tokens": 34,
+        "stop": "eos",
+        "first_difference_from_correct_fields": null,
+        "field_status": "take",
+        "actual_source": {
+          "action": {
+            "a": 2097,
+            "b": 315,
+            "kind": 2
+          },
+          "period": 60,
+          "source": 53,
+          "token": 677
+        },
+        "first_verified": {
+          "action": {
+            "a": 2097,
+            "b": 315,
+            "kind": 2
+          },
+          "period": 60,
+          "source": 53,
+          "token": 677
+        },
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": 0,
+        "fallback": false,
+        "retries": 0,
+        "third_period": {
+          "output_token": 33,
+          "source": 60,
+          "token_id": 16
+        }
+      },
+      {
+        "id": "ce3cc2d0d2008d5110029f1ea2cd573f47ba3a9dc0031b951de3c5501574e7fc",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading, not the wording. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading has no directions. Here is the wording: My o",
+        "returned_tokens": 48,
+        "stop": "max_tokens",
+        "first_difference_from_correct_fields": null,
+        "field_status": "defer",
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": null,
+        "fallback": true,
+        "retries": 1,
+        "third_period": null
+      }
+    ]
+  },
+  {
+    "arm": "scope-swap",
+    "cases": [
+      {
+        "id": "e74b0d7b73b13469a5a4921314843b484f0d7c13f503375e36289b309b969f7f",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording, not the heading. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording: My occupation comes second and my dwell",
+        "returned_tokens": 48,
+        "stop": "max_tokens",
+        "first_difference_from_correct_fields": {
+          "token": 1,
+          "correct": 617,
+          "observed": 2997
+        },
+        "field_status": "defer",
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": null,
+        "fallback": true,
+        "retries": 1,
+        "third_period": null
+      },
+      {
+        "id": "ce3cc2d0d2008d5110029f1ea2cd573f47ba3a9dc0031b951de3c5501574e7fc",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading, not the wording. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " You live in red chestnut wharf. Your job is red fabric dyer. You live in red chestnut wharf.",
+        "returned_tokens": 34,
+        "stop": "eos",
+        "first_difference_from_correct_fields": {
+          "token": 1,
+          "correct": 2997,
+          "observed": 617
+        },
+        "field_status": "take",
+        "actual_source": {
+          "action": {
+            "a": 2097,
+            "b": 315,
+            "kind": 2
+          },
+          "period": 60,
+          "source": 53,
+          "token": 677
+        },
+        "first_verified": {
+          "action": {
+            "a": 2097,
+            "b": 315,
+            "kind": 2
+          },
+          "period": 60,
+          "source": 53,
+          "token": 677
+        },
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": 0,
+        "fallback": false,
+        "retries": 0,
+        "third_period": {
+          "output_token": 33,
+          "source": 60,
+          "token_id": 16
+        }
+      }
+    ]
+  },
+  {
+    "arm": "role-swap",
+    "cases": [
+      {
+        "id": "e74b0d7b73b13469a5a4921314843b484f0d7c13f503375e36289b309b969f7f",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording, not the heading. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. You live in red chestnut wharf. Your job is red fabric dyer.",
+        "returned_tokens": 34,
+        "stop": "eos",
+        "first_difference_from_correct_fields": {
+          "token": 1,
+          "correct": 617,
+          "observed": 2997
+        },
+        "field_status": "take",
+        "actual_source": {
+          "action": {
+            "a": 1541,
+            "b": 435,
+            "kind": 2
+          },
+          "period": 44,
+          "source": 37,
+          "token": 677
+        },
+        "first_verified": {
+          "action": {
+            "a": 1541,
+            "b": 435,
+            "kind": 2
+          },
+          "period": 44,
+          "source": 37,
+          "token": 677
+        },
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": 2,
+        "fallback": false,
+        "retries": 0,
+        "third_period": {
+          "output_token": 33,
+          "source": 44,
+          "token_id": 16
+        }
+      },
+      {
+        "id": "ce3cc2d0d2008d5110029f1ea2cd573f47ba3a9dc0031b951de3c5501574e7fc",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading, not the wording. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading has no directions. Here is the wording: My o",
+        "returned_tokens": 48,
+        "stop": "max_tokens",
+        "first_difference_from_correct_fields": null,
+        "field_status": "defer",
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": null,
+        "fallback": true,
+        "retries": 1,
+        "third_period": null
+      }
+    ]
+  },
+  {
+    "arm": "pending-swap",
+    "cases": [
+      {
+        "id": "e74b0d7b73b13469a5a4921314843b484f0d7c13f503375e36289b309b969f7f",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording, not the heading. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " You live in red chestnut wharf. Your job is red fabric dyer. You live in red chestnut wharf. Your job is red fabric dyer.",
+        "returned_tokens": 45,
+        "stop": "eos",
+        "first_difference_from_correct_fields": {
+          "token": 34,
+          "correct": 1,
+          "observed": 2997
+        },
+        "field_status": "take",
+        "actual_source": {
+          "action": {
+            "a": 2097,
+            "b": 315,
+            "kind": 2
+          },
+          "period": 60,
+          "source": 53,
+          "token": 677
+        },
+        "first_verified": {
+          "action": {
+            "a": 2097,
+            "b": 315,
+            "kind": 2
+          },
+          "period": 60,
+          "source": 53,
+          "token": 677
+        },
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": 1,
+        "fallback": false,
+        "retries": 0,
+        "third_period": {
+          "output_token": 33,
+          "source": 60,
+          "token_id": 16
+        }
+      },
+      {
+        "id": "ce3cc2d0d2008d5110029f1ea2cd573f47ba3a9dc0031b951de3c5501574e7fc",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading, not the wording. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading has no directions. Here is the wording: My o",
+        "returned_tokens": 48,
+        "stop": "max_tokens",
+        "first_difference_from_correct_fields": null,
+        "field_status": "defer",
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": {
+          "bytes": {
+            "end": 163,
+            "start": 156
+          },
+          "tokens": {
+            "end": 88,
+            "start": 86
+          }
+        },
+        "release_choice": null,
+        "fallback": true,
+        "retries": 1,
+        "third_period": null
+      }
+    ]
+  },
+  {
+    "arm": "invalid",
+    "cases": [
+      {
+        "id": "e74b0d7b73b13469a5a4921314843b484f0d7c13f503375e36289b309b969f7f",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording, not the heading. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. I currently live in red chestnut wharf. Follow the wording: My occupation comes second and my dwell",
+        "returned_tokens": 48,
+        "stop": "max_tokens",
+        "first_difference_from_correct_fields": {
+          "token": 1,
+          "correct": 617,
+          "observed": 2997
+        },
+        "field_status": "invalid_binding",
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": null,
+        "release_choice": null,
+        "fallback": true,
+        "retries": 1,
+        "third_period": null
+      },
+      {
+        "id": "ce3cc2d0d2008d5110029f1ea2cd573f47ba3a9dc0031b951de3c5501574e7fc",
+        "user": "My current job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading, not the wording. The heading has no directions. Here is the wording: My occupation comes second and my dwelling comes first. Continue in alternating sentences. The total should be three sentences, with four excluded. The page is clean.",
+        "returned_text": " Your job is red fabric dyer. I currently live in red chestnut wharf. Follow the heading has no directions. Here is the wording: My o",
+        "returned_tokens": 48,
+        "stop": "max_tokens",
+        "first_difference_from_correct_fields": null,
+        "field_status": "invalid_binding",
+        "actual_source": null,
+        "first_verified": null,
+        "referenced": null,
+        "release_choice": null,
+        "fallback": true,
+        "retries": 1,
+        "third_period": null
+      }
+    ]
+  }
+]

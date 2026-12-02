@@ -1,0 +1,818 @@
+[
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w0",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w0",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 16,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "617": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w1",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w1",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 16,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "617": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w2",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w2",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w3",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "continue",
+    "wording": "w3",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w0",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w0",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "617": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w1",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w1",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "617": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w2",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w2",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w3",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "baseline",
+    "intent": "stop",
+    "wording": "w3",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w0",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w0",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w1",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w1",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w2",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w2",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w3",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "continue",
+    "wording": "w3",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w0",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w0",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 16,
+    "correct_next": 16,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "1": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w1",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w1",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 16,
+    "correct_next": 16,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "1": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w2",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w2",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w3",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "correct",
+    "intent": "stop",
+    "wording": "w3",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w0",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w0",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "1": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w1",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w1",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "form": 16
+    },
+    "next_token": {
+      "1": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w2",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w2",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w3",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "continue",
+    "wording": "w3",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w0",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w0",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w1",
+    "discarded": false,
+    "n": 16,
+    "through_period": 0,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "unreached": 16
+    },
+    "next_token": {
+      "null": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w1",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w2",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w2",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w3",
+    "discarded": false,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 0
+  },
+  {
+    "arm": "swapped",
+    "intent": "stop",
+    "wording": "w3",
+    "discarded": true,
+    "n": 16,
+    "through_period": 16,
+    "exact": 0,
+    "correct_next": 0,
+    "outcomes": {
+      "ladder": 16
+    },
+    "next_token": {
+      "201": 16
+    },
+    "missed_before_lookup": 16
+  }
+]

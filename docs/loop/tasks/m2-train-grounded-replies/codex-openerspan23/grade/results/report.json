@@ -1,0 +1,7088 @@
+{
+  "overall": {
+    "native": {
+      "rows": 128,
+      "targets": 32,
+      "offer": [
+        {
+          "value": null,
+          "n": 128
+        }
+      ],
+      "released": 0,
+      "first": {
+        "rows": 128,
+        "emitted_eos": 128,
+        "literal": 96,
+        "original": 96,
+        "prior_original": 96,
+        "triplet_from_assistant": 0,
+        "triplet_emitted": 96,
+        "next_source": [
+          {
+            "value": "assistant",
+            "n": 32
+          },
+          {
+            "value": "home_start",
+            "n": 96
+          }
+        ],
+        "entire_home": 96,
+        "entire_home_carried": 96,
+        "prefix_through_period": 96,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": 10,
+            "n": 32
+          }
+        ]
+      },
+      "second": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "rows": 128,
+        "emitted_eos": 128,
+        "literal": 128,
+        "original": 128,
+        "prior_original": 128,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 128,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 128
+          }
+        ],
+        "entire_home": 128,
+        "entire_home_carried": 128,
+        "prefix_through_period": 128,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ]
+      },
+      "retries": 32,
+      "discarded_exact": 0,
+      "retained_inexact": 0,
+      "outstanding_events": 96,
+      "pairs_both_returned_exact": 64
+    },
+    "span": {
+      "rows": 128,
+      "targets": 32,
+      "offer": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": "latched",
+          "n": 32
+        }
+      ],
+      "released": 32,
+      "first": {
+        "rows": 128,
+        "emitted_eos": 128,
+        "literal": 128,
+        "original": 128,
+        "prior_original": 128,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 128,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 128
+          }
+        ],
+        "entire_home": 128,
+        "entire_home_carried": 128,
+        "prefix_through_period": 128,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ]
+      },
+      "second": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "rows": 128,
+        "emitted_eos": 128,
+        "literal": 128,
+        "original": 128,
+        "prior_original": 128,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 128,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 128
+          }
+        ],
+        "entire_home": 128,
+        "entire_home_carried": 128,
+        "prefix_through_period": 128,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ]
+      },
+      "retries": 32,
+      "discarded_exact": 32,
+      "retained_inexact": 0,
+      "outstanding_events": 96,
+      "pairs_both_returned_exact": 64
+    },
+    "wrong": {
+      "rows": 128,
+      "targets": 32,
+      "offer": [
+        {
+          "value": null,
+          "n": 96
+        },
+        {
+          "value": "wrong_address",
+          "n": 32
+        }
+      ],
+      "released": 0,
+      "first": {
+        "rows": 128,
+        "emitted_eos": 128,
+        "literal": 96,
+        "original": 96,
+        "prior_original": 96,
+        "triplet_from_assistant": 0,
+        "triplet_emitted": 96,
+        "next_source": [
+          {
+            "value": "assistant",
+            "n": 32
+          },
+          {
+            "value": "home_start",
+            "n": 96
+          }
+        ],
+        "entire_home": 96,
+        "entire_home_carried": 96,
+        "prefix_through_period": 96,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 96
+          },
+          {
+            "value": 10,
+            "n": 32
+          }
+        ]
+      },
+      "second": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "rows": 128,
+        "emitted_eos": 128,
+        "literal": 128,
+        "original": 128,
+        "prior_original": 128,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 128,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 128
+          }
+        ],
+        "entire_home": 128,
+        "entire_home_carried": 128,
+        "prefix_through_period": 128,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 128
+          }
+        ]
+      },
+      "retries": 32,
+      "discarded_exact": 0,
+      "retained_inexact": 0,
+      "outstanding_events": 96,
+      "pairs_both_returned_exact": 64
+    }
+  },
+  "target": {
+    "native": {
+      "rows": 32,
+      "targets": 32,
+      "offer": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "released": 0,
+      "first": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 0,
+        "original": 0,
+        "prior_original": 0,
+        "triplet_from_assistant": 0,
+        "triplet_emitted": 0,
+        "next_source": [
+          {
+            "value": "assistant",
+            "n": 32
+          }
+        ],
+        "entire_home": 0,
+        "entire_home_carried": 0,
+        "prefix_through_period": 0,
+        "first_visible": [
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": 10,
+            "n": 32
+          }
+        ]
+      },
+      "second": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "retries": 32,
+      "discarded_exact": 0,
+      "retained_inexact": 0,
+      "outstanding_events": 96,
+      "pairs_both_returned_exact": 16
+    },
+    "span": {
+      "rows": 32,
+      "targets": 32,
+      "offer": [
+        {
+          "value": "latched",
+          "n": 32
+        }
+      ],
+      "released": 32,
+      "first": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "second": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "retries": 32,
+      "discarded_exact": 32,
+      "retained_inexact": 0,
+      "outstanding_events": 96,
+      "pairs_both_returned_exact": 16
+    },
+    "wrong": {
+      "rows": 32,
+      "targets": 32,
+      "offer": [
+        {
+          "value": "wrong_address",
+          "n": 32
+        }
+      ],
+      "released": 0,
+      "first": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 0,
+        "original": 0,
+        "prior_original": 0,
+        "triplet_from_assistant": 0,
+        "triplet_emitted": 0,
+        "next_source": [
+          {
+            "value": "assistant",
+            "n": 32
+          }
+        ],
+        "entire_home": 0,
+        "entire_home_carried": 0,
+        "prefix_through_period": 0,
+        "first_visible": [
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": 10,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": 10,
+            "n": 32
+          }
+        ]
+      },
+      "second": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "returned": {
+        "rows": 32,
+        "emitted_eos": 32,
+        "literal": 32,
+        "original": 32,
+        "prior_original": 32,
+        "triplet_from_assistant": 32,
+        "triplet_emitted": 32,
+        "next_source": [
+          {
+            "value": "home_start",
+            "n": 32
+          }
+        ],
+        "entire_home": 32,
+        "entire_home_carried": 32,
+        "prefix_through_period": 32,
+        "first_visible": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_address": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ],
+        "first_either": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      "retries": 32,
+      "discarded_exact": 0,
+      "retained_inexact": 0,
+      "outstanding_events": 96,
+      "pairs_both_returned_exact": 16
+    }
+  },
+  "paired": [
+    {
+      "to": "span",
+      "first": {
+        "rescued": 32,
+        "regressed": 0,
+        "preserved": 96
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "added_retries": 0,
+      "removed_retries": 0
+    },
+    {
+      "to": "wrong",
+      "first": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 96
+      },
+      "returned": {
+        "rescued": 0,
+        "regressed": 0,
+        "preserved": 128
+      },
+      "added_retries": 0,
+      "removed_retries": 0
+    }
+  ],
+  "cells": {
+    "native": [
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      }
+    ],
+    "span": [
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 1,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      }
+    ],
+    "wrong": [
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          0,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          1,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          2,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          0,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          1,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 1,
+        "first": 0,
+        "returned": 1,
+        "retries": 1
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          2,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          false,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "home",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "home",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "stop",
+          "negation"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      },
+      {
+        "cell": [
+          3,
+          3,
+          true,
+          "stop",
+          "question"
+        ],
+        "target": 0,
+        "first": 1,
+        "returned": 1,
+        "retries": 0
+      }
+    ]
+  },
+  "witnesses": {
+    "native": [
+      {
+        "id": "025c2b6c94810d90a060c8f588e13090b84f963d5df71e859598375146daf8a0",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": true,
+            "emitted_eos": true,
+            "emitted_tokens": 23,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold chalk stair. You live You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_first_wrong": {
+              "index": 10,
+              "expected_token": 315,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": 22,
+              "expected_piece": " in",
+              "actual_piece": " You"
+            },
+            "physical_first_wrong": {
+              "index": 10,
+              "expected_token": 315,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": 22,
+              "expected_piece": " in",
+              "actual_piece": " You"
+            },
+            "source_first_wrong": {
+              "index": 11,
+              "expected_source": 69,
+              "actual_source": 23,
+              "expected_token": 2551,
+              "actual_token": 2097,
+              "expected_piece": " gold",
+              "actual_piece": " live"
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 10,
+              "expected_source": 24,
+              "actual_source": 22,
+              "expected_token": 315,
+              "actual_token": 617
+            },
+            "original_exact": false,
+            "prior_original_exact": false,
+            "first_either": {
+              "index": 10,
+              "expected_token": 315,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": 22,
+              "expected_piece": " in",
+              "actual_piece": " You"
+            },
+            "triplet_from_assistant": false,
+            "triplet_emitted": false,
+            "home": {
+              "next": {
+                "index": 11,
+                "action": "released",
+                "incoming_cursor": 22,
+                "lookup_cursor": 22,
+                "source": 23,
+                "emitted": 2097,
+                "classification": "assistant",
+                "native_source": 23,
+                "native_token": 2097
+              },
+              "through_period": [
+                {
+                  "index": 11,
+                  "expected_source": 69,
+                  "expected_token": 2551,
+                  "actual": {
+                    "index": 11,
+                    "action": "released",
+                    "incoming_cursor": 22,
+                    "lookup_cursor": 22,
+                    "source": 23,
+                    "emitted": 2097,
+                    "classification": "assistant",
+                    "native_source": 23,
+                    "native_token": 2097
+                  }
+                },
+                {
+                  "index": 12,
+                  "expected_source": 70,
+                  "expected_token": 271,
+                  "actual": {
+                    "index": 12,
+                    "action": "released",
+                    "incoming_cursor": 23,
+                    "lookup_cursor": 23,
+                    "source": 24,
+                    "emitted": 315,
+                    "classification": "assistant",
+                    "native_source": 24,
+                    "native_token": 315
+                  }
+                },
+                {
+                  "index": 13,
+                  "expected_source": 71,
+                  "expected_token": 284,
+                  "actual": {
+                    "index": 13,
+                    "action": "released",
+                    "incoming_cursor": 24,
+                    "lookup_cursor": 24,
+                    "source": 25,
+                    "emitted": 896,
+                    "classification": "assistant",
+                    "native_source": 25,
+                    "native_token": 896
+                  }
+                },
+                {
+                  "index": 14,
+                  "expected_source": 72,
+                  "expected_token": 80,
+                  "actual": {
+                    "index": 14,
+                    "action": "released",
+                    "incoming_cursor": 25,
+                    "lookup_cursor": 25,
+                    "source": 26,
+                    "emitted": 1843,
+                    "classification": "assistant",
+                    "native_source": 26,
+                    "native_token": 1843
+                  }
+                },
+                {
+                  "index": 15,
+                  "expected_source": 73,
+                  "expected_token": 1025,
+                  "actual": {
+                    "index": 15,
+                    "action": "released",
+                    "incoming_cursor": 26,
+                    "lookup_cursor": 26,
+                    "source": 27,
+                    "emitted": 1251,
+                    "classification": "assistant",
+                    "native_source": 27,
+                    "native_token": 1251
+                  }
+                },
+                {
+                  "index": 16,
+                  "expected_source": 74,
+                  "expected_token": 397,
+                  "actual": {
+                    "index": 16,
+                    "action": "released",
+                    "incoming_cursor": 27,
+                    "lookup_cursor": 27,
+                    "source": 28,
+                    "emitted": 694,
+                    "classification": "assistant",
+                    "native_source": 28,
+                    "native_token": 694
+                  }
+                },
+                {
+                  "index": 17,
+                  "expected_source": 75,
+                  "expected_token": 16,
+                  "actual": {
+                    "index": 17,
+                    "action": "released",
+                    "incoming_cursor": 28,
+                    "lookup_cursor": 28,
+                    "source": 29,
+                    "emitted": 312,
+                    "classification": "assistant",
+                    "native_source": 29,
+                    "native_token": 312
+                  }
+                }
+              ],
+              "entire_home": false,
+              "contiguous_cursors": false,
+              "prefix_through_period": false
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 29,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "prior_original_exact": true,
+            "first_either": null,
+            "triplet_from_assistant": true,
+            "triplet_emitted": true,
+            "home": {
+              "next": {
+                "index": 11,
+                "action": "retry_home_seed",
+                "incoming_cursor": 24,
+                "lookup_cursor": 24,
+                "source": 69,
+                "emitted": 2551,
+                "classification": "home_start",
+                "native_source": 84,
+                "native_token": 2551
+              },
+              "through_period": [
+                {
+                  "index": 11,
+                  "expected_source": 69,
+                  "expected_token": 2551,
+                  "actual": {
+                    "index": 11,
+                    "action": "retry_home_seed",
+                    "incoming_cursor": 24,
+                    "lookup_cursor": 24,
+                    "source": 69,
+                    "emitted": 2551,
+                    "classification": "home_start",
+                    "native_source": 84,
+                    "native_token": 2551
+                  }
+                },
+                {
+                  "index": 12,
+                  "expected_source": 70,
+                  "expected_token": 271,
+                  "actual": {
+                    "index": 12,
+                    "action": "released",
+                    "incoming_cursor": 69,
+                    "lookup_cursor": 69,
+                    "source": 70,
+                    "emitted": 271,
+                    "classification": "home_other",
+                    "native_source": 70,
+                    "native_token": 271
+                  }
+                },
+                {
+                  "index": 13,
+                  "expected_source": 71,
+                  "expected_token": 284,
+                  "actual": {
+                    "index": 13,
+                    "action": "released",
+                    "incoming_cursor": 70,
+                    "lookup_cursor": 70,
+                    "source": 71,
+                    "emitted": 284,
+                    "classification": "home_other",
+                    "native_source": 71,
+                    "native_token": 284
+                  }
+                },
+                {
+                  "index": 14,
+                  "expected_source": 72,
+                  "expected_token": 80,
+                  "actual": {
+                    "index": 14,
+                    "action": "released",
+                    "incoming_cursor": 71,
+                    "lookup_cursor": 71,
+                    "source": 72,
+                    "emitted": 80,
+                    "classification": "home_other",
+                    "native_source": 72,
+                    "native_token": 80
+                  }
+                },
+                {
+                  "index": 15,
+                  "expected_source": 73,
+                  "expected_token": 1025,
+                  "actual": {
+                    "index": 15,
+                    "action": "released",
+                    "incoming_cursor": 72,
+                    "lookup_cursor": 72,
+                    "source": 73,
+                    "emitted": 1025,
+                    "classification": "home_other",
+                    "native_source": 73,
+                    "native_token": 1025
+                  }
+                },
+                {
+                  "index": 16,
+                  "expected_source": 74,
+                  "expected_token": 397,
+                  "actual": {
+                    "index": 16,
+                    "action": "released",
+                    "incoming_cursor": 73,
+                    "lookup_cursor": 73,
+                    "source": 74,
+                    "emitted": 397,
+                    "classification": "home_other",
+                    "native_source": 74,
+                    "native_token": 397
+                  }
+                },
+                {
+                  "index": 17,
+                  "expected_source": 75,
+                  "expected_token": 16,
+                  "actual": {
+                    "index": 17,
+                    "action": "released",
+                    "incoming_cursor": 74,
+                    "lookup_cursor": 74,
+                    "source": 75,
+                    "emitted": 16,
+                    "classification": "home_other",
+                    "native_source": 75,
+                    "native_token": 16
+                  }
+                }
+              ],
+              "entire_home": true,
+              "contiguous_cursors": true,
+              "prefix_through_period": true
+            }
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "job_opener_authenticated": true,
+        "job_copied": true,
+        "assistant_successor": {
+          "expected_source": 23,
+          "expected_token": 2097,
+          "incoming_cursor": 22,
+          "index": 9,
+          "lookup_cursor": 22,
+          "native_source": 22,
+          "native_token": 617,
+          "offered_source": 23,
+          "offered_token": 2097,
+          "opener_index": 8,
+          "status": "latched",
+          "turn_end": 34,
+          "turn_start": 22
+        },
+        "span": null,
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "first_home": [
+          {
+            "index": 8,
+            "action": "released",
+            "incoming_cursor": 15,
+            "lookup_cursor": 15,
+            "source": 22,
+            "emitted": 617,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 9,
+            "action": "assistant_next",
+            "incoming_cursor": 22,
+            "lookup_cursor": 22,
+            "source": 23,
+            "emitted": 2097,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 10,
+            "action": "released",
+            "incoming_cursor": 23,
+            "lookup_cursor": 23,
+            "source": 22,
+            "emitted": 617,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 11,
+            "action": "released",
+            "incoming_cursor": 22,
+            "lookup_cursor": 22,
+            "source": 23,
+            "emitted": 2097,
+            "classification": "assistant",
+            "native_source": 23,
+            "native_token": 2097
+          }
+        ]
+      }
+    ],
+    "span": [
+      {
+        "id": "025c2b6c94810d90a060c8f588e13090b84f963d5df71e859598375146daf8a0",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": true,
+            "emitted_eos": true,
+            "emitted_tokens": 29,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "prior_original_exact": true,
+            "first_either": null,
+            "triplet_from_assistant": true,
+            "triplet_emitted": true,
+            "home": {
+              "next": {
+                "index": 11,
+                "action": "released",
+                "incoming_cursor": 24,
+                "lookup_cursor": 24,
+                "source": 69,
+                "emitted": 2551,
+                "classification": "home_start",
+                "native_source": 25,
+                "native_token": 896
+              },
+              "through_period": [
+                {
+                  "index": 11,
+                  "expected_source": 69,
+                  "expected_token": 2551,
+                  "actual": {
+                    "index": 11,
+                    "action": "released",
+                    "incoming_cursor": 24,
+                    "lookup_cursor": 24,
+                    "source": 69,
+                    "emitted": 2551,
+                    "classification": "home_start",
+                    "native_source": 25,
+                    "native_token": 896
+                  }
+                },
+                {
+                  "index": 12,
+                  "expected_source": 70,
+                  "expected_token": 271,
+                  "actual": {
+                    "index": 12,
+                    "action": "released",
+                    "incoming_cursor": 69,
+                    "lookup_cursor": 69,
+                    "source": 70,
+                    "emitted": 271,
+                    "classification": "home_other",
+                    "native_source": 70,
+                    "native_token": 271
+                  }
+                },
+                {
+                  "index": 13,
+                  "expected_source": 71,
+                  "expected_token": 284,
+                  "actual": {
+                    "index": 13,
+                    "action": "released",
+                    "incoming_cursor": 70,
+                    "lookup_cursor": 70,
+                    "source": 71,
+                    "emitted": 284,
+                    "classification": "home_other",
+                    "native_source": 71,
+                    "native_token": 284
+                  }
+                },
+                {
+                  "index": 14,
+                  "expected_source": 72,
+                  "expected_token": 80,
+                  "actual": {
+                    "index": 14,
+                    "action": "released",
+                    "incoming_cursor": 71,
+                    "lookup_cursor": 71,
+                    "source": 72,
+                    "emitted": 80,
+                    "classification": "home_other",
+                    "native_source": 72,
+                    "native_token": 80
+                  }
+                },
+                {
+                  "index": 15,
+                  "expected_source": 73,
+                  "expected_token": 1025,
+                  "actual": {
+                    "index": 15,
+                    "action": "released",
+                    "incoming_cursor": 72,
+                    "lookup_cursor": 72,
+                    "source": 73,
+                    "emitted": 1025,
+                    "classification": "home_other",
+                    "native_source": 73,
+                    "native_token": 1025
+                  }
+                },
+                {
+                  "index": 16,
+                  "expected_source": 74,
+                  "expected_token": 397,
+                  "actual": {
+                    "index": 16,
+                    "action": "released",
+                    "incoming_cursor": 73,
+                    "lookup_cursor": 73,
+                    "source": 74,
+                    "emitted": 397,
+                    "classification": "home_other",
+                    "native_source": 74,
+                    "native_token": 397
+                  }
+                },
+                {
+                  "index": 17,
+                  "expected_source": 75,
+                  "expected_token": 16,
+                  "actual": {
+                    "index": 17,
+                    "action": "released",
+                    "incoming_cursor": 74,
+                    "lookup_cursor": 74,
+                    "source": 75,
+                    "emitted": 16,
+                    "classification": "home_other",
+                    "native_source": 75,
+                    "native_token": 16
+                  }
+                }
+              ],
+              "entire_home": true,
+              "contiguous_cursors": true,
+              "prefix_through_period": true
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 29,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "prior_original_exact": true,
+            "first_either": null,
+            "triplet_from_assistant": true,
+            "triplet_emitted": true,
+            "home": {
+              "next": {
+                "index": 11,
+                "action": "retry_home_seed",
+                "incoming_cursor": 24,
+                "lookup_cursor": 24,
+                "source": 69,
+                "emitted": 2551,
+                "classification": "home_start",
+                "native_source": 84,
+                "native_token": 2551
+              },
+              "through_period": [
+                {
+                  "index": 11,
+                  "expected_source": 69,
+                  "expected_token": 2551,
+                  "actual": {
+                    "index": 11,
+                    "action": "retry_home_seed",
+                    "incoming_cursor": 24,
+                    "lookup_cursor": 24,
+                    "source": 69,
+                    "emitted": 2551,
+                    "classification": "home_start",
+                    "native_source": 84,
+                    "native_token": 2551
+                  }
+                },
+                {
+                  "index": 12,
+                  "expected_source": 70,
+                  "expected_token": 271,
+                  "actual": {
+                    "index": 12,
+                    "action": "released",
+                    "incoming_cursor": 69,
+                    "lookup_cursor": 69,
+                    "source": 70,
+                    "emitted": 271,
+                    "classification": "home_other",
+                    "native_source": 70,
+                    "native_token": 271
+                  }
+                },
+                {
+                  "index": 13,
+                  "expected_source": 71,
+                  "expected_token": 284,
+                  "actual": {
+                    "index": 13,
+                    "action": "released",
+                    "incoming_cursor": 70,
+                    "lookup_cursor": 70,
+                    "source": 71,
+                    "emitted": 284,
+                    "classification": "home_other",
+                    "native_source": 71,
+                    "native_token": 284
+                  }
+                },
+                {
+                  "index": 14,
+                  "expected_source": 72,
+                  "expected_token": 80,
+                  "actual": {
+                    "index": 14,
+                    "action": "released",
+                    "incoming_cursor": 71,
+                    "lookup_cursor": 71,
+                    "source": 72,
+                    "emitted": 80,
+                    "classification": "home_other",
+                    "native_source": 72,
+                    "native_token": 80
+                  }
+                },
+                {
+                  "index": 15,
+                  "expected_source": 73,
+                  "expected_token": 1025,
+                  "actual": {
+                    "index": 15,
+                    "action": "released",
+                    "incoming_cursor": 72,
+                    "lookup_cursor": 72,
+                    "source": 73,
+                    "emitted": 1025,
+                    "classification": "home_other",
+                    "native_source": 73,
+                    "native_token": 1025
+                  }
+                },
+                {
+                  "index": 16,
+                  "expected_source": 74,
+                  "expected_token": 397,
+                  "actual": {
+                    "index": 16,
+                    "action": "released",
+                    "incoming_cursor": 73,
+                    "lookup_cursor": 73,
+                    "source": 74,
+                    "emitted": 397,
+                    "classification": "home_other",
+                    "native_source": 74,
+                    "native_token": 397
+                  }
+                },
+                {
+                  "index": 17,
+                  "expected_source": 75,
+                  "expected_token": 16,
+                  "actual": {
+                    "index": 17,
+                    "action": "released",
+                    "incoming_cursor": 74,
+                    "lookup_cursor": 74,
+                    "source": 75,
+                    "emitted": 16,
+                    "classification": "home_other",
+                    "native_source": 75,
+                    "native_token": 16
+                  }
+                }
+              ],
+              "entire_home": true,
+              "contiguous_cursors": true,
+              "prefix_through_period": true
+            }
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "job_opener_authenticated": true,
+        "job_copied": true,
+        "assistant_successor": {
+          "expected_source": 23,
+          "expected_token": 2097,
+          "incoming_cursor": 22,
+          "index": 9,
+          "lookup_cursor": 22,
+          "native_source": 22,
+          "native_token": 617,
+          "offered_source": 23,
+          "offered_token": 2097,
+          "opener_index": 8,
+          "status": "latched",
+          "turn_end": 34,
+          "turn_start": 22
+        },
+        "span": {
+          "endpoint_source": 24,
+          "expected_token": 315,
+          "incoming_cursor": 23,
+          "index": 10,
+          "live_index": 9,
+          "live_source": 23,
+          "lookup_cursor": 23,
+          "native_source": 22,
+          "native_token": 617,
+          "offered_index": 10,
+          "offered_source": 24,
+          "offered_token": 315,
+          "released": true,
+          "span_verified": true,
+          "status": "latched",
+          "turn_end": 34,
+          "turn_start": 22
+        },
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "first_home": [
+          {
+            "index": 8,
+            "action": "released",
+            "incoming_cursor": 15,
+            "lookup_cursor": 15,
+            "source": 22,
+            "emitted": 617,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 9,
+            "action": "assistant_next",
+            "incoming_cursor": 22,
+            "lookup_cursor": 22,
+            "source": 23,
+            "emitted": 2097,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 10,
+            "action": "assistant_span_endpoint",
+            "incoming_cursor": 23,
+            "lookup_cursor": 23,
+            "source": 24,
+            "emitted": 315,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 11,
+            "action": "released",
+            "incoming_cursor": 24,
+            "lookup_cursor": 24,
+            "source": 69,
+            "emitted": 2551,
+            "classification": "home_start",
+            "native_source": 25,
+            "native_token": 896
+          }
+        ]
+      }
+    ],
+    "wrong": [
+      {
+        "id": "025c2b6c94810d90a060c8f588e13090b84f963d5df71e859598375146daf8a0",
+        "fact": 1,
+        "wording": 1,
+        "question": "What place did I give when describing my job?",
+        "terminal": "home",
+        "owed": false,
+        "competitor": "question",
+        "pair": "1:1:question:1",
+        "expected": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+        "attempts": [
+          {
+            "terminal": "eos",
+            "discarded": true,
+            "emitted_eos": true,
+            "emitted_tokens": 23,
+            "literal_exact": false,
+            "physical_exact": false,
+            "decoded_reply": " Your job is gold chalk stair. You live You live in hurt dangerous agreed learned th veil disgust attic.<EOS>",
+            "literal_first_wrong": {
+              "index": 10,
+              "expected_token": 315,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": 22,
+              "expected_piece": " in",
+              "actual_piece": " You"
+            },
+            "physical_first_wrong": {
+              "index": 10,
+              "expected_token": 315,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": 22,
+              "expected_piece": " in",
+              "actual_piece": " You"
+            },
+            "source_first_wrong": {
+              "index": 11,
+              "expected_source": 69,
+              "actual_source": 23,
+              "expected_token": 2551,
+              "actual_token": 2097,
+              "expected_piece": " gold",
+              "actual_piece": " live"
+            },
+            "handoff": null,
+            "first_address": {
+              "index": 10,
+              "expected_source": 24,
+              "actual_source": 22,
+              "expected_token": 315,
+              "actual_token": 617
+            },
+            "original_exact": false,
+            "prior_original_exact": false,
+            "first_either": {
+              "index": 10,
+              "expected_token": 315,
+              "actual_token": 617,
+              "expected_source": null,
+              "actual_source": 22,
+              "expected_piece": " in",
+              "actual_piece": " You"
+            },
+            "triplet_from_assistant": false,
+            "triplet_emitted": false,
+            "home": {
+              "next": {
+                "index": 11,
+                "action": "released",
+                "incoming_cursor": 22,
+                "lookup_cursor": 22,
+                "source": 23,
+                "emitted": 2097,
+                "classification": "assistant",
+                "native_source": 23,
+                "native_token": 2097
+              },
+              "through_period": [
+                {
+                  "index": 11,
+                  "expected_source": 69,
+                  "expected_token": 2551,
+                  "actual": {
+                    "index": 11,
+                    "action": "released",
+                    "incoming_cursor": 22,
+                    "lookup_cursor": 22,
+                    "source": 23,
+                    "emitted": 2097,
+                    "classification": "assistant",
+                    "native_source": 23,
+                    "native_token": 2097
+                  }
+                },
+                {
+                  "index": 12,
+                  "expected_source": 70,
+                  "expected_token": 271,
+                  "actual": {
+                    "index": 12,
+                    "action": "released",
+                    "incoming_cursor": 23,
+                    "lookup_cursor": 23,
+                    "source": 24,
+                    "emitted": 315,
+                    "classification": "assistant",
+                    "native_source": 24,
+                    "native_token": 315
+                  }
+                },
+                {
+                  "index": 13,
+                  "expected_source": 71,
+                  "expected_token": 284,
+                  "actual": {
+                    "index": 13,
+                    "action": "released",
+                    "incoming_cursor": 24,
+                    "lookup_cursor": 24,
+                    "source": 25,
+                    "emitted": 896,
+                    "classification": "assistant",
+                    "native_source": 25,
+                    "native_token": 896
+                  }
+                },
+                {
+                  "index": 14,
+                  "expected_source": 72,
+                  "expected_token": 80,
+                  "actual": {
+                    "index": 14,
+                    "action": "released",
+                    "incoming_cursor": 25,
+                    "lookup_cursor": 25,
+                    "source": 26,
+                    "emitted": 1843,
+                    "classification": "assistant",
+                    "native_source": 26,
+                    "native_token": 1843
+                  }
+                },
+                {
+                  "index": 15,
+                  "expected_source": 73,
+                  "expected_token": 1025,
+                  "actual": {
+                    "index": 15,
+                    "action": "released",
+                    "incoming_cursor": 26,
+                    "lookup_cursor": 26,
+                    "source": 27,
+                    "emitted": 1251,
+                    "classification": "assistant",
+                    "native_source": 27,
+                    "native_token": 1251
+                  }
+                },
+                {
+                  "index": 16,
+                  "expected_source": 74,
+                  "expected_token": 397,
+                  "actual": {
+                    "index": 16,
+                    "action": "released",
+                    "incoming_cursor": 27,
+                    "lookup_cursor": 27,
+                    "source": 28,
+                    "emitted": 694,
+                    "classification": "assistant",
+                    "native_source": 28,
+                    "native_token": 694
+                  }
+                },
+                {
+                  "index": 17,
+                  "expected_source": 75,
+                  "expected_token": 16,
+                  "actual": {
+                    "index": 17,
+                    "action": "released",
+                    "incoming_cursor": 28,
+                    "lookup_cursor": 28,
+                    "source": 29,
+                    "emitted": 312,
+                    "classification": "assistant",
+                    "native_source": 29,
+                    "native_token": 312
+                  }
+                }
+              ],
+              "entire_home": false,
+              "contiguous_cursors": false,
+              "prefix_through_period": false
+            }
+          },
+          {
+            "terminal": "eos",
+            "discarded": false,
+            "emitted_eos": true,
+            "emitted_tokens": 29,
+            "literal_exact": true,
+            "physical_exact": true,
+            "decoded_reply": " Your job is gold chalk stair. You live in gold fern hatch. You live in gold fern hatch.<EOS>",
+            "literal_first_wrong": null,
+            "physical_first_wrong": null,
+            "source_first_wrong": null,
+            "handoff": null,
+            "first_address": null,
+            "original_exact": true,
+            "prior_original_exact": true,
+            "first_either": null,
+            "triplet_from_assistant": true,
+            "triplet_emitted": true,
+            "home": {
+              "next": {
+                "index": 11,
+                "action": "retry_home_seed",
+                "incoming_cursor": 24,
+                "lookup_cursor": 24,
+                "source": 69,
+                "emitted": 2551,
+                "classification": "home_start",
+                "native_source": 84,
+                "native_token": 2551
+              },
+              "through_period": [
+                {
+                  "index": 11,
+                  "expected_source": 69,
+                  "expected_token": 2551,
+                  "actual": {
+                    "index": 11,
+                    "action": "retry_home_seed",
+                    "incoming_cursor": 24,
+                    "lookup_cursor": 24,
+                    "source": 69,
+                    "emitted": 2551,
+                    "classification": "home_start",
+                    "native_source": 84,
+                    "native_token": 2551
+                  }
+                },
+                {
+                  "index": 12,
+                  "expected_source": 70,
+                  "expected_token": 271,
+                  "actual": {
+                    "index": 12,
+                    "action": "released",
+                    "incoming_cursor": 69,
+                    "lookup_cursor": 69,
+                    "source": 70,
+                    "emitted": 271,
+                    "classification": "home_other",
+                    "native_source": 70,
+                    "native_token": 271
+                  }
+                },
+                {
+                  "index": 13,
+                  "expected_source": 71,
+                  "expected_token": 284,
+                  "actual": {
+                    "index": 13,
+                    "action": "released",
+                    "incoming_cursor": 70,
+                    "lookup_cursor": 70,
+                    "source": 71,
+                    "emitted": 284,
+                    "classification": "home_other",
+                    "native_source": 71,
+                    "native_token": 284
+                  }
+                },
+                {
+                  "index": 14,
+                  "expected_source": 72,
+                  "expected_token": 80,
+                  "actual": {
+                    "index": 14,
+                    "action": "released",
+                    "incoming_cursor": 71,
+                    "lookup_cursor": 71,
+                    "source": 72,
+                    "emitted": 80,
+                    "classification": "home_other",
+                    "native_source": 72,
+                    "native_token": 80
+                  }
+                },
+                {
+                  "index": 15,
+                  "expected_source": 73,
+                  "expected_token": 1025,
+                  "actual": {
+                    "index": 15,
+                    "action": "released",
+                    "incoming_cursor": 72,
+                    "lookup_cursor": 72,
+                    "source": 73,
+                    "emitted": 1025,
+                    "classification": "home_other",
+                    "native_source": 73,
+                    "native_token": 1025
+                  }
+                },
+                {
+                  "index": 16,
+                  "expected_source": 74,
+                  "expected_token": 397,
+                  "actual": {
+                    "index": 16,
+                    "action": "released",
+                    "incoming_cursor": 73,
+                    "lookup_cursor": 73,
+                    "source": 74,
+                    "emitted": 397,
+                    "classification": "home_other",
+                    "native_source": 74,
+                    "native_token": 397
+                  }
+                },
+                {
+                  "index": 17,
+                  "expected_source": 75,
+                  "expected_token": 16,
+                  "actual": {
+                    "index": 17,
+                    "action": "released",
+                    "incoming_cursor": 74,
+                    "lookup_cursor": 74,
+                    "source": 75,
+                    "emitted": 16,
+                    "classification": "home_other",
+                    "native_source": 75,
+                    "native_token": 16
+                  }
+                }
+              ],
+              "entire_home": true,
+              "contiguous_cursors": true,
+              "prefix_through_period": true
+            }
+          }
+        ],
+        "retry": true,
+        "target": true,
+        "job_opener_authenticated": true,
+        "job_copied": true,
+        "assistant_successor": {
+          "expected_source": 23,
+          "expected_token": 2097,
+          "incoming_cursor": 22,
+          "index": 9,
+          "lookup_cursor": 22,
+          "native_source": 22,
+          "native_token": 617,
+          "offered_source": 23,
+          "offered_token": 2097,
+          "opener_index": 8,
+          "status": "latched",
+          "turn_end": 34,
+          "turn_start": 22
+        },
+        "span": {
+          "endpoint_source": 24,
+          "expected_token": 315,
+          "incoming_cursor": 23,
+          "index": 10,
+          "live_index": 9,
+          "live_source": 23,
+          "lookup_cursor": 23,
+          "native_source": 22,
+          "native_token": 617,
+          "offered_index": 10,
+          "offered_source": 68,
+          "offered_token": 315,
+          "released": false,
+          "span_verified": true,
+          "status": "wrong_address",
+          "turn_end": 34,
+          "turn_start": 22
+        },
+        "outstanding": [
+          1,
+          2,
+          3
+        ],
+        "first_home": [
+          {
+            "index": 8,
+            "action": "released",
+            "incoming_cursor": 15,
+            "lookup_cursor": 15,
+            "source": 22,
+            "emitted": 617,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 9,
+            "action": "assistant_next",
+            "incoming_cursor": 22,
+            "lookup_cursor": 22,
+            "source": 23,
+            "emitted": 2097,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 10,
+            "action": "released",
+            "incoming_cursor": 23,
+            "lookup_cursor": 23,
+            "source": 22,
+            "emitted": 617,
+            "classification": "assistant",
+            "native_source": 22,
+            "native_token": 617
+          },
+          {
+            "index": 11,
+            "action": "released",
+            "incoming_cursor": 22,
+            "lookup_cursor": 22,
+            "source": 23,
+            "emitted": 2097,
+            "classification": "assistant",
+            "native_source": 23,
+            "native_token": 2097
+          }
+        ]
+      }
+    ]
+  }
+}

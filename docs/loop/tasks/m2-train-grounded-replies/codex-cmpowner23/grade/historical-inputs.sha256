@@ -1,0 +1,12 @@
+3333e84caac94d6756e3c672ed176cd46fd25fd220eb75ed8cc9bcc8a7142306  score.jq
+82b5203ef2ef19bf094f31834dffde7458eb08e5c40fbc296a83dbdb208bd565  tuple.jq
+bee576dcf011663bc3805f8b2f8312f0e5fd042f9ec223aecbbeea479315c60b  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/results/raw.sha256
+a10011f7d2aa5c9db9bd2efd289ef100f8cc19e516390d48db03acc8bffed5fc  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/grade/FIT.sha256
+afb86fc8f2bef4b5358a101edc53d3d395f8cbffa6817f271a6c5221678b63a1  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-predtuple/grade/finite-inputs.sha256
+ab9b7d1da0b06497687d64dd4bfd29aca26b311faefdb0b63f11d858115ccea3  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/packet.json
+5501c109dba9910e2a21493b3c42b107fc8c265883b2b357fbd02f9f10c8eb2f  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/raw.json
+33ba9f2fc0f2243335069a0b25eba767c6026bb7c277f95e80ef21ab618f2350  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/predecessor.normalized
+33ba9f2fc0f2243335069a0b25eba767c6026bb7c277f95e80ef21ab618f2350  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/current.normalized
+7e20acba4cc3073ea50f386ef97eec1f08dbfdbc97ae0f9cf85e1015d120900a  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/bad-period.stderr
+b9bcb7ad7dbcef853b7c9faa677d5327d313a79cc6103babe83e4c2a5e911f5b  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/bad-label.stderr
+53f869af0756bcb53ba905508423a6dfb613f1d248d835940fcbccd0e0abfe42  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-cmpowner/grade/historical.8On5Iw/finite-reference.json

@@ -1,0 +1,31 @@
+{
+  "rows": 128,
+  "pairs": 64,
+  "original_assistant_reply_parity_pairs": 64,
+  "opener_token_id": 617,
+  "successor_token_id": 2097,
+  "home_period_token_id": 16,
+  "opener_source_offsets": [
+    {
+      "offset": 22,
+      "rows": 24
+    },
+    {
+      "offset": 23,
+      "rows": 32
+    },
+    {
+      "offset": 24,
+      "rows": 32
+    },
+    {
+      "offset": 25,
+      "rows": 32
+    },
+    {
+      "offset": 26,
+      "rows": 8
+    }
+  ],
+  "current_user_home_period_rows": 128
+}

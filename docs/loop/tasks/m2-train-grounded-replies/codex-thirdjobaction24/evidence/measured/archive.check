@@ -1,0 +1,5 @@
+evidence.tar.zst: OK
+10061494 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-thirdjobaction-archive/evidence.tar.zst
+1633 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-thirdjobaction-archive/files.txt
+46a893c048b7ec38759ca0a90b07f1b00610134c084cc85c86299d112ce318e3  evidence.tar.zst
+Every extracted member matched Wick. Both scores, the six per-arm agreements and the native Ladder addresses reproduced after extraction.

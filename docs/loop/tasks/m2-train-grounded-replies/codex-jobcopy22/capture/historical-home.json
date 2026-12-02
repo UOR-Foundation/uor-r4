@@ -1,0 +1,82 @@
+[
+  {
+    "ending": "job",
+    "pass": 0,
+    "kind": "released",
+    "rows": 128,
+    "value_tokens": [
+      2,
+      3,
+      4
+    ],
+    "post_release_actions": [
+      "released"
+    ],
+    "post_release_sources": [
+      null
+    ],
+    "terminals": [
+      "eos"
+    ]
+  },
+  {
+    "ending": "job",
+    "pass": 1,
+    "kind": "unarmed",
+    "rows": 128,
+    "value_tokens": [],
+    "post_release_actions": [],
+    "post_release_sources": [
+      null
+    ],
+    "terminals": []
+  },
+  {
+    "ending": "now",
+    "pass": 0,
+    "kind": "unarmed",
+    "rows": 128,
+    "value_tokens": [],
+    "post_release_actions": [],
+    "post_release_sources": [
+      null
+    ],
+    "terminals": []
+  },
+  {
+    "ending": "now",
+    "pass": 1,
+    "kind": "unarmed",
+    "rows": 128,
+    "value_tokens": [],
+    "post_release_actions": [],
+    "post_release_sources": [
+      null
+    ],
+    "terminals": []
+  },
+  {
+    "ending": "present",
+    "pass": 0,
+    "kind": "unarmed",
+    "rows": 128,
+    "value_tokens": [],
+    "post_release_actions": [],
+    "post_release_sources": [
+      null
+    ],
+    "terminals": []
+  },
+  {
+    "ending": "present",
+    "pass": 1,
+    "kind": "unarmed",
+    "rows": 128,
+    "value_tokens": [],
+    "post_release_actions": [],
+    "post_release_sources": [
+      null
+    ],
+    "terminals": []
+  }
+]

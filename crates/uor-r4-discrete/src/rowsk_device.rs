@@ -113,11 +113,8 @@ impl Device {
         if !self.binding.address_metric.is_outer() {
             return Ok(scoring);
         }
-        let expected = crate::rowskb_source::generate(
-            super::writer_bucket_device::BUCKET_SOURCE,
-            include_str!("discrete.cu"),
-        )
-        .map_err(invalid)?;
+        let expected = crate::rowskb_source::generate(super::writer_bucket_device::BUCKET_SOURCE, include_str!("discrete.cu"))
+            .map_err(invalid)?;
         if ROWSKB_SOURCE != expected {
             return Err(invalid(
                 "embedded rowskb.cu differs from rowskb_source::generate(bucket.cu)",
@@ -374,10 +371,7 @@ impl Device {
                 .arg(&mut flag);
             // SAFETY: block*rows*16 cost and flag words; one thread per
             // (coordinate, row, lane), ordered after the baseline on this stream.
-            // Grid Y selects the coordinate, as the row-parallel kernel reads it.
-            let mut grid = launch_config(per);
-            grid.grid_dim.1 = block;
-            unsafe { launch.launch(grid) }.map_err(cuda)?;
+            unsafe { launch.launch(launch_config(triples)) }.map_err(cuda)?;
         }
 
         profile_mark(&self.stream, &mut clock, 2, false)?;

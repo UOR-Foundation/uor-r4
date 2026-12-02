@@ -1,0 +1,895 @@
+[
+  {
+    "ending": "job",
+    "results": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": "both_exact",
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "current_user",
+              "value_form": 1223,
+              "value_entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "value_kind": 0,
+              "value_matches": true,
+              "value_read": true,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": "both_exact",
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "current_user",
+              "value_form": 1223,
+              "value_entry": [
+                2,
+                7,
+                2,
+                0,
+                435
+              ],
+              "value_kind": 0,
+              "value_matches": true,
+              "value_read": true,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": "new_error",
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "first_assistant_is",
+              "value_form": 1223,
+              "value_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 0,
+              "value_matches": false,
+              "value_read": true,
+              "first_wrong_relative_to_is": 1
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": "new_error",
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": null,
+              "is_id": null,
+              "entering_value": "boundary_not_reached",
+              "value_form": null,
+              "value_entry": null,
+              "value_kind": null,
+              "value_matches": false,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": "both_exact",
+            "n": 80
+          },
+          {
+            "value": "new_error",
+            "n": 48
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": "new_error",
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": null,
+              "is_id": null,
+              "entering_value": "boundary_not_reached",
+              "value_form": null,
+              "value_entry": null,
+              "value_kind": null,
+              "value_matches": false,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "now",
+    "results": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": 0,
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "is_id": 1146,
+              "entering_value": "current_user",
+              "value_form": 1223,
+              "value_entry": [
+                1,
+                0,
+                0,
+                0,
+                3910
+              ],
+              "value_kind": 1,
+              "value_matches": false,
+              "value_read": false,
+              "first_wrong_relative_to_is": 0
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": 0,
+            "n": 48
+          },
+          {
+            "value": "both_exact",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "first_assistant_is",
+              "value_form": 1223,
+              "value_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 0,
+              "value_matches": false,
+              "value_read": true,
+              "first_wrong_relative_to_is": 1
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": -1,
+            "n": 48
+          },
+          {
+            "value": "new_error",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "first_assistant_is",
+              "value_form": 1223,
+              "value_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "value_kind": 0,
+              "value_matches": false,
+              "value_read": false,
+              "first_wrong_relative_to_is": 1
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": 2,
+            "n": 48
+          },
+          {
+            "value": "resolved",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": 0,
+            "n": 48
+          },
+          {
+            "value": "both_exact",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "present",
+    "results": [
+      {
+        "arm": "native",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": 0,
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "is_id": 1643,
+              "entering_value": "current_user",
+              "value_form": 1223,
+              "value_entry": [
+                1,
+                0,
+                0,
+                0,
+                3910
+              ],
+              "value_kind": 1,
+              "value_matches": false,
+              "value_read": false,
+              "first_wrong_relative_to_is": 0
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "native",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": 0,
+            "n": 48
+          },
+          {
+            "value": "both_exact",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": 1,
+            "n": 128
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "first_assistant_is",
+              "value_form": 1223,
+              "value_entry": [
+                2,
+                13,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 0,
+              "value_matches": false,
+              "value_read": true,
+              "first_wrong_relative_to_is": 1
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "successor",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": -1,
+            "n": 48
+          },
+          {
+            "value": "new_error",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "is_id": 435,
+              "entering_value": "first_assistant_is",
+              "value_form": 1223,
+              "value_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "value_kind": 0,
+              "value_matches": false,
+              "value_read": false,
+              "first_wrong_relative_to_is": 1
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "first",
+        "from_native": [
+          {
+            "value": 2,
+            "n": 48
+          },
+          {
+            "value": "resolved",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      },
+      {
+        "arm": "literal",
+        "pass": "retained",
+        "from_native": [
+          {
+            "value": 0,
+            "n": 48
+          },
+          {
+            "value": "both_exact",
+            "n": 80
+          }
+        ],
+        "transitions": [
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": null
+            },
+            "n": 80
+          },
+          {
+            "value": {
+              "is_entry": [
+                1,
+                0,
+                0,
+                0,
+                435
+              ],
+              "is_id": 435,
+              "entering_value": "none",
+              "value_form": null,
+              "value_entry": [
+                0,
+                0,
+                0,
+                0,
+                0
+              ],
+              "value_kind": 2,
+              "value_matches": true,
+              "value_read": false,
+              "first_wrong_relative_to_is": 2
+            },
+            "n": 48
+          }
+        ]
+      }
+    ]
+  }
+]

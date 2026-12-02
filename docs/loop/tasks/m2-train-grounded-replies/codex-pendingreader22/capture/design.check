@@ -1,0 +1,61 @@
+{
+  "rows": 512,
+  "values": 4,
+  "openings": [
+    "historical_give",
+    "role_then_assignment"
+  ],
+  "cubes": 8,
+  "wording_groups": 64,
+  "variant_pairs": 256,
+  "intent_pairs": 256,
+  "terminal_pairs": 256,
+  "order_pairs": 256,
+  "strata": {
+    "held_transfer": 256,
+    "predecessor_gap": 192,
+    "recognized_anchor": 64
+  },
+  "cells": [
+    {
+      "family": "held_a",
+      "variant": "historical",
+      "rows": 64
+    },
+    {
+      "family": "held_a",
+      "variant": "novel",
+      "rows": 64
+    },
+    {
+      "family": "held_b",
+      "variant": "historical",
+      "rows": 64
+    },
+    {
+      "family": "held_b",
+      "variant": "novel",
+      "rows": 64
+    },
+    {
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "rows": 64
+    },
+    {
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "rows": 64
+    },
+    {
+      "family": "restate_omit",
+      "variant": "historical",
+      "rows": 64
+    },
+    {
+      "family": "restate_omit",
+      "variant": "novel",
+      "rows": 64
+    }
+  ]
+}

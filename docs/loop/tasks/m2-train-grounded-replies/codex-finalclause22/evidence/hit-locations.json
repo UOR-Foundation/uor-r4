@@ -1,0 +1,557 @@
+{
+  "whole": {
+    "all": [
+      {
+        "value": [
+          "home",
+          "before"
+        ],
+        "n": 320
+      },
+      {
+        "value": [
+          "home",
+          "in"
+        ],
+        "n": 384
+      },
+      {
+        "value": [
+          "stop",
+          "before"
+        ],
+        "n": 128
+      },
+      {
+        "value": [
+          "stop",
+          "in"
+        ],
+        "n": 256
+      }
+    ],
+    "negated_home_stops": [
+      {
+        "value": [
+          "home",
+          "before",
+          false
+        ],
+        "n": 160
+      },
+      {
+        "value": [
+          "home",
+          "in",
+          false
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "stop",
+          "in",
+          false
+        ],
+        "n": 32
+      }
+    ],
+    "per_wording": [
+      {
+        "wording": "w0",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "before",
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w0",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "before",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w1",
+        "intent": "continue",
+        "hits": []
+      },
+      {
+        "wording": "w1",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w2",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "before",
+              false
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w2",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "before",
+              false
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "wording": "w3",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "before",
+              false
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w3",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "before",
+              false
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w4",
+        "intent": "continue",
+        "hits": []
+      },
+      {
+        "wording": "w4",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 96
+          }
+        ]
+      },
+      {
+        "wording": "w5",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "before",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w5",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "before",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w6",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "wording": "w6",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w7",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "stop",
+              "before",
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "wording": "w7",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "before",
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      }
+    ]
+  },
+  "clause": {
+    "all": [
+      {
+        "value": [
+          "home",
+          "in"
+        ],
+        "n": 384
+      },
+      {
+        "value": [
+          "stop",
+          "in"
+        ],
+        "n": 256
+      }
+    ],
+    "negated_home_stops": [
+      {
+        "value": [
+          "home",
+          "in",
+          false
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "stop",
+          "in",
+          false
+        ],
+        "n": 32
+      }
+    ],
+    "per_wording": [
+      {
+        "wording": "w0",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w0",
+        "intent": "stop",
+        "hits": []
+      },
+      {
+        "wording": "w1",
+        "intent": "continue",
+        "hits": []
+      },
+      {
+        "wording": "w1",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w2",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w2",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "wording": "w3",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w3",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w4",
+        "intent": "continue",
+        "hits": []
+      },
+      {
+        "wording": "w4",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 96
+          }
+        ]
+      },
+      {
+        "wording": "w5",
+        "intent": "continue",
+        "hits": []
+      },
+      {
+        "wording": "w5",
+        "intent": "stop",
+        "hits": []
+      },
+      {
+        "wording": "w6",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 128
+          }
+        ]
+      },
+      {
+        "wording": "w6",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "wording": "w7",
+        "intent": "continue",
+        "hits": [
+          {
+            "value": [
+              "home",
+              "in",
+              false
+            ],
+            "n": 64
+          },
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "wording": "w7",
+        "intent": "stop",
+        "hits": [
+          {
+            "value": [
+              "stop",
+              "in",
+              false
+            ],
+            "n": 32
+          }
+        ]
+      }
+    ]
+  }
+}

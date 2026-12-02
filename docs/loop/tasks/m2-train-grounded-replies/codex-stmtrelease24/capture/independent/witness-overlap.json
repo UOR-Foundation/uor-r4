@@ -1,0 +1,50 @@
+[
+  {
+    "role": "home",
+    "family": "familiar",
+    "positive_rows": 8,
+    "unique_head_count": 1,
+    "rows_exact_witness": 8,
+    "rows_no_exact_witness": 0
+  },
+  {
+    "role": "home",
+    "family": "held_transfer",
+    "positive_rows": 24,
+    "unique_head_count": 1,
+    "rows_exact_witness": 24,
+    "rows_no_exact_witness": 0
+  },
+  {
+    "role": "home",
+    "family": "prior_failing",
+    "positive_rows": 24,
+    "unique_head_count": 1,
+    "rows_exact_witness": 24,
+    "rows_no_exact_witness": 0
+  },
+  {
+    "role": "job",
+    "family": "familiar",
+    "positive_rows": 8,
+    "unique_head_count": 1,
+    "rows_exact_witness": 8,
+    "rows_no_exact_witness": 0
+  },
+  {
+    "role": "job",
+    "family": "held_transfer",
+    "positive_rows": 24,
+    "unique_head_count": 1,
+    "rows_exact_witness": 0,
+    "rows_no_exact_witness": 24
+  },
+  {
+    "role": "job",
+    "family": "prior_failing",
+    "positive_rows": 24,
+    "unique_head_count": 1,
+    "rows_exact_witness": 0,
+    "rows_no_exact_witness": 24
+  }
+]

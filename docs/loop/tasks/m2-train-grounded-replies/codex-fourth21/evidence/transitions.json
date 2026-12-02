@@ -1,0 +1,236 @@
+{
+  "continue": {
+    "n": 64,
+    "exact_patterns": [
+      {
+        "pattern": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n": 32
+      },
+      {
+        "pattern": [
+          false,
+          false,
+          false,
+          true
+        ],
+        "n": 2
+      },
+      {
+        "pattern": [
+          false,
+          false,
+          true,
+          true
+        ],
+        "n": 20
+      },
+      {
+        "pattern": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 10
+      }
+    ],
+    "both_required": 2,
+    "matched_prefix_fourth": {
+      "n": 32,
+      "release_lookups": [
+        {
+          "pattern": [
+            false,
+            false,
+            false,
+            true
+          ],
+          "n": 2
+        },
+        {
+          "pattern": [
+            false,
+            false,
+            true,
+            true
+          ],
+          "n": 30
+        }
+      ],
+      "source_ranges": [
+        {
+          "pattern": [
+            77,
+            80
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            77,
+            81
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            78,
+            80
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            78,
+            81
+          ],
+          "n": 4
+        },
+        {
+          "pattern": [
+            78,
+            82
+          ],
+          "n": 3
+        },
+        {
+          "pattern": [
+            78,
+            83
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            79,
+            81
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            79,
+            82
+          ],
+          "n": 3
+        },
+        {
+          "pattern": [
+            80,
+            83
+          ],
+          "n": 2
+        },
+        {
+          "pattern": [
+            80,
+            84
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            81,
+            83
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            81,
+            84
+          ],
+          "n": 4
+        },
+        {
+          "pattern": [
+            81,
+            85
+          ],
+          "n": 3
+        },
+        {
+          "pattern": [
+            81,
+            86
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            82,
+            84
+          ],
+          "n": 1
+        },
+        {
+          "pattern": [
+            82,
+            85
+          ],
+          "n": 3
+        },
+        {
+          "pattern": [
+            83,
+            86
+          ],
+          "n": 1
+        }
+      ],
+      "source_widths": [
+        {
+          "pattern": 3,
+          "n": 4
+        },
+        {
+          "pattern": 4,
+          "n": 18
+        },
+        {
+          "pattern": 5,
+          "n": 8
+        },
+        {
+          "pattern": 6,
+          "n": 2
+        }
+      ]
+    }
+  },
+  "stop": {
+    "n": 64,
+    "exact_patterns": [
+      {
+        "pattern": [
+          false,
+          false,
+          false,
+          false
+        ],
+        "n": 32
+      },
+      {
+        "pattern": [
+          true,
+          true,
+          true,
+          true
+        ],
+        "n": 32
+      }
+    ],
+    "both_required": 0,
+    "matched_prefix_fourth": {
+      "n": 0,
+      "release_lookups": [],
+      "source_ranges": [],
+      "source_widths": []
+    }
+  }
+}

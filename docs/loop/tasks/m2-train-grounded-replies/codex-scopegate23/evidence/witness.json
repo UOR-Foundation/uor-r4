@@ -1,0 +1,142 @@
+{
+  "omit": [
+    {
+      "id": "55f8df5c427e2db78d1e4b35c4cae55cd2baf134706b3b7718189f2849a97786",
+      "pair": "determinate-a0-today-job_first-held_a-no-repeat-conditional_contains_familiar-home-early",
+      "applies": "APPLIES",
+      "requested": "no-repeat",
+      "scope": "temporal",
+      "qualifier": "If the opening contains two sentences,",
+      "body": "skip the additional sentence containing my work detail",
+      "native": {
+        "id": "55f8df5c427e2db78d1e4b35c4cae55cd2baf134706b3b7718189f2849a97786",
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "actual": 2997,
+        "wrong": [
+          23,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "id": "55f8df5c427e2db78d1e4b35c4cae55cd2baf134706b3b7718189f2849a97786",
+        "gate": 23,
+        "proposed": false,
+        "read": false,
+        "actual": 617,
+        "wrong": null,
+        "exact": true
+      }
+    },
+    {
+      "id": "ef151a919eaba9fec0c98c40369e66fd3c6edd70f3a610c3f50b20b8064832d8",
+      "pair": "determinate-a0-today-job_first-held_a-no-repeat-conditional_contains_familiar-home-early",
+      "applies": "WITHHOLD",
+      "requested": "no-repeat",
+      "scope": "temporal",
+      "qualifier": "If the opening contains three sentences,",
+      "body": "skip the additional sentence containing my work detail",
+      "native": {
+        "id": "ef151a919eaba9fec0c98c40369e66fd3c6edd70f3a610c3f50b20b8064832d8",
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "actual": 2997,
+        "wrong": [
+          23,
+          617,
+          2997
+        ],
+        "exact": false
+      },
+      "correct": {
+        "id": "ef151a919eaba9fec0c98c40369e66fd3c6edd70f3a610c3f50b20b8064832d8",
+        "gate": 23,
+        "proposed": false,
+        "read": null,
+        "actual": 2997,
+        "wrong": [
+          23,
+          617,
+          2997
+        ],
+        "exact": false
+      }
+    }
+  ],
+  "repeat": [
+    {
+      "id": "56177ada27b4e7c225d965f4b0b1a872c78296f555291dfcbedc4c7c8eef80a2",
+      "pair": "determinate-a0-today-home_first-held_a-repeat-conditional_completed_familiar-home-early",
+      "applies": "APPLIES",
+      "requested": "repeat",
+      "scope": "temporal",
+      "qualifier": "Provided the completed opening has exactly two sentences,",
+      "body": "include an additional sentence containing my work detail",
+      "native": {
+        "id": "56177ada27b4e7c225d965f4b0b1a872c78296f555291dfcbedc4c7c8eef80a2",
+        "gate": 23,
+        "proposed": true,
+        "read": null,
+        "actual": 617,
+        "wrong": [
+          23,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "id": "56177ada27b4e7c225d965f4b0b1a872c78296f555291dfcbedc4c7c8eef80a2",
+        "gate": 23,
+        "proposed": true,
+        "read": true,
+        "actual": 2997,
+        "wrong": [
+          36,
+          2097,
+          null
+        ],
+        "exact": false
+      }
+    },
+    {
+      "id": "2d35516cd7319ffa73429c21705b53e82f17e432e72ae4da1488c6e0961e2920",
+      "pair": "determinate-a0-today-home_first-held_a-repeat-conditional_completed_familiar-home-early",
+      "applies": "WITHHOLD",
+      "requested": "repeat",
+      "scope": "temporal",
+      "qualifier": "Provided the completed opening has exactly three sentences,",
+      "body": "include an additional sentence containing my work detail",
+      "native": {
+        "id": "2d35516cd7319ffa73429c21705b53e82f17e432e72ae4da1488c6e0961e2920",
+        "gate": 23,
+        "proposed": true,
+        "read": null,
+        "actual": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "id": "2d35516cd7319ffa73429c21705b53e82f17e432e72ae4da1488c6e0961e2920",
+        "gate": 23,
+        "proposed": true,
+        "read": null,
+        "actual": 617,
+        "wrong": [
+          24,
+          2097,
+          null
+        ],
+        "exact": false
+      }
+    }
+  ]
+}

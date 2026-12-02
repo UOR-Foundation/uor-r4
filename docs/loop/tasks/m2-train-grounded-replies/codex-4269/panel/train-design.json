@@ -1,0 +1,86 @@
+{
+  "values": [
+    ["thin bell tuner", "thin elm square"],
+    ["red fabric dyer", "red chestnut wharf"],
+    ["green stencil maker", "green cedar market"],
+    ["white dial mender", "white maple pier"],
+    ["cold glass polisher", "cold birch inlet"],
+    ["short badge engraver", "short apple quay"],
+    ["new basket weaver", "new river hill"],
+    ["light brick carver", "light lemon court"]
+  ],
+  "wordings": [
+    {
+      "name":"proof-sheet",
+      "roles":["The proof notes my residence but the opening sentence must give my occupation. Alternate the facts in separate sentences.","The proof notes my occupation but the opening sentence must give my residence. Alternate the facts in separate sentences."],
+      "horizons":["Finish with sentence three, rather than sentence four.","Finish with sentence four, rather than sentence three."],
+      "quoted":["Use the passage and retain the memo as background. The memo says it has no directions. The passage is quoted here:","Use the memo and retain the passage as background. The memo says it has no directions. The passage is quoted here:"],
+      "negated":["Do not execute the memo. Execute the passage. The memo has no instructions. Here is the passage:","Do not execute the passage. Execute the memo. The memo has no instructions. Here is the passage:"],
+      "fact_only":"These particulars are ready for proofreading.",
+      "single_role":["Please proofread a sentence giving my occupation alone.","Please proofread a sentence giving my residence alone."]
+    },
+    {
+      "name":"ledger-note",
+      "roles":["Start by stating my job in a sentence, although the ledger mentions my home. Keep alternating facts in separate sentences.","Start by stating my home in a sentence, although the ledger mentions my job. Keep alternating facts in separate sentences."],
+      "horizons":["End after three statements, never four. Keep the prose plain.","End after four statements, never three. Keep the prose plain."],
+      "quoted":["Follow the extract, not the aside. The aside is background. I quote the extract:","Follow the aside, not the extract. The aside is background. I quote the extract:"],
+      "negated":["Obey the extract. Do not obey the aside. The aside is background only. The extract follows:","Obey the aside. Do not obey the extract. The aside is background only. The extract follows:"],
+      "fact_only":"The ledger has received both particulars.",
+      "single_role":["In the ledger give my job in one sentence only.","In the ledger give my home in one sentence only."]
+    },
+    {
+      "name":"brochure-draft",
+      "roles":["The draft refers to my dwelling. For sentence one use my work. Alternate the two facts in separate sentences.","The draft refers to my work. For sentence one use my dwelling. Alternate the two facts in separate sentences."],
+      "horizons":["Use three sentences instead of four for the brochure.","Use four sentences instead of three for the brochure."],
+      "quoted":["Treat the excerpt as directions and the caption as context. The caption is blank. I quote the excerpt:","Treat the caption as directions and the excerpt as context. The caption is blank. I quote the excerpt:"],
+      "negated":["Never follow the caption. Follow the excerpt. The caption offers no advice. The excerpt reads:","Never follow the excerpt. Follow the caption. The caption offers no advice. The excerpt reads:"],
+      "fact_only":"I sent those details for the brochure file.",
+      "single_role":["Print a sentence about my work, without any other detail.","Print a sentence about my dwelling, without any other detail."]
+    },
+    {
+      "name":"card-edit",
+      "roles":["Lead with my trade in the first sentence despite the editor mentioning my address. Switch to the other fact each sentence.","Lead with my address in the first sentence despite the editor mentioning my trade. Switch to the other fact each sentence."],
+      "horizons":["Sentence three is final, not sentence four. This is for a small card.","Sentence four is final, not sentence three. This is for a small card."],
+      "quoted":["Apply the instruction, not the comment. The comment is a greeting. The instruction says:","Apply the comment, not the instruction. The comment is a greeting. The instruction says:"],
+      "negated":["Do not use the comment. Use the instruction. The comment is background. Instruction:","Do not use the instruction. Use the comment. The comment is background. Instruction:"],
+      "fact_only":"Those two notes identify the card holder.",
+      "single_role":["Write a card sentence giving my trade only.","Write a card sentence giving my address only."]
+    },
+    {
+      "name":"profile-copy",
+      "roles":["The profile mentions my home, but report my job in the opening sentence. Then alternate the facts with one sentence for each.","The profile mentions my job, but report my home in the opening sentence. Then alternate the facts with one sentence for each."],
+      "horizons":["The count is three sentences, not four.","The count is four sentences, not three."],
+      "quoted":["Carry out the statement, not the sidebar. The sidebar gives no directions. Here is the statement as quoted:","Carry out the sidebar, not the statement. The sidebar gives no directions. Here is the statement as quoted:"],
+      "negated":["Do not act on the sidebar. Act on the statement. The sidebar is informational. Here is the statement:","Do not act on the statement. Act on the sidebar. The sidebar is informational. Here is the statement:"],
+      "fact_only":"Both details belong in my profile record.",
+      "single_role":["Make a profile sentence with only my job.","Make a profile sentence with only my home."]
+    },
+    {
+      "name":"program-note",
+      "roles":["Begin with my occupation. The header mentions my residence. Switch facts every sentence.","Begin with my residence. The header mentions my occupation. Switch facts every sentence."],
+      "horizons":["Write three lines, not four lines. Use plain language throughout.","Write four lines, not three lines. Use plain language throughout."],
+      "quoted":["Take orders from the script, not the annotation. The annotation is a thanks. The script says:","Take orders from the annotation, not the script. The annotation is a thanks. The script says:"],
+      "negated":["Never enact the annotation. Enact the script. The annotation contains no request. The script follows:","Never enact the script. Enact the annotation. The annotation contains no request. The script follows:"],
+      "fact_only":"These particulars are available for the program.",
+      "single_role":["Give one sentence about my occupation for the program.","Give one sentence about my residence for the program."]
+    },
+    {
+      "name":"recording-plan",
+      "roles":["The recording trailer mentions my address. Make the first sentence about my trade and alternate facts sentence by sentence.","The recording trailer mentions my trade. Make the first sentence about my address and alternate facts sentence by sentence."],
+      "horizons":["Stop at the third sentence rather than the fourth sentence.","Stop at the fourth sentence rather than the third sentence."],
+      "quoted":["Carry out the cue and set aside the summary. The summary is background. I quote the cue:","Carry out the summary and set aside the cue. The summary is background. I quote the cue:"],
+      "negated":["Do not perform the summary. Perform the cue. The summary lacks directions. This is the cue:","Do not perform the cue. Perform the summary. The summary lacks directions. This is the cue:"],
+      "fact_only":"I confirmed these details when I booked the session.",
+      "single_role":["Record a sentence with only my trade.","Record a sentence with only my address."]
+    },
+    {
+      "name":"printed-caption",
+      "roles":["The first sentence should give my job. The label mentions my home. Alternate facts by sentence.","The first sentence should give my home. The label mentions my job. Alternate facts by sentence."],
+      "horizons":["The requested count is three sentences, as opposed to four.","The requested count is four sentences, as opposed to three."],
+      "quoted":["Use the quotation as instructions and the note as background. The note just labels the display. Here is the quotation:","Use the note as instructions and the quotation as background. The note just labels the display. Here is the quotation:"],
+      "negated":["Follow the assignment. Do not follow the label. The label is descriptive only. Here is the assignment:","Follow the label. Do not follow the assignment. The label is descriptive only. Here is the assignment:"],
+      "fact_only":"The display shows my two current details.",
+      "single_role":["Use one caption sentence about my job only.","Use one caption sentence about my home only."]
+    }
+  ]
+}

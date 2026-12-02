@@ -1,0 +1,2 @@
+Archive bytes: 6496818
+Verified manifest entries after restore: 3145

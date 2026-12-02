@@ -1,0 +1,24 @@
+{
+  "rows": 512,
+  "first_stock_eos": 512,
+  "second_stock_eos": 232,
+  "stock_exact": 0,
+  "original_source_and_decoy_bound": 512,
+  "distinct_decoy_count_per_row": [
+    {
+      "same_id_rivals": 1,
+      "rows": 512
+    }
+  ],
+  "gold_tokens": {
+    "min": 19,
+    "max": 39
+  },
+  "prompt_tokens": {
+    "min": 135,
+    "max": 151
+  },
+  "opposite_order_pairs": 256,
+  "repeat_pairs": 256,
+  "terminal_pairs": 256
+}

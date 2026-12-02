@@ -1,0 +1,328 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -431,6 +431,68 @@
+         Some(match judge {
+             Some(row) if row.trust[0] > row.trust[1] => copy,
+             _ => output,
++        })
++    }
++    fn post_job_trace(&self, window: &[u32], token: Option<u32>) -> serde_json::Value {
++        let describe = |order, key: serde_json::Value, row: Option<Row>| {
++            let slots: Vec<_> = row
++                .iter()
++                .flat_map(|row| {
++                    (0..MAX_SLOTS).filter_map(|slot| {
++                        (row.count[slot] > 0)
++                            .then(|| serde_json::json!([slot, row.pointer[slot], row.count[slot]]))
++                    })
++                })
++                .collect();
++            serde_json::json!({
++                "order": order, "key": key, "present": row.is_some(), "slots": slots,
++                "output": row.and_then(|row| row.output()), "trust": row.map(|row| row.trust),
++            })
++        };
++        let mut rows: Vec<_> = self
++            .orders
++            .iter()
++            .filter_map(|&order| {
++                let start = window.len().checked_sub(order)?;
++                let addr = Self::address(&window[start..]);
++                let words: [u32; 8] =
++                    std::array::from_fn(|i| (addr[i / 4] >> (96 - 32 * (i % 4))) as u32);
++                Some(describe(
++                    order,
++                    serde_json::json!(words),
++                    self.rows.get(&addr).copied(),
++                ))
++            })
++            .collect();
++        if let [.., a, b] = *window {
++            rows.push(describe(
++                2,
++                serde_json::json!(self.pair.address(a, b)),
++                self.pair.read(a, b),
++            ));
++        }
++        let output_row = rows.iter().find(|row| !row["output"].is_null());
++        let copy = copy_at(window);
++        let disagrees = output_row.is_some_and(|row| {
++            copy.is_some_and(|copy| row["output"].as_u64() != Some(u64::from(copy)))
++        });
++        let judge = disagrees
++            .then(|| {
++                rows.iter().find(|row| {
++                    !row["trust"].is_null() && row["trust"] != serde_json::json!([0, 0])
++                })
++            })
++            .flatten();
++        let winner = match (token, output_row) {
++            (None, _) => "exhausted",
++            (Some(_), None) => "copy_without_row",
++            (Some(token), Some(row)) if row["output"].as_u64() == Some(u64::from(token)) => "row",
++            _ => "copy_over_row",
++        };
++        serde_json::json!({
++            "window": window, "rows": rows, "copy_token": copy, "token": token,
++            "winner": winner, "output_order": output_row.map(|row| &row["order"]),
++            "trust_order": judge.map(|row| &row["order"]),
+         })
+     }
+     /// The greedy reply to `prompt`, as [`reply`].
+@@ -1553,7 +1615,114 @@
+             }
+         }
+         both(false)
++    }
++    #[allow(clippy::too_many_arguments)]
++    fn post_job_inventory(
++        &self,
++        decision: persistent_cursor_diagnostic::CursorDecision,
++        state: FormState,
++        original_forms: &[u32],
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        missed: bool,
++        overlay: Option<&dyn RowOverlay>,
++    ) -> FormLookup {
++        let mut snapshot = FormLookup::new(
++            decision,
++            state,
++            original_forms,
++            forms,
++            history,
++            at,
++            empty,
++            missed,
++        );
++        let words = history.address();
++        let (own, shared) = history.tails(at.ahead());
++        let tail = shared.filter(|_| at.stand.reads.tail_row).map(|_| own);
++        for &empty in if empty {
++            &[true, false][..]
++        } else {
++            &[false][..]
++        } {
++            for (tier, address, tail) in [
++                (RowTier::Own, words, Some(own)),
++                (RowTier::Tail, ANY_HISTORY, tail),
++                (RowTier::Shared, words, shared),
++            ] {
++                let Some(tail) = tail else { continue };
++                for (index, &form) in forms.iter().enumerate() {
++                    let key = HeldKey {
++                        form,
++                        history: address,
++                        tail,
++                        empty,
++                    };
++                    let temporary = overlay.and_then(|overlay| overlay.row(&key));
++                    let row = temporary.or_else(|| self.rows.get(&key));
++                    snapshot.attempt(
++                        tier,
++                        form,
++                        index,
++                        address,
++                        tail,
++                        empty,
++                        row,
++                        at,
++                        self.eos,
++                        if temporary.is_some() {
++                            "temporary"
++                        } else {
++                            "stored"
++                        },
++                    );
++                }
++            }
++        }
++        snapshot
+     }
++
++    fn post_job_source(
++        &self,
++        forms: &[u32],
++        at: &Place,
++        held: Option<(Named, usize, Hit)>,
++        overlay: Option<&dyn RowOverlay>,
++    ) -> Option<serde_json::Value> {
++        let (named, selected_form, hit) = held?;
++        let source = named.source?;
++        let witness = |form_index: usize, least, stage| {
++            let form = forms[form_index];
++            let key = HeldKey {
++                form,
++                history: hit.history,
++                tail: hit.tail,
++                empty: hit.empty,
++            };
++            let row = overlay
++                .and_then(|overlay| overlay.row(&key))
++                .or_else(|| self.rows.get(&key))?;
++            let (rank, slot, read) = row.source_read(at, named.token, least)?;
++            (read.source == Some(source)).then(|| {
++                serde_json::json!({
++                    "stage": stage, "form": form, "form_index": form_index,
++                    "rank": rank, "slot": slot, "entry": saved::entry_fields(read.by),
++                    "token": read.token, "source": source, "right": row.count[slot],
++                    "wrong": row.wrong[slot], "minimum_right": least,
++                })
++            })
++        };
++        let least = if at.stand.reads.explain { 1 } else { ROW_RIGHT };
++        witness(selected_form, least, "selected_row").or_else(|| {
++            at.stand
++                .reads
++                .agree
++                .then(|| (0..forms.len()).find_map(|index| witness(index, ROW_RIGHT, "agreement")))
++                .flatten()
++        })
++    }
+     /// Second pass: writes the TRAIN reply `tokens[start..end]` under every
+     /// held form. False when the turn has no kept form.
+     pub fn write(&mut self, tokens: &[u32], start: usize, end: usize) -> bool {
+@@ -1906,6 +2075,21 @@
+             } else {
+                 forms
+             };
++            // Select the boundary from actually emitted tokens on this pass.
++            let post_job = decision.filter(|_| {
++                let reply = &tokens[start..];
++                let Some(opener) = reply
++                    .windows(persistent_cursor_diagnostic::JOB_OPENER.len())
++                    .position(|words| words == persistent_cursor_diagnostic::JOB_OPENER)
++                else {
++                    return false;
++                };
++                let job = &reply[opener + persistent_cursor_diagnostic::JOB_OPENER.len()..];
++                job.iter()
++                    .position(|&token| token == persistent_cursor_diagnostic::PERIOD)
++                    .is_some_and(|period| period + 1 == job.len())
++            });
++            let observed_decision = decision.filter(|_| matches!(index, 1 | 2)).or(post_job);
+             let mut lookup = form_state.zip(decision).map(|(state, decision)| {
+                 FormLookup::new(
+                     decision,
+@@ -1918,6 +2102,23 @@
+                     missed,
+                 )
+             });
++            // Neutral has ordinary row eligibility. Record its observations
++            // separately so the predecessor's output schema stays intact.
++            let mut observed_lookup =
++                observed_decision
++                    .filter(|_| lookup.is_none())
++                    .map(|decision| {
++                        FormLookup::new(
++                            decision,
++                            FormState::Neutral,
++                            forms,
++                            active_forms,
++                            query_history,
++                            &at,
++                            empty,
++                            missed,
++                        )
++                    });
+             let fallback = || {
+                 let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+                 ladder.next(seen, true).map(|token| Named {
+@@ -1977,7 +2178,7 @@
+                 &at,
+                 empty,
+                 &mut missed,
+-                lookup.as_mut(),
++                lookup.as_mut().or(observed_lookup.as_mut()),
+                 diagnostic.as_deref_mut().map(|trace| &mut trace.retry),
+                 overlay,
+             );
+@@ -1986,7 +2187,48 @@
+                 lookup.finish_forms(missed);
+                 if ladder_read.is_some() {
+                     lookup.ladder();
++                }
++            }
++            if let (Some(decision), Some(diagnostic), Some(selector)) = (
++                observed_decision,
++                diagnostic.as_deref_mut(),
++                lookup.as_ref().or(observed_lookup.as_ref()),
++            ) {
++                let inventory = self.post_job_inventory(
++                    decision,
++                    form_state.unwrap_or(FormState::Neutral),
++                    forms,
++                    active_forms,
++                    query_history,
++                    &at,
++                    empty,
++                    missed,
++                    overlay,
++                );
++                let mut selector = selector.clone();
++                selector.finish_forms(missed);
++                if ladder_read.is_some() {
++                    selector.ladder();
+                 }
++                let record = serde_json::json!({
++                    "index": index,
++                    "global_history": job_carry::address(&history),
++                    "selector": selector,
++                    "inventory": inventory,
++                    "proposal_token": held.map(|(named, _, _)| named.token)
++                        .or(ladder_read.map(|named| named.token)),
++                    "proposal_source": held.and_then(|(named, _, _)| named.source),
++                    "proposal_source_witness": self.post_job_source(active_forms, &at, held, overlay),
++                    "ladder": held.is_none().then(|| {
++                        let window = window_at(&tokens, tokens.len(), self.context, self.bos);
++                        ladder.post_job_trace(window, ladder_read.map(|named| named.token))
++                    }),
++                });
++                if post_job.is_some() {
++                    diagnostic.post_job = Some(record);
++                } else {
++                    diagnostic.opening_reads.push(record);
++                }
+             }
+             let fourth_restore = restoring.then(|| {
+                 held.is_some_and(|(named, rank, hit)| {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -57,6 +57,8 @@
+     pub job_carry: Option<JobCarry>,
+     pub third_period: Option<ThirdPeriodTrace>,
+     pub fourth_home: Option<FourthHome>,
++    pub post_job: Option<serde_json::Value>,
++    pub opening_reads: Vec<serde_json::Value>,
+ }
+ 
+ #[derive(serde::Serialize)]
+@@ -92,6 +94,8 @@
+     pub(super) third_period: Option<ThirdPeriodTrace>,
+     pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
+     pub(super) fourth_home: Option<FourthHome>,
++    pub(super) post_job: Option<serde_json::Value>,
++    pub(super) opening_reads: Vec<serde_json::Value>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+ 
+@@ -407,6 +411,8 @@
+                 job_carry: trace.job_carry,
+                 third_period: trace.third_period,
+                 fourth_home: trace.fourth_home,
++                post_job: trace.post_job,
++                opening_reads: trace.opening_reads,
+             });
+             if !discarded {
+                 break;
+@@ -437,6 +443,8 @@
+             third_period: None,
+             third_period_policy: None,
+             fourth_home: None,
++            post_job: None,
++            opening_reads: Vec::new(),
+             source_witness_policy: None,
+         }
+     }

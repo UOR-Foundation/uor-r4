@@ -1,0 +1,8 @@
+prior-native.json: OK
+native.json: OK
+next.json: OK
+evidence.json: OK
+both.json: OK
+next-wrong.json: OK
+evidence-wrong.json: OK
+Seven raw arrays, per-attempt grades and paired comparison replayed byte for byte.

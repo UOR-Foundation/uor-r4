@@ -1,0 +1,35 @@
+[
+  {
+    "pass": 0,
+    "discarded": true,
+    "outcome": "accepted",
+    "wrong": "wrong_source_address",
+    "rows": 384,
+    "other_unresolved_range": [
+      3,
+      8
+    ]
+  },
+  {
+    "pass": 1,
+    "discarded": false,
+    "outcome": "accepted",
+    "wrong": "wrong_source_address",
+    "rows": 256,
+    "other_unresolved_range": [
+      2,
+      2
+    ]
+  },
+  {
+    "pass": 1,
+    "discarded": false,
+    "outcome": "out_of_scope",
+    "wrong": "out_of_scope",
+    "rows": 128,
+    "other_unresolved_range": [
+      3,
+      4
+    ]
+  }
+]

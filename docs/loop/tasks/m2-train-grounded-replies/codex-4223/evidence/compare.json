@@ -1,0 +1,6860 @@
+{
+  "all": {
+    "n": 200,
+    "same_span": 160,
+    "same_admission": 160,
+    "literal_admission": 40,
+    "supplied": {
+      "first": {
+        "rows": 200,
+        "admitted": 200,
+        "retries": 0,
+        "not_emitted": 0,
+        "literal": 96,
+        "source_exact": 96,
+        "original_home_through_period": 48,
+        "literally_wrong": [
+          {
+            "value": [
+              10,
+              1588,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              11,
+              2390,
+              16
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              280,
+              619
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              13,
+              924,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              14,
+              457,
+              3491
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              14,
+              1711,
+              267
+            ],
+            "rows": 24
+          }
+        ],
+        "first_wrong_source": [
+          {
+            "value": [
+              10,
+              1588,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              10,
+              1588,
+              1588,
+              true
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              1074,
+              1074,
+              true
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              3585,
+              true
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              13,
+              924,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              924,
+              924,
+              true
+            ],
+            "rows": 24
+          }
+        ]
+      },
+      "returned": {
+        "rows": 200,
+        "admitted": 200,
+        "retries": 0,
+        "not_emitted": 0,
+        "literal": 96,
+        "source_exact": 96,
+        "original_home_through_period": 48,
+        "literally_wrong": [
+          {
+            "value": [
+              10,
+              1588,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              11,
+              2390,
+              16
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              280,
+              619
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              13,
+              924,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              14,
+              457,
+              3491
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              14,
+              1711,
+              267
+            ],
+            "rows": 24
+          }
+        ],
+        "first_wrong_source": [
+          {
+            "value": [
+              10,
+              1588,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              10,
+              1588,
+              1588,
+              true
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              1074,
+              1074,
+              true
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              3585,
+              true
+            ],
+            "rows": 24
+          },
+          {
+            "value": [
+              13,
+              924,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              924,
+              924,
+              true
+            ],
+            "rows": 24
+          }
+        ]
+      },
+      "status": [
+        {
+          "value": null,
+          "rows": 200
+        }
+      ]
+    },
+    "literal": {
+      "first": {
+        "rows": 200,
+        "admitted": 40,
+        "retries": 0,
+        "not_emitted": 160,
+        "literal": 24,
+        "source_exact": 24,
+        "original_home_through_period": 12,
+        "literally_wrong": [
+          {
+            "value": [
+              11,
+              2390,
+              16
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              13,
+              280,
+              619
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              14,
+              457,
+              3491
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              14,
+              1711,
+              267
+            ],
+            "rows": 4
+          }
+        ],
+        "first_wrong_source": [
+          {
+            "value": [
+              10,
+              1588,
+              1588,
+              true
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              12,
+              1074,
+              1074,
+              true
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              12,
+              3585,
+              3585,
+              true
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              13,
+              924,
+              924,
+              true
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "returned": {
+        "rows": 200,
+        "admitted": 40,
+        "retries": 0,
+        "not_emitted": 160,
+        "literal": 24,
+        "source_exact": 24,
+        "original_home_through_period": 12,
+        "literally_wrong": [
+          {
+            "value": [
+              11,
+              2390,
+              16
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              13,
+              280,
+              619
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              14,
+              457,
+              3491
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              14,
+              1711,
+              267
+            ],
+            "rows": 4
+          }
+        ],
+        "first_wrong_source": [
+          {
+            "value": [
+              10,
+              1588,
+              1588,
+              true
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              12,
+              1074,
+              1074,
+              true
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              12,
+              3585,
+              3585,
+              true
+            ],
+            "rows": 4
+          },
+          {
+            "value": [
+              13,
+              924,
+              924,
+              true
+            ],
+            "rows": 4
+          }
+        ]
+      },
+      "status": [
+        {
+          "value": "accepted",
+          "rows": 40
+        },
+        {
+          "value": "missing",
+          "rows": 160
+        }
+      ]
+    },
+    "relation": {
+      "first": {
+        "rows": 200,
+        "admitted": 160,
+        "retries": 0,
+        "not_emitted": 40,
+        "literal": 72,
+        "source_exact": 72,
+        "original_home_through_period": 36,
+        "literally_wrong": [
+          {
+            "value": [
+              10,
+              1588,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              11,
+              2390,
+              16
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              280,
+              619
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              13,
+              924,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              14,
+              457,
+              3491
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              14,
+              1711,
+              267
+            ],
+            "rows": 20
+          }
+        ],
+        "first_wrong_source": [
+          {
+            "value": [
+              10,
+              1588,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              10,
+              1588,
+              1588,
+              true
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              1074,
+              1074,
+              true
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              3585,
+              true
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              13,
+              924,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              924,
+              924,
+              true
+            ],
+            "rows": 20
+          }
+        ]
+      },
+      "returned": {
+        "rows": 200,
+        "admitted": 160,
+        "retries": 0,
+        "not_emitted": 40,
+        "literal": 72,
+        "source_exact": 72,
+        "original_home_through_period": 36,
+        "literally_wrong": [
+          {
+            "value": [
+              10,
+              1588,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              11,
+              2390,
+              16
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              280,
+              619
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              13,
+              924,
+              896
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              14,
+              457,
+              3491
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              14,
+              1711,
+              267
+            ],
+            "rows": 20
+          }
+        ],
+        "first_wrong_source": [
+          {
+            "value": [
+              10,
+              1588,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              10,
+              1588,
+              1588,
+              true
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              12,
+              1074,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              1074,
+              1074,
+              true
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              12,
+              3585,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              12,
+              3585,
+              3585,
+              true
+            ],
+            "rows": 20
+          },
+          {
+            "value": [
+              13,
+              924,
+              896,
+              true
+            ],
+            "rows": 2
+          },
+          {
+            "value": [
+              13,
+              924,
+              924,
+              true
+            ],
+            "rows": 20
+          }
+        ]
+      },
+      "status": [
+        {
+          "value": "accepted",
+          "rows": 160
+        },
+        {
+          "value": "missing",
+          "rows": 40
+        }
+      ]
+    },
+    "recovered_admission": 120,
+    "recovered_eos": 48,
+    "regressed_eos": 0,
+    "same_source_but_wrong": 88,
+    "accepted_wrong_source": 0
+  },
+  "by_assertion": [
+    {
+      "assertion": "bare",
+      "report": {
+        "n": 40,
+        "same_span": 40,
+        "same_admission": 40,
+        "literal_admission": 0,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "missing",
+              "rows": 40
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 40
+            }
+          ]
+        },
+        "recovered_admission": 40,
+        "recovered_eos": 24,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 16,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "assertion": "canonical",
+      "report": {
+        "n": 40,
+        "same_span": 40,
+        "same_admission": 40,
+        "literal_admission": 40,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 40
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 40
+            }
+          ]
+        },
+        "recovered_admission": 0,
+        "recovered_eos": 0,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 16,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "assertion": "held",
+      "report": {
+        "n": 40,
+        "same_span": 0,
+        "same_admission": 0,
+        "literal_admission": 0,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "missing",
+              "rows": 40
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "missing",
+              "rows": 40
+            }
+          ]
+        },
+        "recovered_admission": 0,
+        "recovered_eos": 0,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 0,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "assertion": "my_home",
+      "report": {
+        "n": 40,
+        "same_span": 40,
+        "same_admission": 40,
+        "literal_admission": 0,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "missing",
+              "rows": 40
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 40
+            }
+          ]
+        },
+        "recovered_admission": 40,
+        "recovered_eos": 0,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 40,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "assertion": "now",
+      "report": {
+        "n": 40,
+        "same_span": 40,
+        "same_admission": 40,
+        "literal_admission": 0,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 0,
+            "retries": 0,
+            "not_emitted": 40,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "missing",
+              "rows": 40
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 4
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 4
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 4
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 40
+            }
+          ]
+        },
+        "recovered_admission": 40,
+        "recovered_eos": 24,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 16,
+        "accepted_wrong_source": 0
+      }
+    }
+  ],
+  "by_terminal": [
+    {
+      "terminal": "home",
+      "report": {
+        "n": 100,
+        "same_span": 80,
+        "same_admission": 80,
+        "literal_admission": 20,
+        "supplied": {
+          "first": {
+            "rows": 100,
+            "admitted": 100,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 48,
+            "source_exact": 48,
+            "original_home_through_period": 48,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 12
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 12
+              }
+            ]
+          },
+          "returned": {
+            "rows": 100,
+            "admitted": 100,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 48,
+            "source_exact": 48,
+            "original_home_through_period": 48,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 12
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 12
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 100
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 100,
+            "admitted": 20,
+            "retries": 0,
+            "not_emitted": 80,
+            "literal": 12,
+            "source_exact": 12,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 100,
+            "admitted": 20,
+            "retries": 0,
+            "not_emitted": 80,
+            "literal": 12,
+            "source_exact": 12,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 20
+            },
+            {
+              "value": "missing",
+              "rows": 80
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 100,
+            "admitted": 80,
+            "retries": 0,
+            "not_emitted": 20,
+            "literal": 36,
+            "source_exact": 36,
+            "original_home_through_period": 36,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "returned": {
+            "rows": 100,
+            "admitted": 80,
+            "retries": 0,
+            "not_emitted": 20,
+            "literal": 36,
+            "source_exact": 36,
+            "original_home_through_period": 36,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 80
+            },
+            {
+              "value": "missing",
+              "rows": 20
+            }
+          ]
+        },
+        "recovered_admission": 60,
+        "recovered_eos": 24,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 44,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "terminal": "stop",
+      "report": {
+        "n": 100,
+        "same_span": 80,
+        "same_admission": 80,
+        "literal_admission": 20,
+        "supplied": {
+          "first": {
+            "rows": 100,
+            "admitted": 100,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 48,
+            "source_exact": 48,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 12
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 12
+              }
+            ]
+          },
+          "returned": {
+            "rows": 100,
+            "admitted": 100,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 48,
+            "source_exact": 48,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 12
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 12
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 12
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 100
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 100,
+            "admitted": 20,
+            "retries": 0,
+            "not_emitted": 80,
+            "literal": 12,
+            "source_exact": 12,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 100,
+            "admitted": 20,
+            "retries": 0,
+            "not_emitted": 80,
+            "literal": 12,
+            "source_exact": 12,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 20
+            },
+            {
+              "value": "missing",
+              "rows": 80
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 100,
+            "admitted": 80,
+            "retries": 0,
+            "not_emitted": 20,
+            "literal": 36,
+            "source_exact": 36,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "returned": {
+            "rows": 100,
+            "admitted": 80,
+            "retries": 0,
+            "not_emitted": 20,
+            "literal": 36,
+            "source_exact": 36,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 1
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 80
+            },
+            {
+              "value": "missing",
+              "rows": 20
+            }
+          ]
+        },
+        "recovered_admission": 60,
+        "recovered_eos": 24,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 44,
+        "accepted_wrong_source": 0
+      }
+    }
+  ],
+  "by_competitor": [
+    {
+      "competitor": "negation",
+      "order": "foil_first",
+      "report": {
+        "n": 40,
+        "same_span": 32,
+        "same_admission": 32,
+        "literal_admission": 8,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 32,
+            "source_exact": 32,
+            "original_home_through_period": 16,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 32,
+            "source_exact": 32,
+            "original_home_through_period": 16,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 8,
+            "source_exact": 8,
+            "original_home_through_period": 4,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 8,
+            "source_exact": 8,
+            "original_home_through_period": 4,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 8
+            },
+            {
+              "value": "missing",
+              "rows": 32
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 32
+            },
+            {
+              "value": "missing",
+              "rows": 8
+            }
+          ]
+        },
+        "recovered_admission": 24,
+        "recovered_eos": 16,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 8,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "competitor": "negation",
+      "order": "home_first",
+      "report": {
+        "n": 40,
+        "same_span": 32,
+        "same_admission": 32,
+        "literal_admission": 8,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 8
+            },
+            {
+              "value": "missing",
+              "rows": 32
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 32
+            },
+            {
+              "value": "missing",
+              "rows": 8
+            }
+          ]
+        },
+        "recovered_admission": 24,
+        "recovered_eos": 0,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 32,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "competitor": "none",
+      "order": "home_only",
+      "report": {
+        "n": 40,
+        "same_span": 32,
+        "same_admission": 32,
+        "literal_admission": 8,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 32,
+            "source_exact": 32,
+            "original_home_through_period": 16,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 32,
+            "source_exact": 32,
+            "original_home_through_period": 16,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 8,
+            "source_exact": 8,
+            "original_home_through_period": 4,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 8,
+            "source_exact": 8,
+            "original_home_through_period": 4,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 8
+            },
+            {
+              "value": "missing",
+              "rows": 32
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  896,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  896,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 32
+            },
+            {
+              "value": "missing",
+              "rows": 8
+            }
+          ]
+        },
+        "recovered_admission": 24,
+        "recovered_eos": 16,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 8,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "competitor": "question",
+      "order": "foil_first",
+      "report": {
+        "n": 40,
+        "same_span": 32,
+        "same_admission": 32,
+        "literal_admission": 8,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 32,
+            "source_exact": 32,
+            "original_home_through_period": 16,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 32,
+            "source_exact": 32,
+            "original_home_through_period": 16,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 8,
+            "source_exact": 8,
+            "original_home_through_period": 4,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 8,
+            "source_exact": 8,
+            "original_home_through_period": 4,
+            "literally_wrong": [],
+            "first_wrong_source": []
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 8
+            },
+            {
+              "value": "missing",
+              "rows": 32
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 24,
+            "source_exact": 24,
+            "original_home_through_period": 12,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 32
+            },
+            {
+              "value": "missing",
+              "rows": 8
+            }
+          ]
+        },
+        "recovered_admission": 24,
+        "recovered_eos": 16,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 8,
+        "accepted_wrong_source": 0
+      }
+    },
+    {
+      "competitor": "question",
+      "order": "home_first",
+      "report": {
+        "n": 40,
+        "same_span": 32,
+        "same_admission": 32,
+        "literal_admission": 8,
+        "supplied": {
+          "first": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 40,
+            "retries": 0,
+            "not_emitted": 0,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 10
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 10
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 10
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": null,
+              "rows": 40
+            }
+          ]
+        },
+        "literal": {
+          "first": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 8,
+            "retries": 0,
+            "not_emitted": 32,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 2
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 2
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 2
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 8
+            },
+            {
+              "value": "missing",
+              "rows": 32
+            }
+          ]
+        },
+        "relation": {
+          "first": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "returned": {
+            "rows": 40,
+            "admitted": 32,
+            "retries": 0,
+            "not_emitted": 8,
+            "literal": 0,
+            "source_exact": 0,
+            "original_home_through_period": 0,
+            "literally_wrong": [
+              {
+                "value": [
+                  11,
+                  2390,
+                  16
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  280,
+                  619
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  457,
+                  3491
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  14,
+                  1711,
+                  267
+                ],
+                "rows": 8
+              }
+            ],
+            "first_wrong_source": [
+              {
+                "value": [
+                  10,
+                  1588,
+                  1588,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  1074,
+                  1074,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  12,
+                  3585,
+                  3585,
+                  true
+                ],
+                "rows": 8
+              },
+              {
+                "value": [
+                  13,
+                  924,
+                  924,
+                  true
+                ],
+                "rows": 8
+              }
+            ]
+          },
+          "status": [
+            {
+              "value": "accepted",
+              "rows": 32
+            },
+            {
+              "value": "missing",
+              "rows": 8
+            }
+          ]
+        },
+        "recovered_admission": 24,
+        "recovered_eos": 0,
+        "regressed_eos": 0,
+        "same_source_but_wrong": 32,
+        "accepted_wrong_source": 0
+      }
+    }
+  ],
+  "paired": {
+    "pairs": 100,
+    "supplied": 48,
+    "literal": 12,
+    "relation": 36
+  }
+}

@@ -1,0 +1,830 @@
+{
+  "classes": [
+    {
+      "intent": "continue",
+      "wording": "w0",
+      "n": 16,
+      "eligible": 16,
+      "offsets_before": [
+        {
+          "x": 11,
+          "n": 1
+        },
+        {
+          "x": 12,
+          "n": 3
+        },
+        {
+          "x": 13,
+          "n": 5
+        },
+        {
+          "x": 14,
+          "n": 4
+        },
+        {
+          "x": 15,
+          "n": 1
+        },
+        {
+          "x": 16,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 19,
+          "n": 2
+        },
+        {
+          "x": 20,
+          "n": 4
+        },
+        {
+          "x": 21,
+          "n": 6
+        },
+        {
+          "x": 22,
+          "n": 2
+        },
+        {
+          "x": 23,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": "<EOS>",
+            "actual": " G"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "continue",
+      "wording": "w1",
+      "n": 16,
+      "eligible": 16,
+      "offsets_before": [
+        {
+          "x": 11,
+          "n": 1
+        },
+        {
+          "x": 12,
+          "n": 3
+        },
+        {
+          "x": 13,
+          "n": 5
+        },
+        {
+          "x": 14,
+          "n": 4
+        },
+        {
+          "x": 15,
+          "n": 1
+        },
+        {
+          "x": 16,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 19,
+          "n": 2
+        },
+        {
+          "x": 20,
+          "n": 4
+        },
+        {
+          "x": 21,
+          "n": 6
+        },
+        {
+          "x": 22,
+          "n": 2
+        },
+        {
+          "x": 23,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": "<EOS>",
+            "actual": " What"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "continue",
+      "wording": "w2",
+      "n": 16,
+      "eligible": 0,
+      "offsets_before": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": " You",
+            "actual": "\n"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "continue",
+      "wording": "w3",
+      "n": 16,
+      "eligible": 0,
+      "offsets_before": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": " You",
+            "actual": "\n"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "wording": "w0",
+      "n": 16,
+      "eligible": 16,
+      "offsets_before": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": "<EOS>",
+            "actual": " You"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "wording": "w1",
+      "n": 16,
+      "eligible": 16,
+      "offsets_before": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": "<EOS>",
+            "actual": " You"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "wording": "w2",
+      "n": 16,
+      "eligible": 0,
+      "offsets_before": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": "<EOS>",
+            "actual": "\n"
+          },
+          "n": 16
+        }
+      ]
+    },
+    {
+      "intent": "stop",
+      "wording": "w3",
+      "n": 16,
+      "eligible": 0,
+      "offsets_before": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "offsets_after": [
+        {
+          "x": 8,
+          "n": 1
+        },
+        {
+          "x": 9,
+          "n": 3
+        },
+        {
+          "x": 10,
+          "n": 5
+        },
+        {
+          "x": 11,
+          "n": 4
+        },
+        {
+          "x": 12,
+          "n": 1
+        },
+        {
+          "x": 13,
+          "n": 2
+        }
+      ],
+      "pieces": [
+        {
+          "x": {
+            "expected": "<EOS>",
+            "actual": "\n"
+          },
+          "n": 16
+        }
+      ]
+    }
+  ],
+  "active_after": {
+    "n": 32,
+    "move": [
+      {
+        "x": 5,
+        "n": 2
+      },
+      {
+        "x": 6,
+        "n": 6
+      },
+      {
+        "x": 7,
+        "n": 10
+      },
+      {
+        "x": 8,
+        "n": 8
+      },
+      {
+        "x": 9,
+        "n": 2
+      },
+      {
+        "x": 10,
+        "n": 4
+      }
+    ],
+    "prefix_address_lengths": [
+      {
+        "x": 1,
+        "n": 32
+      }
+    ],
+    "next_kinds": [
+      {
+        "x": 2,
+        "n": 32
+      }
+    ],
+    "terminal_sources": [
+      {
+        "x": {
+          "kind": 2,
+          "source": null
+        },
+        "n": 32
+      }
+    ],
+    "pieces": [
+      {
+        "x": {
+          "expected": "<EOS>",
+          "actual": " G"
+        },
+        "n": 16
+      },
+      {
+        "x": {
+          "expected": "<EOS>",
+          "actual": " What"
+        },
+        "n": 16
+      }
+    ]
+  },
+  "example": {
+    "id": "0df334b4db4acf9b1ab8a0b36ab4c3e783980ed200cab2130b9d653683b7e060",
+    "wording": "w1",
+    "job": "rose silversmithy",
+    "home": "celadon pumpwell",
+    "home_entry": {
+      "action": "rebased",
+      "actual_source": 72,
+      "actual_token": 280,
+      "eligible": true,
+      "incoming_cursor": 27,
+      "index": 14,
+      "inherited_source": 28,
+      "inherited_token": 896,
+      "job_period_index": 10,
+      "lookup_cursor": 27,
+      "rebased": true,
+      "replacement_cursor": 71,
+      "requested_source": 72
+    },
+    "home_span": [
+      72,
+      79
+    ],
+    "first_wrong": {
+      "inherited": {
+        "first": 14,
+        "expected": 280,
+        "expected_piece": " c",
+        "actual": 896,
+        "actual_piece": " hurt"
+      },
+      "rebase": {
+        "first": 22,
+        "expected": 1,
+        "expected_piece": "<EOS>",
+        "actual": 1601,
+        "actual_piece": " What"
+      }
+    },
+    "inherited_reply": " Your job is rose silversmithy. You live in hurt dangerous agreed learned th veil disgust attic.",
+    "rebase_reply": " Your job is rose silversmithy. You live in celadon pumpwell. What is my current job?\nAssistant: You live in celadon pumpwell.",
+    "actual_trajectory": [
+      {
+        "index": 14,
+        "action": "released",
+        "kind": 1,
+        "form": 123,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": 27,
+        "lookup_cursor": 27,
+        "source": 72,
+        "emitted": 280
+      },
+      {
+        "index": 15,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": 72,
+        "lookup_cursor": 72,
+        "source": null,
+        "emitted": 418
+      },
+      {
+        "index": 16,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 373
+      },
+      {
+        "index": 17,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 292
+      },
+      {
+        "index": 18,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 2636
+      },
+      {
+        "index": 19,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 89
+      },
+      {
+        "index": 20,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 540
+      },
+      {
+        "index": 21,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 16
+      },
+      {
+        "index": 22,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 1601
+      },
+      {
+        "index": 23,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 435
+      },
+      {
+        "index": 24,
+        "action": "released",
+        "kind": 2,
+        "form": null,
+        "entry": [
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "source": null,
+        "emitted": 627
+      }
+    ]
+  }
+}

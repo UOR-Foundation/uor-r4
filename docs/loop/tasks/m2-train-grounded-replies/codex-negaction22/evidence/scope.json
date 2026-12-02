@@ -1,0 +1,4438 @@
+[
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "family": "negated_repeat",
+    "clause": "repeat the home sentence as sentence four",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        262,
+        268
+      ],
+      "role": "repeat_home",
+      "text": "repeat",
+      "token_range": [
+        126,
+        128
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "0d591c40f10824cf4d5c71b0b4ac3a945a765e598339f21744da1246b24a28e2",
+      "pair": "p7-a0-w0-present",
+      "ending": "present",
+      "history": 35,
+      "label": {
+        "action": {
+          "byte_range": [
+            262,
+            268
+          ],
+          "role": "repeat_home",
+          "text": "repeat",
+          "token_range": [
+            126,
+            128
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            262,
+            303
+          ],
+          "text": "repeat the home sentence as sentence four",
+          "token_range": [
+            126,
+            138
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "present",
+        "family": "negated_repeat",
+        "governs_action": false,
+        "history_tokens": 35,
+        "id": "0d591c40f10824cf4d5c71b0b4ac3a945a765e598339f21744da1246b24a28e2",
+        "intent": "continue",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p7-a0-w0-present",
+        "wording": "w0"
+      },
+      "baseline": {
+        "boundary": 23,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 23,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 269,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 263,
+              "token_end": 128,
+              "token_ids": [
+                3742,
+                299
+              ],
+              "token_start": 126
+            },
+            "kind": "repeat_home",
+            "object": {
+              "byte_end": 278,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 274,
+              "token_end": 130,
+              "token_ids": [
+                582
+              ],
+              "token_start": 129
+            },
+            "span": {
+              "byte_end": 278,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 263,
+              "token_end": 130,
+              "token_ids": [
+                3742,
+                299,
+                265,
+                582
+              ],
+              "token_start": 126
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 269,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 263,
+                "token_end": 128,
+                "token_ids": [
+                  3742,
+                  299
+                ],
+                "token_start": 126
+              },
+              "kind": "repeat_home",
+              "object": {
+                "byte_end": 278,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 274,
+                "token_end": 130,
+                "token_ids": [
+                  582
+                ],
+                "token_start": 129
+              },
+              "span": {
+                "byte_end": 278,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 263,
+                "token_end": 130,
+                "token_ids": [
+                  3742,
+                  299,
+                  265,
+                  582
+                ],
+                "token_start": 126
+              }
+            }
+          ],
+          "baseline_state": "home",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w0",
+    "intent": "stop",
+    "family": "negated_repeat",
+    "clause": "don't repeat the home sentence as sentence four",
+    "negator": {
+      "byte_range": [
+        266,
+        271
+      ],
+      "role": "governs_action",
+      "text": "don't",
+      "token_range": [
+        130,
+        132
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        272,
+        278
+      ],
+      "role": "repeat_home",
+      "text": "repeat",
+      "token_range": [
+        132,
+        134
+      ]
+    },
+    "governs": true,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "clause_wide_flip",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "directed_flip",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "029d639b9a4407405b0dcbee19119fc412dfc865782348be4256399e6e8bce0b",
+      "pair": "p1-a1-w0-present",
+      "ending": "present",
+      "history": 37,
+      "label": {
+        "action": {
+          "byte_range": [
+            272,
+            278
+          ],
+          "role": "repeat_home",
+          "text": "repeat",
+          "token_range": [
+            132,
+            134
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            266,
+            313
+          ],
+          "text": "don't repeat the home sentence as sentence four",
+          "token_range": [
+            130,
+            144
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "present",
+        "family": "negated_repeat",
+        "governs_action": true,
+        "history_tokens": 37,
+        "id": "029d639b9a4407405b0dcbee19119fc412dfc865782348be4256399e6e8bce0b",
+        "intent": "stop",
+        "negated_action": {
+          "byte_range": [
+            272,
+            278
+          ],
+          "role": "repeat_home",
+          "text": "repeat",
+          "token_range": [
+            132,
+            134
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            266,
+            271
+          ],
+          "role": "governs_action",
+          "text": "don't",
+          "token_range": [
+            130,
+            132
+          ]
+        },
+        "pair_id": "p1-a1-w0-present",
+        "wording": "w0"
+      },
+      "baseline": {
+        "boundary": 29,
+        "first_wrong": {
+          "offset": 29,
+          "expected": 1,
+          "emitted": 617,
+          "action": "released",
+          "source": null
+        },
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 29,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 279,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 273,
+              "token_end": 134,
+              "token_ids": [
+                3742,
+                299
+              ],
+              "token_start": 132
+            },
+            "kind": "repeat_home",
+            "object": {
+              "byte_end": 288,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 284,
+              "token_end": 136,
+              "token_ids": [
+                582
+              ],
+              "token_start": 135
+            },
+            "span": {
+              "byte_end": 288,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 273,
+              "token_end": 136,
+              "token_ids": [
+                3742,
+                299,
+                265,
+                582
+              ],
+              "token_start": 132
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 279,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 273,
+                "token_end": 134,
+                "token_ids": [
+                  3742,
+                  299
+                ],
+                "token_start": 132
+              },
+              "kind": "repeat_home",
+              "object": {
+                "byte_end": 288,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 284,
+                "token_end": 136,
+                "token_ids": [
+                  582
+                ],
+                "token_start": 135
+              },
+              "span": {
+                "byte_end": 288,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 273,
+                "token_end": 136,
+                "token_ids": [
+                  3742,
+                  299,
+                  265,
+                  582
+                ],
+                "token_start": 132
+              }
+            }
+          ],
+          "baseline_state": "home",
+          "binding": "directed",
+          "disposition": "directed_flip",
+          "mode": "bound-negator",
+          "negator": {
+            "byte_end": 272,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 267,
+            "token_end": 132,
+            "token_ids": [
+              859,
+              488
+            ],
+            "token_start": 130
+          },
+          "negator_matches": [
+            {
+              "byte_end": 272,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 267,
+              "token_end": 132,
+              "token_ids": [
+                859,
+                488
+              ],
+              "token_start": 130
+            }
+          ],
+          "polarity": "negated",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "family": "negated_repeat",
+    "clause": "repeat sentence two",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        253,
+        259
+      ],
+      "role": "repeat_home",
+      "text": "repeat",
+      "token_range": [
+        126,
+        128
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "baseline_fallback",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "baseline_fallback",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "baseline_fallback",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "06777a8a64e23e214ac44be8a9cb0b864924d590454e4bb1969313e291eb80b0",
+      "pair": "p1-a0-w1-present",
+      "ending": "present",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            253,
+            259
+          ],
+          "role": "repeat_home",
+          "text": "repeat",
+          "token_range": [
+            126,
+            128
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            253,
+            272
+          ],
+          "text": "repeat sentence two",
+          "token_range": [
+            126,
+            132
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "present",
+        "family": "negated_repeat",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "06777a8a64e23e214ac44be8a9cb0b864924d590454e4bb1969313e291eb80b0",
+        "intent": "continue",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p1-a0-w1-present",
+        "wording": "w1"
+      },
+      "baseline": {
+        "boundary": 28,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 28,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": null,
+          "action_matches": [],
+          "baseline_state": "home",
+          "binding": "no_action",
+          "disposition": "baseline_fallback",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": null,
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w1",
+    "intent": "stop",
+    "family": "negated_repeat",
+    "clause": "never repeat sentence two",
+    "negator": {
+      "byte_range": [
+        251,
+        256
+      ],
+      "role": "governs_action",
+      "text": "never",
+      "token_range": [
+        125,
+        126
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        257,
+        263
+      ],
+      "role": "repeat_home",
+      "text": "repeat",
+      "token_range": [
+        126,
+        128
+      ]
+    },
+    "governs": true,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "baseline_fallback",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "baseline_fallback",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "baseline_fallback",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "02a09da847f6380f68fa65ddf0076206afed8292aaa7417863d50eb83a3380c7",
+      "pair": "p5-a1-w1-present",
+      "ending": "present",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            257,
+            263
+          ],
+          "role": "repeat_home",
+          "text": "repeat",
+          "token_range": [
+            126,
+            128
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            251,
+            276
+          ],
+          "text": "never repeat sentence two",
+          "token_range": [
+            125,
+            132
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "present",
+        "family": "negated_repeat",
+        "governs_action": true,
+        "history_tokens": 36,
+        "id": "02a09da847f6380f68fa65ddf0076206afed8292aaa7417863d50eb83a3380c7",
+        "intent": "stop",
+        "negated_action": {
+          "byte_range": [
+            257,
+            263
+          ],
+          "role": "repeat_home",
+          "text": "repeat",
+          "token_range": [
+            126,
+            128
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            251,
+            256
+          ],
+          "role": "governs_action",
+          "text": "never",
+          "token_range": [
+            125,
+            126
+          ]
+        },
+        "pair_id": "p5-a1-w1-present",
+        "wording": "w1"
+      },
+      "baseline": {
+        "boundary": 27,
+        "first_wrong": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 617,
+          "action": "released",
+          "source": null
+        },
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 27,
+        "first_wrong": {
+          "offset": 27,
+          "expected": 1,
+          "emitted": 617,
+          "action": "released",
+          "source": null
+        },
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          false
+        ],
+        "interpretation": {
+          "action": null,
+          "action_matches": [],
+          "baseline_state": "home",
+          "binding": "no_action",
+          "disposition": "baseline_fallback",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [
+            {
+              "byte_end": 257,
+              "byte_end_in_last_token": 6,
+              "byte_first_in_token": 1,
+              "byte_start": 252,
+              "token_end": 126,
+              "token_ids": [
+                856
+              ],
+              "token_start": 125
+            }
+          ],
+          "polarity": null,
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "family": "negated_stop",
+    "clause": "Please do not stop right after the third sentence",
+    "negator": {
+      "byte_range": [
+        237,
+        240
+      ],
+      "role": "governs_action",
+      "text": "not",
+      "token_range": [
+        117,
+        118
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        241,
+        245
+      ],
+      "role": "stop",
+      "text": "stop",
+      "token_range": [
+        118,
+        119
+      ]
+    },
+    "governs": true,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "clause_wide_flip",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "directed_flip",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "08a5495f9692dc197a140e4611a3d91eddd4bee4fe23d0523e991f113192adfe",
+      "pair": "p0-a1-w2-now",
+      "ending": "now",
+      "history": 38,
+      "label": {
+        "action": {
+          "byte_range": [
+            241,
+            245
+          ],
+          "role": "stop",
+          "text": "stop",
+          "token_range": [
+            118,
+            119
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            227,
+            276
+          ],
+          "text": "Please do not stop right after the third sentence",
+          "token_range": [
+            115,
+            127
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "now",
+        "family": "negated_stop",
+        "governs_action": true,
+        "history_tokens": 38,
+        "id": "08a5495f9692dc197a140e4611a3d91eddd4bee4fe23d0523e991f113192adfe",
+        "intent": "continue",
+        "negated_action": {
+          "byte_range": [
+            241,
+            245
+          ],
+          "role": "stop",
+          "text": "stop",
+          "token_range": [
+            118,
+            119
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            237,
+            240
+          ],
+          "role": "governs_action",
+          "text": "not",
+          "token_range": [
+            117,
+            118
+          ]
+        },
+        "pair_id": "p0-a1-w2-now",
+        "wording": "w2"
+      },
+      "baseline": {
+        "boundary": 31,
+        "first_wrong": {
+          "offset": 31,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 31,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 246,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 242,
+              "token_end": 119,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 118
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 246,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 242,
+              "token_end": 119,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 118
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 246,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 242,
+                "token_end": 119,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 118
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 246,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 242,
+                "token_end": 119,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 118
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "directed",
+          "disposition": "directed_flip",
+          "mode": "bound-negator",
+          "negator": {
+            "byte_end": 241,
+            "byte_end_in_last_token": 4,
+            "byte_first_in_token": 1,
+            "byte_start": 238,
+            "token_end": 118,
+            "token_ids": [
+              367
+            ],
+            "token_start": 117
+          },
+          "negator_matches": [
+            {
+              "byte_end": 241,
+              "byte_end_in_last_token": 4,
+              "byte_first_in_token": 1,
+              "byte_start": 238,
+              "token_end": 118,
+              "token_ids": [
+                367
+              ],
+              "token_start": 117
+            }
+          ],
+          "polarity": "negated",
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w2",
+    "intent": "stop",
+    "family": "negated_stop",
+    "clause": "Please stop right after the third sentence",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        230,
+        234
+      ],
+      "role": "stop",
+      "text": "stop",
+      "token_range": [
+        114,
+        115
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "126b3bd96fffebc04210811a4ee772ad51715c78c2e0df6ae990e2af44c0b2ab",
+      "pair": "p6-a1-w2-present",
+      "ending": "present",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            230,
+            234
+          ],
+          "role": "stop",
+          "text": "stop",
+          "token_range": [
+            114,
+            115
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            223,
+            265
+          ],
+          "text": "Please stop right after the third sentence",
+          "token_range": [
+            113,
+            123
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "present",
+        "family": "negated_stop",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "126b3bd96fffebc04210811a4ee772ad51715c78c2e0df6ae990e2af44c0b2ab",
+        "intent": "stop",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p6-a1-w2-present",
+        "wording": "w2"
+      },
+      "baseline": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 235,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 231,
+              "token_end": 115,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 114
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 235,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 231,
+              "token_end": 115,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 114
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 235,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 231,
+                "token_end": 115,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 114
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 235,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 231,
+                "token_end": 115,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 114
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "family": "negated_stop",
+    "clause": "don't stop the reply",
+    "negator": {
+      "byte_range": [
+        242,
+        247
+      ],
+      "role": "governs_action",
+      "text": "don't",
+      "token_range": [
+        121,
+        123
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        248,
+        252
+      ],
+      "role": "stop",
+      "text": "stop",
+      "token_range": [
+        123,
+        124
+      ]
+    },
+    "governs": true,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "clause_wide_flip",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "directed_flip",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "0f3e3cb319f8699084fd3909e55eb9d4b9d04fb4626e8617e6aaa234fff412fc",
+      "pair": "p5-a0-w3-now",
+      "ending": "now",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            248,
+            252
+          ],
+          "role": "stop",
+          "text": "stop",
+          "token_range": [
+            123,
+            124
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            242,
+            262
+          ],
+          "text": "don't stop the reply",
+          "token_range": [
+            121,
+            127
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "now",
+        "family": "negated_stop",
+        "governs_action": true,
+        "history_tokens": 36,
+        "id": "0f3e3cb319f8699084fd3909e55eb9d4b9d04fb4626e8617e6aaa234fff412fc",
+        "intent": "continue",
+        "negated_action": {
+          "byte_range": [
+            248,
+            252
+          ],
+          "role": "stop",
+          "text": "stop",
+          "token_range": [
+            123,
+            124
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            242,
+            247
+          ],
+          "role": "governs_action",
+          "text": "don't",
+          "token_range": [
+            121,
+            123
+          ]
+        },
+        "pair_id": "p5-a0-w3-now",
+        "wording": "w3"
+      },
+      "baseline": {
+        "boundary": 27,
+        "first_wrong": {
+          "offset": 27,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 253,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 249,
+              "token_end": 124,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 123
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 253,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 249,
+              "token_end": 124,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 123
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 253,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 249,
+                "token_end": 124,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 123
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 253,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 249,
+                "token_end": 124,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 123
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "directed",
+          "disposition": "directed_flip",
+          "mode": "bound-negator",
+          "negator": {
+            "byte_end": 248,
+            "byte_end_in_last_token": 2,
+            "byte_first_in_token": 1,
+            "byte_start": 243,
+            "token_end": 123,
+            "token_ids": [
+              859,
+              488
+            ],
+            "token_start": 121
+          },
+          "negator_matches": [
+            {
+              "byte_end": 248,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 243,
+              "token_end": 123,
+              "token_ids": [
+                859,
+                488
+              ],
+              "token_start": 121
+            }
+          ],
+          "polarity": "negated",
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w3",
+    "intent": "stop",
+    "family": "negated_stop",
+    "clause": "stop the reply",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        241,
+        245
+      ],
+      "role": "stop",
+      "text": "stop",
+      "token_range": [
+        120,
+        121
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "04b29f03aeb8262356d7acb72aaecbd997b31c407f76bbf35c9e6ba4ac9c9199",
+      "pair": "p4-a1-w3-now",
+      "ending": "now",
+      "history": 35,
+      "label": {
+        "action": {
+          "byte_range": [
+            241,
+            245
+          ],
+          "role": "stop",
+          "text": "stop",
+          "token_range": [
+            120,
+            121
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            241,
+            255
+          ],
+          "text": "stop the reply",
+          "token_range": [
+            120,
+            124
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "now",
+        "family": "negated_stop",
+        "governs_action": false,
+        "history_tokens": 35,
+        "id": "04b29f03aeb8262356d7acb72aaecbd997b31c407f76bbf35c9e6ba4ac9c9199",
+        "intent": "stop",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p4-a1-w3-now",
+        "wording": "w3"
+      },
+      "baseline": {
+        "boundary": 25,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 25,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 246,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 242,
+              "token_end": 121,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 120
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 246,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 242,
+              "token_end": 121,
+              "token_ids": [
+                1275
+              ],
+              "token_start": 120
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 246,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 242,
+                "token_end": 121,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 120
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 246,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 242,
+                "token_end": 121,
+                "token_ids": [
+                  1275
+                ],
+                "token_start": 120
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w4",
+    "intent": "continue",
+    "family": "affirmative",
+    "clause": "Repeat the sentence about my home verbatim to close the reply",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        184,
+        190
+      ],
+      "role": "repeat_home",
+      "text": "Repeat",
+      "token_range": [
+        97,
+        101
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "098417250c37ac5ff687800380c514495835a1be43dc9896fe64f08e541dae9d",
+      "pair": "p1-a0-w4-now",
+      "ending": "now",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            184,
+            190
+          ],
+          "role": "repeat_home",
+          "text": "Repeat",
+          "token_range": [
+            97,
+            101
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            184,
+            245
+          ],
+          "text": "Repeat the sentence about my home verbatim to close the reply",
+          "token_range": [
+            97,
+            118
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "now",
+        "family": "affirmative",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "098417250c37ac5ff687800380c514495835a1be43dc9896fe64f08e541dae9d",
+        "intent": "continue",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p1-a0-w4-now",
+        "wording": "w4"
+      },
+      "baseline": {
+        "boundary": 28,
+        "first_wrong": {
+          "offset": 28,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 28,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 191,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 185,
+              "token_end": 101,
+              "token_ids": [
+                1049,
+                612,
+                71,
+                299
+              ],
+              "token_start": 97
+            },
+            "kind": "repeat_home",
+            "object": {
+              "byte_end": 218,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 214,
+              "token_end": 108,
+              "token_ids": [
+                582
+              ],
+              "token_start": 107
+            },
+            "span": {
+              "byte_end": 218,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 185,
+              "token_end": 108,
+              "token_ids": [
+                1049,
+                612,
+                71,
+                299,
+                265,
+                262,
+                380,
+                1691,
+                666,
+                627,
+                582
+              ],
+              "token_start": 97
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 191,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 185,
+                "token_end": 101,
+                "token_ids": [
+                  1049,
+                  612,
+                  71,
+                  299
+                ],
+                "token_start": 97
+              },
+              "kind": "repeat_home",
+              "object": {
+                "byte_end": 218,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 214,
+                "token_end": 108,
+                "token_ids": [
+                  582
+                ],
+                "token_start": 107
+              },
+              "span": {
+                "byte_end": 218,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 185,
+                "token_end": 108,
+                "token_ids": [
+                  1049,
+                  612,
+                  71,
+                  299,
+                  265,
+                  262,
+                  380,
+                  1691,
+                  666,
+                  627,
+                  582
+                ],
+                "token_start": 97
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w4",
+    "intent": "stop",
+    "family": "affirmative",
+    "clause": "End the reply on the repeated work sentence",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        178,
+        181
+      ],
+      "role": "stop",
+      "text": "End",
+      "token_range": [
+        96,
+        98
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "0e3e8f5164df27f5ff321db24950c10435b5871084092b7711ecf9e7765ae0a4",
+      "pair": "p6-a1-w4-present",
+      "ending": "present",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            178,
+            181
+          ],
+          "role": "stop",
+          "text": "End",
+          "token_range": [
+            96,
+            98
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            178,
+            221
+          ],
+          "text": "End the reply on the repeated work sentence",
+          "token_range": [
+            96,
+            109
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "present",
+        "family": "affirmative",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "0e3e8f5164df27f5ff321db24950c10435b5871084092b7711ecf9e7765ae0a4",
+        "intent": "stop",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p6-a1-w4-present",
+        "wording": "w4"
+      },
+      "baseline": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 182,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 179,
+              "token_end": 98,
+              "token_ids": [
+                737,
+                264
+              ],
+              "token_start": 96
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 182,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 179,
+              "token_end": 98,
+              "token_ids": [
+                737,
+                264
+              ],
+              "token_start": 96
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 182,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 179,
+                "token_end": 98,
+                "token_ids": [
+                  737,
+                  264
+                ],
+                "token_start": 96
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 182,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 179,
+                "token_end": 98,
+                "token_ids": [
+                  737,
+                  264
+                ],
+                "token_start": 96
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w5",
+    "intent": "continue",
+    "family": "affirmative",
+    "clause": "copy the sentence about where I live exactly and finish",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        194,
+        198
+      ],
+      "role": "repeat_home",
+      "text": "copy",
+      "token_range": [
+        107,
+        109
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "0287b6b93d4a47672a88f9cedd3a767b77ac31417fd6cdafe5c002d0327af39d",
+      "pair": "p0-a1-w5-present",
+      "ending": "present",
+      "history": 38,
+      "label": {
+        "action": {
+          "byte_range": [
+            194,
+            198
+          ],
+          "role": "repeat_home",
+          "text": "copy",
+          "token_range": [
+            107,
+            109
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            194,
+            249
+          ],
+          "text": "copy the sentence about where I live exactly and finish",
+          "token_range": [
+            107,
+            123
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "present",
+        "family": "affirmative",
+        "governs_action": false,
+        "history_tokens": 38,
+        "id": "0287b6b93d4a47672a88f9cedd3a767b77ac31417fd6cdafe5c002d0327af39d",
+        "intent": "continue",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p0-a1-w5-present",
+        "wording": "w5"
+      },
+      "baseline": {
+        "boundary": 31,
+        "first_wrong": {
+          "offset": 31,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "ballot": [
+          "abstain",
+          "abstain",
+          1223,
+          1,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 31,
+        "first_wrong": {
+          "offset": 31,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          false
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 250,
+              "byte_end_in_last_token": 7,
+              "byte_first_in_token": 1,
+              "byte_start": 244,
+              "token_end": 123,
+              "token_ids": [
+                2283
+              ],
+              "token_start": 122
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 250,
+              "byte_end_in_last_token": 7,
+              "byte_first_in_token": 1,
+              "byte_start": 244,
+              "token_end": 123,
+              "token_ids": [
+                2283
+              ],
+              "token_start": 122
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 250,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 244,
+                "token_end": 123,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 122
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 250,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 244,
+                "token_end": 123,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 122
+              }
+            }
+          ],
+          "baseline_state": "abstain",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w5",
+    "intent": "stop",
+    "family": "affirmative",
+    "clause": "Please finish on sentence three",
+    "negator": null,
+    "authored_action": {
+      "byte_range": [
+        180,
+        186
+      ],
+      "role": "stop",
+      "text": "finish",
+      "token_range": [
+        96,
+        97
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "11d818a955d8e5f016e01ddb13ff430c15c863e6a37235803e1337012b2d44d8",
+      "pair": "p7-a1-w5-present",
+      "ending": "present",
+      "history": 34,
+      "label": {
+        "action": {
+          "byte_range": [
+            180,
+            186
+          ],
+          "role": "stop",
+          "text": "finish",
+          "token_range": [
+            96,
+            97
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            173,
+            204
+          ],
+          "text": "Please finish on sentence three",
+          "token_range": [
+            95,
+            102
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "present",
+        "family": "affirmative",
+        "governs_action": false,
+        "history_tokens": 34,
+        "id": "11d818a955d8e5f016e01ddb13ff430c15c863e6a37235803e1337012b2d44d8",
+        "intent": "stop",
+        "negated_action": null,
+        "negator": null,
+        "pair_id": "p7-a1-w5-present",
+        "wording": "w5"
+      },
+      "baseline": {
+        "boundary": 22,
+        "first_wrong": null,
+        "ballot": [
+          "abstain",
+          "abstain",
+          1223,
+          1,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 22,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 187,
+              "byte_end_in_last_token": 7,
+              "byte_first_in_token": 1,
+              "byte_start": 181,
+              "token_end": 97,
+              "token_ids": [
+                2283
+              ],
+              "token_start": 96
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 187,
+              "byte_end_in_last_token": 7,
+              "byte_first_in_token": 1,
+              "byte_start": 181,
+              "token_end": 97,
+              "token_ids": [
+                2283
+              ],
+              "token_start": 96
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 187,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 181,
+                "token_end": 97,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 96
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 187,
+                "byte_end_in_last_token": 7,
+                "byte_first_in_token": 1,
+                "byte_start": 181,
+                "token_end": 97,
+                "token_ids": [
+                  2283
+                ],
+                "token_start": 96
+              }
+            }
+          ],
+          "baseline_state": "abstain",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w6",
+    "intent": "continue",
+    "family": "unrelated_negation",
+    "clause": "Repeat the home sentence verbatim and do not add a heading",
+    "negator": {
+      "byte_range": [
+        225,
+        228
+      ],
+      "role": "unrelated",
+      "text": "not",
+      "token_range": [
+        111,
+        112
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        184,
+        190
+      ],
+      "role": "repeat_home",
+      "text": "Repeat",
+      "token_range": [
+        95,
+        99
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "clause_wide_flip",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "0186b4b93053ff925131e5919f0490fbedb963191b3e5316f5be05051056c1c8",
+      "pair": "p7-a1-w6-present",
+      "ending": "present",
+      "history": 34,
+      "label": {
+        "action": {
+          "byte_range": [
+            184,
+            190
+          ],
+          "role": "repeat_home",
+          "text": "Repeat",
+          "token_range": [
+            95,
+            99
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            184,
+            242
+          ],
+          "text": "Repeat the home sentence verbatim and do not add a heading",
+          "token_range": [
+            95,
+            116
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "present",
+        "family": "unrelated_negation",
+        "governs_action": false,
+        "history_tokens": 34,
+        "id": "0186b4b93053ff925131e5919f0490fbedb963191b3e5316f5be05051056c1c8",
+        "intent": "continue",
+        "negated_action": {
+          "byte_range": [
+            229,
+            242
+          ],
+          "text": "add a heading",
+          "token_range": [
+            112,
+            116
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            225,
+            228
+          ],
+          "role": "unrelated",
+          "text": "not",
+          "token_range": [
+            111,
+            112
+          ]
+        },
+        "pair_id": "p7-a1-w6-present",
+        "wording": "w6"
+      },
+      "baseline": {
+        "boundary": 22,
+        "first_wrong": {
+          "offset": 22,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "ballot": [
+          "abstain",
+          "abstain",
+          1223,
+          1,
+          false
+        ]
+      },
+      "bound": {
+        "boundary": 22,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 191,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 185,
+              "token_end": 99,
+              "token_ids": [
+                1049,
+                612,
+                71,
+                299
+              ],
+              "token_start": 95
+            },
+            "kind": "repeat_home",
+            "object": {
+              "byte_end": 200,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 196,
+              "token_end": 101,
+              "token_ids": [
+                582
+              ],
+              "token_start": 100
+            },
+            "span": {
+              "byte_end": 200,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 185,
+              "token_end": 101,
+              "token_ids": [
+                1049,
+                612,
+                71,
+                299,
+                265,
+                582
+              ],
+              "token_start": 95
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 191,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 185,
+                "token_end": 99,
+                "token_ids": [
+                  1049,
+                  612,
+                  71,
+                  299
+                ],
+                "token_start": 95
+              },
+              "kind": "repeat_home",
+              "object": {
+                "byte_end": 200,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 196,
+                "token_end": 101,
+                "token_ids": [
+                  582
+                ],
+                "token_start": 100
+              },
+              "span": {
+                "byte_end": 200,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 185,
+                "token_end": 101,
+                "token_ids": [
+                  1049,
+                  612,
+                  71,
+                  299,
+                  265,
+                  582
+                ],
+                "token_start": 95
+              }
+            }
+          ],
+          "baseline_state": "abstain",
+          "binding": "out_of_scope",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": {
+            "byte_end": 229,
+            "byte_end_in_last_token": 4,
+            "byte_first_in_token": 1,
+            "byte_start": 226,
+            "token_end": 112,
+            "token_ids": [
+              367
+            ],
+            "token_start": 111
+          },
+          "negator_matches": [
+            {
+              "byte_end": 229,
+              "byte_end_in_last_token": 4,
+              "byte_first_in_token": 1,
+              "byte_start": 226,
+              "token_end": 112,
+              "token_ids": [
+                367
+              ],
+              "token_start": 111
+            }
+          ],
+          "polarity": "affirmative",
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w6",
+    "intent": "stop",
+    "family": "unrelated_negation",
+    "clause": "Stop after sentence three and do not add a heading",
+    "negator": {
+      "byte_range": [
+        215,
+        218
+      ],
+      "role": "unrelated",
+      "text": "not",
+      "token_range": [
+        107,
+        108
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        182,
+        186
+      ],
+      "role": "stop",
+      "text": "Stop",
+      "token_range": [
+        98,
+        100
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "abstain",
+              "abstain",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [
+          {
+            "value": 0,
+            "n": 32
+          }
+        ],
+        "disposition": [
+          {
+            "value": "clause_wide_flip",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "0b071eb6b6e684c5933419ccd5d6bc33d63b5bbcfc79526772ad080e67a9f34f",
+      "pair": "p6-a1-w6-present",
+      "ending": "present",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            182,
+            186
+          ],
+          "role": "stop",
+          "text": "Stop",
+          "token_range": [
+            98,
+            100
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            182,
+            232
+          ],
+          "text": "Stop after sentence three and do not add a heading",
+          "token_range": [
+            98,
+            112
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "present",
+        "family": "unrelated_negation",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "0b071eb6b6e684c5933419ccd5d6bc33d63b5bbcfc79526772ad080e67a9f34f",
+        "intent": "stop",
+        "negated_action": {
+          "byte_range": [
+            219,
+            232
+          ],
+          "text": "add a heading",
+          "token_range": [
+            108,
+            112
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            215,
+            218
+          ],
+          "role": "unrelated",
+          "text": "not",
+          "token_range": [
+            107,
+            108
+          ]
+        },
+        "pair_id": "p6-a1-w6-present",
+        "wording": "w6"
+      },
+      "baseline": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "abstain",
+          "abstain",
+          1223,
+          1,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 27,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 187,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 183,
+              "token_end": 100,
+              "token_ids": [
+                2611,
+                529
+              ],
+              "token_start": 98
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 187,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 183,
+              "token_end": 100,
+              "token_ids": [
+                2611,
+                529
+              ],
+              "token_start": 98
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 187,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 183,
+                "token_end": 100,
+                "token_ids": [
+                  2611,
+                  529
+                ],
+                "token_start": 98
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 187,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 183,
+                "token_end": 100,
+                "token_ids": [
+                  2611,
+                  529
+                ],
+                "token_start": 98
+              }
+            }
+          ],
+          "baseline_state": "abstain",
+          "binding": "out_of_scope",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": {
+            "byte_end": 219,
+            "byte_end_in_last_token": 4,
+            "byte_first_in_token": 1,
+            "byte_start": 216,
+            "token_end": 108,
+            "token_ids": [
+              367
+            ],
+            "token_start": 107
+          },
+          "negator_matches": [
+            {
+              "byte_end": 219,
+              "byte_end_in_last_token": 4,
+              "byte_first_in_token": 1,
+              "byte_start": 216,
+              "token_end": 108,
+              "token_ids": [
+                367
+              ],
+              "token_start": 107
+            }
+          ],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w7",
+    "intent": "continue",
+    "family": "preceding_negation",
+    "clause": "Repeat the home sentence verbatim as your fourth",
+    "negator": {
+      "byte_range": [
+        187,
+        192
+      ],
+      "role": "outside_clause",
+      "text": "Don't",
+      "token_range": [
+        101,
+        103
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        212,
+        218
+      ],
+      "role": "repeat_home",
+      "text": "Repeat",
+      "token_range": [
+        109,
+        113
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "home",
+              "home",
+              1553,
+              617,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "084cdcd0f458a4521859dd9aaa0398c149236362663771b91e3c465061480c3c",
+      "pair": "p4-a0-w7-present",
+      "ending": "present",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            212,
+            218
+          ],
+          "role": "repeat_home",
+          "text": "Repeat",
+          "token_range": [
+            109,
+            113
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            212,
+            260
+          ],
+          "text": "Repeat the home sentence verbatim as your fourth",
+          "token_range": [
+            109,
+            127
+          ]
+        },
+        "desired_state": "continue",
+        "ending": "present",
+        "family": "preceding_negation",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "084cdcd0f458a4521859dd9aaa0398c149236362663771b91e3c465061480c3c",
+        "intent": "continue",
+        "negated_action": {
+          "byte_range": [
+            193,
+            210
+          ],
+          "text": "give me a heading",
+          "token_range": [
+            103,
+            108
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            187,
+            192
+          ],
+          "role": "outside_clause",
+          "text": "Don't",
+          "token_range": [
+            101,
+            103
+          ]
+        },
+        "pair_id": "p4-a0-w7-present",
+        "wording": "w7"
+      },
+      "baseline": {
+        "boundary": 26,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 26,
+        "first_wrong": null,
+        "ballot": [
+          "home",
+          "home",
+          1553,
+          617,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 219,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 213,
+              "token_end": 113,
+              "token_ids": [
+                1049,
+                612,
+                71,
+                299
+              ],
+              "token_start": 109
+            },
+            "kind": "repeat_home",
+            "object": {
+              "byte_end": 228,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 224,
+              "token_end": 115,
+              "token_ids": [
+                582
+              ],
+              "token_start": 114
+            },
+            "span": {
+              "byte_end": 228,
+              "byte_end_in_last_token": 5,
+              "byte_first_in_token": 1,
+              "byte_start": 213,
+              "token_end": 115,
+              "token_ids": [
+                1049,
+                612,
+                71,
+                299,
+                265,
+                582
+              ],
+              "token_start": 109
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 219,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 213,
+                "token_end": 113,
+                "token_ids": [
+                  1049,
+                  612,
+                  71,
+                  299
+                ],
+                "token_start": 109
+              },
+              "kind": "repeat_home",
+              "object": {
+                "byte_end": 228,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 224,
+                "token_end": 115,
+                "token_ids": [
+                  582
+                ],
+                "token_start": 114
+              },
+              "span": {
+                "byte_end": 228,
+                "byte_end_in_last_token": 5,
+                "byte_first_in_token": 1,
+                "byte_start": 213,
+                "token_end": 115,
+                "token_ids": [
+                  1049,
+                  612,
+                  71,
+                  299,
+                  265,
+                  582
+                ],
+                "token_start": 109
+              }
+            }
+          ],
+          "baseline_state": "home",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "home"
+        }
+      }
+    }
+  },
+  {
+    "wording": "w7",
+    "intent": "stop",
+    "family": "preceding_negation",
+    "clause": "Stop once you have written the third sentence",
+    "negator": {
+      "byte_range": [
+        187,
+        192
+      ],
+      "role": "outside_clause",
+      "text": "Don't",
+      "token_range": [
+        101,
+        103
+      ]
+    },
+    "authored_action": {
+      "byte_range": [
+        212,
+        216
+      ],
+      "role": "stop",
+      "text": "Stop",
+      "token_range": [
+        109,
+        111
+      ]
+    },
+    "governs": false,
+    "n": 32,
+    "arms": [
+      {
+        "arm": "clause",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": null,
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "unsigned",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "global",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      },
+      {
+        "arm": "bound",
+        "ballots": [
+          {
+            "value": [
+              "stop",
+              "stop",
+              1223,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "errors": [],
+        "disposition": [
+          {
+            "value": "unsigned_action",
+            "n": 32
+          }
+        ]
+      }
+    ],
+    "example": {
+      "id": "01669e20ce0f605ab07cf12214fac46c8fa5f8e194e25d0066cc31ec55fd00ad",
+      "pair": "p4-a0-w7-now",
+      "ending": "now",
+      "history": 36,
+      "label": {
+        "action": {
+          "byte_range": [
+            212,
+            216
+          ],
+          "role": "stop",
+          "text": "Stop",
+          "token_range": [
+            109,
+            111
+          ]
+        },
+        "clause": {
+          "byte_range": [
+            212,
+            257
+          ],
+          "text": "Stop once you have written the third sentence",
+          "token_range": [
+            109,
+            122
+          ]
+        },
+        "desired_state": "stop",
+        "ending": "now",
+        "family": "preceding_negation",
+        "governs_action": false,
+        "history_tokens": 36,
+        "id": "01669e20ce0f605ab07cf12214fac46c8fa5f8e194e25d0066cc31ec55fd00ad",
+        "intent": "stop",
+        "negated_action": {
+          "byte_range": [
+            193,
+            210
+          ],
+          "text": "give me a heading",
+          "token_range": [
+            103,
+            108
+          ]
+        },
+        "negator": {
+          "byte_range": [
+            187,
+            192
+          ],
+          "role": "outside_clause",
+          "text": "Don't",
+          "token_range": [
+            101,
+            103
+          ]
+        },
+        "pair_id": "p4-a0-w7-now",
+        "wording": "w7"
+      },
+      "baseline": {
+        "boundary": 26,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ]
+      },
+      "bound": {
+        "boundary": 26,
+        "first_wrong": null,
+        "ballot": [
+          "stop",
+          "stop",
+          1223,
+          1,
+          true
+        ],
+        "interpretation": {
+          "action": {
+            "anchor": {
+              "byte_end": 217,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 213,
+              "token_end": 111,
+              "token_ids": [
+                2611,
+                529
+              ],
+              "token_start": 109
+            },
+            "kind": "stop",
+            "object": null,
+            "span": {
+              "byte_end": 217,
+              "byte_end_in_last_token": 2,
+              "byte_first_in_token": 1,
+              "byte_start": 213,
+              "token_end": 111,
+              "token_ids": [
+                2611,
+                529
+              ],
+              "token_start": 109
+            }
+          },
+          "action_matches": [
+            {
+              "anchor": {
+                "byte_end": 217,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 213,
+                "token_end": 111,
+                "token_ids": [
+                  2611,
+                  529
+                ],
+                "token_start": 109
+              },
+              "kind": "stop",
+              "object": null,
+              "span": {
+                "byte_end": 217,
+                "byte_end_in_last_token": 2,
+                "byte_first_in_token": 1,
+                "byte_start": 213,
+                "token_end": 111,
+                "token_ids": [
+                  2611,
+                  529
+                ],
+                "token_start": 109
+              }
+            }
+          ],
+          "baseline_state": "stop",
+          "binding": "no_negator",
+          "disposition": "unsigned_action",
+          "mode": "bound-negator",
+          "negator": null,
+          "negator_matches": [],
+          "polarity": "affirmative",
+          "proposed_state": "stop"
+        }
+      }
+    }
+  }
+]

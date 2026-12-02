@@ -1,0 +1,580 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -65,6 +65,9 @@
+ #[path = "third_job_action.rs"]
+ mod third_job_action;
+ pub use third_job_action::ThirdJobActionArm;
++#[path = "fourth_home_transfer.rs"]
++mod fourth_home_transfer;
++pub use fourth_home_transfer::FourthHomeTransferArm;
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+@@ -3131,6 +3134,9 @@
+             let suffix = diagnostic.as_deref().zip(decision).and_then(|(trace, decision)| {
+                 self.post_home_read(trace, decision, &at, held.is_some() || fallback.is_some())
+             });
++            let fourth_transfer = diagnostic.as_deref().zip(decision).and_then(|(trace, decision)| {
++                trace.fourth_home_transfer_read(decision, &at, self.eos)
++            });
+             let mut named = match held {
+                 Some((named, index, hit)) => {
+                     let row = if hit.own { "own" } else { "shared" };
+@@ -3142,10 +3148,14 @@
+                     named
+                 }
+                 None => {
+-                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)).or(job_opener).or(job_successor).or(job_value_entry) else {
++                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)).or(job_opener).or(job_successor).or(job_value_entry)
++                        .or(fourth_transfer.map(fourth_home_transfer::TransferRead::word)) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.finish_job_connector(index, None, self.eos);
+                             diagnostic.finish_third_job_action(third_job_action.take(), false, self.eos);
++                            if let Some(decision) = decision {
++                                diagnostic.observe_fourth_home_transfer(self, decision, &at, false, fourth_transfer);
++                            }
+                             diagnostic.finish_next_third_job_lookup(next_third_job_lookup, None, self.eos);
+                             if let Some(lookup) = value_lookup {
+                                 diagnostic.finish_job_value_lookup(lookup, None, self.eos);
+@@ -3287,9 +3297,11 @@
+                     job_opener,
+                     job_successor,
+                     job_value_entry,
++                    fourth_transfer,
+                 );
+                 diagnostic.finish_job_connector(index, Some(named), self.eos);
+                 diagnostic.finish_third_job_action(third_job_action.take(), true, self.eos);
++                diagnostic.observe_fourth_home_transfer(self, decision, &at, true, fourth_transfer);
+                 diagnostic.finish_next_third_job_lookup(next_third_job_lookup, Some(named), self.eos);
+                 if let Some(lookup) = value_lookup {
+                     diagnostic.finish_job_value_lookup(lookup, Some(named), self.eos);
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -2,6 +2,7 @@
+ use super::first_role::FirstRoleTrace;
+ use super::form_order::{FormOrder, FormOrderMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
++use super::fourth_home_transfer::{FourthHomeTransferReceipt, TransferRead};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace, HOME_OPENER};
+ use super::home_handoff::{HomeHandoff, HomeHandoffMode, HomeSeed};
+ use super::home_release::{HomeFactorial, HomeSpan};
+@@ -1852,6 +1853,48 @@
+         }
+     }
+ 
++    pub(super) fn fourth_home_transfer_read(
++        &self,
++        decision: CursorDecision,
++        at: &Place,
++        eos: u32,
++    ) -> Option<TransferRead> {
++        self.post_home_receipt.as_ref()?.fourth_home_transfer.as_ref()?
++            .read(decision, at, &self.steps, eos)
++    }
++    
++    pub(super) fn observe_fourth_home_transfer(
++        &mut self,
++        asked: &Asked,
++        decision: CursorDecision,
++        at: &Place,
++        emitted: bool,
++        read: Option<TransferRead>,
++    ) {
++        let CursorArm::Fact(job) = self.arm else { return };
++        let Some(mode) = job.completion.and_then(|completion| completion.post_home) else { return };
++        let Some(arm) = mode.fourth_home_transfer() else { return };
++        if !matches!(mode.third_job_action(), Some(super::ThirdJobActionArm::Home)) {
++            return;
++        }
++        let Some((home, _)) = self.statement_next else { return };
++        let Some(post_home) = self.post_home_receipt.as_mut() else { return };
++        if post_home.fourth_home_transfer.is_none() {
++            let Some(action) = post_home.third_job_action.as_ref() else { return };
++            if decision.index != action.index
++                || !asked.eligible_value_spans(&at.tokens[..at.start], job, home)
++            {
++                return;
++            }
++            post_home.fourth_home_transfer = Some(FourthHomeTransferReceipt::new(
++                arm, action, job.span, home.span,
++            ));
++        }
++        if let Some(receipt) = post_home.fourth_home_transfer.as_mut() {
++            receipt.observe(decision, at, emitted.then(|| self.steps.last()).flatten(), read);
++        }
++    }
++    
+     pub(super) fn measures_next_third_job_lookup(&self, index: usize) -> bool {
+         self.post_home_receipt.as_ref().and_then(|receipt| receipt.third_job_action.as_ref())
+             .is_some_and(|receipt| receipt.index.checked_add(1) == Some(index))
+@@ -1998,7 +2041,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None, None, None, None, None, None, None, None,
++            false, None, None, None, None, None, None, None, None, None, None, None,
+         );
+     }
+ 
+@@ -2223,6 +2266,7 @@
+         job_opener: Option<Named>,
+         job_successor: Option<Named>,
+         job_value_entry: Option<Named>,
++        fourth_transfer: Option<TransferRead>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -2430,13 +2474,34 @@
+             ("job_value_entry", named.source)
+         } else {
+             (action, attempt_source)
++        };
++        let (action, attempt_source) = match fourth_transfer {
++            Some(TransferRead::Copy { word, entry, period }) => {
++                *named = word;
++                self.release_pending = period;
++                (if entry { "fourth_home_entry" } else { "fourth_home_continue" }, word.source)
++            }
++            Some(TransferRead::Eos(word)) => {
++                *named = word;
++                self.active = None;
++                ("fourth_home_eos", None)
++            }
++            None => (action, attempt_source),
+         };
+         let mut proposal_raw = [NO_WORD; STEP_WORDS];
+         if words.len() == STEP_WORDS {
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if job_opener.is_some() || job_successor.is_some() || entered_job_value {
++        if let Some(read) = fourth_transfer {
++            words.clear();
++            step_words(&mut words, forms, None, empty, history, at, *named);
++            raw.copy_from_slice(&words);
++            raw[0] = match read {
++                TransferRead::Copy { .. } => 14,
++                TransferRead::Eos(_) => 15,
++            };
++        } else if job_opener.is_some() || job_successor.is_some() || entered_job_value {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+--- a/crates/uor-r4-discrete/src/post_home_release.rs
++++ b/crates/uor-r4-discrete/src/post_home_release.rs
+@@ -46,6 +46,7 @@
+     ThirdJobAction {
+         pending: PostHomePending,
+         arm: ThirdJobActionArm,
++        transfer: Option<super::FourthHomeTransferArm>,
+         decoy: usize,
+         rival: usize,
+     },
+@@ -68,6 +69,17 @@
+         matches!(self, Self::ThirdJobAction { .. })
+     }
+ 
++    pub fn measures_fourth_home_transfer(self) -> bool {
++        self.fourth_home_transfer().is_some()
++    }
++
++    pub(super) fn fourth_home_transfer(self) -> Option<super::FourthHomeTransferArm> {
++        match self {
++            Self::ThirdJobAction { transfer, .. } => transfer,
++            _ => None,
++        }
++    }
++
+     pub(super) fn third_job_action(self) -> Option<ThirdJobActionArm> {
+         match self {
+             Self::ThirdJobAction { pending: PostHomePending::Job, arm, .. } => Some(arm),
+@@ -207,6 +219,8 @@
+     pub job_value_entry: Option<JobValueEntryReceipt>,
+     #[serde(skip)]
+     pub third_job_action: Option<ThirdJobActionReceipt>,
++    #[serde(skip)]
++    pub fourth_home_transfer: Option<super::fourth_home_transfer::FourthHomeTransferReceipt>,
+ }
+ 
+ impl PostHomeReceipt {
+@@ -417,6 +431,7 @@
+             job_successor: None,
+             job_value_entry: None,
+             third_job_action: None,
++            fourth_home_transfer: None,
+         };
+         if !matches!(pending, Some(PostHomePending::Stop)) {
+             return (receipt, None);
+--- a/crates/uor-r4-discrete/src/job_value_entry.rs
++++ b/crates/uor-r4-discrete/src/job_value_entry.rs
+@@ -164,7 +164,7 @@
+ }
+ 
+ impl Asked {
+-    fn eligible_value_spans(&self, prompt: &[u32], job: BoundFact, home: BoundFact) -> bool {
++    pub(super) fn eligible_value_spans(&self, prompt: &[u32], job: BoundFact, home: BoundFact) -> bool {
+         let Some(current) = prompt.strip_suffix(&ASSISTANT_MARKER)
+             .and_then(|turn| turn.strip_suffix(&[NEWLINE]))
+             .map(<[u32]>::len) else { return false };
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/fourth_home_transfer.rs
+@@ -0,0 +1,285 @@
++//! Bounded replay of the home entry and terminal read after the verified third job action.
++use super::home_entry::HOME_OPENER;
++use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep, PERIOD};
++use super::{job_relation, saved, Entry, Named, Place, NO_WORD};
++use serde::Serialize;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "kebab-case")]
++pub enum FourthHomeTransferArm {
++    Native,
++    Entry,
++    Eos,
++    Both,
++    Decoy,
++}
++
++impl FourthHomeTransferArm {
++    fn copies(self) -> bool {
++        matches!(self, Self::Entry | Self::Both | Self::Decoy)
++    }
++
++    fn closes(self) -> bool {
++        matches!(self, Self::Eos | Self::Both | Self::Decoy)
++    }
++}
++
++#[derive(Serialize)]
++struct SpanStep {
++    index: usize,
++    original_source: usize,
++    original_token: u32,
++    observed_source: Option<usize>,
++    observed_token: u32,
++    release_armed: bool,
++}
++
++#[derive(Serialize)]
++struct TerminalStep {
++    decision: CursorDecision,
++    entry: Option<[u32; 5]>,
++    emitted_token: Option<u32>,
++    emitted_source: Option<usize>,
++    ordinary_token: Option<u32>,
++    ordinary_source: Option<usize>,
++}
++
++#[derive(Serialize)]
++pub struct FourthHomeTransferReceipt {
++    arm: FourthHomeTransferArm,
++    opening_index: usize,
++    opener_matched: usize,
++    entry_index: Option<usize>,
++    original_span: [usize; 2],
++    selected_span: Option<[usize; 2]>,
++    status: &'static str,
++    span_steps: Vec<SpanStep>,
++    first_wrong_token: Option<usize>,
++    first_wrong_source: Option<usize>,
++    token_aligned_through_period: bool,
++    physical_through_period: bool,
++    period_index: Option<usize>,
++    selected_period_index: Option<usize>,
++    terminal_step: Option<TerminalStep>,
++}
++
++impl FourthHomeTransferReceipt {
++    pub(super) fn new(
++        arm: FourthHomeTransferArm,
++        action: &super::third_job_action::ThirdJobActionReceipt,
++        job_span: [usize; 2],
++        home_span: [usize; 2],
++    ) -> Self {
++        Self {
++            arm,
++            opening_index: action.index,
++            opener_matched: 0,
++            entry_index: None,
++            original_span: home_span,
++            selected_span: arm
++                .copies()
++                .then_some(if matches!(arm, FourthHomeTransferArm::Decoy) {
++                    job_span
++                } else {
++                    home_span
++                }),
++            status: "opening",
++            span_steps: Vec::new(),
++            first_wrong_token: None,
++            first_wrong_source: None,
++            token_aligned_through_period: false,
++            physical_through_period: false,
++            period_index: None,
++            selected_period_index: None,
++            terminal_step: None,
++        }
++    }
++
++    pub(super) fn read(
++        &self,
++        decision: CursorDecision,
++        at: &Place,
++        steps: &[CursorStep],
++        eos: u32,
++    ) -> Option<TransferRead> {
++        let entry = self.entry_index?;
++        let offset = decision.index.checked_sub(entry)?;
++        if let Some(period) = self.period_index {
++            if self.arm.closes()
++                && self.status == "verified_period"
++                && period.checked_add(1) == Some(decision.index)
++                && at.tokens.last() == Some(&PERIOD)
++            {
++                return Entry::Token(eos).name(at).map(TransferRead::Eos);
++            }
++        }
++        let span = self.selected_span?;
++        let source = span[0].checked_add(offset)?;
++        if source > span[1]
++            || !(matches!(self.status, "ready" | "copying")
++                || matches!(self.arm, FourthHomeTransferArm::Decoy)
++                    && matches!(self.status, "diverged" | "wrong_period" | "rejected_period"))
++        {
++            return None;
++        }
++        // Each continuation consumes the previous actual cursor. The diagnostic
++        // may copy a decoy all the way to its period, but never restart a lost cursor.
++        if offset > 0
++            && (at.cursor != source.checked_sub(1)
++                || !steps.last().is_some_and(|step| {
++                    matches!(step.action, "fourth_home_entry" | "fourth_home_continue")
++                        && step.raw[21] as usize == source - 1
++                        && step.raw[22] != PERIOD
++                }))
++        {
++            return None;
++        }
++        let (word, _) = job_relation::read_from(at, source)?;
++        Some(TransferRead::Copy {
++            word,
++            entry: offset == 0,
++            period: source == span[1],
++        })
++    }
++
++    pub(super) fn observe(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        step: Option<&CursorStep>,
++        read: Option<TransferRead>,
++    ) {
++        if matches!(read, Some(TransferRead::Copy { period: true, .. }))
++            && step.is_some_and(|step| step.raw[22] == PERIOD)
++        {
++            self.selected_period_index = Some(decision.index);
++        }
++        if self.status == "opening" {
++            let offset = decision.index.checked_sub(self.opening_index);
++            if step.is_some_and(|step| {
++                offset == Some(self.opener_matched)
++                    && HOME_OPENER.get(self.opener_matched) == Some(&step.raw[22])
++            }) {
++                self.opener_matched += 1;
++                if self.opener_matched == HOME_OPENER.len() {
++                    self.status = "ready";
++                    self.entry_index = decision.index.checked_add(1);
++                }
++            } else {
++                self.status = "opener_mismatch";
++            }
++            return;
++        }
++
++        let Some(entry) = self.entry_index else {
++            return;
++        };
++        if self
++            .period_index
++            .or(self.selected_period_index)
++            .and_then(|index| index.checked_add(1))
++            == Some(decision.index)
++        {
++            self.terminal_step = Some(TerminalStep {
++                decision,
++                entry: read.and_then(|read| match read {
++                    TransferRead::Eos(word) => Some(saved::entry_fields(word.by)),
++                    TransferRead::Copy { .. } => None,
++                }),
++                emitted_token: step.map(|step| step.raw[22]),
++                emitted_source: step.and_then(source),
++                ordinary_token: step
++                    .filter(|step| !step.native_exhausted)
++                    .map(|step| step.stock_token),
++                ordinary_source: step.and_then(|step| step.stock_source),
++            });
++            return;
++        }
++        if !matches!(self.status, "ready" | "copying" | "aligning" | "diverged") {
++            return;
++        }
++        let Some(step) = step else {
++            self.status = "span_exhausted";
++            return;
++        };
++        let Some(original_source) = decision
++            .index
++            .checked_sub(entry)
++            .and_then(|offset| self.original_span[0].checked_add(offset))
++        else {
++            return;
++        };
++        if original_source > self.original_span[1] {
++            return;
++        }
++        let observed_token = step.raw[22];
++        let observed_source = source(step);
++        let Some(&original_token) = at.tokens.get(original_source) else {
++            return;
++        };
++        let token_matches = observed_token == original_token;
++        let physical_matches = observed_source == Some(original_source);
++        if !token_matches && self.first_wrong_token.is_none() {
++            self.first_wrong_token = Some(decision.index);
++        }
++        if observed_source.is_some() && !physical_matches && self.first_wrong_source.is_none() {
++            self.first_wrong_source = Some(decision.index);
++        }
++        self.span_steps.push(SpanStep {
++            index: decision.index,
++            original_source,
++            original_token,
++            observed_source,
++            observed_token,
++            release_armed: step.release_armed,
++        });
++        if observed_token == PERIOD {
++            self.period_index = Some(decision.index);
++        }
++        let final_position = original_source == self.original_span[1];
++        let aligned = self.first_wrong_token.is_none();
++        if final_position && observed_token == PERIOD && original_token == PERIOD {
++            self.token_aligned_through_period = aligned;
++            self.physical_through_period = aligned
++                && self
++                    .span_steps
++                    .iter()
++                    .all(|step| step.observed_source == Some(step.original_source));
++            self.status = if aligned && self.first_wrong_source.is_none() {
++                "verified_period"
++            } else {
++                "rejected_period"
++            };
++        } else if observed_token == PERIOD || final_position {
++            self.status = "wrong_period";
++        } else if !aligned || self.first_wrong_source.is_some() {
++            self.status = "diverged";
++        } else if self.arm.copies() {
++            self.status = "copying";
++        } else {
++            self.status = "aligning";
++        }
++    }
++}
++
++fn source(step: &CursorStep) -> Option<usize> {
++    (step.raw[21] != NO_WORD).then_some(step.raw[21] as usize)
++}
++
++#[derive(Clone, Copy)]
++pub(super) enum TransferRead {
++    Copy {
++        word: Named,
++        entry: bool,
++        period: bool,
++    },
++    Eos(Named),
++}
++
++impl TransferRead {
++    pub(super) fn word(self) -> Named {
++        match self {
++            Self::Copy { word, .. } | Self::Eos(word) => word,
++        }
++    }
++}
+--- a/crates/uor-r4-integer/src/bin/statement_release/batch.rs
++++ b/crates/uor-r4-integer/src/bin/statement_release/batch.rs
+@@ -7,7 +7,7 @@
+ use std::{collections::BTreeMap, env, fs};
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+-    JobOpenerArm, JobSuccessorArm, JobValueEntryArm, Pending, PostHomeMode, PostHomePending,
++    FourthHomeTransferArm, JobOpenerArm, JobSuccessorArm, JobValueEntryArm, Pending, PostHomeMode, PostHomePending,
+     ReleaseRoute, StoredReleaseKey, ThirdJobActionArm,
+ };
+ 
+@@ -89,10 +89,25 @@
+     };
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(d11)?)?;
+     serving::validate(&model)?;
++    let finite_mode = mode.strip_prefix("finite-");
++    let transfer_mode = finite_mode.unwrap_or(mode).strip_prefix("fourth-home-");
++    let (transfer_arm, transfer_stop) = transfer_mode.map_or((None, false), |name| {
++        let stop = name.strip_suffix("-stop");
++        let arm = match stop.unwrap_or(name) {
++            "native" => Some(FourthHomeTransferArm::Native),
++            "entry" => Some(FourthHomeTransferArm::Entry),
++            "eos" => Some(FourthHomeTransferArm::Eos),
++            "both" => Some(FourthHomeTransferArm::Both),
++            "decoy" => Some(FourthHomeTransferArm::Decoy),
++            _ => None,
++        };
++        (arm, stop.is_some())
++    });
+     let third_job_action = match mode.as_str() {
+         "third-action-native" | "finite-third-action-native" => Some(ThirdJobActionArm::Native),
+         "third-action-stop" | "finite-third-action-stop" => Some(ThirdJobActionArm::Stop),
+         "third-action-home" | "finite-third-action-home" => Some(ThirdJobActionArm::Home),
++        _ if transfer_arm.is_some() => Some(if transfer_stop { ThirdJobActionArm::Stop } else { ThirdJobActionArm::Home }),
+         _ => None,
+     };
+     let value_arm = match mode.as_str() {
+@@ -116,6 +131,15 @@
+     };
+     let (blind_path, spans_path, pending_path, donors, second_path, rival_path, limit) =
+         match (mode.as_str(), rest) {
++            (_, [b, s, p, q, r, _]) if transfer_arm.is_some() && finite_mode.is_none() =>
++                (b, s, Some(p), None, Some(q), Some(r), 48),
++            (_, [b, s, p, q, r, _, raw_limit]) if transfer_arm.is_some() && finite_mode.is_some() => {
++                let cap = raw_limit.parse::<usize>()?;
++                if !(1..48).contains(&cap) {
++                    return Err("finite cap must be between 1 and 47".into());
++                }
++                (b, s, Some(p), None, Some(q), Some(r), cap)
++            },
+             ("native", [b, s]) => (b, s, None, None, None, None, 48),
+             ("native", [b, s, p]) | ("selected", [b, s, p]) => (b, s, Some(p), None, None, None, 48),
+             ("controlled", [b, s, p, q]) => (b, s, Some(p), None, Some(q), None, 48),
+@@ -242,6 +266,7 @@
+                         return PostHomeMode::ThirdJobAction {
+                             pending,
+                             arm,
++                            transfer: transfer_arm,
+                             decoy: opener[&row.id],
+                             rival: successor[&row.id],
+                         };
+--- a/crates/uor-r4-integer/src/bin/factbind/serving.rs
++++ b/crates/uor-r4-integer/src/bin/factbind/serving.rs
+@@ -276,6 +276,10 @@
+                 observation["pass_terminal"] = json!(p.terminal);
+             }
+             pass["third_job_action_receipt"] = observation;
++        }
++        if post_home.is_some_and(PostHomeMode::measures_fourth_home_transfer) {
++            let transfer = p.post_home_receipt.as_ref().and_then(|receipt| receipt.fourth_home_transfer.as_ref());
++            pass["fourth_home_transfer_receipt"] = serde_json::to_value(transfer)?;
+         }
+         result.passes.push(pass);
+     }

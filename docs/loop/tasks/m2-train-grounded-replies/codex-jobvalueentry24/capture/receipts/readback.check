@@ -1,0 +1,2 @@
+Design, predecessor calibration, and both fresh captures read back successfully.
+Each capture kept 64 attempts. All 192 raw files and 17 packet files matched on replay.

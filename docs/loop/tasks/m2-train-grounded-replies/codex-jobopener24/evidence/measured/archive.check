@@ -1,0 +1,5 @@
+evidence.tar.zst: OK
+5782437 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-jobopener-archive/evidence.tar.zst
+1149 /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-jobopener-archive/files.txt
+74fdd808c6724dc0bbdd72b46fd7954d7c345f6aa70ebbab3eac63ca437d6d92  evidence.tar.zst
+All archived members matched Wick. Both scorers reproduced the saved grades from the extracted archive.

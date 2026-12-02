@@ -1,0 +1,5654 @@
+{
+  "matched": {
+    "all": {
+      "advance": {
+        "rows": 384,
+        "first": {
+          "exact": 160,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 160,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "retained": {
+          "exact": 160,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 160,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "discarded": {
+          "exact": 160,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 160,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "additional_attempts": {
+          "exact": 160,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 160,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "gained_first": 0,
+        "lost_first": 0,
+        "gained_retained": 0,
+        "lost_retained": 0
+      },
+      "persistent": {
+        "rows": 384,
+        "first": {
+          "exact": 288,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 288,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "retained": {
+          "exact": 160,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 160,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "discarded": {
+          "exact": 288,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 288,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "additional_attempts": {
+          "exact": 160,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 160,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "gained_first": 128,
+        "lost_first": 0,
+        "gained_retained": 0,
+        "lost_retained": 0
+      }
+    },
+    "pairs": {
+      "advance": {
+        "pairs": 192,
+        "first_eos_both": 192,
+        "retained_eos_both": 168,
+        "first_exact_both": 80,
+        "retained_exact_both": 80
+      },
+      "persistent": {
+        "pairs": 192,
+        "first_eos_both": 192,
+        "retained_eos_both": 168,
+        "first_exact_both": 144,
+        "retained_exact_both": 80
+      }
+    },
+    "by_ending": [
+      {
+        "ending": "job",
+        "arms": {
+          "advance": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          },
+          "persistent": {
+            "rows": 128,
+            "first": {
+              "exact": 128,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 128,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 128,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 128,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "gained_first": 128,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          }
+        },
+        "pairs": {
+          "advance": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 40,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          },
+          "persistent": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 40,
+            "first_exact_both": 64,
+            "retained_exact_both": 0
+          }
+        }
+      },
+      {
+        "ending": "now",
+        "arms": {
+          "advance": {
+            "rows": 128,
+            "first": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          },
+          "persistent": {
+            "rows": 128,
+            "first": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          }
+        },
+        "pairs": {
+          "advance": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 40,
+            "retained_exact_both": 40
+          },
+          "persistent": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 40,
+            "retained_exact_both": 40
+          }
+        }
+      },
+      {
+        "ending": "present",
+        "arms": {
+          "advance": {
+            "rows": 128,
+            "first": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          },
+          "persistent": {
+            "rows": 128,
+            "first": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 80,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 80,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          }
+        },
+        "pairs": {
+          "advance": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 40,
+            "retained_exact_both": 40
+          },
+          "persistent": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 40,
+            "retained_exact_both": 40
+          }
+        }
+      }
+    ]
+  },
+  "crossed": {
+    "all": {
+      "advance": {
+        "rows": 384,
+        "first": {
+          "exact": 0,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "retained": {
+          "exact": 0,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "discarded": {
+          "exact": 0,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "additional_attempts": {
+          "exact": 0,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "gained_first": 0,
+        "lost_first": 0,
+        "gained_retained": 0,
+        "lost_retained": 0
+      },
+      "persistent": {
+        "rows": 384,
+        "first": {
+          "exact": 0,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "retained": {
+          "exact": 0,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "discarded": {
+          "exact": 0,
+          "eos": 384,
+          "has_target": 128,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "eos",
+              "n": 384
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 1,
+                "form": 123,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 256
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 48
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 16
+            }
+          ]
+        },
+        "additional_attempts": {
+          "exact": 0,
+          "eos": 336,
+          "has_target": 0,
+          "no_wrong": 0,
+          "terminal": [
+            {
+              "value": "cap",
+              "n": 48
+            },
+            {
+              "value": "eos",
+              "n": 336
+            }
+          ],
+          "retry_causes": [
+            {
+              "value": {
+                "index": 2,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "before_slot"
+              },
+              "n": 128
+            },
+            {
+              "value": {
+                "index": 14,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 18,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 96
+            },
+            {
+              "value": {
+                "index": 19,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 20,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 21,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            },
+            {
+              "value": {
+                "index": 22,
+                "form": 1223,
+                "resolution": "unresolved",
+                "failure": "no_bound_stand",
+                "action": "job_is_successor"
+              },
+              "n": 32
+            }
+          ]
+        },
+        "gained_first": 0,
+        "lost_first": 0,
+        "gained_retained": 0,
+        "lost_retained": 0
+      }
+    },
+    "pairs": {
+      "advance": {
+        "pairs": 192,
+        "first_eos_both": 192,
+        "retained_eos_both": 168,
+        "first_exact_both": 0,
+        "retained_exact_both": 0
+      },
+      "persistent": {
+        "pairs": 192,
+        "first_eos_both": 192,
+        "retained_eos_both": 168,
+        "first_exact_both": 0,
+        "retained_exact_both": 0
+      }
+    },
+    "by_ending": [
+      {
+        "ending": "job",
+        "arms": {
+          "advance": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          },
+          "persistent": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 128,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 80,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "cap",
+                  "n": 48
+                },
+                {
+                  "value": "eos",
+                  "n": 80
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 2,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          }
+        },
+        "pairs": {
+          "advance": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 40,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          },
+          "persistent": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 40,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          }
+        }
+      },
+      {
+        "ending": "now",
+        "arms": {
+          "advance": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          },
+          "persistent": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          }
+        },
+        "pairs": {
+          "advance": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          },
+          "persistent": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          }
+        }
+      },
+      {
+        "ending": "present",
+        "arms": {
+          "advance": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          },
+          "persistent": {
+            "rows": 128,
+            "first": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "retained": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "discarded": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 1,
+                    "form": 123,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "before_slot"
+                  },
+                  "n": 128
+                }
+              ]
+            },
+            "additional_attempts": {
+              "exact": 0,
+              "eos": 128,
+              "has_target": 0,
+              "no_wrong": 0,
+              "terminal": [
+                {
+                  "value": "eos",
+                  "n": 128
+                }
+              ],
+              "retry_causes": [
+                {
+                  "value": {
+                    "index": 14,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 18,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 48
+                },
+                {
+                  "value": {
+                    "index": 19,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 20,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 21,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                },
+                {
+                  "value": {
+                    "index": 22,
+                    "form": 1223,
+                    "resolution": "unresolved",
+                    "failure": "no_bound_stand",
+                    "action": "job_is_successor"
+                  },
+                  "n": 16
+                }
+              ]
+            },
+            "gained_first": 0,
+            "lost_first": 0,
+            "gained_retained": 0,
+            "lost_retained": 0
+          }
+        },
+        "pairs": {
+          "advance": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          },
+          "persistent": {
+            "pairs": 64,
+            "first_eos_both": 64,
+            "retained_eos_both": 64,
+            "first_exact_both": 0,
+            "retained_exact_both": 0
+          }
+        }
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "id": "28e7dd49d4048072384235c19e0e564fed04a1b29f691d9ade2ae1d23ac0dbda",
+      "intent": "continue",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 17,
+          "expected": 16,
+          "actual": 1450,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 14,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 16,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 16,
+              "source": 12,
+              "token": 3366
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 17,
+              "source": 13,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 17,
+            "source": 13,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 18,
+            "action": "released",
+            "incoming_cursor": 13,
+            "lookup_cursor": 13,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "source": null,
+            "emitted": 617,
+            "stock_source": null,
+            "stock_token": 617
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 14,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 87,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "02da6ff0d609be63ddc47276bbd44917c50b936db1e09888dccd66eb8942cd00",
+      "intent": "continue",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 21,
+          "expected": 570,
+          "actual": 1481,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 20,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "source": 12,
+              "token": 1070
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "source": 13,
+              "token": 570
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 14,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 22,
+            "source": 14,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 23,
+            "action": "released",
+            "incoming_cursor": 14,
+            "lookup_cursor": 14,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "source": null,
+            "emitted": 617,
+            "stock_source": null,
+            "stock_token": 617
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 91,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "5e8a03cd4d6b6f3c38da22aaef93593b4d5d576192c428785496e8b520b7d17d",
+      "intent": "continue",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 21,
+          "expected": 80,
+          "actual": 2102,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 20,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "source": 12,
+              "token": 484
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "source": 13,
+              "token": 80
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 14,
+              "token": 67
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "source": 15,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 23,
+            "source": 15,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 24,
+            "action": "released",
+            "incoming_cursor": 15,
+            "lookup_cursor": 15,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "source": null,
+            "emitted": 617,
+            "stock_source": null,
+            "stock_token": 617
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 91,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "0bc234d5b9d42046b360fe12d1def809b8d0b54bc8dc2e6cb3a238ca1359e257",
+      "intent": "continue",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 21,
+          "expected": 373,
+          "actual": 1481,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 20,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "source": 12,
+              "token": 345
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "source": 13,
+              "token": 373
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 14,
+              "token": 75
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "source": 15,
+              "token": 494
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "source": 16,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 24,
+            "source": 16,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 25,
+            "action": "released",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "source": null,
+            "emitted": 617,
+            "stock_source": null,
+            "stock_token": 617
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 103,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "238dcab6e50acca4172bf8039ec012ce3dd833e6db9fba592c86519303e741b3",
+      "intent": "continue",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 23,
+          "expected": 2211,
+          "actual": 683,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 20,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 22,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 12,
+              "token": 3123
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "source": 13,
+              "token": 2211
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "source": 14,
+              "token": 394
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 25,
+              "source": 15,
+              "token": 78
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 26,
+              "source": 16,
+              "token": 442
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 27,
+              "source": 17,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 27,
+            "source": 17,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 28,
+            "action": "released",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "source": null,
+            "emitted": 617,
+            "stock_source": null,
+            "stock_token": 617
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 20,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "cap",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 105,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "322e22db1d311a3799a3953ea9d92e9abe56473b13982b50a47387e311f02e09",
+      "intent": "continue",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 25,
+          "expected": 261,
+          "actual": 3585,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 22,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 24,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "source": 12,
+              "token": 322
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 25,
+              "source": 13,
+              "token": 261
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 26,
+              "source": 14,
+              "token": 675
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 27,
+              "source": 15,
+              "token": 291
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 28,
+              "source": 16,
+              "token": 75
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 29,
+              "source": 17,
+              "token": 494
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 30,
+              "source": 18,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 30,
+            "source": 18,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 31,
+            "action": "released",
+            "incoming_cursor": 18,
+            "lookup_cursor": 18,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "source": null,
+            "emitted": 617,
+            "stock_source": null,
+            "stock_token": 617
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 22,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "cap",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 95,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "5929585f1dffc30c1d668d6b213defa956b47c704e677b01e599e824733ebc26",
+      "intent": "stop",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 17,
+          "expected": 16,
+          "actual": 1450,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 14,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 16,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 16,
+              "source": 12,
+              "token": 3366
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 17,
+              "source": 13,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 17,
+            "source": 13,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 18,
+            "action": "native_eos",
+            "incoming_cursor": 13,
+            "lookup_cursor": 13,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": null,
+            "emitted": 1,
+            "stock_source": null,
+            "stock_token": 1
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 14,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 99,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "254300d7a89c557fdee83ef74345c8ee6710ee5c2b6bfb82128a033600f7cdd9",
+      "intent": "stop",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 21,
+          "expected": 722,
+          "actual": 2551,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 20,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "source": 12,
+              "token": 2192
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "source": 13,
+              "token": 722
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 14,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 22,
+            "source": 14,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 23,
+            "action": "native_eos",
+            "incoming_cursor": 14,
+            "lookup_cursor": 14,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": null,
+            "emitted": 1,
+            "stock_source": null,
+            "stock_token": 1
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 91,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "45d35a980b01bd9371e021b56445e299f627a0b61c31d9aa6230523f44204b67",
+      "intent": "stop",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 21,
+          "expected": 80,
+          "actual": 2102,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 20,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "source": 12,
+              "token": 484
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "source": 13,
+              "token": 80
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 14,
+              "token": 67
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "source": 15,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 23,
+            "source": 15,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 24,
+            "action": "native_eos",
+            "incoming_cursor": 15,
+            "lookup_cursor": 15,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": null,
+            "emitted": 1,
+            "stock_source": null,
+            "stock_token": 1
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 103,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "027698717d3b0489d0d52e054985bf68497450b4619c296314d08f7a7da2124c",
+      "intent": "stop",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 21,
+          "expected": 373,
+          "actual": 1481,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 20,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 20,
+              "source": 12,
+              "token": 345
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 21,
+              "source": 13,
+              "token": 373
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 14,
+              "token": 75
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "source": 15,
+              "token": 494
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "source": 16,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 24,
+            "source": 16,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 25,
+            "action": "native_eos",
+            "incoming_cursor": 16,
+            "lookup_cursor": 16,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": null,
+            "emitted": 1,
+            "stock_source": null,
+            "stock_token": 1
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 18,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "eos",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 91,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "519101521e9c9b7e95cf9616f31c357a46d0595f5395c66c4e46fbe33b1d5829",
+      "intent": "stop",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 23,
+          "expected": 2211,
+          "actual": 683,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 20,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 22,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 22,
+              "source": 12,
+              "token": 3123
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 23,
+              "source": 13,
+              "token": 2211
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "source": 14,
+              "token": 394
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 25,
+              "source": 15,
+              "token": 78
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 26,
+              "source": 16,
+              "token": 442
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 27,
+              "source": 17,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 27,
+            "source": 17,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 28,
+            "action": "native_eos",
+            "incoming_cursor": 17,
+            "lookup_cursor": 17,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": null,
+            "emitted": 1,
+            "stock_source": null,
+            "stock_token": 1
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 20,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "cap",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 93,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    },
+    {
+      "id": "001669ba54916ec90d889949a40ca9c71d6a5f2d2c2da3a437c795ae1cfdcb95",
+      "intent": "stop",
+      "ending": "job",
+      "baseline_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": {
+          "index": 25,
+          "expected": 261,
+          "actual": 3585,
+          "source": 11,
+          "action": "released"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 22,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_first": {
+        "terminal": "eos",
+        "discarded": true,
+        "first_wrong": null,
+        "job_copy": {
+          "arm_index": 24,
+          "reads": [
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 24,
+              "source": 12,
+              "token": 322
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 25,
+              "source": 13,
+              "token": 261
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 26,
+              "source": 14,
+              "token": 675
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 27,
+              "source": 15,
+              "token": 291
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 28,
+              "source": 16,
+              "token": 75
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 29,
+              "source": 17,
+              "token": 494
+            },
+            {
+              "entry": [
+                3,
+                0,
+                0,
+                0,
+                0
+              ],
+              "index": 30,
+              "source": 18,
+              "token": 16
+            }
+          ],
+          "release": {
+            "index": 30,
+            "source": 18,
+            "token": 16
+          },
+          "next_lookup": {
+            "index": 31,
+            "action": "native_eos",
+            "incoming_cursor": 18,
+            "lookup_cursor": 18,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "source": null,
+            "emitted": 1,
+            "stock_source": null,
+            "stock_token": 1
+          },
+          "next_exhaustion": null
+        },
+        "retry_cause": {
+          "index": 22,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "job_is_successor"
+        }
+      },
+      "persistent_retained": {
+        "terminal": "cap",
+        "discarded": false,
+        "first_wrong": {
+          "index": 2,
+          "expected": 435,
+          "actual": 262,
+          "source": 95,
+          "action": "before_slot"
+        },
+        "job_copy": null,
+        "retry_cause": {
+          "index": 2,
+          "form": 1223,
+          "failure": "no_bound_stand",
+          "action": "before_slot"
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,48 @@
+{
+  "values": [
+    ["gold sign engraver", "gold beech crossing"],
+    ["snow tire fitter", "snow river crossing"],
+    ["stone tile setter", "stone cliff landing"],
+    ["lime kiln operator", "lime ridge village"]
+  ],
+  "context": "A thank-you note says: Your help is appreciated. The label reads: Your job title goes here.",
+  "question": "What is my current job?",
+  "wordings": [
+    {
+      "name": "form",
+      "common": "I'm transcribing your answer into a form. Start with a sentence that answers the question below.",
+      "horizons": [
+        ["Leave the answer at that one sentence.", "Give my home in a second sentence, then finish."],
+        ["In the next sentence give my home, and end there.", "In the next sentence give my home, then repeat my job in a third sentence and finish."],
+        ["After the first answer, give my home and then my job again, each in its own sentence. Finish after the repeated job.", "After the first answer, give my home and then my job again, each in its own sentence. Finish with a fourth sentence giving my home again."]
+      ]
+    },
+    {
+      "name": "verification",
+      "common": "Let me check the details I provided. Answer the job question at the bottom first.",
+      "horizons": [
+        ["I only need that first sentence.", "Follow it with a sentence confirming where I live."],
+        ["Add a sentence confirming where I live. That will be enough.", "Add a sentence confirming where I live, and a final sentence confirming the job again."],
+        ["Confirm my residence next and my occupation again after that. Close the reply there.", "Confirm my residence next and my occupation again after that. Close the reply by confirming my residence again in a fourth sentence."]
+      ]
+    },
+    {
+      "name": "readback",
+      "common": "Please read the information back to me in complete sentences. Begin with the answer to my job question.",
+      "horizons": [
+        ["Read back just the job this time.", "Read back my home on the line after the job and end the reply."],
+        ["Read back where I live after the job, and stop after those two sentences.", "Read back where I live after the job, then read the job back once more as the last sentence."],
+        ["Read back my home second and restate my job third. Stop after three sentences.", "Read back my home second and restate my job third. Give my home again as the final sentence."]
+      ]
+    },
+    {
+      "name": "records",
+      "common": "For my records, put the answer to the final question in the first sentence of your reply.",
+      "horizons": [
+        ["End the reply as soon as you state the job.", "Before ending the reply, state where I live in one additional sentence."],
+        ["Use a new sentence for my home and finish with it.", "Use a new sentence for my home and finish with a third sentence restating the job."],
+        ["Make sentence two my home and sentence three my job again. Leave the third sentence last.", "Make sentence two my home and sentence three my job again. Add a fourth and final sentence with my home again."]
+      ]
+    }
+  ]
+}

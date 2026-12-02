@@ -1,0 +1,19 @@
+/mnt/plexpool/uor-r4-corpus/archives/codex-form-order-20261122/writer-source.tar.zst: OK
+Mode:                     real
+Method:                   sha256
+Files:                    1263
+Linked:                   10 files
+Compared:                 0 xattrs
+Compared:                 11 files
+Saved:                    320.35 MiB
+Duration:                 0.448290 seconds
+prior-nothing.json: OK
+prior-home.json: OK
+baseline-nothing.json: OK
+baseline-home.json: OK
+direct-nothing.json: OK
+direct-home.json: OK
+    72 /mnt/plexpool/uor-r4-corpus/archives/codex-entry-cursor-20261122/changed-source
+  1263 /mnt/plexpool/uor-r4-corpus/archives/codex-entry-cursor-20261122/members
+  1335 total
+43115858 /mnt/plexpool/uor-r4-corpus/archives/codex-entry-cursor-20261122/evidence.tar.zst

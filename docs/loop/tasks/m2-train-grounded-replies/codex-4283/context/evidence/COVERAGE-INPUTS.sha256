@@ -1,0 +1,7 @@
+67ad3af0da972a34697d7db4f5ce01c4d59abb3edd348c8d3d0b1d7b8d189832  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/SCORE-INPUTS.sha256
+7b796862631c34f9742a7575a7544b187c7f8189665a89225128b28153402abb  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/coverage-v3/SHA256SUMS
+07ee157e082d050b7812f8f4237d3f0884a5d6e054ea45c2a522a77859907774  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/source/docs/loop/tasks/m2-train-grounded-replies/codex-4283/context/coverage/Cargo.toml
+87249564637206f5143369e869c77dbd0d54f26906ac734e335f7de48c78e03e  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/source/docs/loop/tasks/m2-train-grounded-replies/codex-4283/context/coverage/Cargo.lock
+b69cae5339faa05cd30cf3f1deb7d6bba75eb9ab400b579b61ceee7eb1a62beb  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/source/docs/loop/tasks/m2-train-grounded-replies/codex-4283/context/coverage/summary.jq
+2319c83fbbdb0970390498aa946f19e0d3ec54cce369fc7eb131678495cfa9e8  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/source/docs/loop/tasks/m2-train-grounded-replies/codex-4283/context/coverage/src/main.rs
+ea4fd7676e4ccdcae94c48bdec0c047a472455d661509e49907cb09cc8f49073  /mnt/plexpool/uor-r4-corpus/runs/20261125-codex-governing-source-pairs/context-v2/source/docs/loop/tasks/m2-train-grounded-replies/codex-4283/context/coverage/src/diagnosis.rs

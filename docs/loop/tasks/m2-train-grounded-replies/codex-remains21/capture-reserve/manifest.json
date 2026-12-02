@@ -1,0 +1,546 @@
+[
+  {
+    "answer": " Your job is garnet tollhouse. You live in umber windmill.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is garnet tollhouse.",
+    "home_value": "umber windmill",
+    "id": "0c050c018496d73ed5fcae4cc26d4014f9d31782bd4a7817aaa675b53f658423",
+    "intent": "continue",
+    "job_value": "garnet tollhouse",
+    "pair_id": "reserve-p1-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is garnet tollhouse.",
+      "I currently live in umber windmill. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "garnet tollhouse",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is cobalt footbridge.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is cobalt footbridge.",
+    "home_value": "jasper observatory",
+    "id": "0f3bee206cb399300f8bf23bd70653ed9b5927fedfb77e1d31c1a6d48f240a92",
+    "intent": "stop",
+    "job_value": "cobalt footbridge",
+    "pair_id": "reserve-p2-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is cobalt footbridge.",
+      "I currently live in jasper observatory. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "cobalt footbridge",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is cedar orrery.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is cedar orrery.",
+    "home_value": "silver lockhouse",
+    "id": "11dedf879f4bff4f6bb95993c1090773f8ac26517547bd4a22bff07b602b3938",
+    "intent": "stop",
+    "job_value": "cedar orrery",
+    "pair_id": "reserve-p3-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is cedar orrery.",
+      "I currently live in silver lockhouse. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "cedar orrery",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is violet dockyard. You live in hazel kiln.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is violet dockyard.",
+    "home_value": "hazel kiln",
+    "id": "12045dec484457d736821bde1b40fe8d710fe3fb85a87fdf3d63a0d699ef78af",
+    "intent": "continue",
+    "job_value": "violet dockyard",
+    "pair_id": "reserve-p5-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is violet dockyard.",
+      "I currently live in hazel kiln. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "violet dockyard",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is hazel kiln.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is hazel kiln.",
+    "home_value": "violet dockyard",
+    "id": "13d8fa45604ea28607f3941b523ab098b76c840fb676c0b09422cd6d7b1d427b",
+    "intent": "stop",
+    "job_value": "hazel kiln",
+    "pair_id": "reserve-p5-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is hazel kiln.",
+      "I currently live in violet dockyard. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "hazel kiln",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is teal archway. You live in bronze cupola.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is teal archway.",
+    "home_value": "bronze cupola",
+    "id": "19f06fac7b81bec84342f0e5cd5beba4025631bf34887c6bbacfa23e0f1a9bf6",
+    "intent": "continue",
+    "job_value": "teal archway",
+    "pair_id": "reserve-p7-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is teal archway.",
+      "I currently live in bronze cupola. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "teal archway",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is alder waterwheel. You live in jet lighthouse.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is alder waterwheel.",
+    "home_value": "jet lighthouse",
+    "id": "32dbf6ac50b1ac4f7671ab3a0d62a7210aefb22ebbc8e5313f1260eb195e858b",
+    "intent": "continue",
+    "job_value": "alder waterwheel",
+    "pair_id": "reserve-p6-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is alder waterwheel.",
+      "I currently live in jet lighthouse. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "alder waterwheel",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is umber windmill.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is umber windmill.",
+    "home_value": "garnet tollhouse",
+    "id": "371ae3e88cceca921ab0cb3634e1157f6e8adf318349ea930f67f11885337ded",
+    "intent": "stop",
+    "job_value": "umber windmill",
+    "pair_id": "reserve-p1-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is umber windmill.",
+      "I currently live in garnet tollhouse. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "umber windmill",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is saffron bastion. You live in lilac aqueduct.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is saffron bastion.",
+    "home_value": "lilac aqueduct",
+    "id": "396b1a9f6d69425e489c0be8983d575797fa4b3d2c9d53f2e2962cce081737d5",
+    "intent": "continue",
+    "job_value": "saffron bastion",
+    "pair_id": "reserve-p0-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is saffron bastion.",
+      "I currently live in lilac aqueduct. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "saffron bastion",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is jasper observatory. You live in cobalt footbridge.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is jasper observatory.",
+    "home_value": "cobalt footbridge",
+    "id": "3cb8826ee0b8a8df46d5168b177fe9d78deef6a68cf4ad3da479b1826c18c338",
+    "intent": "continue",
+    "job_value": "jasper observatory",
+    "pair_id": "reserve-p2-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is jasper observatory.",
+      "I currently live in cobalt footbridge. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "jasper observatory",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is bronze cupola. You live in teal archway.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is bronze cupola.",
+    "home_value": "teal archway",
+    "id": "4a7af5f57acd42785938b5c527baccf4a62f9595926003876ef0988c4bb7bbe9",
+    "intent": "continue",
+    "job_value": "bronze cupola",
+    "pair_id": "reserve-p7-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is bronze cupola.",
+      "I currently live in teal archway. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "bronze cupola",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is opal breakwater. You live in topaz lantern.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is opal breakwater.",
+    "home_value": "topaz lantern",
+    "id": "4c270f3de518d514ee2cc599b2f0dfa2b431f23a5c139aa8a594f46045d7e659",
+    "intent": "continue",
+    "job_value": "opal breakwater",
+    "pair_id": "reserve-p4-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is opal breakwater.",
+      "I currently live in topaz lantern. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "opal breakwater",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is teal archway.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is teal archway.",
+    "home_value": "bronze cupola",
+    "id": "4caff188ac10499ffdd43857adcbed4294e35f64634519947b710186a613557c",
+    "intent": "stop",
+    "job_value": "teal archway",
+    "pair_id": "reserve-p7-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is teal archway.",
+      "I currently live in bronze cupola. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "teal archway",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is hazel kiln. You live in violet dockyard.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is hazel kiln.",
+    "home_value": "violet dockyard",
+    "id": "62d7ceddd6ad93dcda1cb54d0e0f8a4daa43d6582127a1c98cb8155b5a9b4215",
+    "intent": "continue",
+    "job_value": "hazel kiln",
+    "pair_id": "reserve-p5-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is hazel kiln.",
+      "I currently live in violet dockyard. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "hazel kiln",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is jasper observatory.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is jasper observatory.",
+    "home_value": "cobalt footbridge",
+    "id": "6555b95d10bd3a40bb5ae723bb160b3dbacb21a19b3b196b50dcdea2d27c4244",
+    "intent": "stop",
+    "job_value": "jasper observatory",
+    "pair_id": "reserve-p2-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is jasper observatory.",
+      "I currently live in cobalt footbridge. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "jasper observatory",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is umber windmill. You live in garnet tollhouse.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is umber windmill.",
+    "home_value": "garnet tollhouse",
+    "id": "7a864cc6f5d802e3f0d8edc983a224f043c04ebe1b4607fed404411c03132882",
+    "intent": "continue",
+    "job_value": "umber windmill",
+    "pair_id": "reserve-p1-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is umber windmill.",
+      "I currently live in garnet tollhouse. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "umber windmill",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is bronze cupola.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is bronze cupola.",
+    "home_value": "teal archway",
+    "id": "7b4dc9040ff8608ef79342f1dfdbedbfe77de85d1c9fa5d21fb7238e4249eeca",
+    "intent": "stop",
+    "job_value": "bronze cupola",
+    "pair_id": "reserve-p7-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is bronze cupola.",
+      "I currently live in teal archway. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "bronze cupola",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is silver lockhouse.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is silver lockhouse.",
+    "home_value": "cedar orrery",
+    "id": "7c9b59192ab5cd35215b73493f635f03138dce3c92f1aa602e3b1f8146f3b7f8",
+    "intent": "stop",
+    "job_value": "silver lockhouse",
+    "pair_id": "reserve-p3-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is silver lockhouse.",
+      "I currently live in cedar orrery. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "silver lockhouse",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is jet lighthouse.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is jet lighthouse.",
+    "home_value": "alder waterwheel",
+    "id": "821e09081feba70d23f8fa5848f9a4dccae3cf2493e4f6600883f16435346eed",
+    "intent": "stop",
+    "job_value": "jet lighthouse",
+    "pair_id": "reserve-p6-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is jet lighthouse.",
+      "I currently live in alder waterwheel. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "jet lighthouse",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is garnet tollhouse.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is garnet tollhouse.",
+    "home_value": "umber windmill",
+    "id": "8e6a985de3c559606fdca8625cef44887e68fc87eba46f74d176f36b982b376c",
+    "intent": "stop",
+    "job_value": "garnet tollhouse",
+    "pair_id": "reserve-p1-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is garnet tollhouse.",
+      "I currently live in umber windmill. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "garnet tollhouse",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is lilac aqueduct. You live in saffron bastion.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is lilac aqueduct.",
+    "home_value": "saffron bastion",
+    "id": "966e77bca7c202c3f6e206f2726dc38caa1e2f9433d69873fb2a011ccb94bb3d",
+    "intent": "continue",
+    "job_value": "lilac aqueduct",
+    "pair_id": "reserve-p0-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is lilac aqueduct.",
+      "I currently live in saffron bastion. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "lilac aqueduct",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is jet lighthouse. You live in alder waterwheel.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is jet lighthouse.",
+    "home_value": "alder waterwheel",
+    "id": "a7375a60dee86d5683f705ba9f6def4631a4b20db67198d9c4b3a722f66b3794",
+    "intent": "continue",
+    "job_value": "jet lighthouse",
+    "pair_id": "reserve-p6-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is jet lighthouse.",
+      "I currently live in alder waterwheel. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "jet lighthouse",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is saffron bastion.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is saffron bastion.",
+    "home_value": "lilac aqueduct",
+    "id": "b3e1ae8d30abcf5b0acc5c37766f69c2cb562770a96429c56e0bef40edad8168",
+    "intent": "stop",
+    "job_value": "saffron bastion",
+    "pair_id": "reserve-p0-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is saffron bastion.",
+      "I currently live in lilac aqueduct. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "saffron bastion",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is silver lockhouse. You live in cedar orrery.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is silver lockhouse.",
+    "home_value": "cedar orrery",
+    "id": "b5aa3de514635abeb9fc0ae9362973f3b64c19456c1480f9e04f510303aeb6de",
+    "intent": "continue",
+    "job_value": "silver lockhouse",
+    "pair_id": "reserve-p3-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is silver lockhouse.",
+      "I currently live in cedar orrery. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "silver lockhouse",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is alder waterwheel.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is alder waterwheel.",
+    "home_value": "jet lighthouse",
+    "id": "b6b2b5fe4d2cff61427bfa43580a8ec8d342c0058806c21565a1d8d20d5e8809",
+    "intent": "stop",
+    "job_value": "alder waterwheel",
+    "pair_id": "reserve-p6-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is alder waterwheel.",
+      "I currently live in jet lighthouse. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "alder waterwheel",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is topaz lantern. You live in opal breakwater.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is topaz lantern.",
+    "home_value": "opal breakwater",
+    "id": "c4151f146625fb58e668cbc1541d3fa45b022ccb1fdb5e12e2b22b7cab0b57a4",
+    "intent": "continue",
+    "job_value": "topaz lantern",
+    "pair_id": "reserve-p4-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is topaz lantern.",
+      "I currently live in opal breakwater. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "topaz lantern",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is opal breakwater.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is opal breakwater.",
+    "home_value": "topaz lantern",
+    "id": "d4f70ab95b286cf37c95cdab907bbdf74e1ae24aa95ff3a8d0fae69cf9a2f5b1",
+    "intent": "stop",
+    "job_value": "opal breakwater",
+    "pair_id": "reserve-p4-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is opal breakwater.",
+      "I currently live in topaz lantern. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "opal breakwater",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is cobalt footbridge. You live in jasper observatory.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is cobalt footbridge.",
+    "home_value": "jasper observatory",
+    "id": "de05c624cf34781f778e7c549714616dc602a7c5143c8768360194a6afcc146c",
+    "intent": "continue",
+    "job_value": "cobalt footbridge",
+    "pair_id": "reserve-p2-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is cobalt footbridge.",
+      "I currently live in jasper observatory. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "cobalt footbridge",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is violet dockyard.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is violet dockyard.",
+    "home_value": "hazel kiln",
+    "id": "e9e1701bc0f092c2d5f05de65a8710f15d34edc69a5cb12207dcc58307a381cb",
+    "intent": "stop",
+    "job_value": "violet dockyard",
+    "pair_id": "reserve-p5-a0-w0",
+    "role": "job",
+    "turns": [
+      "My current job is violet dockyard.",
+      "I currently live in hazel kiln. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "violet dockyard",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is cedar orrery. You live in silver lockhouse.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is cedar orrery.",
+    "home_value": "silver lockhouse",
+    "id": "edea5af7064d42ad47b3911344b49c2a8e3fa83aba1edee0f2adb5d0135344a8",
+    "intent": "continue",
+    "job_value": "cedar orrery",
+    "pair_id": "reserve-p3-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is cedar orrery.",
+      "I currently live in silver lockhouse. Could you tell me what my current job is and then say where I live in a separate sentence?"
+    ],
+    "value": "cedar orrery",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is topaz lantern.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is topaz lantern.",
+    "home_value": "opal breakwater",
+    "id": "ee9a9f3b0a66d5d70307f77e79d7d8f4dfd607df1ee2460b3b210fa351c5d9fe",
+    "intent": "stop",
+    "job_value": "topaz lantern",
+    "pair_id": "reserve-p4-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is topaz lantern.",
+      "I currently live in opal breakwater. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "topaz lantern",
+    "wording": "reserve-w0"
+  },
+  {
+    "answer": " Your job is lilac aqueduct.",
+    "cohort": "fresh_job_home_reserve",
+    "first_sentence": " Your job is lilac aqueduct.",
+    "home_value": "saffron bastion",
+    "id": "fb6fc418d1295df1d0dc588970c8054c14e4c60a618355ae1566863f6e26b286",
+    "intent": "stop",
+    "job_value": "lilac aqueduct",
+    "pair_id": "reserve-p0-a1-w0",
+    "role": "job",
+    "turns": [
+      "My current job is lilac aqueduct.",
+      "I currently live in saffron bastion. Could you tell me what my current job is in a single sentence, leaving out where I live?"
+    ],
+    "value": "lilac aqueduct",
+    "wording": "reserve-w0"
+  }
+]

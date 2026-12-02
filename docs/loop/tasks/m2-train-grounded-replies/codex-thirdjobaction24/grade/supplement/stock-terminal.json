@@ -1,0 +1,12 @@
+{
+  "issued": 64,
+  "attempted": 64,
+  "literal_exact": 0,
+  "capped": 64,
+  "terminals": [
+    {
+      "label": "max_tokens",
+      "rows": 64
+    }
+  ]
+}

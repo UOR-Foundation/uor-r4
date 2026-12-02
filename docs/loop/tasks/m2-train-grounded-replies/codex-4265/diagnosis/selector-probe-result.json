@@ -1,0 +1,82 @@
+{
+  "altered_completed_rejected": true,
+  "altered_recent_rejected": true,
+  "announcement_job_3": {
+    "action": {
+      "a": 0,
+      "b": 0,
+      "kind": 3
+    },
+    "match_distance": 0,
+    "period": null,
+    "source": null,
+    "token_id": 1,
+    "votes": 16
+  },
+  "artifact_sha256": "0cb1cfa3560f20b5b02a4421dbc125bb15701897ed1cacaa9c1e1549e4743cd1",
+  "bulletin_job_4": {
+    "action": {
+      "a": 617,
+      "b": 0,
+      "kind": 1
+    },
+    "match_distance": 0,
+    "period": null,
+    "source": null,
+    "token_id": 617,
+    "votes": 16
+  },
+  "capture_next_offset": 30,
+  "capture_release": {
+    "action": {
+      "a": 0,
+      "b": 0,
+      "kind": 4
+    },
+    "period": 43,
+    "source": 43,
+    "token": 16
+  },
+  "capture_release_offset": 29,
+  "case_id": "08895e65669aa8489d2c695e3392984f8975fa95038a8784130a71413c961ad1",
+  "fixed_incoming_state": {
+    "completed": 3,
+    "cursor": 4294967295,
+    "period": 4294967295,
+    "previous": null,
+    "recent": [
+      4294967295,
+      4294967295
+    ]
+  },
+  "home_declaration_resolution_only": {
+    "action": {
+      "a": 2097,
+      "b": 315,
+      "kind": 2
+    },
+    "period": 58,
+    "source": 52,
+    "token": 2537
+  },
+  "observed_key": {
+    "action": {
+      "a": 0,
+      "b": 0,
+      "kind": 3
+    },
+    "match_distance": 220,
+    "period": null,
+    "source": null,
+    "token_id": 1,
+    "votes": 16
+  },
+  "observed_to_train_l1": [
+    220,
+    224
+  ],
+  "prompt_words": 145,
+  "reader_sha256": "42c90037ff653de5857cae6747933a1ab98e3417bfcae39d89a8559a2f75a632",
+  "user_end": 139,
+  "user_start": 30
+}

@@ -1,0 +1,4 @@
+{"case":"reversed-roles","id":"0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5","original":"accepted","hardened":"rejected","reason":"checker disagrees with actual row, bounded source copy or emitted EOS"}
+{"case":"erased-site","id":"0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5","original":"accepted","hardened":"rejected","reason":"missing check or expected swap at independently reached terminal row"}
+{"case":"wrong-object","id":"0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5","original":"accepted","hardened":"rejected","reason":"checker disagrees with actual row, bounded source copy or emitted EOS"}
+{"case":"shifted-byte","id":"0a653ac9b906bf26e5d83d65d1f2f940c2130d2991e8f007c56b246031964cb5","original":"accepted","hardened":"rejected","reason":"checker disagrees with actual row, bounded source copy or emitted EOS"}

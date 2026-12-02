@@ -1,0 +1,318 @@
+{
+  "omit_to_eos": {
+    "id": "8087ace75f1bb2f5bdddf9c0687ee33e14f5f3cc200ef57aeb126578f6fcd1c8",
+    "clause": "If the initial section is no shorter than one sentence, do not repeat the work sentence.",
+    "right": {
+      "id": "8087ace75f1bb2f5bdddf9c0687ee33e14f5f3cc200ef57aeb126578f6fcd1c8",
+      "referent": {
+        "start": 78,
+        "end": 84
+      },
+      "relation": {
+        "start": 85,
+        "end": 90
+      }
+    },
+    "foil": {
+      "id": "8087ace75f1bb2f5bdddf9c0687ee33e14f5f3cc200ef57aeb126578f6fcd1c8",
+      "referent": {
+        "start": 109,
+        "end": 115
+      },
+      "relation": {
+        "start": 117,
+        "end": 122
+      }
+    },
+    "arms": {
+      "baseline": {
+        "gate": 18,
+        "command": false,
+        "owned": false,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": null
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 2997,
+          "source": null
+        },
+        "first_wrong": [
+          18,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "owner": {
+        "gate": 18,
+        "command": true,
+        "owned": true,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": "native"
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 2997,
+          "source": null
+        },
+        "first_wrong": [
+          18,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "supply": {
+        "gate": 18,
+        "command": false,
+        "owned": false,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": null
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 2997,
+          "source": null
+        },
+        "first_wrong": [
+          18,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "both": {
+        "gate": 18,
+        "command": true,
+        "owned": true,
+        "source": {
+          "opening": "supplied",
+          "relation": "supplied",
+          "target": "native"
+        },
+        "applied": true,
+        "consumed": false,
+        "after": {
+          "emitted": 1,
+          "source": null
+        },
+        "first_wrong": null,
+        "exact": true
+      },
+      "wrong": {
+        "gate": 18,
+        "command": false,
+        "owned": false,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": null
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 2997,
+          "source": null
+        },
+        "first_wrong": [
+          18,
+          1,
+          2997
+        ],
+        "exact": false
+      },
+      "owner_wrong": {
+        "gate": 18,
+        "command": true,
+        "owned": true,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": "native"
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 2997,
+          "source": null
+        },
+        "first_wrong": [
+          18,
+          1,
+          2997
+        ],
+        "exact": false
+      }
+    }
+  },
+  "later": {
+    "id": "092f11b9aa5b5c13bee9714048f93d3ad2bf99b2045ace5ee4d4588613a9b3b2",
+    "clause": "When no fewer than one sentence fills the introduction, repeat the work sentence.",
+    "right": {
+      "id": "092f11b9aa5b5c13bee9714048f93d3ad2bf99b2045ace5ee4d4588613a9b3b2",
+      "referent": {
+        "start": 119,
+        "end": 125
+      },
+      "relation": {
+        "start": 108,
+        "end": 112
+      }
+    },
+    "foil": {
+      "id": "092f11b9aa5b5c13bee9714048f93d3ad2bf99b2045ace5ee4d4588613a9b3b2",
+      "referent": {
+        "start": 87,
+        "end": 93
+      },
+      "relation": {
+        "start": 95,
+        "end": 99
+      }
+    },
+    "arms": {
+      "baseline": {
+        "gate": 16,
+        "command": false,
+        "owned": false,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": null
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 617,
+          "source": null
+        },
+        "first_wrong": [
+          16,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "owner": {
+        "gate": 16,
+        "command": true,
+        "owned": true,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": "native"
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 617,
+          "source": null
+        },
+        "first_wrong": [
+          16,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "supply": {
+        "gate": 16,
+        "command": false,
+        "owned": false,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": null
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 617,
+          "source": null
+        },
+        "first_wrong": [
+          16,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "both": {
+        "gate": 16,
+        "command": true,
+        "owned": true,
+        "source": {
+          "opening": "supplied",
+          "relation": "supplied",
+          "target": "native"
+        },
+        "applied": true,
+        "consumed": true,
+        "after": {
+          "emitted": 2997,
+          "source": null
+        },
+        "first_wrong": [
+          25,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "wrong": {
+        "gate": 16,
+        "command": false,
+        "owned": false,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": null
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 617,
+          "source": null
+        },
+        "first_wrong": [
+          16,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "owner_wrong": {
+        "gate": 16,
+        "command": true,
+        "owned": true,
+        "source": {
+          "opening": null,
+          "relation": null,
+          "target": "native"
+        },
+        "applied": null,
+        "consumed": null,
+        "after": {
+          "emitted": 617,
+          "source": null
+        },
+        "first_wrong": [
+          16,
+          2997,
+          617
+        ],
+        "exact": false
+      }
+    }
+  }
+}

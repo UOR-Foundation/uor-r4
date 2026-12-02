@@ -1,0 +1,14 @@
+{
+  "folds": 40,
+  "cases": 2624,
+  "turns": 5248,
+  "unissued": 0,
+  "source_bound_device_turns": 2272,
+  "unsupported_zero_emission": 292,
+  "native_turns": 2684,
+  "original_writer_steps": 34526,
+  "third_releases": 1024,
+  "signed_tables": [
+    "19716030c9440bc74f0d08a7b204015a731d963ffec97127a701ff24996b9c3c"
+  ]
+}

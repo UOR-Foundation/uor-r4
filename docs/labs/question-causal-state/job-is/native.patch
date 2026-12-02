@@ -1,0 +1,199 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -74,8 +74,11 @@
+ pub use fourth_home::FourthHomePolicy;
+ #[path = "form_order.rs"]
+ mod form_order;
++#[path = "job_is.rs"]
++mod job_is;
+ pub use form_order::FormOrderMode;
+ use form_order::{FormOrder, PointerBinding};
++pub use job_is::JobIsMode;
+ #[path = "job_carry.rs"]
+ mod job_carry;
+ pub use job_carry::CarryPolicy;
+@@ -2294,6 +2297,23 @@
+             {
+                 order.select(held, ladder_read);
+             }
++            let job_is = decision
++                .filter(|_| carry_query.is_some() && active_forms == [post_home::JOB_FORM])
++                .and_then(|decision| {
++                    let order = diagnostic.as_deref_mut()?.form_order.as_mut()?;
++                    let row = held.and_then(|(_, rank, hit)| {
++                        let key = HeldKey {
++                            form: *active_forms.get(rank)?,
++                            history: hit.history,
++                            tail: hit.tail,
++                            empty: hit.empty,
++                        };
++                        overlay
++                            .and_then(|probe| probe.row(&key))
++                            .or_else(|| self.rows.get(&key))
++                    });
++                    order.observe_job_is(decision, &at, held, ladder_read, row, self.bos, self.eos)
++                });
+             if let Some(lookup) = lookup.as_mut() {
+                 lookup.finish_forms(missed);
+                 if ladder_read.is_some() {
+@@ -2387,7 +2407,7 @@
+                     named
+                 }
+                 None => {
+-                    let Some(named) = ladder_read.or(assistant_next) else {
++                    let Some(named) = ladder_read.or(assistant_next).or(job_is) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
+                             diagnostic.finish_assistant_next(index, None);
+                             diagnostic.exhaustion = decision;
+@@ -2463,6 +2483,7 @@
+                     assistant_next,
+                     native.is_none(),
+                     fallback_read.map(|(_, source, winner)| (source, winner)),
++                    job_is,
+                 );
+                 diagnostic.finish_assistant_next(index, Some(named));
+                 if let Some(mut release) = fourth_eos.take() {
+--- a/crates/uor-r4-discrete/src/form_order.rs
++++ b/crates/uor-r4-discrete/src/form_order.rs
+@@ -1,3 +1,4 @@
++use super::job_is::{JobIs, JobIsMode};
+ use super::persistent_cursor_diagnostic::{
+     CursorDecision, ASSISTANT_MARKER, JOB_OPENER, PERIOD, USER_MARKER,
+ };
+@@ -22,6 +23,7 @@
+     Reversed,
+     Block,
+     Assistant,
++    AssistantIs(JobIsMode),
+ }
+ 
+ /// Supplied control for one candidate, with a reply-relative anchor.
+@@ -50,6 +52,8 @@
+ pub struct FormOrder {
+     mode: FormOrderMode,
+     pub(super) event: Option<OrderEvent>,
++    #[serde(skip)]
++    job_is: Option<JobIs>,
+ }
+ 
+ #[derive(Clone, serde::Serialize)]
+@@ -138,7 +142,57 @@
+ 
+ impl FormOrder {
+     pub(super) fn new(mode: FormOrderMode) -> Self {
+-        Self { mode, event: None }
++        let (mode, job_is) = match mode {
++            FormOrderMode::AssistantIs(mode) => {
++                (FormOrderMode::Assistant, Some(JobIs { mode, event: None }))
++            }
++            mode => (mode, None),
++        };
++        Self {
++            mode,
++            event: None,
++            job_is,
++        }
++    }
++
++    pub fn job_is(&self) -> Option<&JobIs> {
++        self.job_is.as_ref()
++    }
++
++    pub(super) fn just_emitted(&self, index: usize) -> bool {
++        self.event
++            .as_ref()
++            .is_some_and(|event| event.decision.index.checked_add(1) == Some(index))
++    }
++
++    pub(super) fn assistant_job(&self) -> Option<(usize, u32)> {
++        let event = self.event.as_ref()?;
++        let winner = event.winner.as_ref()?;
++        let binding = event.binding?;
++        let row = event.rows.get(winner.row)?;
++        (self.mode == FormOrderMode::Assistant
++            && row.bound_slot == Some(winner.slot)
++            && winner.source == Some(binding.source)
++            && event.emitted_source == Some(binding.source)
++            && event.emitted_token == Some(winner.token)
++            && winner.entry == saved::entry_fields(POINTER))
++        .then_some((binding.source, winner.token))
++    }
++
++    pub(super) fn observe_job_is(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        held: Option<(Named, usize, Hit)>,
++        ladder: Option<Named>,
++        row: Option<&HeldRow>,
++        bos: u32,
++        eos: u32,
++    ) -> Option<Named> {
++        let mut job_is = self.job_is.take()?;
++        let supplied = job_is.observe(self, decision, at, held, ladder, row, bos, eos);
++        self.job_is = Some(job_is);
++        supplied
+     }
+ 
+     pub(super) fn begin(&mut self, decision: CursorDecision, at: &Place, eos: u32) {
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -865,7 +865,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None,
++            false, None, None,
+         );
+     }
+ 
+@@ -887,6 +887,7 @@
+         assistant_next: Option<Named>,
+         native_exhausted: bool,
+         fallback_read: Option<(Option<usize>, &'static str)>,
++        job_is: Option<Named>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -952,7 +953,15 @@
+                 fourth.step(decision, named, at, eos);
+             }
+         }
+-        let (action, attempt_source) = if let Some(replacement) = assistant_next {
++        let (action, attempt_source) = if let Some(replacement) = job_is {
++            *named = replacement;
++            let action = if replacement.by == super::Entry::Next {
++                "job_is_successor"
++            } else {
++                "job_is_literal"
++            };
++            (action, replacement.source)
++        } else if let Some(replacement) = assistant_next {
+             *named = replacement;
+             ("assistant_next", replacement.source)
+         } else if handoff {
+@@ -969,7 +978,23 @@
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if assistant_next.is_some() {
++        if let Some(replacement) = job_is {
++            let from_row = replacement.by != super::Entry::Next;
++            words.clear();
++            step_words(
++                &mut words,
++                forms,
++                held.filter(|_| from_row),
++                empty,
++                history,
++                at,
++                *named,
++            );
++            raw.copy_from_slice(&words);
++            if !from_row {
++                raw[0] = 5;
++            }
++        } else if assistant_next.is_some() {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);

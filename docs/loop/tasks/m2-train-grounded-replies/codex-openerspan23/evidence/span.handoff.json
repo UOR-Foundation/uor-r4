@@ -1,0 +1,437 @@
+{
+  "all": {
+    "rows": 128,
+    "attempts": 160,
+    "first_exact": 128,
+    "ret_exact": 128,
+    "retries": 32,
+    "discarded_exact": 32,
+    "false_accepts": 0,
+    "gate": [
+      {
+        "value": [
+          "decided",
+          3,
+          "non_form",
+          "latched"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "decided",
+          3,
+          "rebased",
+          null
+        ],
+        "n": 32
+      }
+    ],
+    "accept": [
+      {
+        "value": null,
+        "n": 96
+      },
+      {
+        "value": "latched",
+        "n": 32
+      }
+    ],
+    "authenticated_three": 32,
+    "role_of_first_value": [
+      {
+        "value": "original home",
+        "n": 128
+      }
+    ],
+    "incoming_from_endpoint": 32,
+    "entered_original": 128,
+    "period_copied": 128,
+    "job_home_text_prefix_exact": 128,
+    "next_step": [
+      {
+        "value": [
+          "home_handoff",
+          null
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          "released",
+          1223
+        ],
+        "n": 32
+      }
+    ],
+    "first_bad_text": [
+      {
+        "value": null,
+        "n": 128
+      }
+    ],
+    "remaining_misses": [
+      {
+        "value": [],
+        "n": 96
+      },
+      {
+        "value": [
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            2,
+            1223
+          ]
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "targeted": {
+    "rows": 32,
+    "attempts": 64,
+    "first_exact": 32,
+    "ret_exact": 32,
+    "retries": 32,
+    "discarded_exact": 32,
+    "false_accepts": 0,
+    "gate": [
+      {
+        "value": [
+          "decided",
+          3,
+          "rebased",
+          null
+        ],
+        "n": 32
+      }
+    ],
+    "accept": [
+      {
+        "value": "latched",
+        "n": 32
+      }
+    ],
+    "authenticated_three": 32,
+    "role_of_first_value": [
+      {
+        "value": "original home",
+        "n": 32
+      }
+    ],
+    "incoming_from_endpoint": 32,
+    "entered_original": 32,
+    "period_copied": 32,
+    "job_home_text_prefix_exact": 32,
+    "next_step": [
+      {
+        "value": [
+          "released",
+          1223
+        ],
+        "n": 32
+      }
+    ],
+    "first_bad_text": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "remaining_misses": [
+      {
+        "value": [
+          [
+            2,
+            9
+          ],
+          [
+            2,
+            33
+          ],
+          [
+            2,
+            1223
+          ]
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "untouched": {
+    "rows": 96,
+    "attempts": 96,
+    "first_exact": 96,
+    "ret_exact": 96,
+    "retries": 0,
+    "discarded_exact": 0,
+    "false_accepts": 0,
+    "gate": [
+      {
+        "value": [
+          "decided",
+          3,
+          "non_form",
+          "latched"
+        ],
+        "n": 96
+      }
+    ],
+    "accept": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "authenticated_three": 0,
+    "role_of_first_value": [
+      {
+        "value": "original home",
+        "n": 96
+      }
+    ],
+    "incoming_from_endpoint": 0,
+    "entered_original": 96,
+    "period_copied": 96,
+    "job_home_text_prefix_exact": 96,
+    "next_step": [
+      {
+        "value": [
+          "home_handoff",
+          null
+        ],
+        "n": 96
+      }
+    ],
+    "first_bad_text": [
+      {
+        "value": null,
+        "n": 96
+      }
+    ],
+    "remaining_misses": [
+      {
+        "value": [],
+        "n": 96
+      }
+    ]
+  },
+  "by_wording": [
+    {
+      "wording": 0,
+      "first": 32,
+      "returned": 32,
+      "retried": 0,
+      "rows": 32
+    },
+    {
+      "wording": 1,
+      "first": 32,
+      "returned": 32,
+      "retried": 32,
+      "rows": 32
+    },
+    {
+      "wording": 2,
+      "first": 32,
+      "returned": 32,
+      "retried": 0,
+      "rows": 32
+    },
+    {
+      "wording": 3,
+      "first": 32,
+      "returned": 32,
+      "retried": 0,
+      "rows": 32
+    }
+  ],
+  "witnesses": [
+    {
+      "id": "025c2b6c94810d90a060c8f588e13090b84f963d5df71e859598375146daf8a0",
+      "fact": 1,
+      "question": 1,
+      "terminal": "home",
+      "targeted": true,
+      "result": {
+        "first": true,
+        "returned": true,
+        "retry": true,
+        "terminal": "eos",
+        "final_terminal": "eos",
+        "first_bad_text": null,
+        "first_bad_token_or_copy": null
+      },
+      "baseline": {
+        "first": false,
+        "returned": true,
+        "retry": true,
+        "terminal": "eos",
+        "final_terminal": "eos",
+        "first_bad_text": [
+          10,
+          " in",
+          " You"
+        ],
+        "first_bad_token_or_copy": [
+          10,
+          " in",
+          " You",
+          null,
+          22
+        ]
+      },
+      "gate": {
+        "job_period_index": 7,
+        "opener_matched": 3,
+        "phase": "decided",
+        "policy": "rebase",
+        "requested_source": 69
+      },
+      "entry": {
+        "action": "rebased",
+        "actual_source": 69,
+        "actual_token": 2551,
+        "eligible": true,
+        "incoming_cursor": 24,
+        "index": 11,
+        "inherited_source": 25,
+        "inherited_token": 896,
+        "job_period_index": 7,
+        "lookup_cursor": 24,
+        "rebased": true,
+        "replacement_cursor": 68,
+        "requested_source": 69
+      },
+      "handoff": null,
+      "endpoint": {
+        "endpoint_source": 24,
+        "expected_token": 315,
+        "incoming_cursor": 23,
+        "index": 10,
+        "live_index": 9,
+        "live_source": 23,
+        "lookup_cursor": 23,
+        "native_source": 22,
+        "native_token": 617,
+        "offered_index": 10,
+        "offered_source": 24,
+        "offered_token": 315,
+        "released": true,
+        "span_verified": true,
+        "status": "latched",
+        "turn_end": 34,
+        "turn_start": 22
+      },
+      "miss_count": 7,
+      "unresolved": [
+        [
+          2,
+          9
+        ],
+        [
+          2,
+          33
+        ],
+        [
+          2,
+          1223
+        ]
+      ],
+      "job_period": 7,
+      "home": 69,
+      "home_period": 75,
+      "foil": 84,
+      "assistant_bounds": [
+        22,
+        35
+      ],
+      "opener": [
+        [
+          8,
+          617,
+          22
+        ],
+        [
+          9,
+          2097,
+          23
+        ],
+        [
+          10,
+          315,
+          24
+        ]
+      ],
+      "triplet": true,
+      "at_value": {
+        "index": 11,
+        "form": 1223,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 69,
+        "incoming_cursor": 24,
+        "lookup_cursor": 24,
+        "emitted": 2551,
+        "piece": " gold",
+        "action": "released",
+        "stock_source": 25,
+        "stock_token": " hurt"
+      },
+      "following": {
+        "index": 12,
+        "form": 123,
+        "entry": [
+          3,
+          0,
+          0,
+          0,
+          0
+        ],
+        "source": 70,
+        "incoming_cursor": 69,
+        "lookup_cursor": 69,
+        "emitted": 271,
+        "piece": " f",
+        "action": "released",
+        "stock_source": 70,
+        "stock_token": " f"
+      },
+      "after_period": {
+        "index": 18,
+        "form": 1553,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "source": null,
+        "incoming_cursor": 75,
+        "lookup_cursor": 75,
+        "emitted": 617,
+        "piece": " You",
+        "action": "released",
+        "stock_source": null,
+        "stock_token": " You"
+      },
+      "value_cursor_from_endpoint": true,
+      "source_class": "original home",
+      "copied_home": true,
+      "complete_prefix": true
+    }
+  ]
+}

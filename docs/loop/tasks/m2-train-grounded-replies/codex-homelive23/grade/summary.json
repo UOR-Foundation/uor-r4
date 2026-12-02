@@ -1,0 +1,5140 @@
+{
+  "rows": 576,
+  "ordinary_exact": 0,
+  "first": {
+    "rows": 576,
+    "all": {
+      "arms": {
+        "baseline": {
+          "rows": 576,
+          "retry": 0,
+          "eos": 360,
+          "exhaust": 144,
+          "cap": 72,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "you": 288,
+          "live": 144,
+          "in": 144,
+          "surface_value_start": 144,
+          "physical_value_start": 72,
+          "surface_period": 144,
+          "physical_period": 72,
+          "eos_after_physical_period": 72,
+          "event_status": {
+            "unreached": 576
+          },
+          "event_boundary": {
+            "unreached": 576
+          },
+          "physical_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                24,
+                332,
+                332
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                259,
+                259
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                25,
+                288,
+                288
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                451,
+                451
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ],
+          "literal_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                32,
+                1,
+                617
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                33,
+                1,
+                617
+              ],
+              "rows": 60
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ]
+        },
+        "auth": {
+          "rows": 576,
+          "retry": 0,
+          "eos": 504,
+          "exhaust": 0,
+          "cap": 72,
+          "literal_exact": 504,
+          "physical_exact": 504,
+          "you": 288,
+          "live": 288,
+          "in": 288,
+          "surface_value_start": 288,
+          "physical_value_start": 216,
+          "surface_period": 288,
+          "physical_period": 216,
+          "eos_after_physical_period": 216,
+          "event_status": {
+            "authenticated": 288,
+            "unreached": 288
+          },
+          "event_boundary": {
+            "pair_release": 216,
+            "repeated_job_release": 72,
+            "unreached": 288
+          },
+          "physical_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 504
+            },
+            {
+              "wrong": [
+                24,
+                332,
+                332
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                259,
+                259
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                25,
+                288,
+                288
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                451,
+                451
+              ],
+              "rows": 24
+            }
+          ],
+          "literal_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 504
+            },
+            {
+              "wrong": [
+                32,
+                1,
+                617
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                33,
+                1,
+                617
+              ],
+              "rows": 60
+            }
+          ]
+        },
+        "wrong": {
+          "rows": 576,
+          "retry": 0,
+          "eos": 360,
+          "exhaust": 144,
+          "cap": 72,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "you": 288,
+          "live": 144,
+          "in": 144,
+          "surface_value_start": 144,
+          "physical_value_start": 72,
+          "surface_period": 144,
+          "physical_period": 72,
+          "eos_after_physical_period": 72,
+          "event_status": {
+            "unreached": 288,
+            "wrong_address": 288
+          },
+          "event_boundary": {
+            "pair_release": 216,
+            "repeated_job_release": 72,
+            "unreached": 288
+          },
+          "physical_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                24,
+                332,
+                332
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                259,
+                259
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                25,
+                288,
+                288
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                451,
+                451
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ],
+          "literal_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                32,
+                1,
+                617
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                33,
+                1,
+                617
+              ],
+              "rows": 60
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ]
+        }
+      },
+      "physical_exact_change": {
+        "gains": 144,
+        "losses": 0
+      },
+      "literal_exact_change": {
+        "gains": 144,
+        "losses": 0
+      },
+      "physical_first_error_later": 144,
+      "physical_first_error_earlier": 0,
+      "authentic_opportunity": 288,
+      "authentic_live_with_wrong_token_refused": 288,
+      "treatment_event_at_target_position": 288,
+      "retries_avoided": 0,
+      "retries_added": 0
+    },
+    "by_baseline": {
+      "exhausted_after_home_opener": {
+        "arms": {
+          "baseline": {
+            "rows": 144,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 144,
+            "cap": 0,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 144,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 144
+            },
+            "event_boundary": {
+              "unreached": 144
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ]
+          },
+          "auth": {
+            "rows": 144,
+            "retry": 0,
+            "eos": 144,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 144,
+            "physical_exact": 144,
+            "you": 144,
+            "live": 144,
+            "in": 144,
+            "surface_value_start": 144,
+            "physical_value_start": 144,
+            "surface_period": 144,
+            "physical_period": 144,
+            "eos_after_physical_period": 144,
+            "event_status": {
+              "authenticated": 144
+            },
+            "event_boundary": {
+              "pair_release": 108,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 144
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 144
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 144,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 144,
+            "cap": 0,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 144,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "wrong_address": 144
+            },
+            "event_boundary": {
+              "pair_release": 108,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 144,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 144,
+          "losses": 0
+        },
+        "physical_first_error_later": 144,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 144,
+        "authentic_live_with_wrong_token_refused": 144,
+        "treatment_event_at_target_position": 144,
+        "retries_avoided": 0,
+        "retries_added": 0
+      },
+      "extra_opener_after_surface_period": {
+        "arms": {
+          "baseline": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 0,
+            "cap": 72,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 0,
+            "surface_period": 72,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 72
+            },
+            "event_boundary": {
+              "unreached": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  24,
+                  332,
+                  332
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  259,
+                  259
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  25,
+                  288,
+                  288
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  451,
+                  451
+                ],
+                "rows": 24
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  32,
+                  1,
+                  617
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  33,
+                  1,
+                  617
+                ],
+                "rows": 60
+              }
+            ]
+          },
+          "auth": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 0,
+            "cap": 72,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 0,
+            "surface_period": 72,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "authenticated": 72
+            },
+            "event_boundary": {
+              "pair_release": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  24,
+                  332,
+                  332
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  259,
+                  259
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  25,
+                  288,
+                  288
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  451,
+                  451
+                ],
+                "rows": 24
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  32,
+                  1,
+                  617
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  33,
+                  1,
+                  617
+                ],
+                "rows": 60
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 0,
+            "cap": 72,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 0,
+            "surface_period": 72,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "wrong_address": 72
+            },
+            "event_boundary": {
+              "pair_release": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  24,
+                  332,
+                  332
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  259,
+                  259
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  25,
+                  288,
+                  288
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  451,
+                  451
+                ],
+                "rows": 24
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  32,
+                  1,
+                  617
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  33,
+                  1,
+                  617
+                ],
+                "rows": 60
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "physical_first_error_later": 0,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 72,
+        "authentic_live_with_wrong_token_refused": 72,
+        "treatment_event_at_target_position": 72,
+        "retries_avoided": 0,
+        "retries_added": 0
+      },
+      "passing_home": {
+        "arms": {
+          "baseline": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 72,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 72,
+            "physical_exact": 72,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 72,
+            "surface_period": 72,
+            "physical_period": 72,
+            "eos_after_physical_period": 72,
+            "event_status": {
+              "unreached": 72
+            },
+            "event_boundary": {
+              "unreached": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ]
+          },
+          "auth": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 72,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 72,
+            "physical_exact": 72,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 72,
+            "surface_period": 72,
+            "physical_period": 72,
+            "eos_after_physical_period": 72,
+            "event_status": {
+              "authenticated": 72
+            },
+            "event_boundary": {
+              "pair_release": 36,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 72,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 72,
+            "physical_exact": 72,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 72,
+            "surface_period": 72,
+            "physical_period": 72,
+            "eos_after_physical_period": 72,
+            "event_status": {
+              "wrong_address": 72
+            },
+            "event_boundary": {
+              "pair_release": 36,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "physical_first_error_later": 0,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 72,
+        "authentic_live_with_wrong_token_refused": 72,
+        "treatment_event_at_target_position": 72,
+        "retries_avoided": 0,
+        "retries_added": 0
+      },
+      "stop": {
+        "arms": {
+          "baseline": {
+            "rows": 288,
+            "retry": 0,
+            "eos": 288,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 288,
+            "physical_exact": 288,
+            "you": 0,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 288
+            },
+            "event_boundary": {
+              "unreached": 288
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ]
+          },
+          "auth": {
+            "rows": 288,
+            "retry": 0,
+            "eos": 288,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 288,
+            "physical_exact": 288,
+            "you": 0,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 288
+            },
+            "event_boundary": {
+              "unreached": 288
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 288,
+            "retry": 0,
+            "eos": 288,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 288,
+            "physical_exact": 288,
+            "you": 0,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 288
+            },
+            "event_boundary": {
+              "unreached": 288
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "physical_first_error_later": 0,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 0,
+        "authentic_live_with_wrong_token_refused": 0,
+        "treatment_event_at_target_position": 0,
+        "retries_avoided": 0,
+        "retries_added": 0
+      }
+    },
+    "by_reference": [
+      {
+        "terminal": "home",
+        "repeat_job": false,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 108,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 108,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 108,
+              "surface_period": 108,
+              "physical_period": 108,
+              "eos_after_physical_period": 108,
+              "event_status": {
+                "authenticated": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 108,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 108,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "wrong_address": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 108,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 108,
+            "losses": 0
+          },
+          "physical_first_error_later": 108,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 108,
+          "authentic_live_with_wrong_token_refused": 108,
+          "treatment_event_at_target_position": 108,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "repeat_job": false,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 72,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 36,
+              "surface_period": 108,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    24,
+                    332,
+                    332
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    259,
+                    259
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    25,
+                    288,
+                    288
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    451,
+                    451
+                  ],
+                  "rows": 24
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    32,
+                    1,
+                    617
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    33,
+                    1,
+                    617
+                  ],
+                  "rows": 60
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 72,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 36,
+              "surface_period": 108,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "authenticated": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    24,
+                    332,
+                    332
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    259,
+                    259
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    25,
+                    288,
+                    288
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    451,
+                    451
+                  ],
+                  "rows": 24
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    32,
+                    1,
+                    617
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    33,
+                    1,
+                    617
+                  ],
+                  "rows": 60
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 72,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 36,
+              "surface_period": 108,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "wrong_address": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    24,
+                    332,
+                    332
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    259,
+                    259
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    25,
+                    288,
+                    288
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    451,
+                    451
+                  ],
+                  "rows": 24
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    32,
+                    1,
+                    617
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    33,
+                    1,
+                    617
+                  ],
+                  "rows": 60
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 108,
+          "authentic_live_with_wrong_token_refused": 108,
+          "treatment_event_at_target_position": 108,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "repeat_job": true,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 36,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 36,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "authenticated": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 36,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 36,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "wrong_address": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 36,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 36,
+            "losses": 0
+          },
+          "physical_first_error_later": 36,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 36,
+          "authentic_live_with_wrong_token_refused": 36,
+          "treatment_event_at_target_position": 36,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "repeat_job": true,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "authenticated": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "wrong_address": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 36,
+          "authentic_live_with_wrong_token_refused": 36,
+          "treatment_event_at_target_position": 36,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": false,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": false,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": true,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": true,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      }
+    ]
+  },
+  "returned": {
+    "rows": 576,
+    "all": {
+      "arms": {
+        "baseline": {
+          "rows": 576,
+          "retry": 24,
+          "eos": 360,
+          "exhaust": 144,
+          "cap": 72,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "you": 288,
+          "live": 144,
+          "in": 144,
+          "surface_value_start": 144,
+          "physical_value_start": 72,
+          "surface_period": 144,
+          "physical_period": 72,
+          "eos_after_physical_period": 72,
+          "event_status": {
+            "unreached": 576
+          },
+          "event_boundary": {
+            "unreached": 576
+          },
+          "physical_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                24,
+                332,
+                332
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                259,
+                259
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                25,
+                288,
+                288
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                451,
+                451
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ],
+          "literal_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                32,
+                1,
+                617
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                33,
+                1,
+                617
+              ],
+              "rows": 60
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ]
+        },
+        "auth": {
+          "rows": 576,
+          "retry": 24,
+          "eos": 504,
+          "exhaust": 0,
+          "cap": 72,
+          "literal_exact": 504,
+          "physical_exact": 504,
+          "you": 288,
+          "live": 288,
+          "in": 288,
+          "surface_value_start": 288,
+          "physical_value_start": 216,
+          "surface_period": 288,
+          "physical_period": 216,
+          "eos_after_physical_period": 216,
+          "event_status": {
+            "authenticated": 288,
+            "unreached": 288
+          },
+          "event_boundary": {
+            "pair_release": 216,
+            "repeated_job_release": 72,
+            "unreached": 288
+          },
+          "physical_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 504
+            },
+            {
+              "wrong": [
+                24,
+                332,
+                332
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                259,
+                259
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                25,
+                288,
+                288
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                451,
+                451
+              ],
+              "rows": 24
+            }
+          ],
+          "literal_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 504
+            },
+            {
+              "wrong": [
+                32,
+                1,
+                617
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                33,
+                1,
+                617
+              ],
+              "rows": 60
+            }
+          ]
+        },
+        "wrong": {
+          "rows": 576,
+          "retry": 24,
+          "eos": 360,
+          "exhaust": 144,
+          "cap": 72,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "you": 288,
+          "live": 144,
+          "in": 144,
+          "surface_value_start": 144,
+          "physical_value_start": 72,
+          "surface_period": 144,
+          "physical_period": 72,
+          "eos_after_physical_period": 72,
+          "event_status": {
+            "unreached": 288,
+            "wrong_address": 288
+          },
+          "event_boundary": {
+            "pair_release": 216,
+            "repeated_job_release": 72,
+            "unreached": 288
+          },
+          "physical_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                24,
+                332,
+                332
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                259,
+                259
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                25,
+                288,
+                288
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                25,
+                451,
+                451
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ],
+          "literal_first_wrong": [
+            {
+              "wrong": null,
+              "rows": 360
+            },
+            {
+              "wrong": [
+                22,
+                2097,
+                null
+              ],
+              "rows": 24
+            },
+            {
+              "wrong": [
+                23,
+                2097,
+                null
+              ],
+              "rows": 84
+            },
+            {
+              "wrong": [
+                31,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                32,
+                1,
+                617
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                33,
+                1,
+                617
+              ],
+              "rows": 60
+            },
+            {
+              "wrong": [
+                34,
+                2097,
+                null
+              ],
+              "rows": 12
+            },
+            {
+              "wrong": [
+                35,
+                2097,
+                null
+              ],
+              "rows": 12
+            }
+          ]
+        }
+      },
+      "physical_exact_change": {
+        "gains": 144,
+        "losses": 0
+      },
+      "literal_exact_change": {
+        "gains": 144,
+        "losses": 0
+      },
+      "physical_first_error_later": 144,
+      "physical_first_error_earlier": 0,
+      "authentic_opportunity": 288,
+      "authentic_live_with_wrong_token_refused": 288,
+      "treatment_event_at_target_position": 288,
+      "retries_avoided": 0,
+      "retries_added": 0
+    },
+    "by_baseline": {
+      "exhausted_after_home_opener": {
+        "arms": {
+          "baseline": {
+            "rows": 144,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 144,
+            "cap": 0,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 144,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 144
+            },
+            "event_boundary": {
+              "unreached": 144
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ]
+          },
+          "auth": {
+            "rows": 144,
+            "retry": 0,
+            "eos": 144,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 144,
+            "physical_exact": 144,
+            "you": 144,
+            "live": 144,
+            "in": 144,
+            "surface_value_start": 144,
+            "physical_value_start": 144,
+            "surface_period": 144,
+            "physical_period": 144,
+            "eos_after_physical_period": 144,
+            "event_status": {
+              "authenticated": 144
+            },
+            "event_boundary": {
+              "pair_release": 108,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 144
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 144
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 144,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 144,
+            "cap": 0,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 144,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "wrong_address": 144
+            },
+            "event_boundary": {
+              "pair_release": 108,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  22,
+                  2097,
+                  null
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  23,
+                  2097,
+                  null
+                ],
+                "rows": 84
+              },
+              {
+                "wrong": [
+                  31,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  34,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  35,
+                  2097,
+                  null
+                ],
+                "rows": 12
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 144,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 144,
+          "losses": 0
+        },
+        "physical_first_error_later": 144,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 144,
+        "authentic_live_with_wrong_token_refused": 144,
+        "treatment_event_at_target_position": 144,
+        "retries_avoided": 0,
+        "retries_added": 0
+      },
+      "extra_opener_after_surface_period": {
+        "arms": {
+          "baseline": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 0,
+            "cap": 72,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 0,
+            "surface_period": 72,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 72
+            },
+            "event_boundary": {
+              "unreached": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  24,
+                  332,
+                  332
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  259,
+                  259
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  25,
+                  288,
+                  288
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  451,
+                  451
+                ],
+                "rows": 24
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  32,
+                  1,
+                  617
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  33,
+                  1,
+                  617
+                ],
+                "rows": 60
+              }
+            ]
+          },
+          "auth": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 0,
+            "cap": 72,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 0,
+            "surface_period": 72,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "authenticated": 72
+            },
+            "event_boundary": {
+              "pair_release": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  24,
+                  332,
+                  332
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  259,
+                  259
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  25,
+                  288,
+                  288
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  451,
+                  451
+                ],
+                "rows": 24
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  32,
+                  1,
+                  617
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  33,
+                  1,
+                  617
+                ],
+                "rows": 60
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 72,
+            "retry": 0,
+            "eos": 0,
+            "exhaust": 0,
+            "cap": 72,
+            "literal_exact": 0,
+            "physical_exact": 0,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 0,
+            "surface_period": 72,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "wrong_address": 72
+            },
+            "event_boundary": {
+              "pair_release": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": [
+                  24,
+                  332,
+                  332
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  259,
+                  259
+                ],
+                "rows": 24
+              },
+              {
+                "wrong": [
+                  25,
+                  288,
+                  288
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  25,
+                  451,
+                  451
+                ],
+                "rows": 24
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": [
+                  32,
+                  1,
+                  617
+                ],
+                "rows": 12
+              },
+              {
+                "wrong": [
+                  33,
+                  1,
+                  617
+                ],
+                "rows": 60
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "physical_first_error_later": 0,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 72,
+        "authentic_live_with_wrong_token_refused": 72,
+        "treatment_event_at_target_position": 72,
+        "retries_avoided": 0,
+        "retries_added": 0
+      },
+      "passing_home": {
+        "arms": {
+          "baseline": {
+            "rows": 72,
+            "retry": 12,
+            "eos": 72,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 72,
+            "physical_exact": 72,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 72,
+            "surface_period": 72,
+            "physical_period": 72,
+            "eos_after_physical_period": 72,
+            "event_status": {
+              "unreached": 72
+            },
+            "event_boundary": {
+              "unreached": 72
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ]
+          },
+          "auth": {
+            "rows": 72,
+            "retry": 12,
+            "eos": 72,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 72,
+            "physical_exact": 72,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 72,
+            "surface_period": 72,
+            "physical_period": 72,
+            "eos_after_physical_period": 72,
+            "event_status": {
+              "authenticated": 72
+            },
+            "event_boundary": {
+              "pair_release": 36,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 72,
+            "retry": 12,
+            "eos": 72,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 72,
+            "physical_exact": 72,
+            "you": 72,
+            "live": 72,
+            "in": 72,
+            "surface_value_start": 72,
+            "physical_value_start": 72,
+            "surface_period": 72,
+            "physical_period": 72,
+            "eos_after_physical_period": 72,
+            "event_status": {
+              "wrong_address": 72
+            },
+            "event_boundary": {
+              "pair_release": 36,
+              "repeated_job_release": 36
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 72
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "physical_first_error_later": 0,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 72,
+        "authentic_live_with_wrong_token_refused": 72,
+        "treatment_event_at_target_position": 72,
+        "retries_avoided": 0,
+        "retries_added": 0
+      },
+      "stop": {
+        "arms": {
+          "baseline": {
+            "rows": 288,
+            "retry": 12,
+            "eos": 288,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 288,
+            "physical_exact": 288,
+            "you": 0,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 288
+            },
+            "event_boundary": {
+              "unreached": 288
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ]
+          },
+          "auth": {
+            "rows": 288,
+            "retry": 12,
+            "eos": 288,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 288,
+            "physical_exact": 288,
+            "you": 0,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 288
+            },
+            "event_boundary": {
+              "unreached": 288
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ]
+          },
+          "wrong": {
+            "rows": 288,
+            "retry": 12,
+            "eos": 288,
+            "exhaust": 0,
+            "cap": 0,
+            "literal_exact": 288,
+            "physical_exact": 288,
+            "you": 0,
+            "live": 0,
+            "in": 0,
+            "surface_value_start": 0,
+            "physical_value_start": 0,
+            "surface_period": 0,
+            "physical_period": 0,
+            "eos_after_physical_period": 0,
+            "event_status": {
+              "unreached": 288
+            },
+            "event_boundary": {
+              "unreached": 288
+            },
+            "physical_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ],
+            "literal_first_wrong": [
+              {
+                "wrong": null,
+                "rows": 288
+              }
+            ]
+          }
+        },
+        "physical_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "literal_exact_change": {
+          "gains": 0,
+          "losses": 0
+        },
+        "physical_first_error_later": 0,
+        "physical_first_error_earlier": 0,
+        "authentic_opportunity": 0,
+        "authentic_live_with_wrong_token_refused": 0,
+        "treatment_event_at_target_position": 0,
+        "retries_avoided": 0,
+        "retries_added": 0
+      }
+    },
+    "by_reference": [
+      {
+        "terminal": "home",
+        "repeat_job": false,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 108,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 108,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 108,
+              "surface_period": 108,
+              "physical_period": 108,
+              "eos_after_physical_period": 108,
+              "event_status": {
+                "authenticated": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 108,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 108,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "wrong_address": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    22,
+                    2097,
+                    null
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    23,
+                    2097,
+                    null
+                  ],
+                  "rows": 84
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 108,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 108,
+            "losses": 0
+          },
+          "physical_first_error_later": 108,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 108,
+          "authentic_live_with_wrong_token_refused": 108,
+          "treatment_event_at_target_position": 108,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "repeat_job": false,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 72,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 36,
+              "surface_period": 108,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    24,
+                    332,
+                    332
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    259,
+                    259
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    25,
+                    288,
+                    288
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    451,
+                    451
+                  ],
+                  "rows": 24
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    32,
+                    1,
+                    617
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    33,
+                    1,
+                    617
+                  ],
+                  "rows": 60
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 72,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 36,
+              "surface_period": 108,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "authenticated": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    24,
+                    332,
+                    332
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    259,
+                    259
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    25,
+                    288,
+                    288
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    451,
+                    451
+                  ],
+                  "rows": 24
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    32,
+                    1,
+                    617
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    33,
+                    1,
+                    617
+                  ],
+                  "rows": 60
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 72,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 108,
+              "live": 108,
+              "in": 108,
+              "surface_value_start": 108,
+              "physical_value_start": 36,
+              "surface_period": 108,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "wrong_address": 108
+              },
+              "event_boundary": {
+                "pair_release": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    24,
+                    332,
+                    332
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    259,
+                    259
+                  ],
+                  "rows": 24
+                },
+                {
+                  "wrong": [
+                    25,
+                    288,
+                    288
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    25,
+                    451,
+                    451
+                  ],
+                  "rows": 24
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                },
+                {
+                  "wrong": [
+                    32,
+                    1,
+                    617
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    33,
+                    1,
+                    617
+                  ],
+                  "rows": 60
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 108,
+          "authentic_live_with_wrong_token_refused": 108,
+          "treatment_event_at_target_position": 108,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "repeat_job": true,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 36,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 36,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "authenticated": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 0,
+              "exhaust": 36,
+              "cap": 0,
+              "literal_exact": 0,
+              "physical_exact": 0,
+              "you": 36,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "wrong_address": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": [
+                    31,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    34,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                },
+                {
+                  "wrong": [
+                    35,
+                    2097,
+                    null
+                  ],
+                  "rows": 12
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 36,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 36,
+            "losses": 0
+          },
+          "physical_first_error_later": 36,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 36,
+          "authentic_live_with_wrong_token_refused": 36,
+          "treatment_event_at_target_position": 36,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "home",
+        "repeat_job": true,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 12,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 12,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "authenticated": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 12,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 36,
+              "live": 36,
+              "in": 36,
+              "surface_value_start": 36,
+              "physical_value_start": 36,
+              "surface_period": 36,
+              "physical_period": 36,
+              "eos_after_physical_period": 36,
+              "event_status": {
+                "wrong_address": 36
+              },
+              "event_boundary": {
+                "repeated_job_release": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 36,
+          "authentic_live_with_wrong_token_refused": 36,
+          "treatment_event_at_target_position": 36,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": false,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": false,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "auth": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 108,
+              "retry": 0,
+              "eos": 108,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 108,
+              "physical_exact": 108,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 108
+              },
+              "event_boundary": {
+                "unreached": 108
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 108
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": true,
+        "order": [
+          "home",
+          "job"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 0,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      },
+      {
+        "terminal": "stop",
+        "repeat_job": true,
+        "order": [
+          "job",
+          "home"
+        ],
+        "result": {
+          "arms": {
+            "baseline": {
+              "rows": 36,
+              "retry": 12,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "auth": {
+              "rows": 36,
+              "retry": 12,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            },
+            "wrong": {
+              "rows": 36,
+              "retry": 12,
+              "eos": 36,
+              "exhaust": 0,
+              "cap": 0,
+              "literal_exact": 36,
+              "physical_exact": 36,
+              "you": 0,
+              "live": 0,
+              "in": 0,
+              "surface_value_start": 0,
+              "physical_value_start": 0,
+              "surface_period": 0,
+              "physical_period": 0,
+              "eos_after_physical_period": 0,
+              "event_status": {
+                "unreached": 36
+              },
+              "event_boundary": {
+                "unreached": 36
+              },
+              "physical_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ],
+              "literal_first_wrong": [
+                {
+                  "wrong": null,
+                  "rows": 36
+                }
+              ]
+            }
+          },
+          "physical_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "literal_exact_change": {
+            "gains": 0,
+            "losses": 0
+          },
+          "physical_first_error_later": 0,
+          "physical_first_error_earlier": 0,
+          "authentic_opportunity": 0,
+          "authentic_live_with_wrong_token_refused": 0,
+          "treatment_event_at_target_position": 0,
+          "retries_avoided": 0,
+          "retries_added": 0
+        }
+      }
+    ]
+  },
+  "coverage": {
+    "first": {
+      "bound_rows": 576,
+      "stop": 288,
+      "continuation": 288,
+      "passing_home": 72,
+      "exhausted_home": 144,
+      "wrong_same_token": 288,
+      "authenticated": 288,
+      "paired_auth_wrong": 288,
+      "native_eos_preserved": 0,
+      "stop_baseline_exact": 288,
+      "stop_auth_regressions": 0,
+      "stop_transitions_changed": 0,
+      "passing_home_auth_regressions": 0
+    },
+    "returned": {
+      "bound_rows": 576,
+      "stop": 288,
+      "continuation": 288,
+      "passing_home": 72,
+      "exhausted_home": 144,
+      "wrong_same_token": 288,
+      "authenticated": 288,
+      "paired_auth_wrong": 288,
+      "native_eos_preserved": 0,
+      "stop_baseline_exact": 288,
+      "stop_auth_regressions": 0,
+      "stop_transitions_changed": 0,
+      "passing_home_auth_regressions": 0
+    }
+  },
+  "matched_pairs": {
+    "first": {
+      "terminal": {
+        "rows": 288,
+        "baseline": 72,
+        "auth": 216,
+        "wrong": 72,
+        "gains": 144,
+        "losses": 0
+      },
+      "order": {
+        "rows": 288,
+        "baseline": 144,
+        "auth": 216,
+        "wrong": 144,
+        "gains": 72,
+        "losses": 0
+      }
+    },
+    "returned": {
+      "terminal": {
+        "rows": 288,
+        "baseline": 72,
+        "auth": 216,
+        "wrong": 72,
+        "gains": 144,
+        "losses": 0
+      },
+      "order": {
+        "rows": 288,
+        "baseline": 144,
+        "auth": 216,
+        "wrong": 144,
+        "gains": 72,
+        "losses": 0
+      }
+    }
+  }
+}

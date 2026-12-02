@@ -1,0 +1,44 @@
+[
+  {
+    "action": "home",
+    "lengths": [
+      {
+        "n": 33,
+        "count": 8
+      },
+      {
+        "n": 35,
+        "count": 4
+      },
+      {
+        "n": 37,
+        "count": 16
+      },
+      {
+        "n": 43,
+        "count": 4
+      }
+    ]
+  },
+  {
+    "action": "stop",
+    "lengths": [
+      {
+        "n": 25,
+        "count": 8
+      },
+      {
+        "n": 26,
+        "count": 4
+      },
+      {
+        "n": 28,
+        "count": 16
+      },
+      {
+        "n": 33,
+        "count": 4
+      }
+    ]
+  }
+]

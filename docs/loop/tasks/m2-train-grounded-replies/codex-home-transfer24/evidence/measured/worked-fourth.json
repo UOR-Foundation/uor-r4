@@ -1,0 +1,368 @@
+{
+  "id": "1aba357f5386f4faed842b621fb6e06745ac74de2131d0840735e662906d6eee",
+  "pair": "thirdjobaction:3:three-in-order",
+  "role": "home",
+  "job": {
+    "ids": [
+      1588,
+      3646,
+      2124,
+      284
+    ],
+    "period": 41,
+    "punctuation": ".",
+    "punctuation_token": 16,
+    "role": "job",
+    "stance": "affirmative",
+    "start": 37,
+    "text": "My current job is black wool carder.",
+    "turn": 2,
+    "value": "black wool carder"
+  },
+  "home": {
+    "ids": [
+      1588,
+      2330,
+      704,
+      1210
+    ],
+    "period": 54,
+    "punctuation": ".",
+    "punctuation_token": 16,
+    "role": "home",
+    "stance": "affirmative",
+    "start": 50,
+    "text": "I currently live in black ash hollow.",
+    "turn": 2,
+    "value": "black ash hollow"
+  },
+  "samples": [
+    {
+      "arm": "native",
+      "first": {
+        "offset": 28,
+        "expected": {
+          "id": 2330,
+          "text": " ash"
+        },
+        "observed": {
+          "id": 16,
+          "text": "."
+        },
+        "expected_source": 51,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "released"
+      },
+      "fourth_entry": {
+        "offset": 27,
+        "expected": {
+          "id": 1588,
+          "text": " black"
+        },
+        "observed": {
+          "id": 1588,
+          "text": " black"
+        },
+        "expected_source": 50,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "released"
+      },
+      "fourth_period": {
+        "offset": 31,
+        "expected": {
+          "id": 16,
+          "text": "."
+        },
+        "observed": null,
+        "expected_source": 54,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": null
+      },
+      "end": {
+        "offset": 32,
+        "expected": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "observed": null,
+        "expected_source": null,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": null
+      }
+    },
+    {
+      "arm": "entry",
+      "first": {
+        "offset": 32,
+        "expected": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "observed": {
+          "id": 2997,
+          "text": " Your"
+        },
+        "expected_source": null,
+        "observed_source": null,
+        "incoming_cursor": 54,
+        "lookup_cursor": 54,
+        "release_armed": false,
+        "action": "released"
+      },
+      "fourth_entry": {
+        "offset": 27,
+        "expected": {
+          "id": 1588,
+          "text": " black"
+        },
+        "observed": {
+          "id": 1588,
+          "text": " black"
+        },
+        "expected_source": 50,
+        "observed_source": 50,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "fourth_home_entry"
+      },
+      "fourth_period": {
+        "offset": 31,
+        "expected": {
+          "id": 16,
+          "text": "."
+        },
+        "observed": {
+          "id": 16,
+          "text": "."
+        },
+        "expected_source": 54,
+        "observed_source": 54,
+        "incoming_cursor": 53,
+        "lookup_cursor": 53,
+        "release_armed": true,
+        "action": "fourth_home_continue"
+      },
+      "end": {
+        "offset": 32,
+        "expected": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "observed": {
+          "id": 2997,
+          "text": " Your"
+        },
+        "expected_source": null,
+        "observed_source": null,
+        "incoming_cursor": 54,
+        "lookup_cursor": 54,
+        "release_armed": false,
+        "action": "released"
+      }
+    },
+    {
+      "arm": "eos",
+      "first": {
+        "offset": 28,
+        "expected": {
+          "id": 2330,
+          "text": " ash"
+        },
+        "observed": {
+          "id": 16,
+          "text": "."
+        },
+        "expected_source": 51,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "released"
+      },
+      "fourth_entry": {
+        "offset": 27,
+        "expected": {
+          "id": 1588,
+          "text": " black"
+        },
+        "observed": {
+          "id": 1588,
+          "text": " black"
+        },
+        "expected_source": 50,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "released"
+      },
+      "fourth_period": {
+        "offset": 31,
+        "expected": {
+          "id": 16,
+          "text": "."
+        },
+        "observed": null,
+        "expected_source": 54,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": null
+      },
+      "end": {
+        "offset": 32,
+        "expected": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "observed": null,
+        "expected_source": null,
+        "observed_source": null,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": null
+      }
+    },
+    {
+      "arm": "both",
+      "first": null,
+      "fourth_entry": {
+        "offset": 27,
+        "expected": {
+          "id": 1588,
+          "text": " black"
+        },
+        "observed": {
+          "id": 1588,
+          "text": " black"
+        },
+        "expected_source": 50,
+        "observed_source": 50,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "fourth_home_entry"
+      },
+      "fourth_period": {
+        "offset": 31,
+        "expected": {
+          "id": 16,
+          "text": "."
+        },
+        "observed": {
+          "id": 16,
+          "text": "."
+        },
+        "expected_source": 54,
+        "observed_source": 54,
+        "incoming_cursor": 53,
+        "lookup_cursor": 53,
+        "release_armed": true,
+        "action": "fourth_home_continue"
+      },
+      "end": {
+        "offset": 32,
+        "expected": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "observed": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "expected_source": null,
+        "observed_source": null,
+        "incoming_cursor": 54,
+        "lookup_cursor": 54,
+        "release_armed": false,
+        "action": "fourth_home_eos"
+      }
+    },
+    {
+      "arm": "decoy",
+      "first": {
+        "offset": 28,
+        "expected": {
+          "id": 2330,
+          "text": " ash"
+        },
+        "observed": {
+          "id": 3646,
+          "text": " wool"
+        },
+        "expected_source": 51,
+        "observed_source": 38,
+        "incoming_cursor": 37,
+        "lookup_cursor": 37,
+        "release_armed": false,
+        "action": "fourth_home_continue"
+      },
+      "fourth_entry": {
+        "offset": 27,
+        "expected": {
+          "id": 1588,
+          "text": " black"
+        },
+        "observed": {
+          "id": 1588,
+          "text": " black"
+        },
+        "expected_source": 50,
+        "observed_source": 37,
+        "incoming_cursor": null,
+        "lookup_cursor": null,
+        "release_armed": false,
+        "action": "fourth_home_entry"
+      },
+      "fourth_period": {
+        "offset": 31,
+        "expected": {
+          "id": 16,
+          "text": "."
+        },
+        "observed": {
+          "id": 16,
+          "text": "."
+        },
+        "expected_source": 54,
+        "observed_source": 41,
+        "incoming_cursor": 40,
+        "lookup_cursor": 40,
+        "release_armed": true,
+        "action": "fourth_home_continue"
+      },
+      "end": {
+        "offset": 32,
+        "expected": {
+          "id": 1,
+          "text": "EOS"
+        },
+        "observed": {
+          "id": 617,
+          "text": " You"
+        },
+        "expected_source": null,
+        "observed_source": null,
+        "incoming_cursor": 41,
+        "lookup_cursor": 41,
+        "release_armed": false,
+        "action": "released"
+      }
+    }
+  ]
+}

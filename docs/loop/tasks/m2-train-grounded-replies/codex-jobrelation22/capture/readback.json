@@ -1,0 +1,28 @@
+{
+  "rows": 320,
+  "opposite_order_pairs": 160,
+  "matched_legacy_keys": true,
+  "all_writer_rows_strict": true,
+  "all_pair_history_and_source_coordinates_match": true,
+  "all_physical_entries_and_roles_match": true,
+  "all_relation_addresses_match_blind_plan": true,
+  "designated_decoy_rows": 320,
+  "all_rival_counts": [
+    {
+      "same_token_rivals_per_prompt": 1,
+      "rows": 320
+    }
+  ],
+  "all_rival_fences": [
+    {
+      "fence": "current_user",
+      "rivals": 320
+    }
+  ],
+  "all_rivals_with_connector": 0,
+  "stock_first_eos": 320,
+  "stock_second_eos": 320,
+  "stock_exact": 0,
+  "gold_through_eos_min": 25,
+  "gold_through_eos_max": 39
+}

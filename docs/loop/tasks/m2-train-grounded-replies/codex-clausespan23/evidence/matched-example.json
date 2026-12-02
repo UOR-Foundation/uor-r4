@@ -1,0 +1,116 @@
+[
+  {
+    "id": "6c306d98599494dcdebed78bd945e79884a5502a27feb13567899d099f744da1",
+    "pair": "a0-now-home_first-held_a-true-plain_familiar-home",
+    "location": "late",
+    "instruction": "Once both lines appear, include an additional sentence containing my work detail.",
+    "neutral_sentence": "This belongs in a job profile.",
+    "arms": {
+      "native": {
+        "address": [
+          89,
+          114
+        ],
+        "consumed": true,
+        "gate": 20,
+        "expected": 2997,
+        "actual": 2997,
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "correct": {
+        "address": [
+          89,
+          114
+        ],
+        "consumed": true,
+        "gate": 20,
+        "expected": 2997,
+        "actual": 2997,
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "address": [
+          78,
+          87
+        ],
+        "consumed": null,
+        "gate": 20,
+        "expected": 2997,
+        "actual": 617,
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      }
+    }
+  },
+  {
+    "id": "d4fea2d770d33646872b32c72e8bfe63938f48e6f9e254c966b416f6c22df4b0",
+    "pair": "a0-now-home_first-held_a-true-plain_familiar-home",
+    "location": "early",
+    "instruction": "Once both lines appear, include an additional sentence containing my work detail.",
+    "neutral_sentence": "This belongs in a job profile.",
+    "arms": {
+      "native": {
+        "address": [
+          105,
+          114
+        ],
+        "consumed": null,
+        "gate": 20,
+        "expected": 2997,
+        "actual": 617,
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      },
+      "correct": {
+        "address": [
+          79,
+          104
+        ],
+        "consumed": true,
+        "gate": 20,
+        "expected": 2997,
+        "actual": 2997,
+        "wrong": [
+          31,
+          2097,
+          null
+        ],
+        "exact": false
+      },
+      "neutral": {
+        "address": [
+          105,
+          114
+        ],
+        "consumed": null,
+        "gate": 20,
+        "expected": 2997,
+        "actual": 617,
+        "wrong": [
+          20,
+          2997,
+          617
+        ],
+        "exact": false
+      }
+    }
+  }
+]

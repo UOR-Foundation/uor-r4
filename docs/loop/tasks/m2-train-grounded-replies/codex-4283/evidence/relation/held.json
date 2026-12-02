@@ -1,0 +1,322 @@
+{
+  "all": {
+    "baseline": {
+      "binary_equal_distinct_geometry": 0,
+      "binary_equal_exact_point_alias": 0,
+      "binary_loss": 128,
+      "binary_strict_gold": 128,
+      "binary_win_and_changed_heading_third_strictly_below_both": 32,
+      "binary_win_and_same_heading_third_strictly_below_both": 96,
+      "binary_win_and_third_minimum_tied": 0,
+      "binary_win_and_third_strictly_below_both": 96,
+      "binary_win_minus_unrestricted_strict_gold": 96,
+      "changed_heading_third_strictly_below_both": 96,
+      "exchange_minus_gold": {
+        "lower_median": -32,
+        "max": 40,
+        "min": -48,
+        "upper_median": 24
+      },
+      "same_heading_third_strictly_below_both": 224,
+      "third_minimum_tied_at_binary_minimum": 0,
+      "third_strictly_below_both": 224,
+      "unrestricted_strict_gold": 32
+    },
+    "baseline_both_binary": 64,
+    "baseline_both_binary_minus_both_unrestricted": 64,
+    "baseline_both_unrestricted": 0,
+    "binary_transitions": {
+      "loss to loss": 64,
+      "loss to win": 64,
+      "win to loss": 64,
+      "win to win": 64
+    },
+    "candidate": {
+      "binary_equal_distinct_geometry": 0,
+      "binary_equal_exact_point_alias": 0,
+      "binary_loss": 128,
+      "binary_strict_gold": 128,
+      "binary_win_and_changed_heading_third_strictly_below_both": 0,
+      "binary_win_and_same_heading_third_strictly_below_both": 104,
+      "binary_win_and_third_minimum_tied": 0,
+      "binary_win_and_third_strictly_below_both": 104,
+      "binary_win_minus_unrestricted_strict_gold": 104,
+      "changed_heading_third_strictly_below_both": 64,
+      "exchange_minus_gold": {
+        "lower_median": -2,
+        "max": 20,
+        "min": -10,
+        "upper_median": 8
+      },
+      "same_heading_third_strictly_below_both": 232,
+      "third_minimum_tied_at_binary_minimum": 0,
+      "third_strictly_below_both": 232,
+      "unrestricted_strict_gold": 24
+    },
+    "candidate_both_binary": 64,
+    "candidate_both_binary_minus_both_unrestricted": 64,
+    "candidate_both_unrestricted": 0,
+    "canonical_evidence_conflict_pairs": 0,
+    "endpoints": 256,
+    "exact_exchange_alias_endpoints": 0,
+    "gold_ordered_third_alias_endpoints": 0,
+    "oracle_supplied_contender_locations": 256,
+    "paired": 128,
+    "strict_binary_geometry_only_both_upper_bound": 128,
+    "strict_binary_geometry_only_endpoint_upper_bound": 256
+  },
+  "by_family": {
+    "mailroom": {
+      "baseline": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 64,
+        "binary_strict_gold": 0,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 0,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 0,
+        "binary_win_minus_unrestricted_strict_gold": 0,
+        "changed_heading_third_strictly_below_both": 64,
+        "exchange_minus_gold": {
+          "lower_median": -32,
+          "max": -32,
+          "min": -32,
+          "upper_median": -32
+        },
+        "same_heading_third_strictly_below_both": 64,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 64,
+        "unrestricted_strict_gold": 0
+      },
+      "baseline_both_binary": 0,
+      "baseline_both_binary_minus_both_unrestricted": 0,
+      "baseline_both_unrestricted": 0,
+      "binary_transitions": {
+        "loss to win": 64
+      },
+      "candidate": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 0,
+        "binary_strict_gold": 64,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 56,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 56,
+        "binary_win_minus_unrestricted_strict_gold": 56,
+        "changed_heading_third_strictly_below_both": 0,
+        "exchange_minus_gold": {
+          "lower_median": 20,
+          "max": 20,
+          "min": 20,
+          "upper_median": 20
+        },
+        "same_heading_third_strictly_below_both": 56,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 56,
+        "unrestricted_strict_gold": 8
+      },
+      "candidate_both_binary": 32,
+      "candidate_both_binary_minus_both_unrestricted": 32,
+      "candidate_both_unrestricted": 0,
+      "canonical_evidence_conflict_pairs": 0,
+      "endpoints": 64,
+      "exact_exchange_alias_endpoints": 0,
+      "gold_ordered_third_alias_endpoints": 0,
+      "oracle_supplied_contender_locations": 64,
+      "paired": 32,
+      "strict_binary_geometry_only_both_upper_bound": 32,
+      "strict_binary_geometry_only_endpoint_upper_bound": 64
+    },
+    "reading-room": {
+      "baseline": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 0,
+        "binary_strict_gold": 64,
+        "binary_win_and_changed_heading_third_strictly_below_both": 32,
+        "binary_win_and_same_heading_third_strictly_below_both": 64,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 64,
+        "binary_win_minus_unrestricted_strict_gold": 64,
+        "changed_heading_third_strictly_below_both": 32,
+        "exchange_minus_gold": {
+          "lower_median": 40,
+          "max": 40,
+          "min": 40,
+          "upper_median": 40
+        },
+        "same_heading_third_strictly_below_both": 64,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 64,
+        "unrestricted_strict_gold": 0
+      },
+      "baseline_both_binary": 32,
+      "baseline_both_binary_minus_both_unrestricted": 32,
+      "baseline_both_unrestricted": 0,
+      "binary_transitions": {
+        "win to loss": 64
+      },
+      "candidate": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 64,
+        "binary_strict_gold": 0,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 0,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 0,
+        "binary_win_minus_unrestricted_strict_gold": 0,
+        "changed_heading_third_strictly_below_both": 0,
+        "exchange_minus_gold": {
+          "lower_median": -10,
+          "max": -10,
+          "min": -10,
+          "upper_median": -10
+        },
+        "same_heading_third_strictly_below_both": 64,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 64,
+        "unrestricted_strict_gold": 0
+      },
+      "candidate_both_binary": 0,
+      "candidate_both_binary_minus_both_unrestricted": 0,
+      "candidate_both_unrestricted": 0,
+      "canonical_evidence_conflict_pairs": 0,
+      "endpoints": 64,
+      "exact_exchange_alias_endpoints": 0,
+      "gold_ordered_third_alias_endpoints": 0,
+      "oracle_supplied_contender_locations": 64,
+      "paired": 32,
+      "strict_binary_geometry_only_both_upper_bound": 32,
+      "strict_binary_geometry_only_endpoint_upper_bound": 64
+    },
+    "ticket-window": {
+      "baseline": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 64,
+        "binary_strict_gold": 0,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 0,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 0,
+        "binary_win_minus_unrestricted_strict_gold": 0,
+        "changed_heading_third_strictly_below_both": 0,
+        "exchange_minus_gold": {
+          "lower_median": -48,
+          "max": -48,
+          "min": -48,
+          "upper_median": -48
+        },
+        "same_heading_third_strictly_below_both": 64,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 64,
+        "unrestricted_strict_gold": 0
+      },
+      "baseline_both_binary": 0,
+      "baseline_both_binary_minus_both_unrestricted": 0,
+      "baseline_both_unrestricted": 0,
+      "binary_transitions": {
+        "loss to loss": 64
+      },
+      "candidate": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 64,
+        "binary_strict_gold": 0,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 0,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 0,
+        "binary_win_minus_unrestricted_strict_gold": 0,
+        "changed_heading_third_strictly_below_both": 64,
+        "exchange_minus_gold": {
+          "lower_median": -2,
+          "max": -2,
+          "min": -2,
+          "upper_median": -2
+        },
+        "same_heading_third_strictly_below_both": 64,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 64,
+        "unrestricted_strict_gold": 0
+      },
+      "candidate_both_binary": 0,
+      "candidate_both_binary_minus_both_unrestricted": 0,
+      "candidate_both_unrestricted": 0,
+      "canonical_evidence_conflict_pairs": 0,
+      "endpoints": 64,
+      "exact_exchange_alias_endpoints": 0,
+      "gold_ordered_third_alias_endpoints": 0,
+      "oracle_supplied_contender_locations": 64,
+      "paired": 32,
+      "strict_binary_geometry_only_both_upper_bound": 32,
+      "strict_binary_geometry_only_endpoint_upper_bound": 64
+    },
+    "town-hall": {
+      "baseline": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 0,
+        "binary_strict_gold": 64,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 32,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 32,
+        "binary_win_minus_unrestricted_strict_gold": 32,
+        "changed_heading_third_strictly_below_both": 0,
+        "exchange_minus_gold": {
+          "lower_median": 24,
+          "max": 24,
+          "min": 24,
+          "upper_median": 24
+        },
+        "same_heading_third_strictly_below_both": 32,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 32,
+        "unrestricted_strict_gold": 32
+      },
+      "baseline_both_binary": 32,
+      "baseline_both_binary_minus_both_unrestricted": 32,
+      "baseline_both_unrestricted": 0,
+      "binary_transitions": {
+        "win to win": 64
+      },
+      "candidate": {
+        "binary_equal_distinct_geometry": 0,
+        "binary_equal_exact_point_alias": 0,
+        "binary_loss": 0,
+        "binary_strict_gold": 64,
+        "binary_win_and_changed_heading_third_strictly_below_both": 0,
+        "binary_win_and_same_heading_third_strictly_below_both": 48,
+        "binary_win_and_third_minimum_tied": 0,
+        "binary_win_and_third_strictly_below_both": 48,
+        "binary_win_minus_unrestricted_strict_gold": 48,
+        "changed_heading_third_strictly_below_both": 0,
+        "exchange_minus_gold": {
+          "lower_median": 8,
+          "max": 8,
+          "min": 8,
+          "upper_median": 8
+        },
+        "same_heading_third_strictly_below_both": 48,
+        "third_minimum_tied_at_binary_minimum": 0,
+        "third_strictly_below_both": 48,
+        "unrestricted_strict_gold": 16
+      },
+      "candidate_both_binary": 32,
+      "candidate_both_binary_minus_both_unrestricted": 32,
+      "candidate_both_unrestricted": 0,
+      "canonical_evidence_conflict_pairs": 0,
+      "endpoints": 64,
+      "exact_exchange_alias_endpoints": 0,
+      "gold_ordered_third_alias_endpoints": 0,
+      "oracle_supplied_contender_locations": 64,
+      "paired": 32,
+      "strict_binary_geometry_only_both_upper_bound": 32,
+      "strict_binary_geometry_only_endpoint_upper_bound": 64
+    }
+  }
+}

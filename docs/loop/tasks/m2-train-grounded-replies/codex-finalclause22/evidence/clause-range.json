@@ -1,0 +1,48 @@
+{
+  "rows": 512,
+  "equal": 512,
+  "within": 512,
+  "status": [
+    {
+      "value": "selected",
+      "count": 512
+    }
+  ],
+  "holes": [
+    {
+      "value": 0,
+      "count": 448
+    },
+    {
+      "value": 1,
+      "count": 64
+    }
+  ],
+  "negations": [
+    {
+      "value": [
+        false,
+        false
+      ],
+      "count": 32
+    },
+    {
+      "value": [
+        true,
+        true
+      ],
+      "count": 160
+    }
+  ],
+  "negated_home_stops": {
+    "n": 128,
+    "equal": 128,
+    "negation_kept": [
+      {
+        "value": true,
+        "count": 128
+      }
+    ]
+  },
+  "mismatches": []
+}

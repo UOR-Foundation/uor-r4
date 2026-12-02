@@ -1,0 +1,12 @@
+fresh.baseline.jsonl	byte-identical
+fresh.home-correct.jsonl	byte-identical
+fresh.home-native.jsonl	byte-identical
+fresh.home-swapped.jsonl	byte-identical
+fresh.job-correct.jsonl	byte-identical
+fresh.job-native.jsonl	byte-identical
+fresh.job-swapped.jsonl	byte-identical
+fresh.native-correct.jsonl	byte-identical
+fresh.native-native.jsonl	byte-identical
+fresh.native-swapped.jsonl	byte-identical
+fresh.stock.jsonl	byte-identical
+fresh.baseline-projection.jsonl	byte-identical

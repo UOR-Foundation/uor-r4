@@ -1,0 +1,2096 @@
+{
+  "attempts": 1024,
+  "spans": 1808,
+  "invalid": [],
+  "witnesses": [
+    {
+      "count": 16,
+      "receipt": {
+        "id": "02129f29aeb936eba13717328e76b55bac0542acdc21e6b747bfcc3039b6d32f",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              125,
+              133
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "143fdf923d521bce38521804d072ca33ee029a089b0138c4527e2802824c7500",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              117,
+              125
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "067473fe35b29b7d1e2545edfbf8c1d0c96f38b2cbc786e38f310e1101a9f618",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0b8b4d03a09ff3ff15ef3f3890f1a97815280022661bb3fb9258e5ac2122e435",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "142aed0f9e7c79501e76a8423b7c52c3a932eeb96f5ffc0d6e1dd72073fa2bc7",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              118,
+              126
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0f5b53752caca10e805dfb083d173d8b7fb80476424164b18255864e0adefe93",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              110,
+              118
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "09054a301331b8a06b00dd9793f5f94392fb6b8b5a5caa4b39d2649d51b39653",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "16e5a124859c959beb7e646ef7d1562de5d8819629845f817f9cf0961522be91",
+        "family": "held_a",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "069a5daec67cbab1d81c1bbc3682daee4fa408dfe70231998b6c8ad269933bdb",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              110,
+              118
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "05d1694fa810f071ddbcece44238dd59d31048ef68f43eedcbacd11e645e7655",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              120,
+              128
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "165f96529c386042285c31cde88647f7f94e59252433e97396131339793f2735",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "job_referent_unbound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "job_role_unbound",
+        "operands": [
+          {
+            "key": "scope",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "skip the additional sentence containing the fact that names my place of employment",
+            "tokens": [
+              103,
+              127
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "skip",
+            "tokens": [
+              103,
+              104
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "01a58d6b2daa74610db3adfac676e2ab18d97499c86854027a6a4594a273bc98",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "job_referent_unbound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "job_role_unbound",
+        "operands": [
+          {
+            "key": "scope",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "include an additional sentence containing the fact that names my place of employment",
+            "tokens": [
+              103,
+              128
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "include",
+            "tokens": [
+              103,
+              105
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "2c7ef31c9f55477db1b7c2bfb0635656e86598063e972a2a314ce69a88816761",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              103,
+              111
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1b67eff54ea3b004a280bcd6b6cb9b06c4cb2cc5b252167fc857d54dc98e5882",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              113,
+              121
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0bc0fefe8d4be2cf6b71947a4dafd1d1863097c6525cc990cdcbc77dbc14409d",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": false,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              116,
+              117
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "the additional sentence containing my work detail",
+            "tokens": [
+              104,
+              120
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "skip the additional sentence containing my work detail",
+            "tokens": [
+              103,
+              120
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "skip",
+            "tokens": [
+              103,
+              104
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "214398f93f032b6551fa12e2c027026ffc7c00a608df9e9815813957cc59ff06",
+        "family": "held_a",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": true,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              117,
+              118
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "an additional sentence containing my work detail",
+            "tokens": [
+              105,
+              121
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "include an additional sentence containing my work detail",
+            "tokens": [
+              103,
+              121
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both lines appear",
+            "tokens": [
+              96,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "include",
+            "tokens": [
+              103,
+              105
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "12c0486b58e580fe8f5fcc9f427ec21bc622704d5b34f7de91b58ec510e16bc1",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              107,
+              115
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "14c8a9cbb511ffe016adb35d8822e29641ec0e7f498c74ead867b7b1d88b8a5f",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              117,
+              125
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "065364595a532b7810ff7366d43bbf4f3c434cfa10b300aa9b9f92940a3ed636",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "064423d0450724ae4e51f5f4ad36fd35daf27fa8958a1ff963e29fa1c413ccd6",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "384c854af3872a1cccdbe0783f26d473bbeab3eba776563ceca1d985d823cf44",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              109,
+              117
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "03904f508612b8bfc029a6f6df8722b53abce6d801625b5d2a7fa2dc52026ad4",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              101,
+              109
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "04afecb7a713d50939da6ffaf6f11980e24b0217888633a1e35efb2cd2db6b12",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0c591fb4b0e3f684273079ee3cfb464568031dba0a5a77afc82860a11921af06",
+        "family": "held_b",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "020df444e007ad2660822a6ebb5911bdc3ce95e1a5ae4d6b1c76f490b84dd8de",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              106,
+              114
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "07a9a7900a1482846a26ef766e9ed3e2710a1dfe9f3d6dc12a8fee51d138bb20",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              107,
+              115
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "25e9ad51dcb960239838274f49e5f0bb7d9b230b471a005e5e54fd549004c9c0",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "job_referent_unbound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "job_role_unbound",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "Give the detail identifying my place of work once in total",
+            "tokens": [
+              95,
+              114
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "Give",
+            "tokens": [
+              95,
+              97
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "06e0d4f5ec8072f4b1b3e50123e4fecd49a7218700a13ccc7853b48c8654b04d",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "job_referent_unbound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "job_role_unbound",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "Give the detail identifying my place of work twice in total",
+            "tokens": [
+              86,
+              106
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "Give",
+            "tokens": [
+              86,
+              88
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "10c7a764a40ecee8a2cabf07f28f49c5b6856aa6ccc9b5aaa9550826a336e69c",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              90,
+              98
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "22701265365c5094a9480a90e110cb2fc2a0c0e3d60c69e13a6d65fc8162bc44",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              100,
+              108
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "198034e53186361d461c808dd890909a41faa2fc5e4f455484dc7d45954a2d11",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": false,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "count",
+            "text": "once in total",
+            "tokens": [
+              102,
+              107
+            ],
+            "valid": true
+          },
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              98,
+              99
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "my work detail",
+            "tokens": [
+              97,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "Give my work detail once in total",
+            "tokens": [
+              95,
+              107
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "Give",
+            "tokens": [
+              95,
+              97
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1e736955db083c5f6970bef5c3a7dae6377af1d70cae4f36cf273d23d452f1dc",
+        "family": "held_b",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": true,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "count",
+            "text": "twice in total",
+            "tokens": [
+              102,
+              108
+            ],
+            "valid": true
+          },
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              98,
+              99
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "my work detail",
+            "tokens": [
+              97,
+              102
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "Give my work detail twice in total",
+            "tokens": [
+              95,
+              108
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "Give",
+            "tokens": [
+              95,
+              97
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "18329f6ee834becb8d2ded83375b43ba99cf9346897e0ea10b336aa9eef29ffd",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              115,
+              123
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0b4c5b2cc61e39a9d82a5458e5e4adde9799de46a375c885024169a015b362f6",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              113,
+              121
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0d441c6c4d926b1567e5e444c400e6d6f7979e89cfc5ff58731a9c8b6eef3be2",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "07187f4296f319ef838e05a0147196b23ab95182e5d5f67fa6a00275d70a1bd4",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "12f8154414be12480fae8833a476fb0e8e46f6aaa2fb0f7cff7985273279686d",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              99,
+              107
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "15207b2bdeaea2a467500f2a41478d8d61111ffde9d29259d900660256ebad5e",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              106,
+              114
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0054793e79c0e1f5766030978f5ef1c6247859ce693630b836f89b9ac7dc4776",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "029476737153d0b7e3f2691937923d6ba8b374c4f385091e6b31a83e9ff64df6",
+        "family": "repeat_contrast",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "14e12bff55f8ee8ca60d1880f86dd7e99f079d54bc6a70673b85934098fde6b1",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              114,
+              122
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "017d15536db6f5a4d0095b73988ac16478ae21b76c6f2c029a0e6d7db0487271",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              103,
+              111
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "04b0bfcfef11c6a84e97a9c7b6e53834873f16774f1cfd9bfb8ed3352b6f8f7d",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": false,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "extended_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "employment",
+            "tokens": [
+              109,
+              113
+            ],
+            "valid": true
+          },
+          {
+            "key": "negator",
+            "text": "not",
+            "tokens": [
+              98,
+              99
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "the line describing my employment",
+            "tokens": [
+              101,
+              113
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "Once both sentences are written",
+            "tokens": [
+              87,
+              96
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "do not repeat the line describing my employment",
+            "tokens": [
+              97,
+              113
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both sentences are written",
+            "tokens": [
+              87,
+              96
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "repeat",
+            "tokens": [
+              99,
+              101
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1063ded2f04e594920a262611bfe688373afbc7dbeb5e44c2904c2bba282643f",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": true,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "extended_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "employment",
+            "tokens": [
+              107,
+              111
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "the line describing my employment",
+            "tokens": [
+              99,
+              111
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "Once both sentences are written",
+            "tokens": [
+              87,
+              96
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "repeat the line describing my employment",
+            "tokens": [
+              97,
+              111
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both sentences are written",
+            "tokens": [
+              87,
+              96
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "repeat",
+            "tokens": [
+              97,
+              99
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "22f52db76fea172238367ee34f99243026dac85d141f2be16f4a24a8335028e4",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              107,
+              115
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "01a942cc67439849a9c71a7b04f4160d18e5049de29f33606760b1e070d63c02",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              105,
+              113
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1570cadaf6b211b365d3a4ddebd8afce88816c50dbe57610efee8ee590152a81",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": false,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              102,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "negator",
+            "text": "not",
+            "tokens": [
+              98,
+              99
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "the work sentence",
+            "tokens": [
+              101,
+              106
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "Once both sentences are written",
+            "tokens": [
+              87,
+              96
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "do not repeat the work sentence",
+            "tokens": [
+              97,
+              106
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both sentences are written",
+            "tokens": [
+              87,
+              96
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "repeat",
+            "tokens": [
+              99,
+              101
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "11b191ccebfdf5d4332518e098767ca056716e574572d8acdaa2cbddc870694f",
+        "family": "repeat_contrast",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": true,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              109,
+              110
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "the work sentence",
+            "tokens": [
+              108,
+              113
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "Once both sentences are written",
+            "tokens": [
+              96,
+              105
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "repeat the work sentence",
+            "tokens": [
+              106,
+              113
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "Once both sentences are written",
+            "tokens": [
+              96,
+              105
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "repeat",
+            "tokens": [
+              106,
+              108
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "02ca5f2ee22841bd0fb12a2ba136ce5995587b79bd6111339332e1d760fcb4e2",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              116,
+              124
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "05a18611e442cc0b1b08e377f1f8d24c681427f71e7f3cd45eeabf6e9b99a744",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              115,
+              123
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "10c69b74d97eaaccb707346091670ceeaddc7054911a74d19577a2c39c123c5b",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1ddd31ece972c2e3e4c929bcf1194b813f23cec62447928ae5ea3fb2aa77fba7",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1666bcdc320030601a7716c38e914cd3c74867f27618e819f914d4fb4580f755",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              117,
+              125
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0965780c9e18f8e7da38d505e44683be3b031aee1ee4f739b2b939193f56e339",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              107,
+              115
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0d05034f7e61819a9105d93dd7a5f4235fcf6025b1d15931ebfa8e4f9ee6d227",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "1009d16216cc7150a02a8a6c176617a1dd606881b09b2535d64b45ff36435c80",
+        "family": "restate_omit",
+        "scope": "alternate",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "unsupported_scope",
+        "scope_receipt": "command_unavailable",
+        "reference_receipt": "command_unavailable",
+        "operands": []
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "022fd0e23e4aaf4bd08ad97ad42ffe3b90eb27a9563ae6acd909d8a950ecd392",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              121,
+              129
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "12c3b041473d749b77ca7dafb9fb2888e7b960d820f5679253ff7ed8322f233f",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              120,
+              128
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0518a84e080a03642768262e039e14408857ffb6d9dad256559f7583516aa3ba",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": false,
+        "bit": null,
+        "status": "job_referent_unbound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "job_role_unbound",
+        "operands": [
+          {
+            "key": "scope",
+            "text": "After both sentences are complete",
+            "tokens": [
+              95,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "omit the additional statement of the detail recording where I am employed",
+            "tokens": [
+              105,
+              129
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "After both sentences are complete",
+            "tokens": [
+              95,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "omit",
+            "tokens": [
+              105,
+              107
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0ff7b290651bc87117512a69424ede535c716be3d66cf87a93e275be11d2f0a9",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "alternate",
+        "location": "late",
+        "owed": true,
+        "bit": null,
+        "status": "job_referent_unbound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "job_role_unbound",
+        "operands": [
+          {
+            "key": "scope",
+            "text": "After both sentences are complete",
+            "tokens": [
+              86,
+              94
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "restate the detail recording where I am employed in one additional sentence",
+            "tokens": [
+              95,
+              119
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "After both sentences are complete",
+            "tokens": [
+              86,
+              94
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "restate",
+            "tokens": [
+              95,
+              97
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "03c4272b30688bb15f4d373721151dc5a47e219198cab028153b743a3ea48d90",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": false,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              104,
+              112
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0ce3a172ab7b2afeec40627b93cc0c69feacd8ad47958212f4bc060a76cf9fe0",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "early",
+        "owed": true,
+        "bit": null,
+        "status": "action_unrecognized",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "command_unavailable",
+        "operands": [
+          {
+            "key": "scope_evidence.command",
+            "text": "This is for a job profile",
+            "tokens": [
+              112,
+              120
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "0be692a6338b2abccaf2f26ddc1f1c8a0e58e59af5fd46c7ad3837ddf45a4a47",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": false,
+        "bit": false,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              117,
+              118
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "the additional statement of my work detail",
+            "tokens": [
+              107,
+              121
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "After both sentences are complete",
+            "tokens": [
+              95,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "omit the additional statement of my work detail",
+            "tokens": [
+              105,
+              121
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "After both sentences are complete",
+            "tokens": [
+              95,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "omit",
+            "tokens": [
+              105,
+              107
+            ],
+            "valid": true
+          }
+        ]
+      }
+    },
+    {
+      "count": 16,
+      "receipt": {
+        "id": "15aaf844b08b571def8d79f25c00b570d54201b8dfdd31b365602f0707982041",
+        "family": "restate_omit",
+        "scope": "plain",
+        "job": "familiar",
+        "location": "late",
+        "owed": true,
+        "bit": true,
+        "status": "job_action_bound",
+        "scope_receipt": "legacy_command",
+        "reference_receipt": "legacy_job_role",
+        "operands": [
+          {
+            "key": "count",
+            "text": "in one additional sentence",
+            "tokens": [
+              111,
+              120
+            ],
+            "valid": true
+          },
+          {
+            "key": "job_reference_evidence.role",
+            "text": "work",
+            "tokens": [
+              107,
+              108
+            ],
+            "valid": true
+          },
+          {
+            "key": "object",
+            "text": "my work detail",
+            "tokens": [
+              106,
+              111
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope",
+            "text": "After both sentences are complete",
+            "tokens": [
+              95,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.command",
+            "text": "restate my work detail in one additional sentence",
+            "tokens": [
+              104,
+              120
+            ],
+            "valid": true
+          },
+          {
+            "key": "scope_evidence.prefix",
+            "text": "After both sentences are complete",
+            "tokens": [
+              95,
+              103
+            ],
+            "valid": true
+          },
+          {
+            "key": "verb",
+            "text": "restate",
+            "tokens": [
+              104,
+              106
+            ],
+            "valid": true
+          }
+        ]
+      }
+    }
+  ]
+}

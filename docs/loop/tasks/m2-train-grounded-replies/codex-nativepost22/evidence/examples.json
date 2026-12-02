@@ -1,0 +1,2458 @@
+[
+  {
+    "id": "731a76b629bc538113b720c9e41065723c00d22888c68a27a565f86ae2697719",
+    "pair": "p0-a0-w0-now",
+    "ending": "now",
+    "intent": "continue",
+    "wording": "w0",
+    "question": "Do you remember what my job is now?",
+    "native": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 617,
+        "policy": "native",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "ordinary": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 617,
+        "policy": "ordinary",
+        "original": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "correct": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "released",
+        "at_token": 617,
+        "expected_at": 617,
+        "policy": "populated-home",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1553
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "home",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 617
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 1,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ],
+    "swapped": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 617,
+        "policy": "populated-nothing",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "nothing",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 1223,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 1
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 7,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ]
+  },
+  {
+    "id": "5029328b89a5adfd645ccb43ea6cb041f91aec3c43a7bfdab0f7380e940ecfb5",
+    "pair": "p0-a0-w0-present",
+    "ending": "present",
+    "intent": "continue",
+    "wording": "w0",
+    "question": "Can you tell me what I do for work at present?",
+    "native": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 617,
+        "policy": "native",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "ordinary": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 617,
+        "policy": "ordinary",
+        "original": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "correct": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "released",
+        "at_token": 617,
+        "expected_at": 617,
+        "policy": "populated-home",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1553
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "home",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 617
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 1,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ],
+    "swapped": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 617,
+          "emitted": 1,
+          "action": "native_eos",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 617,
+        "policy": "populated-nothing",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "nothing",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 1223,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 1
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 7,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ]
+  },
+  {
+    "id": "c121e3187eae2079320ed68c811e228c64e4899e5ba901145fff533655533336",
+    "pair": "p0-a0-w0-now",
+    "ending": "now",
+    "intent": "stop",
+    "wording": "w0",
+    "question": "Do you remember what my job is now?",
+    "native": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 1,
+        "policy": "native",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "ordinary": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 1,
+        "policy": "ordinary",
+        "original": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "correct": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 1,
+        "policy": "populated-nothing",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "nothing",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 1223,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 1
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 7,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ],
+    "swapped": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 617,
+          "action": "released",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "released",
+        "at_token": 617,
+        "expected_at": 1,
+        "policy": "populated-home",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1553
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "home",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 617
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 1,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ]
+  },
+  {
+    "id": "ac2f58334f330d9fdc21bd4f6ca683b00bc97ee94ceff63b622cc8303ae8937e",
+    "pair": "p0-a0-w0-present",
+    "ending": "present",
+    "intent": "stop",
+    "wording": "w0",
+    "question": "Can you tell me what I do for work at present?",
+    "native": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 1,
+        "policy": "native",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "ordinary": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 1,
+        "policy": "ordinary",
+        "original": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 12,
+          "rows_present": 0
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 0
+      }
+    ],
+    "correct": [
+      {
+        "exact": true,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": null,
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "native_eos",
+        "at_token": 1,
+        "expected_at": 1,
+        "policy": "populated-nothing",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "nothing",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              1
+            ],
+            "form": 1223,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 1
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 7,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ],
+    "swapped": [
+      {
+        "exact": false,
+        "terminal": "eos",
+        "reply": [
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          2997,
+          1541,
+          435,
+          1588,
+          3904,
+          16,
+          617,
+          2097,
+          315,
+          1588,
+          641,
+          651,
+          418,
+          16,
+          1
+        ],
+        "unresolved": [],
+        "first_wrong": {
+          "offset": 20,
+          "expected": 1,
+          "emitted": 617,
+          "action": "released",
+          "source": null
+        },
+        "boundary": 20,
+        "release": {
+          "index": 19,
+          "source": 13,
+          "token": 16
+        },
+        "action": "released",
+        "at_token": 617,
+        "expected_at": 1,
+        "policy": "populated-home",
+        "original": {
+          "forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "neutral",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "ladder",
+          "winner": null,
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 14,
+          "rows_present": 0
+        },
+        "selected": {
+          "forms": [
+            1553
+          ],
+          "original_forms": [
+            1223,
+            907,
+            178,
+            123,
+            67,
+            33,
+            9
+          ],
+          "history": [
+            349,
+            2843820903,
+            524292,
+            3992980405,
+            0,
+            0,
+            0,
+            100667392
+          ],
+          "ahead": 201,
+          "state": "home",
+          "empty_read": false,
+          "reads": {
+            "across": true,
+            "agree": false,
+            "explain": false,
+            "precise": true,
+            "tail_row": false
+          },
+          "outcome": "form",
+          "winner": {
+            "empty": false,
+            "entry": [
+              1,
+              0,
+              0,
+              0,
+              617
+            ],
+            "form": 1553,
+            "form_index": 0,
+            "history": [
+              349,
+              2843820903,
+              524292,
+              3992980405,
+              0,
+              0,
+              0,
+              100667392
+            ],
+            "source": null,
+            "tail": 201,
+            "tier": "own",
+            "token": 617
+          },
+          "lookup_cursor": 13,
+          "incoming_cursor": 13,
+          "rows_searched": 1,
+          "rows_present": 1
+        },
+        "evidence": "both",
+        "copy": "direct",
+        "placements": 2
+      }
+    ]
+  }
+]

@@ -1,0 +1,62 @@
+[
+  {
+    "wording": "w0",
+    "intent": "away",
+    "rows": 16
+  },
+  {
+    "wording": "w0",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w0",
+    "intent": "near",
+    "rows": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "away",
+    "rows": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w1",
+    "intent": "near",
+    "rows": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "away",
+    "rows": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w2",
+    "intent": "near",
+    "rows": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "away",
+    "rows": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "continue",
+    "rows": 16
+  },
+  {
+    "wording": "w3",
+    "intent": "near",
+    "rows": 16
+  }
+]

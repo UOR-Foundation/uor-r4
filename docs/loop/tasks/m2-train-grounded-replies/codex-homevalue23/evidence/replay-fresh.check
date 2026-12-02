@@ -1,0 +1,9 @@
+prior.json: OK
+baseline.json: OK
+auth.json: OK
+wrong.json: OK
+baseline-parity.check: OK
+joined.json: OK
+summary.json: OK
+coverage.json: OK
+All four raw streams, joined physical grades and aggregate grades reproduced byte for byte.

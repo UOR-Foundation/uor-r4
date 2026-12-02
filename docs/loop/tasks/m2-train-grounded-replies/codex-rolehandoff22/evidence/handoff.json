@@ -1,0 +1,748 @@
+{
+  "all": [
+    {
+      "arm": "eligible",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 144
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ],
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "statuses": [
+        {
+          "value": "disabled",
+          "n": 320
+        }
+      ],
+      "home_entry_attempts": 0,
+      "valid_home_copy": 0,
+      "wrong_same_token": 0,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 0,
+      "releases": 0,
+      "valid_releases": 0,
+      "live_job_wins": 0,
+      "selected_job_opener": 0,
+      "release_outcomes": [],
+      "release_row_evidence": [],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    },
+    {
+      "arm": "handoff",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "home",
+            1223,
+            2997
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 144
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ],
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 176
+        },
+        {
+          "value": [
+            [
+              1553,
+              617,
+              1675,
+              0
+            ],
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "statuses": [
+        {
+          "value": "initial_home_opener_absent",
+          "n": 320
+        }
+      ],
+      "home_entry_attempts": 0,
+      "valid_home_copy": 0,
+      "wrong_same_token": 0,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 0,
+      "releases": 0,
+      "valid_releases": 0,
+      "live_job_wins": 0,
+      "selected_job_opener": 0,
+      "release_outcomes": [],
+      "release_row_evidence": [],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    },
+    {
+      "arm": "both",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 144
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ],
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "statuses": [
+        {
+          "value": "initial_home_opener_absent",
+          "n": 176
+        },
+        {
+          "value": "job_opening_miss",
+          "n": 144
+        }
+      ],
+      "home_entry_attempts": 144,
+      "valid_home_copy": 144,
+      "wrong_same_token": 0,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 144,
+      "releases": 144,
+      "valid_releases": 144,
+      "live_job_wins": 0,
+      "selected_job_opener": 0,
+      "release_outcomes": [
+        {
+          "value": [
+            [
+              1223
+            ],
+            "ladder",
+            null,
+            null,
+            1
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            [
+              1223
+            ],
+            "ladder",
+            null,
+            null,
+            955
+          ],
+          "n": 64
+        }
+      ],
+      "release_row_evidence": [
+        {
+          "value": [
+            [
+              1223,
+              "own",
+              "answer",
+              false,
+              []
+            ],
+            [
+              1223,
+              "shared",
+              "answer",
+              false,
+              []
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    },
+    {
+      "arm": "wrong",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 320
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 320
+        }
+      ],
+      "statuses": [
+        {
+          "value": "wrong_address",
+          "n": 320
+        }
+      ],
+      "home_entry_attempts": 320,
+      "valid_home_copy": 0,
+      "wrong_same_token": 320,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 0,
+      "releases": 0,
+      "valid_releases": 0,
+      "live_job_wins": 0,
+      "selected_job_opener": 0,
+      "release_outcomes": [],
+      "release_row_evidence": [],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    },
+    {
+      "arm": "home",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 320
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 320
+        }
+      ],
+      "statuses": [
+        {
+          "value": "job_opening_miss",
+          "n": 320
+        }
+      ],
+      "home_entry_attempts": 320,
+      "valid_home_copy": 320,
+      "wrong_same_token": 0,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 160,
+      "releases": 320,
+      "valid_releases": 320,
+      "live_job_wins": 0,
+      "selected_job_opener": 0,
+      "release_outcomes": [
+        {
+          "value": [
+            [
+              1223
+            ],
+            "ladder",
+            null,
+            null,
+            1
+          ],
+          "n": 192
+        },
+        {
+          "value": [
+            [
+              1223
+            ],
+            "ladder",
+            null,
+            null,
+            955
+          ],
+          "n": 128
+        }
+      ],
+      "release_row_evidence": [
+        {
+          "value": [
+            [
+              1223,
+              "own",
+              "answer",
+              false,
+              []
+            ],
+            [
+              1223,
+              "shared",
+              "answer",
+              false,
+              []
+            ]
+          ],
+          "n": 320
+        }
+      ],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    },
+    {
+      "arm": "key",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 144
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ],
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            [
+              1553,
+              null,
+              null,
+              null
+            ],
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "statuses": [
+        {
+          "value": "initial_home_opener_absent",
+          "n": 176
+        },
+        {
+          "value": "second_opener_mismatch",
+          "n": 144
+        }
+      ],
+      "home_entry_attempts": 144,
+      "valid_home_copy": 144,
+      "wrong_same_token": 0,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 144,
+      "releases": 144,
+      "valid_releases": 144,
+      "live_job_wins": 0,
+      "selected_job_opener": 144,
+      "release_outcomes": [
+        {
+          "value": [
+            [
+              1223
+            ],
+            "exhausted",
+            null,
+            null,
+            2997
+          ],
+          "n": 144
+        }
+      ],
+      "release_row_evidence": [
+        {
+          "value": [
+            [
+              1223,
+              "own",
+              "answer",
+              false,
+              []
+            ],
+            [
+              1223,
+              "shared",
+              "answer",
+              false,
+              []
+            ],
+            [
+              1223,
+              "own",
+              "answer",
+              false,
+              []
+            ],
+            [
+              1223,
+              "shared",
+              "answer",
+              false,
+              []
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    },
+    {
+      "arm": "badkey",
+      "n": 320,
+      "opening_queries": [
+        {
+          "value": [
+            null,
+            1223,
+            2997
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "home",
+            1553,
+            617
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            "job",
+            1223,
+            2997
+          ],
+          "n": 144
+        }
+      ],
+      "opening_slots": [
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ]
+          ],
+          "n": 144
+        },
+        {
+          "value": [
+            [
+              1223,
+              2997,
+              1682,
+              0
+            ],
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            [
+              1553,
+              617,
+              1675,
+              0
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "statuses": [
+        {
+          "value": "initial_home_opener_absent",
+          "n": 176
+        },
+        {
+          "value": "job_opening_miss",
+          "n": 144
+        }
+      ],
+      "home_entry_attempts": 144,
+      "valid_home_copy": 144,
+      "wrong_same_token": 0,
+      "accepted_wrong_address": 0,
+      "home_first_valid_copy": 144,
+      "releases": 144,
+      "valid_releases": 144,
+      "live_job_wins": 0,
+      "selected_job_opener": 0,
+      "release_outcomes": [
+        {
+          "value": [
+            [
+              1223
+            ],
+            "ladder",
+            null,
+            null,
+            1
+          ],
+          "n": 80
+        },
+        {
+          "value": [
+            [
+              1223
+            ],
+            "ladder",
+            null,
+            null,
+            955
+          ],
+          "n": 64
+        }
+      ],
+      "release_row_evidence": [
+        {
+          "value": [
+            [
+              1223,
+              "own",
+              "answer",
+              false,
+              []
+            ],
+            [
+              1223,
+              "shared",
+              "answer",
+              false,
+              []
+            ]
+          ],
+          "n": 144
+        }
+      ],
+      "job_entry_attempts": 0,
+      "complete_job_copy": 0,
+      "sourced_home_then_job": 0
+    }
+  ]
+}

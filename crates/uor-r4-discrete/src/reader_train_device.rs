@@ -2,7 +2,7 @@
 //! (`reader_train.cu`): the pair rows, the form counts, the kept forms and
 //! the held rows are computed on device 0; the host lays the work out
 //! ([`crate::conjunction::trained`]) and reads the tables back.
-use crate::conjunction::flat::{TrunkTables, FORM_WORDS, KEY_WORDS, ROW_WORDS};
+use crate::conjunction::flat::{FORM_WORDS, KEY_WORDS, ROW_WORDS};
 use crate::conjunction::free::Update;
 use crate::conjunction::trained::{self, Tables, FORMS_A_TURN, JOB_WORDS, PAIR_WORDS, RUN_WORDS};
 use crate::conjunction::MAX_SLOTS;
@@ -47,42 +47,6 @@ pub struct Stats {
     /// Launch to end of every kernel, with the host's levelling between
     /// them left out; no context, module or table load, no readback.
     pub kernel_micros: u64,
-    /// The parts of `kernel_micros` in the in-order TRAIN (all 0 for the
-    /// order-free count): the forms, the second pass, the read that finds
-    /// the empty reads, the third pass.
-    pub forms_micros: u64,
-    pub second_pass_micros: u64,
-    pub missed_micros: u64,
-    pub third_pass_micros: u64,
-    /// Under `profile` alone, where the device is waited for after every
-    /// level: levels, jobs and microseconds of the second and third pass
-    /// by the level's job count (1, 2-3, 4-7, ... 64-127, 128 and more).
-    pub levels_by_width: [[u64; 3]; 8],
-    /// Under `profile` alone: levels, jobs and microseconds of the second
-    /// pass by eighths of its levels, first to last.
-    pub second_pass_by_depth: [[u64; 3]; 8],
-}
-
-/// Adds the levels of one pass, with the microseconds each took, to the
-/// counts by width, and to the counts by depth where they are asked for.
-fn level_counts(
-    bounds: &[[u32; 2]],
-    times: &[u64],
-    by_width: &mut [[u64; 3]; 8],
-    mut by_depth: Option<&mut [[u64; 3]; 8]>,
-) {
-    for (index, (bound, &micros)) in bounds.iter().zip(times).enumerate() {
-        let width = (31 - bound[1].max(1).leading_zeros()).min(7) as usize;
-        let add = [1, u64::from(bound[1]), micros];
-        for (sum, value) in by_width[width].iter_mut().zip(add) {
-            *sum += value;
-        }
-        if let Some(depths) = by_depth.as_deref_mut() {
-            for (sum, value) in depths[index * 8 / bounds.len()].iter_mut().zip(add) {
-                *sum += value;
-            }
-        }
-    }
 }
 
 fn invalid(message: impl Into<String>) -> Error {
@@ -105,9 +69,7 @@ fn grid(threads: usize, block: u32) -> LaunchConfig {
 }
 
 /// TRAIN on device 0 with the choices of the saved M2 readers (no class
-/// codes, no suffix orders, the pair stand, `precise,across`, and `stay`
-/// where asked). `keyed` holds the tables of a reader keyed by a trunk beyond
-/// a code a kept id (none of them for any other reader). `reversed`
+/// codes, no suffix orders, the pair stand, `precise,across`). `reversed`
 /// writes the replies last first: a control whose reader must differ where
 /// the order of writing matters, and must not differ under
 /// [`Update::Free`], whose passes count the replies in no order.
@@ -124,77 +86,7 @@ pub fn train(
     open: bool,
     reversed: bool,
     update: Update,
-    trunk_codes: &[u32],
-    stay: bool,
-    named: bool,
-    carry: bool,
-    carry_held: bool,
-    next_first: bool,
-    next_keeps_end: bool,
-    next_keeps_token: bool,
-    reply: u32,
-    reply_first: bool,
-    profile: bool,
-    keyed: &TrunkTables,
 ) -> Result<(Tables, Stats)> {
-    if reply as usize > crate::conjunction::REPLY_ANCHORS {
-        return Err(invalid("a pointer anchors on at most eight reply ids"));
-    }
-    // The tables of a reader keyed by a trunk beyond a code a kept id, as the
-    // read kernel takes them (reader_read_device): one entry for every id.
-    let framed = keyed.frame || keyed.framed_history;
-    let a_code_an_id = [
-        &keyed.history_codes,
-        &keyed.tail_codes,
-        &keyed.word_codes,
-        &keyed.stand_codes,
-        &keyed.pair_codes,
-    ];
-    if (framed && (keyed.steps.len() != vocabulary as usize || keyed.compose.len() != 64 * 64))
-        || (!framed && !(keyed.steps.is_empty() && keyed.compose.is_empty()))
-        || keyed.steps.iter().any(|&stepped| stepped >= 1 << 24)
-        || keyed.compose.iter().any(|&held| held >= 64)
-        || a_code_an_id
-            .iter()
-            .any(|codes| !codes.is_empty() && codes.len() != vocabulary as usize)
-        || keyed.history_codes.iter().any(|&code| code >= 4_096)
-        || keyed.pair_codes.iter().any(|&code| code >= 4_096)
-        || keyed
-            .word_codes
-            .iter()
-            .any(|&code| code > u32::from(u16::MAX))
-        || (keyed.frame && !trunk_codes.is_empty())
-        || (keyed.framed_history && !keyed.history_codes.is_empty())
-    {
-        return Err(invalid(
-            "the trunk tables of the TRAIN are not of their stated shape",
-        ));
-    }
-    let mut keyed_words: Vec<u32> = Vec::new();
-    let mut placed = [u32::MAX; 7];
-    let tables = [
-        &keyed.steps,
-        &keyed.compose,
-        &keyed.history_codes,
-        &keyed.tail_codes,
-        &keyed.word_codes,
-        &keyed.stand_codes,
-        &keyed.pair_codes,
-    ];
-    for (place, table) in placed.iter_mut().zip(tables) {
-        if !table.is_empty() {
-            *place = u32::try_from(keyed_words.len()).map_err(|_| invalid("a size is past u32"))?;
-            keyed_words.extend_from_slice(table);
-        }
-    }
-    // One trunk code a token keys the forms by the trunk; none keys them by
-    // token ids.
-    if !trunk_codes.is_empty()
-        && (trunk_codes.len() != vocabulary as usize
-            || trunk_codes.iter().any(|&code| code > 4_095))
-    {
-        return Err(invalid("needs one twelve-bit trunk code a token"));
-    }
     if vocabulary > 4_096 || tokens.iter().any(|&token| token >= vocabulary) {
         return Err(invalid(
             "TRAIN ids must lie below a vocabulary of at most 4096",
@@ -213,9 +105,9 @@ pub fn train(
     }
     let small = |value: usize| u32::try_from(value).map_err(|_| invalid("a size is past u32"));
     small(tokens.len())?;
-    let runs = trained::replies(tokens, eligible, bos, eos);
+    let runs = trained::runs(eligible);
     let run_start: Vec<u32> = runs.iter().map(|run| run[0] as u32).collect();
-    let pairs = trained::pairs(tokens, eligible, window, bos, &keyed.pair_codes);
+    let pairs = trained::pairs(tokens, eligible, window, bos);
     let stride = window + limit;
     // Room for every form every turn could have, up to the largest table.
     // Turns share most of their forms, so a longer stream is tried in the
@@ -248,7 +140,7 @@ pub fn train(
             .map_err(cuda)
     };
     let zeros = |words: usize| stream.alloc_zeros::<u32>(words.max(1)).map_err(cuda);
-    let cfg = |row_slots: usize| -> Result<[u32; 28]> {
+    let cfg = |row_slots: usize| -> Result<[u32; 11]> {
         Ok([
             vocabulary,
             small(window)?,
@@ -261,26 +153,6 @@ pub fn train(
             small(slots)?,
             small(KEPT)?,
             u32::from(open),
-            u32::from(!trunk_codes.is_empty()),
-            u32::from(stay),
-            u32::from(keyed.frame),
-            u32::from(keyed.framed_history),
-            placed[0],
-            placed[1],
-            placed[2],
-            placed[3],
-            placed[4],
-            placed[5],
-            placed[6],
-            u32::from(named),
-            reply,
-            u32::from(reply_first),
-            u32::from(carry),
-            u32::from(carry_held),
-            // Bit 0 next_first, bit 1 next_keeps_end, bit 2 next_keeps_token.
-            u32::from(next_first)
-                | u32::from(next_keeps_end) << 1
-                | u32::from(next_keeps_token) << 2,
         ])
     };
     let mut stats = Stats {
@@ -294,8 +166,6 @@ pub fn train(
 
     let tokens_gpu = put(tokens)?;
     let run_start_gpu = put(&run_start)?;
-    let trunk_codes_gpu = put(trunk_codes)?;
-    let keyed_gpu = put(&keyed_words)?;
     let pair_keys_gpu = put(&pairs.keys)?;
     let offsets_gpu = put(&pairs.offsets)?;
     let positions_gpu = put(&pairs.positions)?;
@@ -320,7 +190,6 @@ pub fn train(
             .arg(&tokens_gpu)
             .arg(&offsets_gpu)
             .arg(&positions_gpu)
-            .arg(&keyed_gpu)
             .arg(&mut pair_rows_gpu)
             .arg(&pair_count)
             .launch(grid(pairs.keys.len(), 128))
@@ -335,8 +204,6 @@ pub fn train(
             .arg(&cfg_gpu)
             .arg(&tokens_gpu)
             .arg(&run_start_gpu)
-            .arg(&trunk_codes_gpu)
-            .arg(&keyed_gpu)
             .arg(&mut form_state)
             .arg(&mut form_keys)
             .arg(&mut form_counts)
@@ -396,8 +263,6 @@ pub fn train(
             .arg(&cfg_gpu)
             .arg(&tokens_gpu)
             .arg(&run_start_gpu)
-            .arg(&trunk_codes_gpu)
-            .arg(&keyed_gpu)
             .arg(&forms_gpu)
             .arg(&mut run_forms_gpu)
             .arg(&kept_count)
@@ -449,14 +314,7 @@ pub fn train(
         return Err(invalid("no reply stands under a kept form"));
     }
     let every: Vec<u32> = (0..small(job_count)?).collect();
-    if update.empty_passes() != 1 {
-        return Err(invalid(
-            "the kernel counts the rows for an empty read once; more counts are host only",
-        ));
-    }
-    if let Some((passes, reads_first)) = update.free() {
-        // Whether the next-id and copy reads stand before pointers on a tie.
-        let reads_first = u32::from(reads_first);
+    if let Update::Free { passes } = update {
         // The order-free count (conjunction/free.rs): no levels. Each pass
         // offers, keeps and counts in thirteen launches whatever the order of
         // the jobs.
@@ -512,7 +370,6 @@ pub fn train(
                     .arg(&tokens_gpu)
                     .arg(&jobs_gpu)
                     .arg(&order_gpu)
-                    .arg(&keyed_gpu)
                     .arg(&old.state)
                     .arg(&old.keys)
                     .arg(&old.rows)
@@ -547,7 +404,9 @@ pub fn train(
                 .next_power_of_two()
                 .clamp(1 << 12, ROW_SLOTS_MOST);
             if offers.min(places) > row_slots {
-                return Err(invalid("the held rows do not fit the largest row table"));
+                return Err(invalid(
+                    "the held rows do not fit the largest row table",
+                ));
             }
             // The rows are placed twice when the first table is wider than
             // they need: the offers bound the rows from far above, and a row
@@ -622,7 +481,6 @@ pub fn train(
                         .arg(&mut best)
                         .arg(&offer_capacity)
                         .arg(&round)
-                        .arg(&reads_first)
                         .launch(grid(offer_slots, 256))
                 }
                 .map_err(cuda)?;
@@ -639,7 +497,6 @@ pub fn train(
                     .arg(&best)
                     .arg(&mut new.rows)
                     .arg(&offer_capacity)
-                    .arg(&reads_first)
                     .launch(grid(offer_slots, 256))
             }
             .map_err(cuda)?;
@@ -652,7 +509,6 @@ pub fn train(
                     .arg(&tokens_gpu)
                     .arg(&jobs_gpu)
                     .arg(&order_gpu)
-                    .arg(&keyed_gpu)
                     .arg(&old.state)
                     .arg(&old.keys)
                     .arg(&old.rows)
@@ -675,7 +531,6 @@ pub fn train(
                     .arg(&new.state)
                     .arg(&mut new.rows)
                     .arg(&row_capacity)
-                    .arg(&reads_first)
                     .launch(grid(row_slots, 256))
             }
             .map_err(cuda)?;
@@ -716,7 +571,6 @@ pub fn train(
                 .arg(&missed_cfg)
                 .arg(&tokens_gpu)
                 .arg(&jobs_gpu)
-                .arg(&keyed_gpu)
                 .arg(&held.state)
                 .arg(&held.keys)
                 .arg(&held.rows)
@@ -809,10 +663,8 @@ pub fn train(
                          row_keys: &mut cudarc::driver::CudaSlice<u32>,
                          row_rows: &mut cudarc::driver::CudaSlice<u32>,
                          flags_gpu: &mut cudarc::driver::CudaSlice<u32>|
-         -> Result<Vec<u64>> {
-            let mut times = Vec::new();
+         -> Result<()> {
             for bound in bounds {
-                let level_started = std::time::Instant::now();
                 // SAFETY: the jobs of one level hold no form in common, so
                 // no two threads of a launch read or write the same held
                 // row; a row's slot is claimed by compare-and-swap; launches
@@ -824,7 +676,6 @@ pub fn train(
                         .arg(&tokens_gpu)
                         .arg(&jobs_gpu)
                         .arg(order_gpu)
-                        .arg(&keyed_gpu)
                         .arg(&mut *row_state)
                         .arg(&mut *row_keys)
                         .arg(&mut *row_rows)
@@ -836,14 +687,10 @@ pub fn train(
                 }
                 .map_err(cuda)?;
                 launches += 1;
-                if profile {
-                    ctx.synchronize().map_err(cuda)?;
-                    times.push(level_started.elapsed().as_micros() as u64);
-                }
             }
-            Ok(times)
+            Ok(())
         };
-        let second_times = write(
+        write(
             &order_gpu,
             &bounds,
             0,
@@ -852,9 +699,6 @@ pub fn train(
             &mut row_rows,
             &mut flags_gpu,
         )?;
-        ctx.synchronize().map_err(cuda)?;
-        let second_pass_micros = started.elapsed().as_micros() as u64;
-        let started = std::time::Instant::now();
         // SAFETY: the held rows are only read here; each job's thread writes
         // its own work row of `stride` ids and its own word of `missed`.
         unsafe {
@@ -863,7 +707,6 @@ pub fn train(
                 .arg(&cfg_gpu)
                 .arg(&tokens_gpu)
                 .arg(&jobs_gpu)
-                .arg(&keyed_gpu)
                 .arg(&mut row_state)
                 .arg(&mut row_keys)
                 .arg(&mut row_rows)
@@ -878,7 +721,7 @@ pub fn train(
         }
         .map_err(cuda)?;
         ctx.synchronize().map_err(cuda)?;
-        let missed_micros = started.elapsed().as_micros() as u64;
+        let mut micros = started.elapsed().as_micros() as u64;
         let missed = stream.clone_dtoh(&missed_gpu).map_err(cuda)?;
         let again: Vec<u32> = every
             .iter()
@@ -889,7 +732,7 @@ pub fn train(
         let again_gpu = put(&again_order)?;
         ctx.synchronize().map_err(cuda)?;
         let started = std::time::Instant::now();
-        let third_times = write(
+        write(
             &again_gpu,
             &again_bounds,
             1,
@@ -899,8 +742,7 @@ pub fn train(
             &mut flags_gpu,
         )?;
         ctx.synchronize().map_err(cuda)?;
-        let third_pass_micros = started.elapsed().as_micros() as u64;
-        let micros = second_pass_micros + missed_micros + third_pass_micros;
+        micros += started.elapsed().as_micros() as u64;
         let flags = stream.clone_dtoh(&flags_gpu).map_err(cuda)?;
         if flags[3] != 0 {
             return Err(invalid("a TRAIN prompt is longer than its work row"));
@@ -917,22 +759,6 @@ pub fn train(
         stats.row_slots = row_slots as u64;
         stats.launches += launches + 1;
         stats.kernel_micros = kernel_micros + micros;
-        stats.forms_micros = kernel_micros;
-        stats.second_pass_micros = second_pass_micros;
-        stats.missed_micros = missed_micros;
-        stats.third_pass_micros = third_pass_micros;
-        level_counts(
-            &bounds,
-            &second_times,
-            &mut stats.levels_by_width,
-            Some(&mut stats.second_pass_by_depth),
-        );
-        level_counts(
-            &again_bounds,
-            &third_times,
-            &mut stats.levels_by_width,
-            None,
-        );
 
         let state = stream.clone_dtoh(&row_state).map_err(cuda)?;
         let keys = stream.clone_dtoh(&row_keys).map_err(cuda)?;

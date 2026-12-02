@@ -1,0 +1,13 @@
+# Ordinary Wick capture for the bounded assistant opener
+
+Stock returned zero exact second replies through EOS in 128 ordinary two-turn sessions. It emitted EOS on 80 and reached the 48-token limit on 48. Four distinct first prompts produced one common first assistant response through EOS. Every second prompt contains its session's observed first response verbatim. The longest prompt had 158 tokens. [Stock recount](stock-recount.json)
+
+Four fresh job, home and rival triples cross the four previous final job questions, a trailing question or negation, repeat owed or unowed, and a stop or home continuation. Within each of 64 pairs, only the terminal instruction differs. In the pinned training token stream, the 12 values and 132 distinct complete turns had zero bare or leading-space occurrences. The archive check examined 176 prior manifests at the recorded depth under Wick's runs directory. Among their 77,328 rows and 154,656 turns, no complete turn or ID matched, and no earlier turn contained one of the new values. [Crossing](design.json) · [Training check](training-novelty.check) · [Prior overlap](prior-overlap.json)
+
+The grading witness decodes the physical prompt with pinned byte pieces. It locates the observed assistant's contiguous “ You live in” at positions 22–24 and verifies the next authentic assistant token, 896, at position 25. The positive user assertion supplies an equal “ in” token, 315, at position 68. The witness also reads the original home value and its period, plus the rival value and its terminal punctuation. The four job values have equal tokenized lengths, so this panel holds the opener's absolute position fixed. The blind generation schema retains only the inherited ID, job entry start, stock reply, prompt and role per row. [Witness verifier](original-openers.jq) · [Original source witnesses](original-openers.json) · [Input seal](INPUT.sha256)
+
+## Reproduction
+
+The sealed Wick directory is `/mnt/plexpool/uor-r4-corpus/runs/20261123-codex-openerspan/capture`. In a fresh capture directory, stage `panel.rs`, `collect.sh`, `design.jq` and `original-openers.jq`, then run `bash collect.sh prepare`, `seal`, `collect` and `readback` in that order. The collection-time archive census pins manifest paths and hashes. Later censuses will encounter this panel in the archive.
+
+The independent stock replay ran in the sibling `stock-replay` directory. All 128 transcripts, 128 stderr files, the blind packet and five grading inputs reproduced their original digests. To repeat from the sealed capture, run `bash replay-stock.sh SEALED_CAPTURE NEW_DIRECTORY` on Wick. [Replay check](stock-replay.check) · [Collection recipe](collect.sh) · [Capture seals](SEAL-ROOTS.sha256)

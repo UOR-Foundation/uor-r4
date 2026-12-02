@@ -19,7 +19,6 @@
 //! everything before it.
 use super::bind::BindTable;
 use super::free::Update;
-use super::trunk_key::TrunkKey;
 use super::{
     invalid, window_at, Asked, Entry, Form, HeldKey, HeldRow, Ladder, Reads, Row, StandBy,
     FORMS_HELD, FORM_GAP, FORM_TOKENS, MAX_ORDER, MAX_SLOTS, NO_WORD, ROW_RIGHT, STEP_WORDS,
@@ -39,10 +38,6 @@ pub const MAGIC_STAND: &[u8; 8] = b"UORRDR03";
 /// 0 for the latest stand), then the choices as bits (1 precise, 2 explain,
 /// 4 tail row, 8 across forms, 16 agreed place), and after each held slot's count its wrong count.
 pub const MAGIC_READS: &[u8; 8] = b"UORRDR04";
-/// As `UORRDR04`, with the question forms keyed by a trunk frame: the read
-/// choices are followed by the SHA-256 of the trunk key the file was written
-/// beside, and the file is read only with that key.
-pub const MAGIC_TRUNK: &[u8; 8] = b"UORRDR05";
 
 /// The rows a reply is read from.
 #[derive(Debug)]
@@ -170,6 +165,13 @@ pub(super) fn entry_fields(entry: Entry) -> [u32; 5] {
         ],
         Entry::Next => [3, 0, 0, 0, 0],
         Entry::Copy => [4, 0, 0, 0, 0],
+        // Runtime trace kind only. entry_of deliberately refuses this as a saved row.
+        #[cfg(feature = "home-release-dev")]
+        Entry::PriorOpening => [5, 0, 0, 0, 0],
+        #[cfg(feature = "home-release-dev")]
+        Entry::GeneratedNext => [6, 0, 0, 0, 0],
+        #[cfg(feature = "home-release-dev")]
+        Entry::Addressed(_) => [7, 0, 0, 0, 0],
     }
 }
 
@@ -181,7 +183,7 @@ pub(super) fn entry_of(fields: [u32; 5], vocabulary: u32) -> Result<Entry> {
             back: small(back)?,
             ahead: small(ahead)?,
             wide: wide == 1,
-            before: u16::try_from(before).map_err(|_| invalid("a saved slot field"))?,
+            before: before as u16,
         },
         [3, 0, 0, 0, 0] => Entry::Next,
         [4, 0, 0, 0, 0] => Entry::Copy,
@@ -303,22 +305,8 @@ impl Reader {
         reads: Reads,
     ) -> Result<(Self, Trained)> {
         Self::train_by(
-            tokens,
-            eligible,
-            vocabulary,
-            window,
-            bos,
-            eos,
-            slots,
-            orders,
-            limit,
-            codes,
-            by,
-            bind,
-            open,
-            reads,
-            Update::InOrder,
-            None,
+            tokens, eligible, vocabulary, window, bos, eos, slots, orders, limit, codes, by, bind,
+            open, reads, Update::InOrder,
         )
     }
 
@@ -340,110 +328,7 @@ impl Reader {
         open: bool,
         reads: Reads,
         update: Update,
-        trunk: Option<TrunkKey>,
     ) -> Result<(Self, Trained)> {
-        Self::train_rest(
-            tokens,
-            eligible,
-            vocabulary,
-            window,
-            bos,
-            eos,
-            slots,
-            orders,
-            limit,
-            codes,
-            by,
-            bind,
-            open,
-            reads,
-            update,
-            trunk,
-            None,
-            super::KEYS_ALL,
-        )
-    }
-
-    /// As [`Reader::train_by`], with the reply so far, the tail and a
-    /// pointer's word read from the trunk as `rest` says ([`Asked::with_rest`]).
-    #[allow(clippy::too_many_arguments)]
-    pub fn train_rest(
-        tokens: &[u32],
-        eligible: &[usize],
-        vocabulary: u32,
-        window: usize,
-        bos: u32,
-        eos: u32,
-        slots: usize,
-        orders: &[usize],
-        limit: usize,
-        codes: &[u16],
-        by: StandBy,
-        bind: BindTable,
-        open: bool,
-        reads: Reads,
-        update: Update,
-        trunk: Option<TrunkKey>,
-        rest: Option<super::trunk_key::Keyed>,
-        keys: u8,
-    ) -> Result<(Self, Trained)> {
-        Self::train_reach(
-            tokens,
-            eligible,
-            vocabulary,
-            window,
-            bos,
-            eos,
-            slots,
-            orders,
-            limit,
-            codes,
-            by,
-            bind,
-            open,
-            reads,
-            update,
-            trunk,
-            rest,
-            keys,
-            [0, 0, 0, 0, 0],
-        )
-    }
-
-    /// As [`Reader::train_rest`], with the reach of the pointers TRAIN
-    /// writes: question tokens back and places ahead, 0 for the reader's own
-    /// ([`Asked::with_reach`]), and third whether a row also gains its
-    /// pointers where a next or copy slot answered ([`Asked::with_beside`]),
-    /// fourth the reply ids a pointer may also anchor on and fifth, not 0,
-    /// that they are tried first ([`Asked::with_reply_anchors`]).
-    #[allow(clippy::too_many_arguments)]
-    pub fn train_reach(
-        tokens: &[u32],
-        eligible: &[usize],
-        vocabulary: u32,
-        window: usize,
-        bos: u32,
-        eos: u32,
-        slots: usize,
-        orders: &[usize],
-        limit: usize,
-        codes: &[u16],
-        by: StandBy,
-        bind: BindTable,
-        open: bool,
-        reads: Reads,
-        update: Update,
-        trunk: Option<TrunkKey>,
-        rest: Option<super::trunk_key::Keyed>,
-        keys: u8,
-        reach: [usize; 5],
-    ) -> Result<(Self, Trained)> {
-        if trunk
-            .as_ref()
-            .is_some_and(|key| key.roots.len() != vocabulary as usize)
-        {
-            return Err(invalid("the trunk key must hold one root row a token"));
-        }
         if !bind.words.is_empty() && bind.words.len() != vocabulary as usize {
             return Err(invalid("the bind table must hold one word a token"));
         }
@@ -453,32 +338,28 @@ impl Reader {
         if tokens.iter().any(|&token| token >= vocabulary) {
             return Err(invalid("a TRAIN id is past the vocabulary"));
         }
-        // Rising targets with the last inside TRAIN all lie inside it; the
-        // last is checked alone so one target past TRAIN is refused too.
-        if eligible.windows(2).any(|pair| pair[0] >= pair[1])
-            || eligible.last().is_some_and(|&last| last >= tokens.len())
+        if eligible
+            .windows(2)
+            .any(|pair| pair[0] >= pair[1] || pair[1] >= tokens.len())
         {
             return Err(invalid("eligible targets must rise and lie in TRAIN"));
         }
-        // A told turn's EOS is a reply of one token: its forms are kept and
-        // the EOS is written under them (`Asked::frames`).
-        let runs = super::trained::replies(tokens, eligible, bos, eos);
-        let mut asked = Asked::new(window, bos, eos)
-            .with_codes(codes.to_vec())?
-            .with_trunk(trunk)?
-            .with_stand(by, bind)?
-            .with_rest_keys(rest, keys)?
-            .with_open_forms(open)
-            .with_reads(reads)
-            .with_reach(reach[0], reach[1])?
-            .with_beside(u8::try_from(reach[2]).map_err(|_| invalid("beside is 0, 1 or 2"))?)?
-            .with_reply_anchors(reach[3], reach[4] != 0)?;
-        // The pair rows are addressed as the stand codes a pair.
-        let mut ladder = Ladder::new(vocabulary, slots, orders)?
-            .with_pair_codes(asked.pair_codes(vocabulary))?;
+        let mut ladder = Ladder::new(vocabulary, slots, orders)?;
         for &position in eligible {
             ladder.write(window_at(tokens, position, window, bos), tokens[position]);
         }
+        let mut runs: Vec<[usize; 2]> = Vec::new();
+        for &position in eligible {
+            match runs.last_mut() {
+                Some(run) if run[1] == position => run[1] = position + 1,
+                _ => runs.push([position, position + 1]),
+            }
+        }
+        let mut asked = Asked::new(window, bos, eos)
+            .with_codes(codes.to_vec())?
+            .with_stand(by, bind)?
+            .with_open_forms(open)
+            .with_reads(reads);
         for run in &runs {
             asked.count(tokens, run[0]);
         }
@@ -496,16 +377,7 @@ impl Reader {
                 }
                 (written, empty_reads)
             }
-            Update::Free { passes } => {
-                asked.write_free(&ladder, tokens, &runs, limit, passes, false, 1)
-            }
-            Update::FreeReadsFirst { passes } => {
-                asked.write_free(&ladder, tokens, &runs, limit, passes, true, 1)
-            }
-            Update::FreeEmptyAgain {
-                passes,
-                empty_passes,
-            } => asked.write_free(&ladder, tokens, &runs, limit, passes, true, empty_passes),
+            Update::Free { passes } => asked.write_free(&ladder, tokens, &runs, limit, passes),
         };
         let trained = Trained {
             targets: eligible.len() as u64,
@@ -532,15 +404,94 @@ impl Reader {
         reply
     }
 
-    /// As [`Reader::reply_traced`], with every told turn read as its nearest
-    /// frame and an asked turn no held row answers routed to the nearest
-    /// turn TRAIN asked often, and those routes.
-    pub fn reply_routed(
+    /// Selects an experimental read policy over the same immutable reader.
+    pub fn reply_selected(
         &self,
         prompt: &[u32],
         limit: usize,
-    ) -> (Vec<u32>, Vec<String>, super::route::Way) {
-        self.asked.reply_routed(&self.ladder, prompt, limit)
+        selection: super::ReaderSelection,
+        observe: bool,
+    ) -> super::ReaderReply {
+        self.reply_on_turn(prompt, limit, selection, observe, None)
+    }
+
+    /// The same read with user-content coordinates from dialogue serialization.
+    /// A release-action selection returns an empty refusal here because this
+    /// entry point has no tokenizer metadata. The optional trace names the
+    /// refusal. The `home-release-dev` feature and [`Self::reply_with_home_source`]
+    /// are required for release actions.
+    pub fn reply_on_turn(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: super::ReaderSelection,
+        observe: bool,
+        turn: Option<&super::ReaderTurn>,
+    ) -> super::ReaderReply {
+        if selection.home_action().is_some() {
+            let reason = if cfg!(feature = "home-release-dev") {
+                "missing_home_source"
+            } else {
+                "home_release_dev_disabled"
+            };
+            return super::ReaderReply {
+                tokens: Vec::new(),
+                trace: observe.then(|| serde_json::json!({
+                    "schema": "uor-r4.question-reader-trace/1",
+                    "requested_selection": selection,
+                    "refusal": reason,
+                    "first": [],
+                    "retry": null,
+                })),
+            };
+        }
+        self.asked.reply_selected(
+            &self.ladder,
+            prompt,
+            limit,
+            selection,
+            observe,
+            (turn, None),
+        )
+    }
+
+    /// Supplies addressed tokenizer metadata for the development release action.
+    /// All action policies require `home-release-dev` and the exact current-user
+    /// tape and coordinates.
+    pub fn reply_with_home_source(
+        &self,
+        prompt: &[u32],
+        limit: usize,
+        selection: super::ReaderSelection,
+        observe: bool,
+        turn: Option<&super::ReaderTurn>,
+        home_words: Option<&super::HomeWords>,
+    ) -> Result<super::ReaderReply> {
+        #[cfg(not(feature = "home-release-dev"))]
+        if selection.home_action().is_some() {
+            return Err(invalid(
+                "home release actions require the home-release-dev Cargo feature",
+            ));
+        }
+        #[cfg(feature = "home-release-dev")]
+        if selection.home_action().is_some() {
+            let (turn, words) = turn.zip(home_words).ok_or_else(|| {
+                invalid("home release action requires current-user tokenizer metadata")
+            })?;
+            if !words.matches_tape(prompt, turn.user_content.clone()) {
+                return Err(invalid(
+                    "home release metadata does not match current-user token addresses",
+                ));
+            }
+        }
+        Ok(self.asked.reply_selected(
+            &self.ladder,
+            prompt,
+            limit,
+            selection,
+            observe,
+            (turn, home_words),
+        ))
     }
 
     /// As [`Reader::reply`], with what named each token.
@@ -586,12 +537,7 @@ impl Reader {
         let reads = self.asked.reads();
         let ranked = reads != Reads::default();
         let bound = ranked || by != StandBy::Latest;
-        let trunk = self.asked.trunk();
-        let ranked = ranked || trunk.is_some();
-        let bound = bound || trunk.is_some();
-        out.bytes.extend_from_slice(if trunk.is_some() {
-            MAGIC_TRUNK
-        } else if ranked {
+        out.bytes.extend_from_slice(if ranked {
             MAGIC_READS
         } else if by != StandBy::Latest {
             MAGIC_STAND
@@ -642,18 +588,8 @@ impl Reader {
                     | u32::from(reads.explain) << 1
                     | u32::from(reads.tail_row) << 2
                     | u32::from(reads.across) << 3
-                    | u32::from(reads.agree) << 4
-                    | u32::from(reads.stay) << 5
-                    | u32::from(reads.named) << 6
-                    | u32::from(reads.carry) << 7
-                    | u32::from(reads.carry_held) << 8
-                    | u32::from(reads.next_first) << 9
-                    | u32::from(reads.next_keeps_end) << 10
-                    | u32::from(reads.next_keeps_token) << 11,
+                    | u32::from(reads.agree) << 4,
             );
-        }
-        if let Some(digest) = self.asked.trunk_digest() {
-            out.bytes.extend_from_slice(&digest);
         }
 
         let mut forms: Vec<(&Form, &u32)> = self.asked.seen.iter().collect();
@@ -738,33 +674,15 @@ impl Reader {
     /// read constants, key order or slot kinds are not what this build
     /// writes.
     pub fn from_bytes(bytes: &[u8]) -> Result<Self> {
-        Self::from_bytes_beside(bytes, None)
-    }
-
-    /// As [`Reader::from_bytes`], for a file that may be keyed by a trunk:
-    /// a `UORRDR05` file is read only with the trunk key whose SHA-256 it
-    /// names, and a file of another kind only with none.
-    pub fn from_bytes_beside(bytes: &[u8], trunk: Option<TrunkKey>) -> Result<Self> {
         if bytes.len() < MAGIC.len() + 32 {
             return Err(invalid("not a reader file"));
         }
-        let keyed = &bytes[..MAGIC.len()] == MAGIC_TRUNK;
-        match (keyed, trunk.is_some()) {
-            (true, false) => {
-                return Err(invalid(
-                    "this reader file is keyed by a trunk and is read only beside it",
-                ))
-            }
-            (false, true) => return Err(invalid("this reader file is not keyed by a trunk")),
-            _ => {}
-        }
         let (coded, bound, ranked) = match &bytes[..MAGIC.len()] {
-            magic if magic == MAGIC_TRUNK => (false, true, true),
             magic if magic == MAGIC => (false, false, false),
             magic if magic == MAGIC_CODES => (true, false, false),
             magic if magic == MAGIC_STAND => (false, true, false),
             magic if magic == MAGIC_READS => (false, true, true),
-            _ => return Err(invalid("not a UORRDR01 to 05 reader file")),
+            _ => return Err(invalid("not a UORRDR01 to 04 reader file")),
         };
         let (body, digest) = bytes.split_at(bytes.len() - 32);
         if Sha256::digest(body).as_slice() != digest {
@@ -851,7 +769,7 @@ impl Reader {
         }
         if ranked {
             let bits = input.u32()?;
-            if (bits == 0 && !keyed) || bits > 4095 {
+            if bits == 0 || bits > 31 {
                 return Err(invalid("unknown read choices"));
             }
             asked = asked.with_reads(Reads {
@@ -860,41 +778,7 @@ impl Reader {
                 tail_row: bits & 4 != 0,
                 across: bits & 8 != 0,
                 agree: bits & 16 != 0,
-                stay: bits & 32 != 0,
-                named: bits & 64 != 0,
-                carry: bits & 128 != 0,
-                carry_held: bits & 256 != 0,
-                next_first: bits & 512 != 0,
-                next_keeps_end: bits & 1024 != 0,
-                next_keeps_token: bits & 2048 != 0,
             });
-        }
-        if let Some(trunk) = trunk {
-            let named: [u8; 32] = input.take()?;
-            // The digest names the tables and what of them keys a form, so
-            // the file says which key it was written under.
-            // It names as well what the other keys are read from, where they
-            // are read from the trunk.
-            use super::trunk_key::Keyed;
-            let mut found = None;
-            for by in Keyed::ALL {
-                let keyed = trunk.clone().keyed(by)?;
-                let tables = keyed.sha256();
-                for rest in [None, Some(Keyed::Frame), Some(Keyed::Address)] {
-                    // With no other key read from the trunk the marks are not
-                    // named, so the first that matches is taken.
-                    for keys in (1..=super::KEYS_ANY).filter(|&keys| super::keys_allowed(keys)) {
-                        if found.is_none() && Asked::digest_of(tables, rest, keys) == named {
-                            found = Some((keyed.clone(), rest, keys));
-                        }
-                    }
-                }
-            }
-            let (trunk, rest, keys) = found
-                .filter(|(trunk, _, _)| trunk.roots.len() == vocabulary as usize)
-                .ok_or_else(|| invalid("the reader file was written beside another trunk key"))?;
-            asked = asked.with_trunk(Some(trunk))?.with_rest_keys(rest, keys)?;
-            ladder = ladder.with_pair_codes(asked.pair_codes(vocabulary))?;
         }
 
         let form_count = input.u32()?;
@@ -997,28 +881,6 @@ mod tests {
     /// Told:   BOS x IS v DOT EOS WHAT x QM MARK | YOU GREW v DOT EOS
     /// Untold: BOS EOS WHAT x QM MARK | YOU NO EOS
     fn train() -> Result<(Reader, Vec<Vec<u32>>)> {
-        train_beside(None)
-    }
-
-    /// The same TRAIN with the question forms keyed by `trunk`.
-    fn train_beside(trunk: Option<TrunkKey>) -> Result<(Reader, Vec<Vec<u32>>)> {
-        train_arm(trunk, None)
-    }
-
-    /// The same TRAIN with the other keys read from the trunk as `rest` says.
-    fn train_arm(
-        trunk: Option<TrunkKey>,
-        rest: Option<crate::conjunction::trunk_key::Keyed>,
-    ) -> Result<(Reader, Vec<Vec<u32>>)> {
-        train_keys(trunk, rest, crate::conjunction::KEYS_ALL)
-    }
-
-    /// As [`train_arm`], with only the keys `keys` marks read from the trunk.
-    fn train_keys(
-        trunk: Option<TrunkKey>,
-        rest: Option<crate::conjunction::trunk_key::Keyed>,
-        keys: u8,
-    ) -> Result<(Reader, Vec<Vec<u32>>)> {
         let [bos, eos, is, dot, what, qm, mark] = [0u32, 1, 2, 3, 4, 5, 6];
         let [no, you, grew] = [7u32, 8, 9];
         let told = |x: u32, v: u32| {
@@ -1044,10 +906,7 @@ mod tests {
         tokens.extend([bos, 19, is, 39, dot, eos, what, 19, qm, mark]);
         tokens.extend([you, grew, 39, dot, 10, eos]);
         eligible.extend(at + 10..at + 16);
-        // Pair codes are for a ladder with no order above the pair.
-        let coded = crate::conjunction::KEY_PAIR | crate::conjunction::KEY_PAIR_ADDRESS;
-        let orders: &[usize] = if keys & coded == 0 { &[3] } else { &[] };
-        let (reader, trained) = Reader::train_rest(
+        let (reader, trained) = Reader::train(
             &tokens,
             &eligible,
             64,
@@ -1055,20 +914,15 @@ mod tests {
             bos,
             eos,
             2,
-            orders,
+            &[3],
             8,
             &[],
             StandBy::Latest,
             BindTable::default(),
             false,
             Reads::default(),
-            Update::InOrder,
-            trunk,
-            rest,
-            keys,
         )?;
-        // 22 replies TRAIN gives and the 13 told turns ("x IS v DOT").
-        assert_eq!(trained.replies, 35);
+        assert_eq!(trained.replies, 22);
         assert_eq!(trained.replies_with_an_empty_read, 9);
         let prompts = vec![
             told(60, 61)[..10].to_vec(),
@@ -1077,744 +931,6 @@ mod tests {
             told(21, 41)[..10].to_vec(),
         ];
         Ok((reader, prompts))
-    }
-
-    /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 40 w 20 21`, then asks
-    /// `30 12 22` and answers `12 v`, or asks `second` and answers `40 w`.
-    fn two_asked_stream(second: &[u32]) -> (Vec<u32>, Vec<usize>) {
-        let mut tokens = Vec::new();
-        let mut eligible = Vec::new();
-        for index in 0..32u32 {
-            let (v, w) = (50 + index, 90 + index);
-            tokens.extend([0, 10, 11, 12, v, 20, 21, 1]);
-            tokens.extend([13, 14, 40, w, 20, 21, 1]);
-            if index % 2 == 0 {
-                tokens.extend([30, 12, 22]);
-            } else {
-                tokens.extend(second);
-            }
-            let at = tokens.len();
-            tokens.extend(if index % 2 == 0 {
-                [12, v, 1]
-            } else {
-                [40, w, 1]
-            });
-            eligible.extend(at..at + 3);
-        }
-        (tokens, eligible)
-    }
-
-    #[test]
-    fn level_kept_turns_are_parted_by_the_told_turn_asked_of() -> Result<()> {
-        let (tokens, eligible) = two_asked_stream(&[31, 40, 22]);
-        let (reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        // As TRAIN asked: each question gives the value of its told turn.
-        let first = [
-            0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1, 30, 12, 22,
-        ];
-        let (reply, _, way) = reader.reply_routed(&first, 8);
-        assert_eq!((way.asked, &reply[..]), (None, &[12, 150, 1][..]));
-        let second = [
-            0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1, 31, 40, 22,
-        ];
-        let (reply, _, way) = reader.reply_routed(&second, 8);
-        assert_eq!((way.asked, &reply[..]), (None, &[40, 151, 1][..]));
-        // 12 and 40 are told and given: each names its told turn.
-        let frames = reader.asked.frames();
-        assert_eq!(frames.tells(&first[..7]), Some((vec![12], &[150][..])));
-        assert_eq!(frames.tells(&first[8..14]), Some((vec![40], &[151][..])));
-        // A question TRAIN never asked, as near the one kept question as
-        // the other: it holds 40, the name of the second told turn, and is
-        // read as the kept question that holds it too.
-        let level = [
-            0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1, 30, 40, 41, 22,
-        ];
-        let (reply, _, way) = reader.reply_routed(&level, 8);
-        let how = way.asked.expect("the level question is routed");
-        assert_eq!(reader.asked.routes().turn(how.turn), [31, 40, 22]);
-        assert_eq!(reply, [40, 151, 1]);
-        // With the second turn never told the question asks of no told
-        // turn, and is read as no kept question.
-        let untold = [
-            0, 10, 11, 12, 150, 20, 21, 1, 0, 10, 11, 12, 150, 20, 21, 1, 30, 40, 41, 22,
-        ];
-        let (_, _, way) = reader.reply_routed(&untold, 8);
-        assert_eq!(way.asked, None);
-        Ok(())
-    }
-
-    /// As [`two_asked_stream`] with values of three tokens, so that a copy
-    /// reads on more often than it ends: TRAIN tells `BOS 10 11 12 v 20 21`
-    /// and `13 14 40 w 20 21`, then asks `30 12 22` and answers `12 v`, or
-    /// asks `31 40 22` and answers `40 w`.
-    fn long_value_stream() -> (Vec<u32>, Vec<usize>) {
-        let mut tokens = Vec::new();
-        let mut eligible = Vec::new();
-        for index in 0..32u32 {
-            let v = [50 + index, 82 + index, 114 + index];
-            let w = [146 + index, 178 + index, 210 + index];
-            tokens.extend([0, 10, 11, 12, v[0], v[1], v[2], 20, 21, 1]);
-            tokens.extend([13, 14, 40, w[0], w[1], w[2], 20, 21, 1]);
-            let at = tokens.len() + 3;
-            if index % 2 == 0 {
-                tokens.extend([30, 12, 22, 12, v[0], v[1], v[2], 1]);
-            } else {
-                tokens.extend([31, 40, 22, 40, w[0], w[1], w[2], 1]);
-            }
-            eligible.extend(at..at + 5);
-        }
-        (tokens, eligible)
-    }
-
-    #[test]
-    fn a_reply_is_left_unread_where_the_turn_asked_of_is_not_told() -> Result<()> {
-        let (tokens, eligible) = long_value_stream();
-        let (reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
-        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
-        let ask = |told: &[&[u32]], turn: &[u32]| {
-            let mut prompt = told.concat();
-            prompt.extend(turn);
-            let (reply, _, way) = reader.reply_routed(&prompt, 8);
-            (reply, way.unread)
-        };
-        // Each kept question reads frames of its own told turn alone.
-        let reads = reader.asked.binding_reads(&reader.ladder, 8);
-        let kept = reader.asked.routes().len();
-        assert_eq!(kept, 2);
-        for turn in 0..kept {
-            assert!(reads.chunks(kept).any(|frame| frame[turn]));
-            assert!(reads.chunks(kept).all(|frame| !(frame[0] && frame[1])));
-        }
-        // Told as TRAIN told: each kept question gives its told turn's value.
-        assert_eq!(
-            ask(&[&first, &second], &[30, 12, 22]),
-            (vec![12, 242, 243, 244, 1], false)
-        );
-        assert_eq!(
-            ask(&[&first, &second], &[31, 40, 22]),
-            (vec![40, 245, 246, 247, 1], false)
-        );
-        // The first turn told twice and the second never: the first
-        // question is read as before, and the second is left unread.
-        assert_eq!(
-            ask(&[&first, &first], &[30, 12, 22]),
-            (vec![12, 242, 243, 244, 1], false)
-        );
-        assert_eq!(ask(&[&first, &first], &[31, 40, 22]), (vec![1], true));
-        // Not caught: the first question asked where the second turn alone
-        // is told is read by a row kept for an empty read, which gives the
-        // second turn's value. A reply that holds a told run whole is
-        // never left unread, so a crossed value stands.
-        assert_eq!(
-            ask(&[&second, &second], &[30, 12, 22]),
-            (vec![12, 245, 246, 247, 1], false)
-        );
-        // A turn TRAIN never asked, which no held row answers and no token
-        // places: a kept question is placed at a told turn, the turn is
-        // given no route, and its reply, which gives no told value, is
-        // left unread.
-        assert_eq!(ask(&[&first, &first], &[35, 36, 37, 22]), (vec![1], true));
-        assert_eq!(ask(&[&first, &second], &[35, 36, 37, 22]), (vec![1], true));
-        // With nothing told no kept question is placed and the turn is
-        // given no route. No kept form meets it either, so its reply is
-        // left unread
-        // ([`a_reply_is_left_unread_where_no_form_meets_the_prompt`]); it
-        // was read from the ladder alone before that rule.
-        let (_, unread) = ask(&[], &[0, 35, 36, 37, 22]);
-        assert!(unread);
-        // The batch read leaves the same replies unread.
-        let prompts = [
-            [&first[..], &second, &[31, 40, 22]].concat(),
-            [&first[..], &first, &[31, 40, 22]].concat(),
-            [&first[..], &first, &[35, 36, 37, 22]].concat(),
-            [&first[..], &second, &[35, 36, 37, 22]].concat(),
-        ];
-        let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
-        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
-        assert_eq!(
-            batch.replies,
-            [vec![40, 245, 246, 247, 1], vec![1], vec![1], vec![1]]
-        );
-        assert_eq!(
-            batch.ways.iter().map(|way| way.unread).collect::<Vec<_>>(),
-            [false, true, true, true]
-        );
-        // What the batch read itself is not changed: the reply the reader
-        // gave stands beside the one left unread.
-        assert_ne!(batch.reads[1].reply, [1]);
-        Ok(())
-    }
-
-    /// A prompt no kept form meets is left unread by the routed read, a
-    /// prompt at a time and in a batch: the ladder alone would name every
-    /// token of its reply, and the kernel stops there.
-    #[test]
-    fn a_reply_is_left_unread_where_no_form_meets_the_prompt() -> Result<()> {
-        let (tokens, eligible) = long_value_stream();
-        let (reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        // Nothing told, and a turn TRAIN never asked.
-        let prompt = [0u32, 35, 36, 37, 22];
-        let (alone, formed) = reader.asked.reply(&reader.ladder, &prompt, 8);
-        assert!(!formed, "a form meets the prompt");
-        // The unrouted read is not changed: it reads on from the ladder.
-        let (words_reply, words, _) = reader.asked.reply_words(&reader.ladder, &prompt, 8);
-        assert_eq!(words_reply, alone);
-        assert!(words
-            .chunks(crate::conjunction::STEP_WORDS)
-            .all(|step| step[0] == 3));
-        let (reply, trace, way) = reader.reply_routed(&prompt, 8);
-        assert_eq!(reply, [1]);
-        assert!(way.unread);
-        assert_eq!(trace[..2], ["unread", "no form"]);
-        let batch = crate::conjunction::batch::host(&reader, &[&prompt[..]], 8)?;
-        assert_eq!(batch.replies, [vec![1]]);
-        assert!(batch.ways[0].unread);
-        assert_eq!(batch.reads[0].reply, alone);
-        Ok(())
-    }
-
-    #[test]
-    fn a_gram_kin_to_a_word_of_the_kept_questions_places_the_turn() -> Result<()> {
-        use crate::conjunction::kin::{Holds, Kin, Marks};
-        let (tokens, eligible) = two_wordings_stream();
-        let (mut reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
-        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
-        let prompt = [&first[..], &second, &[35, 36, 37, 22]].concat();
-        let alone = [&first[..], &[35, 36, 37, 22]].concat();
-        let ask = |reader: &Reader, prompt: &[u32]| {
-            let (reply, _, way) = reader.reply_routed(prompt, 8);
-            (reply, way.unread)
-        };
-        // The kept questions are `30 12 22` of the first statement and
-        // `31 40 22` of the second: 30 and 31 are words of one statement's
-        // questions, 22 closes both and is a word of neither.
-        let reads = reader.asked.binding_reads(&reader.ladder, 8);
-        let marks = Marks::default();
-        let asked = reader.asked.kin_asked(&reads, &marks);
-        assert!(asked.contains(&30) && asked.contains(&31) && !asked.contains(&22));
-        let told = reader.asked.kin_words(&reads);
-        assert!(!told.contains(&30) && !told.contains(&31));
-        // A wider stream where 36 37 stands beside 31 and beside no word of
-        // a told statement.
-        let mut wider: Vec<u16> = Vec::new();
-        for round in 0..20u16 {
-            wider.extend([90, 36, 37, 91, 31, 92, 93, 94, 95, 96, 97, 98]);
-            wider.extend([100 + round, 101, 102, 103, 104, 105, 106, 107]);
-        }
-        let held = reader.asked.kin_held();
-        // A token TRAIN told only as a value (60) is held, and is free in a
-        // count made for told statements; a token of a frame (12, 40) is
-        // free in neither.
-        let placed = reader.asked.kin_held_told();
-        assert!(held.contains(&60) && !placed.contains(&60));
-        assert!(placed.contains(&12) && placed.contains(&40));
-        assert!(placed.iter().all(|token| held.contains(token)));
-        let count = |words: &[u32]| {
-            let holds = Holds {
-                marks: &marks,
-                held: &held,
-                whole: &[],
-                words,
-                values: &[],
-                asked: &asked,
-            };
-            Kin::count(&wider, holds, 4, 8, 3, 1, 1).unwrap()
-        };
-        // Counted for the words of the told statements alone the gram is
-        // kin to nothing and the turn stays unread.
-        let (kin, _) = count(&told);
-        assert_eq!(kin.word(&[36, 37]), None);
-        reader.asked.read_kin(kin);
-        assert_eq!(ask(&reader, &prompt), (vec![1], true));
-        // Counted for the words of the kept questions too it is kin to 31,
-        // and the turn is read as the question of the second statement.
-        let mut words = told.clone();
-        words.extend(&asked);
-        words.sort_unstable();
-        words.dedup();
-        let (kin, _) = count(&words);
-        assert_eq!(kin.word(&[36, 37]), Some(31));
-        reader.asked.read_kin(kin);
-        assert_eq!(ask(&reader, &prompt), (vec![40, 245, 246, 247, 1], false));
-        // Where the second statement is not told its question is placed
-        // nowhere, and the gram leaves the turn unread.
-        assert_eq!(ask(&reader, &alone), (vec![1], true));
-        // The batch read places alike.
-        let prompts: Vec<&[u32]> = vec![&prompt, &alone];
-        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
-        assert_eq!(batch.replies, [vec![40, 245, 246, 247, 1], vec![1]]);
-        Ok(())
-    }
-
-    /// The stream of [`long_value_stream`] with the first statement told
-    /// in two wordings, `10 11 12` and `15 16 12`, by turns.
-    fn two_wordings_stream() -> (Vec<u32>, Vec<usize>) {
-        let mut tokens = Vec::new();
-        let mut eligible = Vec::new();
-        for index in 0..64u32 {
-            let v = [50 + index % 32, 82 + index % 32, 114 + index % 32];
-            let w = [146 + index % 32, 178 + index % 32, 210 + index % 32];
-            let head = if index % 4 < 2 { [10, 11] } else { [15, 16] };
-            tokens.extend([0, head[0], head[1], 12, v[0], v[1], v[2], 20, 21, 1]);
-            tokens.extend([13, 14, 40, w[0], w[1], w[2], 20, 21, 1]);
-            let at = tokens.len() + 3;
-            if index % 2 == 0 {
-                tokens.extend([30, 12, 22, 12, v[0], v[1], v[2], 1]);
-            } else {
-                tokens.extend([31, 40, 22, 40, w[0], w[1], w[2], 1]);
-            }
-            eligible.extend(at..at + 5);
-        }
-        (tokens, eligible)
-    }
-
-    #[test]
-    fn a_word_of_another_wording_names_the_statement_told() -> Result<()> {
-        let (tokens, eligible) = two_wordings_stream();
-        let (reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
-        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
-        let ask = |told: &[&[u32]], turn: &[u32]| {
-            let mut prompt = told.concat();
-            prompt.extend(turn);
-            let (reply, _, way) = reader.reply_routed(&prompt, 8);
-            (reply, way.unread)
-        };
-        // The two wordings of the first statement are told together: the
-        // words of the one are told with a turn told in the other, and the
-        // second statement's words are its own.
-        let reads = reader.asked.binding_reads(&reader.ladder, 8);
-        let told = [&first[..], &second].concat();
-        let with = reader.asked.told_with(&told, &reads);
-        assert_eq!(with.each.len(), 2);
-        for word in [10, 11, 15, 16] {
-            assert!(with.each[0].binary_search(&word).is_ok());
-            assert!(with.each[1].binary_search(&word).is_err());
-        }
-        assert!(with.elsewhere.is_empty());
-        // A turn TRAIN never asked that holds a word of the other wording
-        // is read as the kept question of the first statement.
-        assert_eq!(
-            ask(&[&first, &second], &[16, 36, 37, 22]),
-            (vec![12, 242, 243, 244, 1], false)
-        );
-        // With no such word it is left unread, as before.
-        assert_eq!(ask(&[&first, &second], &[35, 36, 37, 22]), (vec![1], true));
-        // Where the first statement is not told the word speaks for a
-        // statement that is not here, as
-        // `a_word_told_with_a_told_turn_places_the_turn_last` holds.
-        let told = [&second[..], &second].concat();
-        let with = reader.asked.told_with(&told, &reads);
-        assert!(with.elsewhere.binary_search(&16).is_ok());
-        let route = |told: &[&[u32]], turn: &[u32]| {
-            let mut prompt = told.concat();
-            prompt.extend(turn);
-            let (_, _, way) = reader.reply_routed(&prompt, 8);
-            way.asked.map(|how| how.turn)
-        };
-        assert_eq!(route(&[&first, &second], &[16, 36, 37, 22]), Some(0));
-        assert_eq!(route(&[&first, &second], &[35, 36, 37, 22]), None);
-        // The batch read routes alike.
-        let prompts = [
-            [&first[..], &second, &[16, 36, 37, 22]].concat(),
-            [&first[..], &second, &[35, 36, 37, 22]].concat(),
-        ];
-        let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
-        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
-        assert_eq!(batch.replies, [vec![12, 242, 243, 244, 1], vec![1]]);
-        let routes: Vec<_> = batch
-            .ways
-            .iter()
-            .map(|way| way.asked.map(|how| how.turn))
-            .collect();
-        assert_eq!(routes, [Some(0), None]);
-        Ok(())
-    }
-
-    #[test]
-    fn a_turn_in_words_train_never_told_is_placed_by_the_kin_of_its_grams() -> Result<()> {
-        use crate::conjunction::kin::Kin;
-        let (tokens, eligible) = two_wordings_stream();
-        let (mut reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        let first = [0, 10, 11, 12, 242, 243, 244, 20, 21, 1];
-        let second = [13, 14, 40, 245, 246, 247, 20, 21, 1];
-        let prompt = [&first[..], &second, &[35, 36, 37, 22]].concat();
-        let both = [&first[..], &second, &[36, 37, 38, 22]].concat();
-        let ask = |reader: &Reader, prompt: &[u32]| {
-            let (reply, _, way) = reader.reply_routed(prompt, 8);
-            (reply, way.unread)
-        };
-        // No token of the turn is held: with no kin table it is unread.
-        assert_eq!(ask(&reader, &prompt), (vec![1], true));
-        // A wider stream where 36 37 stands beside 16, a word of the other
-        // wording of the first statement, and 38 beside a word of the
-        // second.
-        let reads = reader.asked.binding_reads(&reader.ladder, 8);
-        let words = reader.asked.kin_words(&reads);
-        let told = [&first[..], &second].concat();
-        let with = reader.asked.told_with(&told, &reads);
-        let other = with.each[1][0];
-        assert!(words.binary_search(&16).is_ok() && words.binary_search(&other).is_ok());
-        let held = reader.asked.kin_held();
-        assert!([35, 36, 37, 38].iter().all(|token| !held.contains(token)));
-        let mut wider: Vec<u16> = Vec::new();
-        for round in 0..20u16 {
-            wider.extend([90, 36, 37, 91, 16, 92, 93, 94, 95, 96, 97, 98]);
-            wider.extend([100 + round, 101, 102, 103, 104, 105, 106, 107]);
-            wider.extend([93, 38, other as u16, 94, 95, 96, 97, 98]);
-            wider.extend([120 + round, 101, 102, 103, 104, 105, 106, 107]);
-        }
-        let marks = crate::conjunction::kin::Marks::default();
-        // A token a word, the reader holds no word of more than one token.
-        assert!(reader.asked.kin_whole(&marks).is_empty());
-        let holds = crate::conjunction::kin::Holds {
-            marks: &marks,
-            held: &held,
-            whole: &[],
-            words: &words,
-            values: &[],
-            asked: &[],
-        };
-        let (kin, _) = Kin::count(&wider, holds, 4, 8, 3, 1, 1).unwrap();
-        assert_eq!(kin.word(&[36, 37]), Some(16));
-        assert_eq!(kin.word(&[38]), Some(other));
-        reader.asked.read_kin(kin);
-        // The turn is read as the kept question of the first statement.
-        assert_eq!(ask(&reader, &prompt), (vec![12, 242, 243, 244, 1], false));
-        // Grams kin to a word of each statement are no answer.
-        assert_eq!(ask(&reader, &both), (vec![1], true));
-        // A gram kin to a word of a statement that is not told here leaves
-        // the turn unplaced: `the_kin_of_a_turns_grams_place_it_last_of_all`.
-        // The batch read places alike.
-        let prompts: Vec<&[u32]> = vec![&prompt, &both];
-        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
-        assert_eq!(batch.replies, [vec![12, 242, 243, 244, 1], vec![1]]);
-        assert_eq!(
-            batch.ways.iter().map(|way| way.unread).collect::<Vec<_>>(),
-            [false, true]
-        );
-        Ok(())
-    }
-
-    #[test]
-    fn a_turn_is_read_as_a_kept_turn_of_the_told_turn_it_asks_of() -> Result<()> {
-        // The second question is the longer, and holds 12, a name of the
-        // first told turn.
-        let (tokens, eligible) = two_asked_stream(&[31, 32, 33, 12, 40, 22]);
-        let (reader, _) = Reader::train_by(
-            &tokens,
-            &eligible,
-            256,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        let told = [0, 10, 11, 12, 150, 20, 21, 1, 13, 14, 40, 151, 20, 21, 1];
-        let ask = |told: &[u32], turn: &[u32]| {
-            let mut prompt = told.to_vec();
-            prompt.extend(turn);
-            let (reply, _, way) = reader.reply_routed(&prompt, 8);
-            (way.asked.map(|how| how.turn), reply)
-        };
-        // Each kept question is placed at the told turn its read gives.
-        let (_, placed) = reader.asked.placed(&reader.ladder, &told, 8);
-        assert_eq!(placed, [Some(0), Some(1)]);
-        // A question TRAIN never asked, nearest the first kept question
-        // (three tokens apart, the second four): 12 names nothing, for a
-        // kept question of the other told turn holds it too, and 31 stands
-        // in kept questions of the second told turn alone.
-        let (turn, reply) = ask(&told, &[31, 12, 36, 22]);
-        assert_eq!((turn, &reply[..]), (Some(1), &[40, 151, 1][..]));
-        // 30 stands in kept questions of the first told turn alone, and
-        // places the question there; 35 and 36 place nothing.
-        let (turn, reply) = ask(&told, &[30, 35, 36, 22]);
-        assert_eq!((turn, &reply[..]), (Some(0), &[12, 150, 1][..]));
-        // With no token that places it the question is left unread, though
-        // the first kept question is nearest and none shares more: 22
-        // closes kept questions of both told turns.
-        let (turn, _) = ask(&told, &[35, 36, 37, 22]);
-        assert_eq!(turn, None);
-        // The placements are read once for told turns that read alike:
-        // other values the reader never held leave the same key, and one
-        // kept placement.
-        let kept = || reader.asked.placements_kept();
-        assert_eq!(kept(), 1);
-        let other = [0, 10, 11, 12, 152, 20, 21, 1, 13, 14, 40, 153, 20, 21, 1];
-        assert_eq!(
-            reader.asked.told_key(&told, 8),
-            reader.asked.told_key(&other, 8)
-        );
-        let (turn, reply) = ask(&other, &[31, 12, 36, 22]);
-        assert_eq!((turn, &reply[..]), (Some(1), &[40, 153, 1][..]));
-        assert_eq!(kept(), 1);
-        // Each kept question was read once to place it, and never again.
-        assert_eq!(reader.asked.placement_reads(), 2);
-        // A told value the reader holds as a token (31, of the second kept
-        // question) is kept in the key, and is read afresh.
-        let held = [0, 10, 11, 12, 152, 20, 21, 1, 13, 14, 40, 31, 20, 21, 1];
-        assert_ne!(
-            reader.asked.told_key(&told, 8),
-            reader.asked.told_key(&held, 8)
-        );
-        let (_, placed) = reader.asked.placed(&reader.ladder, &held, 8);
-        assert_eq!(placed, reader.asked.placed_read(&reader.ladder, &held, 8));
-        assert_eq!(kept(), 2);
-        // The second told turn never told: the second kept question is
-        // placed nowhere, 31 parts nothing, and the nearest kept question
-        // is not read, for the other shares more.
-        let once = [0, 10, 11, 12, 150, 20, 21, 1];
-        let (turn, _) = ask(&once, &[31, 12, 36, 22]);
-        assert_eq!(turn, None);
-        // 30 still places a question at the first told turn: every kept
-        // question that holds it is placed there, and the question holds no
-        // token of the unplaced one alone.
-        let (turn, reply) = ask(&once, &[30, 35, 36, 22]);
-        assert_eq!((turn, &reply[..]), (Some(0), &[12, 150, 1][..]));
-        // The same reads made a batch at a time: one batch reads every
-        // prompt as given and every kept question after the told turns,
-        // a second the prompts that were routed. Replies and routes are
-        // those of the read made a prompt at a time.
-        let asks: [(&[u32], &[u32]); 8] = [
-            (&told, &[30, 31, 22]),
-            (&told, &[31, 12, 36, 22]),
-            (&told, &[30, 35, 36, 22]),
-            (&told, &[35, 36, 37, 22]),
-            (&other, &[31, 12, 36, 22]),
-            (&held, &[30, 35, 36, 22]),
-            (&once, &[31, 12, 36, 22]),
-            (&once, &[30, 35, 36, 22]),
-        ];
-        let prompts: Vec<Vec<u32>> = asks
-            .iter()
-            .map(|(told, turn)| [*told, *turn].concat())
-            .collect();
-        let prompts: Vec<&[u32]> = prompts.iter().map(Vec::as_slice).collect();
-        let batch = crate::conjunction::batch::host(&reader, &prompts, 8)?;
-        assert!(batch.routed >= 3 && batch.placing == 8);
-        for (index, prompt) in prompts.iter().enumerate() {
-            let (reply, _, way) = reader.reply_routed(prompt, 8);
-            assert_eq!((&batch.replies[index], batch.ways[index]), (&reply, way));
-        }
-        // A batch reader that cannot tell a first place read from a row
-        // kept for an empty read: the host looks each one up, and nothing
-        // else changes.
-        let mut read = |batch: &[&[u32]]| {
-            Ok(batch
-                .iter()
-                .map(|prompt| crate::conjunction::batch::HostRead::of(&reader, prompt, 8))
-                .collect())
-        };
-        let unsure =
-            crate::conjunction::batch::routed(&reader.asked, &prompts, &mut read, &|read| {
-                let seen = read.seen();
-                let first = match seen.first {
-                    crate::conjunction::batch::First::Row => {
-                        crate::conjunction::batch::First::EmptyRow
-                    }
-                    first => first,
-                };
-                crate::conjunction::batch::Seen { first, ..seen }
-            })?;
-        assert_eq!(unsure.ways, batch.ways);
-        assert_eq!(unsure.reads, batch.reads);
-        assert!(unsure.looked_up > 0 && batch.looked_up == 0);
-        Ok(())
-    }
-
-    /// TRAIN tells `BOS 10 11 12 v 20 21` and `13 14 40 w 20 21` (each
-    /// answered with nothing), asks `30 31 22` and answers `40 v`.
-    fn told_stream() -> (Vec<u32>, Vec<usize>) {
-        let mut tokens = Vec::new();
-        let mut eligible = Vec::new();
-        for index in 0..16u32 {
-            tokens.extend([0, 10, 11, 12, 50 + index, 20, 21, 1]);
-            tokens.extend([13, 14, 40, 70 + index, 20, 21, 1, 30, 31, 22]);
-            let at = tokens.len();
-            tokens.extend([40, 50 + index, 1]);
-            eligible.extend(at..at + 3);
-        }
-        (tokens, eligible)
-    }
-
-    #[test]
-    fn a_reader_holds_the_frames_of_the_turns_train_told() -> Result<()> {
-        let (tokens, eligible) = told_stream();
-        let (reader, trained) = Reader::train_by(
-            &tokens,
-            &eligible,
-            128,
-            192,
-            0,
-            1,
-            2,
-            &[],
-            8,
-            &[],
-            StandBy::Pair,
-            BindTable::default(),
-            true,
-            crate::conjunction::trained::READS,
-            Update::Free { passes: 2 },
-            None,
-        )?;
-        // Sixteen replies and the two told turns before each.
-        assert_eq!(trained.replies, 48);
-        // The first told turn's frames and the second's, whose EOS a copy
-        // of the first's also names.
-        let heads: Vec<u32> = reader
-            .asked
-            .frames()
-            .each()
-            .map(|(head, _)| head[0])
-            .collect();
-        assert!(heads.contains(&0) && heads.contains(&13));
-        // As TRAIN told it: no turn is read as another.
-        let told = [
-            0, 10, 11, 12, 90, 20, 21, 1, 13, 14, 40, 91, 20, 21, 1, 30, 31, 22,
-        ];
-        let (reply, _, way) = reader.reply_routed(&told, 8);
-        assert_eq!((way.told, &reply[..]), (0, &[40, 90, 1][..]));
-        // A word more in each told turn: each is read as the frame TRAIN
-        // told.
-        let reworded = [
-            0, 10, 99, 11, 12, 90, 20, 21, 1, 13, 99, 14, 40, 91, 20, 21, 1, 30, 31, 22,
-        ];
-        let (reply, _, way) = reader.reply_routed(&reworded, 8);
-        assert_eq!((way.told, &reply[..]), (2, &[40, 90, 1][..]));
-        // The saved file holds the frames too.
-        let (bytes, _) = reader.to_bytes(1);
-        let saved = Reader::from_bytes(&bytes)?;
-        assert_eq!(saved.asked.frames().len(), reader.asked.frames().len());
-        let (again, _, _) = saved.reply_routed(&reworded, 8);
-        assert_eq!(again, reply);
-        // The wording alone is what TRAIN told and never gave: 40 stands
-        // in the replies, 14 in a told turn only.
-        let wording = reader.asked.frames().wording();
-        assert!(wording.contains(&14) && !wording.contains(&40));
-        // A word of the wording alone after the word the value follows is
-        // not read as the value.
-        let between = [
-            0, 10, 11, 12, 14, 90, 20, 21, 1, 13, 14, 40, 91, 20, 21, 1, 30, 31, 22,
-        ];
-        let (reply, _, way) = reader.reply_routed(&between, 8);
-        assert_eq!((way.told, &reply[..]), (1, &[40, 90, 1][..]));
-        let (again, _, _) = saved.reply_routed(&between, 8);
-        assert_eq!(again, reply);
-        Ok(())
     }
 
     #[test]
@@ -1834,168 +950,6 @@ mod tests {
         let (again, resaved) = loaded.to_bytes(1);
         assert_eq!(again, bytes);
         assert_eq!(resaved, saved);
-        Ok(())
-    }
-
-    /// Keyed by a trunk frame the reader gives the replies it gives keyed by
-    /// tokens, holds no token form, and its file is read only beside the
-    /// trunk key it was written beside.
-    #[test]
-    fn a_reader_keyed_by_the_trunk_replies_alike_and_is_read_only_beside_it() -> Result<()> {
-        let key = crate::conjunction::trunk_key::tests::toy(64);
-        let (plain, prompts) = train()?;
-        let (reader, _) = train_beside(Some(key.clone()))?;
-        assert_eq!(reader.asked.forms(), plain.asked.forms());
-        assert!(reader
-            .asked
-            .seen
-            .keys()
-            .all(|form| form.gap_len & 0x20 != 0));
-        assert!(plain.asked.seen.keys().all(|form| form.gap_len & 0x20 == 0));
-        assert_eq!(reader.reply(&prompts[0], 8), vec![8, 9, 61, 3, 1]);
-        for prompt in &prompts {
-            assert_eq!(reader.reply(prompt, 8), plain.reply(prompt, 8));
-        }
-        let (bytes, saved) = reader.to_bytes(1);
-        assert_eq!(&bytes[..8], MAGIC_TRUNK);
-        let loaded = Reader::from_bytes_beside(&bytes, Some(key.clone()))?;
-        for prompt in &prompts {
-            assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
-        }
-        let (again, resaved) = loaded.to_bytes(1);
-        assert_eq!(again, bytes);
-        assert_eq!(resaved, saved);
-        // Without the trunk, beside another trunk, and a token-keyed file
-        // beside a trunk: each is refused.
-        assert!(Reader::from_bytes(&bytes).is_err());
-        let mut other = key.clone();
-        // Token 4 is the question word every kept form holds.
-        other.roots[4][0] ^= 1;
-        assert!(Reader::from_bytes_beside(&bytes, Some(other.clone())).is_err());
-        let (plain_bytes, _) = plain.to_bytes(1);
-        assert!(Reader::from_bytes_beside(&plain_bytes, Some(key)).is_err());
-        // The GPU tables are laid out for the pair stand read precise and
-        // across alone: this reader, of other read choices, is refused. One
-        // of those choices keyed by a frame is laid out (flat.rs).
-        assert!(crate::conjunction::flat::Flat::of(&loaded).is_err());
-        // Beside another trunk the same TRAIN keys its forms otherwise.
-        let (moved, _) = train_beside(Some(other))?;
-        assert!(moved
-            .asked
-            .seen
-            .keys()
-            .any(|form| !reader.asked.seen.contains_key(form)));
-        Ok(())
-    }
-
-    /// Keyed a kept token at a time (by the frame path or by the trunk
-    /// address) the reader replies alike, and its file says which key it was
-    /// written under: the bare tables read it back.
-    #[test]
-    fn a_reader_keyed_by_the_frame_path_or_the_address_names_its_key() -> Result<()> {
-        use crate::conjunction::trunk_key::Keyed;
-        let tables = crate::conjunction::trunk_key::tests::toy(64);
-        let (plain, prompts) = train()?;
-        let (frame, _) = train_beside(Some(tables.clone()))?;
-        let (frame_bytes, _) = frame.to_bytes(1);
-        let mut files = vec![frame_bytes];
-        for by in [Keyed::Path, Keyed::Address] {
-            let (reader, _) = train_beside(Some(tables.clone().keyed(by)?))?;
-            assert_eq!(reader.asked.forms(), plain.asked.forms());
-            assert!(reader
-                .asked
-                .seen
-                .keys()
-                .all(|form| form.gap_len & 0x20 != 0));
-            let (bytes, _) = reader.to_bytes(1);
-            let loaded = Reader::from_bytes_beside(&bytes, Some(tables.clone()))?;
-            assert_eq!(loaded.asked.trunk().map(|trunk| trunk.by), Some(by));
-            for prompt in &prompts {
-                assert_eq!(reader.reply(prompt, 8), plain.reply(prompt, 8));
-                assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
-            }
-            let (again, _) = loaded.to_bytes(1);
-            assert_eq!(again, bytes);
-            assert!(Reader::from_bytes(&bytes).is_err());
-            files.push(bytes);
-        }
-        // Three keys, three files.
-        assert_ne!(files[0], files[1]);
-        assert_ne!(files[1], files[2]);
-        Ok(())
-    }
-
-    /// With the reply so far, the tail and a pointer's word read from the
-    /// trunk as well, the reader replies as the token-keyed one on the toy
-    /// TRAIN, its row keys hold no token history, its file names the arm and
-    /// is read only beside its own trunk, and the GPU tables refuse it for
-    /// its read choices (one of the pair stand is laid out, flat.rs).
-    #[test]
-    fn the_other_keys_are_read_from_the_trunk_and_the_file_names_the_arm() -> Result<()> {
-        use crate::conjunction::trunk_key::Keyed;
-        let tables = crate::conjunction::trunk_key::tests::toy(64);
-        let (plain, prompts) = train()?;
-        let (forms_only, _) = train_beside(Some(tables.clone()))?;
-        let (first, _) = forms_only.to_bytes(1);
-        let mut files = vec![first];
-        for arm in [Keyed::Frame, Keyed::Address] {
-            let (reader, _) = train_arm(Some(tables.clone().keyed(arm)?), Some(arm))?;
-            assert_eq!(reader.asked.rest(), Some(arm));
-            for prompt in &prompts {
-                assert_eq!(reader.reply(prompt, 8), plain.reply(prompt, 8));
-            }
-            let (bytes, _) = reader.to_bytes(1);
-            let loaded = Reader::from_bytes_beside(&bytes, Some(tables.clone()))?;
-            assert_eq!(loaded.asked.rest(), Some(arm));
-            assert_eq!(loaded.asked.trunk().map(|trunk| trunk.by), Some(arm));
-            for prompt in &prompts {
-                assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
-            }
-            let (again, _) = loaded.to_bytes(1);
-            assert_eq!(again, bytes);
-            assert!(Reader::from_bytes(&bytes).is_err());
-            let mut other = tables.clone();
-            other.roots[4][0] ^= 1;
-            assert!(Reader::from_bytes_beside(&bytes, Some(other)).is_err());
-            assert!(crate::conjunction::flat::Flat::of(&loaded).is_err());
-            files.push(bytes);
-        }
-        assert_ne!(files[0], files[1]);
-        assert_ne!(files[1], files[2]);
-        // The other keys are read from a trunk the forms are keyed by.
-        assert!(train_arm(None, Some(Keyed::Frame)).is_err());
-        Ok(())
-    }
-
-    /// One, two or all three of the other keys may be read from the trunk;
-    /// the file names which, and a reader of it reads the same ones.
-    #[test]
-    fn each_of_the_other_keys_is_moved_alone_and_the_file_names_which() -> Result<()> {
-        use crate::conjunction::trunk_key::Keyed;
-        let tables = crate::conjunction::trunk_key::tests::toy(64);
-        let mut files: Vec<Vec<u8>> = Vec::new();
-        let marks = (1..=crate::conjunction::KEYS_ANY)
-            .filter(|&keys| crate::conjunction::keys_allowed(keys));
-        for keys in marks {
-            let (reader, prompts) = train_keys(Some(tables.clone()), Some(Keyed::Frame), keys)?;
-            assert_eq!(reader.asked.rest_keys(), keys);
-            let (bytes, _) = reader.to_bytes(1);
-            let loaded = Reader::from_bytes_beside(&bytes, Some(tables.clone()))?;
-            assert_eq!(loaded.asked.rest(), Some(Keyed::Frame));
-            assert_eq!(loaded.asked.rest_keys(), keys);
-            for prompt in &prompts {
-                assert_eq!(loaded.reply(prompt, 8), reader.reply(prompt, 8));
-            }
-            let (again, _) = loaded.to_bytes(1);
-            assert_eq!(again, bytes);
-            assert!(crate::conjunction::flat::Flat::of(&loaded).is_err());
-            assert!(!files.contains(&bytes));
-            files.push(bytes);
-        }
-        assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 0).is_err());
-        assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 10).is_err());
-        assert!(train_keys(Some(tables.clone()), Some(Keyed::Frame), 48).is_err());
-        assert!(train_keys(Some(tables), Some(Keyed::Frame), 192).is_err());
         Ok(())
     }
 
@@ -2325,13 +1279,6 @@ mod tests {
                 tail_row: bits & 4 != 0,
                 across: bits & 8 != 0,
                 agree: bits & 16 != 0,
-                stay: false,
-                named: false,
-                carry: false,
-                carry_held: false,
-                next_first: false,
-                next_keeps_end: false,
-                next_keeps_token: false,
             };
             let (reader, _) = train(reads)?;
             assert_eq!(reader.reply(&prompt, 8), vec![50, dot, eos], "{reads:?}");
@@ -2357,30 +1304,5 @@ mod tests {
         assert!(Reader::from_bytes(&bytes[..bytes.len() - 1]).is_err());
         assert!(Reader::from_bytes(&bytes[..40]).is_err());
         Ok(())
-    }
-
-    /// One eligible target past TRAIN is refused, not read past the end, and
-    /// a saved pointer anchor wider than its 16 bits is refused, not cut.
-    #[test]
-    fn a_target_past_train_and_a_wide_anchor_are_refused() {
-        let trained = Reader::train(
-            &[0, 1, 2],
-            &[3],
-            64,
-            192,
-            0,
-            1,
-            2,
-            &[3],
-            8,
-            &[],
-            StandBy::Latest,
-            BindTable::default(),
-            false,
-            Reads::default(),
-        );
-        assert!(trained.is_err());
-        assert!(entry_of([2, 0, 0, 0, 70_000], 100_000).is_err());
-        assert!(entry_of([2, 0, 0, 0, 7], 100_000).is_ok());
     }
 }

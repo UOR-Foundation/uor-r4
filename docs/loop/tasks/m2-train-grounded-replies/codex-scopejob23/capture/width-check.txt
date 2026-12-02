@@ -1,0 +1,5 @@
+capture-width/width.jq: OK
+capture-width/width.json: OK
+capture/CAPTURE.sha256: OK
+capture/action-annotations.json: OK
+capture/home-writer-input.json: OK

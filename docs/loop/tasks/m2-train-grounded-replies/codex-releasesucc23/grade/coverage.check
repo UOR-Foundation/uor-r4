@@ -1,0 +1,10 @@
+{
+  "crossed": 90,
+  "preserved_passing": 424,
+  "accepted_repeat": 24,
+  "refused_same_token": 24,
+  "stop": 216,
+  "home": 220,
+  "unresolved": 176,
+  "unreached": 102
+}

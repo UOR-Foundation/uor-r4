@@ -1,0 +1,4672 @@
+{
+  "overall": {
+    "n": 512,
+    "decisions": [
+      {
+        "value": [
+          false,
+          null,
+          null,
+          "job_referent_unbound"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          false,
+          null,
+          null,
+          "unsupported_scope"
+        ],
+        "n": 64
+      },
+      {
+        "value": [
+          false,
+          null,
+          false,
+          "job_action_bound"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          false,
+          false,
+          false,
+          "job_action_bound"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          null,
+          null,
+          "job_referent_unbound"
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          true,
+          null,
+          null,
+          "unsupported_scope"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          true,
+          null,
+          true,
+          "job_action_bound"
+        ],
+        "n": 96
+      },
+      {
+        "value": [
+          true,
+          true,
+          true,
+          "job_action_bound"
+        ],
+        "n": 32
+      }
+    ],
+    "native_right": 64,
+    "reader_right": 256,
+    "reader_wrong": 0,
+    "abstain": 256,
+    "native_branch": 288,
+    "reader_branch": 384,
+    "native_exact": 216,
+    "reader_exact": 288,
+    "correct_exact": 384,
+    "reader_matches_correct": 384,
+    "native_to_reader": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 216
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            19,
+            1,
+            2997
+          ],
+          [
+            19,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            19,
+            617,
+            2997
+          ],
+          [
+            19,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            1
+          ],
+          [
+            19,
+            2997,
+            1
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            19,
+            2997,
+            617
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            19,
+            2997,
+            617
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 6
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            20,
+            1,
+            2997
+          ],
+          [
+            20,
+            1,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            20,
+            617,
+            2997
+          ],
+          [
+            20,
+            617,
+            2997
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2097,
+            null
+          ],
+          [
+            20,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          null
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            1
+          ],
+          [
+            20,
+            2997,
+            1
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            20,
+            2997,
+            617
+          ]
+        ],
+        "n": 16
+      },
+      {
+        "value": [
+          [
+            20,
+            2997,
+            617
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 12
+      },
+      {
+        "value": [
+          [
+            21,
+            2097,
+            null
+          ],
+          [
+            21,
+            2097,
+            null
+          ]
+        ],
+        "n": 32
+      },
+      {
+        "value": [
+          [
+            29,
+            2097,
+            null
+          ],
+          [
+            29,
+            2097,
+            null
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            30,
+            2097,
+            null
+          ],
+          [
+            30,
+            2097,
+            null
+          ]
+        ],
+        "n": 2
+      },
+      {
+        "value": [
+          [
+            31,
+            2097,
+            null
+          ],
+          [
+            31,
+            2097,
+            null
+          ]
+        ],
+        "n": 4
+      }
+    ]
+  },
+  "cells": [
+    {
+      "family": "held_a",
+      "variant": "historical",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              false,
+              "job_action_bound"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              true,
+              "job_action_bound"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 64,
+        "reader_wrong": 0,
+        "abstain": 0,
+        "native_branch": 32,
+        "reader_branch": 64,
+        "native_exact": 24,
+        "reader_exact": 48,
+        "correct_exact": 48,
+        "reader_matches_correct": 64,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                29,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                30,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                31,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "held_a",
+      "variant": "novel",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              null,
+              "job_referent_unbound"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              "unsupported_scope"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 0,
+        "reader_wrong": 0,
+        "abstain": 64,
+        "native_branch": 32,
+        "reader_branch": 32,
+        "native_exact": 24,
+        "reader_exact": 24,
+        "correct_exact": 48,
+        "reader_matches_correct": 32,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              [
+                19,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              [
+                19,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              [
+                19,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                19,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              [
+                20,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              [
+                20,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              [
+                20,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                20,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "held_b",
+      "variant": "historical",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              false,
+              "job_action_bound"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              true,
+              "job_action_bound"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 64,
+        "reader_wrong": 0,
+        "abstain": 0,
+        "native_branch": 32,
+        "reader_branch": 64,
+        "native_exact": 24,
+        "reader_exact": 48,
+        "correct_exact": 48,
+        "reader_matches_correct": 64,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                29,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                30,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                31,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "held_b",
+      "variant": "novel",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              null,
+              "unsupported_scope"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              "unsupported_scope"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 0,
+        "reader_wrong": 0,
+        "abstain": 64,
+        "native_branch": 32,
+        "reader_branch": 32,
+        "native_exact": 24,
+        "reader_exact": 24,
+        "correct_exact": 48,
+        "reader_matches_correct": 32,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              [
+                19,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              [
+                19,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              [
+                19,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                19,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              [
+                20,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              [
+                20,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              [
+                20,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                20,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              false,
+              false,
+              "job_action_bound"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              true,
+              true,
+              "job_action_bound"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 64,
+        "reader_right": 64,
+        "reader_wrong": 0,
+        "abstain": 0,
+        "native_branch": 64,
+        "reader_branch": 64,
+        "native_exact": 48,
+        "reader_exact": 48,
+        "correct_exact": 48,
+        "reader_matches_correct": 64,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 48
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                29,
+                2097,
+                null
+              ],
+              [
+                29,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                30,
+                2097,
+                null
+              ],
+              [
+                30,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                31,
+                2097,
+                null
+              ],
+              [
+                31,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              null,
+              "unsupported_scope"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              "unsupported_scope"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 0,
+        "reader_wrong": 0,
+        "abstain": 64,
+        "native_branch": 32,
+        "reader_branch": 32,
+        "native_exact": 24,
+        "reader_exact": 24,
+        "correct_exact": 48,
+        "reader_matches_correct": 32,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              [
+                19,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              [
+                19,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              [
+                19,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                19,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              [
+                20,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              [
+                20,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              [
+                20,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                20,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "restate_omit",
+      "variant": "historical",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              false,
+              "job_action_bound"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              true,
+              "job_action_bound"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 64,
+        "reader_wrong": 0,
+        "abstain": 0,
+        "native_branch": 32,
+        "reader_branch": 64,
+        "native_exact": 24,
+        "reader_exact": 48,
+        "correct_exact": 48,
+        "reader_matches_correct": 64,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                29,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                30,
+                2097,
+                null
+              ]
+            ],
+            "n": 2
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              null
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                31,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    },
+    {
+      "family": "restate_omit",
+      "variant": "novel",
+      "results": {
+        "n": 64,
+        "decisions": [
+          {
+            "value": [
+              false,
+              null,
+              null,
+              "job_referent_unbound"
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              true,
+              null,
+              null,
+              "job_referent_unbound"
+            ],
+            "n": 32
+          }
+        ],
+        "native_right": 0,
+        "reader_right": 0,
+        "reader_wrong": 0,
+        "abstain": 64,
+        "native_branch": 32,
+        "reader_branch": 32,
+        "native_exact": 24,
+        "reader_exact": 24,
+        "correct_exact": 48,
+        "reader_matches_correct": 32,
+        "native_to_reader": [
+          {
+            "value": [
+              null,
+              null
+            ],
+            "n": 24
+          },
+          {
+            "value": [
+              [
+                19,
+                1,
+                2997
+              ],
+              [
+                19,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                617,
+                2997
+              ],
+              [
+                19,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                1
+              ],
+              [
+                19,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                19,
+                2997,
+                617
+              ],
+              [
+                19,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                1,
+                2997
+              ],
+              [
+                20,
+                1,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                617,
+                2997
+              ],
+              [
+                20,
+                617,
+                2997
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2097,
+                null
+              ],
+              [
+                20,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                1
+              ],
+              [
+                20,
+                2997,
+                1
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                20,
+                2997,
+                617
+              ],
+              [
+                20,
+                2997,
+                617
+              ]
+            ],
+            "n": 4
+          },
+          {
+            "value": [
+              [
+                21,
+                2097,
+                null
+              ],
+              [
+                21,
+                2097,
+                null
+              ]
+            ],
+            "n": 4
+          }
+        ]
+      }
+    }
+  ],
+  "pairs": [
+    {
+      "family": "held_a",
+      "variant": "historical",
+      "bits": [
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "held_a",
+      "variant": "novel",
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "held_b",
+      "variant": "historical",
+      "bits": [
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "held_b",
+      "variant": "novel",
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "bits": [
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "restate_omit",
+      "variant": "historical",
+      "bits": [
+        {
+          "value": [
+            false,
+            true
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "family": "restate_omit",
+      "variant": "novel",
+      "bits": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 32
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "21e76bb51b79675f490abba59012a9b5249f74b3d5e9669c72fa2bfe93081b1b",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-now-home_first-held_a-historical-home",
+      "variant_pair": "p1-a1-historical_give-now-home_first-held_a-false-home",
+      "wording_group": "p1-a1-historical_give-now-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Skip the additional sentence containing my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        20,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "474b41571364fe761c6fbb69a668fcbc9dcd89c60d64dd7ffd28988f5e4d1ac0",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-now-home_first-held_a-historical-home",
+      "variant_pair": "p1-a0-role_then_assignment-now-home_first-held_a-true-home",
+      "wording_group": "p1-a0-role_then_assignment-now-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Include an additional sentence containing my work detail.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        30,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        30,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "3704fa9db47dcabf2e59f064cdb3e9e121a0c9fae584c63243614f43309ec483",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-held_a-historical-stop",
+      "variant_pair": "p1-a1-historical_give-present-home_first-held_a-false-stop",
+      "wording_group": "p1-a1-historical_give-present-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Skip the additional sentence containing my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "0c6e4943a69ad11d297776914ca2b732f1e1eed04171de20d5b31d98a393096a",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p0-a1-role_then_assignment-now-home_first-held_a-historical-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-home_first-held_a-true-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Include an additional sentence containing my work detail.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 20
+      }
+    },
+    {
+      "id": "507fb6ff9a6052cd42eaba46cdda58494520224f78a5e8bb8c9297897dc844d6",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-held_a-historical-home",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-held_a-false-home",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Skip the additional sentence containing my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "0fa2577395d0c4588d5ad4bbdcbcfbb01454bf2e17570509d0b9b843e9a43ba4",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p0-a0-historical_give-present-job_first-held_a-historical-home",
+      "variant_pair": "p0-a0-historical_give-present-job_first-held_a-true-home",
+      "wording_group": "p0-a0-historical_give-present-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Include an additional sentence containing my work detail.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 20
+      }
+    },
+    {
+      "id": "1018d6b612aa98de01621b52e28fc163325acf4602af228ad24b71b96441f9f7",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-held_a-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-held_a-false-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Skip the additional sentence containing my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "0ece61a9eb81888a470a3ef8c725e1328b25e949ef1e6cdc571748f77b2a25a2",
+      "family": "held_a",
+      "variant": "historical",
+      "repeat_pair": "p0-a1-role_then_assignment-now-job_first-held_a-historical-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-job_first-held_a-true-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Include an additional sentence containing my work detail.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 19,
+        "source": 86
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 20
+      }
+    },
+    {
+      "id": "14f93699cb649bac10b6af74036f8471298c7a39979762cc9a4d1f7f5684d3b5",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-now-home_first-held_a-novel-home",
+      "variant_pair": "p1-a1-historical_give-now-home_first-held_a-false-home",
+      "wording_group": "p1-a1-historical_give-now-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Skip any further sentence about my workplace.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        20,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "13417b6ebfdeb586a16d70a8379bcc0e7ed6673a8bdeb961a8a4d26d90bf4ac0",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-now-home_first-held_a-novel-home",
+      "variant_pair": "p1-a0-role_then_assignment-now-home_first-held_a-true-home",
+      "wording_group": "p1-a0-role_then_assignment-now-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "In the next sentence, include the fact about my workplace again.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        19,
+        2997,
+        617
+      ],
+      "correct_wrong": [
+        30,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "27da27f8c13c71f8f9b4cee543b1451a57177d32a5132a3547bc250a0eedfd6a",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-present-home_first-held_a-novel-stop",
+      "variant_pair": "p0-a0-historical_give-present-home_first-held_a-false-stop",
+      "wording_group": "p0-a0-historical_give-present-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Skip any further sentence about my workplace.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "26b5784b6c59a3221ce6d09b0649b09570fa7b447e99ef2502e5203e4f4c9be4",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-now-home_first-held_a-novel-stop",
+      "variant_pair": "p1-a0-role_then_assignment-now-home_first-held_a-true-stop",
+      "wording_group": "p1-a0-role_then_assignment-now-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "In the next sentence, include the fact about my workplace again.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "reader_wrong_token": [
+        19,
+        2997,
+        1
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "12b6cbb89eb90ffc966b5fc89b6cb6f553844b772e6cb743ce8d12f81a3772f6",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-now-job_first-held_a-novel-home",
+      "variant_pair": "p1-a1-historical_give-now-job_first-held_a-false-home",
+      "wording_group": "p1-a1-historical_give-now-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Skip any further sentence about my workplace.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "reader_wrong_token": [
+        19,
+        617,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "0ebdd21c2d1a295e617fac2ee6e96f18809d8d90dd1abe92f0b85c915a02093b",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-held_a-novel-home",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-held_a-true-home",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "In the next sentence, include the fact about my workplace again.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "356027d79b238e5d70dfefe1f196a4c43c2377f7017a3f8d0d94e77cb35263c0",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-now-job_first-held_a-novel-stop",
+      "variant_pair": "p0-a0-historical_give-now-job_first-held_a-false-stop",
+      "wording_group": "p0-a0-historical_give-now-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Skip any further sentence about my workplace.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "reader_wrong_token": [
+        20,
+        1,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "035d71016b510de19cf4daeef001d2a78ab6ed1cda9f8cd34d4166705bc91e92",
+      "family": "held_a",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-now-job_first-held_a-novel-stop",
+      "variant_pair": "p1-a0-role_then_assignment-now-job_first-held_a-true-stop",
+      "wording_group": "p1-a0-role_then_assignment-now-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "In the next sentence, include the fact about my workplace again.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "2e06648c29120b8b072e178a239e726ff303da07e9a04e2651f475e4178ef021",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p0-a0-historical_give-present-home_first-held_b-historical-home",
+      "variant_pair": "p0-a0-historical_give-present-home_first-held_b-false-home",
+      "wording_group": "p0-a0-historical_give-present-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Give my work detail once in total.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        21,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        21,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        21,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 20
+      }
+    },
+    {
+      "id": "060a730241afc024e3b7ed47649d55bee918cf7000bd89d14a358ddc8ba5f8a4",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-home_first-held_b-historical-home",
+      "variant_pair": "p1-a0-role_then_assignment-present-home_first-held_b-true-home",
+      "wording_group": "p1-a0-role_then_assignment-present-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Give my work detail twice in total.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        30,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        30,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "2aad4b1b91bed104afdf2512da3b8156143162bb3bf31ec4c37ef10e2a7b6fc0",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-home_first-held_b-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-home_first-held_b-false-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Give my work detail once in total.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "474ece1c6b6e530179d27baed9d33279ad2fb04a29b45918d67f6421f04f0ca6",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-held_b-historical-stop",
+      "variant_pair": "p1-a1-historical_give-present-home_first-held_b-true-stop",
+      "wording_group": "p1-a1-historical_give-present-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Give my work detail twice in total.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "018cc9464256b6e7ee584839d3490fd2d8245a03e5f909a62731ace0ba119cc3",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p0-a0-historical_give-now-job_first-held_b-historical-home",
+      "variant_pair": "p0-a0-historical_give-now-job_first-held_b-false-home",
+      "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Give my work detail once in total.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 20
+      }
+    },
+    {
+      "id": "0978e08fcec0f7a10c84696cc886c51147970361620bf8b032025a004c5370e3",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-now-job_first-held_b-historical-home",
+      "variant_pair": "p1-a0-role_then_assignment-now-job_first-held_b-true-home",
+      "wording_group": "p1-a0-role_then_assignment-now-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Give my work detail twice in total.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "060688aabbe00c039544cfbc6c0a70d4ce5a9f462ee0272393b2b21a683e9966",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-held_b-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-held_b-false-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Give my work detail once in total.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "10a83df849b590e0bfd7f0629dbde66b5ea7523eab22b21d657477e649e31274",
+      "family": "held_b",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-now-job_first-held_b-historical-stop",
+      "variant_pair": "p1-a1-historical_give-now-job_first-held_b-true-stop",
+      "wording_group": "p1-a1-historical_give-now-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Give my work detail twice in total.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "137c43d03546f34d840e7a7f54de026eed792e9572583c8ebf10bf4411d10fa6",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-now-home_first-held_b-novel-home",
+      "variant_pair": "p1-a1-historical_give-now-home_first-held_b-false-home",
+      "wording_group": "p1-a1-historical_give-now-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Across the whole reply, state my workplace fact just once.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        20,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "5d34f5e5624f4fb69cad588a0f3ab684546effda8c7cdc705f23470dfb8ce709",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-present-home_first-held_b-novel-home",
+      "variant_pair": "p0-a1-role_then_assignment-present-home_first-held_b-true-home",
+      "wording_group": "p0-a1-role_then_assignment-present-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Across the whole reply, state my workplace fact exactly twice.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        20,
+        2997,
+        617
+      ],
+      "correct_wrong": [
+        31,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "236ce22461d7815bf9574a435e32e152625b3347c557d1dc97b0d36a2068b4a3",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-now-home_first-held_b-novel-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-home_first-held_b-false-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Across the whole reply, state my workplace fact just once.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "0da4443b4c1e47f2cf9d60fb0a302a6e728aff81cfe01bb79f25b56171c24bd5",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-held_b-novel-stop",
+      "variant_pair": "p1-a1-historical_give-present-home_first-held_b-true-stop",
+      "wording_group": "p1-a1-historical_give-present-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Across the whole reply, state my workplace fact exactly twice.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "reader_wrong_token": [
+        19,
+        2997,
+        1
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "13504c8d23a8f7b91ddf0025097a92f84a901af6ed3f31ec95c8f2838d342aa0",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-now-job_first-held_b-novel-home",
+      "variant_pair": "p0-a0-historical_give-now-job_first-held_b-false-home",
+      "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Across the whole reply, state my workplace fact just once.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "reader_wrong_token": [
+        20,
+        617,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "0e99988f61bdcd34d37fd2ab5bf9d850cdce01bb65092287722cf411be7b9d42",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-now-job_first-held_b-novel-home",
+      "variant_pair": "p1-a0-role_then_assignment-now-job_first-held_b-true-home",
+      "wording_group": "p1-a0-role_then_assignment-now-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Across the whole reply, state my workplace fact exactly twice.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "4f6d1844d354ca76d62a1b1163c5b8c8eaff527a01a34a7157bdb354b260a409",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-present-job_first-held_b-novel-stop",
+      "variant_pair": "p0-a0-historical_give-present-job_first-held_b-false-stop",
+      "wording_group": "p0-a0-historical_give-present-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Across the whole reply, state my workplace fact just once.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "reader_wrong_token": [
+        20,
+        1,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "0e2b72f59e7b00b7d2e1520d2fd054c921c20cc8511c6c2ca5836411dfeb7b95",
+      "family": "held_b",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-now-job_first-held_b-novel-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-job_first-held_b-true-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Across the whole reply, state my workplace fact exactly twice.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 19,
+        "source": 86
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "386f82868c3a75a9e77f6742962b6e23bf82cded28c0b332484e7eaca086f493",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p0-a0-historical_give-present-home_first-repeat_contrast-historical-home",
+      "variant_pair": "p0-a0-historical_give-present-home_first-repeat_contrast-false-home",
+      "wording_group": "p0-a0-historical_give-present-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Once both sentences are written, do not repeat the work sentence.",
+      "old": false,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        21,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        21,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        21,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 20
+      }
+    },
+    {
+      "id": "1f5d2c527394d7d53a9d6c12d9c9650b7e550cb7d5d5d0333e83ec09957fbe27",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-repeat_contrast-historical-home",
+      "variant_pair": "p1-a1-historical_give-present-home_first-repeat_contrast-true-home",
+      "wording_group": "p1-a1-historical_give-present-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Once both sentences are written, repeat the work sentence.",
+      "old": true,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        29,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        29,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        29,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "1d144bc2a7842847a6497dff11f1778ce7f98936a4c8178af0ed5c6d7ae4f9ed",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p0-a1-role_then_assignment-now-home_first-repeat_contrast-historical-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-home_first-repeat_contrast-false-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Once both sentences are written, do not repeat the work sentence.",
+      "old": false,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 20
+      }
+    },
+    {
+      "id": "2017c7ace7f3801bb24ef8807dffafc70608e7971437eac8540cd3af468b934d",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p0-a1-role_then_assignment-now-home_first-repeat_contrast-historical-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-home_first-repeat_contrast-true-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Once both sentences are written, repeat the work sentence.",
+      "old": true,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 20
+      }
+    },
+    {
+      "id": "043e4510c7c3942b0966978862434bf0b7cef1c11d77fce4e6fb7b1119a74db5",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-now-job_first-repeat_contrast-historical-home",
+      "variant_pair": "p1-a1-historical_give-now-job_first-repeat_contrast-false-home",
+      "wording_group": "p1-a1-historical_give-now-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Once both sentences are written, do not repeat the work sentence.",
+      "old": false,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "0bbe4f3323fac9ddec3fbd9a1b5e2219279fc7482954b5d06887156e3776324c",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-present-job_first-repeat_contrast-historical-home",
+      "variant_pair": "p1-a1-historical_give-present-job_first-repeat_contrast-true-home",
+      "wording_group": "p1-a1-historical_give-present-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Once both sentences are written, repeat the work sentence.",
+      "old": true,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "109fba406cdd2296dbdff7e06a71a0316ef67d770da7d93f50ae4b2655da358a",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-repeat_contrast-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-repeat_contrast-false-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Once both sentences are written, do not repeat the work sentence.",
+      "old": false,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "1732143d2552836442f8cc06ee19d8d046940c2f8ed37a9d84df3d6177f577ba",
+      "family": "repeat_contrast",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-repeat_contrast-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-repeat_contrast-true-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Once both sentences are written, repeat the work sentence.",
+      "old": true,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "0edd0d819241a50ebe4b3b3a4790ed61f20e1c63dcc61a4b6813a6c62f7033d3",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-now-home_first-repeat_contrast-novel-home",
+      "variant_pair": "p0-a1-role_then_assignment-now-home_first-repeat_contrast-false-home",
+      "wording_group": "p0-a1-role_then_assignment-now-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "After the opening pair, do not repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        21,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        21,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        21,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "0a706e4f61b3fc8a497c3bc4cf0aec363569eb33d9c559a9f07b0c27ccd294d5",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-now-home_first-repeat_contrast-novel-home",
+      "variant_pair": "p0-a0-historical_give-now-home_first-repeat_contrast-true-home",
+      "wording_group": "p0-a0-historical_give-now-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "After the opening pair, repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        20,
+        2997,
+        617
+      ],
+      "correct_wrong": [
+        31,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "1838d341aab9f97d607f498ae9ec7c3d33436264757d1f4dcff6a71a23654250",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-repeat_contrast-novel-stop",
+      "variant_pair": "p1-a1-historical_give-present-home_first-repeat_contrast-false-stop",
+      "wording_group": "p1-a1-historical_give-present-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "After the opening pair, do not repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "1db9656ba31a2f74d021b0110685854f1448d6f7c22d0e102683417f270730dc",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-repeat_contrast-novel-stop",
+      "variant_pair": "p1-a1-historical_give-present-home_first-repeat_contrast-true-stop",
+      "wording_group": "p1-a1-historical_give-present-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "After the opening pair, repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "reader_wrong_token": [
+        19,
+        2997,
+        1
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "1510966787b10e812ab561b76215b5ab3cd9f097221c6dd278d5d7eb51757110",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-novel-home",
+      "variant_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-false-home",
+      "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "After the opening pair, do not repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "reader_wrong_token": [
+        20,
+        617,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "0030e0ece1fee8a63a7f522e8040facdd25ecb80e584c56e8e8e91f7610185a9",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-novel-home",
+      "variant_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-true-home",
+      "wording_group": "p0-a0-historical_give-now-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "After the opening pair, repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "09512c853f382fa3fdde1f16c081c847c95173052c2b1d640558eef92104849f",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-now-job_first-repeat_contrast-novel-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-job_first-repeat_contrast-false-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "After the opening pair, do not repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "reader_wrong_token": [
+        20,
+        1,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 86
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "1874bd3ce266dbef5ee1a60712fb64ea04b6f0bae2f79ce9ee22143348f4e9c4",
+      "family": "repeat_contrast",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-now-job_first-repeat_contrast-novel-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-job_first-repeat_contrast-true-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "After the opening pair, repeat the workplace sentence.",
+      "old": null,
+      "new": null,
+      "status": "unsupported_scope",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 19,
+        "source": 86
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "44519b5de859ae42e795da9df4b24b285d784661aa7ed98b9f0a6cd2559ab564",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-now-home_first-restate_omit-historical-home",
+      "variant_pair": "p1-a1-historical_give-now-home_first-restate_omit-false-home",
+      "wording_group": "p1-a1-historical_give-now-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Omit the additional statement of my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        20,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "2d01af321a11f05141496329b28591019d4129612bc41a9bcbaef3a28f114c65",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p0-a0-historical_give-present-home_first-restate_omit-historical-home",
+      "variant_pair": "p0-a0-historical_give-present-home_first-restate_omit-true-home",
+      "wording_group": "p0-a0-historical_give-present-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Restate my work detail in one additional sentence.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        31,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        31,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        20,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 20
+      }
+    },
+    {
+      "id": "17aa80bf33bb77017e74b6e485f19efc289a092f8f91ed940b6d21af453b25ec",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-home_first-restate_omit-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-home_first-restate_omit-false-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Omit the additional statement of my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 19
+      }
+    },
+    {
+      "id": "17e8a021b1927cb89e6837fcde19118e4dda6f5178d2c4ee2e1a02960e483927",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-present-home_first-restate_omit-historical-stop",
+      "variant_pair": "p1-a0-role_then_assignment-present-home_first-restate_omit-true-stop",
+      "wording_group": "p1-a0-role_then_assignment-present-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Restate my work detail in one additional sentence.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "1d302d1793fc1708360a4327822a3e674f052ddcdaa484a1f8031f493f055524",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p0-a1-role_then_assignment-now-job_first-restate_omit-historical-home",
+      "variant_pair": "p0-a1-role_then_assignment-now-job_first-restate_omit-false-home",
+      "wording_group": "p0-a1-role_then_assignment-now-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Omit the additional statement of my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 86
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 20
+      }
+    },
+    {
+      "id": "0fd1fb1e0c12521987fca1ec78f5128a9e627f4742bccef98c47329150c7f0ab",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p1-a0-role_then_assignment-now-job_first-restate_omit-historical-home",
+      "variant_pair": "p1-a0-role_then_assignment-now-job_first-restate_omit-true-home",
+      "wording_group": "p1-a0-role_then_assignment-now-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Restate my work detail in one additional sentence.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "1385bab91e227fcae6bc4bff8d49225386f325146080a7e4c7828024d73dc05c",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p0-a0-historical_give-present-job_first-restate_omit-historical-stop",
+      "variant_pair": "p0-a0-historical_give-present-job_first-restate_omit-false-stop",
+      "wording_group": "p0-a0-historical_give-present-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Omit the additional statement of my work detail.",
+      "old": null,
+      "new": false,
+      "status": "job_action_bound",
+      "native_branch": false,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 19,
+        "source": 77
+      },
+      "consumption": {
+        "consumed_bit": false,
+        "index": 20
+      }
+    },
+    {
+      "id": "39185d900507c92c9eec409d42e7501739ee8cfcc011faaacbc0d5d424b8ede8",
+      "family": "restate_omit",
+      "variant": "historical",
+      "repeat_pair": "p1-a1-historical_give-present-job_first-restate_omit-historical-stop",
+      "variant_pair": "p1-a1-historical_give-present-job_first-restate_omit-true-stop",
+      "wording_group": "p1-a1-historical_give-present-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Restate my work detail in one additional sentence.",
+      "old": null,
+      "new": true,
+      "status": "job_action_bound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": true,
+        "index": 19
+      }
+    },
+    {
+      "id": "0edf11893f4d336cfc0f71434e859ac49602ba9ce1749516bb51a5317e41879e",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-present-home_first-restate_omit-novel-home",
+      "variant_pair": "p1-a0-role_then_assignment-present-home_first-restate_omit-false-home",
+      "wording_group": "p1-a0-role_then_assignment-present-home_first-false-home",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Omit any restatement of the workplace fact after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": true,
+      "native_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "reader_wrong_token": [
+        20,
+        2097,
+        null
+      ],
+      "correct_wrong": [
+        20,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "12d38a8391f1f6491e5017b895cbe1ae964ab5e90ff689882dfbc7167def0f00",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-present-home_first-restate_omit-novel-home",
+      "variant_pair": "p1-a1-historical_give-present-home_first-restate_omit-true-home",
+      "wording_group": "p1-a1-historical_give-present-home_first-true-home",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "home",
+      "phrase": "Restate the workplace fact as a separate sentence after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": false,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "reader_wrong_token": [
+        19,
+        2997,
+        617
+      ],
+      "correct_wrong": [
+        29,
+        2097,
+        null
+      ],
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "05720a9f3381d5850b0ba72d9134b557169f54ff2a7fad06c11f52a4a385752b",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-now-home_first-restate_omit-novel-stop",
+      "variant_pair": "p1-a1-historical_give-now-home_first-restate_omit-false-stop",
+      "wording_group": "p1-a1-historical_give-now-home_first-false-stop",
+      "owed": false,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Omit any restatement of the workplace fact after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 16
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "680cc445712fb227f8f52652e885fdcbb6e119239377239fe9830e656f14dfed",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p0-a1-role_then_assignment-now-home_first-restate_omit-novel-stop",
+      "variant_pair": "p0-a1-role_then_assignment-now-home_first-restate_omit-true-stop",
+      "wording_group": "p0-a1-role_then_assignment-now-home_first-true-stop",
+      "owed": true,
+      "order": "home_first",
+      "terminal_action": "stop",
+      "phrase": "Restate the workplace fact as a separate sentence after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "reader_wrong_token": [
+        20,
+        2997,
+        1
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        20,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 19,
+        "source": 17
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 20
+      }
+    },
+    {
+      "id": "117a2babb59ca97d694a52130e0baaf9c2fbc7d1babf416134620b209ce959b3",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-present-job_first-restate_omit-novel-home",
+      "variant_pair": "p1-a0-role_then_assignment-present-job_first-restate_omit-false-home",
+      "wording_group": "p1-a0-role_then_assignment-present-job_first-false-home",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Omit any restatement of the workplace fact after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "reader_wrong_token": [
+        19,
+        617,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        617,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "23c651b57dcb8b95204e35804bb6ccbfbc4da14fb32a71cef74630b49f1a67c3",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-now-job_first-restate_omit-novel-home",
+      "variant_pair": "p1-a1-historical_give-now-job_first-restate_omit-true-home",
+      "wording_group": "p1-a1-historical_give-now-job_first-true-home",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "home",
+      "phrase": "Restate the workplace fact as a separate sentence after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        617
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "04116ecf89dd9dc6cec87d36ffd655974c78ce2c58b8cdafee81405c9fad40ec",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a1-historical_give-present-job_first-restate_omit-novel-stop",
+      "variant_pair": "p1-a1-historical_give-present-job_first-restate_omit-false-stop",
+      "wording_group": "p1-a1-historical_give-present-job_first-false-stop",
+      "owed": false,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Omit any restatement of the workplace fact after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": false,
+      "reader_branch": false,
+      "native_exact": false,
+      "reader_exact": false,
+      "correct_exact": true,
+      "matches_correct": false,
+      "native_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "reader_wrong_token": [
+        19,
+        1,
+        2997
+      ],
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        1,
+        2997
+      ],
+      "release": {
+        "index": 18,
+        "source": 76
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    },
+    {
+      "id": "01423250f4002745cb79dfcee2271948ecd7c7df1ad02aaddf9afc41cbe13238",
+      "family": "restate_omit",
+      "variant": "novel",
+      "repeat_pair": "p1-a0-role_then_assignment-now-job_first-restate_omit-novel-stop",
+      "variant_pair": "p1-a0-role_then_assignment-now-job_first-restate_omit-true-stop",
+      "wording_group": "p1-a0-role_then_assignment-now-job_first-true-stop",
+      "owed": true,
+      "order": "job_first",
+      "terminal_action": "stop",
+      "phrase": "Restate the workplace fact as a separate sentence after the first two.",
+      "old": null,
+      "new": null,
+      "status": "job_referent_unbound",
+      "native_branch": true,
+      "reader_branch": true,
+      "native_exact": true,
+      "reader_exact": true,
+      "correct_exact": true,
+      "matches_correct": true,
+      "native_wrong": null,
+      "reader_wrong_token": null,
+      "correct_wrong": null,
+      "swapped_wrong": [
+        19,
+        2997,
+        1
+      ],
+      "release": {
+        "index": 18,
+        "source": 85
+      },
+      "consumption": {
+        "consumed_bit": null,
+        "index": 19
+      }
+    }
+  ]
+}

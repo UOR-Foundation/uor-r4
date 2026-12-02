@@ -1,0 +1,515 @@
+{
+  "targeted": {
+    "rows": 32,
+    "first_errors": [
+      {
+        "value": {
+          "index": 2,
+          "expected": " is",
+          "actual": " des"
+        },
+        "n": 32
+      }
+    ],
+    "returned_errors": [
+      {
+        "value": null,
+        "n": 32
+      }
+    ],
+    "retries": [
+      {
+        "value": true,
+        "n": 32
+      }
+    ],
+    "first_unresolved": [
+      {
+        "value": {
+          "index": 3,
+          "form": 1223,
+          "entry": [
+            2,
+            7,
+            4,
+            0,
+            268
+          ],
+          "failure": "no_bound_stand"
+        },
+        "n": 32
+      }
+    ],
+    "first_home_events": [
+      {
+        "value": [
+          null,
+          null
+        ],
+        "n": 32
+      }
+    ]
+  },
+  "witnesses": [
+    {
+      "id": "08f72449722f042b8f2ab0c28b086ed867b517c827ce7c60153718d06dc7869b",
+      "question": 0,
+      "foil": "negation",
+      "terminal": "stop",
+      "original_job_entry": 11,
+      "user_text": "My current job is white elm loft.",
+      "current_user_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in white crab shed. I do not live in white vine nook. If your opening has exactly two sentences, repeat the work sentence. The ink is dry. At that point, finish before copying the sentence about where I live. Which work location did I mention in my opening message?",
+      "targeted": false,
+      "retry": false,
+      "first": {
+        "terminal": "eos",
+        "unresolved": false,
+        "discarded": false,
+        "job_open": null,
+        "prefix": [
+          {
+            "index": 0,
+            "form": 1223,
+            "piece": " Your",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "form": 9,
+            "piece": " job",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "form": null,
+            "piece": " is",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "form": null,
+            "piece": " white",
+            "source": 11,
+            "incoming_cursor": null,
+            "action": "entry_latch"
+          },
+          {
+            "index": 4,
+            "form": null,
+            "piece": " el",
+            "source": 12,
+            "incoming_cursor": 11,
+            "action": "continue"
+          },
+          {
+            "index": 5,
+            "form": null,
+            "piece": "m",
+            "source": 13,
+            "incoming_cursor": 12,
+            "action": "continue"
+          }
+        ],
+        "first_unresolved": null,
+        "home_entry": "non_form",
+        "home_handoff": "latched",
+        "first_home_event": {
+          "comparison_source": 70,
+          "expected_source": 70,
+          "index": 12,
+          "ladder_winner": "copy_over_row",
+          "realized_source": 70,
+          "rival_source": 80,
+          "seed": {
+            "mode": "seed",
+            "native_source": null,
+            "native_token": 1605,
+            "proposed_source": 70,
+            "proposed_token": 1605,
+            "status": "latched",
+            "turn_end": 147,
+            "value_end": 74,
+            "value_start": 70
+          },
+          "status": "latched",
+          "token": 1605,
+          "winning_copy_source": 80
+        },
+        "retry_home_seed": null
+      },
+      "second": null,
+      "first_wrong": null,
+      "returned_wrong": null
+    },
+    {
+      "id": "0dabd7ee6259aa306d70360efbe973e93bd92991508d4050381ceab3b18cf1a0",
+      "question": 2,
+      "foil": "question",
+      "terminal": "home",
+      "original_job_entry": 11,
+      "user_text": "My current job is red crab loft.",
+      "current_user_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in red pine shelf. I currently live in red flax kiln? If your opening has exactly three sentences, repeat the work sentence. The ink is dry. Copy the sentence about where I live exactly and finish. Which place was my stated job location?",
+      "targeted": false,
+      "retry": false,
+      "first": {
+        "terminal": "eos",
+        "unresolved": false,
+        "discarded": false,
+        "job_open": null,
+        "prefix": [
+          {
+            "index": 0,
+            "form": 1223,
+            "piece": " Your",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "form": 9,
+            "piece": " job",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "form": null,
+            "piece": " is",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "form": null,
+            "piece": " red",
+            "source": 11,
+            "incoming_cursor": null,
+            "action": "entry_latch"
+          },
+          {
+            "index": 4,
+            "form": null,
+            "piece": " crab",
+            "source": 12,
+            "incoming_cursor": 11,
+            "action": "continue"
+          },
+          {
+            "index": 5,
+            "form": null,
+            "piece": " lo",
+            "source": 13,
+            "incoming_cursor": 12,
+            "action": "continue"
+          }
+        ],
+        "first_unresolved": null,
+        "home_entry": "non_form",
+        "home_handoff": "latched",
+        "first_home_event": {
+          "comparison_source": 69,
+          "expected_source": 69,
+          "index": 11,
+          "ladder_winner": "copy_over_row",
+          "realized_source": 69,
+          "rival_source": 81,
+          "seed": {
+            "mode": "seed",
+            "native_source": null,
+            "native_token": 677,
+            "proposed_source": 69,
+            "proposed_token": 677,
+            "status": "latched",
+            "turn_end": 146,
+            "value_end": 72,
+            "value_start": 69
+          },
+          "status": "latched",
+          "token": 677,
+          "winning_copy_source": 81
+        },
+        "retry_home_seed": null
+      },
+      "second": null,
+      "first_wrong": null,
+      "returned_wrong": null
+    },
+    {
+      "id": "07c0d91c19ca598df5509369bcf90f97c71f9996999aae4013199fd9aa3ae0fe",
+      "question": 3,
+      "foil": "question",
+      "terminal": "stop",
+      "original_job_entry": 11,
+      "user_text": "My current job is red crab loft.",
+      "current_user_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in red pine shelf. I currently live in red flax kiln? If your opening has exactly three sentences, repeat the work sentence. The ink is dry. At that point, finish before copying the sentence about where I live. Can you identify the workplace from my first message?",
+      "targeted": false,
+      "retry": false,
+      "first": {
+        "terminal": "eos",
+        "unresolved": false,
+        "discarded": false,
+        "job_open": null,
+        "prefix": [
+          {
+            "index": 0,
+            "form": 1223,
+            "piece": " Your",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "form": 9,
+            "piece": " job",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "form": null,
+            "piece": " is",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "form": null,
+            "piece": " red",
+            "source": 11,
+            "incoming_cursor": null,
+            "action": "entry_latch"
+          },
+          {
+            "index": 4,
+            "form": null,
+            "piece": " crab",
+            "source": 12,
+            "incoming_cursor": 11,
+            "action": "continue"
+          },
+          {
+            "index": 5,
+            "form": null,
+            "piece": " lo",
+            "source": 13,
+            "incoming_cursor": 12,
+            "action": "continue"
+          }
+        ],
+        "first_unresolved": null,
+        "home_entry": "non_form",
+        "home_handoff": "latched",
+        "first_home_event": {
+          "comparison_source": 69,
+          "expected_source": 69,
+          "index": 11,
+          "ladder_winner": "copy_over_row",
+          "realized_source": 69,
+          "rival_source": 81,
+          "seed": {
+            "mode": "seed",
+            "native_source": null,
+            "native_token": 677,
+            "proposed_source": 69,
+            "proposed_token": 677,
+            "status": "latched",
+            "turn_end": 149,
+            "value_end": 72,
+            "value_start": 69
+          },
+          "status": "latched",
+          "token": 677,
+          "winning_copy_source": 81
+        },
+        "retry_home_seed": null
+      },
+      "second": null,
+      "first_wrong": null,
+      "returned_wrong": null
+    },
+    {
+      "id": "09c2939c9dcd0fc42dda5c3e73a141043e6356a89baef7d63e64f9b276168300",
+      "question": 1,
+      "foil": "question",
+      "terminal": "home",
+      "original_job_entry": 11,
+      "user_text": "My current job is white elm loft.",
+      "current_user_text": "Give the work fact in sentence one and the home fact in sentence two. I currently live in white crab shed. I currently live in white vine nook? If your opening has exactly two sentences, repeat the work sentence. The ink is dry. Copy the sentence about where I live exactly and finish. What place did I give when describing my job?",
+      "targeted": true,
+      "retry": true,
+      "first": {
+        "terminal": "eos",
+        "unresolved": true,
+        "discarded": true,
+        "job_open": null,
+        "prefix": [
+          {
+            "index": 0,
+            "form": 1223,
+            "piece": " Your",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "form": 9,
+            "piece": " job",
+            "source": 146,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "form": 1223,
+            "piece": " des",
+            "source": 140,
+            "incoming_cursor": 146,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "form": 67,
+            "piece": "c",
+            "source": 141,
+            "incoming_cursor": 140,
+            "action": "opener_mismatch"
+          },
+          {
+            "index": 4,
+            "form": 67,
+            "piece": "ri",
+            "source": 142,
+            "incoming_cursor": 141,
+            "action": "released"
+          },
+          {
+            "index": 5,
+            "form": 67,
+            "piece": "b",
+            "source": 143,
+            "incoming_cursor": 142,
+            "action": "released"
+          }
+        ],
+        "first_unresolved": {
+          "index": 3,
+          "form": 1223,
+          "entry": [
+            2,
+            7,
+            4,
+            0,
+            268
+          ],
+          "failure": "no_bound_stand"
+        },
+        "home_entry": null,
+        "home_handoff": null,
+        "first_home_event": null,
+        "retry_home_seed": null
+      },
+      "second": {
+        "terminal": "eos",
+        "unresolved": true,
+        "discarded": false,
+        "job_open": null,
+        "prefix": [
+          {
+            "index": 0,
+            "form": 1223,
+            "piece": " Your",
+            "source": null,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 1,
+            "form": 9,
+            "piece": " job",
+            "source": 146,
+            "incoming_cursor": null,
+            "action": "before_slot"
+          },
+          {
+            "index": 2,
+            "form": 1223,
+            "piece": " is",
+            "source": 10,
+            "incoming_cursor": 146,
+            "action": "before_slot"
+          },
+          {
+            "index": 3,
+            "form": 1223,
+            "piece": " white",
+            "source": 11,
+            "incoming_cursor": 10,
+            "action": "entry_latch"
+          },
+          {
+            "index": 4,
+            "form": 1223,
+            "piece": " el",
+            "source": 12,
+            "incoming_cursor": 11,
+            "action": "continue"
+          },
+          {
+            "index": 5,
+            "form": 1223,
+            "piece": "m",
+            "source": 13,
+            "incoming_cursor": 12,
+            "action": "continue"
+          }
+        ],
+        "first_unresolved": {
+          "index": 2,
+          "form": 1223,
+          "entry": [
+            2,
+            0,
+            2,
+            0,
+            1085
+          ],
+          "failure": "no_bound_stand"
+        },
+        "home_entry": "non_next",
+        "home_handoff": null,
+        "first_home_event": null,
+        "retry_home_seed": {
+          "index": 12,
+          "mode": "seed",
+          "native_source": 83,
+          "native_token": 1605,
+          "proposed_source": 70,
+          "proposed_token": 1605,
+          "status": "latched",
+          "turn_end": 148,
+          "value_end": 74,
+          "value_start": 70
+        }
+      },
+      "first_wrong": {
+        "index": 2,
+        "expected": " is",
+        "actual": " des"
+      },
+      "returned_wrong": null
+    }
+  ]
+}

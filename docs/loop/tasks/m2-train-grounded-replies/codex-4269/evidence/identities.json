@@ -1,0 +1,297 @@
+{
+  "source": "f8756688b1c37517fe5122aa29e2de988171b4c5",
+  "device": "0, NVIDIA GeForce RTX 4090, GPU-7c813ad0-2151-bb1d-5efb-a3340b9a6a41, 595.99.02, 24080 MiB",
+  "train_sha256": "e415aebd751b7892d2a599ad34a30951506eca3ee9bc0f1b6467e08c1404c559",
+  "stock_sha256": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+  "signed_rows": 376,
+  "train_panel": {
+    "rows": 1024,
+    "positives": 512,
+    "families": [
+      "brochure-draft",
+      "card-edit",
+      "ledger-note",
+      "printed-caption",
+      "profile-copy",
+      "program-note",
+      "proof-sheet",
+      "recording-plan"
+    ],
+    "strata": [
+      {
+        "kind": "contrast-positive",
+        "rows": 256
+      },
+      {
+        "kind": "fact-only",
+        "rows": 128
+      },
+      {
+        "kind": "negated",
+        "rows": 128
+      },
+      {
+        "kind": "ordinary",
+        "rows": 256
+      },
+      {
+        "kind": "quoted",
+        "rows": 128
+      },
+      {
+        "kind": "single-role",
+        "rows": 128
+      }
+    ],
+    "all_pairs_have_equal_token_multisets": true,
+    "horizon_pairs": 256,
+    "role_pairs": 256,
+    "admission_pairs": 256,
+    "same_id_rivals": 1024,
+    "max_expected_ids": 45,
+    "max_current_user_ids": 126,
+    "by_outcome": [
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 64
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 64
+      }
+    ]
+  },
+  "held_panel": {
+    "rows": 512,
+    "positives": 256,
+    "families": [
+      "catalogue",
+      "noticeboard",
+      "placard",
+      "rehearsal"
+    ],
+    "strata": [
+      {
+        "kind": "contrast-positive",
+        "rows": 128
+      },
+      {
+        "kind": "fact-only",
+        "rows": 64
+      },
+      {
+        "kind": "negated",
+        "rows": 64
+      },
+      {
+        "kind": "ordinary",
+        "rows": 128
+      },
+      {
+        "kind": "quoted",
+        "rows": 64
+      },
+      {
+        "kind": "single-role",
+        "rows": 64
+      }
+    ],
+    "all_pairs_have_equal_token_multisets": true,
+    "horizon_pairs": 128,
+    "role_pairs": 128,
+    "admission_pairs": 128,
+    "same_id_rivals": 512,
+    "max_expected_ids": 41,
+    "max_current_user_ids": 124,
+    "by_outcome": [
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 32
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 32
+      }
+    ]
+  },
+  "original_three_periods": {
+    "brochure-draft": [
+      64,
+      64
+    ],
+    "card-edit": [
+      64,
+      64
+    ],
+    "ledger-note": [
+      64,
+      64
+    ],
+    "printed-caption": [
+      64,
+      64
+    ],
+    "profile-copy": [
+      64,
+      64
+    ],
+    "program-note": [
+      64,
+      64
+    ],
+    "proof-sheet": [
+      64,
+      64
+    ],
+    "recording-plan": [
+      64,
+      64
+    ]
+  },
+  "model_seal": "791413a3fe255f8b9b5a0bdff594870e62d5eb86e2306ae32dc2ee764c541e42",
+  "panel_seal": "05fab32b8cbab3c11f8d0ca873754df5421217e08acad3a225ec26ba140cc290",
+  "clean_rerun": "9ebebb69ffb158284a590790efece469e1d861c8b83a125e14e9b8a18fe9322c",
+  "models": [
+    {
+      "arm": "native-all",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "sha256": "b62e48bf4425bf583995c2a7f8f475dc41a18e5b165eecb62cc29ca6808737a4"
+    },
+    {
+      "arm": "native-left",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "0fef462309f836969a717478aada8df81135113a413fc0de825c4b7ea58f8f1b",
+      "sha256": "607e3ae253c6635765ff693c0ab587e027fc12eea7477f2e381e8cf0293a24ce"
+    },
+    {
+      "arm": "native-right",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "96c3c659262ecafc88ef8ed5da68a67f3d5307a111d38d9b03b570d52c65a9cd",
+      "sha256": "c25a4594bd388c0668d44c2019be22fb376e9f7da441cea1f7e3863f5747d2e4"
+    },
+    {
+      "arm": "ordered-all",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "8097174df6b32d04fafc2e520e32680c10f408a83cafe179fc702b821adf3863",
+      "sha256": "c5f005d52dd498ca74a68bbbb78c9233c472bf85e766bbb66bc795a4cb410010"
+    },
+    {
+      "arm": "permuted-all",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "7f1fe6f00aff38df06584ce54002a4efcfeded3cd8748da815178dba3fe8b903",
+      "sha256": "afe6c1e25b6ca7d4e2aa1c50c2cafa105ece9b708ce5be925d850ffd95043481"
+    },
+    {
+      "arm": "ordered-right",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "33e12ca6a09f03d75a94c804ad48fac8d2b40933d453b53f2b8f2549a353ec2c",
+      "sha256": "80e6f240b6f26e187d9d3599bf96bbc6818f95012d1e5127a17ed72f525f65cc"
+    },
+    {
+      "arm": "ordered-left",
+      "bytes": 120792394,
+      "masked_reader": "cadd3f9f1f81800a953fa8ca7c715835ad1afcdacaf781999f844759a3965175",
+      "reader": "ce9a7114830e45dccc51ec89b8870bdc72696f822c99a004aed47a95b5263565",
+      "sha256": "8a586655d603b87386ad9aca3c3e64b807d1ecee214e97061d51f26134aedd03"
+    }
+  ],
+  "train_pair_fit": "Matched all 49152 CUDA/Rust pair scoring words across 1024 rows\n",
+  "held_pair_ranks": "Matched all 24576 CUDA/Rust pair scoring words across 512 rows\n",
+  "train_ending": {
+    "rows": 1024,
+    "arms": 3,
+    "bit_exact": true
+  },
+  "held_ending": {
+    "rows": 512,
+    "arms": 3,
+    "bit_exact": true
+  }
+}

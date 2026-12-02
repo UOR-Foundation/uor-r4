@@ -1,0 +1,845 @@
+[
+  {
+    "arm": "native",
+    "cohort": "natural",
+    "cases": 128,
+    "changed_history": 0,
+    "grounded": {
+      "n": 64,
+      "first_attempt_moves": [
+        {
+          "value": "same_index",
+          "n": 52
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 12
+        }
+      ],
+      "returned_moves": [
+        {
+          "value": "same_index",
+          "n": 52
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 12
+        }
+      ],
+      "first_attempt_positions": [
+        {
+          "value": null,
+          "n": 12
+        },
+        {
+          "value": 1,
+          "n": 29
+        },
+        {
+          "value": 10,
+          "n": 1
+        },
+        {
+          "value": 12,
+          "n": 9
+        },
+        {
+          "value": 26,
+          "n": 3
+        },
+        {
+          "value": 29,
+          "n": 2
+        },
+        {
+          "value": 30,
+          "n": 5
+        },
+        {
+          "value": 34,
+          "n": 3
+        }
+      ],
+      "returned_positions": [
+        {
+          "value": null,
+          "n": 12
+        },
+        {
+          "value": 1,
+          "n": 29
+        },
+        {
+          "value": 10,
+          "n": 1
+        },
+        {
+          "value": 12,
+          "n": 9
+        },
+        {
+          "value": 26,
+          "n": 3
+        },
+        {
+          "value": 29,
+          "n": 2
+        },
+        {
+          "value": 30,
+          "n": 5
+        },
+        {
+          "value": 34,
+          "n": 3
+        }
+      ],
+      "first_attempt_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 52
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 12
+        }
+      ],
+      "returned_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 52
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 12
+        }
+      ],
+      "matches_observed_prefix_but_has_no_eos": 0,
+      "missing_terminal_after": [],
+      "first_token_confusions": [
+        {
+          "value": {
+            "position": 1,
+            "expected": 617,
+            "actual": 2997
+          },
+          "n": 15
+        },
+        {
+          "value": {
+            "position": 1,
+            "expected": 2997,
+            "actual": 617
+          },
+          "n": 14
+        },
+        {
+          "value": {
+            "position": 12,
+            "expected": 617,
+            "actual": 340
+          },
+          "n": 9
+        },
+        {
+          "value": {
+            "position": 26,
+            "expected": 2997,
+            "actual": 1
+          },
+          "n": 3
+        },
+        {
+          "value": {
+            "position": 30,
+            "expected": 1,
+            "actual": 2997
+          },
+          "n": 3
+        },
+        {
+          "value": {
+            "position": 30,
+            "expected": 2997,
+            "actual": 1
+          },
+          "n": 2
+        },
+        {
+          "value": {
+            "position": 34,
+            "expected": 1,
+            "actual": 2997
+          },
+          "n": 2
+        },
+        {
+          "value": {
+            "position": 29,
+            "expected": 617,
+            "actual": 1
+          },
+          "n": 1
+        }
+      ],
+      "cases_with_exact_original": 12,
+      "returned_literal_through_eos": 12,
+      "returned_caps": 0,
+      "retries": 19,
+      "first_attempt_steps": 2067,
+      "retry_steps": 562,
+      "returned_steps": 2067
+    },
+    "excluded": {
+      "n": 64,
+      "first_attempt_moves": [
+        {
+          "value": "same_index",
+          "n": 47
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 17
+        }
+      ],
+      "returned_moves": [
+        {
+          "value": "same_index",
+          "n": 47
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 17
+        }
+      ],
+      "first_attempt_positions": [
+        {
+          "value": null,
+          "n": 17
+        },
+        {
+          "value": 1,
+          "n": 31
+        },
+        {
+          "value": 10,
+          "n": 13
+        },
+        {
+          "value": 12,
+          "n": 3
+        }
+      ],
+      "returned_positions": [
+        {
+          "value": null,
+          "n": 17
+        },
+        {
+          "value": 1,
+          "n": 31
+        },
+        {
+          "value": 10,
+          "n": 13
+        },
+        {
+          "value": 12,
+          "n": 3
+        }
+      ],
+      "first_attempt_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 47
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 17
+        }
+      ],
+      "returned_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 47
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 17
+        }
+      ],
+      "matches_observed_prefix_but_has_no_eos": 0,
+      "missing_terminal_after": [],
+      "first_token_confusions": [
+        {
+          "value": {
+            "position": 1,
+            "expected": 2997,
+            "actual": 617
+          },
+          "n": 31
+        },
+        {
+          "value": {
+            "position": 10,
+            "expected": 340,
+            "actual": 617
+          },
+          "n": 13
+        },
+        {
+          "value": {
+            "position": 12,
+            "expected": 340,
+            "actual": 617
+          },
+          "n": 3
+        }
+      ],
+      "cases_with_exact_original": 9,
+      "returned_literal_through_eos": 17,
+      "returned_caps": 0,
+      "retries": 17,
+      "first_attempt_steps": 2086,
+      "retry_steps": 518,
+      "returned_steps": 2086
+    },
+    "grounded_breakdown": [
+      {
+        "value": "exact_source_and_eos",
+        "n": 12
+      },
+      {
+        "value": "first_wrong_at_third_release",
+        "n": 13
+      },
+      {
+        "value": "no_grounded_writer_entry",
+        "n": 19
+      },
+      {
+        "value": "wrong_first_source",
+        "n": 20
+      }
+    ],
+    "previously_missing": {
+      "n": 0,
+      "took": 0,
+      "exact": 0,
+      "error_positions": []
+    },
+    "exact_scope_spans": 0,
+    "role_field_correct": 0,
+    "pending_field_correct": 0,
+    "source_bound_polarity": 0,
+    "exclusions": {
+      "explicit_defer": 9,
+      "false_take": 47,
+      "observed_status": [
+        {
+          "value": "defer",
+          "n": 9
+        },
+        {
+          "value": "no_binding",
+          "n": 8
+        },
+        {
+          "value": "take",
+          "n": 47
+        }
+      ],
+      "stock_equal": 17,
+      "stock_and_eos": 17,
+      "explicit_defer_stock_and_eos": 9
+    }
+  },
+  {
+    "arm": "correct",
+    "cohort": "natural",
+    "cases": 128,
+    "changed_history": 0,
+    "grounded": {
+      "n": 64,
+      "first_attempt_moves": [
+        {
+          "value": "error_removed",
+          "n": 52
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 12
+        }
+      ],
+      "returned_moves": [
+        {
+          "value": "error_removed",
+          "n": 52
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 12
+        }
+      ],
+      "first_attempt_positions": [
+        {
+          "value": null,
+          "n": 64
+        }
+      ],
+      "returned_positions": [
+        {
+          "value": null,
+          "n": 64
+        }
+      ],
+      "first_attempt_terminal": [
+        {
+          "value": "exact_through_eos",
+          "n": 64
+        }
+      ],
+      "returned_terminal": [
+        {
+          "value": "exact_through_eos",
+          "n": 64
+        }
+      ],
+      "matches_observed_prefix_but_has_no_eos": 0,
+      "missing_terminal_after": [],
+      "first_token_confusions": [],
+      "cases_with_exact_original": 64,
+      "returned_literal_through_eos": 64,
+      "returned_caps": 0,
+      "retries": 0,
+      "first_attempt_steps": 2248,
+      "retry_steps": 0,
+      "returned_steps": 2248
+    },
+    "excluded": {
+      "n": 64,
+      "first_attempt_moves": [
+        {
+          "value": "error_removed",
+          "n": 47
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 17
+        }
+      ],
+      "returned_moves": [
+        {
+          "value": "error_removed",
+          "n": 47
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 17
+        }
+      ],
+      "first_attempt_positions": [
+        {
+          "value": null,
+          "n": 64
+        }
+      ],
+      "returned_positions": [
+        {
+          "value": null,
+          "n": 64
+        }
+      ],
+      "first_attempt_terminal": [
+        {
+          "value": "exact_through_eos",
+          "n": 64
+        }
+      ],
+      "returned_terminal": [
+        {
+          "value": "exact_through_eos",
+          "n": 64
+        }
+      ],
+      "matches_observed_prefix_but_has_no_eos": 0,
+      "missing_terminal_after": [],
+      "first_token_confusions": [],
+      "cases_with_exact_original": 64,
+      "returned_literal_through_eos": 64,
+      "returned_caps": 0,
+      "retries": 64,
+      "first_attempt_steps": 1998,
+      "retry_steps": 1998,
+      "returned_steps": 1998
+    },
+    "grounded_breakdown": [
+      {
+        "value": "exact_source_and_eos",
+        "n": 64
+      }
+    ],
+    "previously_missing": {
+      "n": 0,
+      "took": 0,
+      "exact": 0,
+      "error_positions": []
+    },
+    "exact_scope_spans": 128,
+    "role_field_correct": 64,
+    "pending_field_correct": 64,
+    "source_bound_polarity": 128,
+    "exclusions": {
+      "explicit_defer": 64,
+      "false_take": 0,
+      "observed_status": [
+        {
+          "value": "defer",
+          "n": 64
+        }
+      ],
+      "stock_equal": 64,
+      "stock_and_eos": 64,
+      "explicit_defer_stock_and_eos": 64
+    }
+  },
+  {
+    "arm": "learned",
+    "cohort": "natural",
+    "cases": 128,
+    "changed_history": 0,
+    "grounded": {
+      "n": 64,
+      "first_attempt_moves": [
+        {
+          "value": "earlier",
+          "n": 15
+        },
+        {
+          "value": "error_removed",
+          "n": 5
+        },
+        {
+          "value": "later",
+          "n": 12
+        },
+        {
+          "value": "new_error",
+          "n": 11
+        },
+        {
+          "value": "same_index",
+          "n": 20
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 1
+        }
+      ],
+      "returned_moves": [
+        {
+          "value": "earlier",
+          "n": 15
+        },
+        {
+          "value": "error_removed",
+          "n": 5
+        },
+        {
+          "value": "later",
+          "n": 12
+        },
+        {
+          "value": "new_error",
+          "n": 11
+        },
+        {
+          "value": "same_index",
+          "n": 20
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 1
+        }
+      ],
+      "first_attempt_positions": [
+        {
+          "value": null,
+          "n": 6
+        },
+        {
+          "value": 1,
+          "n": 32
+        },
+        {
+          "value": 10,
+          "n": 12
+        },
+        {
+          "value": 12,
+          "n": 8
+        },
+        {
+          "value": 29,
+          "n": 2
+        },
+        {
+          "value": 30,
+          "n": 4
+        }
+      ],
+      "returned_positions": [
+        {
+          "value": null,
+          "n": 6
+        },
+        {
+          "value": 1,
+          "n": 32
+        },
+        {
+          "value": 10,
+          "n": 12
+        },
+        {
+          "value": 12,
+          "n": 8
+        },
+        {
+          "value": 29,
+          "n": 2
+        },
+        {
+          "value": 30,
+          "n": 4
+        }
+      ],
+      "first_attempt_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 58
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 6
+        }
+      ],
+      "returned_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 58
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 6
+        }
+      ],
+      "matches_observed_prefix_but_has_no_eos": 0,
+      "missing_terminal_after": [],
+      "first_token_confusions": [
+        {
+          "value": {
+            "position": 1,
+            "expected": 617,
+            "actual": 2997
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "position": 10,
+            "expected": 617,
+            "actual": 340
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "position": 12,
+            "expected": 617,
+            "actual": 340
+          },
+          "n": 8
+        },
+        {
+          "value": {
+            "position": 1,
+            "expected": 2997,
+            "actual": 617
+          },
+          "n": 8
+        },
+        {
+          "value": {
+            "position": 30,
+            "expected": 1,
+            "actual": 2997
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "position": 29,
+            "expected": 617,
+            "actual": 1
+          },
+          "n": 2
+        }
+      ],
+      "cases_with_exact_original": 6,
+      "returned_literal_through_eos": 6,
+      "returned_caps": 0,
+      "retries": 40,
+      "first_attempt_steps": 2154,
+      "retry_steps": 1266,
+      "returned_steps": 2154
+    },
+    "excluded": {
+      "n": 64,
+      "first_attempt_moves": [
+        {
+          "value": "earlier",
+          "n": 3
+        },
+        {
+          "value": "error_removed",
+          "n": 39
+        },
+        {
+          "value": "same_index",
+          "n": 5
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 17
+        }
+      ],
+      "returned_moves": [
+        {
+          "value": "earlier",
+          "n": 3
+        },
+        {
+          "value": "error_removed",
+          "n": 39
+        },
+        {
+          "value": "same_index",
+          "n": 5
+        },
+        {
+          "value": "same_no_token_divergence",
+          "n": 17
+        }
+      ],
+      "first_attempt_positions": [
+        {
+          "value": null,
+          "n": 56
+        },
+        {
+          "value": 1,
+          "n": 8
+        }
+      ],
+      "returned_positions": [
+        {
+          "value": null,
+          "n": 56
+        },
+        {
+          "value": 1,
+          "n": 8
+        }
+      ],
+      "first_attempt_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 8
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 56
+        }
+      ],
+      "returned_terminal": [
+        {
+          "value": "ended_with_eos_and_wrong_content",
+          "n": 8
+        },
+        {
+          "value": "exact_through_eos",
+          "n": 56
+        }
+      ],
+      "matches_observed_prefix_but_has_no_eos": 0,
+      "missing_terminal_after": [],
+      "first_token_confusions": [
+        {
+          "value": {
+            "position": 1,
+            "expected": 2997,
+            "actual": 617
+          },
+          "n": 8
+        }
+      ],
+      "cases_with_exact_original": 8,
+      "returned_literal_through_eos": 56,
+      "returned_caps": 0,
+      "retries": 56,
+      "first_attempt_steps": 1994,
+      "retry_steps": 1682,
+      "returned_steps": 1994
+    },
+    "grounded_breakdown": [
+      {
+        "value": "exact_source_and_eos",
+        "n": 6
+      },
+      {
+        "value": "first_wrong_at_third_release",
+        "n": 6
+      },
+      {
+        "value": "no_grounded_writer_entry",
+        "n": 40
+      },
+      {
+        "value": "wrong_first_source",
+        "n": 12
+      }
+    ],
+    "previously_missing": {
+      "n": 0,
+      "took": 0,
+      "exact": 0,
+      "error_positions": []
+    },
+    "exact_scope_spans": 0,
+    "role_field_correct": 15,
+    "pending_field_correct": 22,
+    "source_bound_polarity": 44,
+    "exclusions": {
+      "explicit_defer": 8,
+      "false_take": 8,
+      "observed_status": [
+        {
+          "value": "defer",
+          "n": 8
+        },
+        {
+          "value": "take",
+          "n": 8
+        },
+        {
+          "value": "unresolved_fields",
+          "n": 48
+        }
+      ],
+      "stock_equal": 56,
+      "stock_and_eos": 56,
+      "explicit_defer_stock_and_eos": 8
+    }
+  }
+]

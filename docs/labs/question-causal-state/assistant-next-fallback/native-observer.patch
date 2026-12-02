@@ -1,0 +1,41 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -1171,6 +1171,18 @@
+ }
+ 
+ impl Asked {
++    /// Observes the native fallback at the end of an already recorded prefix.
++    pub fn audit_ladder(&self, ladder: &Ladder, prefix: &[u32]) -> serde_json::Value {
++        let window = window_at(prefix, prefix.len(), self.context, self.bos);
++        let floor = prefix.len() - window.len();
++        let next = ladder.next(window, true);
++        let mut trace = ladder.post_job_trace(window, next);
++        trace["context"] = serde_json::json!(self.context);
++        trace["window_start"] = serde_json::json!(floor);
++        trace["copy_address"] = serde_json::json!(copy_address(window).map(|offset| floor + offset));
++        trace
++    }
++
+     pub fn new(context: usize, bos: u32, eos: u32) -> Self {
+         Self {
+             eos,
+@@ -2515,6 +2527,10 @@
+ /// place where its last two tokens stood together gives the token that
+ /// followed them there.
+ pub fn copy_at(window: &[u32]) -> Option<u32> {
++    copy_address(window).map(|offset| window[offset])
++}
++
++fn copy_address(window: &[u32]) -> Option<usize> {
+     if window.len() < 3 {
+         return None;
+     }
+@@ -2522,7 +2538,7 @@
+     (1..t)
+         .rev()
+         .find(|&p| window[p - 1] == window[t - 1] && window[p] == window[t])
+-        .map(|p| window[p + 1])
++        .map(|p| p + 1)
+ }
+ 
+ /// The window the copy read sees for the target at `position`: up to

@@ -1,0 +1,340 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -72,6 +72,10 @@
+ mod fourth_home;
+ use fourth_home::FourthEos;
+ pub use fourth_home::FourthHomePolicy;
++#[path = "form_order.rs"]
++mod form_order;
++use form_order::FormOrder;
++pub use form_order::FormOrderMode;
+ #[path = "job_carry.rs"]
+ mod job_carry;
+ pub use job_carry::CarryPolicy;
+@@ -1478,7 +1482,9 @@
+         empty: bool,
+         missed: &mut bool,
+     ) -> Option<(Named, usize, Hit)> {
+-        self.answer_with_lookup(forms, history, at, empty, missed, None, None, None, None)
++        self.answer_with_lookup(
++            forms, history, at, empty, missed, None, None, None, None, None,
++        )
+     }
+ 
+     fn answer_with_lookup(
+@@ -1492,6 +1498,7 @@
+         mut retry_trace: Option<&mut RetryTrace>,
+         overlay: Option<&dyn RowOverlay>,
+         lookup_key: Option<[u128; 2]>,
++        mut form_order: Option<&mut FormOrder>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = lookup_key.unwrap_or_else(|| history.address());
+@@ -1508,9 +1515,19 @@
+                     .and_then(|probe| probe.row(&key))
+                     .or_else(|| self.rows.get(&key))
+             };
+-            let mut found: Option<(Named, usize, Standing)> = None;
++            let mut found: Option<(Named, usize, Standing, Option<HeldRow>)> = None;
+             for (index, &form) in forms.iter().enumerate() {
+-                let row = row_of(form);
++                let stored = row_of(form);
++                let key = HeldKey {
++                    form,
++                    history,
++                    tail,
++                    empty,
++                };
++                let replacement = form_order
++                    .as_deref_mut()
++                    .and_then(|order| order.row(key, tier, stored, at));
++                let row = replacement.as_ref().or(stored);
+                 let screened = lookup.as_deref_mut().and_then(|lookup| {
+                     lookup.attempt(
+                         tier, form, index, history, tail, empty, row, at, self.eos, "answer",
+@@ -1538,22 +1555,22 @@
+                     named.source = row.source_of(at, named.token, 1);
+                 }
+                 if !reads.across {
+-                    found = Some((named, index, standing));
++                    found = Some((named, index, standing, replacement));
+                     break;
+                 }
+                 // The earlier, more specific form keeps a tie.
+-                if found.is_none_or(|(_, _, held)| standing.beats(held)) {
+-                    found = Some((named, index, standing));
++                if found.is_none_or(|(_, _, held, _)| standing.beats(held)) {
++                    found = Some((named, index, standing, replacement));
+                 }
+             }
+-            let (mut named, index, _) = found?;
++            let (mut named, index, _, replacement) = found?;
+             if named.source.is_some() {
+                 if let Some(retry_trace) = retry_trace
+                     .as_deref_mut()
+                     .filter(|trace| trace.has_pending())
+                 {
+                     let form = forms[index];
+-                    if let Some(row) = row_of(form) {
++                    if let Some(row) = replacement.as_ref().or_else(|| row_of(form)) {
+                         let key = HeldKey {
+                             form,
+                             history,
+@@ -1574,8 +1591,13 @@
+                 }
+             }
+             if reads.agree && named.source.is_none() {
++                let winner_index = index;
+                 named.source = forms.iter().enumerate().find_map(|(index, &form)| {
+-                    let row = row_of(form);
++                    let row = if form == forms[winner_index] {
++                        replacement.as_ref().or_else(|| row_of(form))
++                    } else {
++                        row_of(form)
++                    };
+                     if let Some(lookup) = lookup.as_deref_mut() {
+                         lookup.attempt(
+                             tier,
+@@ -2200,6 +2222,7 @@
+                         None,
+                         None,
+                         None,
++                        None,
+                     )
+                     .map(|(named, _, _)| named)
+                     .or_else(|| {
+@@ -2221,6 +2244,18 @@
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty, lookup_key));
+             }
++            let (retry, order) = diagnostic.as_deref_mut().map_or((None, None), |trace| {
++                let order = decision
++                    .filter(|decision| {
++                        carry_query.is_some() && trace.form_order_boundary(decision.index)
++                    })
++                    .and_then(|decision| {
++                        let order = trace.form_order.as_mut()?;
++                        order.begin(decision);
++                        Some(order)
++                    });
++                (Some(&mut trace.retry), order)
++            });
+             let held = self.answer_with_lookup(
+                 active_forms,
+                 query_history,
+@@ -2228,12 +2263,19 @@
+                 empty,
+                 &mut missed,
+                 lookup.as_mut().or(observed_lookup.as_mut()),
+-                diagnostic.as_deref_mut().map(|trace| &mut trace.retry),
++                retry,
+                 overlay,
+                 lookup_key,
++                order,
+             );
+             let fallback_read = if held.is_none() { fallback() } else { None };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            if let Some(order) = diagnostic
++                .as_deref_mut()
++                .and_then(|trace| trace.form_order_at(index))
++            {
++                order.select(held, ladder_read);
++            }
+             if let Some(lookup) = lookup.as_mut() {
+                 lookup.finish_forms(missed);
+                 if ladder_read.is_some() {
+@@ -2449,6 +2491,12 @@
+                     }
+                 }
+             }
++            if let Some(order) = diagnostic
++                .as_deref_mut()
++                .and_then(|trace| trace.form_order_at(index))
++            {
++                order.emit(named);
++            }
+             tokens.push(named.token);
+             if named.token == self.eos {
+                 break;
+--- a/crates/uor-r4-discrete/src/home_release.rs
++++ b/crates/uor-r4-discrete/src/home_release.rs
+@@ -97,6 +97,10 @@
+         self.read_step(decision, rebased_here, rebased_here, false, named, at, eos);
+     }
+ 
++    pub(super) fn released_at(&self, index: usize) -> bool {
++        self.release_index == Some(index) && self.authenticated_start().is_some()
++    }
++
+     pub(super) fn authenticated_start(&self) -> Option<usize> {
+         self.events
+             .first()
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1,4 +1,5 @@
+ use super::assistant_next::{AssistantNextDecision, AssistantNextMode};
++use super::form_order::{FormOrder, FormOrderMode};
+ use super::fourth_home::{FourthHome, FourthHomePolicy};
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace};
+ use super::home_handoff::{HomeHandoff, HomeHandoffMode};
+@@ -117,6 +118,7 @@
+     pub home_gate: Option<HomeGate>,
+     pub home_span: Option<HomeSpan>,
+     pub home_handoff: Option<HomeHandoff>,
++    pub form_order: Option<FormOrder>,
+     pub home_release_lookup: Option<FormLookup>,
+     pub post_home_probe: Option<PostHomeProbe>,
+     pub job_carry: Option<JobCarry>,
+@@ -154,6 +156,7 @@
+     pub(super) home: Option<HomeTrace>,
+     pub(super) home_span: Option<HomeSpan>,
+     home_handoff: Option<HomeHandoff>,
++    pub(super) form_order: Option<FormOrder>,
+     pub(super) home_release_lookup: Option<FormLookup>,
+     pub(super) post_home_policy: Option<PostHomePolicy>,
+     pub(super) post_home_probe: Option<PostHomeProbe>,
+@@ -389,7 +392,7 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some((policy, None, None, None)),
++            Some((policy, None, None, None, None)),
+         )
+     }
+ 
+@@ -418,7 +421,7 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some((FourthHomePolicy::Both, Some(mode), None, None)),
++            Some((FourthHomePolicy::Both, Some(mode), None, None, None)),
+         )
+     }
+ 
+@@ -452,6 +455,7 @@
+                 Some(PostJobKeyMode::Passing),
+                 Some(mode),
+                 None,
++                None,
+             )),
+         )
+     }
+@@ -486,6 +490,42 @@
+                 Some(PostJobKeyMode::Passing),
+                 Some(AssistantNextMode::Next),
+                 Some(mode),
++                None,
++            )),
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn form_order_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        mode: FormOrderMode,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(third),
++            Some((
++                FourthHomePolicy::Both,
++                Some(PostJobKeyMode::Passing),
++                Some(AssistantNextMode::Next),
++                Some(HomeHandoffMode::Handoff),
++                Some(mode),
+             )),
+         )
+     }
+@@ -510,6 +550,7 @@
+             Option<PostJobKeyMode>,
+             Option<AssistantNextMode>,
+             Option<HomeHandoffMode>,
++            Option<FormOrderMode>,
+         )>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+@@ -519,12 +560,16 @@
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+             trace.third_period_policy = third_period_policy;
+-            trace.fourth_home = fourth_home_policy.map(|(policy, _, _, _)| FourthHome::new(policy));
+-            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode, _, _)| mode);
+-            trace.assistant_next_mode = fourth_home_policy.and_then(|(_, _, mode, _)| mode);
++            trace.fourth_home =
++                fourth_home_policy.map(|(policy, _, _, _, _)| FourthHome::new(policy));
++            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode, _, _, _)| mode);
++            trace.assistant_next_mode = fourth_home_policy.and_then(|(_, _, mode, _, _)| mode);
+             trace.home_handoff = fourth_home_policy
+-                .and_then(|(_, _, _, mode)| mode)
++                .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
++            trace.form_order = fourth_home_policy
++                .and_then(|(_, _, _, _, mode)| mode)
++                .map(FormOrder::new);
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -585,6 +630,7 @@
+                 home_gate,
+                 home_span: trace.home_span,
+                 home_handoff: trace.home_handoff,
++                form_order: trace.form_order,
+                 home_release_lookup: trace.home_release_lookup,
+                 post_home_probe: trace.post_home_probe,
+                 job_carry: trace.job_carry,
+@@ -616,6 +662,7 @@
+             home: None,
+             home_span: None,
+             home_handoff: None,
++            form_order: None,
+             home_release_lookup: None,
+             post_home_policy: None,
+             post_home_probe: None,
+@@ -732,6 +779,30 @@
+         })
+     }
+ 
++    pub(super) fn form_order_boundary(&self, index: usize) -> bool {
++        let Some(anchor) = self
++            .job_carry
++            .as_ref()
++            .and_then(JobCarry::source_witness_anchor)
++        else {
++            return false;
++        };
++        index == anchor + 1
++            && self
++                .home_span
++                .as_ref()
++                .is_some_and(|span| span.released_at(anchor))
++    }
++
++    pub(super) fn form_order_at(&mut self, index: usize) -> Option<&mut FormOrder> {
++        self.form_order.as_mut().filter(|order| {
++            order
++                .event
++                .as_ref()
++                .is_some_and(|event| event.decision.index == index)
++        })
++    }
++
+     pub(super) fn first_step(&self) -> Option<&CursorStep> {
+         self.steps.first()
+     }

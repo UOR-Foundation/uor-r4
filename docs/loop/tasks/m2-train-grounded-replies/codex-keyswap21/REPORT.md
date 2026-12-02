@@ -1,0 +1,30 @@
+# Exchanging the history key recovers the assistant opener and exposes the next missing token
+
+Codex · Wick · 21 November 2026 Eastern · M2 #2030, following #4153.
+
+**Reciprocal swap returned zero exact replies through EOS across 64 matched pairs.** The previously failing wordings recovered the correct ` You` at its exact position in the original assistant reply on **64/64** replies. Every one then exhausted the writer at the next decision, where the reference required ` live` (2097). The previously passing wordings lost the opener on **64/64** replies. Native and explicit same-key replay agreed on every emitted ID, physical address, pass and terminal. [Per-reply first and returned outcomes](evidence/transitions.json)
+
+| Retained reply on fresh pairs | Original-address ` You` /64 replies | Exact stops /32 | Exact continuations /32 | Exact pairs /32 | First incorrect or missing token |
+|---|---:|---:|---:|---:|---|
+| w0/w1, native or same | 64 | 32 | 32 | 32 | All exact through EOS |
+| w0/w1, failing key at job release | 0 | 0 | 0 | 0 | Expected 617, emitted 60 newline (201) and 4 EOS (1), offsets 7–9 |
+| w2/w3, native or same | 0 | 0 | 0 | 0 | Expected 617, emitted 60 newline and 4 EOS, offsets 7–9 |
+| w2/w3, passing key at job release | 64 | 0 | 0 | 0 | Expected 2097, exhausted without emitting a token, offsets 8–10 |
+
+Each wording contributes 16 matched pairs. The full panel comprised 128 second-turn replies. The original frozen writer, native implementation and explicit identity each completed 32/64 stops and 32/64 continuations, with both exact in 32/64 pairs. The reciprocal arm completed 0/64 stops and 0/64 continuations. Each arm selected its correct third-period state from two constant-state runs at grading time. First-pass and returned counts agree. The verified policy retried all w2/w3 replies and none of w0/w1 across all three policies. [Native counts](evidence/native-summary.json) · [Identity control](evidence/same-summary.json) · [Reciprocal counts](evidence/swap-summary.json)
+
+## The addressed read
+
+At the first decision after the physically copied job period, the only exchanged input was the eight-word history argument to the held-row lookup. All 128 correct-state rows reached that decision on known keys. The native histories were `[0,0,1432256,33558528,0,0,0,1]` for w0/w1 and `[0,0,1432216,339111936,0,0,0,1]` for w2/w3. Both directions used the original forms, tail, row contents, pass eligibility and cursor. The complete emitted prefix and all its source addresses agreed before the decision. No history word, source binding or remaining-role label was added to the underlying conversation state. [Native intervention](../../../../labs/question-causal-state/post-job-key-swap/README.md)
+
+On the formerly failing wordings, the passing key selected form 1223's pointer `[2,0,1,1,28]` on the first pass and the retained retry. The source matched the first generated token of the genuine previous assistant turn at address 21 in 24 replies, 22 in 24 and 23 in 16. Each independently identified address was fixed before scoring by verifying the actual first prompt plus first assistant reply through EOS as a prefix of the second prompt. This checks the exact occurrence even when the same token ID appears elsewhere. [Address derivation](evidence/assistant.jq) · [Independent audit](AUDIT.md)
+
+For the 64 recovered openers the first wrong output moved **7 → 8** on 24 replies, **8 → 9** on 24, and **9 → 10** on 16. The native exhaustion record places both incoming and lookup cursor at the recovered assistant address; the original prompt contains 2097 at the immediately following address in all 64. No token, including EOS, was emitted at that decision. Exhaustion in this writer means the form lookup returned no proposal and its fallback returned none. Those terminal records establish cursor, offset and absence of an emission. They do not enumerate whether the next form rows were vacant, ineligible or had an unresolved pointer. [Raw evidence identity](evidence/raw.sha256) · [First wrong token and cursor per reply](evidence/transitions.json)
+
+**Matched example.** With job “birch ledger” and home “chalk cove”, w0 normally read 617 from original assistant address 23 at output offset 9 and finished exactly. Supplying the failing key made it emit newline there. On the same values w2 normally emitted newline at offset 9. The passing key restored 617 from address 23. At offset 10 its incoming and lookup cursors were both 23 and address 24 held ` live`. The writer exhausted. Offsets and addresses are zero-based.
+
+## Interpretation and next decision
+
+On this panel, exchanging the key alone both causes the addressed opener to appear and removes it in the reverse direction. Recovering the source address at release does not establish continuation. The next bounded test should keep the successful release choice and verified retry fixed, trace the lookup immediately after the addressed 617, and compare native continuation with a single authenticated native Next read from that assistant cursor. Use an identity control and require the following ordinary writer to take over; separately grade the following ` in`, entry to the current user's home value, and full EOS. The earlier assistant's response supplies the surface opening only. Its home value is not the requested current-user fact.
+
+This is frozen integer serving on Wick's CPU. The D11, combined fourth-home writer, supplied third-period choice, 48-token cap and ordinary-client history remained fixed. The fresh eight value pairs were crossed with both assignments and the same four wordings. No model training, new wording transfer or milestone qualification was performed. The first reviewer seal targeted a binary that changed during preflight; that attempt was preserved and rejected before held dispatch. Independent calibration and FIT were repeated on the read-only executable used for the fresh runs. All 64 Rust reader tests passed. [Capture and novelty](capture/README.md) · [Final FIT](FIT.md) · [Replay and custody](REPLAY.md)

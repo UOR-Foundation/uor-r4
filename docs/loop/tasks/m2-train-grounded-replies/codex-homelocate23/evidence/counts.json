@@ -1,0 +1,1328 @@
+[
+  {
+    "arm": "supplied",
+    "ordinary_exact": 0,
+    "source": [
+      {
+        "value": 47,
+        "n": 24
+      },
+      {
+        "value": 49,
+        "n": 12
+      },
+      {
+        "value": 50,
+        "n": 12
+      },
+      {
+        "value": 69,
+        "n": 144
+      },
+      {
+        "value": 72,
+        "n": 144
+      },
+      {
+        "value": 78,
+        "n": 144
+      },
+      {
+        "value": 80,
+        "n": 144
+      },
+      {
+        "value": 93,
+        "n": 2
+      },
+      {
+        "value": 94,
+        "n": 2
+      },
+      {
+        "value": 95,
+        "n": 4
+      },
+      {
+        "value": 98,
+        "n": 2
+      },
+      {
+        "value": 99,
+        "n": 2
+      },
+      {
+        "value": 100,
+        "n": 6
+      },
+      {
+        "value": 102,
+        "n": 2
+      },
+      {
+        "value": 103,
+        "n": 10
+      },
+      {
+        "value": 104,
+        "n": 2
+      },
+      {
+        "value": 107,
+        "n": 4
+      },
+      {
+        "value": 108,
+        "n": 4
+      },
+      {
+        "value": 109,
+        "n": 2
+      },
+      {
+        "value": 111,
+        "n": 4
+      },
+      {
+        "value": 112,
+        "n": 2
+      },
+      {
+        "value": 120,
+        "n": 2
+      },
+      {
+        "value": 122,
+        "n": 2
+      },
+      {
+        "value": 123,
+        "n": 2
+      },
+      {
+        "value": 124,
+        "n": 4
+      },
+      {
+        "value": 125,
+        "n": 2
+      },
+      {
+        "value": 126,
+        "n": 2
+      },
+      {
+        "value": 129,
+        "n": 6
+      },
+      {
+        "value": 131,
+        "n": 6
+      },
+      {
+        "value": 132,
+        "n": 4
+      },
+      {
+        "value": 133,
+        "n": 4
+      },
+      {
+        "value": 134,
+        "n": 4
+      },
+      {
+        "value": 137,
+        "n": 4
+      },
+      {
+        "value": 139,
+        "n": 2
+      },
+      {
+        "value": 140,
+        "n": 2
+      },
+      {
+        "value": 143,
+        "n": 2
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 720,
+          "admitted": 720,
+          "retried": 0,
+          "literal_exact": 720,
+          "physical_exact": 720,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "home": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 720,
+          "admitted": 720,
+          "retried": 0,
+          "literal_exact": 720,
+          "physical_exact": 720,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "home": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        }
+      }
+    ]
+  },
+  {
+    "arm": "discovered",
+    "ordinary_exact": 0,
+    "source": [
+      {
+        "value": 47,
+        "n": 24
+      },
+      {
+        "value": 49,
+        "n": 12
+      },
+      {
+        "value": 50,
+        "n": 12
+      },
+      {
+        "value": 69,
+        "n": 144
+      },
+      {
+        "value": 72,
+        "n": 144
+      },
+      {
+        "value": 78,
+        "n": 144
+      },
+      {
+        "value": 80,
+        "n": 144
+      },
+      {
+        "value": 93,
+        "n": 2
+      },
+      {
+        "value": 94,
+        "n": 2
+      },
+      {
+        "value": 95,
+        "n": 4
+      },
+      {
+        "value": 98,
+        "n": 2
+      },
+      {
+        "value": 99,
+        "n": 2
+      },
+      {
+        "value": 100,
+        "n": 6
+      },
+      {
+        "value": 102,
+        "n": 2
+      },
+      {
+        "value": 103,
+        "n": 10
+      },
+      {
+        "value": 104,
+        "n": 2
+      },
+      {
+        "value": 107,
+        "n": 4
+      },
+      {
+        "value": 108,
+        "n": 4
+      },
+      {
+        "value": 109,
+        "n": 2
+      },
+      {
+        "value": 111,
+        "n": 4
+      },
+      {
+        "value": 112,
+        "n": 2
+      },
+      {
+        "value": 120,
+        "n": 2
+      },
+      {
+        "value": 122,
+        "n": 2
+      },
+      {
+        "value": 123,
+        "n": 2
+      },
+      {
+        "value": 124,
+        "n": 4
+      },
+      {
+        "value": 125,
+        "n": 2
+      },
+      {
+        "value": 126,
+        "n": 2
+      },
+      {
+        "value": 129,
+        "n": 6
+      },
+      {
+        "value": 131,
+        "n": 6
+      },
+      {
+        "value": 132,
+        "n": 4
+      },
+      {
+        "value": 133,
+        "n": 4
+      },
+      {
+        "value": 134,
+        "n": 4
+      },
+      {
+        "value": 137,
+        "n": 4
+      },
+      {
+        "value": 139,
+        "n": 2
+      },
+      {
+        "value": 140,
+        "n": 2
+      },
+      {
+        "value": 143,
+        "n": 2
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 720,
+          "admitted": 720,
+          "retried": 0,
+          "literal_exact": 720,
+          "physical_exact": 720,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "home": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 720,
+          "admitted": 720,
+          "retried": 0,
+          "literal_exact": 720,
+          "physical_exact": 720,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "home": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 360,
+          "home_entry": 360,
+          "home_period": 360,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        }
+      }
+    ]
+  },
+  {
+    "arm": "job",
+    "ordinary_exact": 0,
+    "source": [
+      {
+        "value": 47,
+        "n": 24
+      },
+      {
+        "value": 49,
+        "n": 12
+      },
+      {
+        "value": 50,
+        "n": 12
+      },
+      {
+        "value": 69,
+        "n": 144
+      },
+      {
+        "value": 72,
+        "n": 144
+      },
+      {
+        "value": 78,
+        "n": 144
+      },
+      {
+        "value": 80,
+        "n": 144
+      },
+      {
+        "value": 93,
+        "n": 2
+      },
+      {
+        "value": 94,
+        "n": 2
+      },
+      {
+        "value": 95,
+        "n": 4
+      },
+      {
+        "value": 98,
+        "n": 2
+      },
+      {
+        "value": 99,
+        "n": 2
+      },
+      {
+        "value": 100,
+        "n": 6
+      },
+      {
+        "value": 102,
+        "n": 2
+      },
+      {
+        "value": 103,
+        "n": 10
+      },
+      {
+        "value": 104,
+        "n": 2
+      },
+      {
+        "value": 107,
+        "n": 4
+      },
+      {
+        "value": 108,
+        "n": 4
+      },
+      {
+        "value": 109,
+        "n": 2
+      },
+      {
+        "value": 111,
+        "n": 4
+      },
+      {
+        "value": 112,
+        "n": 2
+      },
+      {
+        "value": 120,
+        "n": 2
+      },
+      {
+        "value": 122,
+        "n": 2
+      },
+      {
+        "value": 123,
+        "n": 2
+      },
+      {
+        "value": 124,
+        "n": 4
+      },
+      {
+        "value": 125,
+        "n": 2
+      },
+      {
+        "value": 126,
+        "n": 2
+      },
+      {
+        "value": 129,
+        "n": 6
+      },
+      {
+        "value": 131,
+        "n": 6
+      },
+      {
+        "value": 132,
+        "n": 4
+      },
+      {
+        "value": 133,
+        "n": 4
+      },
+      {
+        "value": 134,
+        "n": 4
+      },
+      {
+        "value": 137,
+        "n": 4
+      },
+      {
+        "value": 139,
+        "n": 2
+      },
+      {
+        "value": 140,
+        "n": 2
+      },
+      {
+        "value": 143,
+        "n": 2
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 720,
+          "admitted": 0,
+          "retried": 0,
+          "literal_exact": 0,
+          "physical_exact": 0,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 720,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": [
+            {
+              "value": 617,
+              "n": 360
+            },
+            {
+              "value": 2997,
+              "n": 360
+            }
+          ]
+        },
+        "home": {
+          "n": 360,
+          "admitted": 0,
+          "retried": 0,
+          "literal_exact": 0,
+          "physical_exact": 0,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 360,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": [
+            {
+              "value": 617,
+              "n": 180
+            },
+            {
+              "value": 2997,
+              "n": 180
+            }
+          ]
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 0,
+          "retried": 0,
+          "literal_exact": 0,
+          "physical_exact": 0,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 360,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": [
+            {
+              "value": 617,
+              "n": 180
+            },
+            {
+              "value": 2997,
+              "n": 180
+            }
+          ]
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 720,
+          "admitted": 0,
+          "retried": 0,
+          "literal_exact": 0,
+          "physical_exact": 0,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 720,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": [
+            {
+              "value": 617,
+              "n": 360
+            },
+            {
+              "value": 2997,
+              "n": 360
+            }
+          ]
+        },
+        "home": {
+          "n": 360,
+          "admitted": 0,
+          "retried": 0,
+          "literal_exact": 0,
+          "physical_exact": 0,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 360,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": [
+            {
+              "value": 617,
+              "n": 180
+            },
+            {
+              "value": 2997,
+              "n": 180
+            }
+          ]
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 0,
+          "retried": 0,
+          "literal_exact": 0,
+          "physical_exact": 0,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 360,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": [
+            {
+              "value": 617,
+              "n": 180
+            },
+            {
+              "value": 2997,
+              "n": 180
+            }
+          ]
+        }
+      }
+    ]
+  },
+  {
+    "arm": "late",
+    "ordinary_exact": 0,
+    "source": [
+      {
+        "value": 47,
+        "n": 24
+      },
+      {
+        "value": 49,
+        "n": 12
+      },
+      {
+        "value": 50,
+        "n": 12
+      },
+      {
+        "value": 69,
+        "n": 144
+      },
+      {
+        "value": 72,
+        "n": 144
+      },
+      {
+        "value": 78,
+        "n": 144
+      },
+      {
+        "value": 80,
+        "n": 144
+      },
+      {
+        "value": 93,
+        "n": 2
+      },
+      {
+        "value": 94,
+        "n": 2
+      },
+      {
+        "value": 95,
+        "n": 4
+      },
+      {
+        "value": 98,
+        "n": 2
+      },
+      {
+        "value": 99,
+        "n": 2
+      },
+      {
+        "value": 100,
+        "n": 6
+      },
+      {
+        "value": 102,
+        "n": 2
+      },
+      {
+        "value": 103,
+        "n": 10
+      },
+      {
+        "value": 104,
+        "n": 2
+      },
+      {
+        "value": 107,
+        "n": 4
+      },
+      {
+        "value": 108,
+        "n": 4
+      },
+      {
+        "value": 109,
+        "n": 2
+      },
+      {
+        "value": 111,
+        "n": 4
+      },
+      {
+        "value": 112,
+        "n": 2
+      },
+      {
+        "value": 120,
+        "n": 2
+      },
+      {
+        "value": 122,
+        "n": 2
+      },
+      {
+        "value": 123,
+        "n": 2
+      },
+      {
+        "value": 124,
+        "n": 4
+      },
+      {
+        "value": 125,
+        "n": 2
+      },
+      {
+        "value": 126,
+        "n": 2
+      },
+      {
+        "value": 129,
+        "n": 6
+      },
+      {
+        "value": 131,
+        "n": 6
+      },
+      {
+        "value": 132,
+        "n": 4
+      },
+      {
+        "value": 133,
+        "n": 4
+      },
+      {
+        "value": 134,
+        "n": 4
+      },
+      {
+        "value": 137,
+        "n": 4
+      },
+      {
+        "value": 139,
+        "n": 2
+      },
+      {
+        "value": 140,
+        "n": 2
+      },
+      {
+        "value": 143,
+        "n": 2
+      }
+    ],
+    "phases": [
+      {
+        "phase": "initial",
+        "all": {
+          "n": 720,
+          "admitted": 720,
+          "retried": 0,
+          "literal_exact": 646,
+          "physical_exact": 630,
+          "opened": 360,
+          "home_entry": 270,
+          "home_period": 270,
+          "gain": 0,
+          "loss": 90,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [
+            {
+              "value": [
+                28,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                30,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                33,
+                1,
+                617
+              ],
+              "n": 14
+            }
+          ],
+          "source_errors": [
+            {
+              "value": [
+                21,
+                1269,
+                1269
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                21,
+                1605,
+                1605
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                22,
+                1730,
+                1730
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                25,
+                677,
+                677
+              ],
+              "n": 14
+            }
+          ],
+          "no_output_first_due": []
+        },
+        "home": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 286,
+          "physical_exact": 270,
+          "opened": 360,
+          "home_entry": 270,
+          "home_period": 270,
+          "gain": 0,
+          "loss": 90,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [
+            {
+              "value": [
+                28,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                30,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                33,
+                1,
+                617
+              ],
+              "n": 14
+            }
+          ],
+          "source_errors": [
+            {
+              "value": [
+                21,
+                1269,
+                1269
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                21,
+                1605,
+                1605
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                22,
+                1730,
+                1730
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                25,
+                677,
+                677
+              ],
+              "n": 14
+            }
+          ],
+          "no_output_first_due": []
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        }
+      },
+      {
+        "phase": "returned",
+        "all": {
+          "n": 720,
+          "admitted": 720,
+          "retried": 0,
+          "literal_exact": 646,
+          "physical_exact": 630,
+          "opened": 360,
+          "home_entry": 270,
+          "home_period": 270,
+          "gain": 0,
+          "loss": 90,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [
+            {
+              "value": [
+                28,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                30,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                33,
+                1,
+                617
+              ],
+              "n": 14
+            }
+          ],
+          "source_errors": [
+            {
+              "value": [
+                21,
+                1269,
+                1269
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                21,
+                1605,
+                1605
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                22,
+                1730,
+                1730
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                25,
+                677,
+                677
+              ],
+              "n": 14
+            }
+          ],
+          "no_output_first_due": []
+        },
+        "home": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 286,
+          "physical_exact": 270,
+          "opened": 360,
+          "home_entry": 270,
+          "home_period": 270,
+          "gain": 0,
+          "loss": 90,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [
+            {
+              "value": [
+                28,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                30,
+                1,
+                617
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                33,
+                1,
+                617
+              ],
+              "n": 14
+            }
+          ],
+          "source_errors": [
+            {
+              "value": [
+                21,
+                1269,
+                1269
+              ],
+              "n": 16
+            },
+            {
+              "value": [
+                21,
+                1605,
+                1605
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                22,
+                1730,
+                1730
+              ],
+              "n": 30
+            },
+            {
+              "value": [
+                25,
+                677,
+                677
+              ],
+              "n": 14
+            }
+          ],
+          "no_output_first_due": []
+        },
+        "stop": {
+          "n": 360,
+          "admitted": 360,
+          "retried": 0,
+          "literal_exact": 360,
+          "physical_exact": 360,
+          "opened": 0,
+          "home_entry": 0,
+          "home_period": 0,
+          "gain": 0,
+          "loss": 0,
+          "later": 0,
+          "earlier": 0,
+          "literal_errors": [],
+          "source_errors": [],
+          "no_output_first_due": []
+        }
+      }
+    ]
+  }
+]

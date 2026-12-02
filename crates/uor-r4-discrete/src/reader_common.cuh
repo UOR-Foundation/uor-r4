@@ -20,14 +20,8 @@ typedef unsigned long long u64;
 #define FORM_TOKENS 30u
 #define FORM_GAP 12u
 #define ROW_RIGHT 2u
-// A pointer's `back` from here up anchors on the reply (conjunction.rs
-// REPLY_ANCHOR).
-#define REPLY_ANCHOR 128u
 #define CLASS_FORM 0x80u
 #define OPEN_FORM 0x40u
-// Marks a form keyed a kept token at a time by the trunk (TRUNK_FORM of
-// conjunction.rs): `codes` then holds a trunk code a token.
-#define TRUNK_FORM 0x20u
 #define OPEN_HEAD 16
 #define OPEN_TAIL 8
 #define OPEN_HEAD_LEAST 4
@@ -42,38 +36,7 @@ struct Place {
     u32 floor;
     u32 start;
     u32 cursor;
-    // A copy reads on from `cursor` where the last two ids stand there.
-    u32 stay;
-    // One code an id for the word a pointer is bound to (Stand::one under
-    // KEY_WORD), or null: the word is the id itself.
-    const u32* words = 0;
-    // One code an id for the ids a pointer's stand compares (Stand::one
-    // under KEY_STAND), or null: the stand compares the ids themselves.
-    const u32* stands = 0;
-    // A token read from a place is read from cursor + 1 where that place
-    // holds it (Reads::carry).
-    u32 carry = 0;
-    // As carry, only where the row holds a next-token slot (Reads::carry_held).
-    u32 carry_held = 0;
-    // A pointer gives way to the row's next-token read where that names
-    // another token (Reads::next_first, bit 0); bit 1, not where the pointer
-    // names the end (Reads::next_keeps_end); bit 2, not where a trusted
-    // token slot names the pointer's id (Reads::next_keeps_token).
-    u32 next_first = 0;
-    // The id that ends a reply.
-    u32 eos = 0;
 };
-
-// Whether the row holds a next-token slot right at least `least` times.
-__device__ static bool holds_next(const u32* row, u32 least) {
-    for (u32 slot = 0; slot < MAX_SLOTS; ++slot) {
-        const u32* entry = row + slot * SLOT_WORDS;
-        if (entry[0] == 3u && entry[5] >= least) {
-            return true;
-        }
-    }
-    return false;
-}
 
 struct Named {
     u32 ok;
@@ -136,44 +99,11 @@ __device__ static u32 window_floor(const u32* tok, u32 position, u32 context, u3
     return start;
 }
 
-// The frames the trunk holds after one more id (TrunkKey::frame): each
-// block's frame stepped by the id's step frame, six bits a block in `stepped`.
-__device__ static void frame_step(u32* held, u32 stepped, const u32* compose) {
-    for (u32 block = 0; block < 4u; ++block) {
-        u32 step = (stepped >> (6u * block)) & 63u;
-        held[block] = compose[step * 64u + held[block]];
-    }
-}
-
-// Four held frames as one word, six bits a block.
-__device__ static u32 frame_word(const u32* held) {
-    return held[0] | (held[1] << 6u) | (held[2] << 12u) | (held[3] << 18u);
-}
-
 // The form that keeps turn[..head] and turn[resume..len] (Form::of, Form::open).
-// With `compose`, `codes` holds the step frames of each id and the form is
-// keyed by the one frame the trunk holds after the kept ids, under their
-// count (Form::framed).
 __device__ static void form_key(const u32* turn, u32 head, u32 resume, u32 len, const u32* codes,
-                                u32 gap_at, u32 gap_len, u32* key, const u32* compose = 0) {
+                                u32 gap_at, u32 gap_len, u32* key) {
     for (u32 word = 0; word < 12u; ++word) {
         key[word] = (word % 4u == 3u) ? 1u : 0u;
-    }
-    if (compose) {
-        u32 held[4] = {0u, 0u, 0u, 0u};
-        u32 count = 0;
-        for (u32 at = 0; at < len; ++at) {
-            if (at >= head && at < resume) {
-                continue;
-            }
-            frame_step(held, codes[turn[at]], compose);
-            ++count;
-        }
-        key[2] = (1u << 8u) | (count >> 8u);
-        key[3] = ((count & 0xFFu) << 24u) | frame_word(held);
-        key[12] = gap_at;
-        key[13] = gap_len;
-        return;
     }
     u32 place = 0;
     for (u32 at = 0; at < len; ++at) {
@@ -190,11 +120,10 @@ __device__ static void form_key(const u32* turn, u32 head, u32 resume, u32 len, 
 
 // Kept forms of the turn, the whole turn first, then shorter gaps before longer.
 __device__ static u32 held_forms(const u32* turn, u32 len, const u32* codes, u32 mark,
-                                 const u32* forms, u32 form_count, u32* held,
-                                 const u32* compose = 0) {
+                                 const u32* forms, u32 form_count, u32* held) {
     u32 key[FORM_WORDS];
     u32 count = 0;
-    form_key(turn, 0u, 0u, len, codes, 0u, mark, key, compose);
+    form_key(turn, 0u, 0u, len, codes, 0u, mark, key);
     u32 id = find(forms, form_count, FORM_WORDS, key);
     if (id != NONE) {
         held[count++] = id;
@@ -202,7 +131,7 @@ __device__ static u32 held_forms(const u32* turn, u32 len, const u32* codes, u32
     u32 longest = len < FORM_GAP ? len : FORM_GAP;
     for (u32 gap = 1; gap <= longest && count < FORMS_HELD; ++gap) {
         for (u32 at = 0; at + gap <= len && count < FORMS_HELD; ++at) {
-            form_key(turn, at, at + gap, len, codes, at, gap | mark, key, compose);
+            form_key(turn, at, at + gap, len, codes, at, gap | mark, key);
             id = find(forms, form_count, FORM_WORDS, key);
             if (id != NONE) {
                 held[count++] = id;
@@ -214,9 +143,8 @@ __device__ static u32 held_forms(const u32* turn, u32 len, const u32* codes, u32
 
 // Kept open forms of a long turn, those that keep most first, the longer
 // opening on a tie (Form::each_open).
-__device__ static u32 open_forms(const u32* turn, u32 len, const u32* codes, u32 mark,
-                                 const u32* forms, u32 form_count, u32* held,
-                                 const u32* compose = 0) {
+__device__ static u32 open_forms(const u32* turn, u32 len, const u32* forms, u32 form_count,
+                                 u32* held) {
     u32 key[FORM_WORDS];
     u32 count = 0;
     for (int kept = OPEN_HEAD + OPEN_TAIL; kept >= OPEN_HEAD_LEAST && count < FORMS_HELD; --kept) {
@@ -229,8 +157,8 @@ __device__ static u32 open_forms(const u32* turn, u32 len, const u32* codes, u32
             if ((u32)kept + FORM_GAP >= len) {
                 continue;
             }
-            form_key(turn, (u32)head, len - (u32)tail, len, codes, (u32)head,
-                     OPEN_FORM | (u32)tail | mark, key, compose);
+            form_key(turn, (u32)head, len - (u32)tail, len, 0, (u32)head, OPEN_FORM | (u32)tail,
+                     key);
             u32 id = find(forms, form_count, FORM_WORDS, key);
             if (id != NONE) {
                 held[count++] = id;
@@ -259,24 +187,10 @@ __device__ static Named name(const u32* entry, const Place& at) {
         u32 ahead = entry[2];
         u32 wide = entry[3];
         u32 before = entry[4];
-        u32 anchor;
-        if (back >= REPLY_ANCHOR) {
-            // Anchored on the reply's own id `back - REPLY_ANCHOR` places
-            // before its end (anchor_place); never on the question.
-            u32 behind = back - REPLY_ANCHOR;
-            if (at.len < 1u + behind) {
-                return named;
-            }
-            anchor = at.len - 1u - behind;
-            if (anchor < at.start) {
-                return named;
-            }
-        } else {
-            if (at.start < 1u + back) {
-                return named;
-            }
-            anchor = at.start - 1u - back;
+        if (at.start < 1u + back) {
+            return named;
         }
+        u32 anchor = at.start - 1u - back;
         u32 low = at.floor + wide;
         if (anchor < low) {
             return named;
@@ -284,23 +198,17 @@ __device__ static Named name(const u32* entry, const Place& at) {
         if (ahead == 0u) {
             source = anchor;
         } else {
-            const u32* stands = at.stands;
-            u32 key = stands ? stands[tok[anchor]] : tok[anchor];
-            u32 key_wide = wide ? (stands ? stands[tok[anchor - 1u]] : tok[anchor - 1u]) : 0u;
+            u32 key = tok[anchor];
             u32 stand = NONE;
             for (u32 place = anchor; place > low;) {
                 --place;
                 if (place + ahead >= anchor) {
                     continue;
                 }
-                if (wide && (stands ? stands[tok[place - 1u]] : tok[place - 1u]) != key_wide) {
+                if (wide && tok[place - 1u] != tok[anchor - 1u]) {
                     continue;
                 }
-                u32 word = tok[place + ahead - 1u];
-                if (at.words) {
-                    word = at.words[word];
-                }
-                if ((stands ? stands[tok[place]] : tok[place]) == key && word == before) {
+                if (tok[place] == key && tok[place + ahead - 1u] == before) {
                     stand = place;
                     break;
                 }
@@ -327,11 +235,7 @@ __device__ static Named name(const u32* entry, const Place& at) {
         }
         u32 last = at.len - 1u;
         u32 stand = NONE;
-        if (at.stay != 0u && at.cursor != NONE && at.cursor > at.floor && at.cursor < last &&
-            tok[at.cursor - 1u] == tok[last - 1u] && tok[at.cursor] == tok[last]) {
-            stand = at.cursor;
-        }
-        for (u32 place = last; stand == NONE && place > at.floor + 1u;) {
+        for (u32 place = last; place > at.floor + 1u;) {
             --place;
             if (tok[place - 1u] == tok[last - 1u] && tok[place] == tok[last]) {
                 stand = place;
@@ -418,35 +322,6 @@ __device__ static Answer row_answer(const u32* row, const Place& at, u32* missed
     if (by == NONE) {
         return answer;
     }
-    // Under next_first a pointer gives way to the row's next-token read where
-    // that names another token, and under bit 1 not where the pointer names
-    // the end, under bit 2 not where a trusted token slot names the pointer's
-    // id (HeldRow::read).
-    bool keeps = (at.next_first & 2u) != 0u && answer.named.token == at.eos;
-    if ((at.next_first & 4u) != 0u) {
-        for (u32 slot = 0; slot < MAX_SLOTS && !keeps; ++slot) {
-            const u32* entry = row + slot * SLOT_WORDS;
-            if (entry[0] != 1u || entry[5] < ROW_RIGHT) {
-                continue;
-            }
-            Named token = name(entry, at);
-            keeps = token.ok && token.token == answer.named.token;
-        }
-    }
-    if ((at.next_first & 1u) != 0u && !keeps && row[by * SLOT_WORDS] == 2u) {
-        for (u32 slot = 0; slot < MAX_SLOTS; ++slot) {
-            const u32* entry = row + slot * SLOT_WORDS;
-            if (entry[0] != 3u || entry[5] < ROW_RIGHT) {
-                continue;
-            }
-            Named next = name(entry, at);
-            if (next.ok && next.token != answer.named.token) {
-                answer.named = next;
-                by = slot;
-            }
-            break;
-        }
-    }
     // The place is the one the first ranked copying slot read this token from.
     u32 source = NONE;
     for (u32 turn = 0; turn < live; ++turn) {
@@ -459,14 +334,6 @@ __device__ static Answer row_answer(const u32* row, const Place& at, u32* missed
             source = named.source;
             break;
         }
-    }
-    // Under carry the next-token read's place goes first where it names the
-    // same token, under carry_held only where the row holds a next-token
-    // slot (HeldRow::source_of).
-    bool carry = at.carry != 0u || (at.carry_held != 0u && holds_next(row, ROW_RIGHT));
-    if (carry && source != NONE && at.cursor != NONE && at.cursor + 1u < at.start &&
-        at.tok[at.cursor + 1u] == answer.named.token) {
-        source = at.cursor + 1u;
     }
     answer.named.source = source;
     const u32* named_by = row + by * SLOT_WORDS;

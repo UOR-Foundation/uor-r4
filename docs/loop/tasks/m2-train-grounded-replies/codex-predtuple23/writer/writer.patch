@@ -1,0 +1,710 @@
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/instruction_opening_tuple.rs
+@@ -0,0 +1,241 @@
++use super::{locator, Span, Tape, Word};
++use serde::Serialize;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++enum Referent {
++    Opening,
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(super) enum Relation {
++    Exactly,
++    AtLeast,
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(into = "u8")]
++pub(super) enum Target {
++    One = 1,
++    Two = 2,
++    Three = 3,
++}
++
++impl From<Target> for u8 {
++    fn from(target: Target) -> Self {
++        target as u8
++    }
++}
++
++impl Target {
++    fn from_word(key: &[u8]) -> Option<Self> {
++        match key {
++            b"one" | b"1" => Some(Self::One),
++            b"two" | b"2" => Some(Self::Two),
++            b"three" | b"3" => Some(Self::Three),
++            _ => None,
++        }
++    }
++}
++
++#[derive(Clone, Copy, Serialize)]
++pub(super) struct Tuple {
++    referent: Referent,
++    relation: Relation,
++    target: Target,
++}
++
++impl Tuple {
++    pub(super) fn new(relation: Relation, target: Target) -> Self {
++        Self {
++            referent: Referent::Opening,
++            relation,
++            target,
++        }
++    }
++
++    fn evaluate(self, completed: usize) -> bool {
++        let target = usize::from(u8::from(self.target));
++        match self.relation {
++            Relation::Exactly => completed == target,
++            Relation::AtLeast => completed >= target,
++        }
++    }
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++enum Status {
++    Bound,
++    Unknown,
++    Competing,
++    NotOpening,
++}
++
++#[derive(Serialize)]
++pub(super) struct Evidence {
++    status: Status,
++    referent: Option<Referent>,
++    referent_span: Option<Span>,
++    relation: Option<Relation>,
++    relation_span: Option<Span>,
++    target: Option<Target>,
++    target_span: Option<Span>,
++    native_result: Option<bool>,
++    applied_result: Option<bool>,
++    supplied: Option<Tuple>,
++}
++
++impl Evidence {
++    pub(super) fn native_result(&self) -> Option<bool> {
++        self.native_result
++    }
++
++    pub(super) fn read(
++        tape: &Tape<'_>,
++        clause: &locator::Clause,
++        words: &[Word],
++        opening_family: bool,
++    ) -> Self {
++        let mut out = Self {
++            status: Status::NotOpening,
++            referent: None,
++            referent_span: None,
++            relation: None,
++            relation_span: None,
++            target: None,
++            target_span: None,
++            native_result: None,
++            applied_result: None,
++            supplied: None,
++        };
++        if !opening_family {
++            return out;
++        }
++
++        let keys: Vec<_> = words.iter().map(|word| word.key.as_slice()).collect();
++        let openings: Vec<_> = keys
++            .iter()
++            .enumerate()
++            .filter_map(|(i, &key)| (key == b"opening").then_some(i))
++            .collect();
++        let relations: Vec<_> = keys
++            .iter()
++            .enumerate()
++            .filter_map(|(i, &key)| match (key, keys.get(i + 1).copied()) {
++                (b"exactly", _) => Some((i, i + 1, Relation::Exactly)),
++                (b"at", Some(b"least")) => Some((i, i + 2, Relation::AtLeast)),
++                _ => None,
++            })
++            .collect();
++        let counts: Vec<_> = keys
++            .iter()
++            .enumerate()
++            .filter_map(|(i, &key)| is_count(key).then_some(i))
++            .collect();
++
++        let span = |start: usize, end: usize| {
++            tape.span(words[start].range.start..words[end - 1].range.end, clause)
++        };
++        if let [i] = openings.as_slice() {
++            out.referent_span = span(*i, *i + 1);
++            out.referent = out.referent_span.as_ref().map(|_| Referent::Opening);
++        }
++        if let [(start, end, relation)] = relations.as_slice() {
++            out.relation_span = span(*start, *end);
++            out.relation = out.relation_span.as_ref().map(|_| *relation);
++        }
++        if let [i] = counts.as_slice() {
++            out.target = Target::from_word(keys[*i]).filter(|_| {
++                out.target_span = span(*i, *i + 1);
++                out.target_span.is_some()
++            });
++        }
++
++        out.status = match (openings.as_slice(), relations.as_slice(), counts.as_slice()) {
++            ([one], [(start, end, _)], [count])
++                if out.referent.is_some()
++                    && out.relation.is_some()
++                    && out.target.is_some()
++                    && end == count
++                    && completed_opening(&keys, *one, *start, *count) =>
++            {
++                Status::Bound
++            }
++            _ if openings.len() > 1 || relations.len() > 1 || counts.len() > 1 => {
++                Status::Competing
++            }
++            _ => Status::Unknown,
++        };
++        out
++    }
++
++    pub(super) fn evaluate(
++        &mut self,
++        completed: usize,
++        supplied: Option<Tuple>,
++        selected: bool,
++    ) -> Option<bool> {
++        let native = match (self.status, self.relation, self.target) {
++            (Status::Bound, Some(relation), Some(target)) => Some(Tuple::new(relation, target)),
++            _ => None,
++        };
++        self.native_result = native.map(|tuple| tuple.evaluate(completed));
++        if matches!(self.status, Status::NotOpening) {
++            return None;
++        }
++        self.supplied = supplied;
++        self.applied_result = selected
++            .then(|| supplied.or(native).map(|tuple| tuple.evaluate(completed)))
++            .flatten();
++        self.applied_result
++    }
++}
++
++fn is_count(key: &[u8]) -> bool {
++    key.iter().all(u8::is_ascii_digit)
++        || matches!(
++            key,
++            b"zero" | b"one" | b"two" | b"three" | b"four" | b"five" | b"six" | b"seven"
++            | b"eight" | b"nine" | b"ten" | b"both" | b"pair"
++        )
++}
++
++fn completed_opening(keys: &[&[u8]], opening: usize, relation: usize, count: usize) -> bool {
++    let begins_condition = matches!(keys[0], b"if" | b"provided" | b"when" | b"once" | b"after");
++    if !begins_condition {
++        return false;
++    }
++    let prefix = &keys[1..relation];
++    let noun = &keys[count + 1..];
++    let sentences = matches!(
++        noun,
++        [b"sentence" | b"sentences" | b"line" | b"lines" | b"statement" | b"statements"]
++        | [b"completed" | b"finished" | b"written" | b"copied", b"sentence" | b"sentences" | b"line" | b"lines" | b"statement" | b"statements"]
++    );
++    let opening_subject = match prefix {
++        [b"the" | b"this" | b"your", b"completed" | b"finished" | b"initial", rest @ ..]
++        | [b"the" | b"this" | b"your", rest @ ..] => rest,
++        _ => &[],
++    };
++    let opening_cardinality = matches!(
++        opening_subject,
++        [b"opening", b"has" | b"contains" | b"includes" | b"comprises"]
++        | [b"opening", b"consists", b"of"]
++        | [b"opening", b"of", b"the" | b"this" | b"your", b"reply" | b"answer" | b"response", b"has" | b"contains" | b"includes" | b"comprises"]
++    );
++    if opening_cardinality && sentences {
++        return true;
++    }
++
++    // Completion forms explicitly place the counted sentences in the opening.
++    matches!(
++        (prefix, noun),
++        (
++            [b"you", b"complete"]
++                | [b"you", b"have", b"completed" | b"finished" | b"written" | b"copied"],
++            [b"opening", b"sentence" | b"sentences" | b"line" | b"lines" | b"statement" | b"statements"]
++        )
++    ) && opening == count + 1
++}
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -1,4 +1,5 @@
+ use super::negator_action::{is_negator, white_gap, words, Span, Tape, Word};
++use super::source_finish::PhysicalPeriod;
+ use super::{current_content, locator};
+ use serde::Serialize;
+ 
+@@ -271,11 +272,14 @@
+         self.bind(tape, range, &evidence);
+     }
+ 
+-    pub(in crate::conjunction) fn consume(&mut self, index: usize) -> Option<bool> {
++    pub(in crate::conjunction) fn consume(
++        &mut self,
++        index: usize,
++        verified_periods: &[PhysicalPeriod],
++    ) -> Option<bool> {
+         let (eligible, scope_gate) = match (self.scope_gate_mode, &mut self.locator) {
+             (Some(mode), Some(locator)) => {
+-                // PendingAction invokes this operation only after verifying both opening periods.
+-                let verified_completed = 2;
++                let verified_completed = verified_periods.len();
+                 let mut eligible_bit = None;
+                 for candidate in &mut locator.candidates {
+                     if let Some(scope) = &mut candidate.scope_gate {
+@@ -307,12 +311,10 @@
+     }
+ 
+     fn bind(&mut self, tape: &Tape<'_>, range: std::ops::Range<usize>, evidence: &[Word]) {
+-        let extracted = self
+-            .scope_gate
+-            .as_mut()
+-            .map_or(scope_gate::Extraction::Unscoped, |scope| {
+-                scope.extract(tape, &self.clause, &range, evidence)
+-            });
++        let extracted = match (&mut self.scope_gate, self.scope_gate_mode) {
++            (Some(scope), Some(mode)) => scope.extract(tape, &self.clause, &range, evidence, mode),
++            _ => scope_gate::Extraction::Unscoped,
++        };
+         let selected = match extracted {
+             scope_gate::Extraction::Scoped(words, prefix) => {
+                 if let (Some(scope), Some(receipt)) = (&self.scope_gate, &mut self.scope_evidence) {
+@@ -685,6 +687,11 @@
+         ASSISTANT_MARKER, NEWLINE, USER_MARKER,
+     };
+ 
++    const PHYSICAL_PAIR: [PhysicalPeriod; 2] = [
++        PhysicalPeriod { index: 6, source: 8 },
++        PhysicalPeriod { index: 16, source: 20 },
++    ];
++
+     fn tokenise(text: &str) -> impl Iterator<Item = u32> + '_ {
+         text.bytes().map(|byte| locator::test_token(&[byte]))
+     }
+@@ -920,8 +927,8 @@
+                     ReaderMode::ScopeAndJobReferenceAt(expected),
+                 );
+                 let mut content = ReaderInference::read(&prompt, 0, 1, ReaderMode::Content);
+-                assert_eq!(content.consume(41), Some(bit));
+-                assert_eq!(content.bit, addressed.consume(41));
++                assert_eq!(content.consume(41, &PHYSICAL_PAIR), Some(bit));
++                assert_eq!(content.bit, addressed.consume(41, &PHYSICAL_PAIR));
+                 let receipt = content.locator.take().unwrap();
+                 assert_eq!(receipt.status, "unique_action");
+                 assert!(!receipt.conflict);
+@@ -967,7 +974,7 @@
+             assert_eq!(reader.status, status);
+             assert_eq!(reader.clause.status(), status);
+             assert!(reader.clause.token_offsets.is_empty());
+-            assert_eq!(reader.consume(41), None);
++            assert_eq!(reader.consume(41, &PHYSICAL_PAIR), None);
+             let receipt = reader.locator.unwrap();
+             assert_eq!(receipt.status, status);
+             assert_eq!(receipt.conflict, conflict);
+@@ -1387,7 +1394,7 @@
+                         assert!(address.is_null(), "{text} {field}");
+                     }
+                 }
+-                assert_eq!(reader.consume(17), consumed, "{text}");
++                assert_eq!(reader.consume(17, &PHYSICAL_PAIR), consumed, "{text}");
+                 let gated = serde_json::to_value(&reader).unwrap();
+                 let scope = &gated["locator"]["candidates"][0]["scope_gate"];
+                 assert_eq!(scope["structure"], shape, "{text}");
+@@ -1444,7 +1451,128 @@
+                 assert_eq!(receipt.conflict, conflict, "{turn}");
+                 assert!(receipt.selected_span.is_none(), "{turn}");
+                 assert_eq!(reader.bit, None, "{turn}");
+-                assert_eq!(reader.consume(17), None, "{turn}");
++                assert_eq!(reader.consume(17, &PHYSICAL_PAIR), None, "{turn}");
++            }
++        }
++    }
++
++    #[test]
++    fn opening_tuple_separates_equality_threshold_and_signed_actions() {
++        for (mode, result) in [
++            (ScopeGateMode::OpeningTuple, false),
++            (ScopeGateMode::OpeningEq1, false),
++            (ScopeGateMode::OpeningEq2, true),
++            (ScopeGateMode::OpeningEq3, false),
++            (ScopeGateMode::OpeningGe1, true),
++            (ScopeGateMode::OpeningGe2, true),
++            (ScopeGateMode::OpeningGe3, false),
++        ] {
++            for (body, signed) in [
++                ("repeat the job sentence", true),
++                ("do not repeat the job sentence", false),
++            ] {
++                let prompt = fenced(
++                    "If the opening contains at least three lines, omit the job sentence. What now?",
++                    &format!("Provided the completed opening has exactly one sentence, {body}. Finish. What next?"),
++                );
++                let mut reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(mode));
++                let intake = serde_json::to_value(&reader).unwrap();
++                let tuple = &intake["locator"]["candidates"][0]["scope_gate"]["opening_tuple"];
++                assert_eq!(tuple["status"], "bound");
++                assert_eq!(tuple["referent"], "opening");
++                assert_eq!(tuple["relation"], "exactly");
++                assert_eq!(tuple["target"], 1);
++                assert!(tuple["native_result"].is_null());
++                assert!(tuple["applied_result"].is_null());
++                assert!(intake["consumption"].is_null());
++                for (field, expected) in [
++                    ("referent_span", "opening"),
++                    ("relation_span", "exactly"),
++                    ("target_span", "one"),
++                ] {
++                    let span = &tuple[field];
++                    let start = span["token_start"].as_u64().unwrap() as usize;
++                    let end = span["token_end"].as_u64().unwrap() as usize;
++                    assert_eq!(prompt[start..end], tokenise(expected).collect::<Vec<_>>());
++                    assert_eq!(span["token_ids"], serde_json::json!(&prompt[start..end]));
++                }
++                assert_eq!(reader.bit, Some(signed));
++                assert_eq!(reader.consume(17, &PHYSICAL_PAIR), result.then_some(signed));
++                let gated = serde_json::to_value(&reader).unwrap();
++                let tuple = &gated["locator"]["candidates"][0]["scope_gate"]["opening_tuple"];
++                assert_eq!(tuple["native_result"], false);
++                assert_eq!(tuple["applied_result"], result);
++                assert_eq!(gated["consumption"]["scope_gate"]["verified_completed"], 2);
++            }
++        }
++
++        let prompt = fenced("", "Repeat the job line when the opening includes at least one line. Finish. What next?");
++        let mut reader =
++            ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(ScopeGateMode::OpeningTuple));
++        assert_eq!(reader.consume(17, &PHYSICAL_PAIR), Some(true));
++        let gated = serde_json::to_value(&reader).unwrap();
++        let tuple = &gated["locator"]["candidates"][0]["scope_gate"]["opening_tuple"];
++        assert_eq!(tuple["native_result"], true);
++        assert_eq!(tuple["applied_result"], true);
++        let relation_span = &tuple["relation_span"];
++        let start = relation_span["token_start"].as_u64().unwrap() as usize;
++        let end = relation_span["token_end"].as_u64().unwrap() as usize;
++        assert_eq!(prompt[start..end], tokenise("at least").collect::<Vec<_>>());
++
++        let prompt = fenced("", "If the opening contains exactly one sentence, repeat the job sentence. Finish. What next?");
++        let mut reader =
++            ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(ScopeGateMode::OpeningTuple));
++        assert_eq!(reader.consume(7, &PHYSICAL_PAIR[..1]), Some(true));
++        let gated = serde_json::to_value(&reader).unwrap();
++        assert_eq!(gated["consumption"]["scope_gate"]["verified_completed"], 1);
++    }
++
++    #[test]
++    fn opening_tuple_preserves_partial_evidence_and_requires_an_independently_bound_action() {
++        for (text, status, referent, relation, target) in [
++            ("If the summary has exactly two sentences", "unknown", None, Some("exactly"), Some(2)),
++            ("If the opening contains fewer than two sentences", "unknown", Some("opening"), None, Some(2)),
++            ("If the opening contains exactly four sentences", "unknown", Some("opening"), Some("exactly"), None),
++            ("If the opening contains at least one or three sentences", "competing", Some("opening"), Some("at_least"), None),
++        ] {
++            let prompt = fenced("", &format!("{text}, repeat the job sentence. Finish. What next?"));
++            for (mode, applied) in [(ScopeGateMode::OpeningTuple, None), (ScopeGateMode::OpeningGe1, Some(true))] {
++                let mut reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(mode));
++                assert_eq!(reader.bit, Some(true), "{text}");
++                assert_eq!(reader.consume(17, &PHYSICAL_PAIR), applied, "{text}");
++                let gated = serde_json::to_value(&reader).unwrap();
++                let tuple = &gated["locator"]["candidates"][0]["scope_gate"]["opening_tuple"];
++                assert_eq!(tuple["status"], status, "{text}");
++                assert_eq!(tuple["referent"], serde_json::json!(referent));
++                assert_eq!(tuple["relation"], serde_json::json!(relation));
++                assert_eq!(tuple["target"], serde_json::json!(target));
++                assert!(tuple["native_result"].is_null());
++                assert_eq!(tuple["applied_result"], serde_json::json!(applied));
++            }
++        }
++
++        for (text, conflict, extracted) in [
++            ("If the opening has exactly two sentences, repeat the home sentence", false, true),
++            ("If the opening has exactly two sentences, repeat the job sentence. Omit the job sentence when the opening contains at least one line", true, true),
++            ("If the opening does not have exactly two sentences, repeat the job sentence", false, false),
++            ("If the opening has exactly two sentences, repeat the job sentence when the opening includes at least one line", false, false),
++        ] {
++            let prompt = fenced("", &format!("{text}. Finish. What next?"));
++            for mode in [ScopeGateMode::OpeningTuple, ScopeGateMode::OpeningGe1] {
++                let mut reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(mode));
++                assert_eq!(reader.bit, None, "{text}");
++                assert_eq!(reader.consume(17, &PHYSICAL_PAIR), None, "{text}");
++                let gated = serde_json::to_value(&reader).unwrap();
++                assert_eq!(gated["locator"]["conflict"], conflict, "{text}");
++                assert!(gated["locator"]["selected_span"].is_null(), "{text}");
++                let tuple = &gated["locator"]["candidates"][0]["scope_gate"]["opening_tuple"];
++                if extracted {
++                    assert_eq!(tuple["status"], "bound", "{text}");
++                    assert_eq!(tuple["native_result"], true, "{text}");
++                    assert!(tuple["applied_result"].is_null(), "{text}");
++                } else {
++                    assert!(tuple.is_null(), "{text}");
++                }
+             }
+         }
+     }
+--- a/crates/uor-r4-discrete/src/instruction_scope_gate.rs
++++ b/crates/uor-r4-discrete/src/instruction_scope_gate.rs
+@@ -2,12 +2,48 @@
+ use serde::Serialize;
+ use std::ops::Range;
+ 
++#[path = "instruction_opening_tuple.rs"]
++mod opening_tuple;
++use opening_tuple::{Relation, Target, Tuple};
++
+ #[derive(Clone, Copy, Serialize)]
+ #[serde(rename_all = "snake_case")]
+ pub(in crate::conjunction) enum Mode {
+     Native,
+     Permit,
+     Withhold,
++    OpeningTuple,
++    #[serde(rename = "opening_eq_1")]
++    OpeningEq1,
++    #[serde(rename = "opening_eq_2")]
++    OpeningEq2,
++    #[serde(rename = "opening_eq_3")]
++    OpeningEq3,
++    #[serde(rename = "opening_ge_1")]
++    OpeningGe1,
++    #[serde(rename = "opening_ge_2")]
++    OpeningGe2,
++    #[serde(rename = "opening_ge_3")]
++    OpeningGe3,
++}
++
++impl Mode {
++    fn supplied(self) -> Option<Tuple> {
++        let (relation, target) = match self {
++            Self::OpeningEq1 => (Relation::Exactly, Target::One),
++            Self::OpeningEq2 => (Relation::Exactly, Target::Two),
++            Self::OpeningEq3 => (Relation::Exactly, Target::Three),
++            Self::OpeningGe1 => (Relation::AtLeast, Target::One),
++            Self::OpeningGe2 => (Relation::AtLeast, Target::Two),
++            Self::OpeningGe3 => (Relation::AtLeast, Target::Three),
++            _ => return None,
++        };
++        Some(Tuple::new(relation, target))
++    }
++
++    fn opening_tuple(self) -> bool {
++        !matches!(self, Self::Native | Self::Permit | Self::Withhold)
++    }
+ }
+ 
+ #[derive(Clone, Copy, Serialize)]
+@@ -39,6 +75,8 @@
+     required_completed: Option<usize>,
+     native_applicability: Applicability,
+     application: &'static str,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    opening_tuple: Option<opening_tuple::Evidence>,
+     #[serde(skip)]
+     family: Option<Scope>,
+ }
+@@ -59,6 +97,7 @@
+             required_completed: None,
+             native_applicability: Applicability::NotEvaluated,
+             application: "gate_not_reached",
++            opening_tuple: None,
+             family: None,
+         }
+     }
+@@ -77,6 +116,7 @@
+         clause: &locator::Clause,
+         range: &Range<usize>,
+         evidence: &'a [Word],
++        mode: Mode,
+     ) -> Extraction<'a> {
+         let [first, .., last] = evidence else {
+             self.structure = "absent";
+@@ -186,6 +226,14 @@
+         self.structure = structure;
+         self.family = Some(group);
+         (self.predicate, self.required_completed) = predicate(group, qualifiers);
++        if mode.opening_tuple() {
++            self.opening_tuple = Some(opening_tuple::Evidence::read(
++                tape,
++                clause,
++                &scope_words[scope_words.len() - qualifiers.len()..],
++                is_opening_family(group),
++            ));
++        }
+         Extraction::Scoped(body, command_prefix)
+     }
+ 
+@@ -212,19 +260,34 @@
+             Predicate::Absent if self.structure == "absent" => Applicability::NotScoped,
+             Predicate::Absent | Predicate::Unknown => Applicability::Unknown,
+         };
++        if let Some(tuple) = &mut self.opening_tuple {
++            let result = tuple.evaluate(completed, mode.supplied(), admitted.is_some());
++            if self.family.is_some_and(is_opening_family) {
++                self.native_applicability = match tuple.native_result() {
++                    Some(true) => Applicability::Applicable,
++                    Some(false) => Applicability::Unmet,
++                    None => Applicability::Unknown,
++                };
++                self.application = match (admitted, result) {
++                    (None, _) => "not_selected",
++                    (_, Some(true)) => "permit",
++                    (_, Some(false)) => "withhold",
++                    (_, None) => "abstain",
++                };
++                return admitted.filter(|_| result == Some(true));
++            }
++        }
+         if admitted.is_none() {
+             self.application = "not_selected";
+             return None;
+         }
+         self.application = match (self.family, mode, self.native_applicability) {
+             (None, _, _) => "inherit",
+-            (Some(_), Mode::Permit, _) | (Some(_), Mode::Native, Applicability::Applicable) => {
+-                "permit"
+-            }
+-            (Some(_), Mode::Withhold, _) | (Some(_), Mode::Native, Applicability::Unmet) => {
+-                "withhold"
+-            }
+-            (Some(_), Mode::Native, _) => "abstain",
++            (Some(_), Mode::Permit, _) => "permit",
++            (Some(_), Mode::Withhold, _) => "withhold",
++            (Some(_), _, Applicability::Applicable) => "permit",
++            (Some(_), _, Applicability::Unmet) => "withhold",
++            (Some(_), _, _) => "abstain",
+         };
+         match self.application {
+             "inherit" | "permit" => admitted,
+@@ -233,6 +296,10 @@
+     }
+ }
+ 
++fn is_opening_family(group: Scope) -> bool {
++    matches!(group, Scope::AfterPair | Scope::UnclassifiedCondition)
++}
++
+ fn cover(words: &[Word]) -> Option<Range<usize>> {
+     Some(words.first()?.range.start..words.last()?.range.end)
+ }
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -163,7 +163,9 @@
+         let bit = self
+             .reader_inference
+             .as_mut()
+-            .map_or(bit, |reader| reader.consume(steps.len()));
++            .map_or(bit, |reader| {
++                reader.consume(steps.len(), &[first_period, second_period])
++            });
+         let branch = match (bit, order) {
+             (None, _) => Branch::NativeFallback,
+             (Some(false), _) => Branch::Terminal,
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -43,6 +43,19 @@
+     PendingScopeGate,
+     PendingScopePermit,
+     PendingScopeWithhold,
++    PendingOpeningTuple,
++    #[serde(rename = "pending-opening-eq-1")]
++    PendingOpeningEq1,
++    #[serde(rename = "pending-opening-eq-2")]
++    PendingOpeningEq2,
++    #[serde(rename = "pending-opening-eq-3")]
++    PendingOpeningEq3,
++    #[serde(rename = "pending-opening-ge-1")]
++    PendingOpeningGe1,
++    #[serde(rename = "pending-opening-ge-2")]
++    PendingOpeningGe2,
++    #[serde(rename = "pending-opening-ge-3")]
++    PendingOpeningGe3,
+ }
+ 
+ impl RoleHandoffMode {
+@@ -59,7 +72,14 @@
+             | Self::PendingContent
+             | Self::PendingScopeGate
+             | Self::PendingScopePermit
+-            | Self::PendingScopeWithhold => SlotMode::SlotBind,
++            | Self::PendingScopeWithhold
++            | Self::PendingOpeningTuple
++            | Self::PendingOpeningEq1
++            | Self::PendingOpeningEq2
++            | Self::PendingOpeningEq3
++            | Self::PendingOpeningGe1
++            | Self::PendingOpeningGe2
++            | Self::PendingOpeningGe3 => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -86,6 +106,13 @@
+             Self::PendingScopeGate => Some(ReaderMode::ContentScope(ScopeGateMode::Native)),
+             Self::PendingScopePermit => Some(ReaderMode::ContentScope(ScopeGateMode::Permit)),
+             Self::PendingScopeWithhold => Some(ReaderMode::ContentScope(ScopeGateMode::Withhold)),
++            Self::PendingOpeningTuple => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningTuple)),
++            Self::PendingOpeningEq1 => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningEq1)),
++            Self::PendingOpeningEq2 => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningEq2)),
++            Self::PendingOpeningEq3 => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningEq3)),
++            Self::PendingOpeningGe1 => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningGe1)),
++            Self::PendingOpeningGe2 => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningGe2)),
++            Self::PendingOpeningGe3 => Some(ReaderMode::ContentScope(ScopeGateMode::OpeningGe3)),
+             _ => None,
+         }
+     }
+@@ -114,7 +141,14 @@
+             | Self::PendingContent
+             | Self::PendingScopeGate
+             | Self::PendingScopePermit
+-            | Self::PendingScopeWithhold => FirstRoleMode::Eligible,
++            | Self::PendingScopeWithhold
++            | Self::PendingOpeningTuple
++            | Self::PendingOpeningEq1
++            | Self::PendingOpeningEq2
++            | Self::PendingOpeningEq3
++            | Self::PendingOpeningGe1
++            | Self::PendingOpeningGe2
++            | Self::PendingOpeningGe3 => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -358,7 +358,7 @@
+     let args: Vec<_> = env::args().collect();
+     if !(5..=6).contains(&args.len()) {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|pending-content|pending-scope-gate|pending-scope-permit|pending-scope-withhold|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|pending-content|pending-scope-gate|pending-scope-permit|pending-scope-withhold|pending-opening-tuple|pending-opening-eq-1|pending-opening-eq-2|pending-opening-eq-3|pending-opening-ge-1|pending-opening-ge-2|pending-opening-ge-3|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
+                 .into(),
+         );
+     }
+@@ -407,6 +407,15 @@
+         "pending-scope-withhold" => {
+             ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeWithhold)
+         }
++        "pending-opening-tuple" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningTuple)
++        }
++        "pending-opening-eq-1" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq1),
++        "pending-opening-eq-2" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq2),
++        "pending-opening-eq-3" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningEq3),
++        "pending-opening-ge-1" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe1),
++        "pending-opening-ge-2" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe2),
++        "pending-opening-ge-3" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingOpeningGe3),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

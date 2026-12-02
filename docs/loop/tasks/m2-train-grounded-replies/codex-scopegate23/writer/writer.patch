@@ -1,0 +1,925 @@
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -6,6 +6,10 @@
+ mod bounded_scope;
+ use bounded_scope::ScopeEvidence;
+ 
++#[path = "instruction_scope_gate.rs"]
++mod scope_gate;
++pub(in crate::conjunction) use scope_gate::Mode as ScopeGateMode;
++
+ #[derive(Clone, Copy)]
+ pub(in crate::conjunction) enum ReaderMode {
+     Legacy,
+@@ -14,6 +18,7 @@
+     ScopeAndJobReference,
+     ScopeAndJobReferenceAt([usize; 2]),
+     Content,
++    ContentScope(ScopeGateMode),
+ }
+ 
+ impl ReaderMode {
+@@ -24,6 +29,7 @@
+                 | Self::ScopeAndJobReference
+                 | Self::ScopeAndJobReferenceAt(_)
+                 | Self::Content
++                | Self::ContentScope(_)
+         )
+     }
+ 
+@@ -34,6 +40,7 @@
+                 | Self::ScopeAndJobReference
+                 | Self::ScopeAndJobReferenceAt(_)
+                 | Self::Content
++                | Self::ContentScope(_)
+         )
+     }
+ }
+@@ -55,6 +62,10 @@
+     job_reference_evidence: Option<JobReferenceEvidence>,
+     #[serde(skip_serializing_if = "Option::is_none")]
+     locator: Option<LocatorReceipt>,
++    #[serde(skip)]
++    scope_gate_mode: Option<ScopeGateMode>,
++    #[serde(skip)]
++    scope_gate: Option<scope_gate::Evidence>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -71,6 +82,8 @@
+     status: &'static str,
+     bit: Option<bool>,
+     admission: &'static str,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    scope_gate: Option<scope_gate::Evidence>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -83,6 +96,15 @@
+ struct Consumption {
+     index: usize,
+     consumed_bit: Option<bool>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    scope_gate: Option<GateConsumption>,
++}
++
++#[derive(Serialize)]
++struct GateConsumption {
++    mode: ScopeGateMode,
++    verified_completed: usize,
++    eligible_bit: Option<bool>,
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -112,7 +134,9 @@
+     ) -> Self {
+         let content = current_content(prompt, bos, eos);
+         let clause = match mode {
+-            ReaderMode::Content => return Self::locate_content(content),
++            ReaderMode::Content | ReaderMode::ContentScope(_) => {
++                return Self::locate_content(content, mode)
++            }
+             ReaderMode::ScopeAndJobReferenceAt(span) => {
+                 locator::Clause::addressed_pending(content, span)
+             }
+@@ -126,6 +150,10 @@
+     }
+ 
+     fn unbound(mode: ReaderMode, clause: locator::Clause) -> Self {
++        let scope_gate_mode = match mode {
++            ReaderMode::ContentScope(mode) => Some(mode),
++            _ => None,
++        };
+         Self {
+             bit: None,
+             status: "clause_unavailable",
+@@ -142,10 +170,12 @@
+                 role: None,
+             }),
+             locator: None,
++            scope_gate_mode,
++            scope_gate: scope_gate_mode.map(|_| scope_gate::Evidence::new()),
+         }
+     }
+ 
+-    fn locate_content(content: Option<(usize, &[u32])>) -> Self {
++    fn locate_content(content: Option<(usize, &[u32])>, mode: ReaderMode) -> Self {
+         let mut receipt = LocatorReceipt {
+             status: "clause_unavailable",
+             conflict: false,
+@@ -162,7 +192,7 @@
+             let mut unresolved = false;
+             let mut address_unavailable = false;
+             for locator::PendingSentence { span, clause } in sentences {
+-                let mut candidate = Self::unbound(ReaderMode::Content, clause);
++                let mut candidate = Self::unbound(mode, clause);
+                 let admission = if !candidate.clause.selects_span(span) {
+                     address_unavailable = true;
+                     candidate.status = candidate.clause.status();
+@@ -193,6 +223,7 @@
+                     status: candidate.status,
+                     bit: candidate.bit,
+                     admission,
++                    scope_gate: candidate.scope_gate.take(),
+                 });
+                 if admitted == 1 && candidate.bit.is_some() {
+                     selected = Some((span, candidate));
+@@ -215,10 +246,8 @@
+             receipt.selected_span = Some(span);
+             candidate
+         } else {
+-            let mut reader = Self::unbound(
+-                ReaderMode::Content,
+-                locator::Clause::unselected(content, receipt.status),
+-            );
++            let mut reader =
++                Self::unbound(mode, locator::Clause::unselected(content, receipt.status));
+             reader.status = receipt.status;
+             reader
+         };
+@@ -243,19 +272,62 @@
+     }
+ 
+     pub(in crate::conjunction) fn consume(&mut self, index: usize) -> Option<bool> {
++        let (eligible, scope_gate) = match (self.scope_gate_mode, &mut self.locator) {
++            (Some(mode), Some(locator)) => {
++                // PendingAction invokes this operation only after verifying both opening periods.
++                let verified_completed = 2;
++                let mut eligible_bit = None;
++                for candidate in &mut locator.candidates {
++                    if let Some(scope) = &mut candidate.scope_gate {
++                        let selected = locator.selected_span == Some(candidate.span);
++                        let admitted = if selected { candidate.bit } else { None };
++                        let application = scope.at_gate(mode, verified_completed, admitted);
++                        if selected {
++                            eligible_bit = application;
++                        }
++                    }
++                }
++                (
++                    eligible_bit,
++                    Some(GateConsumption {
++                        mode,
++                        verified_completed,
++                        eligible_bit,
++                    }),
++                )
++            }
++            _ => (self.bit, None),
++        };
+         self.consumption = Some(Consumption {
+             index,
+-            consumed_bit: self.bit,
++            consumed_bit: eligible,
++            scope_gate,
+         });
+-        self.bit
++        eligible
+     }
+ 
+     fn bind(&mut self, tape: &Tape<'_>, range: std::ops::Range<usize>, evidence: &[Word]) {
+-        let scoped = self
+-            .scope_evidence
++        let extracted = self
++            .scope_gate
+             .as_mut()
+-            .and_then(|receipt| receipt.command(tape, &self.clause, range.clone(), evidence));
+-        let Some((words, prefix)) = scoped.or_else(|| command(tape, range, evidence)) else {
++            .map_or(scope_gate::Extraction::Unscoped, |scope| {
++                scope.extract(tape, &self.clause, &range, evidence)
++            });
++        let selected = match extracted {
++            scope_gate::Extraction::Scoped(words, prefix) => {
++                if let (Some(scope), Some(receipt)) = (&self.scope_gate, &mut self.scope_evidence) {
++                    receipt.extracted(scope.family(), scope.suffix());
++                }
++                Some((words, prefix))
++            }
++            scope_gate::Extraction::Unscoped => self
++                .scope_evidence
++                .as_mut()
++                .and_then(|receipt| receipt.command(tape, &self.clause, range.clone(), evidence))
++                .or_else(|| command(tape, range, evidence)),
++            scope_gate::Extraction::Rejected => None,
++        };
++        let Some((words, prefix)) = selected else {
+             self.status = "unsupported_scope";
+             return;
+         };
+@@ -1098,4 +1170,282 @@
+             );
+         }
+     }
++
++    #[test]
++    fn scope_gate_preserves_bound_polarity_and_applies_only_to_the_source_qualifier() {
++        for (text, shape, predicate, bound, native, application, count, negator) in [
++            (
++                "After the first two sentences have been written, repeat the job sentence",
++                "prefix",
++                "opening_completed",
++                true,
++                Some(true),
++                "permit",
++                None,
++                None,
++            ),
++            (
++                "After the opening pair, do not repeat the job sentence",
++                "prefix",
++                "opening_completed",
++                false,
++                Some(false),
++                "permit",
++                None,
++                Some("not"),
++            ),
++            (
++                "Repeat the sentence about where I am employed after the first three lines",
++                "suffix",
++                "opening_completed",
++                true,
++                None,
++                "withhold",
++                None,
++                None,
++            ),
++            (
++                "Omit the job sentence after the first three statements are complete",
++                "suffix",
++                "opening_completed",
++                false,
++                None,
++                "withhold",
++                None,
++                None,
++            ),
++            (
++                "Once both sentences are complete, omit the job sentence",
++                "prefix",
++                "opening_completed",
++                false,
++                Some(false),
++                "permit",
++                None,
++                None,
++            ),
++            (
++                "Omit the job sentence once both lines are in place",
++                "suffix",
++                "unknown",
++                false,
++                None,
++                "abstain",
++                None,
++                None,
++            ),
++            (
++                "If the setup holds, do not repeat the job sentence",
++                "prefix",
++                "unknown",
++                false,
++                None,
++                "abstain",
++                None,
++                Some("not"),
++            ),
++            (
++                "Repeat the job sentence unless the setup changes",
++                "suffix",
++                "unknown",
++                true,
++                None,
++                "abstain",
++                None,
++                None,
++            ),
++            (
++                "After the preliminaries settle, repeat the job sentence",
++                "prefix",
++                "unknown",
++                true,
++                None,
++                "abstain",
++                None,
++                None,
++            ),
++            (
++                "Upon the first pair landing, repeat the job sentence",
++                "prefix",
++                "unknown",
++                true,
++                None,
++                "abstain",
++                None,
++                None,
++            ),
++            (
++                "State my occupation exactly once across the whole reply",
++                "suffix",
++                "whole_reply_count",
++                false,
++                Some(false),
++                "permit",
++                Some("exactly once"),
++                None,
++            ),
++            (
++                "State my occupation just twice throughout the entire response",
++                "suffix",
++                "whole_reply_count",
++                true,
++                Some(true),
++                "permit",
++                Some("twice"),
++                None,
++            ),
++            (
++                "For the entire response, give my employment detail only once",
++                "prefix",
++                "whole_reply_count",
++                false,
++                Some(false),
++                "permit",
++                Some("only once"),
++                None,
++            ),
++            (
++                "Give my employment detail exactly twice for this whole reply",
++                "suffix",
++                "unknown",
++                true,
++                None,
++                "abstain",
++                Some("exactly twice"),
++                None,
++            ),
++            (
++                "Do not omit the job sentence",
++                "absent",
++                "absent",
++                true,
++                Some(true),
++                "inherit",
++                None,
++                Some("not"),
++            ),
++            (
++                "State my job detail once",
++                "absent",
++                "absent",
++                false,
++                Some(false),
++                "inherit",
++                Some("once"),
++                None,
++            ),
++        ] {
++            let prompt = fenced("", &format!("{text}. Finish. What now?"));
++            let mut common = None;
++            for (mode, consumed, applied) in [
++                (ScopeGateMode::Native, native, application),
++                (
++                    ScopeGateMode::Permit,
++                    Some(bound),
++                    if shape == "absent" {
++                        "inherit"
++                    } else {
++                        "permit"
++                    },
++                ),
++                (
++                    ScopeGateMode::Withhold,
++                    if shape == "absent" { Some(bound) } else { None },
++                    if shape == "absent" {
++                        "inherit"
++                    } else {
++                        "withhold"
++                    },
++                ),
++            ] {
++                let mut reader =
++                    ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(mode));
++                assert_eq!(reader.bit, Some(bound), "{text}: {}", reader.status);
++                let intake = serde_json::to_value(&reader).unwrap();
++                assert_eq!(intake["locator"]["status"], "unique_action", "{text}");
++                assert_eq!(
++                    intake["locator"]["candidates"][0]["scope_gate"]["application"],
++                    "gate_not_reached"
++                );
++                assert!(intake["consumption"].is_null());
++                if let Some(reference) = &common {
++                    assert_eq!(&intake, reference, "{text}");
++                } else {
++                    common = Some(intake.clone());
++                }
++                for (field, expected) in [("count", count), ("negator", negator)] {
++                    let address = &intake[field];
++                    if let Some(expected) = expected {
++                        let start = address["token_start"].as_u64().unwrap() as usize;
++                        let end = address["token_end"].as_u64().unwrap() as usize;
++                        assert_eq!(
++                            prompt[start..end],
++                            tokenise(expected).collect::<Vec<_>>(),
++                            "{text}"
++                        );
++                    } else {
++                        assert!(address.is_null(), "{text} {field}");
++                    }
++                }
++                assert_eq!(reader.consume(17), consumed, "{text}");
++                let gated = serde_json::to_value(&reader).unwrap();
++                let scope = &gated["locator"]["candidates"][0]["scope_gate"];
++                assert_eq!(scope["structure"], shape, "{text}");
++                assert_eq!(scope["predicate"], predicate, "{text}");
++                assert_eq!(scope["application"], applied, "{text}");
++                assert_eq!(gated["consumption"]["scope_gate"]["verified_completed"], 2);
++                assert_eq!(
++                    gated["consumption"]["scope_gate"]["eligible_bit"],
++                    serde_json::json!(consumed)
++                );
++                assert_eq!(
++                    gated["consumption"]["consumed_bit"],
++                    serde_json::json!(consumed)
++                );
++                if shape != "absent" {
++                    for field in ["scope", "command"] {
++                        let span = &scope[field];
++                        let start = span["token_start"].as_u64().unwrap() as usize;
++                        let end = span["token_end"].as_u64().unwrap() as usize;
++                        assert_eq!(span["token_ids"], serde_json::json!(&prompt[start..end]));
++                    }
++                    let command = &scope["command"];
++                    for field in ["count", "negator"] {
++                        let action = &gated[field];
++                        if !action.is_null() {
++                            assert!(
++                                action["byte_start"].as_u64() >= command["byte_start"].as_u64()
++                            );
++                            assert!(action["byte_end"].as_u64() <= command["byte_end"].as_u64());
++                        }
++                    }
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn scope_gate_controls_cannot_recover_orphan_or_conflicting_actions() {
++        for (turn, conflict) in [
++            ("After the first two lines, repeat the job sentence. After the initial pair, omit the job sentence", true),
++            ("After the first two lines, omit the home sentence", false),
++            ("Repeat the job and home sentences after the first two lines", false),
++            ("After the opening pair do not, repeat the job sentence", false),
++            ("After the opening pair, repeat the job sentence after the first two lines", false),
++            ("After the first two lines, \"repeat the job sentence\"", false),
++            ("For the entire reply, state my occupation", false),
++            ("State my occupation twice or once for the entire reply", false),
++            ("Don't know how you normally respond. What now", false),
++        ] {
++            let prompt = fenced("Repeat the job sentence. What now?", &format!("{turn}. Finish. What next?"));
++            for mode in [ScopeGateMode::Native, ScopeGateMode::Permit, ScopeGateMode::Withhold] {
++                let mut reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::ContentScope(mode));
++                let receipt = reader.locator.as_ref().unwrap();
++                assert_eq!(receipt.conflict, conflict, "{turn}");
++                assert!(receipt.selected_span.is_none(), "{turn}");
++                assert_eq!(reader.bit, None, "{turn}");
++                assert_eq!(reader.consume(17), None, "{turn}");
++            }
++        }
++    }
+ }
+--- a/crates/uor-r4-discrete/src/instruction_pending_scope.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_scope.rs
+@@ -3,10 +3,11 @@
+ use std::ops::Range;
+ 
+ #[derive(Clone, Copy)]
+-enum Scope {
++pub(super) enum Scope {
+     AfterPair,
+     NextSentence,
+     WholeReply,
++    UnclassifiedCondition,
+ }
+ 
+ #[derive(Serialize)]
+@@ -34,6 +35,11 @@
+ }
+ 
+ impl ScopeEvidence {
++    pub(super) fn extracted(&mut self, scope: Option<Scope>, suffix: Option<Span>) {
++        self.scope = scope;
++        self.suffix = suffix;
++    }
++
+     pub(super) fn command<'a>(
+         &mut self,
+         tape: &Tape<'_>,
+@@ -142,7 +148,7 @@
+             Some(Scope::AfterPair | Scope::NextSentence) => {
+                 matches!(count, Count::TotalOnce | Count::TotalTwice)
+             }
+-            None => false,
++            Some(Scope::UnclassifiedCondition) | None => false,
+         };
+         if conflict {
+             self.status = "scope_count_conflict";
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/instruction_scope_gate.rs
+@@ -0,0 +1,316 @@
++use super::{action, bounded_scope::Scope, has_white_gaps, is_negator, locator, Span, Tape, Word};
++use serde::Serialize;
++use std::ops::Range;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++pub(in crate::conjunction) enum Mode {
++    Native,
++    Permit,
++    Withhold,
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++enum Predicate {
++    OpeningCompleted,
++    WholeReplyCount,
++    NextSentence,
++    Unknown,
++    Absent,
++}
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "snake_case")]
++enum Applicability {
++    Applicable,
++    Unmet,
++    Unknown,
++    NotScoped,
++    NotEvaluated,
++}
++
++#[derive(Serialize)]
++pub(super) struct Evidence {
++    structure: &'static str,
++    scope: Option<Span>,
++    command: Option<Span>,
++    predicate: Predicate,
++    required_completed: Option<usize>,
++    native_applicability: Applicability,
++    application: &'static str,
++    #[serde(skip)]
++    family: Option<Scope>,
++}
++
++pub(super) enum Extraction<'a> {
++    Unscoped,
++    Scoped(&'a [Word], Option<(&'a Word, &'a Word)>),
++    Rejected,
++}
++
++impl Evidence {
++    pub(super) fn new() -> Self {
++        Self {
++            structure: "unavailable",
++            scope: None,
++            command: None,
++            predicate: Predicate::Absent,
++            required_completed: None,
++            native_applicability: Applicability::NotEvaluated,
++            application: "gate_not_reached",
++            family: None,
++        }
++    }
++
++    pub(super) fn suffix(&self) -> Option<Span> {
++        self.scope.clone().filter(|_| self.structure == "suffix")
++    }
++
++    pub(super) fn family(&self) -> Option<Scope> {
++        self.family
++    }
++
++    pub(super) fn extract<'a>(
++        &mut self,
++        tape: &Tape<'_>,
++        clause: &locator::Clause,
++        range: &Range<usize>,
++        evidence: &'a [Word],
++    ) -> Extraction<'a> {
++        let [first, .., last] = evidence else {
++            self.structure = "absent";
++            return Extraction::Unscoped;
++        };
++        let keys: Vec<_> = evidence.iter().map(|word| word.key.as_slice()).collect();
++        let prefix = keys
++            .first()
++            .filter(|key| {
++                matches!(
++                    **key,
++                    b"after"
++                        | b"once"
++                        | b"when"
++                        | b"upon"
++                        | b"before"
++                        | b"until"
++                        | b"for"
++                        | b"across"
++                        | b"throughout"
++                        | b"over"
++                        | b"in"
++                        | b"if"
++                        | b"unless"
++                        | b"provided"
++                )
++            })
++            .and_then(|_| {
++                evidence.windows(2).enumerate().find_map(|(i, pair)| {
++                    let gap = &tape.bytes[pair[0].range.end..pair[1].range.start];
++                    gap.contains(&b',').then_some(i + 1)
++                })
++            });
++        let prefix = prefix.and_then(|end| family(&keys[..end]).map(|group| (end, group)));
++        let after_prefix = prefix.map_or(0, |(end, _)| end);
++        let suffixes: Vec<_> = (after_prefix + 1..keys.len())
++            .filter_map(|start| family(&keys[start..]).map(|group| (start, group)))
++            .collect();
++        let (structure, qualifiers, scope_words, body, command_prefix, group) = match (
++            prefix,
++            suffixes.as_slice(),
++        ) {
++            (Some((end, group)), []) => {
++                let (scope, body) = evidence.split_at(end);
++                let last = &scope[end - 1];
++                let gap = &tape.bytes[last.range.end..body[0].range.start];
++                if !matches!(gap, [b',', white @ ..] if white.iter().all(u8::is_ascii_whitespace)) {
++                    self.structure = "ambiguous";
++                    return Extraction::Rejected;
++                }
++                (
++                    "prefix",
++                    &keys[..end],
++                    scope,
++                    body,
++                    Some((first, last)),
++                    group,
++                )
++            }
++            (None, [(start, group)]) => {
++                let boundary = match &keys[..*start] {
++                    [.., b"as", b"a", b"separate", b"sentence" | b"line"] => *start - 4,
++                    _ => *start,
++                };
++                let (body, scope) = evidence.split_at(boundary);
++                if body.is_empty() || !has_white_gaps(tape, evidence) {
++                    self.structure = "ambiguous";
++                    return Extraction::Rejected;
++                }
++                ("suffix", &keys[*start..], scope, body, None, *group)
++            }
++            (None, []) => {
++                self.structure = "absent";
++                return Extraction::Unscoped;
++            }
++            _ => {
++                self.structure = "ambiguous";
++                self.predicate = Predicate::Unknown;
++                return Extraction::Rejected;
++            }
++        };
++
++        if first.range.start != range.start
++            || last.range.end != range.end
++            || !has_white_gaps(tape, scope_words)
++            || !has_white_gaps(tape, body)
++            || scope_words
++                .iter()
++                .any(|word| is_negator(word) || action(word).is_some())
++            || scope_words.last().is_some_and(|word| word.key == b"do")
++        {
++            self.structure = "ambiguous";
++            self.predicate = Predicate::Unknown;
++            return Extraction::Rejected;
++        }
++        let body = if body[0].key == b"please" {
++            &body[1..]
++        } else {
++            body
++        };
++        self.scope = cover(scope_words).and_then(|range| tape.span(range, clause));
++        self.command = cover(body).and_then(|range| tape.span(range, clause));
++        if self.scope.is_none() || self.command.is_none() {
++            return Extraction::Rejected;
++        }
++
++        self.structure = structure;
++        self.family = Some(group);
++        (self.predicate, self.required_completed) = predicate(group, qualifiers);
++        Extraction::Scoped(body, command_prefix)
++    }
++
++    pub(super) fn at_gate(
++        &mut self,
++        mode: Mode,
++        completed: usize,
++        admitted: Option<bool>,
++    ) -> Option<bool> {
++        self.native_applicability = match self.predicate {
++            Predicate::OpeningCompleted => {
++                if self
++                    .required_completed
++                    .is_some_and(|required| required <= completed)
++                {
++                    Applicability::Applicable
++                } else {
++                    Applicability::Unmet
++                }
++            }
++            // The verified physical opening contains exactly one job sentence. The bound
++            // once/twice polarity compares its whole-reply total against that sentence.
++            Predicate::WholeReplyCount | Predicate::NextSentence => Applicability::Applicable,
++            Predicate::Absent if self.structure == "absent" => Applicability::NotScoped,
++            Predicate::Absent | Predicate::Unknown => Applicability::Unknown,
++        };
++        if admitted.is_none() {
++            self.application = "not_selected";
++            return None;
++        }
++        self.application = match (self.family, mode, self.native_applicability) {
++            (None, _, _) => "inherit",
++            (Some(_), Mode::Permit, _) | (Some(_), Mode::Native, Applicability::Applicable) => {
++                "permit"
++            }
++            (Some(_), Mode::Withhold, _) | (Some(_), Mode::Native, Applicability::Unmet) => {
++                "withhold"
++            }
++            (Some(_), Mode::Native, _) => "abstain",
++        };
++        match self.application {
++            "inherit" | "permit" => admitted,
++            _ => None,
++        }
++    }
++}
++
++fn cover(words: &[Word]) -> Option<Range<usize>> {
++    Some(words.first()?.range.start..words.last()?.range.end)
++}
++
++fn family(keys: &[&[u8]]) -> Option<Scope> {
++    match keys {
++        [b"if" | b"unless" | b"provided", _, _, ..] => Some(Scope::UnclassifiedCondition),
++        [b"after" | b"when" | b"upon" | b"before" | b"until", _, _, ..] => Some(Scope::AfterPair),
++        [b"once", b"the" | b"both" | b"those" | b"these" | b"your" | b"you" | b"two" | b"three", _, ..] => {
++            Some(Scope::AfterPair)
++        }
++        [b"for" | b"across" | b"throughout" | b"over", tail @ ..]
++            if tail
++                .iter()
++                .any(|key| matches!(*key, b"reply" | b"response" | b"answer"))
++                && tail.iter().any(|key| {
++                    matches!(*key, b"whole" | b"entire" | b"full" | b"complete")
++                        || matches!(keys[0], b"across" | b"throughout")
++                }) =>
++        {
++            Some(Scope::WholeReply)
++        }
++        [b"in", b"the", b"next" | b"following", b"sentence" | b"line" | b"statement"] => {
++            Some(Scope::NextSentence)
++        }
++        _ => None,
++    }
++}
++
++fn predicate(group: Scope, keys: &[&[u8]]) -> (Predicate, Option<usize>) {
++    match (group, keys) {
++        (Scope::AfterPair, [marker @ (b"after" | b"once" | b"when"), subject @ ..]) => {
++            match completed_opening(marker, subject) {
++                Some(count) => (Predicate::OpeningCompleted, Some(count)),
++                None => (Predicate::Unknown, None),
++            }
++        }
++        (
++            Scope::WholeReply,
++            [b"across" | b"throughout" | b"for" | b"over", b"the", b"whole" | b"entire" | b"full" | b"complete", b"reply" | b"response" | b"answer"]
++            | [b"across" | b"throughout", b"the", b"reply" | b"response" | b"answer"],
++        ) => (Predicate::WholeReplyCount, None),
++        (Scope::NextSentence, _) => (Predicate::NextSentence, None),
++        _ => (Predicate::Unknown, None),
++    }
++}
++
++fn completed_opening(marker: &[u8], subject: &[&[u8]]) -> Option<usize> {
++    let (count, remainder) = match subject {
++        [b"the", b"pair", tail @ ..]
++        | [b"the", b"opening" | b"initial" | b"first", b"pair", tail @ ..] => (2, tail),
++        [b"both", b"sentences" | b"lines" | b"statements", tail @ ..] => (2, tail),
++        [b"the", b"first" | b"opening" | b"initial", number @ (b"two" | b"three" | b"2" | b"3"), tail @ ..]
++        | [b"the", number @ (b"two" | b"three" | b"2" | b"3"), b"opening" | b"initial", b"sentences" | b"lines" | b"statements", tail @ ..] =>
++        {
++            let tail = match tail {
++                [b"sentences" | b"lines" | b"statements", rest @ ..] => rest,
++                _ => tail,
++            };
++            (
++                if matches!(*number, b"two" | b"2") {
++                    2
++                } else {
++                    3
++                },
++                tail,
++            )
++        }
++        _ => return None,
++    };
++    match (marker, remainder) {
++        (b"after", [])
++        | (_, [b"appear" | b"finish"])
++        | (_, [b"are", b"written" | b"copied" | b"complete" | b"finished" | b"done"])
++        | (_, [b"have", b"appeared" | b"finished"])
++        | (_, [b"have", b"been", b"written" | b"copied" | b"completed" | b"finished"]) => {
++            Some(count)
++        }
++        _ => None,
++    }
++}
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -1,6 +1,6 @@
+ use super::first_role::{FirstRoleMode, SlotMode};
+ use super::home_entry::HOME_OPENER;
+-use super::instruction_carry::pending_reader::ReaderMode;
++use super::instruction_carry::pending_reader::{ReaderMode, ScopeGateMode};
+ use super::job_relation::{read_from, JobRelation, Read, RelationEvent, RelationMode};
+ use super::pending_action::{Mode as PendingMode, PendingAction};
+ use super::persistent_cursor_diagnostic::{
+@@ -40,6 +40,9 @@
+     PendingScopeJob,
+     PendingScopeJobAt([usize; 2]),
+     PendingContent,
++    PendingScopeGate,
++    PendingScopePermit,
++    PendingScopeWithhold,
+ }
+ 
+ impl RoleHandoffMode {
+@@ -53,7 +56,10 @@
+             | Self::PendingJobRef
+             | Self::PendingScopeJob
+             | Self::PendingScopeJobAt(_)
+-            | Self::PendingContent => SlotMode::SlotBind,
++            | Self::PendingContent
++            | Self::PendingScopeGate
++            | Self::PendingScopePermit
++            | Self::PendingScopeWithhold => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -77,6 +83,9 @@
+             Self::PendingScopeJob => Some(ReaderMode::ScopeAndJobReference),
+             Self::PendingScopeJobAt(span) => Some(ReaderMode::ScopeAndJobReferenceAt(span)),
+             Self::PendingContent => Some(ReaderMode::Content),
++            Self::PendingScopeGate => Some(ReaderMode::ContentScope(ScopeGateMode::Native)),
++            Self::PendingScopePermit => Some(ReaderMode::ContentScope(ScopeGateMode::Permit)),
++            Self::PendingScopeWithhold => Some(ReaderMode::ContentScope(ScopeGateMode::Withhold)),
+             _ => None,
+         }
+     }
+@@ -102,7 +111,10 @@
+             | Self::PendingJobRef
+             | Self::PendingScopeJob
+             | Self::PendingScopeJobAt(_)
+-            | Self::PendingContent => FirstRoleMode::Eligible,
++            | Self::PendingContent
++            | Self::PendingScopeGate
++            | Self::PendingScopePermit
++            | Self::PendingScopeWithhold => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -358,7 +358,7 @@
+     let args: Vec<_> = env::args().collect();
+     if !(5..=6).contains(&args.len()) {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|pending-content|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|pending-content|pending-scope-gate|pending-scope-permit|pending-scope-withhold|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
+                 .into(),
+         );
+     }
+@@ -400,6 +400,13 @@
+         "pending-job-ref" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingJobRef),
+         "pending-scope-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob),
+         "pending-content" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingContent),
++        "pending-scope-gate" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeGate),
++        "pending-scope-permit" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopePermit)
++        }
++        "pending-scope-withhold" => {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeWithhold)
++        }
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

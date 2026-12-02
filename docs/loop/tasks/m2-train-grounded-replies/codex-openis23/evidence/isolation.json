@@ -1,0 +1,86 @@
+{
+  "overall": {
+    "rows": 128,
+    "reached": 32,
+    "reader_prompt_same": 128,
+    "common_prefix": 128,
+    "untouched_non_target": 96,
+    "comparable_native_copy": 32,
+    "verified_original_successor": 32,
+    "matched_control_native_steps": 128,
+    "matched_control_retry_decision": 128,
+    "native_retries": 32,
+    "verified_retries": 32,
+    "rival_retries": 32
+  },
+  "by_question": [
+    {
+      "q": 0,
+      "counts": {
+        "rows": 32,
+        "reached": 0,
+        "reader_prompt_same": 32,
+        "common_prefix": 32,
+        "untouched_non_target": 32,
+        "comparable_native_copy": 0,
+        "verified_original_successor": 0,
+        "matched_control_native_steps": 32,
+        "matched_control_retry_decision": 32,
+        "native_retries": 0,
+        "verified_retries": 0,
+        "rival_retries": 0
+      }
+    },
+    {
+      "q": 1,
+      "counts": {
+        "rows": 32,
+        "reached": 32,
+        "reader_prompt_same": 32,
+        "common_prefix": 32,
+        "untouched_non_target": 0,
+        "comparable_native_copy": 32,
+        "verified_original_successor": 32,
+        "matched_control_native_steps": 32,
+        "matched_control_retry_decision": 32,
+        "native_retries": 32,
+        "verified_retries": 32,
+        "rival_retries": 32
+      }
+    },
+    {
+      "q": 2,
+      "counts": {
+        "rows": 32,
+        "reached": 0,
+        "reader_prompt_same": 32,
+        "common_prefix": 32,
+        "untouched_non_target": 32,
+        "comparable_native_copy": 0,
+        "verified_original_successor": 0,
+        "matched_control_native_steps": 32,
+        "matched_control_retry_decision": 32,
+        "native_retries": 0,
+        "verified_retries": 0,
+        "rival_retries": 0
+      }
+    },
+    {
+      "q": 3,
+      "counts": {
+        "rows": 32,
+        "reached": 0,
+        "reader_prompt_same": 32,
+        "common_prefix": 32,
+        "untouched_non_target": 32,
+        "comparable_native_copy": 0,
+        "verified_original_successor": 0,
+        "matched_control_native_steps": 32,
+        "matched_control_retry_decision": 32,
+        "native_retries": 0,
+        "verified_retries": 0,
+        "rival_retries": 0
+      }
+    }
+  ]
+}

@@ -1,0 +1,16 @@
+cohort	arm	issued	first_exact	returned_exact	exact_with_cursors	exact_action_pairs	issued_action_pairs	exact_role_pairs	issued_role_pairs	correct_openers	reached_third	correct_action_at_third	fourth_cursor_released	fourth_exact_source_eos	any_equal_id_rival	EOS	cap	retries	first_steps	returned_steps	executed_second_steps	cold_plain_sum_seconds	cold_plain_max_RSS_KiB
+held	stock	256	0	0	0	0	128	0	0	0	0	0	0	0	0	0	256	256	4976	12288	17264	220.14	916992
+held	token	256	0	0	0	0	128	0	0	192	0	0	8	0	256	251	5	0	9473	9473	9473	232.29	917192
+held	joint	256	64	64	64	0	128	0	0	192	192	64	32	32	64	256	0	0	9474	9474	9474	233.85	917192
+role-order	stock	128	0	0	0	0	64	0	64	0	0	0	0	0	64	0	128	128	2488	6144	8632	107.58	916948
+role-order	token	128	0	0	0	0	64	0	64	96	0	0	12	0	128	120	8	0	5080	5080	5080	115.77	917004
+role-order	joint	128	48	48	48	0	64	16	64	96	96	48	48	48	32	128	0	0	5088	5088	5088	115.7	917192
+regress	stock	16	16	16	0	0	0	0	0	0	0	0	0	0	0	16	0	12	159	159	286	13.64	916780
+regress	token	16	4	4	0	0	0	0	0	0	0	0	0	0	0	16	0	0	467	467	467	15.59	916968
+regress	joint	16	0	0	0	0	0	0	0	0	0	0	0	0	0	8	0	0	320	320	320	15.5	916848
+stops	stock	16	0	0	0	0	0	0	0	0	0	0	0	0	0	0	16	16	318	768	1086	13.79	916776
+stops	token	16	0	0	0	0	0	0	0	12	0	0	0	0	16	11	5	0	695	695	695	14.9	916944
+stops	joint	16	0	0	0	0	0	0	0	12	0	0	0	0	4	16	0	0	712	712	712	17.41	917188
+prior	stock	128	0	0	0	0	64	0	0	0	0	0	0	0	0	0	128	128	2496	6144	8640	107.49	916940
+prior	token	128	0	0	0	0	64	0	0	48	0	0	4	0	128	128	0	0	4160	4160	4160	121.59	917188
+prior	joint	128	16	16	16	0	64	0	0	48	48	16	20	16	80	128	0	0	4148	4148	4148	120.16	917200

@@ -1,0 +1,482 @@
+[
+  {
+    "arm": "baseline",
+    "shape": [
+      {
+        "values": [
+          false,
+          false
+        ],
+        "n": 1024
+      }
+    ],
+    "expected_shape": [
+      false,
+      false
+    ],
+    "receipts": [
+      {
+        "values": [
+          "early",
+          "alternate",
+          "alternate",
+          "action_unrecognized",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "alternate",
+          "familiar",
+          "action_unrecognized",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "alternate",
+          "action_unrecognized",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "familiar",
+          "action_unrecognized",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "alternate",
+          "unsupported_scope",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "familiar",
+          "unsupported_scope",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "alternate",
+          "job_referent_unbound",
+          null,
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "familiar",
+          "job_action_bound",
+          null,
+          null,
+          true
+        ],
+        "n": 128
+      }
+    ]
+  },
+  {
+    "arm": "scope",
+    "shape": [
+      {
+        "values": [
+          true,
+          false
+        ],
+        "n": 1024
+      }
+    ],
+    "expected_shape": [
+      true,
+      false
+    ],
+    "receipts": [
+      {
+        "values": [
+          "early",
+          "alternate",
+          "alternate",
+          "action_unrecognized",
+          "legacy_command",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "alternate",
+          "familiar",
+          "action_unrecognized",
+          "legacy_command",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "alternate",
+          "action_unrecognized",
+          "legacy_command",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "familiar",
+          "action_unrecognized",
+          "legacy_command",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "alternate",
+          "unsupported_scope",
+          "command_unavailable",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "familiar",
+          "unsupported_scope",
+          "command_unavailable",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "alternate",
+          "job_referent_unbound",
+          "legacy_command",
+          null,
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "familiar",
+          "job_action_bound",
+          "legacy_command",
+          null,
+          true
+        ],
+        "n": 128
+      }
+    ]
+  },
+  {
+    "arm": "job",
+    "shape": [
+      {
+        "values": [
+          false,
+          true
+        ],
+        "n": 1024
+      }
+    ],
+    "expected_shape": [
+      false,
+      true
+    ],
+    "receipts": [
+      {
+        "values": [
+          "early",
+          "alternate",
+          "alternate",
+          "action_unrecognized",
+          null,
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "alternate",
+          "familiar",
+          "action_unrecognized",
+          null,
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "alternate",
+          "action_unrecognized",
+          null,
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "familiar",
+          "action_unrecognized",
+          null,
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "alternate",
+          "unsupported_scope",
+          null,
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "familiar",
+          "unsupported_scope",
+          null,
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "alternate",
+          "job_action_bound",
+          null,
+          "extended_job_role",
+          true
+        ],
+        "n": 32
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "alternate",
+          "job_referent_unbound",
+          null,
+          "job_role_unbound",
+          false
+        ],
+        "n": 96
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "familiar",
+          "job_action_bound",
+          null,
+          "legacy_job_role",
+          true
+        ],
+        "n": 128
+      }
+    ]
+  },
+  {
+    "arm": "both",
+    "shape": [
+      {
+        "values": [
+          true,
+          true
+        ],
+        "n": 1024
+      }
+    ],
+    "expected_shape": [
+      true,
+      true
+    ],
+    "receipts": [
+      {
+        "values": [
+          "early",
+          "alternate",
+          "alternate",
+          "action_unrecognized",
+          "legacy_command",
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "alternate",
+          "familiar",
+          "action_unrecognized",
+          "legacy_command",
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "alternate",
+          "action_unrecognized",
+          "legacy_command",
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "early",
+          "plain",
+          "familiar",
+          "action_unrecognized",
+          "legacy_command",
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "alternate",
+          "unsupported_scope",
+          "command_unavailable",
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "alternate",
+          "familiar",
+          "unsupported_scope",
+          "command_unavailable",
+          "command_unavailable",
+          false
+        ],
+        "n": 128
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "alternate",
+          "job_action_bound",
+          "legacy_command",
+          "extended_job_role",
+          true
+        ],
+        "n": 32
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "alternate",
+          "job_referent_unbound",
+          "legacy_command",
+          "job_role_unbound",
+          false
+        ],
+        "n": 96
+      },
+      {
+        "values": [
+          "late",
+          "plain",
+          "familiar",
+          "job_action_bound",
+          "legacy_command",
+          "legacy_job_role",
+          true
+        ],
+        "n": 128
+      }
+    ]
+  }
+]

@@ -1,0 +1,43 @@
+{
+  "kind": "complement",
+  "conversations": 128,
+  "field_selections": 384,
+  "sealed_fit_cuda_words": 14848,
+  "linked_fit_cuda_words": 3712,
+  "lanes": [
+    {
+      "arm": "learned",
+      "cohort": "natural",
+      "conversations": 128,
+      "carrier_status": {
+        "defer": 16,
+        "take": 32,
+        "unresolved_fields": 80
+      },
+      "terminal": {
+        "eos": 128
+      },
+      "stock_reader_returns": 96,
+      "stock_reader_retries": 96,
+      "source_bound_writer_steps": 1200,
+      "native_writer_steps": 0,
+      "with_verified_first_copy": 32,
+      "with_original_third_release": 32,
+      "field_status": [
+        {
+          "chosen": 72,
+          "tied": 56
+        },
+        {
+          "chosen": 48,
+          "no_witness": 56,
+          "tied": 24
+        },
+        {
+          "chosen": 72,
+          "no_witness": 56
+        }
+      ]
+    }
+  ]
+}

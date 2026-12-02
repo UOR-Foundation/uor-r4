@@ -1,0 +1,21 @@
+{
+  "rows": 1216,
+  "authentic_closed_first_turns": 1216,
+  "strict_rows": 1216,
+  "conditions": [
+    {
+      "condition": "conflict",
+      "rows": 128,
+      "stock_eos": 52,
+      "stock_cap": 76,
+      "stock_exact": null
+    },
+    {
+      "condition": "determinate",
+      "rows": 1088,
+      "stock_eos": 812,
+      "stock_cap": 276,
+      "stock_exact": 0
+    }
+  ]
+}

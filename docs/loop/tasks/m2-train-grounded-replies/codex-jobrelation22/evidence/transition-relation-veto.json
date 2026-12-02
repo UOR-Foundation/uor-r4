@@ -1,0 +1,748 @@
+{
+  "by_phase": [
+    {
+      "discarded": false,
+      "rows": 112,
+      "tail_checks": [
+        {
+          "value": true,
+          "n": 112
+        }
+      ],
+      "whole_physical_job": [
+        {
+          "value": false,
+          "n": 112
+        }
+      ],
+      "at_sourced_value_release": {
+        "rows": 112,
+        "next_rows": [
+          {
+            "value": [
+              1,
+              1223,
+              [
+                1,
+                0,
+                0,
+                0,
+                1
+              ],
+              "native_eos"
+            ],
+            "n": 56
+          },
+          {
+            "value": [
+              617,
+              1553,
+              [
+                1,
+                0,
+                0,
+                0,
+                617
+              ],
+              "released"
+            ],
+            "n": 56
+          }
+        ],
+        "first_error_relative_to_next": [
+          {
+            "value": [
+              0,
+              2997,
+              1,
+              "eos"
+            ],
+            "n": 56
+          },
+          {
+            "value": [
+              0,
+              2997,
+              617,
+              "exhausted"
+            ],
+            "n": 56
+          }
+        ]
+      },
+      "at_physical_job_release": {
+        "rows": 0,
+        "next_rows": [],
+        "first_error_relative_to_next": []
+      },
+      "error_locations": [
+        {
+          "value": [
+            [
+              16,
+              2997,
+              1
+            ],
+            1223,
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "n": 36
+        },
+        {
+          "value": [
+            [
+              16,
+              2997,
+              617
+            ],
+            1553,
+            [
+              1,
+              0,
+              0,
+              0,
+              617
+            ]
+          ],
+          "n": 36
+        },
+        {
+          "value": [
+            [
+              17,
+              2997,
+              1
+            ],
+            1223,
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            [
+              17,
+              2997,
+              617
+            ],
+            1553,
+            [
+              1,
+              0,
+              0,
+              0,
+              617
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            [
+              19,
+              2997,
+              1
+            ],
+            1223,
+            [
+              1,
+              0,
+              0,
+              0,
+              1
+            ]
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            [
+              19,
+              2997,
+              617
+            ],
+            1553,
+            [
+              1,
+              0,
+              0,
+              0,
+              617
+            ]
+          ],
+          "n": 16
+        }
+      ]
+    }
+  ],
+  "examples": [
+    {
+      "id": "1053c8fc259ab8e1ec5abfc38652423c2b3458b6a86655e3f6c0181dee89e21a",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "second_line_reserved",
+      "attempt": 0,
+      "discarded": false,
+      "home_start": 71,
+      "home_period": 75,
+      "job_start": 11,
+      "job_period": 15,
+      "release": 8,
+      "native_question_tail": 129,
+      "tail_token": 960,
+      "question_mark": 33,
+      "observed_relation": [
+        {
+          "index": 8,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 75,
+          "lookup_cursor": 75
+        },
+        {
+          "index": 9,
+          "emitted": 1541,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1541
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 10,
+          "emitted": 435,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 11,
+          "emitted": 3585,
+          "source": 11,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "role_job_copy",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        }
+      ],
+      "expected_job": [
+        2997,
+        1541,
+        435,
+        3585,
+        322,
+        345,
+        838,
+        16
+      ],
+      "physical_value": true,
+      "physical_job": false,
+      "after": 16,
+      "after_steps": [
+        {
+          "index": 16,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 15,
+          "lookup_cursor": 15
+        }
+      ],
+      "wrong": [
+        16,
+        2997,
+        1
+      ],
+      "failed_step": {
+        "source": null,
+        "form": 1223,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "action": "native_eos"
+      },
+      "terminal": "eos",
+      "exhaustion": null,
+      "unresolved": false,
+      "misses": [],
+      "tail_belongs_to_question": true,
+      "first_error_after_job": 0
+    },
+    {
+      "id": "0a34bef115314365724e0be5679268392917a0f0d1b639837b449f8f017d7ee4",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "describe_and_reserve",
+      "attempt": 0,
+      "discarded": false,
+      "home_start": 81,
+      "home_period": 85,
+      "job_start": 11,
+      "job_period": 15,
+      "release": 8,
+      "native_question_tail": 139,
+      "tail_token": 2911,
+      "question_mark": 33,
+      "observed_relation": [
+        {
+          "index": 8,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 85,
+          "lookup_cursor": 85
+        },
+        {
+          "index": 9,
+          "emitted": 1541,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1541
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 10,
+          "emitted": 435,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 11,
+          "emitted": 3566,
+          "source": 11,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "role_job_copy",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        }
+      ],
+      "expected_job": [
+        2997,
+        1541,
+        435,
+        3566,
+        421,
+        86,
+        1235,
+        16
+      ],
+      "physical_value": true,
+      "physical_job": false,
+      "after": 16,
+      "after_steps": [
+        {
+          "index": 16,
+          "emitted": 1,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1
+          ],
+          "action": "native_eos",
+          "incoming_cursor": 15,
+          "lookup_cursor": 15
+        }
+      ],
+      "wrong": [
+        16,
+        2997,
+        1
+      ],
+      "failed_step": {
+        "source": null,
+        "form": 1223,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "action": "native_eos"
+      },
+      "terminal": "eos",
+      "exhaustion": null,
+      "unresolved": false,
+      "misses": [],
+      "tail_belongs_to_question": true,
+      "first_error_after_job": 0
+    },
+    {
+      "id": "06149e070b4d4ff611219bb18e5bfd1016d1d793dcf4a3c1305b43743d72f26f",
+      "order": "home_first",
+      "ending": "now",
+      "wording": "set_out_two_statements",
+      "attempt": 0,
+      "discarded": false,
+      "home_start": 78,
+      "home_period": 82,
+      "job_start": 11,
+      "job_period": 15,
+      "release": 8,
+      "native_question_tail": 139,
+      "tail_token": 960,
+      "question_mark": 33,
+      "observed_relation": [
+        {
+          "index": 8,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 82,
+          "lookup_cursor": 82
+        },
+        {
+          "index": 9,
+          "emitted": 1541,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1541
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 10,
+          "emitted": 435,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 11,
+          "emitted": 3566,
+          "source": 11,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "role_job_copy",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        }
+      ],
+      "expected_job": [
+        2997,
+        1541,
+        435,
+        3566,
+        421,
+        86,
+        3684,
+        16
+      ],
+      "physical_value": true,
+      "physical_job": false,
+      "after": 16,
+      "after_steps": [
+        {
+          "index": 16,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 15,
+          "lookup_cursor": 15
+        }
+      ],
+      "wrong": [
+        16,
+        2997,
+        617
+      ],
+      "failed_step": {
+        "source": null,
+        "form": 1553,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "action": "released"
+      },
+      "terminal": "exhausted",
+      "exhaustion": {
+        "incoming_cursor": null,
+        "index": 17,
+        "lookup_cursor": null,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "unresolved": false,
+      "misses": [],
+      "tail_belongs_to_question": true,
+      "first_error_after_job": 0
+    },
+    {
+      "id": "1c86dd053a8c1ec7debb9a864a72137b8d343ccc65529ed4484147d08bc921a2",
+      "order": "home_first",
+      "ending": "present",
+      "wording": "describe_and_reserve",
+      "attempt": 0,
+      "discarded": false,
+      "home_start": 81,
+      "home_period": 85,
+      "job_start": 11,
+      "job_period": 15,
+      "release": 8,
+      "native_question_tail": 142,
+      "tail_token": 2911,
+      "question_mark": 33,
+      "observed_relation": [
+        {
+          "index": 8,
+          "emitted": 2997,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            2997
+          ],
+          "action": "released",
+          "incoming_cursor": 85,
+          "lookup_cursor": 85
+        },
+        {
+          "index": 9,
+          "emitted": 1541,
+          "source": null,
+          "form": 1223,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            1541
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 10,
+          "emitted": 435,
+          "source": null,
+          "form": null,
+          "entry": [
+            0,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "released",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        },
+        {
+          "index": 11,
+          "emitted": 3566,
+          "source": 11,
+          "form": null,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "action": "role_job_copy",
+          "incoming_cursor": null,
+          "lookup_cursor": null
+        }
+      ],
+      "expected_job": [
+        2997,
+        1541,
+        435,
+        3566,
+        421,
+        86,
+        1235,
+        16
+      ],
+      "physical_value": true,
+      "physical_job": false,
+      "after": 16,
+      "after_steps": [
+        {
+          "index": 16,
+          "emitted": 617,
+          "source": null,
+          "form": 1553,
+          "entry": [
+            1,
+            0,
+            0,
+            0,
+            617
+          ],
+          "action": "released",
+          "incoming_cursor": 15,
+          "lookup_cursor": 15
+        }
+      ],
+      "wrong": [
+        16,
+        2997,
+        617
+      ],
+      "failed_step": {
+        "source": null,
+        "form": 1553,
+        "entry": [
+          1,
+          0,
+          0,
+          0,
+          617
+        ],
+        "action": "released"
+      },
+      "terminal": "exhausted",
+      "exhaustion": {
+        "incoming_cursor": null,
+        "index": 17,
+        "lookup_cursor": null,
+        "release_consumed": false,
+        "release_pending": false
+      },
+      "unresolved": false,
+      "misses": [],
+      "tail_belongs_to_question": true,
+      "first_error_after_job": 0
+    }
+  ]
+}

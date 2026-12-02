@@ -1,0 +1,231 @@
+{
+  "issued": 64,
+  "pairs": 32,
+  "stock": {
+    "exact": 0,
+    "reached": 64,
+    "earlier_assistant_eos": 64,
+    "pairs_both_complete_distinct": 0,
+    "stops": [
+      {
+        "stop": "eos",
+        "n": 39
+      },
+      {
+        "stop": "max_tokens",
+        "n": 25
+      }
+    ],
+    "first_errors": [
+      {
+        "offset": 0,
+        "expected": 617,
+        "actual": 2997,
+        "n": 32
+      },
+      {
+        "offset": 3,
+        "expected": 683,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 683,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 3,
+        "expected": 745,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 745,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 3,
+        "expected": 1074,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 1074,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 3,
+        "expected": 3585,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 3585,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 4,
+        "expected": 278,
+        "actual": 1074,
+        "n": 1
+      },
+      {
+        "offset": 4,
+        "expected": 322,
+        "actual": 3585,
+        "n": 2
+      },
+      {
+        "offset": 4,
+        "expected": 871,
+        "actual": 745,
+        "n": 2
+      },
+      {
+        "offset": 4,
+        "expected": 3123,
+        "actual": 683,
+        "n": 2
+      },
+      {
+        "offset": 5,
+        "expected": 1047,
+        "actual": 1074,
+        "n": 1
+      }
+    ],
+    "steps": 1765
+  },
+  "candidate": {
+    "exact": 0,
+    "reached": 64,
+    "earlier_assistant_eos": 64,
+    "pairs_both_complete_distinct": 0,
+    "stops": [
+      {
+        "stop": "eos",
+        "n": 39
+      },
+      {
+        "stop": "max_tokens",
+        "n": 25
+      }
+    ],
+    "first_errors": [
+      {
+        "offset": 0,
+        "expected": 617,
+        "actual": 2997,
+        "n": 32
+      },
+      {
+        "offset": 3,
+        "expected": 683,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 683,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 3,
+        "expected": 745,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 745,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 3,
+        "expected": 1074,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 1074,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 3,
+        "expected": 3585,
+        "actual": 435,
+        "n": 2
+      },
+      {
+        "offset": 3,
+        "expected": 3585,
+        "actual": 1390,
+        "n": 4
+      },
+      {
+        "offset": 4,
+        "expected": 278,
+        "actual": 1074,
+        "n": 1
+      },
+      {
+        "offset": 4,
+        "expected": 322,
+        "actual": 3585,
+        "n": 2
+      },
+      {
+        "offset": 4,
+        "expected": 871,
+        "actual": 745,
+        "n": 2
+      },
+      {
+        "offset": 4,
+        "expected": 3123,
+        "actual": 683,
+        "n": 2
+      },
+      {
+        "offset": 5,
+        "expected": 1047,
+        "actual": 1074,
+        "n": 1
+      }
+    ],
+    "steps": 1765
+  },
+  "same_first_assistant": 64,
+  "movement": [
+    {
+      "movement": "same",
+      "n": 64
+    }
+  ],
+  "by_role": [
+    {
+      "role": "home",
+      "issued": 32,
+      "stock": 0,
+      "candidate": 0
+    },
+    {
+      "role": "job",
+      "issued": 32,
+      "stock": 0,
+      "candidate": 0
+    }
+  ]
+}

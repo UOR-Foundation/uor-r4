@@ -1,0 +1,846 @@
+diff --git a/crates/uor-r4-discrete/src/instruction_pending_reader.rs b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+index 6ef2ac9..cf8357f 100644
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -2,6 +2,28 @@ use super::negator_action::{is_negator, white_gap, words, Span, Tape, Word};
+ use super::{current_content, locator};
+ use serde::Serialize;
+ 
++#[path = "instruction_pending_scope.rs"]
++mod bounded_scope;
++use bounded_scope::ScopeEvidence;
++
++#[derive(Clone, Copy)]
++pub(in crate::conjunction) enum ReaderMode {
++    Legacy,
++    Scope,
++    JobReference,
++    ScopeAndJobReference,
++}
++
++impl ReaderMode {
++    fn has_scope(self) -> bool {
++        matches!(self, Self::Scope | Self::ScopeAndJobReference)
++    }
++
++    fn has_job_reference(self) -> bool {
++        matches!(self, Self::JobReference | Self::ScopeAndJobReference)
++    }
++}
++
+ #[derive(Serialize)]
+ pub(in crate::conjunction) struct ReaderInference {
+     pub(in crate::conjunction) bit: Option<bool>,
+@@ -13,6 +35,16 @@ pub(in crate::conjunction) struct ReaderInference {
+     count: Option<Span>,
+     scope: Option<Span>,
+     consumption: Option<Consumption>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    scope_evidence: Option<ScopeEvidence>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    job_reference_evidence: Option<JobReferenceEvidence>,
++}
++
++#[derive(Serialize)]
++struct JobReferenceEvidence {
++    status: &'static str,
++    role: Option<Span>,
+ }
+ 
+ #[derive(Serialize)]
+@@ -40,7 +72,12 @@ enum Count {
+ }
+ 
+ impl ReaderInference {
+-    pub(in crate::conjunction) fn read(prompt: &[u32], bos: u32, eos: u32) -> Self {
++    pub(in crate::conjunction) fn read(
++        prompt: &[u32],
++        bos: u32,
++        eos: u32,
++        mode: ReaderMode,
++    ) -> Self {
+         let content = current_content(prompt, bos, eos);
+         let mut reader = Self {
+             bit: None,
+@@ -52,6 +89,11 @@ impl ReaderInference {
+             count: None,
+             scope: None,
+             consumption: None,
++            scope_evidence: mode.has_scope().then(ScopeEvidence::default),
++            job_reference_evidence: mode.has_job_reference().then_some(JobReferenceEvidence {
++                status: "command_unavailable",
++                role: None,
++            }),
+         };
+         let Some(tape) = content.and_then(|(start, ids)| Tape::read(start, ids)) else {
+             return reader;
+@@ -81,10 +123,17 @@ impl ReaderInference {
+     }
+ 
+     fn bind(&mut self, tape: &Tape<'_>, range: std::ops::Range<usize>, evidence: &[Word]) {
+-        let Some((words, prefix)) = command(tape, range, evidence) else {
++        let scoped = self
++            .scope_evidence
++            .as_mut()
++            .and_then(|receipt| receipt.command(tape, &self.clause, range.clone(), evidence));
++        let Some((words, prefix)) = scoped.or_else(|| command(tape, range, evidence)) else {
+             self.status = "unsupported_scope";
+             return;
+         };
++        if let Some(receipt) = &mut self.scope_evidence {
++            receipt.note_command(&self.clause, tape, words, prefix);
++        }
+         let (negator, words) = match words {
+             [negator, rest @ ..] if is_negator(negator) => (Some(negator), rest),
+             [auxiliary, negator, rest @ ..] if auxiliary.key == b"do" && negator.key == b"not" => {
+@@ -113,13 +162,35 @@ impl ReaderInference {
+             return;
+         }
+ 
+-        let Some((referent, extra, count_words)) = object(rest) else {
++        let bind_job_reference = self.job_reference_evidence.is_some();
++        let Some(binding) = object(rest, bind_job_reference, action) else {
++            if let Some(receipt) = &mut self.job_reference_evidence {
++                receipt.status = "job_role_unbound";
++            }
+             self.status = "job_referent_unbound";
+             return;
+         };
+-        self.object = tape.span(rest[0].range.start..referent, &self.clause);
++        self.object = tape.span(rest[0].range.start..binding.end, &self.clause);
++        if let Some(receipt) = &mut self.job_reference_evidence {
++            receipt.role = tape.span(binding.role, &self.clause);
++            if receipt.role.is_none() {
++                receipt.status = "job_role_evidence_unavailable";
++                self.status = "source_evidence_unavailable";
++                return;
++            }
++            receipt.status = if binding.extended {
++                "extended_job_role"
++            } else {
++                "legacy_job_role"
++            };
++        }
+ 
+-        let count = count(count_words, extra);
++        let count_words = if let Some(receipt) = &mut self.scope_evidence {
++            receipt.count_words(tape, &self.clause, binding.tail)
++        } else {
++            binding.tail
++        };
++        let count = count(count_words, binding.additional);
+         if let [first, .., last] = count_words {
+             self.count = tape.span(first.range.start..last.range.end, &self.clause);
+         } else if let [only] = count_words {
+@@ -130,10 +201,22 @@ impl ReaderInference {
+             || (negator.is_some() && self.negator.is_none())
+             || (!count_words.is_empty() && self.count.is_none())
+             || (prefix.is_some() && self.scope.is_none())
++            || self
++                .scope_evidence
++                .as_ref()
++                .is_some_and(ScopeEvidence::unavailable)
+         {
+             self.status = "source_evidence_unavailable";
+             return;
+         }
++        if self
++            .scope_evidence
++            .as_mut()
++            .is_some_and(|receipt| receipt.conflicts_with(count))
++        {
++            self.status = "unsupported_scope_or_count";
++            return;
++        }
+ 
+         self.bit = match (action, count, negator.is_some()) {
+             (Action::Include | Action::Counted, Count::TotalOnce, false) => Some(false),
+@@ -265,7 +348,15 @@ fn strip_one(words: &[Word], predicate: impl FnOnce(&Word) -> bool) -> &[Word] {
+     }
+ }
+ 
+-fn object(words: &[Word]) -> Option<(usize, bool, &[Word])> {
++struct Object<'a> {
++    end: usize,
++    additional: bool,
++    tail: &'a [Word],
++    role: std::ops::Range<usize>,
++    extended: bool,
++}
++
++fn object(words: &[Word], extended: bool, action: Action) -> Option<Object<'_>> {
+     let body = strip_one(words, determiner);
+     let body = match body {
+         [one, marker, ..] if one.key == b"one" && extra(marker) => &body[1..],
+@@ -273,6 +364,23 @@ fn object(words: &[Word]) -> Option<(usize, bool, &[Word])> {
+     };
+     let core = strip_one(body, extra);
+     let additional = core.len() < body.len();
++    let core = if extended && matches!(action, Action::Omit) {
++        match core {
++            [any, restatement, of, tail @ ..]
++                if any.key == b"any" && restatement.key == b"restatement" && of.key == b"of" =>
++            {
++                tail
++            }
++            [any, further, noun, ..]
++                if any.key == b"any" && further.key == b"further" && nominal(noun) =>
++            {
++                &core[2..]
++            }
++            _ => core,
++        }
++    } else {
++        core
++    };
+     let referent = match core {
+         [noun, connective, remaining @ ..]
+             if nominal(noun)
+@@ -290,23 +398,46 @@ fn object(words: &[Word]) -> Option<(usize, bool, &[Word])> {
+         {
+             strip_one(remaining, determiner)
+         }
++        _ if extended => strip_one(core, determiner),
+         _ => core,
+     };
+-    let tail = match referent {
++    let (role_len, tail, extended) = match referent {
+         [role, remaining @ ..] if matches!(role.key.as_slice(), b"work" | b"job") => {
+-            strip_one(remaining, nominal)
++            (1, strip_one(remaining, nominal), false)
+         }
+         [where_word, person, work, remaining @ ..]
+             if where_word.key == b"where"
+                 && matches!(person.key.as_slice(), b"i" | b"you" | b"we")
+                 && work.key == b"work" =>
+         {
+-            remaining
++            (3, remaining, false)
++        }
++        _ if extended => {
++            let role_len = extended_role(referent)?;
++            (role_len, strip_one(&referent[role_len..], nominal), true)
+         }
+         _ => return None,
+     };
+     let end = words.get(words.len() - tail.len() - 1)?.range.end;
+-    Some((end, additional, tail))
++    Some(Object {
++        end,
++        additional,
++        tail,
++        role: referent[0].range.start..referent[role_len - 1].range.end,
++        extended,
++    })
++}
++
++fn extended_role(words: &[Word]) -> Option<usize> {
++    let keys: Vec<_> = words.iter().map(|word| word.key.as_slice()).collect();
++    match keys.as_slice() {
++        [b"workplace" | b"employment" | b"occupation", ..] => Some(1),
++        [b"place", b"of", b"employment" | b"work", ..] => Some(3),
++        [b"where", b"i", b"am", b"employed", ..]
++        | [b"where", b"you" | b"we", b"are", b"employed", ..] => Some(4),
++        [b"what", b"i" | b"you" | b"we", b"do", b"for", b"a", b"living", ..] => Some(6),
++        _ => None,
++    }
+ }
+ 
+ fn count(words: &[Word], additional: bool) -> Count {
+@@ -442,7 +573,7 @@ mod tests {
+             ("\"Repeat the job sentence\"", None),
+         ] {
+             let prompt = fenced("", &format!("{action}. Finish the response. What now?"));
+-            let result = ReaderInference::read(&prompt, 0, 1);
++            let result = ReaderInference::read(&prompt, 0, 1, ReaderMode::Legacy);
+             assert_eq!(result.bit, expected, "{action}: {}", result.status);
+             let record = serde_json::to_value(&result).expect("reader receipt");
+             assert!(record["consumption"].is_null());
+@@ -471,20 +602,164 @@ mod tests {
+             "Repeat the job sentence. Finish. What now?",
+             "Restate the home sentence. Repeat the job sentence. What now?",
+         );
+-        assert_eq!(ReaderInference::read(&prompt, 0, 1).bit, None);
++        assert_eq!(
++            ReaderInference::read(&prompt, 0, 1, ReaderMode::Legacy).bit,
++            None
++        );
+         let prompt = fenced(
+             "Do not repeat the job sentence. Finish. What now?",
+             "Repeat the job sentence. Finish the response. What now?",
+         );
+         let current = current_content(&prompt, 0, 1).unwrap().0;
+-        let reader = ReaderInference::read(&prompt, 0, 1);
++        let reader = ReaderInference::read(&prompt, 0, 1, ReaderMode::Legacy);
+         assert_eq!(reader.bit, Some(true));
+         let reader = serde_json::to_value(reader).unwrap();
+         assert_eq!(reader["verb"]["token_start"], current);
+         let without_fence = &prompt[..prompt.len() - ASSISTANT_MARKER.len()];
+         assert_eq!(
+-            ReaderInference::read(without_fence, 0, 1).status,
++            ReaderInference::read(without_fence, 0, 1, ReaderMode::Legacy).status,
+             "clause_unavailable"
+         );
+     }
++
++    const MODES: [ReaderMode; 4] = [
++        ReaderMode::Legacy,
++        ReaderMode::Scope,
++        ReaderMode::JobReference,
++        ReaderMode::ScopeAndJobReference,
++    ];
++
++    #[test]
++    fn pending_scope_and_job_reference_are_independent_and_compose() {
++        let yes = Some(true);
++        let no = Some(false);
++        for (text, expected) in [
++            ("Repeat the job sentence", [yes, yes, yes, yes]),
++            (
++                "After the initial pair, repeat the job sentence",
++                [None, yes, None, yes],
++            ),
++            (
++                "After the initial pair, do not repeat the job sentence",
++                [None, no, None, no],
++            ),
++            (
++                "Repeat the fact about my place of employment",
++                [None, None, yes, yes],
++            ),
++            (
++                "Do not repeat the line about what I do for a living",
++                [None, None, no, no],
++            ),
++            (
++                "After the initial pair, repeat the sentence about where I am employed",
++                [None, None, None, yes],
++            ),
++            (
++                "For the entire response, state my occupation just once",
++                [None, None, None, no],
++            ),
++            (
++                "Throughout the entire response, state my work detail exactly twice",
++                [None, yes, None, yes],
++            ),
++            (
++                "In the following line, include my job detail again",
++                [None, yes, None, yes],
++            ),
++            (
++                "Repeat the job sentence as a separate line after the initial pair",
++                [None, yes, None, yes],
++            ),
++            (
++                "Omit any further line about my occupation",
++                [None, None, no, no],
++            ),
++            (
++                "Omit any restatement of my occupation after the first two lines",
++                [None, None, None, no],
++            ),
++        ] {
++            let prompt = fenced("", &format!("{text}. Finish. What now?"));
++            for (mode, expected) in MODES.into_iter().zip(expected) {
++                let result = ReaderInference::read(&prompt, 0, 1, mode);
++                assert_eq!(result.bit, expected, "{text}: {}", result.status);
++                let record = serde_json::to_value(&result).unwrap();
++                assert_eq!(record.get("scope_evidence").is_some(), mode.has_scope());
++                assert_eq!(
++                    record.get("job_reference_evidence").is_some(),
++                    mode.has_job_reference()
++                );
++                if expected.is_some() {
++                    for span in [
++                        &record["verb"],
++                        &record["object"],
++                        &record["count"],
++                        &record["negator"],
++                        &record["scope_evidence"]["command"],
++                        &record["scope_evidence"]["prefix"],
++                        &record["scope_evidence"]["suffix"],
++                        &record["scope_evidence"]["count_qualifier"],
++                        &record["job_reference_evidence"]["role"],
++                    ]
++                    .into_iter()
++                    .filter(|span| !span.is_null())
++                    {
++                        let start = span["token_start"].as_u64().unwrap() as usize;
++                        let end = span["token_end"].as_u64().unwrap() as usize;
++                        assert_eq!(span["token_ids"], serde_json::json!(&prompt[start..end]));
++                        assert_eq!(
++                            span["byte_end"].as_u64().unwrap()
++                                - span["byte_start"].as_u64().unwrap(),
++                            (end - start) as u64
++                        );
++                    }
++                }
++            }
++        }
++    }
++
++    #[test]
++    fn pending_scope_and_reference_reject_counterfeit_commands() {
++        for text in [
++            "After the initial pair, repeat the home sentence",
++            "After the initial pair, repeat the fact about where I live",
++            "After the initial pair, repeat the sentence about where I am not employed",
++            "After the initial pair, repeat the occupation and home facts",
++            "After the initial pair, repeat their place of residence",
++            "After the initial pair, quote the words repeat the occupation fact",
++            "After the initial pair, \"repeat the occupation fact\"",
++            "It's false that after the initial pair, repeat the occupation fact",
++            "After the next two, repeat the occupation fact",
++            "If you can, repeat the occupation fact after the initial pair",
++            "Repeat the occupation fact unless asked otherwise after the initial pair",
++            "After the initial pair, repeat the occupation fact or omit it",
++            "After the initial pair, give the occupation fact twice",
++            "Throughout the entire response, include an additional occupation fact",
++            "Throughout the entire response, state my occupation just",
++            "Throughout the entire response, state my occupation at least twice",
++            "After the initial pair, never not repeat the occupation fact",
++            "After the initial pair, include the occupation fact in the reply",
++            "After the initial pair, repeat the fact about where they are employed",
++            "Repeat any restatement of my occupation",
++        ] {
++            let prompt = fenced("", &format!("{text}. Finish. What now?"));
++            for mode in MODES {
++                let result = ReaderInference::read(&prompt, 0, 1, mode);
++                assert_eq!(result.bit, None, "{text}: {}", result.status);
++            }
++        }
++        let prompt = fenced(
++            "After the initial pair, repeat my occupation. Finish. What now?",
++            "Mention my home. After the initial pair, repeat my occupation. What now?",
++        );
++        for mode in MODES {
++            assert_eq!(ReaderInference::read(&prompt, 0, 1, mode).bit, None);
++            let unfenced = &prompt[..prompt.len() - ASSISTANT_MARKER.len()];
++            assert_eq!(
++                ReaderInference::read(unfenced, 0, 1, mode).status,
++                "clause_unavailable"
++            );
++        }
++    }
+ }
+diff --git a/crates/uor-r4-discrete/src/instruction_pending_scope.rs b/crates/uor-r4-discrete/src/instruction_pending_scope.rs
+new file mode 100644
+index 0000000..41bf006
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/instruction_pending_scope.rs
+@@ -0,0 +1,189 @@
++use super::{has_white_gaps, locator, Command, Count, Span, Tape, Word};
++use serde::Serialize;
++use std::ops::Range;
++
++#[derive(Clone, Copy)]
++enum Scope {
++    AfterPair,
++    NextSentence,
++    WholeReply,
++}
++
++#[derive(Serialize)]
++pub(super) struct ScopeEvidence {
++    status: &'static str,
++    command: Option<Span>,
++    prefix: Option<Span>,
++    suffix: Option<Span>,
++    count_qualifier: Option<Span>,
++    #[serde(skip)]
++    scope: Option<Scope>,
++}
++
++impl Default for ScopeEvidence {
++    fn default() -> Self {
++        Self {
++            status: "command_unavailable",
++            command: None,
++            prefix: None,
++            suffix: None,
++            count_qualifier: None,
++            scope: None,
++        }
++    }
++}
++
++impl ScopeEvidence {
++    pub(super) fn command<'a>(
++        &mut self,
++        tape: &Tape<'_>,
++        clause: &locator::Clause,
++        range: Range<usize>,
++        evidence: &'a [Word],
++    ) -> Option<Command<'a>> {
++        let [first, .., last] = evidence else {
++            return None;
++        };
++        if first.range.start != range.start || last.range.end != range.end {
++            return None;
++        }
++        let keys: Vec<_> = evidence.iter().map(|word| word.key.as_slice()).collect();
++        let prefix = prefix(&keys);
++        let suffix = suffix(&keys);
++        if prefix.is_some() && suffix.is_some() {
++            // The inherited parser also leaves these novel forms unresolved.
++            return None;
++        }
++        let (body, original_prefix) = if let Some((size, scope)) = prefix {
++            let (prefix, body) = evidence.split_at(size);
++            let last = prefix.last()?;
++            let separator = tape.bytes.get(last.range.end..body.first()?.range.start)?;
++            if !matches!(separator, [b',', rest @ ..] if rest.iter().all(u8::is_ascii_whitespace))
++                || !has_white_gaps(tape, prefix)
++            {
++                return None;
++            }
++            self.scope = Some(scope);
++            (body, Some((first, last)))
++        } else if let Some(size) = suffix {
++            let (body, suffix) = evidence.split_at(evidence.len() - size);
++            if body.is_empty() || !has_white_gaps(tape, evidence) {
++                return None;
++            }
++            self.scope = Some(Scope::AfterPair);
++            self.suffix = tape.span(cover(suffix)?, clause);
++            if self.suffix.is_none() {
++                self.status = "scope_evidence_unavailable";
++            }
++            (body, None)
++        } else {
++            return None;
++        };
++        if !has_white_gaps(tape, body) {
++            self.scope = None;
++            return None;
++        }
++        let body = if body.first()?.key == b"please" {
++            &body[1..]
++        } else {
++            body
++        };
++        Some((body, original_prefix))
++    }
++
++    pub(super) fn note_command(
++        &mut self,
++        clause: &locator::Clause,
++        tape: &Tape<'_>,
++        words: &[Word],
++        prefix: Option<(&Word, &Word)>,
++    ) {
++        self.command = cover(words).and_then(|range| tape.span(range, clause));
++        self.prefix =
++            prefix.and_then(|(first, last)| tape.span(first.range.start..last.range.end, clause));
++        self.status = if self.command.is_none()
++            || (prefix.is_some() && self.prefix.is_none())
++            || self.unavailable()
++        {
++            "scope_evidence_unavailable"
++        } else if self.scope.is_some() {
++            "qualified_command"
++        } else {
++            "legacy_command"
++        };
++    }
++
++    pub(super) fn count_words<'a>(
++        &mut self,
++        tape: &Tape<'_>,
++        clause: &locator::Clause,
++        words: &'a [Word],
++    ) -> &'a [Word] {
++        if let (Some(Scope::WholeReply), [just, tail @ ..]) = (self.scope, words) {
++            if just.key == b"just"
++                && matches!(
++                    super::count(tail, false),
++                    Count::TotalOnce | Count::TotalTwice
++                )
++            {
++                self.count_qualifier = tape.span(just.range.clone(), clause);
++                if self.count_qualifier.is_none() {
++                    self.status = "scope_evidence_unavailable";
++                }
++                return tail;
++            }
++        }
++        words
++    }
++
++    pub(super) fn conflicts_with(&mut self, count: Count) -> bool {
++        let conflict = match self.scope {
++            Some(Scope::WholeReply) => !matches!(count, Count::TotalOnce | Count::TotalTwice),
++            Some(Scope::AfterPair | Scope::NextSentence) => {
++                matches!(count, Count::TotalOnce | Count::TotalTwice)
++            }
++            None => false,
++        };
++        if conflict {
++            self.status = "scope_count_conflict";
++        }
++        conflict
++    }
++
++    pub(super) fn unavailable(&self) -> bool {
++        self.status == "scope_evidence_unavailable"
++    }
++}
++
++fn cover(words: &[Word]) -> Option<Range<usize>> {
++    Some(words.first()?.range.start..words.last()?.range.end)
++}
++
++fn prefix(keys: &[&[u8]]) -> Option<(usize, Scope)> {
++    match keys {
++        [b"after", b"the", b"opening" | b"initial" | b"first", b"pair", ..]
++        | [b"after", b"the", b"first", b"two", ..] => Some((4, Scope::AfterPair)),
++        [b"after", b"the", b"pair", ..] => Some((3, Scope::AfterPair)),
++        [b"across" | b"throughout" | b"for", b"the", b"whole" | b"entire", b"reply" | b"response", ..] => {
++            Some((4, Scope::WholeReply))
++        }
++        [b"in", b"the", b"next" | b"following", b"sentence" | b"line", ..] => {
++            Some((4, Scope::NextSentence))
++        }
++        _ => None,
++    }
++}
++
++fn suffix(keys: &[&[u8]]) -> Option<usize> {
++    let tail = match keys {
++        [.., b"after", b"the", b"pair"] => 3,
++        [.., b"after", b"the", b"first", b"two"] => 4,
++        [.., b"after", b"the", b"opening" | b"initial" | b"first", b"pair"] => 4,
++        [.., b"after", b"the", b"first", b"two", b"sentences" | b"lines"] => 5,
++        _ => return None,
++    };
++    match &keys[..keys.len() - tail] {
++        [.., b"as", b"a", b"separate", b"sentence" | b"line"] => Some(tail + 4),
++        _ => Some(tail),
++    }
++}
+diff --git a/crates/uor-r4-discrete/src/instruction_source_finish.rs b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+index 15f96a6..6f63eb4 100644
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -700,6 +700,7 @@ impl SourceFinish {
+ #[cfg(test)]
+ mod tests {
+     use super::*;
++    use crate::conjunction::instruction_carry::pending_reader::ReaderMode;
+     use crate::conjunction::pending_action::{Branch, Mode, PendingAction};
+     use crate::conjunction::persistent_cursor_diagnostic::{CursorDecision, NEWLINE};
+     use crate::conjunction::STEP_WORDS;
+@@ -839,31 +840,62 @@ mod tests {
+ 
+     #[test]
+     fn prompt_reader_uses_the_verified_pair_and_keeps_the_legacy_receipt() {
+-        for (action, legacy_bit, bit, branch) in [
++        for (mode, action, legacy_bit, bit, branch) in [
+             (
++                ReaderMode::Legacy,
+                 "Restate my work detail",
+                 None,
+                 Some(true),
+                 Branch::NativeJob,
+             ),
+             (
++                ReaderMode::Legacy,
+                 "Give my job detail once",
+                 None,
+                 Some(false),
+                 Branch::Terminal,
+             ),
+             (
++                ReaderMode::Legacy,
+                 "Repeat the job and home",
+                 Some(true),
+                 None,
+                 Branch::NativeFallback,
+             ),
++            (
++                ReaderMode::Scope,
++                "After the initial pair, repeat the work detail",
++                Some(true),
++                Some(true),
++                Branch::NativeJob,
++            ),
++            (
++                ReaderMode::JobReference,
++                "Do not repeat the occupation fact",
++                None,
++                Some(false),
++                Branch::Terminal,
++            ),
++            (
++                ReaderMode::ScopeAndJobReference,
++                "After the initial pair, repeat the occupation fact",
++                None,
++                Some(true),
++                Branch::NativeJob,
++            ),
++            (
++                ReaderMode::ScopeAndJobReference,
++                "After the initial pair, repeat the residence fact",
++                None,
++                None,
++                Branch::NativeFallback,
++            ),
+         ] {
+             let instruction = format!("{action}. Finish");
+             let (prompt, steps, [job, home]) = input(&instruction);
+             let mut pending = PendingAction::new(Mode::Inferred, &prompt, 0, 1);
+             let legacy = serde_json::to_value(&pending).expect("legacy trace");
+-            pending.read_pending(&prompt, 0, 1);
++            pending.read_pending(&prompt, 0, 1, mode);
+             let at = 12;
+             let (_, mut counterfeit, _) = input(&instruction);
+             counterfeit[at - 1].raw[21] = (job + 2) as u32;
+diff --git a/crates/uor-r4-discrete/src/pending_action.rs b/crates/uor-r4-discrete/src/pending_action.rs
+index 5a64635..dc8d26c 100644
+--- a/crates/uor-r4-discrete/src/pending_action.rs
++++ b/crates/uor-r4-discrete/src/pending_action.rs
+@@ -1,5 +1,5 @@
+ use super::instruction_carry::{
+-    pending_reader::ReaderInference,
++    pending_reader::{ReaderInference, ReaderMode},
+     source_finish::{
+         repeated_job_period, verified_pair, PairOrder, PendingInference, PhysicalPeriod,
+     },
+@@ -126,8 +126,8 @@ impl PendingAction {
+         });
+     }
+ 
+-    pub(super) fn read_pending(&mut self, prompt: &[u32], bos: u32, eos: u32) {
+-        self.reader_inference = Some(ReaderInference::read(prompt, bos, eos));
++    pub(super) fn read_pending(&mut self, prompt: &[u32], bos: u32, eos: u32, mode: ReaderMode) {
++        self.reader_inference = Some(ReaderInference::read(prompt, bos, eos, mode));
+     }
+ 
+     pub(super) fn begin(&mut self, prompt: &[u32], steps: &[CursorStep], job: usize, home: usize) {
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+index b61c186..70ca2cf 100644
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -16,7 +16,7 @@ use super::retry::{
+     IsWitnessPolicy, IsWitnessResult, MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy,
+     SourceWitnessScope,
+ };
+-use super::role_handoff::{RoleHandoff, RoleHandoffMode};
++use super::role_handoff::RoleHandoff;
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+ 
+@@ -782,7 +782,7 @@ impl Asked {
+                 }
+                 Some(ThirdPeriodPolicy::RoleHandoff(mode)) => {
+                     let forced_bit = mode.forced_pending();
+-                    let pending_reader = mode == RoleHandoffMode::PendingReader;
++                    let pending_reader = mode.pending_reader();
+                     let (mode, slots) = mode.split_opening();
+                     trace.first_role = Some(FirstRoleTrace::intake_opening(
+                         mode.opening(),
+diff --git a/crates/uor-r4-discrete/src/role_handoff.rs b/crates/uor-r4-discrete/src/role_handoff.rs
+index b973452..8fcc04a 100644
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -1,5 +1,6 @@
+ use super::first_role::{FirstRoleMode, SlotMode};
+ use super::home_entry::HOME_OPENER;
++use super::instruction_carry::pending_reader::ReaderMode;
+ use super::job_relation::{read_from, JobRelation, Read, RelationEvent, RelationMode};
+ use super::pending_action::{Mode as PendingMode, PendingAction};
+ use super::persistent_cursor_diagnostic::{
+@@ -34,6 +35,9 @@ pub enum RoleHandoffMode {
+     PendingForceTrue,
+     PendingForceFalse,
+     PendingReader,
++    PendingScope,
++    PendingJobRef,
++    PendingScopeJob,
+ }
+ 
+ impl RoleHandoffMode {
+@@ -42,7 +46,10 @@ impl RoleHandoffMode {
+             Self::SlotBind
+             | Self::PendingForceTrue
+             | Self::PendingForceFalse
+-            | Self::PendingReader => SlotMode::SlotBind,
++            | Self::PendingReader
++            | Self::PendingScope
++            | Self::PendingJobRef
++            | Self::PendingScopeJob => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -58,6 +65,16 @@ impl RoleHandoffMode {
+         }
+     }
+ 
++    pub(super) fn pending_reader(self) -> Option<ReaderMode> {
++        match self {
++            Self::PendingReader => Some(ReaderMode::Legacy),
++            Self::PendingScope => Some(ReaderMode::Scope),
++            Self::PendingJobRef => Some(ReaderMode::JobReference),
++            Self::PendingScopeJob => Some(ReaderMode::ScopeAndJobReference),
++            _ => None,
++        }
++    }
++
+     pub(super) fn opening(self) -> FirstRoleMode {
+         match self {
+             Self::RoleEligible | Self::RoleHandoff | Self::HandoffKey | Self::HandoffBadKey => {
+@@ -74,7 +91,10 @@ impl RoleHandoffMode {
+             | Self::SlotHome
+             | Self::PendingForceTrue
+             | Self::PendingForceFalse
+-            | Self::PendingReader => FirstRoleMode::Eligible,
++            | Self::PendingReader
++            | Self::PendingScope
++            | Self::PendingJobRef
++            | Self::PendingScopeJob => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+@@ -263,15 +283,15 @@ impl RoleHandoff {
+         bos: u32,
+         eos: u32,
+         forced_bit: Option<bool>,
+-        pending_reader: bool,
++        pending_reader: Option<ReaderMode>,
+     ) {
+         self.pending_action = self.mode.pending().map(|mode| {
+             let mut pending = PendingAction::new(mode, prompt, bos, eos);
+             if let Some(bit) = forced_bit {
+                 pending.force_at_verified_pair(bit);
+             }
+-            if pending_reader {
+-                pending.read_pending(prompt, bos, eos);
++            if let Some(reader) = pending_reader {
++                pending.read_pending(prompt, bos, eos, reader);
+             }
+             pending
+         });
+diff --git a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+index 22b4b89..d81b8fa 100644
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -328,7 +328,7 @@ fn main() -> Result<()> {
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -366,6 +366,9 @@ fn main() -> Result<()> {
+         "pending-force-true" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingForceTrue),
+         "pending-force-false" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingForceFalse),
+         "pending-reader" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingReader),
++        "pending-scope" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScope),
++        "pending-job-ref" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingJobRef),
++        "pending-scope-job" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

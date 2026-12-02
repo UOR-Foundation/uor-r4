@@ -1,0 +1,638 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -56,6 +56,9 @@
+ #[path = "post_home_release.rs"]
+ mod post_home_release;
+ pub use post_home_release::{JobOpenerArm, PostHomeMode, PostHomePending, PostHomeReceipt};
++#[path = "job_successor.rs"]
++mod job_successor;
++pub use job_successor::JobSuccessorArm;
+ pub use persistent_cursor_diagnostic::{
+     CursorArm, CursorPass, CursorStep, EntryCursorMode, OpeningProbe, PostJobKeyMode,
+ };
+@@ -2281,6 +2284,8 @@
+                 .map(|diagnostic| diagnostic.begin_decision(index, cursor));
+             let lookup_cursor = decision.map_or(cursor, |decision| decision.lookup_cursor);
+             let at = self.place(&self.stand, &tokens, start, lookup_cursor);
++            let job_successor = diagnostic.as_deref_mut().zip(decision)
++                .and_then(|(trace, decision)| trace.select_job_successor(self, decision, &at));
+             let mut job_opener = None;
+             let statement = diagnostic
+                 .as_deref_mut()
+@@ -2814,6 +2819,13 @@
+                 _ => None,
+             };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            if let Some(receipt) = diagnostic.as_deref_mut()
++                .and_then(|trace| trace.job_successor_connector(index))
++            {
++                receipt.connector_lookup = Some(job_successor::ConnectorLookup::observe(
++                    index, cursor, &compare_at, active_forms, missed, held, fallback_read,
++                ));
++            }
+             let relation_selected = relation_boundary
+                 .then(|| job_relation::Read::native(active_forms, held, fallback_read))
+                 .flatten();
+@@ -3080,8 +3092,9 @@
+                     named
+                 }
+                 None => {
+-                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)).or(job_opener) else {
++                    let Some(named) = fallback.or(suffix.map(|offer| offer.word)).or(job_opener).or(job_successor) else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            diagnostic.finish_job_connector(index, None, self.eos);
+                             if let Some(pending) = diagnostic
+                                 .role_handoff
+                                 .as_mut()
+@@ -3217,7 +3230,9 @@
+                     home_value_entry,
+                     suffix,
+                     job_opener,
++                    job_successor,
+                 );
++                diagnostic.finish_job_connector(index, Some(named), self.eos);
+                 if relation_boundary {
+                     if let Some(handoff) = diagnostic.role_handoff.as_mut() {
+                         handoff.observe_relation(index, relation_selected, Some(named));
+--- /dev/null
++++ b/crates/uor-r4-discrete/src/job_successor.rs
+@@ -0,0 +1,269 @@
++use super::job_relation::Read;
++use super::persistent_cursor_diagnostic::{
++    CursorDecision, CursorStep, ASSISTANT_MARKER, JOB_OPENER, NEWLINE,
++};
++use super::{saved, Asked, BoundFact, Entry, Hit, Named, Place, STEP_WORDS};
++use serde::Serialize;
++
++pub(super) const SUCCESSOR_WORD_KIND: u32 = 12;
++
++#[derive(Clone, Copy, Serialize)]
++#[serde(rename_all = "kebab-case")]
++pub enum JobSuccessorArm {
++    Native,
++    Authenticated,
++    WrongAddress,
++}
++
++#[derive(Serialize)]
++pub struct JobSuccessorReceipt {
++    arm: JobSuccessorArm,
++    status: &'static str,
++    index: usize,
++    form: u32,
++    authenticated_cursor: usize,
++    wrong_cursor: Option<usize>,
++    incoming_cursor: Option<usize>,
++    lookup_cursor: Option<usize>,
++    read_ceiling: usize,
++    source: Option<usize>,
++    token: Option<u32>,
++    entry: Option<[u32; 5]>,
++    operator: Option<&'static str>,
++    address_provenance: Option<&'static str>,
++    source_successor_index: Option<usize>,
++    source_successor_token: Option<u32>,
++    pub(super) connector_lookup: Option<ConnectorLookup>,
++}
++
++impl JobSuccessorReceipt {
++    pub(super) fn measures_connector(&self, index: usize) -> bool {
++        self.status == "selected" && self.index.checked_add(1) == Some(index)
++    }
++
++    pub fn matches_emission(&self, steps: &[CursorStep]) -> bool {
++        self.status != "selected"
++            || (steps.get(self.index).is_some_and(|step| {
++                step.action == "job_successor_next"
++                    && step.decision.incoming_cursor == self.incoming_cursor
++                    && step.raw[0] == SUCCESSOR_WORD_KIND
++                    && step.raw[2] == self.form
++                    && self.entry.is_some_and(|entry| step.raw[16..21] == entry)
++                    && self.source.and_then(|source| u32::try_from(source).ok())
++                        == Some(step.raw[21])
++                    && self.token == Some(step.raw[22])
++            }) && steps.get(self.index + 1).is_none_or(|next| {
++                next.decision.incoming_cursor == self.source
++                    && next.decision.lookup_cursor == self.source
++            }) && self.connector_lookup.as_ref().is_none_or(|next| {
++                next.incoming_cursor == self.source && next.lookup_cursor == self.source
++            }))
++    }
++}
++
++#[derive(Serialize)]
++pub(super) struct ConnectorLookup {
++    index: usize,
++    incoming_cursor: Option<usize>,
++    lookup_cursor: Option<usize>,
++    native_floor: usize,
++    native_ceiling: usize,
++    candidate_address: Option<usize>,
++    candidate_token: Option<u32>,
++    native_ahead: Option<u32>,
++    native_next: Option<Read>,
++    effective_forms: Vec<u32>,
++    held_failed_read: bool,
++    held_winner: Option<Read>,
++    ladder_winner: Option<Read>,
++    emitted: Option<u32>,
++    source: Option<usize>,
++    outgoing_cursor: Option<usize>,
++    raw: Option<[u32; STEP_WORDS]>,
++    proposal_raw: Option<[u32; STEP_WORDS]>,
++    terminal: Option<&'static str>,
++}
++
++impl ConnectorLookup {
++    pub(super) fn observe(
++        index: usize,
++        cursor: Option<usize>,
++        at: &Place,
++        forms: &[u32],
++        missed: bool,
++        held: Option<(Named, usize, Hit)>,
++        ladder: Option<(Named, Option<usize>, &'static str)>,
++    ) -> Self {
++        let candidate_address = at.cursor.and_then(|address| address.checked_add(1));
++        Self {
++            index,
++            incoming_cursor: cursor,
++            lookup_cursor: at.cursor,
++            native_floor: at.floor,
++            native_ceiling: at.start,
++            candidate_address,
++            candidate_token: candidate_address
++                .and_then(|address| at.tokens.get(address))
++                .copied(),
++            native_ahead: at.ahead(),
++            native_next: Entry::Next.name(at).map(Read::named),
++            effective_forms: forms.to_vec(),
++            held_failed_read: missed,
++            held_winner: Read::native(forms, held, None),
++            ladder_winner: Read::native(forms, None, ladder),
++            emitted: None,
++            source: None,
++            outgoing_cursor: None,
++            raw: None,
++            proposal_raw: None,
++            terminal: None,
++        }
++    }
++
++    pub(super) fn finish(&mut self, emission: Option<(Named, &CursorStep)>, eos: u32) {
++        if let Some((named, step)) = emission {
++            self.emitted = Some(named.token);
++            self.source = named.source;
++            self.outgoing_cursor = named.source;
++            self.raw = Some(step.raw);
++            self.proposal_raw = Some(step.proposal_raw);
++            self.terminal = (named.token == eos).then_some("eos");
++        } else {
++            self.terminal = Some("exhausted");
++        }
++    }
++}
++
++impl Asked {
++    fn successor_rival(
++        &self,
++        prompt: &[u32],
++        cursor: usize,
++        spans: [[usize; 2]; 2],
++    ) -> Option<usize> {
++        let third = cursor.checked_add(2)?;
++        let current_end = prompt
++            .strip_suffix(&ASSISTANT_MARKER)?
++            .strip_suffix(&[NEWLINE])?
++            .len();
++        let prefix = prompt.get(cursor..=third)?;
++        (self.original_user_end(prompt, [cursor, third]) == Some(current_end)
++            && spans.into_iter().all(|[lo, hi]| cursor > hi || third < lo)
++            && prefix[..2] == JOB_OPENER[..2]
++            && ![JOB_OPENER[2], self.bos, self.eos, NEWLINE].contains(&prefix[2]))
++        .then_some(cursor)
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub(super) fn job_successor_read(
++        &self,
++        arm: JobSuccessorArm,
++        rival: usize,
++        job: BoundFact,
++        home: BoundFact,
++        ceiling: usize,
++        decision: CursorDecision,
++        at: &Place,
++    ) -> (JobSuccessorReceipt, Option<Named>) {
++        let wrong_cursor =
++            self.successor_rival(&at.tokens[..at.start], rival, [job.span, home.span]);
++        let mut receipt = JobSuccessorReceipt {
++            arm,
++            status: "ineligible",
++            index: decision.index,
++            form: job.role.form(),
++            authenticated_cursor: at.start,
++            wrong_cursor,
++            incoming_cursor: decision.incoming_cursor,
++            lookup_cursor: None,
++            read_ceiling: ceiling,
++            source: None,
++            token: None,
++            entry: None,
++            operator: None,
++            address_provenance: None,
++            source_successor_index: None,
++            source_successor_token: None,
++            connector_lookup: None,
++        };
++        let Some(wrong_cursor) = wrong_cursor else {
++            return (receipt, None);
++        };
++        let (cursor, provenance) = match arm {
++            JobSuccessorArm::Native => {
++                receipt.status = "native";
++                return (receipt, None);
++            }
++            JobSuccessorArm::Authenticated => (at.start, "verified_current_assistant_cursor"),
++            JobSuccessorArm::WrongAddress => (wrong_cursor, "supplied_current_user_cursor"),
++        };
++        // The opener guard authenticated both cursors and the first sentence.
++        // Extend only this lookup's ceiling to the end of that sentence.
++        let Some(read) = Entry::Next.name(&Place {
++            start: ceiling,
++            cursor: Some(cursor),
++            ..*at
++        }) else {
++            return (receipt, None);
++        };
++        receipt.status = "selected";
++        receipt.source = read.source;
++        receipt.lookup_cursor = Some(cursor);
++        receipt.token = Some(read.token);
++        receipt.entry = Some(saved::entry_fields(read.by));
++        receipt.operator = Some("Entry::Next");
++        receipt.address_provenance = Some(provenance);
++        receipt.source_successor_index = read.source.and_then(|source| source.checked_add(1));
++        receipt.source_successor_token = receipt
++            .source_successor_index
++            .and_then(|address| at.tokens.get(address))
++            .copied();
++        (receipt, Some(read))
++    }
++}
++
++#[cfg(test)]
++mod tests {
++    use super::super::persistent_cursor_diagnostic::USER_MARKER;
++    use super::*;
++
++    #[test]
++    fn rival_requires_current_user_prefix_and_distinct_third_token() {
++        let asked = Asked::new(96, 0, 1);
++        let mut tape = vec![0];
++        tape.extend(USER_MARKER);
++        let old_user = tape.len();
++        tape.extend([JOB_OPENER[0], JOB_OPENER[1], 520, NEWLINE]);
++        tape.extend(ASSISTANT_MARKER);
++        let prior_assistant = tape.len();
++        tape.extend([JOB_OPENER[0], JOB_OPENER[1], 520, 1, NEWLINE]);
++        tape.extend(USER_MARKER);
++        let current_user = tape.len();
++        tape.extend([JOB_OPENER[0], JOB_OPENER[1], 520, NEWLINE]);
++        tape.extend(JOB_OPENER);
++        tape.extend([NEWLINE]);
++        tape.extend(ASSISTANT_MARKER);
++        let spans = [[4, 4], [5, 5]];
++        assert_eq!(
++            asked.successor_rival(&tape, current_user, spans),
++            Some(current_user)
++        );
++        for wrong in [
++            old_user,
++            prior_assistant,
++            current_user + 1,
++            current_user + 4,
++            usize::MAX,
++        ] {
++            assert_eq!(asked.successor_rival(&tape, wrong, spans), None);
++        }
++        assert_eq!(
++            asked.successor_rival(
++                &tape,
++                current_user,
++                [spans[0], [current_user + 2, current_user + 2]]
++            ),
++            None,
++        );
++    }
++}
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1767,6 +1767,40 @@
+ 
+     pub(super) fn record_post_home(&mut self, receipt: PostHomeReceipt) {
+         self.post_home_receipt = Some(receipt);
++    }
++
++    pub(super) fn select_job_successor(
++        &mut self,
++        asked: &Asked,
++        decision: CursorDecision,
++        at: &Place,
++    ) -> Option<Named> {
++        let CursorArm::Fact(job) = self.arm else { return None };
++        let (arm, rival) = job.completion?.post_home?.job_successor()?;
++        let home = self.statement_next?.0;
++        let receipt = self.post_home_receipt.as_mut()?;
++        let ceiling = receipt.job_opener.as_ref()?
++            .verified_successor_ceiling(&self.steps, decision, at)?;
++        let (evidence, read) = asked.job_successor_read(arm, rival, job, home, ceiling, decision, at);
++        receipt.job_successor = Some(evidence);
++        read
++    }
++
++    pub(super) fn job_successor_connector(
++        &mut self,
++        index: usize,
++    ) -> Option<&mut super::job_successor::JobSuccessorReceipt> {
++        self.post_home_receipt.as_mut()?.job_successor.as_mut()
++            .filter(|receipt| receipt.measures_connector(index))
++    }
++
++    pub(super) fn finish_job_connector(&mut self, index: usize, named: Option<Named>, eos: u32) {
++        let Some(receipt) = self.post_home_receipt.as_mut().and_then(|post_home| post_home.job_successor.as_mut())
++            .filter(|receipt| receipt.measures_connector(index))
++        else { return };
++        if let Some(lookup) = receipt.connector_lookup.as_mut() {
++            lookup.finish(named.zip(self.steps.last()), eos);
++        }
+     }
+ 
+     pub(super) fn statement_forms(&self, forms: &[u32]) -> Option<Vec<u32>> {
+@@ -1875,7 +1909,7 @@
+     ) {
+         self.step_with_fourth(
+             named, tokens, start, bos, eos, forms, held, empty, history, at, decision, None, None,
+-            false, None, None, None, None, None, None, None, None,
++            false, None, None, None, None, None, None, None, None, None,
+         );
+     }
+ 
+@@ -2098,6 +2132,7 @@
+         home_value_entry: Option<Named>,
+         suffix: Option<PostHomeRead>,
+         job_opener: Option<Named>,
++        job_successor: Option<Named>,
+     ) {
+         let proposal = *named;
+         let active_before = self.active;
+@@ -2291,6 +2326,9 @@
+         let (action, attempt_source) = if let Some(read) = job_opener {
+             *named = read;
+             ("job_opener_next", read.source)
++        } else if let Some(read) = job_successor {
++            *named = read;
++            ("job_successor_next", read.source)
+         } else {
+             (action, attempt_source)
+         };
+@@ -2299,11 +2337,15 @@
+             proposal_raw.copy_from_slice(&words);
+         }
+         let mut raw = proposal_raw;
+-        if job_opener.is_some() {
++        if job_opener.is_some() || job_successor.is_some() {
+             words.clear();
+             step_words(&mut words, forms, None, empty, history, at, *named);
+             raw.copy_from_slice(&words);
+-            raw[0] = post_home_release::OPENER_WORD_KIND;
++            raw[0] = if job_opener.is_some() {
++                post_home_release::OPENER_WORD_KIND
++            } else {
++                super::job_successor::SUCCESSOR_WORD_KIND
++            };
+             raw[2] = super::POST_HOME_JOB_FORM;
+         } else if changed_suffix.is_some() {
+             words.clear();
+--- a/crates/uor-r4-discrete/src/post_home_release.rs
++++ b/crates/uor-r4-discrete/src/post_home_release.rs
+@@ -1,4 +1,5 @@
+ use super::fact_source::{BoundFact, FactRole};
++use super::job_successor::{JobSuccessorArm, JobSuccessorReceipt};
+ use super::persistent_cursor_diagnostic::{CursorDecision, CursorStep, JOB_OPENER, NEWLINE};
+ use super::statement_release::{copied_first_period, Pending, ReleaseReceipt, SelectedRow};
+ use super::{job_relation, saved, window_at, Asked, Entry, History, Ladder, Named, Place, MAX_ORDER, NO_WORD};
+@@ -28,19 +29,39 @@
+         arm: JobOpenerArm,
+         decoy: usize,
+     },
++    JobSuccessor {
++        pending: PostHomePending,
++        arm: JobSuccessorArm,
++        decoy: usize,
++        rival: usize,
++    },
+ }
+ 
+ impl PostHomeMode {
+     pub fn measures_job_opener(self) -> bool {
+-        matches!(self, Self::JobOpener { .. })
++        matches!(self, Self::JobOpener { .. } | Self::JobSuccessor { .. })
+     }
+ 
++    pub fn measures_job_successor(self) -> bool {
++        matches!(self, Self::JobSuccessor { .. })
++    }
++
+     pub(super) fn job_opener(self) -> Option<(JobOpenerArm, usize)> {
+         match self {
+             Self::JobOpener { pending: PostHomePending::Job, arm, decoy } => Some((arm, decoy)),
++            Self::JobSuccessor { pending: PostHomePending::Job, decoy, .. } => {
++                Some((JobOpenerArm::Authenticated, decoy))
++            }
+             _ => None,
+         }
+     }
++
++    pub(super) fn job_successor(self) -> Option<(JobSuccessorArm, usize)> {
++        match self {
++            Self::JobSuccessor { pending: PostHomePending::Job, arm, rival, .. } => Some((arm, rival)),
++            _ => None,
++        }
++    }
+ }
+ 
+ #[derive(Clone, Copy, Serialize)]
+@@ -72,6 +93,28 @@
+ }
+ 
+ impl JobOpenerReceipt {
++    pub(super) fn verified_successor_ceiling(
++        &self,
++        steps: &[CursorStep],
++        decision: CursorDecision,
++        at: &Place,
++    ) -> Option<usize> {
++        let ceiling = self.read_ceiling?;
++        let source = Some(at.start);
++        (self.status == "selected"
++            && self.index.checked_add(1) == Some(decision.index)
++            && steps.len() == decision.index
++            && steps.last().is_some_and(|step| step.raw[22] == JOB_OPENER[0])
++            && self.source == source
++            && self.authenticated_source == source
++            && decision.incoming_cursor == source
++            && decision.lookup_cursor == source
++            && at.cursor == source
++            && self.matches_emission(steps)
++            && at.tokens.get(at.start..ceiling)?.starts_with(&JOB_OPENER))
++        .then_some(ceiling)
++    }
++
+     pub fn matches_emission(&self, steps: &[CursorStep]) -> bool {
+         self.status != "selected"
+             || (steps.get(self.index).is_some_and(|step| {
+@@ -115,6 +158,8 @@
+     ladder_read: Option<serde_json::Value>,
+     #[serde(skip)]
+     pub job_opener: Option<JobOpenerReceipt>,
++    #[serde(skip)]
++    pub job_successor: Option<JobSuccessorReceipt>,
+ }
+ 
+ impl PostHomeReceipt {
+@@ -291,7 +336,9 @@
+     ) -> (PostHomeReceipt, Option<SelectedRow>) {
+         let pending = match mode {
+             PostHomeMode::Native => None,
+-            PostHomeMode::Controlled(pending) | PostHomeMode::JobOpener { pending, .. } => Some(pending),
++            PostHomeMode::Controlled(pending)
++            | PostHomeMode::JobOpener { pending, .. }
++            | PostHomeMode::JobSuccessor { pending, .. } => Some(pending),
+         };
+         let live = window_at(at.tokens, at.tokens.len(), self.context, self.bos);
+         let mut receipt = PostHomeReceipt {
+@@ -318,6 +365,7 @@
+             ladder_origin: None,
+             ladder_read: None,
+             job_opener: None,
++            job_successor: None,
+         };
+         if !matches!(pending, Some(PostHomePending::Stop)) {
+             return (receipt, None);
+--- a/crates/uor-r4-integer/src/bin/factbind/serving.rs
++++ b/crates/uor-r4-integer/src/bin/factbind/serving.rs
+@@ -210,6 +210,10 @@
+         if opener.is_some_and(|receipt| !receipt.matches_emission(&p.steps)) {
+             return Err("selected job opener differs from emitted Next read or outgoing cursor".into());
+         }
++        let successor = p.post_home_receipt.as_ref().and_then(|receipt| receipt.job_successor.as_ref());
++        if successor.is_some_and(|receipt| !receipt.matches_emission(&p.steps)) {
++            return Err("selected job successor differs from emitted Next read or outgoing cursor".into());
++        }
+         let mut steps = Vec::with_capacity(p.steps.len());
+         if p.reply.len() != p.steps.len() {
+             return Err("step/reply count mismatch".into());
+@@ -254,6 +258,9 @@
+         if post_home.is_some_and(PostHomeMode::measures_job_opener) {
+             pass["job_opener_receipt"] = serde_json::to_value(opener)?;
+         }
++        if post_home.is_some_and(PostHomeMode::measures_job_successor) {
++            pass["job_successor_receipt"] = serde_json::to_value(successor)?;
++        }
+         result.passes.push(pass);
+     }
+     Ok(result)
+--- a/crates/uor-r4-integer/src/bin/statement_release/batch.rs
++++ b/crates/uor-r4-integer/src/bin/statement_release/batch.rs
+@@ -7,7 +7,7 @@
+ use std::{collections::BTreeMap, env, fs};
+ use uor_r4_integer::discrete_d11::IntegerDiscreteModel;
+ use uor_r4_reader_runtime::conjunction::{
+-    JobOpenerArm, Pending, PostHomeMode, PostHomePending, ReleaseRoute, StoredReleaseKey,
++    JobOpenerArm, JobSuccessorArm, Pending, PostHomeMode, PostHomePending, ReleaseRoute, StoredReleaseKey,
+ };
+ 
+ #[derive(Deserialize)]
+@@ -54,6 +54,13 @@
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
++struct SuccessorRivalRow {
++    id: String,
++    rival_your_index: usize,
++}
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
+ struct Donors {
+     stop: Option<StoredReleaseKey>,
+     job: Option<StoredReleaseKey>,
+@@ -81,6 +88,12 @@
+     };
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(d11)?)?;
+     serving::validate(&model)?;
++    let successor_arm = match mode.as_str() {
++        "next-native" => Some(JobSuccessorArm::Native),
++        "next-authenticated" | "finite-next-authenticated" => Some(JobSuccessorArm::Authenticated),
++        "next-wrong-address" => Some(JobSuccessorArm::WrongAddress),
++        _ => None,
++    };
+     let opener_arm = match mode.as_str() {
+         "job-native" => Some(JobOpenerArm::Native),
+         "job-authenticated" | "finite-job-authenticated" => Some(JobOpenerArm::Authenticated),
+@@ -94,13 +107,18 @@
+             ("controlled", [b, s, p, q]) => (b, s, Some(p), None, Some(q), None, 48),
+             ("job-native" | "job-authenticated" | "job-wrong-address", [b, s, p, q, r]) =>
+                 (b, s, Some(p), None, Some(q), Some(r), 48),
++            ("next-native" | "next-authenticated" | "next-wrong-address", [b, s, p, q, r, _]) =>
++                (b, s, Some(p), None, Some(q), Some(r), 48),
+             ("finite-cap", [b, s, p, q, raw_limit])
+-            | ("finite-job-authenticated", [b, s, p, q, _, raw_limit]) => {
++            | ("finite-job-authenticated", [b, s, p, q, _, raw_limit])
++            | ("finite-next-authenticated", [b, s, p, q, _, _, raw_limit]) => {
+                 let cap = raw_limit.parse::<usize>()?;
+                 if !(1..48).contains(&cap) {
+                     return Err("finite cap must be between 1 and 47".into());
+                 }
+-                (b, s, Some(p), None, Some(q), rest.get(4).filter(|_| opener_arm.is_some()), cap)
++                (b, s, Some(p), None, Some(q), rest.get(4).filter(|_| {
++                    opener_arm.is_some() || successor_arm.is_some()
++                }), cap)
+             }
+             ("donor", [b, s, p, d]) =>
+                 (b, s, Some(p), Some(read::<Donors>(d)?), None, None, 48),
+@@ -175,6 +193,16 @@
+     if rivals.as_ref().is_some_and(|rows| !rows.keys().eq(ids.keys())) {
+         return Err("opener rival sidecar case ids differ from blind packet".into());
+     }
++    let successor_rivals = rest.get(5).filter(|_| successor_arm.is_some())
++        .map(|path| {
++            index(read::<Packet<SuccessorRivalRow>>(path)?.rows
++                .into_iter()
++                .map(|row| (row.id, row.rival_your_index)))
++        })
++        .transpose()?;
++    if successor_rivals.as_ref().is_some_and(|rows| !rows.keys().eq(ids.keys())) {
++        return Err("successor rival sidecar case ids differ from blind packet".into());
++    }
+     let post_home = second.is_some() || (mode == "native" && pending.is_some());
+     if post_home
+         && !pending
+@@ -189,6 +217,16 @@
+         let binding = if post_home {
+             let route = second.as_ref().map_or(PostHomeMode::Native, |rows| {
+                 let pending = rows[&row.id];
++                if let Some(((arm, successor), opener)) =
++                    successor_arm.zip(successor_rivals.as_ref()).zip(rivals.as_ref())
++                {
++                    return PostHomeMode::JobSuccessor {
++                        pending,
++                        arm,
++                        decoy: opener[&row.id],
++                        rival: successor[&row.id],
++                    };
++                }
+                 match opener_arm.zip(rivals.as_ref()) {
+                     Some((arm, rivals)) => PostHomeMode::JobOpener {
+                         pending,

@@ -1,0 +1,1082 @@
+{
+  "by_arm": [
+    {
+      "arm": "native",
+      "by_position": [
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 1,
+            "observed": 2997
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 1,
+            "observed": 2997
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 1,
+            "observed": 2997
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 617,
+            "observed": 2997
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 617,
+            "observed": 2997
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 617,
+            "observed": 2997
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 1,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 1,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 20,
+            "relative_to_second_read": 1,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 26,
+            "relative_to_second_read": 9,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "offset": 27,
+            "relative_to_second_read": 10,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "offset": 28,
+            "relative_to_second_read": 10,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "offset": 29,
+            "relative_to_second_read": 10,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 2
+        },
+        {
+          "value": {
+            "offset": 30,
+            "relative_to_second_read": 11,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 2
+        },
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 1
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 1
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 1
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 617
+          },
+          "n": 24
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 617
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 617
+          },
+          "n": 12
+        },
+        {
+          "value": {
+            "kind": "exact"
+          },
+          "n": 240
+        }
+      ],
+      "by_token_and_distance": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 240
+        },
+        {
+          "value": [
+            0,
+            1,
+            2997
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            0,
+            2997,
+            1
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            0,
+            2997,
+            617
+          ],
+          "n": 48
+        },
+        {
+          "value": [
+            1,
+            2097,
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            9,
+            2097,
+            null
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            10,
+            2097,
+            null
+          ],
+          "n": 10
+        },
+        {
+          "value": [
+            11,
+            2097,
+            null
+          ],
+          "n": 2
+        }
+      ]
+    },
+    {
+      "arm": "correct",
+      "by_position": [
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 1,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 1,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 20,
+            "relative_to_second_read": 1,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 26,
+            "relative_to_second_read": 9,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 27,
+            "relative_to_second_read": 10,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 28,
+            "relative_to_second_read": 10,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 16
+        },
+        {
+          "value": {
+            "offset": 29,
+            "relative_to_second_read": 10,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 8
+        },
+        {
+          "value": {
+            "offset": 30,
+            "relative_to_second_read": 11,
+            "expected": 2097,
+            "observed": null
+          },
+          "n": 8
+        },
+        {
+          "value": {
+            "kind": "exact"
+          },
+          "n": 384
+        }
+      ],
+      "by_token_and_distance": [
+        {
+          "value": [
+            null,
+            null,
+            null
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            1,
+            2097,
+            null
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            9,
+            2097,
+            null
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            10,
+            2097,
+            null
+          ],
+          "n": 40
+        },
+        {
+          "value": [
+            11,
+            2097,
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "arm": "swapped",
+      "by_position": [
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 1,
+            "observed": 2997
+          },
+          "n": 64
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 1,
+            "observed": 2997
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 1,
+            "observed": 2997
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 617,
+            "observed": 2997
+          },
+          "n": 64
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 617,
+            "observed": 2997
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 617,
+            "observed": 2997
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 1
+          },
+          "n": 64
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 1
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 1
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 17,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 617
+          },
+          "n": 64
+        },
+        {
+          "value": {
+            "offset": 18,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 617
+          },
+          "n": 32
+        },
+        {
+          "value": {
+            "offset": 19,
+            "relative_to_second_read": 0,
+            "expected": 2997,
+            "observed": 617
+          },
+          "n": 32
+        }
+      ],
+      "by_token_and_distance": [
+        {
+          "value": [
+            0,
+            1,
+            2997
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            0,
+            617,
+            2997
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            0,
+            2997,
+            1
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            0,
+            2997,
+            617
+          ],
+          "n": 128
+        }
+      ]
+    }
+  ],
+  "native_to_correct": [
+    {
+      "source": [
+        null,
+        null
+      ],
+      "dest": [
+        null,
+        null
+      ],
+      "n": 240,
+      "affected": [
+        {
+          "value": [
+            "held_a",
+            "home_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_a",
+            "job_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_a",
+            "job_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "home_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "job_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "job_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "home_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "home_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "job_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "job_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "job_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "job_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "home_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "job_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "job_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        }
+      ],
+      "offsets": [
+        {
+          "value": [
+            null,
+            null
+          ],
+          "n": 240
+        }
+      ]
+    },
+    {
+      "source": [
+        1,
+        2997
+      ],
+      "dest": [
+        null,
+        null
+      ],
+      "n": 48,
+      "affected": [
+        {
+          "value": [
+            "held_a",
+            "job_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "job_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "job_first",
+            false,
+            "stop"
+          ],
+          "n": 16
+        }
+      ],
+      "offsets": [
+        {
+          "value": [
+            17,
+            null
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            18,
+            null
+          ],
+          "n": 12
+        },
+        {
+          "value": [
+            19,
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "source": [
+        617,
+        2997
+      ],
+      "dest": [
+        null,
+        null
+      ],
+      "n": 48,
+      "affected": [
+        {
+          "value": [
+            "held_a",
+            "job_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "job_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "job_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        }
+      ],
+      "offsets": [
+        {
+          "value": [
+            17,
+            null
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            18,
+            null
+          ],
+          "n": 12
+        },
+        {
+          "value": [
+            19,
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "source": [
+        2097,
+        null
+      ],
+      "dest": [
+        2097,
+        null
+      ],
+      "n": 80,
+      "affected": [
+        {
+          "value": [
+            "held_a",
+            "home_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "home_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "home_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "repeat_contrast",
+            "home_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "home_first",
+            false,
+            "home"
+          ],
+          "n": 16
+        }
+      ],
+      "offsets": [
+        {
+          "value": [
+            18,
+            18
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            19,
+            19
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            20,
+            20
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            26,
+            26
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            27,
+            27
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            28,
+            28
+          ],
+          "n": 4
+        },
+        {
+          "value": [
+            29,
+            29
+          ],
+          "n": 2
+        },
+        {
+          "value": [
+            30,
+            30
+          ],
+          "n": 2
+        }
+      ]
+    },
+    {
+      "source": [
+        2997,
+        1
+      ],
+      "dest": [
+        null,
+        null
+      ],
+      "n": 48,
+      "affected": [
+        {
+          "value": [
+            "held_a",
+            "home_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "home_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "home_first",
+            true,
+            "stop"
+          ],
+          "n": 16
+        }
+      ],
+      "offsets": [
+        {
+          "value": [
+            17,
+            null
+          ],
+          "n": 24
+        },
+        {
+          "value": [
+            18,
+            null
+          ],
+          "n": 12
+        },
+        {
+          "value": [
+            19,
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "source": [
+        2997,
+        617
+      ],
+      "dest": [
+        2097,
+        null
+      ],
+      "n": 48,
+      "affected": [
+        {
+          "value": [
+            "held_a",
+            "home_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "held_b",
+            "home_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        },
+        {
+          "value": [
+            "restate_omit",
+            "home_first",
+            true,
+            "home"
+          ],
+          "n": 16
+        }
+      ],
+      "offsets": [
+        {
+          "value": [
+            17,
+            26
+          ],
+          "n": 12
+        },
+        {
+          "value": [
+            17,
+            27
+          ],
+          "n": 12
+        },
+        {
+          "value": [
+            18,
+            28
+          ],
+          "n": 12
+        },
+        {
+          "value": [
+            19,
+            29
+          ],
+          "n": 6
+        },
+        {
+          "value": [
+            19,
+            30
+          ],
+          "n": 6
+        }
+      ]
+    }
+  ]
+}

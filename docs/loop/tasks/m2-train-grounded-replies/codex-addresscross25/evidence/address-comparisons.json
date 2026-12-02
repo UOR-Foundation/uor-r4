@@ -1,0 +1,541 @@
+{
+  "identity": {
+    "artifact": "2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302",
+    "reader": "9db7e8348bb0bdadee7502a35716d39dacb8e9c25e57f76338fe3fea91e1227b",
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+  },
+  "rows": 1628,
+  "fresh": [
+    {
+      "arm": "baseline",
+      "exact_first_stops_with_retry": 32,
+      "kept": 32,
+      "first": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 8
+      },
+      "returned": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "declaration-generated",
+      "exact_first_stops_with_retry": 0,
+      "kept": 0,
+      "first": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 16
+      },
+      "returned": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "declaration-native",
+      "exact_first_stops_with_retry": 0,
+      "kept": 0,
+      "first": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 16
+      },
+      "returned": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "declaration-wrong-user",
+      "exact_first_stops_with_retry": 0,
+      "kept": 0,
+      "first": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 16
+      },
+      "returned": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "native-generated",
+      "exact_first_stops_with_retry": 32,
+      "kept": 32,
+      "first": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 8
+      },
+      "returned": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "native-native",
+      "exact_first_stops_with_retry": 32,
+      "kept": 32,
+      "first": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 8
+      },
+      "returned": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "native-wrong-user",
+      "exact_first_stops_with_retry": 32,
+      "kept": 32,
+      "first": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 8
+      },
+      "returned": {
+        "stops": 32,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "question-generated",
+      "exact_first_stops_with_retry": 64,
+      "kept": 64,
+      "first": {
+        "stops": 64,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      },
+      "returned": {
+        "stops": 64,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "question-native",
+      "exact_first_stops_with_retry": 64,
+      "kept": 64,
+      "first": {
+        "stops": 64,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      },
+      "returned": {
+        "stops": 64,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "question-wrong-user",
+      "exact_first_stops_with_retry": 64,
+      "kept": 64,
+      "first": {
+        "stops": 64,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      },
+      "returned": {
+        "stops": 64,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    },
+    {
+      "arm": "stock",
+      "exact_first_stops_with_retry": 0,
+      "kept": 0,
+      "first": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      },
+      "returned": {
+        "stops": 0,
+        "repeats": 0,
+        "exact_pairs": 0,
+        "runs_with_off_target_release": 0
+      }
+    }
+  ],
+  "directions": [
+    {
+      "cohort": "fresh",
+      "arm": "declaration-native",
+      "phase": "first",
+      "order": "home_first",
+      "baseline_role": "declaration",
+      "choice": "unchanged",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 0,
+      "connector_id_changed": 0,
+      "connector_address_changed": 0,
+      "unchanged_whole_pass": 64,
+      "full_reply_gains": 0,
+      "full_reply_losses": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "declaration-native",
+      "phase": "first",
+      "order": "job_first",
+      "baseline_role": "question",
+      "choice": "changed",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 64,
+      "connector_id_changed": 64,
+      "connector_address_changed": 64,
+      "unchanged_whole_pass": 0,
+      "full_reply_gains": 0,
+      "full_reply_losses": 32
+    },
+    {
+      "cohort": "fresh",
+      "arm": "declaration-native",
+      "phase": "retry",
+      "order": "home_first",
+      "baseline_role": "declaration",
+      "choice": "unchanged",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 0,
+      "connector_id_changed": 0,
+      "connector_address_changed": 0,
+      "unchanged_whole_pass": 64,
+      "full_reply_gains": 0,
+      "full_reply_losses": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "declaration-native",
+      "phase": "retry",
+      "order": "job_first",
+      "baseline_role": "question",
+      "choice": "changed",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 64,
+      "connector_id_changed": 64,
+      "connector_address_changed": 64,
+      "unchanged_whole_pass": 0,
+      "full_reply_gains": 0,
+      "full_reply_losses": 32
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-native",
+      "phase": "first",
+      "order": "home_first",
+      "baseline_role": "declaration",
+      "choice": "changed",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 64,
+      "connector_id_changed": 64,
+      "connector_address_changed": 64,
+      "unchanged_whole_pass": 0,
+      "full_reply_gains": 32,
+      "full_reply_losses": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-native",
+      "phase": "first",
+      "order": "job_first",
+      "baseline_role": "question",
+      "choice": "unchanged",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 0,
+      "connector_id_changed": 0,
+      "connector_address_changed": 0,
+      "unchanged_whole_pass": 64,
+      "full_reply_gains": 0,
+      "full_reply_losses": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-native",
+      "phase": "retry",
+      "order": "home_first",
+      "baseline_role": "declaration",
+      "choice": "changed",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 64,
+      "connector_id_changed": 64,
+      "connector_address_changed": 64,
+      "unchanged_whole_pass": 0,
+      "full_reply_gains": 32,
+      "full_reply_losses": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-native",
+      "phase": "retry",
+      "order": "job_first",
+      "baseline_role": "question",
+      "choice": "unchanged",
+      "same_prefix": true,
+      "n": 64,
+      "only_source_may_differ": 64,
+      "source_changed": 0,
+      "connector_id_changed": 0,
+      "connector_address_changed": 0,
+      "unchanged_whole_pass": 64,
+      "full_reply_gains": 0,
+      "full_reply_losses": 0
+    }
+  ],
+  "successors": [
+    {
+      "cohort": "fresh",
+      "arm": "native-generated",
+      "phase": "first",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 0,
+      "token_changed": 32,
+      "source_changed": 32,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 32,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "native-generated",
+      "phase": "retry",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 0,
+      "token_changed": 32,
+      "source_changed": 32,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 32,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "native-wrong-user",
+      "phase": "first",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 32,
+      "token_changed": 0,
+      "source_changed": 0,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "native-wrong-user",
+      "phase": "retry",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 32,
+      "token_changed": 0,
+      "source_changed": 0,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-generated",
+      "phase": "first",
+      "order": "home_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 0,
+      "token_changed": 32,
+      "source_changed": 32,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 32,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-generated",
+      "phase": "first",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 0,
+      "token_changed": 32,
+      "source_changed": 32,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 32,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-generated",
+      "phase": "retry",
+      "order": "home_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 0,
+      "token_changed": 32,
+      "source_changed": 32,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 32,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-generated",
+      "phase": "retry",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 0,
+      "token_changed": 32,
+      "source_changed": 32,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 32,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-wrong-user",
+      "phase": "first",
+      "order": "home_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 32,
+      "token_changed": 0,
+      "source_changed": 0,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-wrong-user",
+      "phase": "first",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 32,
+      "token_changed": 0,
+      "source_changed": 0,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-wrong-user",
+      "phase": "retry",
+      "order": "home_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 32,
+      "token_changed": 0,
+      "source_changed": 0,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 0,
+      "gain": 0,
+      "loss": 0
+    },
+    {
+      "cohort": "fresh",
+      "arm": "question-wrong-user",
+      "phase": "retry",
+      "order": "job_first",
+      "completion": "continue",
+      "same_prefix": true,
+      "n": 32,
+      "native_matches": 32,
+      "matching_rival_pair": 32,
+      "token_changed": 0,
+      "source_changed": 0,
+      "previously_exhausted_at_intervention": 32,
+      "next_id_changed": 0,
+      "gain": 0,
+      "loss": 0
+    }
+  ]
+}

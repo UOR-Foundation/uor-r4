@@ -1,0 +1,88 @@
+{
+  "stage": [
+    {
+      "stage": "after_release",
+      "n": 216
+    },
+    {
+      "stage": "exact",
+      "n": 360
+    }
+  ],
+  "errors": [
+    {
+      "decision": "repeat",
+      "terminal": "home",
+      "stage": "after_release",
+      "expected": 2097,
+      "observed": null,
+      "n": 36,
+      "offsets": [
+        29,
+        31
+      ]
+    },
+    {
+      "decision": "signed_omit",
+      "terminal": "home",
+      "stage": "after_release",
+      "expected": 2097,
+      "observed": null,
+      "n": 36,
+      "offsets": [
+        20,
+        21
+      ]
+    },
+    {
+      "decision": "verified_false",
+      "terminal": "home",
+      "stage": "after_release",
+      "expected": 1,
+      "observed": 617,
+      "n": 72,
+      "offsets": [
+        27,
+        31
+      ]
+    },
+    {
+      "decision": "verified_false",
+      "terminal": "home",
+      "stage": "after_release",
+      "expected": 2097,
+      "observed": null,
+      "n": 72,
+      "offsets": [
+        20,
+        21
+      ]
+    }
+  ],
+  "missing_live_examples": [
+    {
+      "decision": "verified_false",
+      "stop": "home",
+      "issued": 617,
+      "wrong": [
+        20,
+        2097,
+        null
+      ],
+      "gate": 19,
+      "first_error": "after_release"
+    },
+    {
+      "decision": "repeat",
+      "stop": "home",
+      "issued": 2997,
+      "wrong": [
+        31,
+        2097,
+        null
+      ],
+      "gate": 20,
+      "first_error": "after_release"
+    }
+  ]
+}

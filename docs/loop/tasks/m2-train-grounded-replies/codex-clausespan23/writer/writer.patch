@@ -1,0 +1,334 @@
+diff -ru a/crates/uor-r4-discrete/src/instruction_carry.rs b/crates/uor-r4-discrete/src/instruction_carry.rs
+--- a/crates/uor-r4-discrete/src/instruction_carry.rs
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -82,6 +82,14 @@
+     Some((body.len() - content.len(), content))
+ }
+ 
++impl super::Asked {
++    /// Accepts a full sentence in the current user message, ending just before its period.
++    pub fn valid_pending_clause_span(&self, prompt: &[u32], span: [usize; 2]) -> bool {
++        let content = current_content(prompt, self.bos, self.eos);
++        Clause::addressed_pending(content, span).selects_span(span)
++    }
++}
++
+ impl InstructionCarry {
+     pub(super) fn intake_for_policy(
+         prompt: &[u32],
+diff -ru a/crates/uor-r4-discrete/src/instruction_clause_locator.rs b/crates/uor-r4-discrete/src/instruction_clause_locator.rs
+--- a/crates/uor-r4-discrete/src/instruction_clause_locator.rs
++++ b/crates/uor-r4-discrete/src/instruction_clause_locator.rs
+@@ -49,11 +49,11 @@
+     }
+ 
+     pub(super) fn locate(content: Option<(usize, &[u32])>) -> Self {
+-        Self::locate_with(content, clause_bytes)
++        Self::locate_with(content, |bytes, _| clause_bytes(bytes))
+     }
+ 
+     pub(super) fn before_terminal(content: Option<(usize, &[u32])>) -> Self {
+-        Self::locate_with(content, |bytes| {
++        Self::locate_with(content, |bytes, _| {
+             let terminal = clause_bytes(bytes)?;
+             let end = bytes[..terminal.start]
+                 .iter()
+@@ -68,9 +68,48 @@
+         })
+     }
+ 
++    pub(super) fn addressed_pending(content: Option<(usize, &[u32])>, span: [usize; 2]) -> Self {
++        let origin = content.map_or(0, |(start, _)| start);
++        Self::locate_with(content, |bytes, pieces| {
++            let invalid = "invalid_pending_clause_span";
++            let first = span[0].checked_sub(origin).ok_or(invalid)?;
++            let end = span[1].checked_sub(origin).ok_or(invalid)?;
++            let &(first_base, first_piece) = pieces.get(first).ok_or(invalid)?;
++            let &(end_base, delimiter) = pieces.get(end).ok_or(invalid)?;
++            if first >= end || delimiter != b"." {
++                return Err(invalid);
++            }
++            let &(last_base, last_piece) = pieces.get(end - 1).ok_or(invalid)?;
++            let start_byte = first_base + trim(first_piece).ok_or(invalid)?.start;
++            let end_byte = last_base + trim(last_piece).ok_or(invalid)?.end;
++            let sentence_end = |byte: &u8| matches!(byte, b'.' | b'!' | b'?');
++            let preceding = bytes[..start_byte]
++                .iter()
++                .rposition(sentence_end)
++                .map_or(0, |index| index + 1);
++            if end_base >= clause_bytes(bytes)?.start
++                || trim(&bytes[preceding..start_byte]).is_some()
++                || bytes[start_byte..end_byte].iter().any(sentence_end)
++            {
++                return Err(invalid);
++            }
++            Ok(start_byte..end_byte)
++        })
++    }
++
++    pub(super) fn selects_span(&self, [start, end]: [usize; 2]) -> bool {
++        self.status == "selected"
++            && self.token_offsets.first() == Some(&start)
++            && self
++                .token_offsets
++                .last()
++                .and_then(|offset| offset.checked_add(1))
++                == Some(end)
++    }
++
+     fn locate_with(
+         content: Option<(usize, &[u32])>,
+-        locate: impl FnOnce(&[u8]) -> Result<Range<usize>, &'static str>,
++        locate: impl FnOnce(&[u8], &[(usize, &[u8])]) -> Result<Range<usize>, &'static str>,
+     ) -> Self {
+         let mut clause = Self {
+             current_user_start: content.map(|(start, _)| start),
+@@ -93,7 +132,7 @@
+             pieces.push((bytes.len(), piece));
+             bytes.extend_from_slice(piece);
+         }
+-        let range = match locate(&bytes) {
++        let range = match locate(&bytes, &pieces) {
+             Ok(range) => range,
+             Err(status) => {
+                 clause.status = status;
+diff -ru a/crates/uor-r4-discrete/src/instruction_pending_reader.rs b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+--- a/crates/uor-r4-discrete/src/instruction_pending_reader.rs
++++ b/crates/uor-r4-discrete/src/instruction_pending_reader.rs
+@@ -12,15 +12,22 @@
+     Scope,
+     JobReference,
+     ScopeAndJobReference,
++    ScopeAndJobReferenceAt([usize; 2]),
+ }
+ 
+ impl ReaderMode {
+     fn has_scope(self) -> bool {
+-        matches!(self, Self::Scope | Self::ScopeAndJobReference)
++        matches!(
++            self,
++            Self::Scope | Self::ScopeAndJobReference | Self::ScopeAndJobReferenceAt(_)
++        )
+     }
+ 
+     fn has_job_reference(self) -> bool {
+-        matches!(self, Self::JobReference | Self::ScopeAndJobReference)
++        matches!(
++            self,
++            Self::JobReference | Self::ScopeAndJobReference | Self::ScopeAndJobReferenceAt(_)
++        )
+     }
+ }
+ 
+@@ -79,10 +86,16 @@
+         mode: ReaderMode,
+     ) -> Self {
+         let content = current_content(prompt, bos, eos);
++        let clause = match mode {
++            ReaderMode::ScopeAndJobReferenceAt(span) => {
++                locator::Clause::addressed_pending(content, span)
++            }
++            _ => locator::Clause::before_terminal(content),
++        };
+         let mut reader = Self {
+             bit: None,
+             status: "clause_unavailable",
+-            clause: locator::Clause::before_terminal(content),
++            clause,
+             verb: None,
+             object: None,
+             negator: None,
+@@ -628,6 +641,64 @@
+         ReaderMode::JobReference,
+         ReaderMode::ScopeAndJobReference,
+     ];
++
++    #[test]
++    fn addressed_pending_clause_changes_only_which_current_user_sentence_is_bound() {
++        let neutral = "I noticed the margin";
++        for (command, bit) in [
++            (
++                "After the initial pair, repeat the sentence about where I am employed",
++                true,
++            ),
++            (
++                "After the initial pair, do not repeat the sentence about where I am employed",
++                false,
++            ),
++        ] {
++            for (first, second) in [(command, neutral), (neutral, command)] {
++                let prompt = fenced(
++                    "Repeat the job sentence.",
++                    &format!("{first}. {second}. Finish. What now?"),
++                );
++                let content = current_content(&prompt, 0, 1);
++                let origin = content.unwrap().0;
++                let first_period = origin + first.len();
++                let second_start = first_period + 2;
++                let second_period = second_start + second.len();
++                let first_span = [origin, first_period];
++                let second_span = [second_start, second_period];
++                let native = ReaderInference::read(&prompt, 0, 1, ReaderMode::ScopeAndJobReference);
++                for (text, span) in [(first, first_span), (second, second_span)] {
++                    let addressed = ReaderInference::read(
++                        &prompt,
++                        0,
++                        1,
++                        ReaderMode::ScopeAndJobReferenceAt(span),
++                    );
++                    assert!(addressed.clause.selects_span(span));
++                    assert_eq!(addressed.bit, (text == command).then_some(bit));
++                    if text == second {
++                        assert_eq!(
++                            serde_json::to_vec(&addressed).unwrap(),
++                            serde_json::to_vec(&native).unwrap(),
++                        );
++                    }
++                }
++                for invalid in [
++                    [origin - 1, first_period],
++                    [origin + 1, first_period],
++                    [origin, first_period + 1],
++                    [origin, second_period],
++                    [first_period, first_period],
++                    [second_start, usize::MAX],
++                ] {
++                    assert!(
++                        !locator::Clause::addressed_pending(content, invalid).selects_span(invalid)
++                    );
++                }
++            }
++        }
++    }
+ 
+     #[test]
+     fn pending_scope_and_job_reference_are_independent_and_compose() {
+diff -ru a/crates/uor-r4-discrete/src/role_handoff.rs b/crates/uor-r4-discrete/src/role_handoff.rs
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -38,6 +38,7 @@
+     PendingScope,
+     PendingJobRef,
+     PendingScopeJob,
++    PendingScopeJobAt([usize; 2]),
+ }
+ 
+ impl RoleHandoffMode {
+@@ -49,7 +50,8 @@
+             | Self::PendingReader
+             | Self::PendingScope
+             | Self::PendingJobRef
+-            | Self::PendingScopeJob => SlotMode::SlotBind,
++            | Self::PendingScopeJob
++            | Self::PendingScopeJobAt(_) => SlotMode::SlotBind,
+             Self::SlotJob => SlotMode::SlotJob,
+             Self::SlotHome => SlotMode::SlotHome,
+             _ => return (self, None),
+@@ -71,6 +73,7 @@
+             Self::PendingScope => Some(ReaderMode::Scope),
+             Self::PendingJobRef => Some(ReaderMode::JobReference),
+             Self::PendingScopeJob => Some(ReaderMode::ScopeAndJobReference),
++            Self::PendingScopeJobAt(span) => Some(ReaderMode::ScopeAndJobReferenceAt(span)),
+             _ => None,
+         }
+     }
+@@ -94,7 +97,8 @@
+             | Self::PendingReader
+             | Self::PendingScope
+             | Self::PendingJobRef
+-            | Self::PendingScopeJob => FirstRoleMode::Eligible,
++            | Self::PendingScopeJob
++            | Self::PendingScopeJobAt(_) => FirstRoleMode::Eligible,
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+diff -ru a/docs/labs/question-causal-state/direct-retry/main.rs b/docs/labs/question-causal-state/direct-retry/main.rs
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -31,6 +31,36 @@
+ }
+ 
+ #[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct PendingAddress {
++    id: String,
++    start: usize,
++    end: usize,
++}
++
++fn pending_addresses(reader: &Reader, rows: &[Row], path: &str) -> Result<Vec<[usize; 2]>> {
++    let bytes = fs::read_to_string(path)?;
++    let mut lines = bytes.lines();
++    let mut spans = Vec::with_capacity(rows.len());
++    for row in rows {
++        let line = lines
++            .next()
++            .ok_or_else(|| format!("missing pending clause span on {}", row.id))?;
++        let input: PendingAddress = serde_json::from_str(line)
++            .map_err(|e| format!("invalid pending clause span on {}: {e}", row.id))?;
++        let span = [input.start, input.end];
++        if input.id != row.id || !reader.asked.valid_pending_clause_span(&row.prompt, span) {
++            return Err(format!("invalid pending clause span on {}", row.id).into());
++        }
++        spans.push(span);
++    }
++    if lines.next().is_some() {
++        return Err("extra pending clause spans".into());
++    }
++    Ok(spans)
++}
++
++#[derive(Deserialize)]
+ #[serde(rename_all = "lowercase")]
+ enum Role {
+     Job,
+@@ -326,9 +356,9 @@
+ 
+ fn main() -> Result<()> {
+     let args: Vec<_> = env::args().collect();
+-    if args.len() != 5 {
++    if !(5..=6).contains(&args.len()) {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|pending-none|pending-job|pending-inferred|slot-bind|slot-job|slot-home|pending-force-true|pending-force-false|pending-reader|pending-scope|pending-job-ref|pending-scope-job|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT [PENDING_ADDRESSES_JSONL]"
+                 .into(),
+         );
+     }
+@@ -388,6 +418,14 @@
+         "both" => Some(DirectRetryEvidencePolicy::Both),
+         _ => return Err("unknown direct-retry mode".into()),
+     };
++    if args.len() == 6
++        && !matches!(
++            policy,
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob)
++        )
++    {
++        return Err("pending clause spans require pending-scope-job".into());
++    }
+     let model = IntegerDiscreteModel::from_bytes(&fs::read(&args[1])?)?;
+     let reader = model.question_reader().ok_or("missing reader")?;
+     let input: Dispatch = serde_json::from_slice(&fs::read(&args[4])?)?;
+@@ -399,6 +437,10 @@
+     {
+         return Err("fixed form or artifact binding mismatch".into());
+     }
++    let spans = args
++        .get(5)
++        .map(|path| pending_addresses(&reader, &input.rows, path))
++        .transpose()?;
+     let form_words = reader.asked.forms_by_id();
+     let carrier_forms = [POST_HOME_JOB_FORM, POST_HOME_EOS_FORM]
+         .map(|id| json!({"id":id,"words":form_words.get(&id)}));
+@@ -410,7 +452,10 @@
+     }
+     let mut out = Vec::with_capacity(input.rows.len());
+     let mut ids = HashSet::with_capacity(input.rows.len());
+-    for row in input.rows {
++    for (index, row) in input.rows.into_iter().enumerate() {
++        let policy = spans.as_ref().map_or(policy, |spans| {
++            ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJobAt(spans[index]))
++        });
+         if row.id.is_empty() || !ids.insert(row.id.clone()) {
+             return Err(format!("empty or repeated row id: {}", row.id).into());
+         }

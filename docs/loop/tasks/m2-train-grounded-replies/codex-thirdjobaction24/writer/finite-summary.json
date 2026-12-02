@@ -1,0 +1,33 @@
+{
+  "rows": 64,
+  "previous_two_sentence_stops": 32,
+  "verified_third_releases": 32,
+  "native_choices": [
+    {
+      "token": 1,
+      "n": 4
+    },
+    {
+      "token": 617,
+      "n": 28
+    }
+  ],
+  "stop_own_literal_eos": 32,
+  "home_own_literal_opener": 32,
+  "native_suffix_matched_after_same_home_token": 28,
+  "home_terminals": [
+    {
+      "terminal": "cap",
+      "n": 16
+    },
+    {
+      "terminal": "eos",
+      "n": 16
+    }
+  ],
+  "cap_and_unverified_fixture": {
+    "id": "066bef5245dba085ea8fd28354d0aa8587b57bfff73a9c3d15582f73ef49b229",
+    "boundary": 37
+  },
+  "all_rows_checked": true
+}

@@ -1,0 +1,36 @@
+{
+  "by_role": [
+    {
+      "role": "home",
+      "issued": 32,
+      "first_job": 32,
+      "returned_job": 32,
+      "returned_home_row_available": 32,
+      "both_stored_literal": 32,
+      "retried": 32,
+      "winning_forms": [
+        {
+          "form": 9,
+          "n": 32
+        }
+      ]
+    },
+    {
+      "role": "job",
+      "issued": 32,
+      "first_job": 32,
+      "returned_job": 32,
+      "returned_home_row_available": 32,
+      "both_stored_literal": 32,
+      "retried": 32,
+      "winning_forms": [
+        {
+          "form": 9,
+          "n": 32
+        }
+      ]
+    }
+  ],
+  "same_active_form_lists": 32,
+  "pairs": 32
+}

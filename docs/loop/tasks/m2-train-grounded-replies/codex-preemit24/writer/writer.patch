@@ -1,0 +1,400 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2235,6 +2235,10 @@
+                     }
+                 }
+                 self.apply_terminal_swap(trace, prompt, index, cursor);
++                if self.preemit_abstains(trace, prompt, index, cursor) {
++                    trace.decode_end = DecodeEnd::PreemitAbstained;
++                    break;
++                }
+             }
+             let pending = diagnostic
+                 .as_deref()
+--- a/crates/uor-r4-discrete/src/instruction_source_finish.rs
++++ b/crates/uor-r4-discrete/src/instruction_source_finish.rs
+@@ -502,7 +502,40 @@
+     active: bool,
+ }
+ 
++#[derive(PartialEq, Eq, Serialize)]
++pub(in crate::conjunction) struct TerminalWitness {
++    action: State,
++    role_start: usize,
++    #[serde(flatten)]
++    clause: Span,
++}
++
++impl TerminalWitness {
++    pub(in crate::conjunction) fn read(prompt: &[u32], bos: u32, eos: u32) -> Option<Self> {
++        // Require the ordinary two-turn role layout before binding the clause to the current user.
++        super::super::assistant_next::previous_assistant(prompt, bos, eos, 1 + USER_MARKER.len())?;
++        let (role_start, ids) = current_content(prompt, bos, eos)?;
++        let clause = locator::Clause::locate(Some((role_start, ids)));
++        let span = Tape::read(role_start, ids)?.span(clause.byte_range()?, &clause)?;
++        let action = SourceFinish::plan_destination(&Plan::parse(prompt, bos, eos)?)?;
++        Some(Self { action, role_start, clause: span })
++    }
++}
++
+ impl SourceFinish {
++    pub(in crate::conjunction) fn select_witness(&mut self, live: Option<&TerminalWitness>,
++        offered: Option<&TerminalWitness>) -> (&'static str, Option<State>) {
++        match (live, offered) {
++            (None, _) => ("live_unverified", None),
++            (_, None) => ("missing_witness", None),
++            (Some(live), Some(offer)) if live == offer => {
++                self.terminal_override = Some(offer.action);
++                ("selected", Some(offer.action))
++            }
++            _ => ("witness_mismatch", None),
++        }
++    }
++
+     pub(in crate::conjunction) fn release_destination(&self) -> Option<State> {
+         self.terminal_override.or_else(|| Self::plan_destination(self.plan.as_ref()?))
+     }
+@@ -835,6 +868,35 @@
+             }
+         }
+         (prompt, emitted, [job, home])
++    }
++
++    #[test]
++    fn preemission_uses_authenticated_source_against_conflicting_cached_plan() {
++        fn witness(action: &str) -> TerminalWitness {
++            let (mut prompt, _, _) = input(action);
++            let first_eos = prompt.iter().position(|&id| id == 1).expect("previous assistant EOS");
++            prompt.insert(first_eos, HOME_OPENER[0]);
++            TerminalWitness::read(&prompt, 0, 1).expect("genuine original clause")
++        }
++        for (text, desired, competing, wrong) in [
++            ("Finish", State::Stop, "Copy the home sentence and finish", State::Home),
++            ("Copy the home sentence and finish", State::Home, "Finish", State::Stop),
++        ] {
++            let live = witness(text);
++            let matched = witness(text);
++            let rival = witness(competing);
++            let (stale_prompt, steps, [_, home]) = input(competing);
++            let mut finish = SourceFinish::new(ThirdPeriodPolicy::SourceFinish, &stale_prompt, 0, 1);
++            assert_eq!(finish.release_destination(), Some(wrong));
++            assert_eq!(finish.select_witness(Some(&live), Some(&rival)), ("witness_mismatch", None));
++            assert_eq!(finish.release_destination(), Some(wrong));
++            assert_eq!(finish.select_witness(Some(&live), Some(&matched)), ("selected", Some(desired)));
++            assert_eq!(finish.release_destination(), Some(desired));
++            assert_eq!(finish.prepare(&stale_prompt, &steps, steps.len(), wrong), desired);
++            if desired == State::Home {
++                assert_eq!(finish.effective.map(|s| s.first_source), Some(home));
++            }
++        }
+     }
+ 
+     #[test]
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -5,7 +5,7 @@
+ use super::home_entry::{HomeEntryEvent, HomeEntryPolicy, HomeGate, HomeTrace, HOME_OPENER};
+ use super::home_handoff::{HomeHandoff, HomeHandoffMode, HomeSeed};
+ use super::home_release::{HomeFactorial, HomeSpan};
+-use super::instruction_carry::{source_finish::SourceFinish, InstructionCarry};
++use super::instruction_carry::{source_finish::{SourceFinish, TerminalWitness}, InstructionCarry};
+ use super::job_carry::{CarryPolicy, JobCarry};
+ use super::job_copy::JobCopy;
+ use super::job_value::JobValueMode;
+@@ -143,6 +143,9 @@
+     MismatchPersistent,
+     MismatchPersistentObserve,
+     MismatchExhaust,
++    PreemitClean,
++    PreemitVerified,
++    PreemitWrong,
+     ExhaustWrong,
+     EvidenceRival,
+     EvidenceStale,
+@@ -151,7 +154,7 @@
+ impl OpeningProbe {
+     fn mismatch_policy(self) -> Option<bool> {
+         match self {
+-            Self::MismatchClean | Self::MismatchTransient | Self::MismatchPersistent | Self::MismatchExhaust => Some(true),
++            Self::PreemitClean | Self::PreemitVerified | Self::PreemitWrong | Self::MismatchClean | Self::MismatchTransient | Self::MismatchPersistent | Self::MismatchExhaust => Some(true),
+             Self::MismatchPersistentObserve => Some(false),
+             _ => None,
+         }
+@@ -194,10 +197,10 @@
+ }
+ 
+ #[derive(Clone, Copy)]
+-enum PassEvidence {
++enum PassEvidence<'a> {
+     Is(IsWitnessPolicy),
+     Copy(CopyEvidencePolicy, EntryCursorMode),
+-    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>, Option<bool>, OpeningProbe),
++    DirectRetry(DirectRetryEvidencePolicy, Option<HomeSeed>, Option<bool>, Option<bool>, OpeningProbe, Option<&'a [u32]>),
+ }
+ 
+ #[derive(Clone, Copy)]
+@@ -212,6 +215,7 @@
+     pub terminal_swap: Option<serde_json::Value>,
+     pub terminal_check: Option<serde_json::Value>,
+     pub mismatch_retry: Option<serde_json::Value>,
++    pub preemit: Option<serde_json::Value>,
+     pub empty_read: bool,
+     pub missed: bool,
+     pub reply: Vec<u32>,
+@@ -279,6 +283,7 @@
+     Cap,
+     Eos,
+     Exhausted,
++    PreemitAbstained,
+ }
+ 
+ impl DecodeEnd {
+@@ -287,6 +292,7 @@
+             Self::Cap => "cap",
+             Self::Eos => "eos",
+             Self::Exhausted => "exhausted",
++            Self::PreemitAbstained => "preemit_abstained",
+         }
+     }
+ }
+@@ -325,6 +331,9 @@
+     opening_probe: OpeningProbe,
+     suffix_enabled: bool,
+     swap_enabled: bool,
++    preemit_enabled: bool,
++    offered_witness: Option<TerminalWitness>,
++    preemit: Option<(usize, serde_json::Value)>,
+     terminal_swap: Option<serde_json::Value>,
+     suffix_read: Option<serde_json::Value>,
+     verified_open: Option<(usize, Named)>,
+@@ -369,6 +378,25 @@
+         }
+     }
+ 
++    pub(super) fn preemit_abstains(&self, trace: &mut CursorTrace, prompt: &[u32], index: usize,
++        cursor: Option<usize>) -> bool {
++        if !trace.preemit_enabled || trace.preemit.is_some()
++            || trace.steps.last().is_none_or(|last| last.raw[22] != PERIOD
++                || last.raw[21] == NO_WORD || Some(last.raw[21] as usize) != cursor)
++        { return false; }
++        let Some((at, site, home, period)) = self.terminal_context(trace, prompt) else { return false };
++        if at != index { return false; }
++        let Some(finish) = trace.source_finish.as_mut() else { return false };
++        let candidate = finish.release_destination();
++        let live = TerminalWitness::read(prompt, self.bos, self.eos);
++        let offer = trace.offered_witness.take();
++        let (status, selected) = finish.select_witness(live.as_ref(), offer.as_ref());
++        trace.preemit = Some((index, serde_json::json!({"index":index,"site":site,
++            "period_source":period,"home_source":home,"incoming_cursor":cursor,"candidate":candidate,
++            "live":live,"offered":offer,"selected":selected,"status":status})));
++        selected.is_none()
++    }
++
+     pub(super) fn post_home_read(&self, trace: &CursorTrace, decision: CursorDecision, at: &Place,
+         had_choice: bool) -> Option<PostHomeRead> {
+         if !trace.suffix_enabled || trace.suffix_read.is_some() || trace.verified_open.is_none()
+@@ -979,6 +1007,17 @@
+         retry_rival: Option<bool>,
+         job_open_rival: Option<bool>,
+         opening_probe: OpeningProbe,
++    ) -> Vec<CursorPass> {
++        self.direct_retry_with_witness(ladder, prompt, limit, forms, arm, third, policy, source, seed,
++            retry_rival, job_open_rival, opening_probe, None)
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn direct_retry_with_witness(
++        &self, ladder: &Ladder, prompt: &[u32], limit: usize, forms: &[u32], arm: CursorArm,
++        third: ThirdPeriodPolicy, policy: DirectRetryEvidencePolicy, source: Option<usize>,
++        seed: Option<HomeSeed>, retry_rival: Option<bool>, job_open_rival: Option<bool>,
++        opening_probe: OpeningProbe, witness: Option<&[u32]>,
+     ) -> Vec<CursorPass> {
+         self.run_persistent_retry_diagnostic(
+             ladder,
+@@ -987,7 +1026,7 @@
+             forms,
+             arm,
+             third,
+-            PassEvidence::DirectRetry(policy, seed, retry_rival, job_open_rival, opening_probe),
++            PassEvidence::DirectRetry(policy, seed, retry_rival, job_open_rival, opening_probe, witness),
+             source,
+         )
+     }
+@@ -1025,7 +1064,7 @@
+         forms: &[u32],
+         arm: CursorArm,
+         third: ThirdPeriodPolicy,
+-        evidence: PassEvidence,
++        evidence: PassEvidence<'_>,
+         source: Option<usize>,
+     ) -> Vec<CursorPass> {
+         self.run_cursor_diagnostic_with_witness(
+@@ -1117,11 +1156,11 @@
+             Option<HomeHandoffMode>,
+             Option<FormOrderMode>,
+         )>,
+-        evidence: Option<PassEvidence>,
++        evidence: Option<PassEvidence<'_>>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         let mismatch_policy = match evidence {
+-            Some(PassEvidence::DirectRetry(_, _, _, _, probe)) => probe.mismatch_policy(),
++            Some(PassEvidence::DirectRetry(_, _, _, _, probe, _)) => probe.mismatch_policy(),
+             _ => None,
+         };
+         for empty_read in [false, true] {
+@@ -1177,8 +1216,13 @@
+             trace.home_handoff = fourth_home_policy
+                 .and_then(|(_, _, _, mode, _)| mode)
+                 .map(|mode| HomeHandoff::new(mode, prompt, home.map(|(_, source)| source)));
+-            if let Some(PassEvidence::DirectRetry(_, _, _, mode, probe)) = evidence {
+-                trace.swap_enabled = matches!(probe, OpeningProbe::MismatchPersistent | OpeningProbe::MismatchPersistentObserve);
++            if let Some(PassEvidence::DirectRetry(_, _, _, mode, probe, witness)) = evidence {
++                trace.preemit_enabled = empty_read && matches!(probe, OpeningProbe::PreemitClean | OpeningProbe::PreemitVerified | OpeningProbe::PreemitWrong);
++                if trace.preemit_enabled {
++                    let tape = if probe == OpeningProbe::PreemitWrong { witness } else { Some(prompt) };
++                    trace.offered_witness = tape.and_then(|ids| TerminalWitness::read(ids, self.bos, self.eos));
++                }
++                trace.swap_enabled = matches!(probe, OpeningProbe::PreemitVerified | OpeningProbe::PreemitWrong | OpeningProbe::MismatchPersistent | OpeningProbe::MismatchPersistentObserve);
+                 if !empty_read {
+                     trace.job_open_rival = mode;
+                     trace.opening_probe = probe.opener();
+@@ -1254,7 +1298,7 @@
+             });
+             let mut job_evidence = None;
+             let first_probe = match evidence {
+-                Some(PassEvidence::DirectRetry(_, _, _, _, probe)) if !empty_read => probe,
++                Some(PassEvidence::DirectRetry(_, _, _, _, probe, _)) if !empty_read => probe,
+                 _ => OpeningProbe::Off,
+             };
+             let period_guard = if first_probe.gated() && trace.verified_open.is_some() {
+@@ -1347,11 +1391,20 @@
+             } else {
+                 (None, None)
+             };
++            let preemit = trace.preemit.take().map(|(index, mut event)| {
++                let step = trace.steps.get(index);
++                event["emitted"] = serde_json::json!(step.is_some());
++                event["row_form"] = serde_json::json!(step.and_then(|s| (s.raw[2] != NO_WORD).then_some(s.raw[2])));
++                event["row_token"] = serde_json::json!(step.map(|s| s.raw[22]));
++                event["row_source"] = serde_json::json!(step.and_then(|s| (s.raw[21] != NO_WORD).then_some(s.raw[21])));
++                event
++            });
+             passes.push(CursorPass {
+                 discarded,
+                 exhaustion_retry,
+                 terminal_check,
+                 mismatch_retry,
++                preemit,
+                 terminal_swap: trace.terminal_swap,
+                 empty_read,
+                 missed,
+@@ -1454,6 +1507,9 @@
+             opening_probe: OpeningProbe::Off,
+             suffix_enabled: false,
+             swap_enabled: false,
++            preemit_enabled: false,
++            offered_witness: None,
++            preemit: None,
+             terminal_swap: None,
+             suffix_read: None,
+             verified_open: None,
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -10,6 +10,27 @@
+ 
+ type Result<T> = std::result::Result<T, Box<dyn std::error::Error>>;
+ const LIMIT: usize = 48;
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct WitnessPacket { rows: Vec<WitnessRow> }
++
++#[derive(Deserialize)]
++#[serde(deny_unknown_fields)]
++struct WitnessRow { id: String, prompt: Vec<u32> }
++
++fn witness_tapes(path: Option<&String>, inputs: &[Row]) -> Result<std::collections::HashMap<String, Vec<u32>>> {
++    let mut result = std::collections::HashMap::new();
++    let Some(path) = path else { return Ok(result) };
++    let requested: HashSet<_> = inputs.iter().map(|row| row.id.as_str()).collect();
++    let packet: WitnessPacket = serde_json::from_slice(&fs::read(path)?)?;
++    for row in packet.rows {
++        if !requested.contains(row.id.as_str()) || result.insert(row.id, row.prompt).is_some() {
++            return Err("unknown or duplicate witness row".into());
++        }
++    }
++    Ok(result)
++}
+ 
+ #[derive(Deserialize)]
+ #[serde(deny_unknown_fields)]
+@@ -254,6 +275,7 @@
+     job_open_rival: Option<bool>,
+     probe: OpeningProbe,
+     limit: usize,
++    witness: Option<&[u32]>,
+ ) -> Result<Value> {
+     let raw = match mode {
+         None => reader.asked.entry_cursor_diagnostic(
+@@ -266,7 +288,7 @@
+             EntryCursorMode::Direct,
+             source,
+         ),
+-        Some(evidence) => reader.asked.direct_retry_opening_probe(
++        Some(evidence) => reader.asked.direct_retry_with_witness(
+             &reader.ladder,
+             prompt,
+             limit,
+@@ -277,7 +299,7 @@
+             source,
+             seed,
+             retry_rival,
+-            job_open_rival, probe,
++            job_open_rival, probe, witness,
+         ),
+     };
+     let mut passes = Vec::with_capacity(raw.len());
+@@ -382,6 +404,7 @@
+         }
+         if let Some(event) = pass.terminal_swap { value["terminal_swap"] = event; }
+         if let Some(event) = pass.mismatch_retry { value["mismatch_retry"] = event; }
++        if let Some(event) = pass.preemit { value["preemit"] = event; }
+         if let Some(event) = pass.terminal_check { value["terminal_check"] = event; }
+         if let Some(event) = pass.exhaustion_retry {
+             value["exhaustion_retry"] = event;
+@@ -542,6 +565,9 @@
+     }
+     let (probe, base_mode) = match args[2].as_str() {
+         "exhaust-clean" | "cap21-exhaust" => (OpeningProbe::ExhaustClean, "pending-job-open-seed"),
++        "preemit-clean" => (OpeningProbe::PreemitClean, "pending-job-open-seed"),
++        "preemit-verified" => (OpeningProbe::PreemitVerified, "pending-job-open-seed"),
++        "preemit-wrong" => (OpeningProbe::PreemitWrong, "pending-job-open-seed"),
+         "mismatch-clean" | "mismatch-cap21" => (OpeningProbe::MismatchClean, "pending-job-open-seed"),
+         "mismatch-transient" => (OpeningProbe::MismatchTransient, "pending-job-open-seed"),
+         "mismatch-persistent" => (OpeningProbe::MismatchPersistent, "pending-job-open-seed"),
+@@ -729,7 +755,7 @@
+         ThirdPeriodPolicy::RoleHandoff(
+             RoleHandoffMode::PendingScopeJob | RoleHandoffMode::PendingOpeningAddressed { .. },
+         ) => {}
+-        _ if sidecar.is_some() => {
++        _ if sidecar.is_some() && probe != OpeningProbe::PreemitWrong => {
+             return Err(
+                 "addresses require pending-scope-job or an addressed opening policy".into(),
+             );
+@@ -757,6 +783,7 @@
+     {
+         return Err("fixed form or artifact binding mismatch".into());
+     }
++    let witnesses = witness_tapes(sidecar.filter(|_| probe == OpeningProbe::PreemitWrong), &input.rows)?;
+     let clause_spans = match (policy, sidecar) {
+         (ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::PendingScopeJob), Some(path)) => {
+             Some(pending_addresses(&reader, &input.rows, path)?)
+@@ -858,6 +885,7 @@
+             },
+             probe,
+             limit,
++            witnesses.get(&row.id).map(Vec::as_slice),
+         )?;
+         let candidate_words: Vec<_> = forms
+             .iter()

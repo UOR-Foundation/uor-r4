@@ -1,0 +1,7 @@
+# Fresh ordinary Wick capture
+
+The panel uses the #4164 frozen ordinary client, D11 and tokenizer with literal-role protocol 2 and a 48-token cap. It crosses eight new value pairs, both assignments, four frames, three ending words and matched stop and continue instructions. Form IDs, physical entry addresses, prompt tokens and ordinary reply tokens are the only writer inputs apart from ID and role. Intent, labels and wordings remain in the assessor's inputs. The first-user declaration's token 435 is independently located on the saved prompt tape and belongs to a position distinct from any generated second-assistant token.
+
+The frozen Rust capture emits actual two-turn CLI scripts. The capture verifier checks the first assistant EOS and preserved prompt history, bound source slices, stop reasons, complete paired balance, zero overlap with the 7,328 indexed earlier rows through #4164 and training scans of turns and values in both bare and leading-space encoding. The Git scan uses the recorded main revision. A stock max-token stop is reachable and is retained as such. Independently encoded reference replies must fit the cap including EOS.
+
+On Wick, build the owned capture release target with cargo and run the capture tool's prepare command, followed by the preparation, finalization and question-sealing shell scripts. Run the capture verifier and the declaration-rival filter against frozen capture records before replaying the new packet. Raw records and the checksum manifests are stored in the Wick run.

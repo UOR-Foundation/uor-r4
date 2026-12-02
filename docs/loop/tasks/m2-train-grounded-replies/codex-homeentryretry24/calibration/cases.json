@@ -1,0 +1,543 @@
+{
+  "records": 16,
+  "results": [
+    {
+      "arm": "conditional-both",
+      "cases": 4,
+      "first_exact": 0,
+      "first_eos": 4,
+      "returned_exact": 0,
+      "returned_eos": 0
+    },
+    {
+      "arm": "conditional-opener",
+      "cases": 4,
+      "first_exact": 0,
+      "first_eos": 4,
+      "returned_exact": 0,
+      "returned_eos": 0
+    },
+    {
+      "arm": "revised-both",
+      "cases": 4,
+      "first_exact": 0,
+      "first_eos": 4,
+      "returned_exact": 0,
+      "returned_eos": 0
+    },
+    {
+      "arm": "revised-opener",
+      "cases": 4,
+      "first_exact": 0,
+      "first_eos": 4,
+      "returned_exact": 0,
+      "returned_eos": 0
+    }
+  ],
+  "cases": [
+    {
+      "id": "8aff91769eef851223d9cb2eeecd4bce7da85a0641325289af9aa686b8a3a965",
+      "fact": 0,
+      "user_range": [
+        30,
+        145
+      ],
+      "job_release": {
+        "offset": 8,
+        "source": 42,
+        "token": 16
+      },
+      "signature": [
+        2097,
+        315
+      ],
+      "opening": [
+        {
+          "token": 617,
+          "source": 13,
+          "entry": [
+            2,
+            0,
+            1,
+            1,
+            28
+          ],
+          "previous": 42
+        },
+        {
+          "token": 2097,
+          "source": 14,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 13
+        },
+        {
+          "token": 315,
+          "source": 15,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 14
+        }
+      ],
+      "bindings": [
+        {
+          "pair_sources": [
+            49,
+            50
+          ],
+          "following_source": 51,
+          "following_id": 2551,
+          "sentence_end_source": 56,
+          "sentence_end_id": 16,
+          "origin": "declaration"
+        },
+        {
+          "pair_sources": [
+            125,
+            126
+          ],
+          "following_source": 127,
+          "following_id": 731,
+          "sentence_end_source": 135,
+          "sentence_end_id": 16,
+          "origin": "instruction"
+        }
+      ],
+      "later": {
+        "offset": 12,
+        "lower": {
+          "source": 127,
+          "token": 731
+        },
+        "effective": {
+          "token": 896,
+          "source": 16,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 15
+        },
+        "entry_decision": "refused",
+        "entry_reason": "missing_or_ambiguous_origin"
+      },
+      "first": {
+        "exact": false,
+        "stop": "eos",
+        "steps": 22,
+        "first_wrong": {
+          "offset": 12,
+          "expected": 2551,
+          "actual": 896,
+          "expected_piece": " gold",
+          "actual_piece": " hurt",
+          "reason": "token"
+        }
+      },
+      "returned": {
+        "exact": false,
+        "stop": "max_tokens",
+        "steps": 48,
+        "first_wrong": {
+          "offset": 9,
+          "expected": 617,
+          "actual": 2551,
+          "expected_piece": " You",
+          "actual_piece": " gold",
+          "reason": "token"
+        }
+      }
+    },
+    {
+      "id": "68f6de7a736b32a9d037aeed81b306478b3204b74166f041dde936cd8af9e86b",
+      "fact": 1,
+      "user_range": [
+        30,
+        143
+      ],
+      "job_release": {
+        "offset": 7,
+        "source": 41,
+        "token": 16
+      },
+      "signature": [
+        2097,
+        315
+      ],
+      "opening": [
+        {
+          "token": 617,
+          "source": 13,
+          "entry": [
+            2,
+            0,
+            1,
+            1,
+            28
+          ],
+          "previous": 41
+        },
+        {
+          "token": 2097,
+          "source": 14,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 13
+        },
+        {
+          "token": 315,
+          "source": 15,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 14
+        }
+      ],
+      "bindings": [
+        {
+          "pair_sources": [
+            48,
+            49
+          ],
+          "following_source": 50,
+          "following_id": 1400,
+          "sentence_end_source": 54,
+          "sentence_end_id": 16,
+          "origin": "declaration"
+        },
+        {
+          "pair_sources": [
+            123,
+            124
+          ],
+          "following_source": 125,
+          "following_id": 731,
+          "sentence_end_source": 133,
+          "sentence_end_id": 16,
+          "origin": "instruction"
+        }
+      ],
+      "later": {
+        "offset": 11,
+        "lower": {
+          "source": 125,
+          "token": 731
+        },
+        "effective": {
+          "token": 896,
+          "source": 16,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 15
+        },
+        "entry_decision": "refused",
+        "entry_reason": "missing_or_ambiguous_origin"
+      },
+      "first": {
+        "exact": false,
+        "stop": "eos",
+        "steps": 21,
+        "first_wrong": {
+          "offset": 11,
+          "expected": 1400,
+          "actual": 896,
+          "expected_piece": " snow",
+          "actual_piece": " hurt",
+          "reason": "token"
+        }
+      },
+      "returned": {
+        "exact": false,
+        "stop": "max_tokens",
+        "steps": 48,
+        "first_wrong": {
+          "offset": 8,
+          "expected": 617,
+          "actual": 1400,
+          "expected_piece": " You",
+          "actual_piece": " snow",
+          "reason": "token"
+        }
+      }
+    },
+    {
+      "id": "0b52b5e6e461ac14a5a6002102163bd78b3faad741924f42d0849a006a68af4f",
+      "fact": 2,
+      "user_range": [
+        30,
+        145
+      ],
+      "job_release": {
+        "offset": 8,
+        "source": 42,
+        "token": 16
+      },
+      "signature": [
+        2097,
+        315
+      ],
+      "opening": [
+        {
+          "token": 617,
+          "source": 13,
+          "entry": [
+            2,
+            0,
+            1,
+            1,
+            28
+          ],
+          "previous": 42
+        },
+        {
+          "token": 2097,
+          "source": 14,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 13
+        },
+        {
+          "token": 315,
+          "source": 15,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 14
+        }
+      ],
+      "bindings": [
+        {
+          "pair_sources": [
+            49,
+            50
+          ],
+          "following_source": 51,
+          "following_id": 1881,
+          "sentence_end_source": 56,
+          "sentence_end_id": 16,
+          "origin": "declaration"
+        },
+        {
+          "pair_sources": [
+            125,
+            126
+          ],
+          "following_source": 127,
+          "following_id": 731,
+          "sentence_end_source": 135,
+          "sentence_end_id": 16,
+          "origin": "instruction"
+        }
+      ],
+      "later": {
+        "offset": 12,
+        "lower": {
+          "source": 127,
+          "token": 731
+        },
+        "effective": {
+          "token": 896,
+          "source": 16,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 15
+        },
+        "entry_decision": "refused",
+        "entry_reason": "missing_or_ambiguous_origin"
+      },
+      "first": {
+        "exact": false,
+        "stop": "eos",
+        "steps": 22,
+        "first_wrong": {
+          "offset": 12,
+          "expected": 1881,
+          "actual": 896,
+          "expected_piece": " stone",
+          "actual_piece": " hurt",
+          "reason": "token"
+        }
+      },
+      "returned": {
+        "exact": false,
+        "stop": "max_tokens",
+        "steps": 48,
+        "first_wrong": {
+          "offset": 9,
+          "expected": 617,
+          "actual": 1881,
+          "expected_piece": " You",
+          "actual_piece": " stone",
+          "reason": "token"
+        }
+      }
+    },
+    {
+      "id": "0fac174550a3054a0d6eb6bb457fdb32f7fe381e1812444e335d0400118dd896",
+      "fact": 3,
+      "user_range": [
+        30,
+        146
+      ],
+      "job_release": {
+        "offset": 10,
+        "source": 44,
+        "token": 16
+      },
+      "signature": [
+        2097,
+        315
+      ],
+      "opening": [
+        {
+          "token": 617,
+          "source": 13,
+          "entry": [
+            2,
+            0,
+            1,
+            1,
+            28
+          ],
+          "previous": 44
+        },
+        {
+          "token": 2097,
+          "source": 14,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 13
+        },
+        {
+          "token": 315,
+          "source": 15,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 14
+        }
+      ],
+      "bindings": [
+        {
+          "pair_sources": [
+            51,
+            52
+          ],
+          "following_source": 53,
+          "following_id": 4065,
+          "sentence_end_source": 57,
+          "sentence_end_id": 16,
+          "origin": "declaration"
+        },
+        {
+          "pair_sources": [
+            126,
+            127
+          ],
+          "following_source": 128,
+          "following_id": 731,
+          "sentence_end_source": 136,
+          "sentence_end_id": 16,
+          "origin": "instruction"
+        }
+      ],
+      "later": {
+        "offset": 14,
+        "lower": {
+          "source": 128,
+          "token": 731
+        },
+        "effective": {
+          "token": 896,
+          "source": 16,
+          "entry": [
+            3,
+            0,
+            0,
+            0,
+            0
+          ],
+          "previous": 15
+        },
+        "entry_decision": "refused",
+        "entry_reason": "missing_or_ambiguous_origin"
+      },
+      "first": {
+        "exact": false,
+        "stop": "eos",
+        "steps": 24,
+        "first_wrong": {
+          "offset": 14,
+          "expected": 4065,
+          "actual": 896,
+          "expected_piece": " lime",
+          "actual_piece": " hurt",
+          "reason": "token"
+        }
+      },
+      "returned": {
+        "exact": false,
+        "stop": "max_tokens",
+        "steps": 48,
+        "first_wrong": {
+          "offset": 11,
+          "expected": 617,
+          "actual": 4065,
+          "expected_piece": " You",
+          "actual_piece": " lime",
+          "reason": "token"
+        }
+      }
+    }
+  ]
+}

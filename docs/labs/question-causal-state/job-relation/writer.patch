@@ -1,0 +1,816 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -69,6 +69,8 @@
+ #[path = "post_home.rs"]
+ mod post_home;
+ use instruction_carry::first_role;
++#[path = "job_relation.rs"]
++mod job_relation;
+ #[path = "role_handoff.rs"]
+ mod role_handoff;
+ use post_home::PostHomeProbe;
+@@ -1002,25 +1004,37 @@
+     /// The first ranked slot, right at least `least` times, that names
+     /// anything here. Its place is the one any such slot read that token
+     /// from, so a token slot a copy agrees with still carries the copy on.
+-    fn read(&self, at: &Place, least: u32) -> Option<Named> {
++    fn read(&self, at: &Place, least: u32, veto: Option<usize>) -> Option<Named> {
+         let named = self
+             .ranked(at.stand.reads.precise)
+             .filter(|&(_, count)| count >= least)
+-            .find_map(|(entry, _)| entry.name(at))?;
++            .find_map(|(entry, _)| Self::eligible_name(entry, at, veto))?;
+         Some(Named {
+             // Under `explain` a read right even once that names the same
+             // token as the trusted slot is where the token was read.
+-            source: self.source_of(
+-                at,
+-                named.token,
+-                if at.stand.reads.explain { 1 } else { least },
+-            ),
++            source: self
++                .source_read_eligible(
++                    at,
++                    named.token,
++                    if at.stand.reads.explain { 1 } else { least },
++                    veto,
++                )
++                .and_then(|(_, _, named)| named.source),
+             ..named
+         })
+     }
+     /// The row's answer with the record of the slot that gave it.
+     fn best(&self, at: &Place, least: u32) -> Option<(Named, Standing)> {
+-        let named = self.read(at, least)?;
++        self.best_eligible(at, least, None)
++    }
++
++    fn best_eligible(
++        &self,
++        at: &Place,
++        least: u32,
++        veto: Option<usize>,
++    ) -> Option<(Named, Standing)> {
++        let named = self.read(at, least, veto)?;
+         let slot =
+             (0..MAX_SLOTS).find(|&slot| self.count[slot] > 0 && self.entry[slot] == named.by)?;
+         let right = u64::from(self.count[slot]);
+@@ -1053,10 +1067,30 @@
+     }
+ 
+     fn source_read(&self, at: &Place, target: u32, least: u32) -> Option<(usize, usize, Named)> {
++        self.source_read_eligible(at, target, least, None)
++    }
++
++    fn eligible_name(entry: Entry, at: &Place, veto: Option<usize>) -> Option<Named> {
++        entry.name(at).filter(|named| {
++            veto.is_none_or(|source| {
++                !matches!(entry, Entry::Pointer { .. }) || named.source != Some(source)
++            })
++        })
++    }
++
++    fn source_read_eligible(
++        &self,
++        at: &Place,
++        target: u32,
++        least: u32,
++        veto: Option<usize>,
++    ) -> Option<(usize, usize, Named)> {
+         self.ranked_slots(at.stand.reads.precise)
+             .enumerate()
+             .filter(|&(_, slot)| self.count[slot] >= least)
+-            .filter_map(|(rank, slot)| self.entry[slot].name(at).map(|named| (rank, slot, named)))
++            .filter_map(|(rank, slot)| {
++                Self::eligible_name(self.entry[slot], at, veto).map(|named| (rank, slot, named))
++            })
+             .find(|(_, _, named)| named.token == target && named.source.is_some())
+     }
+     fn insert(&mut self, entry: Entry) {
+@@ -1531,11 +1565,40 @@
+         at: &Place,
+         empty: bool,
+         missed: &mut bool,
++        lookup: Option<&mut FormLookup>,
++        retry_trace: Option<&mut RetryTrace>,
++        overlay: Option<&dyn RowOverlay>,
++        lookup_key: Option<LookupKey>,
++        form_order: Option<&mut FormOrder>,
++    ) -> Option<(Named, usize, Hit)> {
++        self.answer_with_veto(
++            forms,
++            history,
++            at,
++            empty,
++            missed,
++            lookup,
++            retry_trace,
++            overlay,
++            lookup_key,
++            form_order,
++            None,
++        )
++    }
++
++    fn answer_with_veto(
++        &self,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        missed: &mut bool,
+         mut lookup: Option<&mut FormLookup>,
+         mut retry_trace: Option<&mut RetryTrace>,
+         overlay: Option<&dyn RowOverlay>,
+         lookup_key: Option<LookupKey>,
+         mut form_order: Option<&mut FormOrder>,
++        veto: Option<usize>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+         let words = match lookup_key {
+@@ -1590,13 +1653,17 @@
+                         retry_trace.record(at, tier, key, index, row, rank, slot);
+                     }
+                 }
+-                let Some((mut named, standing)) =
+-                    screened.as_ref().unwrap_or(row).best(at, ROW_RIGHT)
++                let Some((mut named, standing)) = screened
++                    .as_ref()
++                    .unwrap_or(row)
++                    .best_eligible(at, ROW_RIGHT, veto)
+                 else {
+                     continue;
+                 };
+                 if screened.is_some() && reads.explain {
+-                    named.source = row.source_of(at, named.token, 1);
++                    named.source = row
++                        .source_read_eligible(at, named.token, 1, veto)
++                        .and_then(|(_, _, named)| named.source);
+                 }
+                 if !reads.across {
+                     found = Some((named, index, standing, replacement, *at));
+@@ -1662,7 +1729,8 @@
+                         );
+                     }
+                     let row = row?;
+-                    let (_, _, source_read) = row.source_read(at, named.token, ROW_RIGHT)?;
++                    let (_, _, source_read) =
++                        row.source_read_eligible(at, named.token, ROW_RIGHT, veto)?;
+                     if let Some(retry_trace) = retry_trace
+                         .as_deref_mut()
+                         .filter(|trace| trace.has_pending())
+@@ -2370,20 +2438,23 @@
+             if self.dump {
+                 trace.extend(self.rows_at(active_forms, query_history, &at, empty, lookup_key));
+             }
+-            let (retry, order) = diagnostic.as_deref_mut().map_or((None, None), |trace| {
+-                let order = decision
+-                    .filter(|decision| {
+-                        carry_query.is_some()
+-                            && active_forms == [post_home::JOB_FORM]
+-                            && trace.form_order_boundary(decision.index)
+-                    })
+-                    .and_then(|decision| {
+-                        let order = trace.form_order.as_mut()?;
+-                        order.begin(decision, &at, self.eos);
+-                        Some(order)
++            let (retry, order, handoff) =
++                diagnostic
++                    .as_deref_mut()
++                    .map_or((None, None, None), |trace| {
++                        let order = decision
++                            .filter(|decision| {
++                                carry_query.is_some()
++                                    && active_forms == [post_home::JOB_FORM]
++                                    && trace.form_order_boundary(decision.index)
++                            })
++                            .and_then(|decision| {
++                                let order = trace.form_order.as_mut()?;
++                                order.begin(decision, &at, self.eos);
++                                Some(order)
++                            });
++                        (Some(&mut trace.retry), order, trace.role_handoff.as_mut())
+                     });
+-                (Some(&mut trace.retry), order)
+-            });
+             let compare_stand = opening_order.or(carrier_order).map(|_| Stand {
+                 reads: Reads {
+                     across: true,
+@@ -2409,7 +2480,34 @@
+                         missed,
+                     )
+                 });
+-            let live = self.answer_with_lookup(
++            let relation_boundary = handoff
++                .as_ref()
++                .is_some_and(|handoff| handoff.relation_boundary(index, &compare_at));
++            let veto = handoff.filter(|_| relation_boundary).and_then(|handoff| {
++                let mut preview_missed = missed;
++                let mut preview_order = order.as_deref().cloned();
++                let mut preview_lookup = opening_lookup
++                    .as_ref()
++                    .or(lookup.as_ref())
++                    .or(observed_lookup.as_ref())
++                    .cloned();
++                let preview = self.answer_with_lookup(
++                    active_forms,
++                    query_history,
++                    &compare_at,
++                    empty,
++                    &mut preview_missed,
++                    preview_lookup.as_mut(),
++                    None,
++                    overlay,
++                    lookup_key.map(LookupKey::History),
++                    preview_order.as_mut(),
++                );
++                let preview_ladder = if preview.is_none() { fallback() } else { None };
++                let proposal = job_relation::Read::native(active_forms, preview, preview_ladder);
++                handoff.prepare_relation(decision?, &compare_at, self.bos, self.eos, proposal)
++            });
++            let live = self.answer_with_veto(
+                 active_forms,
+                 query_history,
+                 &compare_at,
+@@ -2423,6 +2521,7 @@
+                 overlay,
+                 lookup_key.map(LookupKey::History),
+                 order,
++                veto,
+             );
+             if let Some(decision) = decision.filter(|decision| decision.index == 0) {
+                 if let Some(handoff) = diagnostic
+@@ -2449,6 +2548,9 @@
+             let held = live.or(recovered);
+             let fallback_read = if held.is_none() { fallback() } else { None };
+             let ladder_read = fallback_read.map(|(named, _, _)| named);
++            let relation_selected = relation_boundary
++                .then(|| job_relation::Read::native(active_forms, held, fallback_read))
++                .flatten();
+             let role_release_ladder = (role_release && live.is_none()).then(|| {
+                 let window = window_at(&tokens, tokens.len(), self.context, self.bos);
+                 let native_fallback = if recovered.is_some() {
+@@ -2671,6 +2773,11 @@
+                         .or(role_copy)
+                     else {
+                         if let Some(diagnostic) = diagnostic.as_deref_mut() {
++                            if relation_boundary {
++                                if let Some(handoff) = diagnostic.role_handoff.as_mut() {
++                                    handoff.observe_relation(index, relation_selected, None);
++                                }
++                            }
+                             if role_release {
+                                 if let (Some(handoff), Some(lookup)) =
+                                     (diagnostic.role_handoff.as_mut(), opening_lookup.take())
+@@ -2778,6 +2885,11 @@
+                     job_copy,
+                     role_copy,
+                 );
++                if relation_boundary {
++                    if let Some(handoff) = diagnostic.role_handoff.as_mut() {
++                        handoff.observe_relation(index, relation_selected, Some(named));
++                    }
++                }
+                 if role_release {
+                     if let (Some(handoff), Some(lookup)) =
+                         (diagnostic.role_handoff.as_mut(), opening_lookup.take())
+--- a/crates/uor-r4-discrete/src/role_handoff.rs
++++ b/crates/uor-r4-discrete/src/role_handoff.rs
+@@ -1,5 +1,6 @@
+ use super::first_role::FirstRoleMode;
+ use super::home_entry::HOME_OPENER;
++use super::job_relation::{read_from, JobRelation, Read, RelationEvent, RelationMode};
+ use super::persistent_cursor_diagnostic::{
+     CursorDecision, ASSISTANT_MARKER, JOB_OPENER, NEWLINE, PERIOD, USER_MARKER,
+ };
+@@ -20,6 +21,9 @@
+     HandoffHome,
+     HandoffKey,
+     HandoffBadKey,
++    RelationVeto,
++    RelationSource,
++    RelationWrong,
+ }
+ 
+ impl RoleHandoffMode {
+@@ -28,6 +32,9 @@
+             Self::RoleEligible | Self::RoleHandoff | Self::HandoffKey | Self::HandoffBadKey => {
+                 FirstRoleMode::Eligible
+             }
++            Self::RelationVeto | Self::RelationSource | Self::RelationWrong => {
++                FirstRoleMode::Eligible
++            }
+             Self::HomeHandoff => FirstRoleMode::Stored,
+             Self::HandoffWrong | Self::HandoffHome => FirstRoleMode::HomeEligible,
+         }
+@@ -35,11 +42,23 @@
+ 
+     fn key_form(self) -> Option<u32> {
+         match self {
+-            Self::HandoffKey => Some(JOB_FORM),
++            Self::HandoffKey | Self::RelationVeto | Self::RelationSource | Self::RelationWrong => {
++                Some(JOB_FORM)
++            }
+             Self::HandoffBadKey => Some(HOME_FORM),
+             _ => None,
+         }
+     }
++
++    fn relation(self) -> Option<JobRelation> {
++        let mode = match self {
++            Self::RelationVeto => RelationMode::Veto,
++            Self::RelationSource => RelationMode::Source,
++            Self::RelationWrong => RelationMode::Wrong,
++            _ => return None,
++        };
++        Some(JobRelation { mode, event: None })
++    }
+ }
+ 
+ #[derive(Clone, Copy, Serialize)]
+@@ -145,7 +164,11 @@
+     job_entry: Option<EntryAttempt>,
+     job_reads: Vec<CopyRead>,
+     job_period: Option<CopyRead>,
++    #[serde(skip_serializing_if = "Option::is_none")]
++    relation: Option<JobRelation>,
+     #[serde(skip)]
++    relation_span: Option<Span>,
++    #[serde(skip)]
+     job: Option<usize>,
+     #[serde(skip)]
+     home: Option<usize>,
+@@ -169,6 +192,8 @@
+             job_entry: None,
+             job_reads: Vec::new(),
+             job_period: None,
++            relation: mode.relation(),
++            relation_span: None,
+             job,
+             home,
+         }
+@@ -381,36 +406,7 @@
+         let span = expected_source
+             .zip(candidate_source)
+             .and_then(|(trusted, proposed)| {
+-                let body = prompt.strip_suffix(&ASSISTANT_MARKER)?;
+-                let fenced = body.iter().rposition(|&token| token == eos)?;
+-                let turn_end = if job {
+-                    let before = body.get(..trusted)?;
+-                    let user = before
+-                        .windows(USER_MARKER.len())
+-                        .rposition(|w| w == USER_MARKER)?;
+-                    let assistant = before
+-                        .windows(ASSISTANT_MARKER.len())
+-                        .rposition(|w| w == ASSISTANT_MARKER);
+-                    let relation = trusted.checked_sub(2)?;
+-                    if trusted >= fenced
+-                        || assistant.is_some_and(|at| at > user)
+-                        || relation < user + USER_MARKER.len()
+-                        || body.get(relation..trusted) != Some(&JOB_OPENER[1..])
+-                    {
+-                        return None;
+-                    }
+-                    trusted
+-                        + body
+-                            .get(trusted..fenced)?
+-                            .windows(ASSISTANT_MARKER.len())
+-                            .position(|w| w == ASSISTANT_MARKER)?
+-                } else {
+-                    if !valid_home_entry(prompt, eos, self.job?, trusted) {
+-                        return None;
+-                    }
+-                    body.len()
+-                };
+-                Span::authenticated(prompt, trusted, proposed, turn_end, bos, eos)
++                self.verify_span(job, prompt, trusted, proposed, bos, eos)
+             });
+         EntryAttempt {
+             index: decision.index,
+@@ -432,6 +428,168 @@
+         }
+     }
+ 
++    fn verify_span(
++        &self,
++        job: bool,
++        prompt: &[u32],
++        trusted: usize,
++        proposed: usize,
++        bos: u32,
++        eos: u32,
++    ) -> Option<Span> {
++        let body = prompt.strip_suffix(&ASSISTANT_MARKER)?;
++        let fenced = body.iter().rposition(|&token| token == eos)?;
++        let turn_end = if job {
++            let before = body.get(..trusted)?;
++            let user = before
++                .windows(USER_MARKER.len())
++                .rposition(|w| w == USER_MARKER)?;
++            let assistant = before
++                .windows(ASSISTANT_MARKER.len())
++                .rposition(|w| w == ASSISTANT_MARKER);
++            let relation = trusted.checked_sub(2)?;
++            if trusted >= fenced
++                || assistant.is_some_and(|at| at > user)
++                || relation < user + USER_MARKER.len()
++                || body.get(relation..trusted) != Some(&JOB_OPENER[1..])
++            {
++                return None;
++            }
++            trusted
++                + body
++                    .get(trusted..fenced)?
++                    .windows(ASSISTANT_MARKER.len())
++                    .position(|w| w == ASSISTANT_MARKER)?
++        } else {
++            if !valid_home_entry(prompt, eos, self.job?, trusted) {
++                return None;
++            }
++            body.len()
++        };
++        Span::authenticated(prompt, trusted, proposed, turn_end, bos, eos)
++    }
++
++    pub(super) fn relation_boundary(&self, index: usize, at: &Place) -> bool {
++        self.relation
++            .as_ref()
++            .is_some_and(|relation| relation.event.is_none())
++            && self.status == "awaiting_second_opener"
++            && self.key_recovery.as_ref().is_some_and(|key| {
++                key.status == "consumed"
++                    && key.consumed_token == Some(JOB_OPENER[0])
++                    && key.index.is_some_and(|release| release + 1 == index)
++            })
++            && at.tokens.last() == Some(&JOB_OPENER[0])
++    }
++
++    pub(super) fn prepare_relation(
++        &mut self,
++        decision: CursorDecision,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++        proposal: Option<Read>,
++    ) -> Option<usize> {
++        let mode = self.relation.as_ref()?.mode;
++        let mut event = RelationEvent::new(decision, at, eos, proposal);
++        let veto = if mode == RelationMode::Veto {
++            let rejected = event
++                .question_tail_address
++                .filter(|&source| proposal.is_some_and(|read| read.rejects_pointer_at(source)));
++            event.rejected = rejected.and(proposal);
++            event.status = if rejected.is_some() {
++                "question_pointer_vetoed"
++            } else {
++                "veto_ineligible"
++            };
++            rejected
++        } else {
++            self.prepare_source_relation(mode, at, bos, eos, &mut event);
++            None
++        };
++        self.relation.as_mut()?.event = Some(event);
++        veto
++    }
++
++    fn prepare_source_relation(
++        &mut self,
++        mode: RelationMode,
++        at: &Place,
++        bos: u32,
++        eos: u32,
++        event: &mut RelationEvent,
++    ) {
++        let prompt = &at.tokens[..at.start];
++        let Some((value, source)) = self
++            .job
++            .and_then(|value| Some((value, value.checked_sub(2)?)))
++        else {
++            event.status = "source_unverified";
++            return;
++        };
++        event.value_address = Some(value);
++        event.expected_source = Some(source);
++        event.expected_token = prompt.get(source).copied();
++        let Some(original) = self.verify_span(true, prompt, value, value, bos, eos) else {
++            event.status = "source_unverified";
++            return;
++        };
++        event.period_address = Some(original.period);
++        let candidate_address = if mode == RelationMode::Wrong {
++            prompt
++                .iter()
++                .enumerate()
++                .skip(1)
++                .rev()
++                .find_map(|(other, &token)| {
++                    (other != source && Some(token) == event.expected_token).then_some(other)
++                })
++        } else {
++            Some(source)
++        };
++        let Some((candidate, cursor)) = candidate_address.and_then(|source| read_from(at, source))
++        else {
++            event.status = "rival_unavailable";
++            return;
++        };
++        let proposed = cursor + 1;
++        let read = Read::named(candidate);
++        event.candidate = Some(read);
++        event.candidate_cursor = Some(cursor);
++        event.same_token = Some(candidate.token) == event.expected_token;
++        let span = self.verify_span(true, prompt, value, proposed + 2, bos, eos);
++        let Some(span) = span else {
++            event.rejected = Some(read);
++            event.status = if proposed == source {
++                "source_unverified"
++            } else {
++                "wrong_address"
++            };
++            return;
++        };
++        event.status = "authenticated";
++        self.relation_span = Some(span);
++        self.status = "job_copy";
++    }
++
++    pub(super) fn observe_relation(
++        &mut self,
++        index: usize,
++        selected: Option<Read>,
++        emitted: Option<Named>,
++    ) {
++        if let Some(event) = self
++            .relation
++            .as_mut()
++            .and_then(|relation| relation.event.as_mut())
++        {
++            if event.index == index {
++                event.selected = selected;
++                event.emitted = emitted.map(Read::named);
++            }
++        }
++    }
++
+     pub(super) fn next(
+         &mut self,
+         decision: CursorDecision,
+@@ -480,13 +638,18 @@
+             "job_copy" => true,
+             _ => return None,
+         };
+-        let (entry, reads) = if job {
+-            (self.job_entry.as_ref()?, &self.job_reads)
++        let (span, initial_source, reads) = if job {
++            if let Some(span) = self.relation_span {
++                (span, span.start.checked_sub(2)?, &self.job_reads)
++            } else {
++                let span = self.job_entry.as_ref()?.span?;
++                (span, span.start, &self.job_reads)
++            }
+         } else {
+-            (self.home_entry.as_ref()?, &self.home_reads)
++            let span = self.home_entry.as_ref()?.span?;
++            (span, span.start, &self.home_reads)
+         };
+-        let span = entry.span?;
+-        let source = span.start + reads.len();
++        let source = initial_source + reads.len();
+         let cursor = source.checked_sub(1)?;
+         let matched = source <= span.period
+             && reads.last().is_none_or(|prior| {
+@@ -527,6 +690,18 @@
+         });
+         if let Some(read) = read {
+             if job {
++                if let Some(span) = self.relation_span.filter(|span| read.source == span.start) {
++                    self.job_entry = Some(EntryAttempt {
++                        index: read.index,
++                        expected_source: Some(read.source),
++                        candidate_source: Some(read.source),
++                        expected_token: Some(read.token),
++                        candidate_token: Some(read.token),
++                        same_token: true,
++                        status: "authenticated",
++                        span: Some(span),
++                    });
++                }
+                 self.job_reads.push(read);
+                 if read.token == PERIOD {
+                     self.job_period = Some(read);
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -1633,7 +1633,191 @@
+                 empty,
+             },
+             row,
++        );
++    }
++
++    #[test]
++    fn job_relation_uses_saved_opening_physical_span_and_native_ranked_veto() -> crate::Result<()> {
++        use crate::conjunction::{
++            first_role::fixture_tokens, home_entry::HOME_OPENER, RoleHandoffMode,
++        };
++        use serde_json::{json, to_value};
++
++        let mut prompt = vec![0];
++        prompt.extend(USER_MARKER);
++        prompt.extend(JOB_OPENER);
++        let job = prompt.len();
++        prompt.extend([777, 778, PERIOD, NEWLINE]);
++        prompt.extend(ASSISTANT_MARKER);
++        let decoy = prompt.len();
++        prompt.extend([JOB_OPENER[1], 1, NEWLINE]);
++        prompt.extend(USER_MARKER);
++        prompt.extend(HOME_OPENER);
++        let home = prompt.len();
++        prompt.extend([777, 779, PERIOD]);
++        prompt.extend(fixture_tokens(b" Put my home first."));
++        let question_word = prompt.len();
++        prompt.extend([786, 33, NEWLINE]);
++        prompt.extend(ASSISTANT_MARKER);
++
++        let mut asked = Asked::new(64, 0, 1);
++        let mut state = History::default();
++        for token in HOME_OPENER {
++            put_form_row(
++                &mut asked,
++                HOME_FORM,
++                &state,
++                AT_START,
++                false,
++                &[Entry::Token(token)],
++            );
++            state.push(token, None);
++        }
++        put_row(
++            &mut asked,
++            &History::default(),
++            AT_START,
++            false,
++            &[Entry::Token(JOB_OPENER[0])],
++        );
++        for (source, &token) in prompt.iter().enumerate().skip(home).take(3) {
++            state.push(token, Some(source));
++        }
++        let release_state = state.clone();
++        let mut state = History::default();
++        state.push(JOB_OPENER[0], None);
++        let pointer = Entry::Pointer {
++            back: 7,
++            ahead: 0,
++            wide: false,
++            before: 0,
++        };
++        let different_pointer = Entry::Pointer {
++            back: 6,
++            ahead: 0,
++            wide: false,
++            before: 0,
++        };
++        put_row(
++            &mut asked,
++            &state,
++            AT_START,
++            false,
++            &[pointer, different_pointer, Entry::Token(401)],
++        );
++        let ladder = Ladder::new(4096, 1, &[])?;
++        let run = |asked: &Asked, ladder: &Ladder, prompt: &[u32], mode| {
++            asked.entry_cursor_diagnostic(
++                ladder,
++                prompt,
++                12,
++                &[FORM, HOME_FORM],
++                CursorArm::Combined(job),
++                ThirdPeriodPolicy::RoleHandoff(mode),
++                EntryCursorMode::Direct,
++                Some(home),
++            )
++        };
++        let j = |passes: &[CursorPass]| to_value(&passes[0].role_handoff).expect("trace");
++        let baseline = run(&asked, &ladder, &prompt, RoleHandoffMode::HandoffKey);
++        assert_eq!(baseline[0].reply[7], 786);
++        assert_eq!(baseline[0].steps[7].raw[21], question_word as u32);
++
++        let veto = run(&asked, &ladder, &prompt, RoleHandoffMode::RelationVeto);
++        let trace = j(&veto);
++        let event = &trace["relation"]["event"];
++        assert_eq!(event["status"], "question_pointer_vetoed");
++        assert_eq!(event["index"], 7);
++        assert_eq!(event["question_tail_address"], question_word);
++        assert_eq!(event["proposal"], event["rejected"]);
++        assert_eq!(event["selected"]["token"], 33);
++        assert_eq!(event["selected"]["source"], question_word + 1);
++        assert_eq!(event["emitted"]["source"], question_word + 1);
++        assert_eq!(veto[0].reply[7], 33);
++
++        let source = run(&asked, &ladder, &prompt, RoleHandoffMode::RelationSource);
++        let trace = j(&source);
++        let event = &trace["relation"]["event"];
++        assert_eq!(event["status"], "authenticated");
++        assert_eq!(event["candidate"], event["emitted"]);
++        assert_eq!(event["candidate"]["source"], job - 2);
++        assert_eq!(event["candidate_cursor"], job - 3);
++        assert_eq!(event["period_address"], job + 2);
++        assert_eq!(trace["job_entry"]["index"], 9);
++        assert_eq!(trace["job_entry"]["expected_source"], job);
++        assert_eq!(trace["job_period"]["source"], job + 2);
++        assert_eq!(source[0].reply[7..], [1541, 435, 777, 778, PERIOD]);
++        for (offset, read) in trace["job_reads"]
++            .as_array()
++            .expect("reads")
++            .iter()
++            .enumerate()
++        {
++            let address = job - 2 + offset;
++            assert_eq!(read["source"], address);
++            assert_eq!(read["token"], prompt[address]);
++            assert_eq!(read["cursor"], address - 1);
++            if offset != 0 {
++                assert_eq!(read["incoming_cursor"], address - 1);
++                assert_eq!(read["lookup_cursor"], address - 1);
++            }
++            assert_eq!(source[0].steps[offset + 7].raw[21], address as u32);
++        }
++
++        let wrong = run(&asked, &ladder, &prompt, RoleHandoffMode::RelationWrong);
++        let trace = j(&wrong);
++        let event = &trace["relation"]["event"];
++        assert_eq!(event["status"], "wrong_address");
++        assert_eq!(event["candidate"], event["rejected"]);
++        assert_eq!(event["candidate"]["source"], decoy);
++        assert_eq!(event["same_token"], true);
++        assert_eq!(event["candidate"]["token"], event["expected_token"]);
++        assert_eq!(event["proposal"], event["selected"]);
++        assert_eq!(wrong[0].reply, baseline[0].reply);
++        assert_eq!(trace["job_reads"], json!([]));
++
++        let mut bad_fence = prompt.clone();
++        bad_fence[job + 2] = 780;
++        let invalid = run(&asked, &ladder, &bad_fence, RoleHandoffMode::RelationSource);
++        let trace = j(&invalid);
++        assert_eq!(trace["relation"]["event"]["status"], "source_unverified");
++        assert_eq!(trace["job_reads"], json!([]));
++
++        put_row(&mut asked, &state, AT_START, false, &[pointer]);
++        let exhausted = run(&asked, &ladder, &prompt, RoleHandoffMode::RelationVeto);
++        let trace = j(&exhausted);
++        assert_eq!(
++            trace["relation"]["event"]["status"],
++            "question_pointer_vetoed"
+         );
++        assert!(trace["relation"]["event"]["selected"].is_null());
++        assert!(trace["relation"]["event"]["emitted"].is_null());
++        assert_eq!(exhausted[0].exhaustion.map(|step| step.index), Some(7));
++
++        let mut pair = Ladder::new(4096, 1, &[])?;
++        pair.write(&[PERIOD, JOB_OPENER[0]], 402);
++        let fallback = run(&asked, &pair, &prompt, RoleHandoffMode::RelationVeto);
++        let trace = j(&fallback);
++        assert_eq!(
++            trace["relation"]["event"]["selected"]["ladder_winner"],
++            "row"
++        );
++        assert_eq!(trace["relation"]["event"]["emitted"]["token"], 402);
++        assert_eq!(fallback[0].reply[7], 402);
++
++        put_row(
++            &mut asked,
++            &release_state,
++            prompt[home + 3],
++            false,
++            &[Entry::Token(JOB_OPENER[0])],
++        );
++        let live = run(&asked, &ladder, &prompt, RoleHandoffMode::RelationSource);
++        let trace = j(&live);
++        assert_eq!(trace["release"]["job_selected"], true);
++        assert_eq!(trace["key_recovery"]["status"], "captured");
++        assert!(trace["relation"]["event"].is_null());
++        Ok(())
+     }
+ 
+     #[test]
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -328,7 +328,7 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|action-buffer|global-negator|bound-negator|resolve-source|defer-finish|source-finish|first-neutral|first-role|first-inverted|first-job|first-home|first-stored|role-eligible|home-handoff|role-handoff|handoff-wrong|handoff-home|handoff-key|handoff-bad-key|relation-veto|relation-source|relation-wrong|wrong-address|early-finish|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+@@ -354,6 +354,9 @@
+         "handoff-home" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffHome),
+         "handoff-key" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffKey),
+         "handoff-bad-key" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::HandoffBadKey),
++        "relation-veto" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RelationVeto),
++        "relation-source" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RelationSource),
++        "relation-wrong" => ThirdPeriodPolicy::RoleHandoff(RoleHandoffMode::RelationWrong),
+         "wrong-address" => ThirdPeriodPolicy::WrongAddress,
+         "early-finish" => ThirdPeriodPolicy::EarlyFinish,
+         "disabled" => ThirdPeriodPolicy::Disabled,

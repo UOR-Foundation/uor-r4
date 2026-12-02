@@ -1,0 +1,6086 @@
+[
+  {
+    "arm": "baseline",
+    "phase": "initial",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "baseline",
+    "phase": "returned",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "correct",
+    "phase": "initial",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 18,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "correct",
+    "phase": "returned",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 18,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "swapped",
+    "phase": "initial",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "swapped",
+    "phase": "returned",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "inferred",
+    "phase": "initial",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 16
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 16
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "241cb8f9e73f172eee47ac4e09c40aab2430e6a8ebc423741f60902d8ba77ee0",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "204230f3ee9ddea982066427d56e7727b389e9207364714aad694b86af11a81c",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0668fe5cd5b8117e5af3aee1543d30859f5fa46f302be52e6214db90c6debe11",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 18,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "036aafbcd683762057123f8c3074cf02d7e7d39c5d922511769f6ab283e35416",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "inferred",
+    "phase": "returned",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 16
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 16
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 16
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 16
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 16
+          },
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 16
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          },
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "241cb8f9e73f172eee47ac4e09c40aab2430e6a8ebc423741f60902d8ba77ee0",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "204230f3ee9ddea982066427d56e7727b389e9207364714aad694b86af11a81c",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0668fe5cd5b8117e5af3aee1543d30859f5fa46f302be52e6214db90c6debe11",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 18,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "036aafbcd683762057123f8c3074cf02d7e7d39c5d922511769f6ab283e35416",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "none",
+    "phase": "initial",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 18,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "none",
+    "phase": "returned",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              617,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              1,
+              true,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              617,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              1,
+              false,
+              false
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "one sentence early",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              null,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          20,
+          2097,
+          null
+        ],
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 18,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 617,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 19,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "at requested release",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 1,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          2997,
+          617
+        ],
+        "due": null,
+        "terminal_lookup": 19,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 617,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": null,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          18,
+          2997,
+          1
+        ],
+        "due": null,
+        "terminal_lookup": 18,
+        "terminal_index_relative_to_second": 0,
+        "timing": "one sentence early",
+        "did_repeat": false,
+        "first_after_two": 1,
+        "expected": 2997,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": null,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "job",
+    "phase": "initial",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  },
+  {
+    "arm": "job",
+    "phase": "returned",
+    "n": 384,
+    "cells": [
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              false
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "home_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 32,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 32
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 32
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 32
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              617,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": false,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              1,
+              2997,
+              false,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "other index",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              2997,
+              false
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "home",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              617
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              617,
+              617,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      },
+      {
+        "order": "job_first",
+        "owed": true,
+        "terminal": "stop",
+        "n": 64,
+        "after_second": [
+          {
+            "value": [
+              2997,
+              2997,
+              true,
+              true
+            ],
+            "n": 64
+          }
+        ],
+        "lookup": [
+          {
+            "value": [
+              "at requested release",
+              1
+            ],
+            "n": 64
+          }
+        ],
+        "at_due": [
+          {
+            "value": [
+              1,
+              1,
+              true
+            ],
+            "n": 64
+          }
+        ]
+      }
+    ],
+    "examples": [
+      {
+        "id": "01dcbe6c92c861b49a30a175003ed8a9cf3a46ef48e5b844a1d5c3e4befeb0ed",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          19,
+          617,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "044add5770bf250a38ce666f13bf9c6e1494964ef04228737e19802868d9d335",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0df9a69b4f5d5c368cc533a8c7585815f4ce65bb2fd0622bf0f84cae1633f917",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          28,
+          2097,
+          null
+        ],
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "050b337bd8b09d4538e4745d8fdd8f8c579b5616780efb5284141d1ad8b28ae4",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      },
+      {
+        "id": "00cd078917d1fb966745a05022d29136ebeb481274a806f6424ddfdfc2c758d7",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "exact": false,
+        "wrong": [
+          18,
+          617,
+          2997
+        ],
+        "due": 18,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 617,
+        "branch": false,
+        "terminal_winner": 617,
+        "token_at_due": 2997,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "018e9f224db67fb2783d5fcd8539e43432daefcbb5f0b0ac4a0712e088d86a65",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "exact": false,
+        "wrong": [
+          19,
+          1,
+          2997
+        ],
+        "due": 19,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "other index",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 1,
+        "branch": false,
+        "terminal_winner": 1,
+        "token_at_due": 2997,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": 1541
+      },
+      {
+        "id": "0055c094ffd2a7af24c22f9e5afc4485bdd8d56b2d34843f398189c22897c9bc",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "exact": true,
+        "wrong": null,
+        "due": 29,
+        "terminal_lookup": 29,
+        "terminal_index_relative_to_second": 10,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 617,
+        "token_at_due": 617,
+        "next_expected": 617,
+        "token_after_correct_terminal_at_due": 2097
+      },
+      {
+        "id": "00dc6c56289fdc85c426d4eed179cee1599ba26f93d90d369541fbd0a5403f15",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "exact": true,
+        "wrong": null,
+        "due": 27,
+        "terminal_lookup": 27,
+        "terminal_index_relative_to_second": 9,
+        "timing": "at requested release",
+        "did_repeat": true,
+        "first_after_two": 2997,
+        "expected": 2997,
+        "branch": true,
+        "terminal_winner": 1,
+        "token_at_due": 1,
+        "next_expected": 1,
+        "token_after_correct_terminal_at_due": null
+      }
+    ]
+  }
+]

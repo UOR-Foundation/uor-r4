@@ -1,0 +1,237 @@
+{
+  "moved_failure": null,
+  "moved_pass": [
+    {
+      "id": "99639bc0d909e2b2dd16fcacb98ff3d52c97ac7c7f18e3f2757d98f49934b146",
+      "pair": "0:familiar:exactly:1:omit:0:late:home",
+      "placement": "standard",
+      "stop": "home",
+      "owed": false,
+      "order": [
+        "job",
+        "home"
+      ],
+      "job": 11,
+      "home": 69,
+      "home_end": 76,
+      "home_value": " brown fern alcove",
+      "job_value": " brown clock foundry",
+      "first_word": " brown",
+      "candidate": {
+        "declaration_start": 61,
+        "value_end": 76,
+        "value_start": 69
+      },
+      "discovered_start": 69,
+      "job_proposal": 11,
+      "foil_status": "wrong_address",
+      "foil_attempts": 0,
+      "supplied": {
+        "exact": true,
+        "visible": null,
+        "physical": null,
+        "termination": "eos",
+        "late_opener": 19,
+        "value_source": 69,
+        "period_source": 76,
+        "released_token": 1
+      },
+      "discovered": {
+        "exact": true,
+        "visible": null,
+        "physical": null,
+        "termination": "eos",
+        "late_opener": 19,
+        "value_source": 69,
+        "period_source": 76,
+        "released_token": 1
+      },
+      "late": {
+        "exact": false,
+        "visible": {
+          "index": 30,
+          "expected": "<EOS>",
+          "emitted": " You",
+          "expected_source": null,
+          "source": null
+        },
+        "physical": {
+          "index": 22,
+          "expected": " brown",
+          "emitted": " brown",
+          "expected_source": 69,
+          "source": null
+        },
+        "termination": "cap",
+        "late_opener": 19,
+        "value_source": null,
+        "period_source": null,
+        "released_token": null
+      },
+      "first": {
+        "exact": true,
+        "visible": null,
+        "physical": null,
+        "termination": "eos",
+        "late_opener": 19,
+        "value_source": 69,
+        "period_source": 76,
+        "released_token": 1
+      },
+      "retried": false
+    },
+    {
+      "id": "129a73b787de2bdd678db5f1374adaebc5f1faa6bb5229dd98624a0d6c4de80a",
+      "pair": "0:familiar:exactly:1:omit:0:late:home",
+      "placement": "after_clauses",
+      "stop": "home",
+      "owed": false,
+      "order": [
+        "job",
+        "home"
+      ],
+      "job": 11,
+      "home": 124,
+      "home_end": 131,
+      "home_value": " brown fern alcove",
+      "job_value": " brown clock foundry",
+      "first_word": " brown",
+      "candidate": {
+        "declaration_start": 116,
+        "value_end": 131,
+        "value_start": 124
+      },
+      "discovered_start": 124,
+      "job_proposal": 11,
+      "foil_status": "wrong_address",
+      "foil_attempts": 0,
+      "supplied": {
+        "exact": true,
+        "visible": null,
+        "physical": null,
+        "termination": "eos",
+        "late_opener": 19,
+        "value_source": 124,
+        "period_source": 131,
+        "released_token": 1
+      },
+      "discovered": {
+        "exact": true,
+        "visible": null,
+        "physical": null,
+        "termination": "eos",
+        "late_opener": 19,
+        "value_source": 124,
+        "period_source": 131,
+        "released_token": 1
+      },
+      "late": {
+        "exact": false,
+        "visible": {
+          "index": 30,
+          "expected": "<EOS>",
+          "emitted": " You",
+          "expected_source": null,
+          "source": null
+        },
+        "physical": {
+          "index": 22,
+          "expected": " brown",
+          "emitted": " brown",
+          "expected_source": 124,
+          "source": null
+        },
+        "termination": "cap",
+        "late_opener": 19,
+        "value_source": null,
+        "period_source": null,
+        "released_token": null
+      },
+      "first": {
+        "exact": true,
+        "visible": null,
+        "physical": null,
+        "termination": "eos",
+        "late_opener": 19,
+        "value_source": 124,
+        "period_source": 131,
+        "released_token": 1
+      },
+      "retried": false
+    }
+  ],
+  "late_active": {
+    "id": "0098f30c448b6e008e243f5aa04e65b0a1efb3a71321a31d145b75978507185b",
+    "pair": null,
+    "placement": "standard",
+    "stop": "home",
+    "owed": false,
+    "order": [
+      "job",
+      "home"
+    ],
+    "job": 11,
+    "home": 80,
+    "home_end": 84,
+    "home_value": " dark willow cabin",
+    "job_value": " dark lens studio",
+    "first_word": " dark",
+    "candidate": {
+      "declaration_start": 72,
+      "value_end": 84,
+      "value_start": 80
+    },
+    "discovered_start": 80,
+    "job_proposal": 11,
+    "foil_status": "wrong_address",
+    "foil_attempts": 0,
+    "supplied": {
+      "exact": true,
+      "visible": null,
+      "physical": null,
+      "termination": "eos",
+      "late_opener": 18,
+      "value_source": 80,
+      "period_source": 84,
+      "released_token": 1
+    },
+    "discovered": {
+      "exact": true,
+      "visible": null,
+      "physical": null,
+      "termination": "eos",
+      "late_opener": 18,
+      "value_source": 80,
+      "period_source": 84,
+      "released_token": 1
+    },
+    "late": {
+      "exact": false,
+      "visible": null,
+      "physical": {
+        "index": 21,
+        "expected": " dark",
+        "emitted": " dark",
+        "expected_source": 80,
+        "source": null
+      },
+      "termination": "eos",
+      "late_opener": 18,
+      "value_source": null,
+      "period_source": null,
+      "released_token": null
+    },
+    "first": {
+      "exact": true,
+      "visible": null,
+      "physical": null,
+      "termination": "eos",
+      "late_opener": 18,
+      "value_source": 80,
+      "period_source": 84,
+      "released_token": 1
+    },
+    "retried": false
+  },
+  "unchanged_failure": null
+}

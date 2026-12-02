@@ -1,0 +1,1 @@
+{"rows":138,"accepted":78,"refused":127,"accepted_cursor_through_period":78,"accepted_existing_release":78,"next_after_accepted_period":[{"next":{"state":"emitted","token":1,"action":"native_eos"},"attempts":78}],"preserved_native_value":49,"preserved_native_eos":0}

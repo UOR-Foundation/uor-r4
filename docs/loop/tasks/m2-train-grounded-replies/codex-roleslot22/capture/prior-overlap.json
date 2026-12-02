@@ -1,0 +1,11 @@
+{
+  "new_rows": 512,
+  "prior_rows": 31872,
+  "common_values": [],
+  "common_turns": [],
+  "common_ids": [],
+  "recurring_held_openings": [],
+  "recurring_historical_openings": 4,
+  "recurring_repeat_instructions": 4,
+  "recurring_terminal_instructions": 2
+}

@@ -1,0 +1,5 @@
+prior-native.json: OK
+native.json: OK
+span.json: OK
+wrong.json: OK
+Four raw arrays, per-attempt grades and paired comparison replayed byte for byte.

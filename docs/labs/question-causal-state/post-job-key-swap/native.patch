@@ -1,0 +1,431 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -40,7 +40,7 @@
+ #[path = "persistent_cursor_diagnostic.rs"]
+ mod persistent_cursor_diagnostic;
+ use persistent_cursor_diagnostic::CursorTrace;
+-pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep};
++pub use persistent_cursor_diagnostic::{CursorArm, CursorPass, CursorStep, PostJobKeyMode};
+ #[path = "remaining_form.rs"]
+ mod remaining_form;
+ pub use remaining_form::FormLookup;
+@@ -1236,9 +1236,16 @@
+         self.dump = on;
+     }
+     /// Every row a place could read under `forms`, slot by slot.
+-    fn rows_at(&self, forms: &[u32], history: &History, at: &Place, empty: bool) -> Vec<String> {
++    fn rows_at(
++        &self,
++        forms: &[u32],
++        history: &History,
++        at: &Place,
++        empty: bool,
++        lookup_key: Option<[u128; 2]>,
++    ) -> Vec<String> {
+         let (own, shared) = history.tails(at.ahead());
+-        let words = history.address();
++        let words = lookup_key.unwrap_or_else(|| history.address());
+         let mut lines = Vec::new();
+         for (index, &form) in forms.iter().enumerate() {
+             for (label, tail) in [("own", Some(own)), ("shared", shared)] {
+@@ -1450,7 +1457,7 @@
+         empty: bool,
+         missed: &mut bool,
+     ) -> Option<(Named, usize, Hit)> {
+-        self.answer_with_lookup(forms, history, at, empty, missed, None, None, None)
++        self.answer_with_lookup(forms, history, at, empty, missed, None, None, None, None)
+     }
+ 
+     fn answer_with_lookup(
+@@ -1463,9 +1470,10 @@
+         mut lookup: Option<&mut FormLookup>,
+         mut retry_trace: Option<&mut RetryTrace>,
+         overlay: Option<&dyn RowOverlay>,
++        lookup_key: Option<[u128; 2]>,
+     ) -> Option<(Named, usize, Hit)> {
+         let (own, shared) = history.tails(at.ahead());
+-        let words = history.address();
++        let words = lookup_key.unwrap_or_else(|| history.address());
+         let reads = at.stand.reads;
+         let mut first = |history: [u128; 2], tail: u32, tier: RowTier, empty: bool| {
+             let row_of = |form: u32| {
+@@ -1628,6 +1636,7 @@
+         empty: bool,
+         missed: bool,
+         overlay: Option<&dyn RowOverlay>,
++        lookup_key: Option<[u128; 2]>,
+     ) -> FormLookup {
+         let mut snapshot = FormLookup::new(
+             decision,
+@@ -1639,7 +1648,8 @@
+             empty,
+             missed,
+         );
+-        let words = history.address();
++        let words = lookup_key.unwrap_or_else(|| history.address());
++        snapshot.set_query_key(words);
+         let (own, shared) = history.tails(at.ahead());
+         let tail = shared.filter(|_| at.stand.reads.tail_row).map(|_| own);
+         for &empty in if empty {
+@@ -2089,6 +2099,14 @@
+                     .position(|&token| token == persistent_cursor_diagnostic::PERIOD)
+                     .is_some_and(|period| period + 1 == job.len())
+             });
++            let key_swap = post_job.and_then(|_| {
++                let trace = diagnostic.as_deref()?;
++                trace.post_job_key(job_carry::address(query_history), &tokens[..start], index)
++            });
++            let lookup_key = key_swap
++                .as_ref()
++                .filter(|change| change.substituted())
++                .map(|change| change.effective_address());
+             let observed_decision = decision.filter(|_| matches!(index, 1 | 2)).or(post_job);
+             let mut lookup = form_state.zip(decision).map(|(state, decision)| {
+                 FormLookup::new(
+@@ -2119,6 +2137,11 @@
+                             missed,
+                         )
+                     });
++            for observed in lookup.iter_mut().chain(observed_lookup.iter_mut()) {
++                if let Some(key) = lookup_key {
++                    observed.set_query_key(key);
++                }
++            }
+             let fallback = || {
+                 let seen = window_at(&tokens, tokens.len(), self.context, self.bos);
+                 ladder.next(seen, true).map(|token| Named {
+@@ -2151,6 +2174,7 @@
+                         Some(&mut original_lookup),
+                         None,
+                         None,
++                        None,
+                     )
+                     .map(|(named, _, _)| named)
+                     .or_else(|| {
+@@ -2170,7 +2194,7 @@
+                 .or_else(|| third_rows.as_ref().map(|rows| rows as &dyn RowOverlay))
+                 .or_else(|| fourth_eos.as_ref().map(|rows| rows as &dyn RowOverlay));
+             if self.dump {
+-                trace.extend(self.rows_at(active_forms, query_history, &at, empty));
++                trace.extend(self.rows_at(active_forms, query_history, &at, empty, lookup_key));
+             }
+             let held = self.answer_with_lookup(
+                 active_forms,
+@@ -2181,6 +2205,7 @@
+                 lookup.as_mut().or(observed_lookup.as_mut()),
+                 diagnostic.as_deref_mut().map(|trace| &mut trace.retry),
+                 overlay,
++                lookup_key,
+             );
+             let ladder_read = if held.is_none() { fallback() } else { None };
+             if let Some(lookup) = lookup.as_mut() {
+@@ -2204,13 +2229,14 @@
+                     empty,
+                     missed,
+                     overlay,
++                    lookup_key,
+                 );
+                 let mut selector = selector.clone();
+                 selector.finish_forms(missed);
+                 if ladder_read.is_some() {
+                     selector.ladder();
+                 }
+-                let record = serde_json::json!({
++                let mut record = serde_json::json!({
+                     "index": index,
+                     "global_history": job_carry::address(&history),
+                     "selector": selector,
+@@ -2225,6 +2251,9 @@
+                     }),
+                 });
+                 if post_job.is_some() {
++                    if let Some(change) = &key_swap {
++                        record["key_swap"] = serde_json::json!(change);
++                    }
+                     diagnostic.post_job = Some(record);
+                 } else {
+                     diagnostic.opening_reads.push(record);
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -14,6 +14,66 @@
+ pub const USER_MARKER: [u32; 3] = [55, 2728, 28];
+ pub const ASSISTANT_MARKER: [u32; 5] = [35, 560, 652, 714, 28];
+ 
++/// History address intervention for a single copied job boundary.
++#[derive(Clone, Copy, serde::Serialize)]
++#[serde(rename_all = "snake_case")]
++pub enum PostJobKeyMode {
++    Native,
++    Same,
++    Swap,
++}
++
++const FIRST_JOB_KEY: [u32; 8] = [0, 0, 1432216, 339111936, 0, 0, 0, 1];
++const SECOND_JOB_KEY: [u32; 8] = [0, 0, 1432256, 33558528, 0, 0, 0, 1];
++
++#[derive(serde::Serialize)]
++pub(super) struct PostJobKey {
++    mode: PostJobKeyMode,
++    status: &'static str,
++    native_key: [u32; 8],
++    effective_key: [u32; 8],
++    applied: bool,
++}
++
++impl PostJobKey {
++    fn new(mode: PostJobKeyMode, native_key: [u32; 8], copied: bool) -> Self {
++        let reciprocal = match native_key {
++            FIRST_JOB_KEY => Some(SECOND_JOB_KEY),
++            SECOND_JOB_KEY => Some(FIRST_JOB_KEY),
++            _ => None,
++        };
++        let status = match (copied, reciprocal) {
++            (false, _) => "uncopied",
++            (true, None) => "unknown",
++            (true, Some(_)) => "known",
++        };
++        let effective_key = match (mode, copied, reciprocal) {
++            (PostJobKeyMode::Swap, true, Some(key)) => key,
++            _ => native_key,
++        };
++        let applied = effective_key != native_key;
++        Self {
++            mode,
++            status,
++            native_key,
++            effective_key,
++            applied,
++        }
++    }
++
++    pub(super) fn substituted(&self) -> bool {
++        self.applied || (matches!(self.mode, PostJobKeyMode::Same) && self.status != "uncopied")
++    }
++
++    pub(super) fn effective_address(&self) -> [u128; 2] {
++        std::array::from_fn(|index| {
++            self.effective_key[index * 4..index * 4 + 4]
++                .iter()
++                .fold(0, |word, &part| (word << 32) | u128::from(part))
++        })
++    }
++}
++
+ #[derive(Clone, Copy)]
+ pub enum CursorArm {
+     Promoted,
+@@ -95,6 +155,7 @@
+     pub(super) third_period_policy: Option<ThirdPeriodPolicy>,
+     pub(super) fourth_home: Option<FourthHome>,
+     pub(super) post_job: Option<serde_json::Value>,
++    post_job_key_mode: Option<PostJobKeyMode>,
+     pub(super) opening_reads: Vec<serde_json::Value>,
+     source_witness_policy: Option<SourceWitnessPolicy>,
+ }
+@@ -318,7 +379,36 @@
+             Some(CarryPolicy::Both),
+             Some(SourceWitnessPolicy::Verified),
+             Some(third),
+-            Some(policy),
++            Some((policy, None)),
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    pub fn post_job_key_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        mode: PostJobKeyMode,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_cursor_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            RetryPolicy::Selective,
++            source.map(|source| (HomeEntryPolicy::Rebase, source)),
++            Some(HomeFactorial::Both),
++            Some(CarryPolicy::Both.release()),
++            Some(CarryPolicy::Both),
++            Some(SourceWitnessPolicy::Verified),
++            Some(third),
++            Some((FourthHomePolicy::Both, Some(mode))),
+         )
+     }
+ 
+@@ -337,7 +427,7 @@
+         carry_policy: Option<CarryPolicy>,
+         source_witness_policy: Option<SourceWitnessPolicy>,
+         third_period_policy: Option<ThirdPeriodPolicy>,
+-        fourth_home_policy: Option<FourthHomePolicy>,
++        fourth_home_policy: Option<(FourthHomePolicy, Option<PostJobKeyMode>)>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+@@ -346,7 +436,8 @@
+             trace.carry_policy = carry_policy;
+             trace.source_witness_policy = source_witness_policy;
+             trace.third_period_policy = third_period_policy;
+-            trace.fourth_home = fourth_home_policy.map(FourthHome::new);
++            trace.fourth_home = fourth_home_policy.map(|(policy, _)| FourthHome::new(policy));
++            trace.post_job_key_mode = fourth_home_policy.and_then(|(_, mode)| mode);
+             trace.home = home.map(|(policy, source)| HomeTrace::new(policy, source));
+             trace.home_span = factorial.zip(home).and_then(|(policy, (_, source))| {
+                 prompt
+@@ -444,11 +535,47 @@
+             third_period_policy: None,
+             fourth_home: None,
+             post_job: None,
++            post_job_key_mode: None,
+             opening_reads: Vec::new(),
+             source_witness_policy: None,
+         }
+     }
+ 
++    pub(super) fn post_job_key(
++        &self,
++        native_key: [u32; 8],
++        prompt: &[u32],
++        index: usize,
++    ) -> Option<PostJobKey> {
++        let mode = self.post_job_key_mode?;
++        // Authenticate the contiguous copy from the original job source
++        // through the predecessor's first emitted job period on this pass.
++        let copied = match self.arm {
++            CursorArm::Combined(source) if self.post_job.is_none() => self
++                .steps
++                .get(JOB_OPENER.len()..index)
++                .filter(|steps| !steps.is_empty())
++                .is_some_and(|steps| {
++                    steps.iter().enumerate().all(|(offset, step)| {
++                        let action = if offset == 0 {
++                            "entry_latch"
++                        } else {
++                            "continue"
++                        };
++                        source.checked_add(offset).is_some_and(|address| {
++                            step.action == action
++                                && Some(address) == step.attempt_source
++                                && u32::try_from(address).ok() == Some(step.raw[21])
++                                && prompt.get(address) == Some(&step.raw[22])
++                                && (step.raw[22] == PERIOD) == (offset + 1 == steps.len())
++                        })
++                    })
++                }),
++            _ => false,
++        };
++        Some(PostJobKey::new(mode, native_key, copied))
++    }
++
+     pub(super) fn source_witness_scope(&self) -> Option<SourceWitnessScope> {
+         let policy = self.source_witness_policy?;
+         let anchor_index = self.job_carry.as_ref()?.source_witness_anchor()?;
+@@ -2881,3 +3008,88 @@
+         );
+     }
+ }
++
++#[cfg(test)]
++mod post_job_key_tests {
++    use super::*;
++
++    #[test]
++    fn reciprocal_key_selection_is_exact_and_identity_is_explicit() {
++        let a_words = [0, 0, 1432216, 339111936, 0, 0, 0, 1];
++        let b_words = [0, 0, 1432256, 33558528, 0, 0, 0, 1];
++        for (native, reciprocal) in [(a_words, b_words), (b_words, a_words)] {
++            let untouched = PostJobKey::new(PostJobKeyMode::Native, native, true);
++            assert_eq!(untouched.status, "known");
++            assert!(!untouched.substituted());
++            assert_eq!(untouched.effective_key, native);
++            let identity = PostJobKey::new(PostJobKeyMode::Same, native, true);
++            assert!(identity.substituted());
++            assert!(!identity.applied);
++            assert_eq!(identity.effective_key, native);
++            let swapped = PostJobKey::new(PostJobKeyMode::Swap, native, true);
++            assert!(swapped.substituted());
++            assert!(swapped.applied);
++            assert_eq!(swapped.effective_key, reciprocal);
++            let [first, second] = swapped.effective_address();
++            assert_eq!(
++                first,
++                (u128::from(reciprocal[2]) << 32) | u128::from(reciprocal[3])
++            );
++            assert_eq!(second, 1);
++        }
++        let unknown_key = [0, 0, 0, 42, 0, 0, 0, 1];
++        let unknown = PostJobKey::new(PostJobKeyMode::Swap, unknown_key, true);
++        assert_eq!(unknown.status, "unknown");
++        assert!(!unknown.substituted());
++        assert_eq!(unknown.effective_key, unknown_key);
++        let uncopied = PostJobKey::new(PostJobKeyMode::Swap, a_words, false);
++        assert_eq!(uncopied.status, "uncopied");
++        assert!(!uncopied.substituted());
++        assert_eq!(uncopied.effective_key, a_words);
++    }
++
++    #[test]
++    fn copy_authentication_is_pass_local_and_rejects_a_same_token_at_wrong_address() {
++        let mut trace = CursorTrace::new(CursorArm::Combined(0));
++        trace.post_job_key_mode = Some(PostJobKeyMode::Swap);
++        let prompt = [901, PERIOD, 901, PERIOD];
++        let boundary = JOB_OPENER.len() + 2;
++        let status = |trace: &CursorTrace| {
++            trace
++                .post_job_key(FIRST_JOB_KEY, &prompt, boundary)
++                .map(|change| change.status)
++        };
++        assert_eq!(status(&trace), Some("uncopied"));
++        for (i, token) in JOB_OPENER.into_iter().chain([901, PERIOD]).enumerate() {
++            let source = i.checked_sub(JOB_OPENER.len());
++            let action = match source {
++                None => "none",
++                Some(0) => "entry_latch",
++                Some(_) => "continue",
++            };
++            let mut raw = [NO_WORD; STEP_WORDS];
++            raw[21] = source.map_or(NO_WORD, |address| address as u32);
++            raw[22] = token;
++            let decision = trace.begin_decision(i, None);
++            trace.steps.push(CursorStep {
++                raw,
++                proposal_raw: raw,
++                stock_source: source,
++                stock_token: token,
++                active_before: None,
++                active_after: None,
++                attempt_source: source,
++                action,
++                decision,
++                release_armed: false,
++            });
++        }
++        assert_eq!(status(&trace), Some("known"));
++        trace.post_job = Some(serde_json::Value::Null);
++        assert_eq!(status(&trace), Some("uncopied"));
++        trace.post_job = None;
++        trace.steps[boundary - 1].raw[21] = 3;
++        assert_eq!(status(&trace), Some("uncopied"));
++        assert_eq!(status(&CursorTrace::new(CursorArm::Combined(0))), None);
++    }
++}
+--- a/crates/uor-r4-discrete/src/remaining_form.rs
++++ b/crates/uor-r4-discrete/src/remaining_form.rs
+@@ -81,6 +81,10 @@
+ }
+ 
+ impl FormLookup {
++    pub(super) fn set_query_key(&mut self, address: [u128; 2]) {
++        self.history = words(address);
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn new(
+         decision: super::persistent_cursor_diagnostic::CursorDecision,

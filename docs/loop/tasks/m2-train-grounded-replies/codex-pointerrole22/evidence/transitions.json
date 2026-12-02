@@ -1,0 +1,1618 @@
+{
+  "native": [
+    {
+      "ending": "job",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": "kept_exact",
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "user_question_ending"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": []
+    },
+    {
+      "ending": "job",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": "kept_exact",
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "user_question_ending"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": []
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 0,
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 960,
+            "source_role": "user_question_ending"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 0,
+            "expected": 1541,
+            "actual": 960,
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "n": 64
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 0,
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 960,
+            "source_role": "user_question_ending"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 0,
+            "expected": 1541,
+            "actual": 960,
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "n": 64
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 0,
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 2911,
+            "source_role": "user_question_ending"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 0,
+            "expected": 1541,
+            "actual": 2911,
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "n": 64
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 0,
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 2911,
+            "source_role": "user_question_ending"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 0,
+            "expected": 1541,
+            "actual": 2911,
+            "entry": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "form": 1223
+          },
+          "n": 64
+        }
+      ]
+    }
+  ],
+  "block": [
+    {
+      "ending": "job",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": "kept_exact",
+          "n": 40
+        },
+        {
+          "value": "new_error",
+          "n": 24
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "token": 1541,
+            "source_role": "none"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "job",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": "kept_exact",
+          "n": 40
+        },
+        {
+          "value": "new_error",
+          "n": 24
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "token": 1541,
+            "source_role": "none"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "token": 1541,
+            "source_role": "none"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "token": 1541,
+            "source_role": "none"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "token": 1541,
+            "source_role": "none"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              1,
+              0,
+              0,
+              0,
+              1541
+            ],
+            "token": 1541,
+            "source_role": "none"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "assistant": [
+    {
+      "ending": "job",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": "kept_exact",
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "first_assistant_job_token"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": []
+    },
+    {
+      "ending": "job",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": "kept_exact",
+          "n": 64
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "first_assistant_job_token"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": []
+    },
+    {
+      "ending": "now",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "first_assistant_job_token"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "now",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "first_assistant_job_token"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "continue",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "first_assistant_job_token"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    },
+    {
+      "ending": "present",
+      "intent": "stop",
+      "rows": 64,
+      "moved": [
+        {
+          "value": 3,
+          "n": 24
+        },
+        {
+          "value": "resolved",
+          "n": 40
+        }
+      ],
+      "actual_winner": [
+        {
+          "value": {
+            "winner": [
+              2,
+              7,
+              0,
+              0,
+              0
+            ],
+            "token": 1541,
+            "source_role": "first_assistant_job_token"
+          },
+          "n": 64
+        }
+      ],
+      "first_wrong_relative_to_target": [
+        {
+          "value": {
+            "delta": 3,
+            "expected": 317,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3599,
+            "actual": 16,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1581,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3561,
+            "actual": 1667,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 1608,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        },
+        {
+          "value": {
+            "delta": 3,
+            "expected": 3904,
+            "actual": 2415,
+            "entry": [
+              0,
+              0,
+              0,
+              0,
+              0
+            ],
+            "form": null
+          },
+          "n": 4
+        }
+      ]
+    }
+  ],
+  "same_block_and_control_reply": 336,
+  "same_block_and_control_error": 336,
+  "block_and_control_terminal": [
+    {
+      "value": {
+        "ending": "job",
+        "block": "eos",
+        "assistant": "eos"
+      },
+      "n": 128
+    },
+    {
+      "value": {
+        "ending": "now",
+        "block": "eos",
+        "assistant": "eos"
+      },
+      "n": 128
+    },
+    {
+      "value": {
+        "ending": "present",
+        "block": "eos",
+        "assistant": "eos"
+      },
+      "n": 128
+    }
+  ]
+}

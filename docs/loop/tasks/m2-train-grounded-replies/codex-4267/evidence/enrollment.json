@@ -1,0 +1,197 @@
+{
+  "train": {
+    "rows": 1024,
+    "positives": 512,
+    "families": [
+      "archive",
+      "boxes",
+      "directory",
+      "introduction",
+      "leaves",
+      "radio",
+      "reading",
+      "wall"
+    ],
+    "strata": [
+      {
+        "kind": "contrast-positive",
+        "rows": 256
+      },
+      {
+        "kind": "fact-only",
+        "rows": 128
+      },
+      {
+        "kind": "negated",
+        "rows": 128
+      },
+      {
+        "kind": "ordinary",
+        "rows": 256
+      },
+      {
+        "kind": "quoted",
+        "rows": 128
+      },
+      {
+        "kind": "single-role",
+        "rows": 128
+      }
+    ],
+    "horizon_pairs": 256,
+    "role_pairs": 256,
+    "admission_pairs": 256,
+    "same_id_rivals": 1024,
+    "max_expected_ids": 41,
+    "max_current_user_ids": 112,
+    "by_outcome": [
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 64
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 64
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 64
+      }
+    ]
+  },
+  "held": {
+    "rows": 512,
+    "positives": 256,
+    "families": [
+      "call-sheet",
+      "columns",
+      "exhibition",
+      "voice-memo"
+    ],
+    "strata": [
+      {
+        "kind": "contrast-positive",
+        "rows": 128
+      },
+      {
+        "kind": "fact-only",
+        "rows": 64
+      },
+      {
+        "kind": "negated",
+        "rows": 64
+      },
+      {
+        "kind": "ordinary",
+        "rows": 128
+      },
+      {
+        "kind": "quoted",
+        "rows": 64
+      },
+      {
+        "kind": "single-role",
+        "rows": 64
+      }
+    ],
+    "horizon_pairs": 128,
+    "role_pairs": 128,
+    "admission_pairs": 128,
+    "same_id_rivals": 512,
+    "max_expected_ids": 47,
+    "max_current_user_ids": 125,
+    "by_outcome": [
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 0,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 32
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 0,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "home",
+        "remaining": "yield",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "copy",
+        "rows": 32
+      },
+      {
+        "order": 1,
+        "first": "job",
+        "remaining": "yield",
+        "rows": 32
+      }
+    ]
+  },
+  "retention": 16,
+  "earlier_stops": 16,
+  "enrollment": 1568,
+  "shared_greeting": "Hello.",
+  "shared_declaration_frames": 2,
+  "role_clause_before_horizon_clause": true,
+  "admission_qualifiers_before_both_clauses": true
+}

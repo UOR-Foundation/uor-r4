@@ -1,0 +1,35 @@
+{
+  "rows": 1152,
+  "disagree": [],
+  "by_condition": [
+    {
+      "condition": "conflict",
+      "counts": [
+        {
+          "candidates": 4,
+          "admitted": 2,
+          "n": 128
+        }
+      ],
+      "correctly_refused": 128,
+      "spurious_conflict": 0
+    },
+    {
+      "condition": "determinate",
+      "counts": [
+        {
+          "candidates": 4,
+          "admitted": 0,
+          "n": 704
+        },
+        {
+          "candidates": 4,
+          "admitted": 1,
+          "n": 320
+        }
+      ],
+      "correctly_refused": 0,
+      "spurious_conflict": 0
+    }
+  ]
+}

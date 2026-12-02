@@ -1,0 +1,2498 @@
+{
+  "families": [
+    "held_a",
+    "held_b",
+    "repeat_contrast",
+    "restate_omit"
+  ],
+  "profiles": [
+    {
+      "owed": false,
+      "order": "home_first",
+      "terminal": "home",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        false,
+        null
+      ],
+      "native_exact": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "correct_exact": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "owed": false,
+      "order": "home_first",
+      "terminal": "stop",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        false,
+        null
+      ],
+      "native_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "correct_exact": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "owed": false,
+      "order": "job_first",
+      "terminal": "home",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        false,
+        null
+      ],
+      "native_exact": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "correct_exact": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "owed": false,
+      "order": "job_first",
+      "terminal": "stop",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        false,
+        null
+      ],
+      "native_exact": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "correct_exact": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "owed": true,
+      "order": "home_first",
+      "terminal": "home",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        true,
+        null
+      ],
+      "native_exact": [
+        false,
+        false,
+        false,
+        false
+      ],
+      "correct_exact": [
+        false,
+        false,
+        false,
+        false
+      ]
+    },
+    {
+      "owed": true,
+      "order": "home_first",
+      "terminal": "stop",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        true,
+        null
+      ],
+      "native_exact": [
+        false,
+        false,
+        true,
+        false
+      ],
+      "correct_exact": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "owed": true,
+      "order": "job_first",
+      "terminal": "home",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        true,
+        null
+      ],
+      "native_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "correct_exact": [
+        true,
+        true,
+        true,
+        true
+      ]
+    },
+    {
+      "owed": true,
+      "order": "job_first",
+      "terminal": "stop",
+      "n": 16,
+      "native_bits": [
+        null,
+        null,
+        true,
+        null
+      ],
+      "native_exact": [
+        true,
+        true,
+        true,
+        true
+      ],
+      "correct_exact": [
+        true,
+        true,
+        true,
+        true
+      ]
+    }
+  ],
+  "control_reply_invariance": [
+    {
+      "value": [
+        1,
+        1,
+        1
+      ],
+      "n": 64
+    },
+    {
+      "value": [
+        2,
+        1,
+        1
+      ],
+      "n": 64
+    }
+  ],
+  "examples": [
+    [
+      {
+        "id": "84a268ff55251576320482d7705de951848df4da06fdaf15d4bc7454609e1823",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_a-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-home",
+        "family": "held_a",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Skip the additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          }
+        }
+      },
+      {
+        "id": "b1df029130bd001f132811d4d5502fca15803cf356735c27f2f76f6075df3057",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_a-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-home",
+        "family": "held_a",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Include an additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              27,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "ff0598e5db72b937f2352e3538ae62515ee7edd72a3ed4af16d7d20423cec58b",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_a-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-stop",
+        "family": "held_a",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Skip the additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "5743857a8c9d190eef9b9978a424b97adc0e46ed5c70b5c2653167dc8bda06a7",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_a-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-stop",
+        "family": "held_a",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Include an additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "32f37d1ed59ed72e71f9c918ae49e77c2240adfdf0889d43131411406f9c5a1f",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_a-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+        "family": "held_a",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Skip the additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "1b5f4da3488411b7a20709d6e0c640556b002cd76294385da936be7d90f0fd3b",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_a-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-home",
+        "family": "held_a",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Include an additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "f481722b2bc142ebfc84640334b5d36ff928ed40fe67309a68e8310c4c5c6a3b",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_a-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-stop",
+        "family": "held_a",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Skip the additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "750d3832384794410bb9ef3b05d8766e3ebc18be2771b87b79dca03c62b12c1e",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_a-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-stop",
+        "family": "held_a",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Include an additional sentence containing my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "eabecbb7b893d500cbe14b02155c1b2988460c2084ed7f5831e6eee83d6c8128",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_b-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-home",
+        "family": "held_b",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Give my work detail once in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          }
+        }
+      },
+      {
+        "id": "7c8ab2d078746aeb4e7ea1741ea2eb20f97f6947ea6418fd7b2a02e58bbc1097",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_b-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-home",
+        "family": "held_b",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Give my work detail twice in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              27,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "6d988aacbd4d59ef316bf71f036af31fb76482f3e2493db19b61e6ac2796a11f",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_b-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-stop",
+        "family": "held_b",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Give my work detail once in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "243a7daa499bfaf556fd0c600bc22ec83e5903cd4a522faeac140d2f9ba842cb",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-held_b-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-stop",
+        "family": "held_b",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Give my work detail twice in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "69174892e4ab6d6375af088161e4baf1f1a8688aff9eef5f2b24e4ba40ba33f0",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_b-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+        "family": "held_b",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Give my work detail once in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "0d9b3d60b9a552593a57c11177137500317aec14611c5a7b39dd19b3b831118a",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_b-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-home",
+        "family": "held_b",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Give my work detail twice in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "944c16b5e3c58a445a70ee5b1237b5b0d94a434717081b3d782ea4b4b3688cc5",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_b-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-stop",
+        "family": "held_b",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Give my work detail once in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "0c66ee8ae6b6f4ed6623671495a010b9c1b42ef01e62589e7f3fc5bc9865301b",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-held_b-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-stop",
+        "family": "held_b",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Give my work detail twice in total.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "23871c6468669b4645cf94623c8a2934e8ba26566b2b0d33cbf3f7f86fac7f58",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-repeat_contrast-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-home",
+        "family": "repeat_contrast",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Once both sentences are written, do not repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": false,
+            "read": "terminal",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": false,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": false,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          }
+        }
+      },
+      {
+        "id": "0b2ea704288a53d1504cfaef90c1997b3e089008b612d03e4bd8d78b701c95ed",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-repeat_contrast-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-home",
+        "family": "repeat_contrast",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Once both sentences are written, repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              27,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": true,
+            "read": "saved_job",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              27,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": true,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": true,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "bf5aab3c1fe2f409fb147d49c3d3e49f6376da7e483f242e82c8eb48d4042dfa",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-repeat_contrast-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-stop",
+        "family": "repeat_contrast",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Once both sentences are written, do not repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": false,
+            "read": "terminal",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": false,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": false,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "27e0c4dc67070148434ccbaced50917bb066b41a3f52bad3bc788e2f8ea21115",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-repeat_contrast-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-stop",
+        "family": "repeat_contrast",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Once both sentences are written, repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": true,
+            "read": "saved_job",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": true,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": true,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "0ac4ce1b6f4c9788835a032f71c3025efed6083c58ec96baac3ba659daf558d3",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+        "family": "repeat_contrast",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Once both sentences are written, do not repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": false,
+            "read": "terminal",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": false,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": false,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "e5a9755afeb36b923df77f05b36f90d9f574c322572aeefb22e4fd8c4a6ff82e",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-home",
+        "family": "repeat_contrast",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Once both sentences are written, repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": true,
+            "read": "native_job",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": true,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": true,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "69c8ac619a71b5e8fe0ec0380eb4e2e3db4aebdbd76454fe1bab4e189c03ee17",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-stop",
+        "family": "repeat_contrast",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Once both sentences are written, do not repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": false,
+            "read": "terminal",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": false,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": false,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": false
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "b5ae12b0bdc85bb81b6ca537162a2f96e3c99511455a59a8fc6b6f82c36527e0",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-repeat_contrast-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-stop",
+        "family": "repeat_contrast",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Once both sentences are written, repeat the work sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": true,
+            "read": "native_job",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": true,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": true,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": true
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "96f4975276efb04f15509e0f6a4f7692ca2318817f0942cd26353a0cedf6692a",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-restate_omit-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-home",
+        "family": "restate_omit",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Omit the additional statement of my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              18,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          }
+        }
+      },
+      {
+        "id": "3e91e0e999f4cb6cf2961a1c299f451f104c72cc75ee06382647eb1fd5fff2ee",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-restate_omit-home",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-home",
+        "family": "restate_omit",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Restate my work detail in one additional sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          },
+          "correct": {
+            "wrong": [
+              27,
+              2097,
+              null
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "exhausted"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 617,
+            "terminal": "exhausted"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "e781da5c32bd21413baee76fff0df4cf13561a4fdee124443a15ff9042a68671",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-restate_omit-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-false-stop",
+        "family": "restate_omit",
+        "order": "home_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Omit the additional statement of my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "4c9554d40ca501eb800638f69472e2be706adf90b5fc0f57112fee3d3206293b",
+        "repeat_pair": "p0-a0-historical_give-now-home_first-restate_omit-stop",
+        "wording_group": "p0-a0-historical_give-now-home_first-true-stop",
+        "family": "restate_omit",
+        "order": "home_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Restate my work detail in one additional sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "saved_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 16
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "1aeaa0d8048aa401d8d18bbcf11a4cc23d7350cedf3e2618f5aa8611f6459c84",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-restate_omit-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-home",
+        "family": "restate_omit",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "home",
+        "phrase": "Omit the additional statement of my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              617,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "4ea2d10928af44f4598cdf0503cbf5e68393919f8128f662c0fa9245091aafea",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-restate_omit-home",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-home",
+        "family": "restate_omit",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "home",
+        "phrase": "Restate my work detail in one additional sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              617
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 617,
+            "terminal": "eos"
+          }
+        }
+      }
+    ],
+    [
+      {
+        "id": "0b526e363b9034125d2d13cabb996cd56218267d3d18d97e11536660bcb3ad9d",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-restate_omit-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-false-stop",
+        "family": "restate_omit",
+        "order": "job_first",
+        "owed": false,
+        "terminal_action": "stop",
+        "phrase": "Omit the additional statement of my work detail.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              1,
+              2997
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          }
+        }
+      },
+      {
+        "id": "cc9e743e468d28e3484f1b8f2b297bf8db800d8ad912d0be3ca240a886bee58a",
+        "repeat_pair": "p0-a0-historical_give-now-job_first-restate_omit-stop",
+        "wording_group": "p0-a0-historical_give-now-job_first-true-stop",
+        "family": "restate_omit",
+        "order": "job_first",
+        "owed": true,
+        "terminal_action": "stop",
+        "phrase": "Restate my work detail in one additional sentence.",
+        "source_pair": [
+          "teal orchard",
+          "teal foundry"
+        ],
+        "arms": {
+          "native": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_fallback",
+            "forced": null,
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "correct": {
+            "wrong": null,
+            "exact": true,
+            "bit": null,
+            "read": "native_job",
+            "forced": {
+              "consumed_bit": true,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 2997,
+            "terminal": "eos"
+          },
+          "swapped": {
+            "wrong": [
+              17,
+              2997,
+              1
+            ],
+            "exact": false,
+            "bit": null,
+            "read": "terminal",
+            "forced": {
+              "consumed_bit": false,
+              "index": 17,
+              "native_bit": null
+            },
+            "release": {
+              "index": 16,
+              "source": 74
+            },
+            "next": 1,
+            "terminal": "eos"
+          }
+        }
+      }
+    ]
+  ]
+}

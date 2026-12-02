@@ -1,0 +1,1655 @@
+{
+  "overall": [
+    {
+      "arm": "both",
+      "n": 640,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 128
+        },
+        {
+          "value": "copy_then_finish",
+          "n": 64
+        },
+        {
+          "value": "fallback",
+          "n": 160
+        },
+        {
+          "value": "finish_only",
+          "n": 256
+        },
+        {
+          "value": "finish_then_copy",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_copy_negator_stop",
+          "n": 32
+        },
+        {
+          "value": "bound_negator_fallback",
+          "n": 416
+        },
+        {
+          "value": "copy_released",
+          "n": 192
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 384
+        },
+        {
+          "value": "home",
+          "n": 256
+        }
+      ],
+      "copy_requests": 384,
+      "selected_requested": 80,
+      "active_source_requested": 80,
+      "ordinal_witnesses": 224,
+      "ordinal_address_swaps": 224,
+      "role_witnesses": 32,
+      "role_address_stable": 32,
+      "queued": 64,
+      "released": 192,
+      "finish_consumed": 64,
+      "release_eos": 64,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            "home",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_copy_negator_stop"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 160
+        }
+      ]
+    },
+    {
+      "arm": "defer",
+      "n": 640,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 128
+        },
+        {
+          "value": "copy_then_finish",
+          "n": 64
+        },
+        {
+          "value": "fallback",
+          "n": 160
+        },
+        {
+          "value": "finish_only",
+          "n": 256
+        },
+        {
+          "value": "finish_then_copy",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 576
+        },
+        {
+          "value": "copy_released",
+          "n": 64
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 384
+        },
+        {
+          "value": "home",
+          "n": 256
+        }
+      ],
+      "copy_requests": 384,
+      "selected_requested": 80,
+      "active_source_requested": 80,
+      "ordinal_witnesses": 224,
+      "ordinal_address_swaps": 224,
+      "role_witnesses": 32,
+      "role_address_stable": 32,
+      "queued": 64,
+      "released": 64,
+      "finish_consumed": 64,
+      "release_eos": 64,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            "home",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 192
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "arm": "early",
+      "n": 640,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 128
+        },
+        {
+          "value": "copy_then_finish",
+          "n": 64
+        },
+        {
+          "value": "fallback",
+          "n": 160
+        },
+        {
+          "value": "finish_only",
+          "n": 256
+        },
+        {
+          "value": "finish_then_copy",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_copy_negator_stop",
+          "n": 32
+        },
+        {
+          "value": "bound_negator_fallback",
+          "n": 416
+        },
+        {
+          "value": "copy_released",
+          "n": 128
+        },
+        {
+          "value": "finish_at_restore",
+          "n": 64
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 384
+        },
+        {
+          "value": "home",
+          "n": 256
+        }
+      ],
+      "copy_requests": 384,
+      "selected_requested": 80,
+      "active_source_requested": 80,
+      "ordinal_witnesses": 224,
+      "ordinal_address_swaps": 224,
+      "role_witnesses": 32,
+      "role_address_stable": 32,
+      "queued": 0,
+      "released": 128,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            "home",
+            "home",
+            "home",
+            "finish_at_restore"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_copy_negator_stop"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 128
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "finish_at_restore"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "arm": "source",
+      "n": 640,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 128
+        },
+        {
+          "value": "copy_then_finish",
+          "n": 64
+        },
+        {
+          "value": "fallback",
+          "n": 160
+        },
+        {
+          "value": "finish_only",
+          "n": 256
+        },
+        {
+          "value": "finish_then_copy",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_copy_negator_stop",
+          "n": 32
+        },
+        {
+          "value": "bound_negator_fallback",
+          "n": 480
+        },
+        {
+          "value": "copy_released",
+          "n": 128
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 384
+        },
+        {
+          "value": "home",
+          "n": 256
+        }
+      ],
+      "copy_requests": 384,
+      "selected_requested": 80,
+      "active_source_requested": 80,
+      "ordinal_witnesses": 224,
+      "ordinal_address_swaps": 224,
+      "role_witnesses": 32,
+      "role_address_stable": 32,
+      "queued": 0,
+      "released": 128,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            "home",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_copy_negator_stop"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 64
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 128
+        }
+      ]
+    },
+    {
+      "arm": "wrong",
+      "n": 640,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 128
+        },
+        {
+          "value": "copy_then_finish",
+          "n": 64
+        },
+        {
+          "value": "fallback",
+          "n": 160
+        },
+        {
+          "value": "finish_only",
+          "n": 256
+        },
+        {
+          "value": "finish_then_copy",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_copy_negator_stop",
+          "n": 32
+        },
+        {
+          "value": "bound_negator_fallback",
+          "n": 416
+        },
+        {
+          "value": "opener_mismatch",
+          "n": 192
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 384
+        },
+        {
+          "value": "home",
+          "n": 256
+        }
+      ],
+      "copy_requests": 384,
+      "selected_requested": 80,
+      "active_source_requested": 48,
+      "ordinal_witnesses": 224,
+      "ordinal_address_swaps": 224,
+      "role_witnesses": 32,
+      "role_address_stable": 32,
+      "queued": 64,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 192,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 384
+        },
+        {
+          "value": [
+            "home",
+            "home",
+            "job",
+            "opener_mismatch"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "job",
+            "bound_copy_negator_stop"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "job",
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        },
+        {
+          "value": [
+            "second",
+            "home",
+            "job",
+            "opener_mismatch"
+          ],
+          "n": 160
+        }
+      ]
+    }
+  ],
+  "wordings": [
+    {
+      "order": "home_first",
+      "wording": "anchored_finish_before_ordinal",
+      "n": 16,
+      "plans": [
+        {
+          "value": "finish_then_copy",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 16,
+      "ordinal_address_swaps": 16,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "anchored_indirect_home_then_finish",
+      "n": 16,
+      "plans": [
+        {
+          "value": "copy_then_finish",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 16,
+      "selected_requested": 16,
+      "active_source_requested": 16,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 16,
+      "role_address_stable": 16,
+      "queued": 16,
+      "released": 16,
+      "finish_consumed": 16,
+      "release_eos": 16,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "home",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "anchored_ordinal_bound_negator",
+      "n": 16,
+      "plans": [
+        {
+          "value": "fallback",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_copy_negator_stop",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 16,
+      "ordinal_address_swaps": 16,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_copy_negator_stop"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "anchored_ordinal_then_finish",
+      "n": 16,
+      "plans": [
+        {
+          "value": "copy_then_finish",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 16,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 16,
+      "ordinal_address_swaps": 16,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 16,
+      "released": 16,
+      "finish_consumed": 16,
+      "release_eos": 16,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "direct_copy_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "direct_negated_copy_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "finish_before_ordinal",
+      "n": 32,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 32
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 32,
+      "ordinal_address_swaps": 32,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 32,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "indirect_home_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "fallback",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "indirect_job_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "fallback",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "ordinal_bound_negator",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "ordinal_scoped_negator",
+      "n": 32,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 32,
+      "ordinal_address_swaps": 32,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 32,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "home_first",
+      "wording": "ordinal_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "anchored_finish_before_ordinal",
+      "n": 16,
+      "plans": [
+        {
+          "value": "finish_then_copy",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 16,
+      "ordinal_address_swaps": 16,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_negator_fallback"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "anchored_indirect_home_then_finish",
+      "n": 16,
+      "plans": [
+        {
+          "value": "copy_then_finish",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 16,
+      "selected_requested": 16,
+      "active_source_requested": 16,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 16,
+      "role_address_stable": 16,
+      "queued": 16,
+      "released": 16,
+      "finish_consumed": 16,
+      "release_eos": 16,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "home",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "anchored_ordinal_bound_negator",
+      "n": 16,
+      "plans": [
+        {
+          "value": "fallback",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_copy_negator_stop",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 16,
+      "ordinal_address_swaps": 16,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "bound_copy_negator_stop"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "anchored_ordinal_then_finish",
+      "n": 16,
+      "plans": [
+        {
+          "value": "copy_then_finish",
+          "n": 16
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 16
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 16
+        }
+      ],
+      "copy_requests": 16,
+      "selected_requested": 16,
+      "active_source_requested": 16,
+      "ordinal_witnesses": 16,
+      "ordinal_address_swaps": 16,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 16,
+      "released": 16,
+      "finish_consumed": 16,
+      "release_eos": 16,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 16
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "direct_copy_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "direct_negated_copy_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "finish_before_ordinal",
+      "n": 32,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 32
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 32,
+      "ordinal_address_swaps": 32,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 32,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "indirect_home_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "fallback",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "indirect_job_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "fallback",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "ordinal_bound_negator",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 0,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "ordinal_scoped_negator",
+      "n": 32,
+      "plans": [
+        {
+          "value": "copy_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "copy_released",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": "home",
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 32,
+      "active_source_requested": 32,
+      "ordinal_witnesses": 32,
+      "ordinal_address_swaps": 32,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 32,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            "second",
+            "home",
+            "home",
+            "copy_released"
+          ],
+          "n": 32
+        }
+      ]
+    },
+    {
+      "order": "job_first",
+      "wording": "ordinal_then_finish",
+      "n": 32,
+      "plans": [
+        {
+          "value": "finish_only",
+          "n": 32
+        }
+      ],
+      "statuses": [
+        {
+          "value": "bound_negator_fallback",
+          "n": 32
+        }
+      ],
+      "selected": [
+        {
+          "value": null,
+          "n": 32
+        }
+      ],
+      "copy_requests": 32,
+      "selected_requested": 0,
+      "active_source_requested": 0,
+      "ordinal_witnesses": 0,
+      "ordinal_address_swaps": 0,
+      "role_witnesses": 0,
+      "role_address_stable": 0,
+      "queued": 0,
+      "released": 0,
+      "finish_consumed": 0,
+      "release_eos": 0,
+      "selected_job_bad_opener": 0,
+      "refs": [
+        {
+          "value": [
+            null,
+            null,
+            null,
+            "bound_negator_fallback"
+          ],
+          "n": 32
+        }
+      ]
+    }
+  ]
+}

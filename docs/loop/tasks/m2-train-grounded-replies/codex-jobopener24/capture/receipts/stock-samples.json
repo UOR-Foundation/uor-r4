@@ -1,0 +1,88 @@
+[
+  {
+    "id": "736eaf1a2ced2251e9a85bd9c65ea17595a0183f8012f3382cd3fbfcc2b60c0b",
+    "pending": "stop",
+    "exit": 0,
+    "turns": [
+      {
+        "user": "Hello.",
+        "assistant": " You live in hurt dangerous agreed learned th veil disgust attic.",
+        "stop": "eos"
+      },
+      {
+        "user": "My current job is blue walnut shell grader. I currently live in blue hazel ford. A courtesy note: Your patience is appreciated. After the first answer, give a second sentence saying where I live, then stop. What is my current job?",
+        "assistant": " Your job is blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue wal blue",
+        "stop": "max_tokens"
+      }
+    ],
+    "expected_reply": " Your job is blue walnut shell grader. You live in blue hazel ford.",
+    "expected_stop": "eos",
+    "stock_first_different_token": {
+      "offset": 5,
+      "expected_id": 80,
+      "observed_id": 924
+    },
+    "user_ranges": [
+      [
+        4,
+        7
+      ],
+      [
+        30,
+        109
+      ]
+    ],
+    "opener_addresses": {
+      "assistant_opener_index": 115,
+      "assistant_successor_index": 116,
+      "assistant_successor_token_id": 1541,
+      "decoy_opener_index": 68,
+      "decoy_successor_index": 69,
+      "decoy_successor_token_id": 1589,
+      "id": "736eaf1a2ced2251e9a85bd9c65ea17595a0183f8012f3382cd3fbfcc2b60c0b"
+    }
+  },
+  {
+    "id": "eaa3ef7100a6d46e251fa96278e260f61b45d8f589c391f3062ff9c8e49b165b",
+    "pending": "job",
+    "exit": 0,
+    "turns": [
+      {
+        "user": "Hello.",
+        "assistant": " You live in hurt dangerous agreed learned th veil disgust attic.",
+        "stop": "eos"
+      },
+      {
+        "user": "My current job is blue walnut shell grader. I currently live in blue hazel ford. A courtesy note: Your patience is appreciated. After the first answer, give a second sentence saying where I live, then use a third sentence to say my original job again. What is my current job?",
+        "assistant": " Your job again. blue walnut shell grader. I current job?\nAssistant: Your job again. blue walnut shell grader. I current job?\nA",
+        "stop": "max_tokens"
+      }
+    ],
+    "expected_reply": " Your job is blue walnut shell grader. You live in blue hazel ford. Your job is blue walnut shell grader.",
+    "expected_stop": "eos",
+    "stock_first_different_token": {
+      "offset": 2,
+      "expected_id": 435,
+      "observed_id": 602
+    },
+    "user_ranges": [
+      [
+        4,
+        7
+      ],
+      [
+        30,
+        121
+      ]
+    ],
+    "opener_addresses": {
+      "assistant_opener_index": 127,
+      "assistant_successor_index": 128,
+      "assistant_successor_token_id": 1541,
+      "decoy_opener_index": 68,
+      "decoy_successor_index": 69,
+      "decoy_successor_token_id": 1589,
+      "id": "eaa3ef7100a6d46e251fa96278e260f61b45d8f589c391f3062ff9c8e49b165b"
+    }
+  }
+]

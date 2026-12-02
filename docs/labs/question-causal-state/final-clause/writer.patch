@@ -1,0 +1,220 @@
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -2092,7 +2092,7 @@
+             .as_deref()
+             .and_then(|trace| trace.third_period_policy)
+             .filter(|policy| policy.carries())
+-            .map(|_| InstructionCarry::intake(prompt, self.bos, self.eos));
++            .map(|policy| InstructionCarry::intake_for_policy(prompt, self.bos, self.eos, policy));
+         while tokens.len() - start < limit {
+             let index = tokens.len() - start;
+             let carry = diagnostic
+--- a/crates/uor-r4-discrete/src/instruction_carry.rs
++++ b/crates/uor-r4-discrete/src/instruction_carry.rs
+@@ -3,6 +3,10 @@
+ use super::Ladder;
+ use std::collections::BTreeSet;
+
++#[path = "instruction_clause_locator.rs"]
++mod locator;
++use locator::Clause;
++
+ include!("instruction_prototypes.rs");
+
+ #[derive(Clone, Copy, Debug, PartialEq, Eq, serde::Serialize)]
+@@ -15,6 +19,8 @@
+
+ #[derive(serde::Serialize)]
+ struct Feature {
++    #[serde(skip_serializing_if = "Option::is_none")]
++    clause: Option<Clause>,
+     scan_start: Option<usize>,
+     scan_end: Option<usize>,
+     token_ids: Vec<u32>,
+@@ -62,9 +68,34 @@
+ }
+
+ impl InstructionCarry {
+-    pub(super) fn intake(prompt: &[u32], bos: u32, eos: u32) -> Self {
++    pub(super) fn intake_for_policy(
++        prompt: &[u32],
++        bos: u32,
++        eos: u32,
++        policy: ThirdPeriodPolicy,
++    ) -> Self {
+         let slice = current_content(prompt, bos, eos);
+-        let tokens = slice.map_or(&[][..], |(_, tokens)| tokens);
++        let clause = (policy == ThirdPeriodPolicy::Clause).then(|| Clause::locate(slice));
++        let offsets = clause.as_ref().map_or_else(
++            || {
++                slice.map_or_else(Vec::new, |(start, ids)| {
++                    (start..start + ids.len()).collect()
++                })
++            },
++            |selected| selected.token_offsets.clone(),
++        );
++        let tokens: Vec<_> = offsets.iter().map(|&offset| prompt[offset]).collect();
++        let (scan_start, scan_end) = if clause.is_some() {
++            (
++                offsets.first().copied(),
++                offsets.last().map(|offset| offset + 1),
++            )
++        } else {
++            (
++                slice.map(|(start, _)| start),
++                slice.map(|(start, ids)| start + ids.len()),
++            )
++        };
+         // The saved ladder's exact ordered address uses 12-bit token words.
+         // Refuse out-of-vocabulary words before packing to avoid aliasing.
+         let address = |pair: &[u32]| {
+@@ -76,8 +107,12 @@
+             .windows(2)
+             .enumerate()
+             .filter_map(|(index, pair)| {
++                let offset = offsets[index];
++                if offsets[index + 1] != offset + 1 {
++                    return None;
++                }
+                 Some(TapeKey {
+-                    offset: slice?.0 + index,
++                    offset,
+                     address: address(pair)?,
+                 })
+             })
+@@ -103,9 +138,10 @@
+         };
+         Self {
+             feature: Feature {
+-                scan_start: slice.map(|(start, _)| start),
+-                scan_end: slice.map(|(start, content)| start + content.len()),
+-                token_ids: tokens.to_vec(),
++                clause,
++                scan_start,
++                scan_end,
++                token_ids: tokens,
+                 matched_tape_keys: tape_keys
+                     .into_iter()
+                     .filter(|key| {
+@@ -173,7 +209,8 @@
+             ids.extend(ASSISTANT_MARKER);
+             ids
+         };
+-        let mut carry = InstructionCarry::intake(&tape(&home), 0, 1);
++        let mut carry =
++            InstructionCarry::intake_for_policy(&tape(&home), 0, 1, ThirdPeriodPolicy::Carry);
+         assert_eq!(carry.written_state, State::Home);
+         assert_eq!((carry.feature.stop_score, carry.feature.home_score), (0, 1));
+         assert_eq!(
+@@ -184,14 +221,16 @@
+         carry.reset();
+         assert!(!carry.reset_unconsumed);
+
+-        let mut no_hit = InstructionCarry::intake(&tape(&[u32::MAX]), 0, 1);
++        let mut no_hit =
++            InstructionCarry::intake_for_policy(&tape(&[u32::MAX]), 0, 1, ThirdPeriodPolicy::Carry);
+         assert_eq!(no_hit.written_state, State::Abstain);
+         no_hit.reset();
+         assert!(no_hit.reset_unconsumed);
+         assert_eq!(no_hit.consume(ThirdPeriodPolicy::CarryHome, 28), None);
+
+         let tied = [stop[0], stop[1], u32::MAX, home[0], home[1]];
+-        let mut carry = InstructionCarry::intake(&tape(&tied), 0, 1);
++        let mut carry =
++            InstructionCarry::intake_for_policy(&tape(&tied), 0, 1, ThirdPeriodPolicy::Carry);
+         assert_eq!(carry.written_state, State::Abstain);
+         assert_eq!(carry.feature.reason, "equal_overlap");
+         assert_eq!(
+@@ -199,4 +238,48 @@
+             Some(State::Abstain)
+         );
+     }
++    #[test]
++    fn clause_votes_have_original_offsets_and_respect_roles_and_gaps() {
++        let stop = STOP[0];
++        let home = HOME[0];
++        let token = locator::test_token;
++        let tape = |current: &[u32]| {
++            let mut ids = vec![0];
++            ids.extend(USER_MARKER);
++            ids.extend(home);
++            ids.extend([1, NEWLINE]);
++            ids.extend(USER_MARKER);
++            ids.extend(current);
++            ids.push(NEWLINE);
++            ids.extend(ASSISTANT_MARKER);
++            ids
++        };
++        let mut current = home.to_vec();
++        current.extend([
++            token(b":"),
++            stop[0],
++            stop[1],
++            token(b"."),
++            home[0],
++            home[1],
++            token(b"?"),
++        ]);
++        let prompt = tape(&current);
++        let carry = InstructionCarry::intake_for_policy(&prompt, 0, 1, ThirdPeriodPolicy::Clause);
++        let feature = carry.feature;
++        assert_eq!((feature.stop_score, feature.home_score), (1, 0));
++        assert_eq!(feature.token_ids, stop);
++        assert_eq!(
++            feature.matched_tape_keys[0].offset,
++            feature.scan_start.unwrap()
++        );
++        assert_eq!(feature.scan_end.unwrap(), feature.scan_start.unwrap() + 2);
++
++        current.insert(4, token(b" "));
++        let carry =
++            InstructionCarry::intake_for_policy(&tape(&current), 0, 1, ThirdPeriodPolicy::Clause);
++        assert_eq!(carry.feature.token_ids, stop);
++        assert!(carry.feature.matched_tape_keys.is_empty());
++        assert_eq!(carry.written_state, State::Abstain);
++    }
+ }
+--- a/crates/uor-r4-discrete/src/third_period.rs
++++ b/crates/uor-r4-discrete/src/third_period.rs
+@@ -11,6 +11,7 @@
+     Native,
+     Ordinary,
+     Carry,
++    Clause,
+     Disabled,
+     Inverted,
+     CarryStop,
+@@ -27,6 +28,7 @@
+             Self::Native
+             | Self::Ordinary
+             | Self::Carry
++            | Self::Clause
+             | Self::Disabled
+             | Self::Inverted
+             | Self::CarryStop
+@@ -42,7 +44,7 @@
+     pub(super) fn carries(self) -> bool {
+         matches!(
+             self,
+-            Self::Carry | Self::Disabled | Self::Inverted | Self::CarryStop | Self::CarryHome
++            Self::Carry | Self::Clause | Self::Disabled | Self::Inverted | Self::CarryStop | Self::CarryHome
+         )
+     }
+ }
+--- a/docs/labs/question-causal-state/direct-retry/main.rs
++++ b/docs/labs/question-causal-state/direct-retry/main.rs
+@@ -316,12 +316,13 @@
+     let args: Vec<_> = env::args().collect();
+     if args.len() != 5 {
+         return Err(
+-            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
++            "usage: direct-retry-writer ARTIFACT native|ordinary|nothing|home|carry|clause|disabled|inverted|carry-stop|carry-home baseline|form|advance|both INPUT"
+                 .into(),
+         );
+     }
+     let policy = match args[2].as_str() {
+         "carry" => ThirdPeriodPolicy::Carry,
++        "clause" => ThirdPeriodPolicy::Clause,
+         "disabled" => ThirdPeriodPolicy::Disabled,
+         "inverted" => ThirdPeriodPolicy::Inverted,
+         "carry-stop" => ThirdPeriodPolicy::CarryStop,

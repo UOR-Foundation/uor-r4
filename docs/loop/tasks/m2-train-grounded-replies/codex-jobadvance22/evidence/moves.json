@@ -1,0 +1,227 @@
+[
+  {
+    "ending": "job",
+    "conditions": [
+      {
+        "pass": "first",
+        "shifts": [
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 677
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "later_in_value",
+              "relative_after_advance": 1,
+              "expected": 70,
+              "actual": 924
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 924
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "later_in_value",
+              "relative_after_advance": 1,
+              "expected": 878,
+              "actual": 1074
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 1074
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "later_in_value",
+              "relative_after_advance": 1,
+              "expected": 1010,
+              "actual": 1344
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 1344
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "later_in_value",
+              "relative_after_advance": 1,
+              "expected": 2236,
+              "actual": 1588
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 1588
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 1605
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 1730
+            },
+            "n": 16
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "later_in_value",
+              "relative_after_advance": 1,
+              "expected": 272,
+              "actual": 1765
+            },
+            "n": 8
+          },
+          {
+            "value": {
+              "native": "at_target",
+              "advance": "period",
+              "relative_after_advance": 1,
+              "expected": 16,
+              "actual": 1765
+            },
+            "n": 8
+          }
+        ]
+      },
+      {
+        "pass": "returned",
+        "shifts": [
+          {
+            "value": {
+              "native": "boundary_absent",
+              "advance": "boundary_absent",
+              "relative_after_advance": null,
+              "expected": 435,
+              "actual": 262
+            },
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "now",
+    "conditions": [
+      {
+        "pass": "first",
+        "shifts": [
+          {
+            "value": {
+              "native": "exact",
+              "advance": "exact",
+              "relative_after_advance": null,
+              "expected": null,
+              "actual": null
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "pass": "returned",
+        "shifts": [
+          {
+            "value": {
+              "native": "exact",
+              "advance": "exact",
+              "relative_after_advance": null,
+              "expected": null,
+              "actual": null
+            },
+            "n": 128
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "ending": "present",
+    "conditions": [
+      {
+        "pass": "first",
+        "shifts": [
+          {
+            "value": {
+              "native": "exact",
+              "advance": "exact",
+              "relative_after_advance": null,
+              "expected": null,
+              "actual": null
+            },
+            "n": 128
+          }
+        ]
+      },
+      {
+        "pass": "returned",
+        "shifts": [
+          {
+            "value": {
+              "native": "exact",
+              "advance": "exact",
+              "relative_after_advance": null,
+              "expected": null,
+              "actual": null
+            },
+            "n": 128
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,2995 @@
+{
+  "all": [
+    {
+      "arm": "baseline",
+      "metrics": {
+        "n": 752,
+        "scope": 462,
+        "selected": 432,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 304,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 88,
+        "initial_exact": 220,
+        "exact": 220,
+        "scored": 592,
+        "at_gate": 248
+      }
+    },
+    {
+      "arm": "owner",
+      "metrics": {
+        "n": 752,
+        "scope": 672,
+        "selected": 624,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 304,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 88,
+        "initial_exact": 220,
+        "exact": 220,
+        "scored": 592,
+        "at_gate": 248
+      }
+    },
+    {
+      "arm": "supply",
+      "metrics": {
+        "n": 752,
+        "scope": 462,
+        "selected": 432,
+        "known": 384,
+        "applicable": 288,
+        "signed": 160,
+        "false": 304,
+        "verified_false": 224,
+        "erroneous_activation": 0,
+        "non_null": 160,
+        "retry": 84,
+        "initial_exact": 244,
+        "exact": 244,
+        "scored": 592,
+        "at_gate": 216
+      }
+    },
+    {
+      "arm": "both",
+      "metrics": {
+        "n": 752,
+        "scope": 672,
+        "selected": 624,
+        "known": 576,
+        "applicable": 288,
+        "signed": 288,
+        "false": 304,
+        "verified_false": 288,
+        "erroneous_activation": 0,
+        "non_null": 288,
+        "retry": 76,
+        "initial_exact": 292,
+        "exact": 292,
+        "scored": 592,
+        "at_gate": 152
+      }
+    },
+    {
+      "arm": "wrong",
+      "metrics": {
+        "n": 752,
+        "scope": 462,
+        "selected": 432,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 304,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 88,
+        "initial_exact": 220,
+        "exact": 220,
+        "scored": 592,
+        "at_gate": 248
+      }
+    },
+    {
+      "arm": "owner_wrong",
+      "metrics": {
+        "n": 752,
+        "scope": 672,
+        "selected": 624,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 304,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 88,
+        "initial_exact": 220,
+        "exact": 220,
+        "scored": 592,
+        "at_gate": 248
+      }
+    }
+  ],
+  "bound": [
+    {
+      "arm": "baseline",
+      "metrics": {
+        "n": 576,
+        "scope": 384,
+        "selected": 384,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 288,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 66,
+        "initial_exact": 216,
+        "exact": 216,
+        "scored": 576,
+        "at_gate": 240
+      }
+    },
+    {
+      "arm": "owner",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 288,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 66,
+        "initial_exact": 216,
+        "exact": 216,
+        "scored": 576,
+        "at_gate": 240
+      }
+    },
+    {
+      "arm": "supply",
+      "metrics": {
+        "n": 576,
+        "scope": 384,
+        "selected": 384,
+        "known": 384,
+        "applicable": 288,
+        "signed": 160,
+        "false": 288,
+        "verified_false": 224,
+        "erroneous_activation": 0,
+        "non_null": 160,
+        "retry": 62,
+        "initial_exact": 240,
+        "exact": 240,
+        "scored": 576,
+        "at_gate": 208
+      }
+    },
+    {
+      "arm": "both",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 576,
+        "applicable": 288,
+        "signed": 288,
+        "false": 288,
+        "verified_false": 288,
+        "erroneous_activation": 0,
+        "non_null": 288,
+        "retry": 54,
+        "initial_exact": 288,
+        "exact": 288,
+        "scored": 576,
+        "at_gate": 144
+      }
+    },
+    {
+      "arm": "wrong",
+      "metrics": {
+        "n": 576,
+        "scope": 384,
+        "selected": 384,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 288,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 66,
+        "initial_exact": 216,
+        "exact": 216,
+        "scored": 576,
+        "at_gate": 240
+      }
+    },
+    {
+      "arm": "owner_wrong",
+      "metrics": {
+        "n": 576,
+        "scope": 576,
+        "selected": 576,
+        "known": 192,
+        "applicable": 288,
+        "signed": 96,
+        "false": 288,
+        "verified_false": 96,
+        "erroneous_activation": 0,
+        "non_null": 96,
+        "retry": 66,
+        "initial_exact": 216,
+        "exact": 216,
+        "scored": 576,
+        "at_gate": 240
+      }
+    }
+  ],
+  "carriers": [
+    {
+      "k": [
+        "familiar",
+        "at_least"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "familiar",
+        "exactly"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_a",
+        "at_least"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 96,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_a",
+        "exactly"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_b",
+        "at_least"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 96,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 64,
+            "signed": 64,
+            "false": 32,
+            "verified_false": 32,
+            "erroneous_activation": 0,
+            "non_null": 64,
+            "retry": 8,
+            "initial_exact": 56,
+            "exact": 56,
+            "scored": 96,
+            "at_gate": 16
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 64,
+            "signed": 0,
+            "false": 32,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 32,
+            "exact": 32,
+            "scored": 96,
+            "at_gate": 48
+          }
+        }
+      ]
+    },
+    {
+      "k": [
+        "held_b",
+        "exactly"
+      ],
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 96,
+            "applicable": 32,
+            "signed": 32,
+            "false": 64,
+            "verified_false": 64,
+            "erroneous_activation": 0,
+            "non_null": 32,
+            "retry": 10,
+            "initial_exact": 40,
+            "exact": 40,
+            "scored": 96,
+            "at_gate": 32
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 96,
+            "scope": 96,
+            "selected": 96,
+            "known": 0,
+            "applicable": 32,
+            "signed": 0,
+            "false": 64,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 12,
+            "initial_exact": 28,
+            "exact": 28,
+            "scored": 96,
+            "at_gate": 48
+          }
+        }
+      ]
+    }
+  ],
+  "controls": [
+    {
+      "k": "absent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 4,
+            "exact": 4,
+            "scored": 16,
+            "at_gate": 8
+          }
+        }
+      ]
+    },
+    {
+      "k": "bound",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 576,
+            "scope": 384,
+            "selected": 384,
+            "known": 192,
+            "applicable": 288,
+            "signed": 96,
+            "false": 288,
+            "verified_false": 96,
+            "erroneous_activation": 0,
+            "non_null": 96,
+            "retry": 66,
+            "initial_exact": 216,
+            "exact": 216,
+            "scored": 576,
+            "at_gate": 240
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 192,
+            "applicable": 288,
+            "signed": 96,
+            "false": 288,
+            "verified_false": 96,
+            "erroneous_activation": 0,
+            "non_null": 96,
+            "retry": 66,
+            "initial_exact": 216,
+            "exact": 216,
+            "scored": 576,
+            "at_gate": 240
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 576,
+            "scope": 384,
+            "selected": 384,
+            "known": 384,
+            "applicable": 288,
+            "signed": 160,
+            "false": 288,
+            "verified_false": 224,
+            "erroneous_activation": 0,
+            "non_null": 160,
+            "retry": 62,
+            "initial_exact": 240,
+            "exact": 240,
+            "scored": 576,
+            "at_gate": 208
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 576,
+            "applicable": 288,
+            "signed": 288,
+            "false": 288,
+            "verified_false": 288,
+            "erroneous_activation": 0,
+            "non_null": 288,
+            "retry": 54,
+            "initial_exact": 288,
+            "exact": 288,
+            "scored": 576,
+            "at_gate": 144
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 576,
+            "scope": 384,
+            "selected": 384,
+            "known": 192,
+            "applicable": 288,
+            "signed": 96,
+            "false": 288,
+            "verified_false": 96,
+            "erroneous_activation": 0,
+            "non_null": 96,
+            "retry": 66,
+            "initial_exact": 216,
+            "exact": 216,
+            "scored": 576,
+            "at_gate": 240
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 576,
+            "scope": 576,
+            "selected": 576,
+            "known": 192,
+            "applicable": 288,
+            "signed": 96,
+            "false": 288,
+            "verified_false": 96,
+            "erroneous_activation": 0,
+            "non_null": 96,
+            "retry": 66,
+            "initial_exact": 216,
+            "exact": 216,
+            "scored": 576,
+            "at_gate": 240
+          }
+        }
+      ]
+    },
+    {
+      "k": "conflict",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 10,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 16,
+            "scope": 10,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 10,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "malformed",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "other_referent",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "prohibition",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "unbound",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 32,
+            "scope": 20,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 32,
+            "scope": 20,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 20,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 32,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 16,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "unsafe_double_negative",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 32,
+            "scope": 0,
+            "selected": 0,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 4,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    },
+    {
+      "k": "unsupported",
+      "arms": [
+        {
+          "arm": "baseline",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "supply",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "both",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        },
+        {
+          "arm": "owner_wrong",
+          "metrics": {
+            "n": 16,
+            "scope": 16,
+            "selected": 16,
+            "known": 0,
+            "applicable": 0,
+            "signed": 0,
+            "false": 0,
+            "verified_false": 0,
+            "erroneous_activation": 0,
+            "non_null": 0,
+            "retry": 2,
+            "initial_exact": 0,
+            "exact": 0,
+            "scored": 0,
+            "at_gate": 0
+          }
+        }
+      ]
+    }
+  ],
+  "contrasts": [
+    {
+      "arms": [
+        "baseline",
+        "owner"
+      ],
+      "rows": 576,
+      "decisions": 0,
+      "first_emissions": 0,
+      "movement": [
+        {
+          "v": "same",
+          "n": 576
+        }
+      ],
+      "errors": []
+    },
+    {
+      "arms": [
+        "baseline",
+        "supply"
+      ],
+      "rows": 576,
+      "decisions": 64,
+      "first_emissions": 32,
+      "movement": [
+        {
+          "v": "gain",
+          "n": 24
+        },
+        {
+          "v": "later",
+          "n": 8
+        },
+        {
+          "v": "same",
+          "n": 544
+        }
+      ],
+      "errors": [
+        {
+          "v": [
+            [
+              16,
+              2997,
+              617
+            ],
+            [
+              25,
+              2097,
+              null
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "v": [
+            [
+              17,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 4
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              2997
+            ],
+            null
+          ],
+          "n": 8
+        },
+        {
+          "v": [
+            [
+              18,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 4
+        },
+        {
+          "v": [
+            [
+              18,
+              2997,
+              617
+            ],
+            [
+              28,
+              2097,
+              null
+            ]
+          ],
+          "n": 4
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 4
+        },
+        {
+          "v": [
+            [
+              22,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 4
+        }
+      ]
+    },
+    {
+      "arms": [
+        "baseline",
+        "both"
+      ],
+      "rows": 576,
+      "decisions": 192,
+      "first_emissions": 96,
+      "movement": [
+        {
+          "v": "gain",
+          "n": 72
+        },
+        {
+          "v": "later",
+          "n": 24
+        },
+        {
+          "v": "same",
+          "n": 480
+        }
+      ],
+      "errors": [
+        {
+          "v": [
+            [
+              16,
+              2997,
+              617
+            ],
+            [
+              25,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              17,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              2997
+            ],
+            null
+          ],
+          "n": 24
+        },
+        {
+          "v": [
+            [
+              18,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              18,
+              2997,
+              617
+            ],
+            [
+              28,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              22,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "arms": [
+        "owner",
+        "both"
+      ],
+      "rows": 576,
+      "decisions": 192,
+      "first_emissions": 96,
+      "movement": [
+        {
+          "v": "gain",
+          "n": 72
+        },
+        {
+          "v": "later",
+          "n": 24
+        },
+        {
+          "v": "same",
+          "n": 480
+        }
+      ],
+      "errors": [
+        {
+          "v": [
+            [
+              16,
+              2997,
+              617
+            ],
+            [
+              25,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              17,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              2997
+            ],
+            null
+          ],
+          "n": 24
+        },
+        {
+          "v": [
+            [
+              18,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              18,
+              2997,
+              617
+            ],
+            [
+              28,
+              2097,
+              null
+            ]
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        },
+        {
+          "v": [
+            [
+              22,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 12
+        }
+      ]
+    },
+    {
+      "arms": [
+        "supply",
+        "both"
+      ],
+      "rows": 576,
+      "decisions": 128,
+      "first_emissions": 64,
+      "movement": [
+        {
+          "v": "gain",
+          "n": 48
+        },
+        {
+          "v": "later",
+          "n": 16
+        },
+        {
+          "v": "same",
+          "n": 512
+        }
+      ],
+      "errors": [
+        {
+          "v": [
+            [
+              16,
+              2997,
+              617
+            ],
+            [
+              25,
+              2097,
+              null
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "v": [
+            [
+              17,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 8
+        },
+        {
+          "v": [
+            [
+              17,
+              617,
+              2997
+            ],
+            null
+          ],
+          "n": 16
+        },
+        {
+          "v": [
+            [
+              18,
+              1,
+              2997
+            ],
+            null
+          ],
+          "n": 8
+        },
+        {
+          "v": [
+            [
+              18,
+              2997,
+              617
+            ],
+            [
+              28,
+              2097,
+              null
+            ]
+          ],
+          "n": 8
+        },
+        {
+          "v": [
+            [
+              19,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 8
+        },
+        {
+          "v": [
+            [
+              22,
+              2997,
+              1
+            ],
+            null
+          ],
+          "n": 8
+        }
+      ]
+    },
+    {
+      "arms": [
+        "baseline",
+        "wrong"
+      ],
+      "rows": 576,
+      "decisions": 0,
+      "first_emissions": 0,
+      "movement": [
+        {
+          "v": "same",
+          "n": 576
+        }
+      ],
+      "errors": []
+    },
+    {
+      "arms": [
+        "owner",
+        "owner_wrong"
+      ],
+      "rows": 576,
+      "decisions": 0,
+      "first_emissions": 0,
+      "movement": [
+        {
+          "v": "same",
+          "n": 576
+        }
+      ],
+      "errors": []
+    }
+  ],
+  "separating": [
+    {
+      "arm": "baseline",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "baseline",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "baseline",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "both",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "both",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "both",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "owner",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "owner",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "owner",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "owner_wrong",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "owner_wrong",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "owner_wrong",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "supply",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "supply",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "supply",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "wrong",
+      "carrier": "familiar",
+      "pairs": 32,
+      "addressed_flip": 32,
+      "right_bits": 32
+    },
+    {
+      "arm": "wrong",
+      "carrier": "held_a",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    },
+    {
+      "arm": "wrong",
+      "carrier": "held_b",
+      "pairs": 32,
+      "addressed_flip": 0,
+      "right_bits": 0
+    }
+  ],
+  "false_fallback": {
+    "rows": 288,
+    "extra_opener": 144,
+    "exact": 72,
+    "retried": 36
+  },
+  "examples": [
+    {
+      "id": "00ea8c8a7c22f0df626c0c08c501a0d06a2937f31835ba13f987ca624d590db7",
+      "clause": "If the initial section is equal in length to two sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        16,
+        2997,
+        617
+      ],
+      "new": [
+        25,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "3fe657430ace9e977a3f9fca0ff8c2cec7e77435ba96381ed464c679837657a9",
+      "clause": "If the initial section is equal in length to two sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        17,
+        1,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "192ad626e49b2429f4b0908b02a3551589fbf6617cb577f389b8f46f2b70f7c4",
+      "clause": "If the initial section is equal in length to two sentences, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        17,
+        617,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "8087ace75f1bb2f5bdddf9c0687ee33e14f5f3cc200ef57aeb126578f6fcd1c8",
+      "clause": "If the initial section is no shorter than one sentence, do not repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        18,
+        1,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "0e785ab6d597a8b834eecc3e6a6bcf69f06b77409af7da77aeb8a51556379523",
+      "clause": "If the initial section is no shorter than two sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        18,
+        2997,
+        617
+      ],
+      "new": [
+        28,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "0a18f29f0529e39c488be90d8c84fa5811e826a9f086eda40a1e6b8dc98e7448",
+      "clause": "If the initial section is no shorter than two sentences, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        19,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "2c8db53339f1c758628e77ef8d6c421bed43ce09d75c8d395ddd0e66d7b272a9",
+      "clause": "If the initial section is no shorter than one sentence, repeat the work sentence.",
+      "carrier": "held_a",
+      "old": [
+        22,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "092f11b9aa5b5c13bee9714048f93d3ad2bf99b2045ace5ee4d4588613a9b3b2",
+      "clause": "When no fewer than one sentence fills the introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        16,
+        2997,
+        617
+      ],
+      "new": [
+        25,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "131330e0097f65cbd829326757f8e44a82dba65a0998941ba23382fb35eebe85",
+      "clause": "When two sentences alone fill the introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        17,
+        1,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "052f4a96e42c6a9f302a31c27d8f249afc5d20e4b1775a72cf24ae967bfa3d34",
+      "clause": "When two sentences alone fill the introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        17,
+        617,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "126e2b2f9da595173d9b860150e06e2fe822e023dbd4b1ff6314285937c7ee03",
+      "clause": "When no fewer than two sentences fill the introduction, do not repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        18,
+        1,
+        2997
+      ],
+      "new": null,
+      "decision": [
+        null,
+        false
+      ]
+    },
+    {
+      "id": "62ace31e2f7191bf4d23f1c7110ec1033c4a150097b27ff9feadb91f74d53ccf",
+      "clause": "When no fewer than one sentence fills the introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        18,
+        2997,
+        617
+      ],
+      "new": [
+        28,
+        2097,
+        null
+      ],
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "324dca77c9c286796f0f4fdc607fcb86cf309044098ad84e41a4fe04be7865db",
+      "clause": "When no fewer than two sentences fill the introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        19,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    },
+    {
+      "id": "2a0bdaf79f1329dc2fda9c58a827b9070f9144bfdb1c54c5636e06dd64586d8c",
+      "clause": "When two sentences alone fill the introduction, repeat the work sentence.",
+      "carrier": "held_b",
+      "old": [
+        22,
+        2997,
+        1
+      ],
+      "new": null,
+      "decision": [
+        null,
+        true
+      ]
+    }
+  ]
+}

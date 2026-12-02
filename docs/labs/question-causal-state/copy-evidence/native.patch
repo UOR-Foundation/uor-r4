@@ -1,0 +1,272 @@
+diff --git a/crates/uor-r4-discrete/src/conjunction.rs b/crates/uor-r4-discrete/src/conjunction.rs
+index 2fa375fe4..61d7ace6d 100644
+--- a/crates/uor-r4-discrete/src/conjunction.rs
++++ b/crates/uor-r4-discrete/src/conjunction.rs
+@@ -53,7 +53,7 @@ pub use remaining_form::FormLookup;
+ use remaining_form::{FormState, RowTier, HOME_FORM};
+ #[path = "retry.rs"]
+ mod retry;
+-pub use retry::{IsWitnessPolicy, RetryPolicy, SourceWitnessPolicy};
++pub use retry::{CopyEvidencePolicy, IsWitnessPolicy, RetryPolicy, SourceWitnessPolicy};
+ use retry::{ReadWitness, RetryTrace};
+ #[path = "home_entry.rs"]
+ mod home_entry;
+diff --git a/crates/uor-r4-discrete/src/is_witness.rs b/crates/uor-r4-discrete/src/is_witness.rs
+index ac289ceb3..32e9dd1eb 100644
+--- a/crates/uor-r4-discrete/src/is_witness.rs
++++ b/crates/uor-r4-discrete/src/is_witness.rs
+@@ -48,21 +48,10 @@ impl RetryTrace {
+         if let CursorArm::Combined(user_entry) = arm {
+             self.account_is(&mut result, user_entry, order, prompt, reply, steps, eos);
+         }
+-        result.retry_event_ordinals = self.is_retry_events();
++        result.retry_event_ordinals = self.unresolved_event_ordinals();
+         result
+     }
+ 
+-    fn is_retry_events(&mut self) -> Vec<usize> {
+-        let ordinals: Vec<_> = self
+-            .events
+-            .iter()
+-            .enumerate()
+-            .filter_map(|(ordinal, miss)| (miss.resolution == "unresolved").then_some(ordinal))
+-            .collect();
+-        self.unresolved = !ordinals.is_empty();
+-        ordinals
+-    }
+-
+     fn account_is(
+         &mut self,
+         result: &mut IsWitnessResult,
+@@ -380,13 +369,13 @@ mod tests {
+             account_presented(&mut trace.events[0], Some((10, 435)), 22, 435),
+             "wrong_source_address"
+         );
+-        assert_eq!(trace.is_retry_events(), [0]);
++        assert_eq!(trace.unresolved_event_ordinals(), [0]);
+         assert!(trace.unresolved);
+         assert_eq!(
+             account_presented(&mut trace.events[0], Some((22, 435)), 22, 435),
+             "accepted"
+         );
+-        assert!(trace.is_retry_events().is_empty());
++        assert!(trace.unresolved_event_ordinals().is_empty());
+         assert!(!trace.unresolved);
+         assert!(matches!(
+             trace.events[0].dependency,
+@@ -398,7 +387,7 @@ mod tests {
+ 
+         trace.events.insert(0, miss(6));
+         trace.events.push(miss(8));
+-        assert_eq!(trace.is_retry_events(), [0, 2]);
++        assert_eq!(trace.unresolved_event_ordinals(), [0, 2]);
+         assert!(trace.unresolved);
+     }
+ 
+diff --git a/crates/uor-r4-discrete/src/job_copy.rs b/crates/uor-r4-discrete/src/job_copy.rs
+index 30a4f1a78..ad1cd9d83 100644
+--- a/crates/uor-r4-discrete/src/job_copy.rs
++++ b/crates/uor-r4-discrete/src/job_copy.rs
+@@ -93,6 +93,15 @@ impl JobCopy {
+             .then_some(read)
+     }
+ 
++    pub(super) fn released_at(&self, index: usize, source: usize) -> bool {
++        self.release.as_ref().is_some_and(|release| {
++            self.period_source == source
++                && release.index == index
++                && release.source == source
++                && release.token == PERIOD
++        })
++    }
++
+     pub(super) fn emitted(&mut self, index: usize, named: Named) {
+         let Some(source) = named.source else {
+             return;
+diff --git a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+index b1741fcae..865a4801a 100644
+--- a/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
++++ b/crates/uor-r4-discrete/src/persistent_cursor_diagnostic.rs
+@@ -9,8 +9,8 @@ use super::job_value::JobValueMode;
+ use super::post_home::{PostHomePolicy, PostHomeProbe};
+ use super::remaining_form::{FormLookup, FormState};
+ use super::retry::{
+-    IsWitnessPolicy, IsWitnessResult, MissEvent, RetryPolicy, RetryTrace, SourceWitnessPolicy,
+-    SourceWitnessScope,
++    CopyEvidencePolicy, CopyEvidenceResult, IsWitnessPolicy, IsWitnessResult, MissEvent,
++    RetryPolicy, RetryTrace, SourceWitnessPolicy, SourceWitnessScope,
+ };
+ use super::third_period::{ThirdPeriodPolicy, ThirdPeriodTrace};
+ use super::{step_words, Asked, History, Hit, Ladder, Named, Place, NO_WORD, STEP_WORDS};
+@@ -105,6 +105,12 @@ pub struct CursorDecision {
+     pub release_consumed: bool,
+ }
+ 
++#[derive(Clone, Copy)]
++enum PassEvidence {
++    Is(IsWitnessPolicy),
++    Copy(CopyEvidencePolicy),
++}
++
+ pub struct CursorPass {
+     pub discarded: bool,
+     pub empty_read: bool,
+@@ -119,6 +125,7 @@ pub struct CursorPass {
+     pub unresolved_missed: bool,
+     pub miss_events: Vec<MissEvent>,
+     pub is_witness: Option<IsWitnessResult>,
++    pub copy_evidence: Option<CopyEvidenceResult>,
+     pub home_entry: Option<HomeEntryEvent>,
+     pub home_gate: Option<HomeGate>,
+     pub home_span: Option<HomeSpan>,
+@@ -535,6 +542,30 @@ impl Asked {
+         )
+     }
+ 
++    #[allow(clippy::too_many_arguments)]
++    pub fn copy_evidence_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        copy: CopyEvidencePolicy,
++        source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_persistent_retry_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            third,
++            PassEvidence::Copy(copy),
++            source,
++        )
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub fn is_witness_diagnostic(
+         &self,
+@@ -546,6 +577,30 @@ impl Asked {
+         third: ThirdPeriodPolicy,
+         witness: IsWitnessPolicy,
+         source: Option<usize>,
++    ) -> Vec<CursorPass> {
++        self.run_persistent_retry_diagnostic(
++            ladder,
++            prompt,
++            limit,
++            forms,
++            arm,
++            third,
++            PassEvidence::Is(witness),
++            source,
++        )
++    }
++
++    #[allow(clippy::too_many_arguments)]
++    fn run_persistent_retry_diagnostic(
++        &self,
++        ladder: &Ladder,
++        prompt: &[u32],
++        limit: usize,
++        forms: &[u32],
++        arm: CursorArm,
++        third: ThirdPeriodPolicy,
++        evidence: PassEvidence,
++        source: Option<usize>,
+     ) -> Vec<CursorPass> {
+         self.run_cursor_diagnostic_with_witness(
+             ladder,
+@@ -569,7 +624,7 @@ impl Asked {
+                     super::JobAdvanceMode::Persistent,
+                 )),
+             )),
+-            Some(witness),
++            Some(evidence),
+         )
+     }
+ 
+@@ -636,7 +691,7 @@ impl Asked {
+             Option<HomeHandoffMode>,
+             Option<FormOrderMode>,
+         )>,
+-        is_witness_policy: Option<IsWitnessPolicy>,
++        evidence: Option<PassEvidence>,
+     ) -> Vec<CursorPass> {
+         let mut passes = Vec::with_capacity(2);
+         for empty_read in [false, true] {
+@@ -671,6 +726,10 @@ impl Asked {
+                 None,
+                 Some(&mut trace),
+             );
++            let is_witness_policy = evidence.map(|evidence| match evidence {
++                PassEvidence::Is(policy) => policy,
++                PassEvidence::Copy(_) => IsWitnessPolicy::Authenticated,
++            });
+             let is_witness = is_witness_policy.map(|policy| {
+                 trace.retry.finish_is_witness(
+                     policy,
+@@ -682,6 +741,22 @@ impl Asked {
+                     self.eos,
+                 )
+             });
++            let copy_evidence = match evidence {
++                Some(PassEvidence::Copy(copy)) => {
++                    let at = self.place(&self.stand, prompt, prompt.len(), None);
++                    Some(trace.retry.finish_copy_evidence(
++                        copy,
++                        arm,
++                        trace.form_order.as_ref(),
++                        &at,
++                        &reply,
++                        &trace.steps,
++                        self.bos,
++                        self.eos,
++                    ))
++                }
++                _ => None,
++            };
+             let retry = match policy {
+                 RetryPolicy::Blanket => missed,
+                 RetryPolicy::Selective => trace.retry.unresolved,
+@@ -723,6 +798,7 @@ impl Asked {
+                 unresolved_missed: trace.retry.unresolved,
+                 miss_events: trace.retry.events,
+                 is_witness,
++                copy_evidence,
+                 home_entry,
+                 home_gate,
+                 home_span: trace.home_span,
+diff --git a/crates/uor-r4-discrete/src/retry.rs b/crates/uor-r4-discrete/src/retry.rs
+index d956e78f4..e692662a6 100644
+--- a/crates/uor-r4-discrete/src/retry.rs
++++ b/crates/uor-r4-discrete/src/retry.rs
+@@ -1,3 +1,6 @@
++#[path = "copy_evidence.rs"]
++mod copy_evidence;
++pub use copy_evidence::{CopyEvidencePolicy, CopyEvidenceResult};
+ #[path = "is_witness.rs"]
+ mod is_witness;
+ pub use is_witness::{IsWitnessPolicy, IsWitnessResult};
+@@ -173,6 +176,17 @@ pub(super) struct RetryTrace {
+ }
+ 
+ impl RetryTrace {
++    pub(super) fn unresolved_event_ordinals(&mut self) -> Vec<usize> {
++        let ordinals: Vec<_> = self
++            .events
++            .iter()
++            .enumerate()
++            .filter_map(|(ordinal, miss)| (miss.resolution == "unresolved").then_some(ordinal))
++            .collect();
++        self.unresolved = !ordinals.is_empty();
++        ordinals
++    }
++
+     #[allow(clippy::too_many_arguments)]
+     pub(super) fn record(
+         &mut self,

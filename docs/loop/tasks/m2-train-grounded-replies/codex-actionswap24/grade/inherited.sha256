@@ -1,0 +1,15 @@
+2412704856a00634ffd9122bf1dafba3ff1a41ba19a51b562fe9c3d92955e391  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-exhaustretry/writer/target/release/direct-retry-writer
+bbced7b1a2532c9cb2876050e80bfe0ce29cb5cfef5eec4e105bd42a7ac8eade  /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-actionswap/writer/target/release/direct-retry-writer
+154adf492ea52a87e61e7279d10a516b69daa3c7ccf3eae592aedcb2739f452e  /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-actionswap/writer/CANDIDATE.sha256
+2e16a8ea27b316cce01dac5744c6b02da38e0ee6c0abc3fcb610e381b1c85302  /mnt/plexpool/uor-r4-corpus/runs/20261121-orderfree-trunk/codex-reader/order-free-seed1.d11
+b0120b1ae8e0e4ef1fb22b232a59daab49af0b128e54f7dc2e5e5e05449fbac0  /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-actionswap/capture/blind-writer-input.json
+2df60edb57a6e8cf64938be6dbe88cae4d325f7fc06dc62ddcd6cc297828844e  /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-actionswap/analysis/dispatch-wick.sh
+f52d29dd377491e30d29655f2fb0e28896832d397f8170803c628a0308a44b02  /mnt/plexpool/uor-r4-corpus/runs/20261122-codex-negator-action/audit/token-pieces.json
+e6cf1122d98f1fc308d11c3d3208f6908387f5bb04a4ca62c50d1e1262a145bb  /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-actionswap/capture/SEAL-ROOTS.sha256
+af3c2f1e265f57ce03518115e6f6afc8a28791c99ce6b926aa94ba3af5b86ba6  /mnt/plexpool/uor-r4-corpus/runs/20261124-codex-actionswap/capture/original-openers.json
+031e1322f41465d398d47aa4d0991d58f852149ce44cecabfe8c60f6ee336b56  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-exhaustretry/writer/CANDIDATE.sha256
+11d58727621a9640362d214a8f75ab795ea76fb1b46a7cbc6e8987c541f2a5eb  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-exhaustretry/grade/FIT.sha256
+bbcca54c728b55ef5b8843f32a4788d583000afe5c3431bed76a712d15abacfb  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-exhaustretry/results/raw.sha256
+e05996810b4e40f6f6df59284af2899293fe579b1c8c33995aba233cbe0b4cbb  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-openis/grade/packet.jq
+38e34cf740a60ccaf0bbb4f2974dc3ea207c7a6dc381479a6f63dfdfc973af24  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-openis/grade/opener-packet.jq
+a666da6b9fa1df81efe5035cf24a0756699c8a974d83ae63fad829f739a1b41d  /mnt/plexpool/uor-r4-corpus/runs/20261123-codex-homeseed/grade/score.jq

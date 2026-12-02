@@ -1,0 +1,591 @@
+{
+  "total": {
+    "groups": 128,
+    "arms": {
+      "matched": {
+        "strict": 16,
+        "exact": 2,
+        "strict_gained": 16,
+        "strict_lost": 0
+      },
+      "displaced": {
+        "strict": 8,
+        "exact": 0,
+        "strict_gained": 8,
+        "strict_lost": 0
+      },
+      "joint": {
+        "strict": 0,
+        "exact": 0,
+        "strict_gained": 0,
+        "strict_lost": 0
+      },
+      "signed": {
+        "strict": 0,
+        "exact": 0,
+        "strict_gained": 0,
+        "strict_lost": 0
+      }
+    }
+  },
+  "wrappers": [
+    {
+      "wrapper": "negated",
+      "groups": 64,
+      "arms": {
+        "matched": {
+          "strict": 8,
+          "exact": 2,
+          "strict_gained": 8,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "wrapper": "quoted",
+      "groups": 64,
+      "arms": {
+        "matched": {
+          "strict": 8,
+          "exact": 0,
+          "strict_gained": 8,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 8,
+          "exact": 0,
+          "strict_gained": 8,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    }
+  ],
+  "families": [
+    {
+      "family": "binding-desk",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "binding-desk",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 8,
+          "exact": 0,
+          "strict_gained": 8,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "catalog-slip",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "dispatch-draft",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "gallery-proof",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "index-entry",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 8,
+          "exact": 0,
+          "strict_gained": 8,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "notes-copy",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "office-card",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "wrapper": "negated",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 8,
+          "exact": 2,
+          "strict_gained": 8,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    },
+    {
+      "family": "register-proof",
+      "wrapper": "quoted",
+      "groups": 8,
+      "arms": {
+        "matched": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "displaced": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "joint": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        },
+        "signed": {
+          "strict": 0,
+          "exact": 0,
+          "strict_gained": 0,
+          "strict_lost": 0
+        }
+      }
+    }
+  ]
+}

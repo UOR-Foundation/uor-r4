@@ -1,0 +1,272 @@
+{
+  "overall": {
+    "rows": 128,
+    "first_recovered": 0,
+    "first_regressed": 0,
+    "returned_recovered": 0,
+    "returned_regressed": 0,
+    "retries_avoided": 0,
+    "retries_added": 0,
+    "verified_exact_discarded": 0,
+    "same_rival_grade": 128,
+    "both_first_and_returned_verified": 96
+  },
+  "by_fact_question": [
+    {
+      "fact": 0,
+      "question": 0,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 0,
+      "question": 1,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 0
+      }
+    },
+    {
+      "fact": 0,
+      "question": 2,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 0,
+      "question": 3,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 1,
+      "question": 0,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 1,
+      "question": 1,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 0
+      }
+    },
+    {
+      "fact": 1,
+      "question": 2,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 1,
+      "question": 3,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 2,
+      "question": 0,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 2,
+      "question": 1,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 0
+      }
+    },
+    {
+      "fact": 2,
+      "question": 2,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 2,
+      "question": 3,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 3,
+      "question": 0,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 3,
+      "question": 1,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 0
+      }
+    },
+    {
+      "fact": 3,
+      "question": 2,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    },
+    {
+      "fact": 3,
+      "question": 3,
+      "result": {
+        "rows": 8,
+        "first_recovered": 0,
+        "first_regressed": 0,
+        "returned_recovered": 0,
+        "returned_regressed": 0,
+        "retries_avoided": 0,
+        "retries_added": 0,
+        "verified_exact_discarded": 0,
+        "same_rival_grade": 8,
+        "both_first_and_returned_verified": 8
+      }
+    }
+  ]
+}

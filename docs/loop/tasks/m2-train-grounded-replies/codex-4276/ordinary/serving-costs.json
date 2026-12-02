@@ -1,0 +1,114 @@
+{
+  "start_utc": "2026-11-25T23:01:49.079022782Z",
+  "stop_utc": "2026-11-25T23:11:29.347452487Z",
+  "rows": [
+    {
+      "lane": "capped-dev",
+      "mode": "plain",
+      "processes": 512,
+      "elapsed_sum_s": 527.99,
+      "cpu_user_sum_s": 378.19,
+      "cpu_system_sum_s": 146.79,
+      "maxrss_kib": 917204
+    },
+    {
+      "lane": "capped-dev",
+      "mode": "trace",
+      "processes": 512,
+      "elapsed_sum_s": 527.05,
+      "cpu_user_sum_s": 376.52,
+      "cpu_system_sum_s": 147.26,
+      "maxrss_kib": 917208
+    },
+    {
+      "lane": "capped-dev",
+      "mode": "replay",
+      "processes": 32,
+      "elapsed_sum_s": 31.61,
+      "cpu_user_sum_s": 22.74,
+      "cpu_system_sum_s": 8.66,
+      "maxrss_kib": 917204
+    },
+    {
+      "lane": "capped-regress",
+      "mode": "plain",
+      "processes": 16,
+      "elapsed_sum_s": 15.83,
+      "cpu_user_sum_s": 11.46,
+      "cpu_system_sum_s": 4.27,
+      "maxrss_kib": 916768
+    },
+    {
+      "lane": "capped-regress",
+      "mode": "trace",
+      "processes": 16,
+      "elapsed_sum_s": 15.91,
+      "cpu_user_sum_s": 11.56,
+      "cpu_system_sum_s": 4.23,
+      "maxrss_kib": 916864
+    },
+    {
+      "lane": "capped-regress",
+      "mode": "replay",
+      "processes": 4,
+      "elapsed_sum_s": 3.95,
+      "cpu_user_sum_s": 2.84,
+      "cpu_system_sum_s": 1.09,
+      "maxrss_kib": 916752
+    },
+    {
+      "lane": "uncapped-dev",
+      "mode": "plain",
+      "processes": 512,
+      "elapsed_sum_s": 527.18,
+      "cpu_user_sum_s": 376.99,
+      "cpu_system_sum_s": 147.11,
+      "maxrss_kib": 917204
+    },
+    {
+      "lane": "uncapped-dev",
+      "mode": "trace",
+      "processes": 512,
+      "elapsed_sum_s": 527.70,
+      "cpu_user_sum_s": 377.56,
+      "cpu_system_sum_s": 147.14,
+      "maxrss_kib": 917200
+    },
+    {
+      "lane": "uncapped-dev",
+      "mode": "replay",
+      "processes": 32,
+      "elapsed_sum_s": 31.61,
+      "cpu_user_sum_s": 22.88,
+      "cpu_system_sum_s": 8.56,
+      "maxrss_kib": 916996
+    },
+    {
+      "lane": "uncapped-regress",
+      "mode": "plain",
+      "processes": 16,
+      "elapsed_sum_s": 15.77,
+      "cpu_user_sum_s": 11.42,
+      "cpu_system_sum_s": 4.21,
+      "maxrss_kib": 916784
+    },
+    {
+      "lane": "uncapped-regress",
+      "mode": "trace",
+      "processes": 16,
+      "elapsed_sum_s": 15.95,
+      "cpu_user_sum_s": 11.46,
+      "cpu_system_sum_s": 4.37,
+      "maxrss_kib": 916788
+    },
+    {
+      "lane": "uncapped-regress",
+      "mode": "replay",
+      "processes": 4,
+      "elapsed_sum_s": 3.93,
+      "cpu_user_sum_s": 2.87,
+      "cpu_system_sum_s": 1.05,
+      "maxrss_kib": 916844
+    }
+  ]
+}

@@ -1,0 +1,35 @@
+{
+  "rows": 64,
+  "reached": 64,
+  "pairs": 32,
+  "facts": 8,
+  "families": 4,
+  "distinct_color_codes": 8,
+  "length_combinations": [
+    [
+      7,
+      4
+    ],
+    [
+      7,
+      5
+    ],
+    [
+      7,
+      6
+    ],
+    [
+      9,
+      6
+    ],
+    [
+      9,
+      7
+    ],
+    [
+      11,
+      6
+    ]
+  ],
+  "unequal_length_rows": 64
+}
