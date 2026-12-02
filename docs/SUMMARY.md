@@ -74,6 +74,7 @@
 # Research
 
 - [How research is done now](research/README.md)
+- [The research journal](research/JOURNAL.md)
   - [What the project knows](research/findings.md)
   - [What is still open](research/open-questions.md)
   - [How the project got here](research/history.md)

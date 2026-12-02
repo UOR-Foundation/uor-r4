@@ -7,6 +7,8 @@
 
 **Public M1 predictor, November 17, 2026.** The deployed Studio offers the trained M1 seed-1 predictor and the synthetic seed-5 demo. The production browser check observed zero off-origin requests before **Load**. The click fetched 86,536,132 bytes of weights and a 265,393-byte BPE tokenizer from the pinned release. Studio checked both SHA-256 digests and the tokenizer binding. [Published catalog](https://github.com/UOR-Foundation/uor-r4/blob/2878cdc029c1d232e7468e4751a610cc91fc8ab0/studio/models.json) · [Pinned model and tokenizer](https://huggingface.co/caseyallard/uor-r4-m1-model/tree/1fec0d4c42d4d5929a0cf08b1a0f17291d1dbc55)
 
+The Studio serves the M1 pair. The backend ternary-core line is not in the Studio yet; its measured state is in the [research journal](../research/JOURNAL.md).
+
 ## Run the seed-1 example
 
 Open **Models** in the public Studio and select **Load M1 next-token predictor (seed 1)**. Enter `The capital of France is` in **Prediction prefix** and choose **Predict next tokens**. After loading, the public Chrome session ranked the same eight IDs as native serving with the network disabled: **223, 952, 2359, 2471, 23, 263, 964, 1520**. The first ID is a space. This checks one prefix. Agent task replay is a separate demonstration. [Open Studio](https://uor-foundation.github.io/uor-r4/studio/) · [Browser evidence and reproduction](../loop/tasks/m7-studio-live-model-sources/codex-1/REPORT.md)

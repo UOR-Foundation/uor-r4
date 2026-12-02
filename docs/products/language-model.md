@@ -1,4 +1,4 @@
-<!-- freshness: sources=crates/uor-r4-discrete,crates/uor-r4-integer,crates/uor-r4-integer/src/stack/format.rs checked=abfad060460503bbd468f5b8c74b892b2aaca800 -->
+<!-- freshness: sources=docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,PLAN.md checked=6da563433223654b24d1750380f0e51284476c9f -->
 # The language model
 
 The core product is a language model: a program that reads text and predicts what comes next, so it
