@@ -9,7 +9,7 @@ ROOT=Path(__file__).resolve().parent
 REG_SHA="ceafd8ff6772b3db3c175539fd50d7fe05511b7156f3b5066c9fe0f3bebdc14e"
 INPUT_SHA="5fd29020a0e0bb7b60b3d44424f7a30bd66fc4f33fdbc8dfe1d402e76a24e6b4"
 MODEL_SHA="eda9d3614d053c0afadf421ccc12e23be77158e346b31da5df830bdce15890ed"
-PRIOR_SHA="69f95682b0512ebf8b5d721c2885377ff11aec8e55b5abb5a635e9f58bed9171"
+PRIOR_SHA="eaccbf3d2d85514ff91288c9da1bf8532c51b67bb821056f58e0a17c1c99ad12"
 OLD_ARMS={"stock","learned","wrong","exchanged","oracle_capture","oracle_all","instant","unprotected","episode_protect"}
 ALL=OLD_ARMS|{"joint_episode"}
 def sha(b):return hashlib.sha256(b).hexdigest()
@@ -106,7 +106,7 @@ def main():
     assert set(m)=={"capture_source","capture_query","commit_source"}
     assert all(len(g["rules"])==15 and 0<=g["threshold"]<=16 for g in m.values())
     prior=Path(os.environ.get("S34_PRIOR_FRESH_NATIVE",
-      str(Path.home()/"uor-r4-ncq-001s32-main/docs/loop/tasks/end-to-end-integration/ncq-001s/s32b/evidence/FRESH-NATIVE-ONCE.jsonl")))
+      str(ROOT/"evidence/PUBLISHED-S32B-CONTROL-PAIRS30-31.jsonl")))
     dev=audit("multi_dev",ROOT/"evidence/DEV-NATIVE-ONCE.jsonl",prior)
     historical=audit("multi_posthoc",ROOT/"evidence/POSTHOC-NATIVE-ONCE.jsonl",prior)
     prospective=audit("prospective",ROOT/"evidence/PROSPECTIVE-NATIVE-ONCE.jsonl",
