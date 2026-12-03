@@ -47,6 +47,24 @@ pub struct PredictionCopyCredit {
     pub target_cell: usize,
 }
 
+/// Training-only ablation switch. Does not alter original sparse forward or
+/// the native on-support gradient, only S36's additional off-support surrogate.
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub enum PredictionCreditMode {
+    ReadOnly,
+    CopyOnly,
+    Combined,
+}
+
+impl PredictionCreditMode {
+    pub fn read_enabled(self) -> bool {
+        !matches!(self, Self::CopyOnly)
+    }
+    pub fn copy_enabled(self) -> bool {
+        !matches!(self, Self::ReadOnly)
+    }
+}
+
 /// Inject the same extrapolated candidate score gradient through native
 /// query/key butterfly projections. Exact native backward still handles
 /// residual, copy gate, value, and all original on-support terms.
@@ -61,6 +79,7 @@ pub fn kv_backward_step_prediction_competition(
     grad: &mut KvReadGrad,
     vocab_perm: &[u16],
     copy_credit: Option<&PredictionCopyCredit>,
+    mode: PredictionCreditMode,
 ) -> Result<PredictionCompetitionEvidence> {
     let dim = dx.len();
     let t = cache.step;
@@ -137,12 +156,16 @@ pub fn kv_backward_step_prediction_competition(
             for (g, u) in dr.iter().zip(&mem.values[e]) {
                 dot += i128::from(*g) * i128::from(*u);
             }
-            let read = rounded_shift(dot, 15);
+            let read = if mode.read_enabled() {
+                rounded_shift(dot, 15)
+            } else {
+                0
+            };
 
             // Original hierarchical coarse/fine copy-head loss supplies
             // dL/d(copy vote) for a *counterfactual* unselected occurrence.
             // A copy cursor doesn't depend on current scores, so block this.
-            let copy_credit = if cursor.is_empty() {
+            let copy_credit = if mode.copy_enabled() && cursor.is_empty() {
                 if let Some(c) = copy_credit {
                     let token = usize::from(mem.tokens[e]);
                     let slot = usize::from(*vocab_perm.get(token).ok_or_else(|| {
@@ -298,6 +321,7 @@ mod tests {
                 &mut g,
                 &perm,
                 Some(label),
+                PredictionCreditMode::Combined,
             )
             .unwrap();
             assert!(ev.off_support > 0);
@@ -318,7 +342,16 @@ mod tests {
         let mut st = KvBackState::new(mem.steps, 64);
         let mut grad = KvReadGrad::zeros_for(&kv);
         let ev = kv_backward_step_prediction_competition(
-            &kv, &mem, &cache, &mut dx, None, &mut st, &mut grad, &perm, None,
+            &kv,
+            &mem,
+            &cache,
+            &mut dx,
+            None,
+            &mut st,
+            &mut grad,
+            &perm,
+            None,
+            PredictionCreditMode::Combined,
         )
         .unwrap();
         assert_eq!(ev.centered_nonzero, 0);

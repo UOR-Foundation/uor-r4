@@ -108,6 +108,7 @@ impl ButterflyV4Model {
             }),
             false,
             None,
+            crate::prediction_competition::PredictionCreditMode::Combined,
         )
     }
 }
