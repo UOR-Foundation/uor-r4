@@ -646,6 +646,22 @@ const KINDS_V3: &[&str] = &[
     "two", "recall", "contrast", "third", "recall", "contrast", "recall",
 ];
 
+/// `--mix v2-noack` (claude-477): v2 unchanged (its slots, questions, requests and checks), with
+/// only its one `ack` replaced by `recall` at the same position. No assistant turn acknowledges.
+const KINDS_V2_NOACK: &[&str] = &[
+    "recall", "contrast", "update", "two", "contrast", "third", "recall", "contrast", "update",
+    "two", "recall", "contrast", "third", "recall", "contrast", "recall",
+];
+
+/// Assistant turns that are one of the acknowledgements (`ACKS`).
+fn ack_turns(dialogs: &[Dialog]) -> usize {
+    dialogs
+        .iter()
+        .flat_map(|d| d.turns.iter())
+        .filter(|t| t.role == "assistant" && ACKS.contains(&t.content.as_str()))
+        .count()
+}
+
 const SMALL_TALK: &[&str] = &[
     "It rained all morning here.",
     "I had a long day.",
@@ -995,11 +1011,13 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     let n_recall: usize = opt_flag(args, "--recall")
         .and_then(|s| s.parse().ok())
         .unwrap_or(3_600);
-    let (v2, v3) = match opt_flag(args, "--mix").as_deref() {
-        None | Some("v1") => (false, false),
-        Some("v2") => (true, false),
-        Some("v3") => (false, true),
-        Some(m) => return Err(format!("--mix {m}: expected v1, v2 or v3")),
+    // `noack` (claude-477) is v2 in every table and check; only the kind list differs.
+    let (v2, v3, noack) = match opt_flag(args, "--mix").as_deref() {
+        None | Some("v1") => (false, false, false),
+        Some("v2") => (true, false, false),
+        Some("v2-noack") => (true, false, true),
+        Some("v3") => (false, true, false),
+        Some(m) => return Err(format!("--mix {m}: expected v1, v2, v2-noack or v3")),
     };
 
     // Forbidden words and strings.
@@ -1299,6 +1317,8 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     }
     let kinds = if v3 {
         KINDS_V3
+    } else if noack {
+        KINDS_V2_NOACK
     } else if v2 {
         KINDS_V2
     } else {
@@ -1409,12 +1429,17 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         doc["mix"] = json!("v2");
         doc["v2_dropped_wordings"] = json!(v2_dropped);
     }
+    if noack {
+        let acks = ack_turns(&dialogs);
+        if acks != 0 {
+            return Err(format!("--mix v2-noack: {acks} acknowledgement turns"));
+        }
+        doc["unit"] = json!("claude-477");
+        doc["mix"] = json!("v2-noack");
+        doc["v2_noack_ack_turns"] = json!(acks);
+    }
     if v3 {
-        let acks = dialogs
-            .iter()
-            .flat_map(|d| d.turns.iter())
-            .filter(|t| t.role == "assistant" && ACKS.contains(&t.content.as_str()))
-            .count();
+        let acks = ack_turns(&dialogs);
         if acks != 0 {
             return Err(format!("--mix v3: {acks} acknowledgement turns"));
         }
@@ -1449,6 +1474,27 @@ mod tests {
         assert!(count("contrast") >= count("recall"));
         assert!(SLOT_REQUESTS.iter().all(|r| r.ends_with('.')));
         assert!(SLOT_QUESTIONS.iter().all(|q| q.ends_with('?')));
+    }
+
+    #[test]
+    fn v2_noack_is_v2_with_each_ack_turned_into_recall() {
+        // Position by position: v2's kind, except `ack` becomes `recall`; nothing else moves.
+        let want: Vec<&str> = KINDS_V2
+            .iter()
+            .map(|k| if *k == "ack" { "recall" } else { *k })
+            .collect();
+        assert_eq!(KINDS_V2_NOACK, want.as_slice());
+        assert!(!KINDS_V2_NOACK.contains(&"ack"));
+    }
+
+    #[test]
+    fn ack_turns_counts_only_assistant_acknowledgements() {
+        let d = Dialog {
+            id: "t".into(),
+            kind: "ack".into(),
+            turns: vec![user("Noted."), assistant("Noted."), assistant("basalt loggia.")],
+        };
+        assert_eq!(ack_turns(&[d]), 1);
     }
 
     #[test]
