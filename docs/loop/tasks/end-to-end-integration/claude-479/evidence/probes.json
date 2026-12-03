@@ -1,0 +1,326 @@
+[
+  {
+    "arm": "f0",
+    "ckpt_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+    "probes": {
+      "h_last": {
+        "centroid": {
+          "permille": 624,
+          "rows": 1024,
+          "rows_correct": 639,
+          "wordings": 48,
+          "wordings_majority_correct": 30
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 559,
+          "rows": 1024,
+          "rows_correct": 573,
+          "wordings": 48,
+          "wordings_majority_correct": 26
+        },
+        "perceptron_shift": 5,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 639,
+            "mean_permille": 446,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 482,
+            "mean_permille": 419,
+            "seeds": 8
+          }
+        }
+      },
+      "h_mean": {
+        "centroid": {
+          "permille": 691,
+          "rows": 1024,
+          "rows_correct": 708,
+          "wordings": 48,
+          "wordings_majority_correct": 33
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 816,
+          "rows": 1024,
+          "rows_correct": 836,
+          "wordings": 48,
+          "wordings_majority_correct": 39
+        },
+        "perceptron_shift": 5,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 625,
+            "mean_permille": 477,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 634,
+            "mean_permille": 434,
+            "seeds": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "arm": "fa",
+    "ckpt_sha256": "c69d339d7a7c7a3fea7141cba016d389a262e60d3a2a5f02d9db7046e9f17eae",
+    "probes": {
+      "h_last": {
+        "centroid": {
+          "permille": 536,
+          "rows": 1024,
+          "rows_correct": 549,
+          "wordings": 48,
+          "wordings_majority_correct": 27
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 570,
+          "rows": 1024,
+          "rows_correct": 584,
+          "wordings": 48,
+          "wordings_majority_correct": 27
+        },
+        "perceptron_shift": 6,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 660,
+            "mean_permille": 441,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 579,
+            "mean_permille": 476,
+            "seeds": 8
+          }
+        }
+      },
+      "h_mean": {
+        "centroid": {
+          "permille": 756,
+          "rows": 1024,
+          "rows_correct": 775,
+          "wordings": 48,
+          "wordings_majority_correct": 35
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 819,
+          "rows": 1024,
+          "rows_correct": 839,
+          "wordings": 48,
+          "wordings_majority_correct": 38
+        },
+        "perceptron_shift": 4,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 637,
+            "mean_permille": 467,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 644,
+            "mean_permille": 432,
+            "seeds": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "arm": "s468",
+    "ckpt_sha256": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+    "probes": {
+      "h_last": {
+        "centroid": {
+          "permille": 741,
+          "rows": 1024,
+          "rows_correct": 759,
+          "wordings": 48,
+          "wordings_majority_correct": 35
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 793,
+          "rows": 1024,
+          "rows_correct": 813,
+          "wordings": 48,
+          "wordings_majority_correct": 38
+        },
+        "perceptron_shift": 5,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 629,
+            "mean_permille": 471,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 587,
+            "mean_permille": 471,
+            "seeds": 8
+          }
+        }
+      },
+      "h_mean": {
+        "centroid": {
+          "permille": 748,
+          "rows": 1024,
+          "rows_correct": 766,
+          "wordings": 48,
+          "wordings_majority_correct": 34
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 831,
+          "rows": 1024,
+          "rows_correct": 851,
+          "wordings": 48,
+          "wordings_majority_correct": 40
+        },
+        "perceptron_shift": 4,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 643,
+            "mean_permille": 472,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 604,
+            "mean_permille": 406,
+            "seeds": 8
+          }
+        }
+      },
+      "q_last": {
+        "centroid": {
+          "permille": 757,
+          "rows": 1024,
+          "rows_correct": 776,
+          "wordings": 48,
+          "wordings_majority_correct": 36
+        },
+        "dim": 64,
+        "perceptron": {
+          "permille": 822,
+          "rows": 1024,
+          "rows_correct": 842,
+          "wordings": 48,
+          "wordings_majority_correct": 39
+        },
+        "perceptron_shift": 1,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 625,
+            "mean_permille": 479,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 582,
+            "mean_permille": 512,
+            "seeds": 8
+          }
+        }
+      }
+    }
+  },
+  {
+    "arm": "s477",
+    "ckpt_sha256": "ef63baca40419e30d80838428429cea6349db51f2b1e15146559845df6c0a076",
+    "probes": {
+      "h_last": {
+        "centroid": {
+          "permille": 803,
+          "rows": 1024,
+          "rows_correct": 823,
+          "wordings": 48,
+          "wordings_majority_correct": 39
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 837,
+          "rows": 1024,
+          "rows_correct": 858,
+          "wordings": 48,
+          "wordings_majority_correct": 40
+        },
+        "perceptron_shift": 5,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 643,
+            "mean_permille": 464,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 610,
+            "mean_permille": 474,
+            "seeds": 8
+          }
+        }
+      },
+      "h_mean": {
+        "centroid": {
+          "permille": 763,
+          "rows": 1024,
+          "rows_correct": 782,
+          "wordings": 48,
+          "wordings_majority_correct": 37
+        },
+        "dim": 1024,
+        "perceptron": {
+          "permille": 839,
+          "rows": 1024,
+          "rows_correct": 860,
+          "wordings": 48,
+          "wordings_majority_correct": 40
+        },
+        "perceptron_shift": 4,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 664,
+            "mean_permille": 492,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 648,
+            "mean_permille": 451,
+            "seeds": 8
+          }
+        }
+      },
+      "q_last": {
+        "centroid": {
+          "permille": 806,
+          "rows": 1024,
+          "rows_correct": 826,
+          "wordings": 48,
+          "wordings_majority_correct": 38
+        },
+        "dim": 64,
+        "perceptron": {
+          "permille": 835,
+          "rows": 1024,
+          "rows_correct": 856,
+          "wordings": 48,
+          "wordings_majority_correct": 39
+        },
+        "perceptron_shift": 1,
+        "permuted_labels": {
+          "centroid": {
+            "max_permille": 624,
+            "mean_permille": 490,
+            "seeds": 32
+          },
+          "perceptron": {
+            "max_permille": 614,
+            "mean_permille": 484,
+            "seeds": 8
+          }
+        }
+      }
+    }
+  }
+]
