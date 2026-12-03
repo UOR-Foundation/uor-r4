@@ -1,0 +1,104 @@
+{
+  "finite_difference_by_group": {
+    "b_in": {
+      "boundary_skipped": 0,
+      "evaluated": 16,
+      "registered": 16,
+      "sign_matches": 16,
+      "zero_or_plateau": 0
+    },
+    "b_out": {
+      "boundary_skipped": 0,
+      "evaluated": 16,
+      "registered": 16,
+      "sign_matches": 14,
+      "zero_or_plateau": 0
+    },
+    "diag_q12": {
+      "boundary_skipped": 0,
+      "evaluated": 16,
+      "registered": 16,
+      "sign_matches": 16,
+      "zero_or_plateau": 0
+    }
+  },
+  "frozen_checkpoint_and_tokenizer_hashes_verified": true,
+  "independent_rederivation_of_native_backward": false,
+  "mechanism_gate": {
+    "better_than_reverse": 36,
+    "better_than_zero": 36,
+    "directional_pass": true,
+    "finite_difference_evaluated": 48,
+    "finite_difference_sign_matches": 46,
+    "group_better_zero_counts": [
+      12,
+      12,
+      12
+    ],
+    "median_gradient_dot_step": "-168701949",
+    "pass": true,
+    "representation_pass": true,
+    "stage": "mechanism_gate",
+    "total_matched_trials": 36
+  },
+  "median_signed_gradient_dot_step": "-168701949",
+  "no_training_source_address_or_semantic_rule": true,
+  "ntp_gate": {
+    "pass": true,
+    "performed": true,
+    "reason": "only original next-token learning if task-independent geometric gates pass",
+    "stage": "ntp_gate"
+  },
+  "paired_trials_by_group": {
+    "b_in": {
+      "better_reverse": 12,
+      "better_zero": 12,
+      "negative_g_dot": 12,
+      "total": 12
+    },
+    "b_out": {
+      "better_reverse": 12,
+      "better_zero": 12,
+      "negative_g_dot": 12,
+      "total": 12
+    },
+    "diag_q12": {
+      "better_reverse": 12,
+      "better_zero": 12,
+      "negative_g_dot": 12,
+      "total": 12
+    }
+  },
+  "paired_trials_by_learning_rate": {
+    "128": {
+      "better_reverse": 12,
+      "better_zero": 12,
+      "total": 12
+    },
+    "512": {
+      "better_reverse": 12,
+      "better_zero": 12,
+      "total": 12
+    },
+    "2048": {
+      "better_reverse": 12,
+      "better_zero": 12,
+      "total": 12
+    }
+  },
+  "proves_general_geometry_learning": false,
+  "receipt_rows": 467,
+  "receipt_sha256": "b34cad6b1ffc50cd6a20abfebe85f60ff5747807d3198950dc57100a3eafacf4",
+  "schema": "ncq001s41/independent-audit/1",
+  "sealed_test_unopened": true,
+  "stage_counts": {
+    "finite_difference": 48,
+    "inputs": 1,
+    "mechanism_gate": 1,
+    "ntp": 16,
+    "ntp_gate": 1,
+    "ntp_replay": 256,
+    "optimizer_trial": 108,
+    "paired_comparison": 36
+  }
+}
