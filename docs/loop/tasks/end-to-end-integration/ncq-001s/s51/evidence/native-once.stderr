@@ -1,0 +1,14 @@
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+S51: native original source/ordinary coarse Pareto arm zero complete
+S51: native original source/ordinary coarse Pareto arm source_only complete
+S51: native original source/ordinary coarse Pareto arm source_plus_ordinary_quarter complete
+S51: native original source/ordinary coarse Pareto arm source_plus_ordinary_equal complete
+S51: native original source/ordinary coarse Pareto arm ordinary_only complete
+S51: native original source/ordinary coarse Pareto arm source_reverse complete
