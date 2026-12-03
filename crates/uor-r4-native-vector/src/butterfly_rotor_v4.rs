@@ -505,6 +505,19 @@ impl ButterflyV4Session {
     }
 }
 
+/// S42-only actual native target NTP loss and head0 diagnostic, no source oracle.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4ResearchNativeProbe {
+    pub loss: u64,
+    pub coarse_loss: u64,
+    pub fine_loss: u64,
+    pub query_head0: [i32; crate::butterfly_kvread::KV_KEY_DIM],
+    pub head0_scores: Vec<(usize, i32)>,
+    pub head0_picked: Vec<usize>,
+    pub head0_positive: Vec<usize>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ButterflyV4StepOutput {
     pub hidden_coarse_q15: Vec<i32>,
@@ -1662,6 +1675,77 @@ impl ButterflyV4Model {
         })
     }
 
+    /// S42 research-only original loss probe for mutable causal session.
+    /// The candidate key may have been perturbed by caller in ephemeral memory.
+    /// Target is an ordinary next token, never a supervised source address.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_target_loss_probe(
+        &self, token: u16, target: u16, session: &mut ButterflyV4Session,
+    ) -> Result<V4ResearchNativeProbe> {
+        if usize::from(token) >= self.cfg.vocab || usize::from(target) >= self.cfg.vocab {
+            return Err(invalid("S42 query or target token outside original vocab"));
+        }
+        let lb_row = self.observe_lookback_row(token, &mut session.lookback);
+        let cache = self.forward_token_internal(
+            token, lb_row, &mut session.carry, &mut session.shift_hist,
+            &mut session.kv_mem,
+        )?;
+        session.tokens_seen += 1;
+        let dim = self.cfg.dim;
+        let slot = usize::from(self.vocab_perm[usize::from(target)]);
+        let tc = slot / HIER_FINE;
+        let tf = slot % HIER_FINE;
+        let copy = copy_votes(
+            self.kv.as_ref(), cache.kv.as_ref(), &session.kv_mem, &self.vocab_perm,
+        );
+        let mut coarse = [0i32; HIER_COARSE];
+        for c in 0..HIER_COARSE {
+            let raw = Self::head_dot_q15(
+                &cache.h_coarse, &self.coarse_centroids[c * dim..(c+1)*dim],
+            );
+            coarse[c] = copy.as_ref().map_or(raw, |v| v.mix_coarse(raw, c));
+        }
+        let (lc, _) = loss_and_grad_64(&coarse, tc, self.cfg.loss_kind);
+        let fc = copy.as_ref().map(|v| v.fine(tc));
+        let mut fine = [0i32; HIER_FINE];
+        for f in 0..HIER_FINE {
+            let slot = tc * HIER_FINE + f;
+            let raw = Self::head_dot_q15(
+                &cache.h_fine, &self.readout_emb[slot * dim..(slot+1)*dim],
+            );
+            fine[f] = match (&copy, &fc) {
+                (Some(v), Some(fc)) => v.mix_fine(raw, fc, f),
+                _ => raw,
+            };
+        }
+        let (lf, _) = loss_and_grad_64(&fine, tf, self.cfg.loss_kind);
+        let kv = cache.kv.as_ref().ok_or_else(|| invalid("S42 requires KV read"))?;
+        let mut query = [0i32; crate::butterfly_kvread::KV_KEY_DIM];
+        query.copy_from_slice(&kv.q_out[..crate::butterfly_kvread::KV_KEY_DIM]);
+        let mut all_scores = Vec::new();
+        for e in session.kv_mem.start..session.kv_mem.keys.len() {
+            if session.kv_mem.entry_step[e] <= kv.step {
+                let sc = crate::butterfly_kvread::kv_score(
+                    &query, &session.kv_mem.keys[e],
+                );
+                all_scores.push((e, sc));
+            }
+        }
+        let positive = kv.picked.iter().zip(&kv.p)
+            .filter(|&(_, &weight)| weight > 0)
+            .map(|(&e, _)| e)
+            .collect::<Vec<_>>();
+        Ok(V4ResearchNativeProbe {
+            loss: lc.saturating_add(lf),
+            coarse_loss: lc,
+            fine_loss: lf,
+            query_head0: query,
+            head0_scores: all_scores,
+            head0_picked: kv.picked.clone(),
+            head0_positive: positive,
+        })
+    }
+
     pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
@@ -2138,6 +2222,7 @@ impl ButterflyV4Model {
                             total.read_nonzero += ev.read_nonzero;
                             total.copy_nonzero += ev.copy_nonzero;
                             total.centered_nonzero += ev.centered_nonzero;
+                        total.candidates.extend(ev.candidates);
                         }
                     } else {
                         kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;

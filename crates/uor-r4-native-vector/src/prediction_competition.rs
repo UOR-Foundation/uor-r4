@@ -28,6 +28,15 @@ fn act(v: i64) -> i32 {
 /// a visible causal occurrence. The copy contribution routes the original
 /// hierarchical coarse/fine next-token error through the same gate, without
 /// requiring that the candidate was selected in the forward top-eight.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct PredictionCandidateCredit {
+    pub head: usize,
+    pub entry: usize,
+    pub selected: bool,
+    pub read: i64,
+    pub copy: i64,
+    pub centered: i64,
+}
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
 pub struct PredictionCompetitionEvidence {
     pub visible: usize,
@@ -35,6 +44,8 @@ pub struct PredictionCompetitionEvidence {
     pub read_nonzero: usize,
     pub copy_nonzero: usize,
     pub centered_nonzero: usize,
+    /// S42 read-only source competition evidence, not a model parameter.
+    pub candidates: Vec<PredictionCandidateCredit>,
 }
 
 /// Exact original pre-mix next-token derivatives at the hierarchical outputs.
@@ -189,11 +200,11 @@ pub fn kv_backward_step_prediction_competition(
             head_read_nonzero += usize::from(read != 0);
             head_copy_nonzero += usize::from(copy_credit != 0);
             let v = i128::from(read) + i128::from(copy_credit);
-            credits.push((e, v));
+            credits.push((e, v, read, copy_credit));
             acc += v;
         }
         stats.visible += credits.len();
-        stats.off_support += credits.iter().filter(|(e, _)| !picked.contains(e)).count();
+        stats.off_support += credits.iter().filter(|(e, _, _, _)| !picked.contains(e)).count();
         stats.read_nonzero += head_read_nonzero;
         stats.copy_nonzero += head_copy_nonzero;
         if credits.is_empty() {
@@ -201,8 +212,17 @@ pub fn kv_backward_step_prediction_competition(
         }
         let mean = acc.div_euclid(credits.len() as i128);
         let q = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
-        for (e, credit) in credits {
-            let dz = (credit - mean) * i128::from(PREDICTION_COMPETITION_UPSCALE_Q12);
+        for (e, credit, read, copy_credit) in credits {
+            let centered = credit - mean;
+            stats.candidates.push(PredictionCandidateCredit {
+                head: h,
+                entry: e,
+                selected: picked.contains(&e),
+                read,
+                copy: copy_credit,
+                centered: centered.clamp(i128::from(i64::MIN), i128::from(i64::MAX)) as i64,
+            });
+            let dz = centered * i128::from(PREDICTION_COMPETITION_UPSCALE_Q12);
             if dz == 0 {
                 continue;
             }
