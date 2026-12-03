@@ -1,0 +1,171 @@
+{
+  "direct_groups": {
+    "wk_b_in": {
+      "direct_moved_both": 16,
+      "nonflat": 0,
+      "original_native_gradient_nonzero": 0,
+      "pairs": 16,
+      "small_nonflat": 0,
+      "surrogate_directional_match_amp512": 0
+    },
+    "wk_diag": {
+      "direct_moved_both": 16,
+      "nonflat": 0,
+      "original_native_gradient_nonzero": 0,
+      "pairs": 16,
+      "small_nonflat": 0,
+      "surrogate_directional_match_amp512": 0
+    },
+    "wq_b_in": {
+      "direct_moved_both": 16,
+      "nonflat": 0,
+      "original_native_gradient_nonzero": 0,
+      "pairs": 16,
+      "small_nonflat": 0,
+      "surrogate_directional_match_amp512": 0
+    },
+    "wq_diag": {
+      "direct_moved_both": 16,
+      "nonflat": 0,
+      "original_native_gradient_nonzero": 0,
+      "pairs": 16,
+      "small_nonflat": 0,
+      "surrogate_directional_match_amp512": 0
+    }
+  },
+  "direct_nonflat_below_or_equal_64": 0,
+  "frozen_model_and_tokenizer_hashes_verified": true,
+  "independent_rederivation_of_all_parameter_deltas": false,
+  "independent_rederivation_of_native_full_backward": false,
+  "learning_gate": {
+    "pass": false,
+    "performed": false,
+    "reason": "S45 is a general mechanistic native reachability audit; original WQ/WK NTP gradient is separately measured; no new trained semantic rule promoted",
+    "stage": "learning_gate"
+  },
+  "mechanism_gate": {
+    "direct_pairs_nonflat_amplitude_le_64": 0,
+    "optimizer_reachable_objective_or_support": false,
+    "optimizer_trials_with_source_support_changes": 0,
+    "optimizer_trials_with_true_loss_changes": 0,
+    "pass": false,
+    "small_direct_objective_reachable": false,
+    "stage": "mechanism_gate",
+    "surrogate_matching_amplitude512": 0
+  },
+  "no_new_optimizer_claimed_as_qualified": true,
+  "no_training_source_oracle": true,
+  "optimizer_groups": {
+    "wk_b_in": {
+      "large_gradient_moved": 8,
+      "medium_gradient_moved": 8,
+      "moved": 16,
+      "nonflat": 0,
+      "small_gradient_moved": 0,
+      "support_change": 0,
+      "trials": 24
+    },
+    "wk_diag": {
+      "large_gradient_moved": 8,
+      "medium_gradient_moved": 8,
+      "moved": 16,
+      "nonflat": 0,
+      "small_gradient_moved": 0,
+      "support_change": 0,
+      "trials": 24
+    },
+    "wq_b_in": {
+      "large_gradient_moved": 8,
+      "medium_gradient_moved": 8,
+      "moved": 16,
+      "nonflat": 0,
+      "small_gradient_moved": 0,
+      "support_change": 0,
+      "trials": 24
+    },
+    "wq_diag": {
+      "large_gradient_moved": 8,
+      "medium_gradient_moved": 8,
+      "moved": 16,
+      "nonflat": 0,
+      "small_gradient_moved": 0,
+      "support_change": 0,
+      "trials": 24
+    }
+  },
+  "optimizer_trials_with_weights_changed_vs_control": 64,
+  "original_s21_test_unopened": true,
+  "original_training_gradient_nonzero_groups": 0,
+  "receipt_rows": 360,
+  "receipt_sha256": "d519fc70628ba2ac29e1b56ccae9408372184b7b43c2963f7b64663bb84eb6d5",
+  "registered_16_exposed_replay": {
+    "wk_b_in_45_minus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 42304,
+      "top8": 8
+    },
+    "wk_b_in_45_plus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 43674,
+      "top8": 8
+    },
+    "wk_diag_45_minus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 42245,
+      "top8": 8
+    },
+    "wk_diag_45_plus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 43757,
+      "top8": 8
+    },
+    "wq_b_in_45_minus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 43427,
+      "top8": 8
+    },
+    "wq_b_in_45_plus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 42536,
+      "top8": 8
+    },
+    "wq_diag_45_minus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 44080,
+      "top8": 8
+    },
+    "wq_diag_45_plus_512": {
+      "greedy_correct": 0,
+      "positive": 0,
+      "rank1": 0,
+      "source_margin": 41929,
+      "top8": 8
+    }
+  },
+  "schema": "ncq001s45/independent-audit/1",
+  "stages": {
+    "direct_pair": 64,
+    "gradient_baseline": 4,
+    "input_seal": 1,
+    "learning_gate": 1,
+    "mechanism_gate": 1,
+    "optimizer_trial": 96,
+    "replay": 128,
+    "train_support": 64,
+    "zero_optimizer": 1
+  }
+}
