@@ -1054,10 +1054,10 @@ const ATTRS_V4: &[AttrV4] = &[
     },
     AttrV4 {
         nouns: ["password", "passcode", "secret word"],
-        facts: ["I log in with {V}.", "I sign in using {V}."],
+        facts: ["I unlock my account with {V}.", "I sign in using {V}."],
         update: "I changed my password to {V}.",
-        questions: ["What do I log in with?", "What do I sign in using?"],
-        request: "Say what I log in with",
+        questions: ["What do I unlock my account with?", "What do I sign in using?"],
+        request: "Say what I unlock my account with",
     },
     AttrV4 {
         nouns: ["hometown", "birthplace", "native town"],
@@ -1068,9 +1068,9 @@ const ATTRS_V4: &[AttrV4] = &[
     },
     AttrV4 {
         nouns: ["car", "vehicle", "motor"],
-        facts: ["I drive a {V}.", "I get around in a {V}."],
+        facts: ["I drive a {V}.", "I get about in a {V}."],
         update: "I sold the old car and now drive a {V}.",
-        questions: ["What do I drive?", "What do I get around in?"],
+        questions: ["What do I drive?", "What do I get about in?"],
         request: "Say what I drive",
     },
     AttrV4 {
@@ -1089,9 +1089,9 @@ const ATTRS_V4: &[AttrV4] = &[
     },
     AttrV4 {
         nouns: ["street", "road", "avenue"],
-        facts: ["I live on {V}.", "Our flat sits on {V}."],
+        facts: ["I live on {V}.", "Our building sits on {V}."],
         update: "We moved, and now we live on {V}.",
-        questions: ["Which road do I live on?", "What does our flat sit on?"],
+        questions: ["Which road do I live on?", "What does our building sit on?"],
         request: "Say which road I live on",
     },
     AttrV4 {
@@ -1144,11 +1144,11 @@ const ATTRS_V4: &[AttrV4] = &[
         request: "Say what I text from",
     },
     AttrV4 {
-        nouns: ["dog", "puppy", "hound"],
-        facts: ["My dog answers to {V}.", "Our puppy is called {V}."],
+        nouns: ["terrier", "puppy", "hound"],
+        facts: ["My terrier answers to {V}.", "Our puppy is called {V}."],
         update: "We renamed the puppy {V}.",
         questions: ["What does my hound answer to?", "What is our puppy called?"],
-        request: "Say what my dog answers to",
+        request: "Say what my terrier answers to",
     },
     AttrV4 {
         nouns: ["favourite colour", "best shade", "preferred hue"],
@@ -1193,7 +1193,7 @@ const ATTRS_V4: &[AttrV4] = &[
         request: "Say where I exercise",
     },
     AttrV4 {
-        nouns: ["coffee stop", "cafe", "breakfast spot"],
+        nouns: ["coffee stop", "espresso bar", "breakfast spot"],
         facts: ["I get coffee at {V}.", "Most mornings I stop by {V}."],
         update: "I now get coffee at {V}.",
         questions: ["Where do I get coffee?", "Where do I stop by most mornings?"],
@@ -1207,18 +1207,18 @@ const ATTRS_V4: &[AttrV4] = &[
         request: "Say where we eat out",
     },
     AttrV4 {
-        nouns: ["neighbour", "person next door", "household beside us"],
-        facts: ["Next door lives {V}.", "The family beside us is {V}."],
+        nouns: ["neighbour", "person next door", "household opposite"],
+        facts: ["Next door lives {V}.", "The family opposite is {V}."],
         update: "New people moved in next door: {V}.",
-        questions: ["Who lives next door?", "Who is beside us?"],
+        questions: ["Who lives next door?", "Who is opposite us?"],
         request: "Say who lives next door",
     },
     AttrV4 {
-        nouns: ["favourite flower", "best bloom", "garden plant"],
-        facts: ["I grow {V} in the garden.", "My pots are full of {V}."],
+        nouns: ["favourite flower", "best bloom", "balcony plant"],
+        facts: ["I grow {V} on the balcony.", "My window boxes are full of {V}."],
         update: "This year I grow {V} instead.",
-        questions: ["What do I grow in the garden?", "What fills my pots?"],
-        request: "Say what I grow in the garden",
+        questions: ["What do I grow on the balcony?", "What fills my window boxes?"],
+        request: "Say what I grow on the balcony",
     },
     AttrV4 {
         nouns: ["second language", "foreign tongue", "evening class"],
@@ -1236,9 +1236,9 @@ const ATTRS_V4: &[AttrV4] = &[
     },
     AttrV4 {
         nouns: ["bike", "bicycle", "cycle"],
-        facts: ["I ride a {V} around town.", "I commute on a {V}."],
+        facts: ["I ride a {V} through town.", "I commute on a {V}."],
         update: "I swapped bikes and now ride a {V}.",
-        questions: ["What do I ride around town?", "What do I commute on?"],
+        questions: ["What do I ride through town?", "What do I commute on?"],
         request: "Say what I commute on",
     },
     AttrV4 {
@@ -1299,10 +1299,10 @@ const ATTRS_V4: &[AttrV4] = &[
     },
     AttrV4 {
         nouns: ["hairdresser", "barber", "stylist"],
-        facts: ["I get my hair cut by {V}.", "{V} trims my hair."],
-        update: "I switched and now {V} cuts my hair.",
-        questions: ["Who cuts my hair?", "Who trims my hair?"],
-        request: "Say who cuts my hair",
+        facts: ["{V} styles me.", "I book my trims with {V}."],
+        update: "I switched and now {V} styles me.",
+        questions: ["Who styles me?", "Who do I book my trims with?"],
+        request: "Say who styles me",
     },
     AttrV4 {
         nouns: ["laptop", "computer", "machine"],
@@ -1326,7 +1326,7 @@ const ATTRS_V4: &[AttrV4] = &[
         request: "Say who I volunteer for",
     },
     AttrV4 {
-        nouns: ["favourite band", "best group", "top singer"],
+        nouns: ["favourite musician", "best group", "top singer"],
         facts: ["I listen to {V} all the time.", "My playlist is full of {V}."],
         update: "These days I listen to {V}.",
         questions: ["Who do I listen to all the time?", "What fills my playlist?"],
@@ -2548,6 +2548,12 @@ mod tests {
             assert!(!a.request.ends_with('.'));
         }
         assert!(missing.is_empty(), "{missing:#?}");
+        // No v4 wording names a held-out passage thing (the dialog check refuses them).
+        for s in v4_text() {
+            for w in words_of(&s) {
+                assert!(!HELDOUT_THINGS.contains(&w.as_str()) && !HELDOUT_THINGS.contains(&w.trim_end_matches('s')), "{s}");
+            }
+        }
         // Every request in its three forms; every question frame ends in `?`.
         assert_eq!(
             please_forms("Tell me my job"),
