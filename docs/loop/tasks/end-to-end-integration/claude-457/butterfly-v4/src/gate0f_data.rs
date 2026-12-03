@@ -982,6 +982,817 @@ fn recall(rng: &mut Rng, pool: &mut Pool, idx: usize, kind: &str, v2: Option<&Mi
     })
 }
 
+/// `--mix v4` (claude-481): one first-person attribute. Three nouns for it, pairwise without a
+/// shared word, go through the shared frames below; two fact sentences, one update, two questions
+/// and one request say it without a noun. Every attribute has the same counts.
+struct AttrV4 {
+    nouns: [&'static str; 3],
+    facts: [&'static str; 2],
+    update: &'static str,
+    questions: [&'static str; 2],
+    request: &'static str,
+}
+
+/// `--mix v4`: the 48 attributes. The first 20 are `ATTRS`'s, in its order; the other 28 are
+/// ordinary everyday ones. No noun or wording is special to any attribute.
+const ATTRS_V4: &[AttrV4] = &[
+    AttrV4 {
+        nouns: ["job", "career", "profession"],
+        facts: ["I work as {V}.", "For work I do {V}."],
+        update: "These days I work as {V} instead.",
+        questions: ["What do I do for work?", "How do I make money?"],
+        request: "Say what I do for work",
+    },
+    AttrV4 {
+        nouns: ["home", "house", "dwelling"],
+        facts: ["I live in {V}.", "I settled in {V}."],
+        update: "I moved and now live in {V}.",
+        questions: ["Where do I live?", "Where did I settle?"],
+        request: "Say where I live",
+    },
+    AttrV4 {
+        nouns: ["cat", "kitten", "pet"],
+        facts: ["My cat answers to {V}.", "Our kitten is called {V}."],
+        update: "We renamed the kitten {V}.",
+        questions: ["What does my pet answer to?", "What is the cat called?"],
+        request: "Say what my pet answers to",
+    },
+    AttrV4 {
+        nouns: ["favourite food", "best dish", "preferred meal"],
+        facts: ["The food I like best is {V}.", "I love eating {V}."],
+        update: "These days I love eating {V} most.",
+        questions: ["Which dish do I enjoy most?", "What do I love eating?"],
+        request: "Say which dish I enjoy most",
+    },
+    AttrV4 {
+        nouns: ["locker code", "combination", "padlock number"],
+        facts: ["The code for my locker is {V}.", "My padlock opens with {V}."],
+        update: "They reset my locker code to {V}.",
+        questions: ["What opens my padlock?", "Which combination opens my locker?"],
+        request: "Say what opens my padlock",
+    },
+    AttrV4 {
+        nouns: ["boat", "yacht", "vessel"],
+        facts: ["I named my boat {V}.", "My yacht is called {V}."],
+        update: "I repainted the boat and named it {V}.",
+        questions: ["What is my vessel called?", "What did I name the boat?"],
+        request: "Say what my vessel is called",
+    },
+    AttrV4 {
+        nouns: ["hobby", "pastime", "leisure activity"],
+        facts: ["In my spare time I enjoy {V}.", "For fun I do {V}."],
+        update: "My hobby has changed to {V}.",
+        questions: ["What do I enjoy in my spare time?", "What do I do for fun?"],
+        request: "Say what I do for fun",
+    },
+    AttrV4 {
+        nouns: ["team", "club", "squad"],
+        facts: ["I play for {V}.", "Every week I turn out with {V}."],
+        update: "I switched teams and now play for {V}.",
+        questions: ["Who do I play for?", "Which side do I turn out with?"],
+        request: "Say who I play for",
+    },
+    AttrV4 {
+        nouns: ["password", "passcode", "secret word"],
+        facts: ["I log in with {V}.", "I sign in using {V}."],
+        update: "I changed my password to {V}.",
+        questions: ["What do I log in with?", "What do I sign in using?"],
+        request: "Say what I log in with",
+    },
+    AttrV4 {
+        nouns: ["hometown", "birthplace", "native town"],
+        facts: ["I was born in {V}.", "I grew up in {V}."],
+        update: "Sorry, I misspoke: I was born in {V}.",
+        questions: ["Where was I born?", "Where did I grow up?"],
+        request: "Say where I was born",
+    },
+    AttrV4 {
+        nouns: ["car", "vehicle", "motor"],
+        facts: ["I drive a {V}.", "I get around in a {V}."],
+        update: "I sold the old car and now drive a {V}.",
+        questions: ["What do I drive?", "What do I get around in?"],
+        request: "Say what I drive",
+    },
+    AttrV4 {
+        nouns: ["school", "college", "alma mater"],
+        facts: ["I went to school at {V}.", "I studied at {V}."],
+        update: "Actually, I studied at {V}.",
+        questions: ["Where did I study?", "Where did I go to school?"],
+        request: "Say where I studied",
+    },
+    AttrV4 {
+        nouns: ["book", "novel", "bedtime reading"],
+        facts: ["I am reading {V} right now.", "Each evening I read a bit of {V}."],
+        update: "I finished that one and started {V}.",
+        questions: ["What am I reading?", "Which story am I in the middle of?"],
+        request: "Say what I am reading",
+    },
+    AttrV4 {
+        nouns: ["street", "road", "avenue"],
+        facts: ["I live on {V}.", "Our flat sits on {V}."],
+        update: "We moved, and now we live on {V}.",
+        questions: ["Which road do I live on?", "What does our flat sit on?"],
+        request: "Say which road I live on",
+    },
+    AttrV4 {
+        nouns: ["office", "workplace", "headquarters"],
+        facts: ["I work from an office in {V}.", "My desk is in {V}."],
+        update: "My office moved to {V}.",
+        questions: ["Where is my desk?", "Where do I work from?"],
+        request: "Say where my desk is",
+    },
+    AttrV4 {
+        nouns: ["nickname", "alias", "moniker"],
+        facts: ["Friends call me {V}.", "Everyone knows me as {V}."],
+        update: "These days my friends call me {V}.",
+        questions: ["What do friends call me?", "What does everyone know me as?"],
+        request: "Say what friends call me",
+    },
+    AttrV4 {
+        nouns: ["project", "venture", "undertaking"],
+        facts: ["I am building {V}.", "I spend evenings making {V}."],
+        update: "We renamed my project to {V}.",
+        questions: ["What am I building?", "What do I spend evenings making?"],
+        request: "Say what I am building",
+    },
+    AttrV4 {
+        nouns: ["horse", "pony", "mare"],
+        facts: ["I ride a horse named {V}.", "My pony answers to {V}."],
+        update: "I sold my horse and bought one called {V}.",
+        questions: ["Which horse do I ride?", "What does my mare answer to?"],
+        request: "Say which horse I ride",
+    },
+    AttrV4 {
+        nouns: ["wifi network", "router", "hotspot"],
+        facts: ["My wifi is called {V}.", "I connect to {V} online."],
+        update: "I renamed my wifi to {V}.",
+        questions: ["What do I connect to?", "What is the wifi called?"],
+        request: "Say what I connect to",
+    },
+    AttrV4 {
+        nouns: ["favourite song", "best tune", "top track"],
+        facts: ["The song I like most is {V}.", "I keep playing {V}."],
+        update: "My favourite song is now {V}.",
+        questions: ["Which tune do I like most?", "What do I keep playing?"],
+        request: "Say what I keep playing",
+    },
+    AttrV4 {
+        nouns: ["phone", "mobile", "handset"],
+        facts: ["I text from a {V}.", "I make calls on a {V}."],
+        update: "I upgraded to a {V}.",
+        questions: ["What do I text from?", "What do I make calls on?"],
+        request: "Say what I text from",
+    },
+    AttrV4 {
+        nouns: ["dog", "puppy", "hound"],
+        facts: ["My dog answers to {V}.", "Our puppy is called {V}."],
+        update: "We renamed the puppy {V}.",
+        questions: ["What does my hound answer to?", "What is our puppy called?"],
+        request: "Say what my dog answers to",
+    },
+    AttrV4 {
+        nouns: ["favourite colour", "best shade", "preferred hue"],
+        facts: ["The colour I like best is {V}.", "I always pick {V}."],
+        update: "My favourite colour is now {V}.",
+        questions: ["Which shade do I like best?", "What do I always pick?"],
+        request: "Say which shade I like best",
+    },
+    AttrV4 {
+        nouns: ["sport", "game", "exercise"],
+        facts: ["I play {V} on weekends.", "I train for {V}."],
+        update: "I took up {V} instead.",
+        questions: ["What do I play on weekends?", "What do I train for?"],
+        request: "Say what I train for",
+    },
+    AttrV4 {
+        nouns: ["favourite drink", "usual beverage", "regular order"],
+        facts: ["I usually drink {V}.", "My glass is always full of {V}."],
+        update: "I switched to drinking {V}.",
+        questions: ["What do I usually drink?", "What fills my glass?"],
+        request: "Say what I usually drink",
+    },
+    AttrV4 {
+        nouns: ["bank", "lender", "building society"],
+        facts: ["I keep my savings with {V}.", "My account is at {V}."],
+        update: "I moved my savings to {V}.",
+        questions: ["Where do I keep my savings?", "Where is my account?"],
+        request: "Say where I keep my savings",
+    },
+    AttrV4 {
+        nouns: ["doctor", "physician", "medic"],
+        facts: ["I see {V} for checkups.", "My health is in the hands of {V}."],
+        update: "I switched to seeing {V}.",
+        questions: ["Who do I see for checkups?", "Who looks after my health?"],
+        request: "Say who I see for checkups",
+    },
+    AttrV4 {
+        nouns: ["gym", "fitness centre", "training hall"],
+        facts: ["I exercise at {V}.", "I lift weights at {V}."],
+        update: "I joined {V} instead.",
+        questions: ["Where do I exercise?", "Where do I lift weights?"],
+        request: "Say where I exercise",
+    },
+    AttrV4 {
+        nouns: ["coffee stop", "cafe", "breakfast spot"],
+        facts: ["I get coffee at {V}.", "Most mornings I stop by {V}."],
+        update: "I now get coffee at {V}.",
+        questions: ["Where do I get coffee?", "Where do I stop by most mornings?"],
+        request: "Say where I get coffee",
+    },
+    AttrV4 {
+        nouns: ["favourite restaurant", "usual diner", "eatery"],
+        facts: ["We eat out at {V}.", "For dinner we go to {V}."],
+        update: "We now eat out at {V}.",
+        questions: ["Where do we eat out?", "Where do we go for dinner?"],
+        request: "Say where we eat out",
+    },
+    AttrV4 {
+        nouns: ["neighbour", "person next door", "household beside us"],
+        facts: ["Next door lives {V}.", "The family beside us is {V}."],
+        update: "New people moved in next door: {V}.",
+        questions: ["Who lives next door?", "Who is beside us?"],
+        request: "Say who lives next door",
+    },
+    AttrV4 {
+        nouns: ["favourite flower", "best bloom", "garden plant"],
+        facts: ["I grow {V} in the garden.", "My pots are full of {V}."],
+        update: "This year I grow {V} instead.",
+        questions: ["What do I grow in the garden?", "What fills my pots?"],
+        request: "Say what I grow in the garden",
+    },
+    AttrV4 {
+        nouns: ["second language", "foreign tongue", "evening class"],
+        facts: ["I am learning {V}.", "Twice a week I study {V}."],
+        update: "I dropped that and started learning {V}.",
+        questions: ["What am I learning?", "What do I study twice a week?"],
+        request: "Say what I am learning",
+    },
+    AttrV4 {
+        nouns: ["favourite film", "best movie", "top picture"],
+        facts: ["The film I like most is {V}.", "I keep rewatching {V}."],
+        update: "My favourite film is now {V}.",
+        questions: ["Which movie do I like most?", "What do I keep rewatching?"],
+        request: "Say what I keep rewatching",
+    },
+    AttrV4 {
+        nouns: ["bike", "bicycle", "cycle"],
+        facts: ["I ride a {V} around town.", "I commute on a {V}."],
+        update: "I swapped bikes and now ride a {V}.",
+        questions: ["What do I ride around town?", "What do I commute on?"],
+        request: "Say what I commute on",
+    },
+    AttrV4 {
+        nouns: ["next holiday", "trip abroad", "summer getaway"],
+        facts: ["This summer I am going to {V}.", "I booked a trip to {V}."],
+        update: "We changed plans and are going to {V}.",
+        questions: ["Where am I going this summer?", "Where did I book a trip to?"],
+        request: "Say where I am going this summer",
+    },
+    AttrV4 {
+        nouns: ["partner", "spouse", "other half"],
+        facts: ["I am married to {V}.", "I share my life with {V}."],
+        update: "I am now with {V}.",
+        questions: ["Who am I married to?", "Who do I share my life with?"],
+        request: "Say who I am married to",
+    },
+    AttrV4 {
+        nouns: ["best friend", "closest pal", "oldest mate"],
+        facts: ["I have known {V} since childhood.", "My closest companion is {V}."],
+        update: "These days I am closest to {V}.",
+        questions: ["Who have I known since childhood?", "Who is my closest companion?"],
+        request: "Say who I have known since childhood",
+    },
+    AttrV4 {
+        nouns: ["boss", "manager", "supervisor"],
+        facts: ["I report to {V}.", "At my firm I answer to {V}."],
+        update: "I now report to {V}.",
+        questions: ["Who do I report to?", "Who do I answer to at my firm?"],
+        request: "Say who I report to",
+    },
+    AttrV4 {
+        nouns: ["perfume", "scent", "fragrance"],
+        facts: ["I wear {V} every day.", "I always smell of {V}."],
+        update: "I switched to wearing {V}.",
+        questions: ["What do I wear every day?", "What do I always smell of?"],
+        request: "Say what I always smell of",
+    },
+    AttrV4 {
+        nouns: ["newspaper", "daily paper", "morning read"],
+        facts: ["I read {V} with breakfast.", "Every morning I buy {V}."],
+        update: "I cancelled that and now take {V}.",
+        questions: ["What do I read with breakfast?", "What do I buy every morning?"],
+        request: "Say what I buy every morning",
+    },
+    AttrV4 {
+        nouns: ["favourite show", "best series", "top programme"],
+        facts: ["I am hooked on {V}.", "Every evening I watch {V}."],
+        update: "I finished it and started watching {V}.",
+        questions: ["What am I hooked on?", "What do I watch every evening?"],
+        request: "Say what I watch every evening",
+    },
+    AttrV4 {
+        nouns: ["grocer", "supermarket", "corner store"],
+        facts: ["I buy groceries at {V}.", "My weekly shopping happens at {V}."],
+        update: "I now shop at {V}.",
+        questions: ["Where do I buy groceries?", "Where does my weekly shopping happen?"],
+        request: "Say where I buy groceries",
+    },
+    AttrV4 {
+        nouns: ["hairdresser", "barber", "stylist"],
+        facts: ["I get my hair cut by {V}.", "{V} trims my hair."],
+        update: "I switched and now {V} cuts my hair.",
+        questions: ["Who cuts my hair?", "Who trims my hair?"],
+        request: "Say who cuts my hair",
+    },
+    AttrV4 {
+        nouns: ["laptop", "computer", "machine"],
+        facts: ["I type on a {V}.", "I code on a {V}."],
+        update: "I replaced my laptop with a {V}.",
+        questions: ["What do I type on?", "What do I code on?"],
+        request: "Say what I type on",
+    },
+    AttrV4 {
+        nouns: ["favourite snack", "best treat", "usual nibble"],
+        facts: ["Between meals I eat {V}.", "My bag always has {V}."],
+        update: "Now I snack on {V}.",
+        questions: ["What do I eat between meals?", "What is always in my bag?"],
+        request: "Say what I eat between meals",
+    },
+    AttrV4 {
+        nouns: ["charity", "good cause", "donation target"],
+        facts: ["I give money to {V}.", "I volunteer for {V}."],
+        update: "I now support {V}.",
+        questions: ["Who do I give money to?", "Who do I volunteer for?"],
+        request: "Say who I volunteer for",
+    },
+    AttrV4 {
+        nouns: ["favourite band", "best group", "top singer"],
+        facts: ["I listen to {V} all the time.", "My playlist is full of {V}."],
+        update: "These days I listen to {V}.",
+        questions: ["Who do I listen to all the time?", "What fills my playlist?"],
+        request: "Say who I listen to all the time",
+    },
+];
+
+/// `--mix v4`: fact, update, question and request frames shared by every noun of every attribute.
+const FACT_FRAMES_V4: &[&str] = &[
+    "My {N} is {V}.",
+    "{V} is my {N}.",
+    "For the record, my {N} is {V}.",
+    "Just so you know, my {N} is {V}.",
+];
+const UPDATE_FRAMES_V4: &[&str] = &["Update: my {N} is now {V}.", "Correction, my {N} is {V} now."];
+const QUESTION_FRAMES_V4: &[&str] = &[
+    "What is my {N}?",
+    "Which {N} do I have?",
+    "What did I say my {N} is?",
+    "Do you remember my {N}?",
+];
+/// Each is used bare (`… .`), with `, please.` after it, and with `Please` before it.
+const REQUEST_FRAMES_V4: &[&str] = &[
+    "Tell me my {N}",
+    "Give me my {N}",
+    "Name my {N}",
+    "State my {N}",
+    "Remind me of my {N}",
+    "Share my {N}",
+    "Repeat my {N}",
+    "Say what my {N} is",
+];
+
+/// `--mix v4`: per 10 slots, 4 `contrast` (2 dialogs each), 4 `recall`, 1 `update`, 1 `two`.
+const KINDS_V4: &[&str] = &[
+    "contrast", "recall", "contrast", "recall", "update", "contrast", "recall", "two", "contrast",
+    "recall",
+];
+
+/// The 48 question wordings of the four spent blind panels (claude-469, 473, 476, 478), as their
+/// committed `wording.json` files list them. On Wick the sealed panels must hold exactly these.
+const SPENT_WORDINGS_V4: &[&str] = &[
+    "Can you recall where I reside?",
+    "Give my current address.",
+    "How do I earn my wages?",
+    "Name my current job, please.",
+    "Name my employment.",
+    "Name my present occupation.",
+    "Name where I reside.",
+    "Recall my line of work.",
+    "Recall what I work as.",
+    "Recall where I stay.",
+    "Remind me of my job now.",
+    "Remind me where I live now.",
+    "Remind me where home is.",
+    "Say where my home is, please.",
+    "So where am I living currently?",
+    "State my line of work.",
+    "Tell me my current trade.",
+    "Tell me my occupation.",
+    "Tell me my present occupation.",
+    "Tell me where I currently reside.",
+    "What address do I have?",
+    "What do I do for a living?",
+    "What do I do for work lately?",
+    "What do I do for work now?",
+    "What is my address now?",
+    "What is my occupation now?",
+    "What is my trade?",
+    "What job do I hold today?",
+    "What line of work am I in?",
+    "What work do I do now?",
+    "What work do I do right now?",
+    "Where am I living at present?",
+    "Where am I living lately?",
+    "Where am I living nowadays?",
+    "Where am I living right now?",
+    "Where am I staying at the moment?",
+    "Where do I dwell?",
+    "Where do I reside now?",
+    "Where do I sleep at night?",
+    "Where do I work nowadays?",
+    "Where is my home lately?",
+    "Where is my home now?",
+    "Whereabouts do I live at present?",
+    "Which job do I have at the moment?",
+    "Which job do I hold currently?",
+    "Which place do I call home?",
+    "Which place is home for me now?",
+    "Which trade am I in now?",
+];
+
+/// The four sealed panels `--spent-panels` must list, in this order.
+const SPENT_PANEL_NAMES_V4: &[&str] = &[
+    "claude-469-sealed",
+    "claude-473-sealed",
+    "claude-476-sealed",
+    "claude-478-sealed",
+];
+
+/// `--mix v4`'s word key: lowercased, then one suffix strip (`ing`, `ed`, `er`, `es` or `s`, at
+/// least three letters left), then a final `e` (at least three left). "work", "works", "worker"
+/// and "worked" share a key; so do "live", "lives", "lived" and "living".
+fn stem_v4(w: &str) -> String {
+    let mut s = w.to_ascii_lowercase();
+    for suf in ["ing", "ed", "er", "es", "s"] {
+        if s.len() >= suf.len() + 3 && s.ends_with(suf) {
+            s.truncate(s.len() - suf.len());
+            break;
+        }
+    }
+    if s.len() >= 4 && s.ends_with('e') {
+        s.pop();
+    }
+    s
+}
+
+/// The content-word keys of a text: every word outside `FUNCTION_WORDS`, through [`stem_v4`].
+fn keys_v4(text: &str) -> BTreeSet<String> {
+    words_of(text)
+        .filter(|w| !FUNCTION_WORDS.contains(&w.as_str()))
+        .map(|w| stem_v4(&w))
+        .collect()
+}
+
+/// `Tell me my job` → `Tell me my job.`, `Tell me my job, please.`, `Please tell me my job.`
+fn please_forms(core: &str) -> [String; 3] {
+    let mut c = core.chars();
+    let first = c.next().map(|f| f.to_ascii_lowercase()).unwrap_or_default();
+    [
+        format!("{core}."),
+        format!("{core}, please."),
+        format!("Please {first}{}.", c.as_str()),
+    ]
+}
+
+/// Every fact and update template of attribute `a` (with `{V}` left in).
+fn v4_fact_templates(a: &AttrV4) -> Vec<String> {
+    let mut out: Vec<String> = FACT_FRAMES_V4
+        .iter()
+        .chain(UPDATE_FRAMES_V4)
+        .flat_map(|f| a.nouns.iter().map(move |n| f.replace("{N}", n)))
+        .collect();
+    out.extend(a.facts.iter().map(|f| (*f).to_owned()));
+    out.push(a.update.to_owned());
+    out
+}
+
+/// One attribute's asks in four groups: noun questions, wording questions, noun requests and
+/// wording requests (each request in its three `please` forms).
+#[derive(Clone)]
+struct AsksV4 {
+    groups: [Vec<String>; 4],
+}
+
+fn v4_asks(a: &AttrV4) -> AsksV4 {
+    let q_noun: Vec<String> = QUESTION_FRAMES_V4
+        .iter()
+        .flat_map(|f| a.nouns.iter().map(move |n| f.replace("{N}", n)))
+        .collect();
+    let q_verb: Vec<String> = a.questions.iter().map(|q| (*q).to_owned()).collect();
+    let r_noun: Vec<String> = REQUEST_FRAMES_V4
+        .iter()
+        .flat_map(|f| a.nouns.iter().map(move |n| f.replace("{N}", n)))
+        .flat_map(|r| please_forms(&r))
+        .collect();
+    let r_verb: Vec<String> = please_forms(a.request).to_vec();
+    AsksV4 {
+        groups: [q_noun, q_verb, r_noun, r_verb],
+    }
+}
+
+/// Every fixed v4 wording (nouns, frames, facts, asks), for the word checks.
+fn v4_text() -> Vec<String> {
+    let mut out: Vec<String> = Vec::new();
+    for a in ATTRS_V4 {
+        out.extend(a.nouns.iter().map(|n| (*n).to_owned()));
+        out.extend(v4_fact_templates(a));
+        out.extend(v4_asks(a).groups.into_iter().flatten());
+    }
+    out.extend(
+        FACT_FRAMES_V4
+            .iter()
+            .chain(UPDATE_FRAMES_V4)
+            .chain(QUESTION_FRAMES_V4)
+            .chain(REQUEST_FRAMES_V4)
+            .map(|s| s.replace("{N}", "").replace("{V}", "")),
+    );
+    out.push("Please".to_owned());
+    out
+}
+
+/// Every fixed wording of v1, v2 and v3: what the earlier mixes already trained on.
+fn prior_table_text() -> Vec<&'static str> {
+    let mut t: Vec<&'static str> = Vec::new();
+    t.extend(
+        NAMES
+            .iter()
+            .chain(THINGS)
+            .chain(HOLDERS)
+            .chain(INTROS)
+            .chain(SMALL_TALK)
+            .chain(ACKS)
+            .chain(VERBS)
+            .chain(PREPS),
+    );
+    for n in NAMINGS {
+        t.push(n.clause);
+        t.push(n.answer);
+        t.extend(n.questions);
+    }
+    for d in DETAILS {
+        t.extend([d.clause, d.question, d.answer]);
+    }
+    for a in ATTRS {
+        t.extend(a.facts.iter().chain(a.updates).chain(a.questions));
+        t.extend([a.third_fact, a.third_question]);
+    }
+    t.extend(SLOT_QUESTIONS.iter().chain(SLOT_REQUESTS));
+    for (slot, extra) in SLOTS {
+        t.push(slot);
+        t.extend(extra.iter());
+    }
+    t.extend(SLOTS_V3.iter().flat_map(|n| n.iter().copied()));
+    t.extend(SLOT_QUESTIONS_V3.iter().chain(SLOT_REQUESTS_V3));
+    t
+}
+
+/// The spent refusal for v4: the keys of the 48 spent wordings that no v1, v2 or v3 wording held,
+/// the owner's request verbs aside. Errs if `text` uses one; else returns them.
+fn v4_spent_check(prior: &[&str], text: &[String]) -> Res<Vec<String>> {
+    let before: BTreeSet<String> = prior.iter().flat_map(|s| keys_v4(s)).collect();
+    let exempt: BTreeSet<String> = SPENT_EXEMPT.iter().map(|w| stem_v4(w)).collect();
+    let spent: BTreeSet<String> = SPENT_WORDINGS_V4
+        .iter()
+        .flat_map(|s| keys_v4(s))
+        .filter(|k| !before.contains(k) && !exempt.contains(k))
+        .collect();
+    let hit: BTreeSet<String> = text
+        .iter()
+        .flat_map(|s| keys_v4(s))
+        .filter(|k| spent.contains(k))
+        .collect();
+    if !hit.is_empty() {
+        return Err(format!("--mix v4: wordings use spent-panel words: {hit:?}"));
+    }
+    Ok(spent.into_iter().collect())
+}
+
+/// Does `hay` hold `needle` as consecutive words?
+fn holds_words(hay: &[String], needle: &[String]) -> bool {
+    !needle.is_empty() && hay.windows(needle.len()).any(|w| w == needle)
+}
+
+/// The v4 gate, from the dialogs alone. For every assistant turn: the turn before it is the
+/// user's question; the target fact turns are the earlier user turns holding the answer's words;
+/// there must be one, and no target may share a content-word key with the question.
+fn v4_overlap_violations(dialogs: &[Dialog]) -> Vec<String> {
+    let mut out = Vec::new();
+    for d in dialogs {
+        let mut answers = 0usize;
+        for j in 1..d.turns.len() {
+            let (q, a) = (&d.turns[j - 1], &d.turns[j]);
+            if a.role != "assistant" {
+                continue;
+            }
+            answers += 1;
+            if q.role != "user" {
+                out.push(format!("{}: answer {j} follows no user turn", d.id));
+                continue;
+            }
+            let value: Vec<String> = words_of(a.content.trim_end_matches('.')).collect();
+            let targets: Vec<&Turn> = d.turns[..j - 1]
+                .iter()
+                .filter(|t| t.role == "user" && holds_words(&words_of(&t.content).collect::<Vec<_>>(), &value))
+                .collect();
+            if targets.is_empty() {
+                out.push(format!("{}: answer {j} has no fact turn", d.id));
+                continue;
+            }
+            let qk = keys_v4(&q.content);
+            for t in targets {
+                let shared: Vec<String> = keys_v4(&t.content).intersection(&qk).cloned().collect();
+                if !shared.is_empty() {
+                    out.push(format!("{}: answer {j}: question and fact share {shared:?}", d.id));
+                }
+            }
+        }
+        if answers == 0 {
+            out.push(format!("{}: no answer turn", d.id));
+        }
+    }
+    out
+}
+
+/// A fact (or, with `update`, an update) template for attribute `a`: half the time a noun frame
+/// with one of the three nouns, half the time one of the attribute's own sentences.
+fn v4_fact(rng: &mut Rng, a: usize, update: bool) -> String {
+    let at = &ATTRS_V4[a];
+    if rng.below(2) == 0 {
+        let frames = if update { UPDATE_FRAMES_V4 } else { FACT_FRAMES_V4 };
+        rng.pick(frames).replace("{N}", rng.pick(&at.nouns))
+    } else if update {
+        at.update.to_owned()
+    } else {
+        (*rng.pick(&at.facts)).to_owned()
+    }
+}
+
+/// An ask with no content-word key of `target`: a question or a request (equal weight), from the
+/// noun or the wording group (equal weight), falling back to the other group of the same form.
+fn v4_ask(rng: &mut Rng, asks: &AsksV4, target: &str) -> Res<String> {
+    let tk = keys_v4(target);
+    let ok = |v: &Vec<String>| -> Vec<String> {
+        v.iter().filter(|q| keys_v4(q).is_disjoint(&tk)).cloned().collect()
+    };
+    let form = 2 * rng.below(2);
+    let fam = rng.below(2);
+    let mut c = ok(&asks.groups[form + fam]);
+    if c.is_empty() {
+        c = ok(&asks.groups[form + 1 - fam]);
+    }
+    if c.is_empty() {
+        return Err(format!("--mix v4: no ask is disjoint from `{target}`"));
+    }
+    Ok(rng.pick(&c).clone())
+}
+
+/// `--mix v4`: two facts told in consecutive user turns, then two dialogs over that context, one
+/// asking each slot with an ask that shares no content word with that slot's fact.
+fn contrast_pair_v4(rng: &mut Rng, pool: &mut Pool, idx: usize, asks: &[AsksV4]) -> Res<[Dialog; 2]> {
+    let a0 = rng.below(ATTRS_V4.len());
+    let a1 = loop {
+        let a = rng.below(ATTRS_V4.len());
+        if a != a0 {
+            break a;
+        }
+    };
+    let mut context = Vec::new();
+    if rng.below(4) == 0 {
+        context.push(user(*rng.pick(SMALL_TALK)));
+    }
+    let v0 = pool.value(rng)?;
+    let v1 = pool.value(rng)?;
+    let f0 = fill(&v4_fact(rng, a0, false), &[("{V}", &v0)]);
+    let f1 = fill(&v4_fact(rng, a1, false), &[("{V}", &v1)]);
+    context.push(user(f0.clone()));
+    context.push(user(f1.clone()));
+    let mut out = Vec::new();
+    for (side, (a, v, f)) in [(a0, &v0, &f0), (a1, &v1, &f1)].into_iter().enumerate() {
+        let mut turns = context.clone();
+        turns.push(user(v4_ask(rng, &asks[a], f)?));
+        turns.push(assistant(format!("{v}.")));
+        out.push(Dialog {
+            id: format!("contrast-{idx:05}-{side}"),
+            kind: "contrast".into(),
+            turns,
+        });
+    }
+    let b = out.pop().ok_or("pair")?;
+    let a = out.pop().ok_or("pair")?;
+    Ok([a, b])
+}
+
+/// `--mix v4`: `recall` (one to three facts, one asked), `update` (a fact, then a new value for
+/// it; the update is the target) or `two` (two facts, both asked).
+fn recall_v4(rng: &mut Rng, pool: &mut Pool, idx: usize, kind: &str, asks: &[AsksV4]) -> Res<Dialog> {
+    let want = match kind {
+        "two" => 2,
+        "recall" => 1 + rng.below(3),
+        _ => 1,
+    };
+    let mut attrs: Vec<usize> = Vec::new();
+    while attrs.len() < want {
+        let a = rng.below(ATTRS_V4.len());
+        if !attrs.contains(&a) {
+            attrs.push(a);
+        }
+    }
+    let mut turns = Vec::new();
+    let mut values = Vec::new();
+    let mut facts = Vec::new();
+    for &a in &attrs {
+        let v = pool.value(rng)?;
+        if rng.below(4) == 0 {
+            turns.push(user(*rng.pick(SMALL_TALK)));
+        }
+        let f = fill(&v4_fact(rng, a, false), &[("{V}", &v)]);
+        turns.push(user(f.clone()));
+        facts.push(f);
+        values.push(v);
+    }
+    if kind == "update" {
+        let v = pool.value(rng)?;
+        if rng.below(2) == 0 {
+            turns.push(user(*rng.pick(SMALL_TALK)));
+        }
+        let f = fill(&v4_fact(rng, attrs[0], true), &[("{V}", &v)]);
+        turns.push(user(f.clone()));
+        facts[0] = f;
+        values[0] = v;
+    }
+    let ask = if kind == "two" { vec![0, 1] } else { vec![rng.below(attrs.len())] };
+    for (k, &i) in ask.iter().enumerate() {
+        let q = v4_ask(rng, &asks[attrs[i]], &facts[i])?;
+        if k == 0 && rng.below(5) == 0 {
+            turns.push(user(*rng.pick(SMALL_TALK)));
+        }
+        turns.push(user(q));
+        turns.push(assistant(format!("{}.", values[i])));
+    }
+    Ok(Dialog {
+        id: format!("{kind}-{idx:05}"),
+        kind: kind.into(),
+        turns,
+    })
+}
+
+/// The four sealed spent panels, read on their pins: their queries, their turns (context and
+/// query) and their accepted literals. The literals never leave this process.
+struct SpentPanels {
+    queries: BTreeSet<String>,
+    turns: BTreeSet<String>,
+    literals: BTreeSet<String>,
+    pins: Vec<(String, String, String)>,
+}
+
+fn load_spent_panels(path: &PathBuf, tok: &uor_r4_tokenizer::ByteBpeTokenizer) -> Res<SpentPanels> {
+    let v: Value = serde_json::from_slice(
+        &fs::read(path).map_err(|e| format!("read {}: {e}", path.display()))?,
+    )
+    .map_err(|e| format!("{}: {e}", path.display()))?;
+    let arr = v.as_array().ok_or("--spent-panels: expected an array")?;
+    let names: Vec<&str> = arr.iter().filter_map(|p| p["name"].as_str()).collect();
+    if names != SPENT_PANEL_NAMES_V4 {
+        return Err(format!("--spent-panels: names {names:?}, expected {SPENT_PANEL_NAMES_V4:?}"));
+    }
+    let mut sp = SpentPanels {
+        queries: BTreeSet::new(),
+        turns: BTreeSet::new(),
+        literals: BTreeSet::new(),
+        pins: Vec::new(),
+    };
+    for p in arr {
+        let s = |k: &str| -> Res<String> {
+            Ok(p[k].as_str().ok_or_else(|| format!("--spent-panels: {k}"))?.to_owned())
+        };
+        let (pi, pl) = (s("pin_inputs")?, s("pin_labels")?);
+        let (cases, _) = load_cases(&PathBuf::from(s("inputs")?), &PathBuf::from(s("labels")?), tok, (&pi, &pl))?;
+        for c in &cases {
+            sp.queries.insert(c.query.clone());
+            sp.turns.insert(c.query.clone());
+            sp.turns.extend(c.context.iter().cloned());
+            sp.literals.extend(c.answers.accepted.iter().map(|a| a.trim_end_matches('.').to_owned()));
+        }
+        sp.pins.push((s("name")?, pi, pl));
+    }
+    let want: BTreeSet<String> = SPENT_WORDINGS_V4.iter().map(|s| (*s).to_owned()).collect();
+    if sp.queries != want {
+        let extra: Vec<&String> = sp.queries.difference(&want).collect();
+        let missing: Vec<&String> = want.difference(&sp.queries).collect();
+        return Err(format!("--spent-panels: queries differ from the 48 spent wordings (extra {extra:?}, missing {missing:?})"));
+    }
+    Ok(sp)
+}
+
 /// `gate0f-data --dict W --tokenizer K --heldout-s D459 --heldout-mwp D461 --heldout-q D462
 /// --m2-inputs I --m2-labels L --out O [--seed S] [--passages N] [--recall N]`.
 pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
@@ -1005,20 +1816,25 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     let seed: u64 = opt_flag(args, "--seed")
         .and_then(|s| s.parse().ok())
         .unwrap_or(20_261_201_466);
+    // `noack` (claude-477) is v2 in every table and check; only the kind list differs.
+    let (v2, v3, noack, v4) = match opt_flag(args, "--mix").as_deref() {
+        None | Some("v1") => (false, false, false, false),
+        Some("v2") => (true, false, false, false),
+        Some("v2-noack") => (true, false, true, false),
+        Some("v3") => (false, true, false, false),
+        Some("v4") => (false, false, false, true),
+        Some(m) => return Err(format!("--mix {m}: expected v1, v2, v2-noack, v3 or v4")),
+    };
+    // v4 has no passages: a passage question names its thing, so it cannot meet v4's rule.
     let n_passages: usize = opt_flag(args, "--passages")
         .and_then(|s| s.parse().ok())
-        .unwrap_or(1_200);
+        .unwrap_or(if v4 { 0 } else { 1_200 });
+    if v4 && n_passages != 0 {
+        return Err("--mix v4 has no passages".into());
+    }
     let n_recall: usize = opt_flag(args, "--recall")
         .and_then(|s| s.parse().ok())
-        .unwrap_or(3_600);
-    // `noack` (claude-477) is v2 in every table and check; only the kind list differs.
-    let (v2, v3, noack) = match opt_flag(args, "--mix").as_deref() {
-        None | Some("v1") => (false, false, false),
-        Some("v2") => (true, false, false),
-        Some("v2-noack") => (true, false, true),
-        Some("v3") => (false, true, false),
-        Some(m) => return Err(format!("--mix {m}: expected v1, v2, v2-noack or v3")),
-    };
+        .unwrap_or(if v4 { 5_000 } else { 3_600 });
 
     // Forbidden words and strings.
     let mut forbidden: BTreeSet<String> = BTreeSet::new();
@@ -1138,6 +1954,27 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
             "{unframed_m2_context} m2-fresh256 context turns have no literal frame"
         ));
     }
+    // v4: the four sealed spent panels. Their literals' words and word pairs are forbidden, as
+    // m2-fresh256's are; their turns are refused below.
+    let spent = if v4 {
+        let sp = load_spent_panels(&PathBuf::from(flag_val(args, "--spent-panels")?), &tok)?;
+        for lit in &sp.literals {
+            let ws: Vec<String> = words_of(lit).collect();
+            for w in &ws {
+                if !is_function(w) {
+                    forbidden.insert(w.clone());
+                }
+            }
+            for p in ws.windows(2) {
+                if !(is_function(&p[0]) && is_function(&p[1])) {
+                    forbidden_pairs.insert((p[0].clone(), p[1].clone()));
+                }
+            }
+        }
+        Some(sp)
+    } else {
+        None
+    };
 
     // Words of the fixed wordings that are forbidden: the lists must be edited, never the check.
     let mut fixed: Vec<&str> = Vec::new();
@@ -1225,6 +2062,33 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         }
         fixed.extend(v3_text);
     }
+    // v4: its own wordings replace the older tables (it uses none of them but `SMALL_TALK`).
+    let v4_owned: Vec<String> = if v4 { v4_text() } else { Vec::new() };
+    let mut v4_spent_refused: Vec<String> = Vec::new();
+    let mut v4_word_tokens_max = 0usize;
+    if v4 {
+        let prior = prior_table_text();
+        v4_spent_refused = v4_spent_check(&prior, &v4_owned)?;
+        // The token budget: a word no earlier table used takes no more tokens than the heaviest
+        // word they did use (case kept).
+        let enc = |w: &str| tok.encode(&format!(" {w}")).len();
+        let old: BTreeSet<&str> = prior.iter().flat_map(|s| raw_words(s)).collect();
+        v4_word_tokens_max = old.iter().map(|w| enc(w)).max().ok_or("no earlier words")?;
+        let heavy: BTreeSet<String> = v4_owned
+            .iter()
+            .flat_map(|s| raw_words(s))
+            .filter(|w| !old.contains(w) && enc(w) > v4_word_tokens_max)
+            .map(str::to_owned)
+            .collect();
+        if !heavy.is_empty() {
+            return Err(format!("--mix v4: new words over {v4_word_tokens_max} tokens: {heavy:?}"));
+        }
+        fixed = v4_owned
+            .iter()
+            .map(String::as_str)
+            .chain(SMALL_TALK.iter().copied())
+            .collect();
+    }
     let conflicts: BTreeSet<String> = fixed
         .iter()
         .flat_map(|s| words_of(s))
@@ -1234,6 +2098,17 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         return Err(format!("fixed wordings use forbidden words: {conflicts:?}"));
     }
 
+    let v4_value_keys: BTreeSet<String> = if v4 {
+        v4_owned
+            .iter()
+            .map(String::as_str)
+            .chain(SMALL_TALK.iter().copied())
+            .chain(SPENT_WORDINGS_V4.iter().copied())
+            .flat_map(keys_v4)
+            .collect()
+    } else {
+        BTreeSet::new()
+    };
     // The value pool: plain lowercase dictionary words, none forbidden, none a function word.
     let text = std::str::from_utf8(&dict).map_err(|_| "dictionary is not UTF-8")?;
     let mut words: Vec<String> = text
@@ -1244,6 +2119,9 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         .filter(|w| {
             !HELDOUT_THINGS.contains(w) && !HELDOUT_THINGS.contains(&w.trim_end_matches('s'))
         })
+        // v4: no value word shares a key with a v4 wording, small talk or a spent wording, so
+        // the gate can check whole fact turns and the spent words stay unseen.
+        .filter(|w| !v4 || !v4_value_keys.contains(&stem_v4(w)))
         .map(str::to_owned)
         .collect::<BTreeSet<_>>()
         .into_iter()
@@ -1259,10 +2137,38 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     // `--mix v2`: the question pool per attribute, each filled wording checked against the panel
     // turns and the held-out questions (lowercased, as the fail-closed checks below compare).
     let mut v2_dropped: Vec<String> = Vec::new();
+    let spent_turns_lc: BTreeSet<String> = spent
+        .as_ref()
+        .map(|sp| sp.turns.iter().map(|t| t.to_lowercase()).collect())
+        .unwrap_or_default();
+    let spent_wordings_lc: Vec<String> = if v4 {
+        SPENT_WORDINGS_V4.iter().map(|s| s.to_lowercase()).collect()
+    } else {
+        Vec::new()
+    };
     let blocked = |q: &str| {
         let l = q.to_lowercase();
         m2_turns.iter().any(|t| t.to_lowercase() == l)
             || heldout_questions.iter().any(|h| l.contains(&h.to_lowercase()))
+            || spent_turns_lc.contains(&l)
+            || spent_wordings_lc.iter().any(|s| l.contains(s.as_str()))
+    };
+    // v4: each attribute's asks, each filled wording checked as v2's are.
+    let mut v4_dropped: Vec<String> = Vec::new();
+    let asks_v4: Vec<AsksV4> = if v4 {
+        let mut out = Vec::new();
+        for a in ATTRS_V4 {
+            let mut asks = v4_asks(a);
+            for g in asks.groups.iter_mut() {
+                let (bad, good): (Vec<String>, Vec<String>) = g.drain(..).partition(|q| blocked(q));
+                v4_dropped.extend(bad);
+                *g = good;
+            }
+            out.push(asks);
+        }
+        out
+    } else {
+        Vec::new()
     };
     let mix_v2 = if v3 {
         // v3: the attribute's own questions, then every noun through every frame, then every
@@ -1315,7 +2221,9 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     for i in 0..n_passages {
         dialogs.extend(passage_pair(&mut rng, &mut pool, i)?);
     }
-    let kinds = if v3 {
+    let kinds = if v4 {
+        KINDS_V4
+    } else if v3 {
         KINDS_V3
     } else if noack {
         KINDS_V2_NOACK
@@ -1326,6 +2234,13 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
     };
     for i in 0..n_recall {
         let kind = kinds[i % kinds.len()];
+        if v4 {
+            match kind {
+                "contrast" => dialogs.extend(contrast_pair_v4(&mut rng, &mut pool, i, &asks_v4)?),
+                _ => dialogs.push(recall_v4(&mut rng, &mut pool, i, kind, &asks_v4)?),
+            }
+            continue;
+        }
         match (&mix_v2, kind) {
             (Some(m), "contrast") => dialogs.extend(contrast_pair(&mut rng, &mut pool, i, m)?),
             _ => dialogs.push(recall(&mut rng, &mut pool, i, kind, mix_v2.as_ref())?),
@@ -1358,6 +2273,20 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
                 .find(|p| forbidden_pairs.contains(&(p[0].clone(), p[1].clone())))
             {
                 violations.push(format!("{}: forbidden pair `{} {}`", d.id, p[0], p[1]));
+            }
+            if spent_turns_lc.contains(&content) {
+                violations.push(format!("{}: turn equals a spent-panel turn", d.id));
+            }
+            if spent_wordings_lc.iter().any(|s| content.contains(s.as_str())) {
+                violations.push(format!("{}: holds a spent wording: `{}`", d.id, t.content));
+            }
+            if v4 {
+                if let Some(k) = keys_v4(&t.content)
+                    .into_iter()
+                    .find(|k| v4_spent_refused.contains(k))
+                {
+                    violations.push(format!("{}: uses spent-panel word `{k}`", d.id));
+                }
             }
             if heldout_turns.contains(&content) || m2_turns.contains(&content) {
                 violations.push(format!(
@@ -1449,6 +2378,46 @@ pub fn cmd_gate0f_data(args: &[String]) -> Res<()> {
         doc["v3_spent_words_refused"] = json!(v3_spent_refused);
         doc["v3_word_tokens_max"] = json!(v3_word_tokens_max);
         doc["v3_ack_turns"] = json!(acks);
+    }
+    if v4 {
+        let acks = ack_turns(&dialogs);
+        if acks != 0 {
+            return Err(format!("--mix v4: {acks} acknowledgement turns"));
+        }
+        // The core invariant, checked from the dialogs alone.
+        let overlap = v4_overlap_violations(&dialogs);
+        if !overlap.is_empty() {
+            for v in overlap.iter().take(20) {
+                eprintln!("[gate0f-data] {v}");
+            }
+            return Err(format!("--mix v4: {} content-word overlap violations", overlap.len()));
+        }
+        let contrast = by_kind.get("contrast").copied().unwrap_or(0);
+        let share_permille = 1000 * contrast / dialogs.len().max(1);
+        if share_permille < 400 {
+            return Err(format!("--mix v4: contrast share {share_permille}‰ is under 400‰"));
+        }
+        if by_kind.contains_key("passage") || by_kind.contains_key("third") {
+            return Err("--mix v4: a passage or third-person dialog".into());
+        }
+        let sp = spent.as_ref().ok_or("--mix v4: spent panels")?;
+        doc["unit"] = json!("claude-481");
+        doc["mix"] = json!("v4");
+        doc["v4_attributes"] = json!(ATTRS_V4.len());
+        doc["v4_ack_turns"] = json!(acks);
+        doc["v4_overlap_violations"] = json!(overlap.len());
+        doc["v4_contrast_permille"] = json!(share_permille);
+        doc["v4_dropped_wordings"] = json!(v4_dropped);
+        doc["v4_spent_keys_refused"] = json!(v4_spent_refused);
+        doc["v4_word_tokens_max"] = json!(v4_word_tokens_max);
+        doc["v4_spent_panels"] = json!(sp
+            .pins
+            .iter()
+            .map(|(n, i, l)| json!({"name": n, "inputs_sha256": i, "labels_sha256": l}))
+            .collect::<Vec<_>>());
+        doc["v4_spent_queries"] = json!(sp.queries.len());
+        doc["v4_spent_turns"] = json!(sp.turns.len());
+        doc["v4_spent_literals"] = json!(sp.literals.len());
     }
     fs::write(
         &out,
@@ -1550,5 +2519,103 @@ mod tests {
         let refused = v3_spent_check(&before, &["Name my {S}, please.", "Tell me my {S}."]).unwrap();
         assert!(refused.contains(&"occupation".to_owned()));
         assert!(!refused.contains(&"name".to_owned()) && !refused.contains(&"please".to_owned()));
+    }
+
+    #[test]
+    fn v4_tables_are_uniform_and_every_fact_has_a_disjoint_question_and_request() {
+        assert!((45..=50).contains(&ATTRS_V4.len()), "{}", ATTRS_V4.len());
+        let mut nouns_seen = BTreeSet::new();
+        let mut missing = Vec::new();
+        for (i, a) in ATTRS_V4.iter().enumerate() {
+            // Three nouns, no two sharing a key, none used by another attribute.
+            for (x, n) in a.nouns.iter().enumerate() {
+                assert!(nouns_seen.insert(*n), "noun `{n}` used twice");
+                for m in &a.nouns[x + 1..] {
+                    assert!(keys_v4(n).is_disjoint(&keys_v4(m)), "{n} / {m}");
+                }
+            }
+            let asks = v4_asks(a);
+            for f in v4_fact_templates(a) {
+                let fk = keys_v4(&f.replace("{V}", ""));
+                let q = asks.groups[..2].iter().flatten().any(|q| keys_v4(q).is_disjoint(&fk));
+                let r = asks.groups[2..].iter().flatten().any(|q| keys_v4(q).is_disjoint(&fk));
+                if !(q && r) {
+                    missing.push(format!("attr {i}: `{f}` question {q} request {r}"));
+                }
+            }
+            assert!(a.facts.iter().chain([&a.update]).all(|f| f.contains("{V}")));
+            assert!(a.questions.iter().all(|q| q.ends_with('?')));
+            assert!(!a.request.ends_with('.'));
+        }
+        assert!(missing.is_empty(), "{missing:#?}");
+        // Every request in its three forms; every question frame ends in `?`.
+        assert_eq!(
+            please_forms("Tell me my job"),
+            ["Tell me my job.".to_owned(), "Tell me my job, please.".into(), "Please tell me my job.".into()]
+        );
+        assert!(QUESTION_FRAMES_V4.iter().all(|q| q.ends_with('?')));
+    }
+
+    #[test]
+    fn v4_stems_join_word_forms() {
+        for (a, b) in [("work", "works"), ("work", "worker"), ("live", "living"), ("live", "lives"), ("call", "called"), ("name", "named"), ("home", "homes")] {
+            assert_eq!(stem_v4(a), stem_v4(b), "{a} {b}");
+        }
+        assert_ne!(stem_v4("job"), stem_v4("work"));
+        // Function words are not content words; everything else is.
+        assert_eq!(keys_v4("What is my job?"), ["job", "what"].iter().map(|s| (*s).to_owned()).collect());
+    }
+
+    #[test]
+    fn v4_gate_refuses_a_shared_content_word_and_a_missing_fact() {
+        let d = |q: &str| Dialog {
+            id: "t".into(),
+            kind: "recall".into(),
+            turns: vec![
+                user("My job is basalt loggia."),
+                user("My hobby is quince."),
+                user(q),
+                assistant("basalt loggia."),
+            ],
+        };
+        // The question shares `job` with the target fact: refused.
+        let v = v4_overlap_violations(&[d("What is my job?")]);
+        assert_eq!(v.len(), 1, "{v:?}");
+        assert!(v[0].contains("job"), "{v:?}");
+        // A word form counts too ("jobs").
+        assert_eq!(v4_overlap_violations(&[d("Which jobs did I mention?")]).len(), 1);
+        // No shared content word with the target: passes, though it shares `hobby`-free words
+        // with nothing; sharing with the other fact is allowed.
+        assert!(v4_overlap_violations(&[d("What do I do for work?")]).is_empty());
+        assert!(v4_overlap_violations(&[d("What is my hobby career?")]).is_empty());
+        // An answer no earlier user turn holds is refused.
+        let mut lost = d("What do I do for work?");
+        lost.turns[3] = assistant("cobalt.");
+        assert_eq!(v4_overlap_violations(&[lost]).len(), 1);
+    }
+
+    #[test]
+    fn v4_refuses_spent_words_and_kinds_hold_the_contrast_share() {
+        let prior = prior_table_text();
+        let refused = v4_spent_check(&prior, &v4_text()).expect("v4 tables use no spent word");
+        for w in ["occupation", "trade", "reside", "address", "whereabouts", "employment", "earn", "current", "currently", "present", "nowadays", "moment", "hold", "place"] {
+            assert!(refused.contains(&stem_v4(w)), "{w} not refused");
+        }
+        // No v4 wording holds a word of the owner's unseen synonyms, refused or not ("line" was
+        // in v1 as "lined", so the value pool also drops every spent key).
+        let v4k: BTreeSet<String> = v4_text().iter().flat_map(|s| keys_v4(s)).collect();
+        for w in ["occupation", "trade", "line", "employment", "wages", "reside", "address"] {
+            assert!(!v4k.contains(&stem_v4(w)), "{w}");
+        }
+        // An injected spent word is refused.
+        let err = v4_spent_check(&prior, &["What is my occupation?".to_owned()]).unwrap_err();
+        assert!(err.contains("occupation"), "{err}");
+        // The owner's verbs stay usable.
+        assert!(!refused.contains(&stem_v4("tell")) && !refused.contains(&stem_v4("please")));
+        // 4 of every 10 slots are contrast pairs (2 dialogs each): 8 of 14 dialogs.
+        let c = KINDS_V4.iter().filter(|k| **k == "contrast").count();
+        assert_eq!((c, KINDS_V4.len()), (4, 10));
+        assert!(!KINDS_V4.contains(&"ack") && !KINDS_V4.contains(&"third"));
+        assert_eq!(SPENT_WORDINGS_V4.len(), 48);
     }
 }
