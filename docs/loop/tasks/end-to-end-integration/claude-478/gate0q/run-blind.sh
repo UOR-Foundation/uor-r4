@@ -62,14 +62,16 @@ mkdir -p "$RUN"; cd "$RUN"
 # error message quoting a literal never reaches the terminal; a failure prints only this fixed line.
 trap 'echo "FAILED at run-blind.sh line $LINENO; panel-reading errors are in $RUN/panel-jq.err, not printed" >&2' ERR
 sha256sum "$T" "$DIALOGS" "$PANEL/inputs.json" "$PANEL/labels.json" "$HERE/run-blind.sh" "$WORDING" "$FRESH" \
-  "$B" "$UOR_462_CHAT" "$RC"/kv-ptr-adv.uorbfy04 "$RC"/kv-ptr-adv-ablated.uorbfy04 "$RC"/nokv.uorbfy04 > inputs.sha256
+  "$B" "$UOR_462_CHAT" "$RC"/kv-ptr-adv.uorbfy04 "$RC"/kv-ptr-adv-ablated.uorbfy04 "$RC"/nokv.uorbfy04 "$DEV/inputs.json" "$DEV/labels.json" > inputs.sha256
 nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv > gpu-before.csv
 
 # Kit identity (before any sealed row is read): this kit, on m2-fresh256 with no panel flags, must give
-# claude-477's own digest and counts for s5000 (claude-477 scored it with claude-468's build, ed3c5144...).
+# claude-477's own digest and counts for s5000 (claude-477 scored it with claude-468's build, ed3c5144...;
+# recorded in claude-477/evidence/run1/summary.json and evidence/m1-laptop/m1.json). This kit writes no
+# head count (one read head), so gates_checked and positions > 0 stand in for claude-476's heads == 4.
 "$B" fresh256-replay --unit claude-478 --ckpt "$RC/kv-ptr-adv.uorbfy04" --inputs "$DEV/inputs.json" \
   --labels "$DEV/labels.json" --tokenizer "$T" --out kit-dev-replay.json --conv-dir kit-dev-conv --gpu > kit-dev-replay.log 2>&1
-jq -e --arg d "$DEV_DIGEST" '.panel == "m2-fresh256" and .replay_digest == $d and .gpu.token_diffs == 0
+jq -e --arg d "$DEV_DIGEST" '.panel == "m2-fresh256" and .replay_digest == $d and .gpu.positions > 0 and .gpu.gates_checked == true and .gpu.token_diffs == 0
        and .gpu.read_diffs == 0 and .gpu.gate_diffs == 0 and .arms.active.pairs_both_complete_distinct == 72
        and .arms.active.complete == 197' kit-dev-replay.json > /dev/null \
   || { echo "THE KIT DOES NOT REPRODUCE claude-477's m2-fresh256 s5000: $(jq -c '{replay_digest, gpu}' kit-dev-replay.json)" >&2; exit 13; }

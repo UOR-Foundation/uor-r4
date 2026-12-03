@@ -54,7 +54,8 @@ A pair counts only when both questions get their own complete answer, and the tw
 - **Scoring kit:**
   - claude-469's CUDA rebuild of claude-468's kit, `butterfly-v4` `3b9f59a3…` (source `80864529`), whose `fresh256-replay` takes `--pin-inputs`, `--pin-labels` and `--panel-name`;
   - claude-468's `uor-chat` (`21323895…`).
-  - **Kit identity first:** before any sealed row is read, `run-blind.sh` replays `s5000` on `m2-fresh256` with this kit and refuses to go on unless it gives claude-477's digest (`64faae4f…`), 72 pairs, 197 complete and 0 GPU diffs.
+  - **Kit identity first:** before any sealed row is read, `run-blind.sh` replays `s5000` on `m2-fresh256` with this kit and refuses to go on (exit 13) unless it gives claude-477's digest (`64faae4f…`, recorded in claude-477's `evidence/run1/summary.json` and `evidence/m1-laptop/m1.json`), 72 pairs, 197 complete, gates checked and 0 GPU diffs.
+  - This kit writes no head count (one read head), so `gates_checked` and `positions > 0` stand in for claude-476's four-head check.
 - **Every row** goes through the replay (`--gpu`, 0 token, read and gate diffs; gates checked for the gated files) and the ordinary client, and the two must agree on text and stop. `run-blind.sh` refuses a report that does not name `claude-478-sealed` with the sealed panel's two shas.
 - **Measures:** pairs, complete, `no_memory`, `role_swapped`, and the per-wording table ([`wording.jq`](../../claude-468/gate0h/wording.jq): asked, other, acknowledgement, neither).
 - **Overlap count (counts only, approximate):** the distinct panel turns and questions that occur verbatim in the v2-noack training file. Reported, not gated; the gate is `check.sh` at draw time.
@@ -115,8 +116,10 @@ The range is wide on purpose. The blind precedents kept between a quarter and a 
 - **R2: the read follows a cue word, not the slot.** On `m2-fresh256`, three job wordings went mostly to the home fact.
   - Supported: blind other-fact misses cluster, at 15 or more rows each, on two or fewer wordings, read after the verdict as [claude]'s reading.
   - Falsified: misses spread over most wordings.
+  - Between the two (misses at 15 or more rows on three or four wordings): reported as "partly clustered", neither supported nor falsified.
 - **R3: home strong, job weak, as on development.**
   - Supported: home own-fact rate ≥ 85% and job own-fact rate at least 20 points lower.
+  - Falsified: home own-fact rate below 85%, or job within 20 points of home.
 - **R4: the 72 is mostly selection on the development panel.**
   - Supported: `s5000` keeps under 40% of its 72 development pairs (fewer than 29/128).
 - **Abandon condition (owner):** whatever the outcome, this unit reports and stops. It runs no variant and retrains nothing.
@@ -126,3 +129,5 @@ The range is wide on purpose. The blind precedents kept between a quarter and a 
 - Wick only, $0, no pod (D94).
 - Draw: one subagent, minutes. Kit identity and blind scoring of three files: about 15 minutes. No training.
 - A completion watcher is armed on the run.
+
+TEST FITNESS: FIT (claude-478 non-author reviewer, fresh context, 2026-12-03, head b5e72381. No blockers. Should-fixes applied before the draw: A, the kit-identity check's field names (`replay_digest`, `arms.active.pairs_both_complete_distinct`) confirmed against claude-477's own replay JSON on Wick, and the digest's record cited; B, the kit-identity check now also requires `gates_checked` and `positions > 0`. This kit writes no `heads` field, so `heads == 1` cannot be pinned; this is stated in §3. C, R3 has a falsifier. Nits applied: the m2-fresh256 files are written to `inputs.sha256`; R2's in-between case is classed. The ORDER's 4 → 64 → 72 rests on claude-477's committed `verdict.json` (`m2_pairs.s2000` 4), which reaches `main` with #4432.)
