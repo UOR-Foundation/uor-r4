@@ -110,10 +110,11 @@ nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu --format=csv > g
 # questions) whose exact text occurs anywhere in the v3 dialogs file.
 jq -r '.[][] | .content' s2000-fresh-exported-turns.json 2>> panel-jq.err | sort -u > panel-turn-texts.txt
 n_turns=$(wc -l < panel-turn-texts.txt); n_hit=0
-while IFS= read -r line; do grep -qF -- "$line" "$DIALOGS" && n_hit=$((n_hit + 1)); done < panel-turn-texts.txt
+intrain() { local rc=0; grep -qF -- "$1" "$DIALOGS" || rc=$?; (( rc < 2 )) || { echo "OVERLAP GREP FAILED" >&2; exit 12; }; return $rc; }
+while IFS= read -r line; do if intrain "$line"; then n_hit=$((n_hit + 1)); fi; done < panel-turn-texts.txt
 q_texts=$(jq -r '.[] | .[-1].content' s2000-fresh-exported-turns.json 2>> panel-jq.err | sort -u)
 n_q=$(printf '%s\n' "$q_texts" | wc -l); n_qhit=0
-while IFS= read -r line; do grep -qF -- "$line" "$DIALOGS" && n_qhit=$((n_qhit + 1)); done <<< "$q_texts"
+while IFS= read -r line; do if intrain "$line"; then n_qhit=$((n_qhit + 1)); fi; done <<< "$q_texts"
 jq -n --argjson t "$n_turns" --argjson th "$n_hit" --argjson q "$n_q" --argjson qh "$n_qhit" \
   '{distinct_turns: $t, turns_in_training_file: $th, distinct_questions: $q, questions_in_training_file: $qh}' > overlap.json
 rm panel-turn-texts.txt

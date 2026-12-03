@@ -98,10 +98,10 @@ The range is wide on purpose. claude-468's file went from 105/128 on its develop
 
 ## 5. Rival explanations and falsifiers
 
-- **R1: `s2000` reads the asked slot for any phrasing of it.** Supported by a pass with most wordings near their pair mates' rate. Falsified by a fail with misses spread over many wordings.
+- **R1: `s2000` reads the asked slot for any phrasing of it.** Supported by a pass with at least 10 of the 12 wordings within 15 points of the mean own-fact rate of their slot. Falsified by a fail with misses spread over many wordings.
 - **R2: one cue word decides the slot.** claude-470 and claude-471 followed one word ("current", "now"); `s2000` answered both on the development panel. Supported if the other-fact misses cluster on wordings that carry, or lack, such a cue word, read after the verdict and marked as claude's reading.
 - **R3: slot nouns decide** (claude-469: "address" got the job fact). Supported if the misses cluster on wordings whose noun is not one of v3's slot nouns.
-- **R4: `s2000`'s 75 is mostly selection on the development panel.** Supported by a blind count well below claude-473's blind read of a file with fewer development pairs.
+- **R4: `s2000`'s 75 is mostly selection on the development panel.** Supported if `s2000` keeps under 40% of its 75 development pairs blind (fewer than 30/128). For scale, claude-473 read claude-471's `s5000` at 15/128 blind against 60 on the development panel (25%).
 - **Abandon condition (owner):** whatever the outcome, this unit reports and stops. It runs no variant and retrains nothing.
 
 ## 6. Budget
@@ -110,4 +110,4 @@ The range is wide on purpose. claude-468's file went from 105/128 on its develop
 - Controls: about 15 minutes. Draw: one subagent, minutes. Blind scoring of three files: about 15 minutes. No training.
 - A completion watcher is armed on each run.
 
-TEST FITNESS: PENDING (a non-author fresh-context reviewer rates this sheet before the blind run).
+TEST FITNESS: FIT (claude-476 non-author reviewer, fresh context, 2026-12-03, on `a18dcdc2`: no blockers. Should-fixes applied before the draw: R1 and R4 given numeric falsifiers (§5). Nit applied: a grep error in the overlap count now aborts `run-blind.sh` (exit 12) instead of counting as "not in the file". The reviewer did not reach `controls.sh` or `draw/check.sh`; [claude] checked the sheet's claims on both at the same head: `controls.sh` pins `s2000`'s three claude-474 digests and computes `CONTROLS_ZERO` over the ablated and `nokv` counts; `check.sh` pins claude-473's literals `8893bb75…` and the generator `9fd248fc…`, includes them in the value and wording checks, and makes the three sealed files read-only. Same-lab draw: disclosed here and to be repeated in the REPORT.)
