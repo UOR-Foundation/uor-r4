@@ -1,4 +1,4 @@
-# REPORT: claude-480, the key-norm counterfactual. Normalizing the keys flips 85 of claude-477's 365 failing job rows (K-3, not a clean flip); the query's direction itself prefers the home key on the rest
+# REPORT: claude-480, the key-norm counterfactual. With normalized keys the job fact scores higher on 85 of claude-477's 365 failing job rows (21 raw) (K-3, not a clean flip); the query's direction itself prefers the home key on the rest
 
 Lab: claude. [ORDER](ORDER.md). Owner release `2026-12-03T17:07:06Z`. Wick, CPU (the client's prepared operator), $0, no training, no blind panel. Evidence: [evidence/](evidence/).
 
@@ -64,7 +64,7 @@ Part 2: replies with the stored keys replaced, cells as pairs / complete / `role
 
 - [claude] claude-477's total rises from 104 to 140 pairs. Almost all of that is claude-473's panel, which goes from 16 to 55. The other three panels move by at most one pair.
 - [claude] `role_swapped` falls for claude-477, from 344 to 258.
-- [claude] The unit-RMS and scale-matched arms are within 2 pairs of each other on every panel. The score's scale, and so the sparsemax's sharpness, is not what moves the replies; the key's direction is.
+- [claude] The unit-RMS and scale-matched arms are within 2 pairs of each other on every panel. The overall score scale, and so the sparsemax's sharpness, is not what moves the replies; equalizing the keys' lengths is.
 - [claude] Scale-matched gains (Q12), fixed in `run.sh` before the run from claude-479's mean fact-key norms: 5,340 for claude-477 and 4,823 for claude-468.
 
 ## Checks run at the head
@@ -74,6 +74,7 @@ Part 2: replies with the stored keys replaced, cells as pairs / complete / `role
   - its active replies equal claude-479's on all 1,024 rows of both files (text and stop);
   - on each file's own blind panel, its active and role-swapped replies equal the scored, GPU-checked replay, 256/256 each, and its counts equal the scored ones: claude-468 51 / 159 / 28 on claude-469's panel, claude-477 7 / 126 / 94 on claude-478's.
 - [claude] Both fact entries were found on all 1,024 rows of both files.
+- [claude] Checked after the run, from the saved rows and panel files (code-review findings): on all four panels, row `k`'s pair mate `k^1` has the same `pair_id` and the other slot (0 exceptions), so `role_swapped` and the job/home values are paired right on claude-473's and claude-476's panels too. The key hook took effect: claude-477's `rms` arm gives a different active reply from `raw` on 159 of 1,024 rows, and a new session's read memory starts with no stored key (`KvMemory` is `Default`).
 - [claude] The committed evidence holds no fact value. Every accepted value of the four panels (104 distinct) was searched for in the committed JSON, with 0 hits. The replies and per-row records stay on Wick in `~/work/claude/c480/run1/`.
 - [claude] Run time 17:13:47Z to 17:24:10Z, both files side by side.
 
@@ -83,7 +84,7 @@ Part 2: replies with the stored keys replaced, cells as pairs / complete / `role
 
 ## Still open
 
-- [claude] Not tested here: why the query of an "occupation", "trade" or "line of work" question points nearer the home key. One observation: every wording that flips with RMS keys contains "job" or "work do I do". [claude] reads this as a possible word-level match between the question and the told job turn, but nothing in this unit tests it.
+- [claude] Not tested here: why the query of an "occupation", "trade" or "line of work" question points nearer the home key. One observation: 77 of the 85 rows with job higher under RMS keys come from wordings containing "job" or "work do I do"; the other 8 come from "How do I earn my wages?" (3), "Name my employment." (2), "Tell me my occupation." (2) and "What do I do for a living?" (1). [claude] reads this as a possible word-level match between the question and the told job turn, but nothing in this unit tests it.
 - [claude] Not tested here: normalizing the query as well. Normalizing `q` changes every score of a row by the same factor, so it cannot change which key wins on a row; it would change only the sparsemax's sharpness, which the scale-matched arm shows has little effect here.
 - [claude] Not tested here: training with normalized keys. This unit only changed the keys of files trained without normalization.
 - [claude] The pause stays in force: no training and no blind panel until the owner lifts it. Choosing the next unit is the owner's.
