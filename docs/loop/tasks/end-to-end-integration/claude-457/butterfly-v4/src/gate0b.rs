@@ -640,6 +640,36 @@ pub(crate) fn shuffle(order: &mut [usize], seed: u64) {
     }
 }
 
+/// claude-475: salt for the English replay draw, so it never shares a stream with the v3 order.
+pub(crate) const REPLAY_SEED_SALT: u64 = 0x4E47_4C49_5348_0475;
+/// claude-475: how much of D87 `TRAIN` the replay reads (the whole file's SHA-256 is still checked).
+pub(crate) const REPLAY_PREFIX_TOKENS: usize = 128_000_000;
+
+/// claude-475: every complete dialogue in a BOS-delimited (BOS = 0) token stream, as `[start, end)`
+/// with `start` on a BOS and `end` on the next BOS. The tail after the last BOS is not complete and
+/// is left out, as are empty dialogues (a BOS followed at once by another).
+pub(crate) fn replay_dialogue_spans(toks: &[u16]) -> Vec<(usize, usize)> {
+    let bos: Vec<usize> = toks.iter().enumerate().filter(|(_, &t)| t == 0).map(|(i, _)| i).collect();
+    bos.windows(2).filter(|w| w[1] - w[0] >= 2).map(|w| (w[0], w[1])).collect()
+}
+
+/// claude-475: one English row: the dialogue from its BOS, cut to `stride` tokens, with every token
+/// after the BOS supervised (`fa`'s pretraining rule, `all_non_bos`).
+pub(crate) fn replay_row(toks: &[u16], span: (usize, usize), stride: usize) -> (Vec<u16>, Vec<u8>) {
+    let end = span.1.min(span.0 + stride);
+    let t = toks[span.0..end].to_vec();
+    let mut m = vec![1u8; t.len()];
+    m[0] = 0;
+    (t, m)
+}
+
+/// claude-475: the seeded order the replay takes its dialogues in, each at most once.
+pub(crate) fn replay_order(n_spans: usize, seed: u64) -> Vec<usize> {
+    let mut order: Vec<usize> = (0..n_spans).collect();
+    shuffle(&mut order, seed ^ REPLAY_SEED_SALT);
+    order
+}
+
 /// `gate0b-train`: fine-tune saved `f0` on the train split (Pool A), minibatches of `--batch`
 /// conversations in a seeded epoch order; `--arm kv` (the read, `o_gain` starting at
 /// `--o-gain-init`) or `nokv` (no read); both see the same batches, steps and schedule.
@@ -744,7 +774,43 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     };
     let stride = docs.iter().map(|d| d.0.len()).max().unwrap_or(2);
     let supervised: usize = docs.iter().map(|d| d.1.iter().filter(|&&x| x == 1).count()).sum();
-    if batch == 0 || batch > docs.len() {
+    // claude-475: `--replay-corpus` puts `--replay-rows` whole D87 dialogues after the v3 rows of
+    // every batch. Without the flag nothing below changes.
+    let replay: Option<(Vec<u16>, Vec<(usize, usize)>, Vec<usize>, usize, String)> =
+        match opt_flag(args, "--replay-corpus") {
+            None => {
+                if args.iter().any(|a| a == "--replay-rows" || a == "--replay-sha256") {
+                    return Err("--replay-rows and --replay-sha256 need --replay-corpus".to_owned());
+                }
+                None
+            }
+            Some(p) => {
+                let pin = flag_val(args, "--replay-sha256")?;
+                let rows: usize = flag_val(args, "--replay-rows")?
+                    .parse()
+                    .map_err(|_| "--replay-rows is not a count".to_owned())?;
+                if rows == 0 || rows >= batch {
+                    return Err(format!("--replay-rows {rows} must be above 0 and below --batch {batch}"));
+                }
+                let rt = crate::read_and_pin_prefix_uort(
+                    &PathBuf::from(&p),
+                    Some(pin.as_str()),
+                    REPLAY_PREFIX_TOKENS,
+                    "replay corpus",
+                )?;
+                let spans = replay_dialogue_spans(&rt);
+                let need = rows as u64 * steps;
+                if (spans.len() as u64) < need {
+                    return Err(format!("replay corpus: {} dialogues, {need} needed", spans.len()));
+                }
+                let ord = replay_order(spans.len(), seed);
+                println!("[gate0b-train] replay rows={rows} prefix_tokens={} dialogues={}", rt.len(), spans.len());
+                Some((rt, spans, ord, rows, pin))
+            }
+        };
+    let replay_rows = replay.as_ref().map_or(0, |r| r.3);
+    let dialog_rows = batch - replay_rows;
+    if dialog_rows == 0 || dialog_rows > docs.len() {
         return Err(format!("--batch {batch} with {} documents", docs.len()));
     }
     println!(
@@ -796,10 +862,11 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     let t0 = Instant::now();
     let mut curve = Vec::new();
     let mut snapshots = Vec::new();
+    let (mut replay_cursor, mut replay_tokens) = (0usize, 0u64);
     for step in 1..=steps {
         toks.iter_mut().for_each(|x| *x = 0);
         mask.iter_mut().for_each(|x| *x = 0);
-        for b in 0..batch {
+        for b in 0..dialog_rows {
             if cursor == docs.len() {
                 order = (0..docs.len()).collect();
                 shuffle(&mut order, seed ^ epoch.wrapping_mul(0xD6E8_FEB8_6659_FD93));
@@ -812,6 +879,18 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
             toks[b * stride..b * stride + t.len()].copy_from_slice(t);
             mask[b * stride..b * stride + m.len()].copy_from_slice(m);
             lens[b] = t.len() as u32;
+        }
+        if let Some((rt, spans, ord, _, _)) = &replay {
+            for b in dialog_rows..batch {
+                let k = ord[replay_cursor];
+                replay_cursor += 1;
+                replay_tokens += (spans[k].1.min(spans[k].0 + stride) - spans[k].0) as u64;
+                let (t, m) = replay_row(rt, spans[k], stride);
+                batch_digest.extend_from_slice(&(0x8000_0000u32 | k as u32).to_le_bytes());
+                toks[b * stride..b * stride + t.len()].copy_from_slice(&t);
+                mask[b * stride..b * stride + m.len()].copy_from_slice(&m);
+                lens[b] = t.len() as u32;
+            }
         }
         gpu.zero_grads()?;
         gpu.reset_stream_states()?;
@@ -864,7 +943,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         let max = c.w.iter().map(|&w| i32::from(w).abs()).max().unwrap_or(0);
         json!({"w_nonzero": nz, "w_max_abs": max, "b_q14": c.b_q14, "dim": c.w.len(), "advance": c.advance, "heads": c.heads(), "extra_b_q14": c.extra.iter().map(|x| x.b_q14[0]).collect::<Vec<i16>>()})
     });
-    let report = json!({
+    let mut report = json!({
         "unit": unit, "what": "gate0b-train", "arm": arm, "data_sha256": data_sha,
         "base_sha256": base_pin, "checkpoint_sha256": sha, "artifact_bytes": bytes.len(),
         "params": model.param_count(), "steps": steps, "batch": batch, "epochs_started": epoch,
@@ -875,6 +954,13 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad, "kv_heads": kv_heads,
         "freeze_below": freeze_below, "frozen_slices": frozen_slices, "frozen_params": frozen_params,
     });
+    if let Some((rt, spans, _, rows, pin)) = &replay {
+        report["replay"] = json!({
+            "corpus_sha256": pin, "prefix_tokens": rt.len(), "dialogues": spans.len(),
+            "rows_per_step": rows, "dialog_rows_per_step": dialog_rows,
+            "dialogues_used": replay_cursor, "tokens_used": replay_tokens,
+        });
+    }
     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
         .map_err(|e| format!("write {}: {e}", out_report.display()))?;
     println!("[gate0b-train] saved {} sha256={sha} seconds={}", out_ckpt.display(), t0.elapsed().as_secs());
@@ -884,6 +970,36 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn replay_spans_are_complete_nonempty_dialogues() {
+        // BOS at 0, 3, 5, 6; the tail after 6 has no closing BOS.
+        let toks = [0u16, 5, 6, 0, 7, 0, 0, 8, 9];
+        assert_eq!(replay_dialogue_spans(&toks), vec![(0, 3), (3, 5)]);
+        assert!(replay_dialogue_spans(&[4u16, 5, 6]).is_empty());
+    }
+
+    #[test]
+    fn replay_row_cuts_at_stride_and_supervises_after_the_bos() {
+        let toks = [0u16, 11, 12, 13, 14, 0];
+        assert_eq!(replay_row(&toks, (0, 5), 8), (vec![0, 11, 12, 13, 14], vec![0, 1, 1, 1, 1]));
+        assert_eq!(replay_row(&toks, (0, 5), 3), (vec![0, 11, 12], vec![0, 1, 1]));
+    }
+
+    #[test]
+    fn replay_order_is_seeded_and_never_repeats() {
+        let a = replay_order(500, 20_261_130);
+        assert_eq!(a, replay_order(500, 20_261_130));
+        let mut s = a.clone();
+        s.sort_unstable();
+        assert_eq!(s, (0..500).collect::<Vec<_>>());
+        // `shuffle` takes `seed | 1`, so seeds differing only in bit 0 give one order.
+        assert_ne!(a, replay_order(500, 20_261_132));
+        // Salted: not the v3 epoch order's stream.
+        let mut v3: Vec<usize> = (0..500).collect();
+        shuffle(&mut v3, 20_261_130);
+        assert_ne!(a, v3);
+    }
 
     #[test]
     fn value_copied_needs_own_value_and_not_the_mate() {

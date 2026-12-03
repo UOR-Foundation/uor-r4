@@ -1,0 +1,1224 @@
+{
+  "dev": {
+    "controls": {
+      "episode_protect": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 1
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 4,
+        "formatted": 4,
+        "full_first": 4,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 29,
+        "query_origin": 2,
+        "questions": 32,
+        "reciprocal_full": 1,
+        "source_pair": 15,
+        "sparse_positive": 4,
+        "strict": 0,
+        "target_origin": 7,
+        "writer_first": 8,
+        "writer_second": 6
+      },
+      "exchanged": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 0,
+        "formatted": 0,
+        "full_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 28,
+        "query_origin": 2,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 15,
+        "sparse_positive": 0,
+        "strict": 0,
+        "target_origin": 2,
+        "writer_first": 0,
+        "writer_second": 4
+      },
+      "instant": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 4,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 1,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 4,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 9,
+        "formatted": 9,
+        "full_first": 9,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 31,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 14,
+        "sparse_positive": 10,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "joint_episode": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 2,
+        "formatted": 2,
+        "full_first": 2,
+        "joint_capture_vetoes": 8,
+        "joint_query_captures": 4,
+        "joint_source_captures": 6,
+        "joint_source_commits": 6,
+        "natural_eos": 28,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 15,
+        "sparse_positive": 2,
+        "strict": 0,
+        "target_origin": 2,
+        "writer_first": 4,
+        "writer_second": 0
+      },
+      "learned": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 4,
+        "formatted": 4,
+        "full_first": 4,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 29,
+        "query_origin": 2,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 15,
+        "sparse_positive": 4,
+        "strict": 0,
+        "target_origin": 2,
+        "writer_first": 0,
+        "writer_second": 4
+      },
+      "oracle_all": {
+        "by_wording": {
+          "0": {
+            "formatted": 8,
+            "questions": 8,
+            "reciprocal_full": 4
+          },
+          "1": {
+            "formatted": 6,
+            "questions": 8,
+            "reciprocal_full": 2
+          },
+          "2": {
+            "formatted": 5,
+            "questions": 8,
+            "reciprocal_full": 2
+          },
+          "3": {
+            "formatted": 8,
+            "questions": 8,
+            "reciprocal_full": 4
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 27,
+        "formatted": 27,
+        "full_first": 28,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 32,
+        "query_origin": 32,
+        "questions": 32,
+        "reciprocal_full": 12,
+        "source_pair": 28,
+        "sparse_positive": 29,
+        "strict": 0,
+        "target_origin": 32,
+        "writer_first": 32,
+        "writer_second": 32
+      },
+      "oracle_capture": {
+        "by_wording": {
+          "0": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 6,
+            "questions": 8,
+            "reciprocal_full": 2
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 8,
+            "questions": 8,
+            "reciprocal_full": 4
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 16,
+        "formatted": 16,
+        "full_first": 16,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 31,
+        "query_origin": 32,
+        "questions": 32,
+        "reciprocal_full": 6,
+        "source_pair": 24,
+        "sparse_positive": 19,
+        "strict": 0,
+        "target_origin": 22,
+        "writer_first": 20,
+        "writer_second": 24
+      },
+      "stock": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 0,
+        "formatted": 0,
+        "full_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 28,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 15,
+        "sparse_positive": 0,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "unprotected": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 3,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 5,
+        "formatted": 5,
+        "full_first": 5,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 29,
+        "query_origin": 4,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 5,
+        "strict": 0,
+        "target_origin": 10,
+        "writer_first": 8,
+        "writer_second": 12
+      },
+      "wrong": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 4,
+        "formatted": 4,
+        "full_first": 4,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 29,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 15,
+        "sparse_positive": 4,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      }
+    },
+    "native_sha256": "95013996c5e5c630f1267b8793fe9c5b868f06b9cd2de3b2d7d354751637634a",
+    "original_arm_exact_parity": true,
+    "presealed_token_parity": false,
+    "split": "multi_dev"
+  },
+  "frozen_trained_model_sha": "eda9d3614d053c0afadf421ccc12e23be77158e346b31da5df830bdce15890ed",
+  "historical_transfer": {
+    "controls": {
+      "episode_protect": {
+        "by_wording": {
+          "0": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 8,
+        "formatted": 4,
+        "full_first": 8,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 28,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 8,
+        "strict": 0,
+        "target_origin": 10,
+        "writer_first": 12,
+        "writer_second": 8
+      },
+      "exchanged": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 0,
+        "formatted": 0,
+        "full_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 26,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 0,
+        "strict": 0,
+        "target_origin": 2,
+        "writer_first": 0,
+        "writer_second": 4
+      },
+      "instant": {
+        "by_wording": {
+          "0": {
+            "formatted": 1,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 1,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 12,
+        "formatted": 6,
+        "full_first": 12,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 30,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 17,
+        "sparse_positive": 12,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "joint_episode": {
+        "by_wording": {
+          "0": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 8,
+        "formatted": 4,
+        "full_first": 8,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 16,
+        "joint_source_commits": 16,
+        "natural_eos": 28,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 8,
+        "strict": 0,
+        "target_origin": 8,
+        "writer_first": 8,
+        "writer_second": 8
+      },
+      "learned": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 1,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 2,
+        "formatted": 1,
+        "full_first": 2,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 26,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 2,
+        "strict": 0,
+        "target_origin": 2,
+        "writer_first": 0,
+        "writer_second": 4
+      },
+      "oracle_all": {
+        "by_wording": {
+          "0": {
+            "formatted": 4,
+            "questions": 8,
+            "reciprocal_full": 4
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 3,
+            "questions": 8,
+            "reciprocal_full": 2
+          },
+          "3": {
+            "formatted": 4,
+            "questions": 8,
+            "reciprocal_full": 4
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 26,
+        "formatted": 13,
+        "full_first": 26,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 29,
+        "query_origin": 32,
+        "questions": 32,
+        "reciprocal_full": 10,
+        "source_pair": 26,
+        "sparse_positive": 26,
+        "strict": 0,
+        "target_origin": 32,
+        "writer_first": 32,
+        "writer_second": 32
+      },
+      "oracle_capture": {
+        "by_wording": {
+          "0": {
+            "formatted": 3,
+            "questions": 8,
+            "reciprocal_full": 2
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 1,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 4,
+            "questions": 8,
+            "reciprocal_full": 4
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 20,
+        "formatted": 10,
+        "full_first": 22,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 29,
+        "query_origin": 32,
+        "questions": 32,
+        "reciprocal_full": 6,
+        "source_pair": 22,
+        "sparse_positive": 22,
+        "strict": 0,
+        "target_origin": 24,
+        "writer_first": 28,
+        "writer_second": 20
+      },
+      "stock": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 0,
+        "formatted": 0,
+        "full_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 26,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 0,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "unprotected": {
+        "by_wording": {
+          "0": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 2,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 8,
+        "formatted": 4,
+        "full_first": 8,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 28,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 8,
+        "strict": 0,
+        "target_origin": 10,
+        "writer_first": 12,
+        "writer_second": 8
+      },
+      "wrong": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 1,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "2": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          },
+          "3": {
+            "formatted": 0,
+            "questions": 8,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 16,
+        "first_token": 2,
+        "formatted": 1,
+        "full_first": 2,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 26,
+        "query_origin": 0,
+        "questions": 32,
+        "reciprocal_full": 0,
+        "source_pair": 16,
+        "sparse_positive": 2,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      }
+    },
+    "native_sha256": "b36b4af07d4b2282848aca025ec4f936ad558b09d17d2139907117bd2076fe03",
+    "original_arm_exact_parity": true,
+    "presealed_token_parity": false,
+    "split": "multi_posthoc"
+  },
+  "multi_training_rows": 576,
+  "no_dev_or_transfer_retuning": true,
+  "old_S21_TEST_unopened": true,
+  "prior_S32B_controls_compared_exactly": true,
+  "prospective": {
+    "controls": {
+      "episode_protect": {
+        "by_wording": {
+          "0": {
+            "formatted": 1,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 6,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 7,
+        "formatted": 7,
+        "full_first": 7,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 35,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 30,
+        "sparse_positive": 7,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "exchanged": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 1,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 1,
+        "formatted": 1,
+        "full_first": 1,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 33,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 30,
+        "sparse_positive": 1,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "instant": {
+        "by_wording": {
+          "0": {
+            "formatted": 5,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 5,
+            "questions": 32,
+            "reciprocal_full": 1
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 13,
+        "formatted": 10,
+        "full_first": 13,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 48,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 1,
+        "source_pair": 34,
+        "sparse_positive": 13,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "joint_episode": {
+        "by_wording": {
+          "0": {
+            "formatted": 5,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 7,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 13,
+        "formatted": 12,
+        "full_first": 13,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 31,
+        "joint_source_commits": 30,
+        "natural_eos": 45,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 31,
+        "sparse_positive": 13,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "learned": {
+        "by_wording": {
+          "0": {
+            "formatted": 1,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 4,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 5,
+        "formatted": 5,
+        "full_first": 5,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 35,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 30,
+        "sparse_positive": 6,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "oracle_all": {
+        "by_wording": {
+          "0": {
+            "formatted": 27,
+            "questions": 32,
+            "reciprocal_full": 14
+          },
+          "1": {
+            "formatted": 25,
+            "questions": 32,
+            "reciprocal_full": 12
+          }
+        },
+        "complete_actor_pairs": 1,
+        "contexts": 32,
+        "first_token": 56,
+        "formatted": 52,
+        "full_first": 58,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 64,
+        "query_origin": 64,
+        "questions": 64,
+        "reciprocal_full": 26,
+        "source_pair": 58,
+        "sparse_positive": 58,
+        "strict": 0,
+        "target_origin": 64,
+        "writer_first": 64,
+        "writer_second": 64
+      },
+      "oracle_capture": {
+        "by_wording": {
+          "0": {
+            "formatted": 8,
+            "questions": 32,
+            "reciprocal_full": 1
+          },
+          "1": {
+            "formatted": 16,
+            "questions": 32,
+            "reciprocal_full": 4
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 27,
+        "formatted": 24,
+        "full_first": 27,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 49,
+        "query_origin": 64,
+        "questions": 64,
+        "reciprocal_full": 5,
+        "source_pair": 39,
+        "sparse_positive": 29,
+        "strict": 0,
+        "target_origin": 35,
+        "writer_first": 32,
+        "writer_second": 38
+      },
+      "stock": {
+        "by_wording": {
+          "0": {
+            "formatted": 0,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 0,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 0,
+        "formatted": 0,
+        "full_first": 0,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 33,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 31,
+        "sparse_positive": 0,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "unprotected": {
+        "by_wording": {
+          "0": {
+            "formatted": 1,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 6,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 7,
+        "formatted": 7,
+        "full_first": 7,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 35,
+        "query_origin": 0,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 30,
+        "sparse_positive": 7,
+        "strict": 0,
+        "target_origin": 0,
+        "writer_first": 0,
+        "writer_second": 0
+      },
+      "wrong": {
+        "by_wording": {
+          "0": {
+            "formatted": 1,
+            "questions": 32,
+            "reciprocal_full": 0
+          },
+          "1": {
+            "formatted": 5,
+            "questions": 32,
+            "reciprocal_full": 0
+          }
+        },
+        "complete_actor_pairs": 0,
+        "contexts": 32,
+        "first_token": 6,
+        "formatted": 6,
+        "full_first": 6,
+        "joint_capture_vetoes": 0,
+        "joint_query_captures": 0,
+        "joint_source_captures": 0,
+        "joint_source_commits": 0,
+        "natural_eos": 35,
+        "query_origin": 3,
+        "questions": 64,
+        "reciprocal_full": 0,
+        "source_pair": 30,
+        "sparse_positive": 7,
+        "strict": 0,
+        "target_origin": 1,
+        "writer_first": 0,
+        "writer_second": 2
+      }
+    },
+    "native_sha256": "789976a60d7c2f9b193dfd2f23258bd7fb8cede39fefc61a12a0036d4c3c1ecc",
+    "original_arm_exact_parity": false,
+    "presealed_token_parity": true,
+    "split": "prospective"
+  },
+  "roster_sha": "ceafd8ff6772b3db3c175539fd50d7fe05511b7156f3b5066c9fe0f3bebdc14e",
+  "schema": "ncq001s34/full-native-verification/1",
+  "tokenized_input_sha": "5fd29020a0e0bb7b60b3d44424f7a30bd66fc4f33fdbc8dfe1d402e76a24e6b4"
+}
