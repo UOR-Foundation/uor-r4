@@ -1,0 +1,27 @@
+{
+  "s2000": {
+    "P": 16,
+    "Q": 20,
+    "pairs": 75,
+    "complete": 201,
+    "role_swapped": 35,
+    "no_memory": 0
+  },
+  "ablated": {
+    "P": 0,
+    "Q": 0,
+    "pairs": 0,
+    "complete": 0
+  },
+  "nokv": {
+    "P": 0,
+    "Q": 0,
+    "pairs": 0,
+    "complete": 0
+  },
+  "CONTROLS_ZERO": true,
+  "s2000_digests_equal_474": true,
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "M1": "pending (laptop)"
+}
