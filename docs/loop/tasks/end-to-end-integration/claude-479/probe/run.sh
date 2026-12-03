@@ -53,6 +53,8 @@ if [[ ! -d $C/src ]]; then
 fi
 cp "$HERE/probe479.rs" "$C/src/docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/probe479.rs"
 export PATH=$HOME/.cargo/bin:$PATH
+mkdir -p "$C/tmp"; export TMPDIR=$C/tmp   # Wick's /tmp is over its quota (blake3's build script failed there)
+[[ $(grep -c probe479 "$C/src/docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/main.rs") == 2 ]] || { echo "THE KIT main.rs IS NOT PATCHED ONCE" >&2; exit 10; }
 ( cd "$C/src" && CARGO_TARGET_DIR=$C/target cargo build -j 2 --release \
     --manifest-path docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/Cargo.toml ) > "$C/build.log" 2>&1
 B=$C/target/release/butterfly-v4

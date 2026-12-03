@@ -1,0 +1,1063 @@
+{
+  "by_wording": [
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 4,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Can you recall where I reside?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 0
+        }
+      },
+      "slot": "home",
+      "wording": "Give my current address."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "How do I earn my wages?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Name my current job, please."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Name my employment."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Name my present occupation."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 1,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Name where I reside."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Recall my line of work."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 7
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 0
+        }
+      },
+      "slot": "job",
+      "wording": "Recall what I work as."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 2,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Recall where I stay."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Remind me of my job now."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 18,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Remind me where I live now."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Remind me where home is."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Say where my home is, please."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 0
+        }
+      },
+      "slot": "home",
+      "wording": "So where am I living currently?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "State my line of work."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Tell me my current trade."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "Tell me my occupation."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "Tell me my present occupation."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Tell me where I currently reside."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 2
+        }
+      },
+      "slot": "home",
+      "wording": "What address do I have?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 4,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "What do I do for a living?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "What do I do for work lately?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "What do I do for work now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 18,
+          "perceptron": 2
+        }
+      },
+      "slot": "home",
+      "wording": "What is my address now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "What is my occupation now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 6
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 6
+        }
+      },
+      "slot": "job",
+      "wording": "What is my trade?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 15,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "What job do I hold today?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 4,
+          "perceptron": 16
+        }
+      },
+      "slot": "job",
+      "wording": "What line of work am I in?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 22,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "What work do I do now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 7,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "What work do I do right now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living at present?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living lately?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living nowadays?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living right now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I staying at the moment?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 14,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where do I dwell?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where do I reside now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where do I sleep at night?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 0
+        }
+      },
+      "slot": "job",
+      "wording": "Where do I work nowadays?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 4
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where is my home lately?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Where is my home now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Whereabouts do I live at present?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 13,
+          "perceptron": 0
+        }
+      },
+      "slot": "job",
+      "wording": "Which job do I have at the moment?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 22
+        }
+      },
+      "slot": "job",
+      "wording": "Which job do I hold currently?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 16
+        },
+        "h_mean": {
+          "centroid": 5,
+          "perceptron": 0
+        }
+      },
+      "slot": "home",
+      "wording": "Which place do I call home?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Which place is home for me now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Which trade am I in now?"
+    }
+  ],
+  "ckpt_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+  "job_wordings": 24,
+  "last_prompt_tokens": "istant:",
+  "noop_read": true,
+  "noop_read_greedy_diffs": 0,
+  "panels": [
+    {
+      "name": "claude-469-sealed",
+      "pin_inputs": "ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9",
+      "pin_labels": "22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8",
+      "rows": 256
+    },
+    {
+      "name": "claude-473-sealed",
+      "pin_inputs": "93460951b3e4f031ec0f9dc773d22e9379b251587f57922a4381b44196475887",
+      "pin_labels": "9a946bde9b9b4ad77fe6c572d922219a66a69dace5587e283c50f59df0e10caa",
+      "rows": 256
+    },
+    {
+      "name": "claude-476-sealed",
+      "pin_inputs": "a2d8aa9051706f38c6fb91e77d8e406f33b1b0a9d59796ea631a0b8ad8b2fbb6",
+      "pin_labels": "0c8044b9e529f5adb6ccdc2783d0371df7d1da245221d167b239b9ab4e969528",
+      "rows": 256
+    },
+    {
+      "name": "claude-478-sealed",
+      "pin_inputs": "59fed0575a92b934bc74dc80edef007341441e5c521ef7604c5d460301989c3b",
+      "pin_labels": "f3ab9e59ab0724e496d6548171de5b0f0ea6dc8fb9e4042899231269a732ffa0",
+      "rows": 256
+    }
+  ],
+  "probes": {
+    "h_last": {
+      "centroid": {
+        "permille": 624,
+        "rows": 1024,
+        "rows_correct": 639,
+        "wordings": 48,
+        "wordings_majority_correct": 30
+      },
+      "dim": 1024,
+      "perceptron": {
+        "permille": 559,
+        "rows": 1024,
+        "rows_correct": 573,
+        "wordings": 48,
+        "wordings_majority_correct": 26
+      },
+      "perceptron_shift": 5,
+      "permuted_labels": {
+        "centroid": {
+          "max_permille": 639,
+          "mean_permille": 446,
+          "seeds": 32
+        },
+        "perceptron": {
+          "max_permille": 482,
+          "mean_permille": 419,
+          "seeds": 8
+        }
+      }
+    },
+    "h_mean": {
+      "centroid": {
+        "permille": 691,
+        "rows": 1024,
+        "rows_correct": 708,
+        "wordings": 48,
+        "wordings_majority_correct": 33
+      },
+      "dim": 1024,
+      "perceptron": {
+        "permille": 816,
+        "rows": 1024,
+        "rows_correct": 836,
+        "wordings": 48,
+        "wordings_majority_correct": 39
+      },
+      "perceptron_shift": 5,
+      "permuted_labels": {
+        "centroid": {
+          "max_permille": 625,
+          "mean_permille": 477,
+          "seeds": 32
+        },
+        "perceptron": {
+          "max_permille": 634,
+          "mean_permille": 434,
+          "seeds": 8
+        }
+      }
+    }
+  },
+  "prompt_steps": 66940,
+  "rows": 1024,
+  "trained_read": false,
+  "unit": "claude-479",
+  "vectors_sha256": "85a190f5bb623b1e76e529d10ce737783c1c90979ecc6e9cebe8c451ea4db2ea",
+  "wordings": 48
+}
