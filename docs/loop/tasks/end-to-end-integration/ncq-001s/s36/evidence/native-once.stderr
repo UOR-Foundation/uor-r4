@@ -1,0 +1,18 @@
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+S36: baseline replay done; original + surrogate native BPTT arms.
+S36: gradient arm original_correct complete. WQ/WK nonzero=0
+S36: gradient arm original_exchanged complete. WQ/WK nonzero=0
+S36: gradient arm surrogate_correct complete. WQ/WK nonzero=20352
+S36: gradient arm surrogate_exchanged complete. WQ/WK nonzero=20352
+S36: gradient arm surrogate_disabled complete. WQ/WK nonzero=0
+S36: label discrimination reached. One pre-registered native AdamW step per arm.
+S36: optimizer arm surrogate_correct and 16 native replays done.
+S36: optimizer arm surrogate_exchanged and 16 native replays done.
+S36: optimizer arm zero_gradient_adamw and 16 native replays done.

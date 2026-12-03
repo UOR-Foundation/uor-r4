@@ -1736,7 +1736,33 @@ impl ButterflyV4Model {
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
-            reset_on_bos, sft_eos_shift, grad, None)
+            reset_on_bos, sft_eos_shift, grad, None, false, None)
+    }
+
+    /// S36 research-only prediction-driven source competition. Native sparse
+    /// serving forward and the default original BPTT remain unchanged.
+    pub fn accumulate_sequence_grad_prediction_competition(
+        &self, tokens: &[u16], mask: &[u8], grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64)> {
+        self.accumulate_sequence_grad_prediction_competition_with_evidence(tokens, mask, grad)
+            .map(|(loss, count, _)| (loss, count))
+    }
+
+    /// Same fixed native prediction objective, plus nonparametric per-candidate
+    /// evidence. This metadata is not part of the model or optimizer.
+    pub fn accumulate_sequence_grad_prediction_competition_with_evidence(
+        &self, tokens: &[u16], mask: &[u8], grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64, crate::prediction_competition::PredictionCompetitionEvidence)> {
+        let mut sess = self.new_session();
+        let rows = if self.has_lookback() {
+            lookback_rows_for_stream(tokens, self.cfg.vocab)
+        } else {
+            Vec::new()
+        };
+        let mut evidence = crate::prediction_competition::PredictionCompetitionEvidence::default();
+        let (loss, count) = self.accumulate_sequence_grad_inner(tokens, mask, &rows,
+            &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true, Some(&mut evidence))?;
+        Ok((loss, count, evidence))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -1744,6 +1770,8 @@ impl ButterflyV4Model {
         &self, tokens: &[u16], mask: &[u8], lookback_rows: &[u16],
         carry: &mut [Vec<i32>], shift_hist: &mut [Vec<i32>], reset_on_bos: bool,
         sft_eos_shift: u32, grad: &mut ButterflyV4Grad, source: Option<&SourceObservation<'_>>,
+        prediction_competition: bool,
+        mut prediction_evidence: Option<&mut crate::prediction_competition::PredictionCompetitionEvidence>,
     ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
@@ -1791,6 +1819,8 @@ impl ButterflyV4Model {
         // The read's memory spans this call only: it starts empty and a BOS hides it.
         let mut kv_mem = KvMemory::default();
         let mut copy_grads: Vec<Option<KvCopyGrad>> = vec![None; seq_len];
+        let mut prediction_copy_grads: Vec<Option<crate::prediction_competition::PredictionCopyCredit>> =
+            vec![None; seq_len];
         if let (Some(kv), Some(gkv)) = (&self.kv, grad.g_kv.as_ref()) {
             let w_len = kv.copy.as_ref().map_or(0, |g| g.w.len());
             if gkv.copy_w.len() != w_len {
@@ -1876,6 +1906,13 @@ impl ButterflyV4Model {
                 // scores; the picks' `dp` and the gate's `dg` wait for the read's backward.
                 if let (Some(v), Some(fc)) = (&votes, &fine_copy) {
                     // Every read head votes (claude-474); one head is `mix_backward` exactly.
+                    if prediction_competition {
+                        prediction_copy_grads[t] = Some(
+                            crate::prediction_competition::PredictionCopyCredit {
+                                coarse: dc, fine: df, target_cell: tgt_c,
+                            },
+                        );
+                    }
                     let slots = v.all_slots();
                     let gs = v.gates();
                     let mut cg = KvCopyGrad::for_slots(&slots);
@@ -1978,7 +2015,21 @@ impl ButterflyV4Model {
                         kv, &kv_mem, kvc, &mut dx, None, &mut kv_st, gkv, source_credit.as_ref(),
                     )?;
                 } else {
-                    kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                    if prediction_competition && mask[t + 1] != 0 {
+                        let ev = crate::prediction_competition::kv_backward_step_prediction_competition(
+                            kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st,
+                            gkv, &self.vocab_perm, prediction_copy_grads[t].as_ref(),
+                        )?;
+                        if let Some(total) = prediction_evidence.as_mut() {
+                            total.visible += ev.visible;
+                            total.off_support += ev.off_support;
+                            total.read_nonzero += ev.read_nonzero;
+                            total.copy_nonzero += ev.copy_nonzero;
+                            total.centered_nonzero += ev.centered_nonzero;
+                        }
+                    } else {
+                        kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                    }
                 }
             }
 

@@ -106,6 +106,8 @@ impl ButterflyV4Model {
                 candidate_steps,
                 gold_step,
             }),
+            false,
+            None,
         )
     }
 }
