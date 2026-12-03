@@ -46,6 +46,13 @@ A pair counts only when both questions get their own complete answer, and the tw
     - any check that cannot run: a missing reference file, a reference off its pin, or a jq or grep error.
     - The generator then adds exact, n-gram and edit-distance disjointness, balance, the token budget and the seals, and refuses any `m2-fresh256` question.
   - **Pins:** on acceptance, `check.sh` makes `sealed/inputs.json`, `sealed/labels.json` and `literals.json` read-only and prints their sha256. The drawer reports only those and its run counts. The shas go into `run-blind.sh` and this sheet in a reviewed commit. Until then `run-blind.sh` refuses to start (`PENDING_DRAW`).
+    - **Pinned, from the drawer's report and checked by sha on Wick (2026-12-03):**
+      - `inputs.json` `59fed0575a92b934bc74dc80edef007341441e5c521ef7604c5d460301989c3b`;
+      - `labels.json` `f3ab9e59ab0724e496d6548171de5b0f0ea6dc8fb9e4042899231269a732ffa0`;
+      - `literals.json` `55b5c047969ac1f73db9ac1a47764c1a145005bb6b95f3639321e683f1325bc8`;
+      - reference files from this unit's source at `18a4cf03`, `check.sh` `3bbb4d8e…2616` (the drawer checked it before its first run), generator `9fd248fc…`. All three files are read-only on Wick.
+    - 256 rows, accepted on the drawer's 17th run of `check.sh`. Most refusals came before the generator ran: value words or wordings already in older material, one wording naming a value word, and two word-count slips. The last refusals were the generator's token budget. `attempts.txt` holds 5 lines, one per generator refusal. The top session read these by count only, to stay blind.
+    - The drawer also once ran an empty `python3 -` in the draw folder by mistake; it read and wrote nothing.
 - **Files, frozen, from claude-477's run1 on Wick:**
   - `s5000` = `kv-ptr-adv.uorbfy04` (`ef63baca…`);
   - `ablated` = `kv-ptr-adv-ablated.uorbfy04` (`7aa53aa2…`), claude-477's `gate0b-ablate --target copy` of it, gate 0, 0 on P, Q and `m2-fresh256`;
