@@ -1,0 +1,14 @@
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+S53: original native gate/coarse credit arm zero complete
+S53: original native gate/coarse credit arm source_wqwk complete
+S53: original native gate/coarse credit arm gate_only complete
+S53: original native gate/coarse credit arm gate_plus_wqwk complete
+S53: original native gate/coarse credit arm coarse_only complete
+S53: original native gate/coarse credit arm coarse_plus_wqwk complete
