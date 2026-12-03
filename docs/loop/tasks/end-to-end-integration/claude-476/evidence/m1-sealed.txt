@@ -1,0 +1,10 @@
+[claude] claude-476 M1 on the sealed panel (laptop, 2026-12-03 UTC, after the verdict), claude-474's s2000.
+s2000                41fedee039c671c713ebb0c7565beb15728d7692d2751c199840a29a724cfa94
+panel inputs.json    a2d8aa9051706f38c6fb91e77d8e406f33b1b0a9d59796ea631a0b8ad8b2fbb6 (--pin-inputs)
+panel labels.json    0c8044b9e529f5adb6ccdc2783d0371df7d1da245221d167b239b9ab4e969528 (--pin-labels)
+panel name           claude-476-sealed
+laptop butterfly-v4  c035a78feb024903e6e0bf2ff8bd5603bd5ac6ace2e2222407b9f01c2e3a424a (no cuda)
+laptop uor-chat      560d14536b7b5985bbe59275bd9b77831a30623f5dbfe095fc0480f19054b2fd
+laptop replay_digest 08f5b36fab232d55387b6186d3a8a6989c26258fdc105d64f5e3931a3a5dd904 = Wick's (summary.json s2000)
+laptop decode        1522.932 tok/s (CPU); Wick GPU replay with CPU cross-check 755.224 tok/s
+client replies [k, reply, stop], 256 rows, errors 0: sha 3655d026e077becb9a92ef3eec1abd982b85a5e57113ab96d91844db20373db8, cmp equal to Wick's

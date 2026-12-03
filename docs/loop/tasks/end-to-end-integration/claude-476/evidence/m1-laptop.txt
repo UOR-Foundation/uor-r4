@@ -1,0 +1,10 @@
+[claude] claude-476 M1 on m2-fresh256 (laptop, 2026-12-03 UTC), claude-474's s2000.
+s2000                41fedee039c671c713ebb0c7565beb15728d7692d2751c199840a29a724cfa94
+tokenizer            a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377
+panel inputs.json    1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a
+panel labels.json    3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be
+laptop butterfly-v4  c035a78feb024903e6e0bf2ff8bd5603bd5ac6ace2e2222407b9f01c2e3a424a (no cuda; claude-474 source db7a7ed0 + integer 6f670c82)
+laptop uor-chat      560d14536b7b5985bbe59275bd9b77831a30623f5dbfe095fc0480f19054b2fd (--features chat-client,butterfly-v4-client)
+laptop replay_digest 5e151019a2adb19215fc303464933cf4913d6ce72062299e442ea0f5b9b49279 = Wick's (and claude-474's)
+laptop decode        1515.722 tok/s (CPU); Wick GPU replay with CPU cross-check 767.370 tok/s
+client replies [k, reply, stop], 256 rows, errors 0: sha 88b394f68b60d3a0afe4c7c10bda9abecdf65a5a12ff2c6fb14509a729bf8d9b, cmp equal to Wick's
