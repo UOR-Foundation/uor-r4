@@ -16,7 +16,7 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0o
 
 - [claude] **75 development pairs became 22 blind (29%).** claude-473's blind read of claude-471's `s5000` went from 60 to 15 (25%); claude-468's from 105 to 51 (49%). Two dev-selected files in a row have kept about a quarter of their development pairs.
 - [claude] **Job questions mostly get the home fact.** On the six job wordings, 128 rows: own fact 43, home fact 77, neither 8, acknowledgement 0. On the six home wordings, 128 rows: own fact 91, job fact 23, neither 14. Of 132 complete answers, 86 answer the other slot.
-- [claude] **The job slot follows a time word.** Read from the per-wording table after the verdict. The three job wordings carrying "now", "present" or "today" give their own fact on 14/24, 12/20 and 13/20. The three without a time word give 0/24, 0/20 and 4/20, with the home fact on 20, 17 and 16. On the home side the cue is not every time word: "Give my current address." gives the job fact on 10/20 and its own fact on 4/20, but "Where am I living nowadays?" gives its own fact on 18/24. Every other home wording gives its own fact on 15–19 rows.
+- [claude] **The job slot tracks a time word.** Read from the per-wording table after the verdict. The three job wordings carrying "now", "present" or "today" give their own fact on 14/24, 12/20 and 13/20. The three without a time word give 0/24, 0/20 and 4/20, with the home fact on 20, 17 and 16. On the home side the cue is not every time word: "Give my current address." gives the job fact on 10/20 and its own fact on 4/20, but "Where am I living nowadays?" gives its own fact on 18/24. Every other home wording gives its own fact on 15–19 rows.
 - [claude] **The SHEET's prediction was too high.** The SHEET predicted 25–80 pairs and 100–210 complete; the result is 22 and 132. `role_swapped` 86 is above the predicted ≤ 60.
 - [claude] **Process slip in the draw:** the drawer's limit was 20 runs of `check.sh`; it used 21. Its 20th run repeated its 19th on unchanged input, so 20 distinct drafts were checked. Recorded in the SHEET.
 
@@ -69,11 +69,11 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0o
 **Rivals, against the SHEET's falsifiers (§5):**
 
 - R1 (any phrasing works): **falsified.** 5 of 12 wordings lie within 15 points of their slot's mean own-fact rate (job 34%, home 71%); the rule needed 10.
-- R2 (one cue word decides the slot): **supported**, [claude]'s reading: on job wordings a time word ("now", "present", "today") decides whether the job fact comes out (with it 39/64, without it 4/64). On home wordings "current" pulls to job (10/20) but "nowadays" does not (3/24), so the cue is word-specific, not a general sense of time.
+- R2 (one cue word decides the slot): **consistent with the table**, [claude]'s reading: on job wordings the job fact comes out with a time word ("now", "present", "today") on 39/64 rows and without one on 4/64. That is three wordings against three, which also differ in noun and form ("work", "occupation", "job" against "line of work", "work as", "trade"), so the table does not separate the time word from those. On home wordings "current" pulls to job (10/20) but "nowadays" does not (3/24), so the cue is word-specific, not a general sense of time.
 - R3 (slot nouns decide): weakly. "address" goes to job as in claude-469, but it also carries "current", so R2 and R3 cannot be told apart on that wording.
 - R4 (the 75 is mostly selection on the development panel): **supported**: 22 is under the pre-set 30.
 
-**M1:** on the sealed panel, the laptop CPU replay (`butterfly-v4` `c035a78f…424a`, non-CUDA, claude-474's source) gives Wick's digest `08f5b36f…dd904`. The laptop client (`uor-chat` `560d1453…b2fd`) gives Wick's replies, byte for byte, on all 256 rows (sha `3655d026…3db8`). Decode 1,522.9 tok/s on the laptop CPU, 755.2 tok/s for the Wick GPU replay with its CPU cross-check. The same holds on `m2-fresh256` ([m1-laptop.txt](evidence/m1-laptop.txt)): digest `5e151019…9279`, replies `88b394f6…8d9b`, 1,515.7 tok/s.
+**M1:** on the sealed panel, the laptop CPU replay (`butterfly-v4` `c035a78f…424a`, non-CUDA, claude-474's source) gives Wick's digest `08f5b36f…dd904`. The laptop client (`uor-chat` `560d1453…b2fd`) gives Wick's replies, byte for byte, on all 256 rows (sha `3655d026…3db8`). Decode 1,522.9 tok/s on the laptop CPU, 755.2 tok/s for the Wick GPU replay with its CPU cross-check. The same holds on `m2-fresh256` ([m1-laptop.txt](evidence/m1-laptop.txt)): digest `5e151019…9279`, replies `88b394f6…8d9b`, 1,515.7 tok/s. These two checks close the fields that `verdict.json` (`instrument_complete: false`, `m1_digest: "pending"`) and `controls.json` (`M1: "pending (laptop)"`) leave open, because Wick cannot see the laptop; with them the instrument is complete.
 
 ## Checks run at the head
 
@@ -81,7 +81,8 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0o
 - [claude] The replay named `claude-476-sealed` under the panel's own pins; 256 rows in `k` order; 128 pairs of one context and two questions; the exported conversations are the panel's own turns.
 - [claude] GPU replay: 0 token, read and gate diffs, four heads compared, gates checked (`nokv`: one head, no gate). The client equals the replay on every scored row for all three files. The ablated gate is 0.
 - [claude] Blindness: `panel-jq.err` is empty; the run printed only fixed lines, counts and `verdict.json`. The top session first read the panel's words in `wording.json` after the verdict.
-- [claude] Draw: a fresh-context claude agent given only [draw/DRAW-BRIEF.md](draw/DRAW-BRIEF.md); `check.sh` (`bc398567…4a05`) checked by the drawer before its first run; 15 drafts refused before the generator, 5 by the generator on the token budget, the 21st run accepted. **Same-lab draw**, open to a cross-lab audit (§5.5).
+- [claude] Draw: a fresh-context claude agent given only [draw/DRAW-BRIEF.md](draw/DRAW-BRIEF.md); `check.sh` (`bc398567…4a05`) checked by the drawer before its first run; 15 runs refused before the generator (the repeated 20th run among them), 5 by the generator on the token budget, the 21st run accepted.
+- [claude] Order of steps: the controls finished at 2026-12-03T01:15:49Z (`GATE0O_CONTROLS_DONE`), the ablated pin was committed in `9af3a9aa` and the draw started from that commit; the panel pins were committed in `2d952a9f`, and the blind run finished at 01:28:38Z (`GATE0O_BLIND_DONE`). **Same-lab draw**, open to a cross-lab audit (§5.5).
 
 ## Skills used
 
@@ -89,7 +90,7 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0o
 
 ## Still open
 
-- [claude] **M2 is not done.** The owner's next step, given before this result: "if it misses, we'll use the failure breakdown to spec an assistant-only, token-balanced (~15–20% replay token share) training run next". This unit stops here.
+- [claude] **M2 is not done**, so no M2 decision card is proposed (the ORDER proposed one only on a pass). The owner's next step, given before this result: "if it misses, we'll use the failure breakdown to spec an assistant-only, token-balanced (~15–20% replay token share) training run next". This unit stops here.
 - [claude] **What the breakdown says, for that spec** ([claude]'s reading, not tested): the miss is mostly one failure, job questions without a time word answered with the home fact (53 of the 77 home-fact rows on job questions come from the three wordings without one). A data spec that only adds English would not obviously touch it. The cue looks learned from the v3 job questions; checking how many of v3's job questions carry a time word would test that, and is a read of the training file, not a run.
 - [claude] `main` still does not build the integer crate; the binaries are claude-474's (integer crate from `6f670c82`).
 - [claude] The panel is spent: no file is scored on it again.
