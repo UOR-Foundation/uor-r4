@@ -41,7 +41,7 @@ Lab: claude. Date: 2026-12-02 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0n
 | `role_swapped` complete | 0 | 0 | 0 | 6 | 4 | 0 | 0 |
 | `no_memory` complete | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
 | P / Q fact hits /64 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 | 0 / 0 |
-| replies that stop /256 | 57 | 75 | 92 | 109 | 107 | 169 | 256 |
+| replies that stop /256 (`summary.json` `eos`) | 57 | 75 | 92 | 109 | 107 | 169 | 256 |
 
 - [claude] Train report ([kv4r-train.json](evidence/run1/kv4r-train.json)): 2,500 steps, batch 64, four heads, `freeze_below` 4, 165 frozen slices, four snapshots, replay 32 rows a step, 80,000 dialogues and 13,564,081 tokens used, from 90,165 in the prefix. 5,513 s of training (about 92 min, as the smoke predicted) on Wick's 4090, then scoring to 21:45Z. $0, no pod.
 - [claude] Freeze checks against `fa`: pass on all five files.
@@ -64,4 +64,4 @@ Lab: claude. Date: 2026-12-02 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0n
 
 ## Plain summary
 
-Half of every training batch was ordinary English text, meant to stop the model forgetting English. Because each English row is about ten times longer than a recall dialog's answer, the English rows took about nine tenths of the learning signal, and the model went back to continuing transcripts instead of answering. It answered almost nothing: 0 of 128 pairs at every checkpoint. The measurement itself was sound, and the laptop gives the same replies as the GPU machine at about 1,420 tokens a second.
+Half of every training batch was ordinary English text, meant to stop the model forgetting English. Because each English row is about ten times longer than a recall dialog's answer, the English rows took about nine tenths of the supervised tokens, and the model went back to continuing transcripts instead of answering. It answered almost nothing: 0 of 128 pairs at every checkpoint. The measurement itself was sound, and the laptop gives the same replies as the GPU machine at about 1,420 tokens a second.
