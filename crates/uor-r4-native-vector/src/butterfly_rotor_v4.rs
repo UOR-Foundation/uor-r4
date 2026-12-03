@@ -1033,6 +1033,7 @@ fn adamw_update_slice_v4(
     eps: u64,
     step_seed: u64,
     cursor: &mut u64,
+    fractional: bool,
 ) {
     let base_cursor = *cursor;
     *cursor += weights.len() as u64;
@@ -1052,17 +1053,34 @@ fn adamw_update_slice_v4(
         let gi_sq = (gi * gi) as u64;
         let mi = i64::from(adam_m[i]);
         let vi = adam_v[i];
-        let m_num = 7i64 * mi + gi;
-        let m_new = if m_num >= 0 {
-            m_num >> 3
+        // S39 experimental fractional moments, opt-in only. With scaled state
+        // M = 8*m, V = 64*v, the input g contributes even for |g| <= 7.
+        // Both branches use the *same* original decay and stochastic rounding.
+        let (m_new, v_new) = if fractional {
+            let n = i128::from(mi) * 7 + i128::from(gi) * 8;
+            let m = (n / 8).clamp(i128::from(i32::MIN), i128::from(i32::MAX)) as i64;
+            let vn = u128::from(vi) * 63 + u128::from(gi_sq) * 64;
+            let v = (vn / 64).min(u128::from(u64::MAX)) as u64;
+            (m, v)
         } else {
-            -((-m_num) >> 3)
+            let m_num = 7i64 * mi + gi;
+            let m = if m_num >= 0 {
+                m_num >> 3
+            } else {
+                -((-m_num) >> 3)
+            };
+            let v = (63u64.wrapping_mul(vi).wrapping_add(gi_sq)) >> 6;
+            (m, v)
         };
-        let v_new = (63u64.wrapping_mul(vi).wrapping_add(gi_sq)) >> 6;
         adam_m[i] = m_new as i32;
         adam_v[i] = v_new;
 
-        let denom = isqrt_u64(v_new) + eps_safe;
+        let denom = isqrt_u64(v_new)
+            + if fractional {
+                eps_safe.saturating_mul(8)
+            } else {
+                eps_safe
+            };
         let num = m_new * i64::from(step_lr_q8);
         let grad_step = if num >= 0 {
             ((num as u64) / denom) as i64
@@ -1072,7 +1090,11 @@ fn adamw_update_slice_v4(
         .clamp(-max_step, max_step);
 
         let wd_term = if eff_wd > 0 && !no_wd {
-            let wd_s = if is_q12 { eff_wd.saturating_sub(3) } else { eff_wd };
+            let wd_s = if is_q12 {
+                eff_wd.saturating_sub(3)
+            } else {
+                eff_wd
+            };
             let anchor = if is_q12 { i64::from(Q12_ONE) } else { 0 };
             let w_num = (i64::from(weights[i]) - anchor) * i64::from(step_lr_q8);
             if w_num >= 0 {
@@ -2417,6 +2439,61 @@ impl ButterflyV4Model {
         learn_pkm_keys: bool,
         step_seed: u64,
     ) {
+        self.apply_adamw_step_mode(
+            grad,
+            adam,
+            lr_q8,
+            wd_shift,
+            eps,
+            sparse_skip,
+            learn_pkm_keys,
+            step_seed,
+            false,
+        )
+    }
+
+    /// S39 research-only high-precision moments with original native integer
+    /// parameter format, forward and stochastic rounding unchanged. The state
+    /// supplied to this method MUST be a fresh, exclusively fractional Adam state.
+    /// Never mix it with legacy apply_adamw_step on the same optimizer moments.
+    #[allow(clippy::too_many_arguments)]
+    pub fn apply_adamw_step_fractional(
+        &mut self,
+        grad: &ButterflyV4Grad,
+        adam: &mut ButterflyV4AdamState,
+        lr_q8: i32,
+        wd_shift: u32,
+        eps: u64,
+        sparse_skip: bool,
+        learn_pkm_keys: bool,
+        step_seed: u64,
+    ) {
+        self.apply_adamw_step_mode(
+            grad,
+            adam,
+            lr_q8,
+            wd_shift,
+            eps,
+            sparse_skip,
+            learn_pkm_keys,
+            step_seed,
+            true,
+        )
+    }
+
+    #[allow(clippy::too_many_arguments)]
+    fn apply_adamw_step_mode(
+        &mut self,
+        grad: &ButterflyV4Grad,
+        adam: &mut ButterflyV4AdamState,
+        lr_q8: i32,
+        wd_shift: u32,
+        eps: u64,
+        sparse_skip: bool,
+        learn_pkm_keys: bool,
+        step_seed: u64,
+        fractional: bool,
+    ) {
         self.step += 1;
         let q15_lim = i32::from(Q15_MAX_I16);
         let q12_lim = 4 * i32::from(Q12_ONE);
@@ -2441,7 +2518,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut lin.diag_q12,
                 &lg.diag_q12,
@@ -2456,7 +2534,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut lin.b_out.shears,
                 &lg.b_out,
@@ -2471,7 +2550,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+                        fractional,
+);
         };
         let update_diag_out = |dob: &mut DiagOutButterfly,
                                dg: &DiagOutButterflyGrad,
@@ -2491,7 +2571,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut dob.b_out.shears,
                 &dg.g_b_out,
@@ -2506,7 +2587,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+                        fractional,
+);
         };
 
         adamw_update_slice_v4(
@@ -2523,7 +2605,8 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
+                    fractional,
+);
         adamw_update_slice_v4(
             &mut self.readout_emb,
             &grad.g_readout_emb,
@@ -2538,7 +2621,8 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
+                    fractional,
+);
         // `no_wd = true` on `coarse_centroids` prevents tail-cell `c=32..63` shrinkage.
         adamw_update_slice_v4(
             &mut self.coarse_centroids,
@@ -2554,7 +2638,8 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
+                    fractional,
+);
         adamw_update_slice_v4(
             &mut self.final_norm_q12,
             &grad.g_final_norm,
@@ -2569,7 +2654,8 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
+                    fractional,
+);
         update_lin(
             &mut self.head_proj_coarse,
             &grad.g_head_proj_coarse,
@@ -2600,7 +2686,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut layer.shift_mix_q15,
                 &lg.g_shift_mix,
@@ -2615,7 +2702,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut layer.gate_bias_q15,
                 &lg.g_gate_bias,
@@ -2630,7 +2718,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut layer.attn_b_in.shears,
                 &lg.g_attn_b_in,
@@ -2645,7 +2734,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             update_diag_out(&mut layer.rotor_out, &lg.g_rotor, &mut la.rotor, &mut cursor);
             update_diag_out(&mut layer.key_out, &lg.g_key, &mut la.key, &mut cursor);
             update_diag_out(&mut layer.value_out, &lg.g_value, &mut la.value, &mut cursor);
@@ -2664,7 +2754,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             adamw_update_slice_v4(
                 &mut layer.ffn_b_in.shears,
                 &lg.g_ffn_b_in,
@@ -2679,7 +2770,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             for br in 0..self.cfg.reglu_branches {
                 update_diag_out(
                     &mut layer.ffn_up[br],
@@ -2715,7 +2807,8 @@ impl ButterflyV4Model {
                     eps,
                     step_seed,
                     &mut cursor,
-                );
+                            fractional,
+);
                 adamw_update_slice_v4(
                     &mut layer.pkm.key_b,
                     &lg.g_pkm_key_b,
@@ -2730,7 +2823,8 @@ impl ButterflyV4Model {
                     eps,
                     step_seed,
                     &mut cursor,
-                );
+                            fractional,
+);
             } else {
                 cursor += (layer.pkm.key_a.len() + layer.pkm.key_b.len()) as u64;
             }
@@ -2748,7 +2842,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
         }
         // The look-back table follows the layers, at the stream position it had before the
         // in-context read existed. A model without the table uses no position here.
@@ -2772,7 +2867,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
         }
 
         // The read's slices come last, so nothing before them moves.
@@ -2791,7 +2887,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             update_lin(&mut kv.wq, &gkv.wq, &mut akv.wq, &mut cursor);
             update_lin(&mut kv.wk, &gkv.wk, &mut akv.wk, &mut cursor);
             update_lin(&mut kv.wv, &gkv.wv, &mut akv.wv, &mut cursor);
@@ -2809,7 +2906,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+                        fractional,
+);
             // The copy gate comes last of all (claude-459), with no weight decay.
             if let Some(gate) = kv.copy.as_mut() {
                 if akv.m_copy_w.len() != gate.w.len() || akv.m_copy_b.len() != gate.b_q14.len() {
@@ -2836,7 +2934,8 @@ impl ButterflyV4Model {
                         eps,
                         step_seed,
                         &mut cursor,
-                    );
+                                fractional,
+);
                 }
                 // The gates of read heads 1 .. H follow head 0's (claude-474), in head order.
                 if akv.copy_x.len() != gate.extra.len() {
@@ -2857,7 +2956,8 @@ impl ButterflyV4Model {
                         adamw_update_slice_v4(
                             p, g, m, v, lr_q8, q15_lim, false, false, true, wd_shift, eps,
                             step_seed, &mut cursor,
-                        );
+                                    fractional,
+);
                     }
                 }
             }
@@ -2934,7 +3034,7 @@ impl ButterflyV4Model {
                 (&mut lin.b_out.shears[..], &g.b_out[..], &mut m.m_b_out[..], &mut m.v_b_out[..], lr_q8, q15_lim, false)
             ] {
                 adamw_update_slice_v4(weights,gradients,mm,vv,lr,cap,is_q12,false,false,
-                    wd_shift,eps,step_seed,&mut cursor);
+                    wd_shift,eps,step_seed,&mut cursor, false);
             }
         };
         update(&mut kv.wq, &grads.wq, &mut moments.wq);
@@ -6237,5 +6337,57 @@ mod kv_tests {
         check("kv.wq.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out, 3);
         check("kv.wk.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
         check("kv.wq.b_in", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
+    }
+}
+
+#[cfg(test)]
+mod s39_fractional_optimizer_tests {
+    use super::*;
+
+    #[test]
+    fn fractional_moments_retain_unit_gradient_legacy_drops() {
+        let mut old_w = vec![9144i16];
+        let mut new_w = old_w.clone();
+        let (mut om, mut ov) = (vec![0i32], vec![0u64]);
+        let (mut nm, mut nv) = (vec![0i32], vec![0u64]);
+        for _ in 0..8 {
+            let mut c = 0u64;
+            adamw_update_slice_v4(
+                &mut old_w, &[1], &mut om, &mut ov, 512, 32767, false,
+                false, true, 20, 16, 39, &mut c, false,
+            );
+            c = 0;
+            adamw_update_slice_v4(
+                &mut new_w, &[1], &mut nm, &mut nv, 512, 32767, false,
+                false, true, 20, 16, 39, &mut c, true,
+            );
+        }
+        assert_eq!(om[0], 0);
+        assert_eq!(ov[0], 0);
+        assert!(nm[0] > 0, "fractional first moment must retain unit credit");
+        assert!(nv[0] > 0, "fractional second moment must retain unit credit");
+    }
+
+    #[test]
+    fn zero_gradient_fractional_matches_legacy_decay_path() {
+        let mut old_w = vec![9144i16];
+        let mut new_w = old_w.clone();
+        let (mut om, mut ov) = (vec![0i32], vec![0u64]);
+        let (mut nm, mut nv) = (vec![0i32], vec![0u64]);
+        for _ in 0..8 {
+            let mut c = 0u64;
+            adamw_update_slice_v4(
+                &mut old_w, &[0], &mut om, &mut ov, 512, 32767, false,
+                false, false, 20, 16, 39, &mut c, false,
+            );
+            c = 0;
+            adamw_update_slice_v4(
+                &mut new_w, &[0], &mut nm, &mut nv, 512, 32767, false,
+                false, false, 20, 16, 39, &mut c, true,
+            );
+            assert_eq!(old_w, new_w);
+        }
+        assert_eq!(om, nm);
+        assert_eq!(ov, nv);
     }
 }
