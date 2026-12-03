@@ -47,6 +47,13 @@ A pair counts only when both questions get their own complete answer, distinct f
     - any check that cannot run: a missing reference file, or a jq or grep error.
     - The generator then adds exact, n-gram and edit-distance disjointness, balance, the token budget, seals, and a refusal of any `m2-fresh256` question.
   - **Pins:** on acceptance, `check.sh` makes `sealed/inputs.json`, `sealed/labels.json` and `literals.json` read-only and prints their sha256. The drawer reports only those and its run counts. The shas go into [`run-blind.sh`](run-blind.sh) and this sheet in a reviewed commit; until then `run-blind.sh` refuses to start (`PENDING_DRAW`).
+    - **Pinned, from the drawer's report and checked by sha on Wick (2026-12-03):**
+      - `inputs.json` `a2d8aa9051706f38c6fb91e77d8e406f33b1b0a9d59796ea631a0b8ad8b2fbb6`;
+      - `labels.json` `0c8044b9e529f5adb6ccdc2783d0371df7d1da245221d167b239b9ab4e969528`;
+      - `literals.json` `f76df98476f69d263a806d555d620001729390ef08fc7b5eca3ebb79bc50d0f8`;
+      - reference files from this unit's source at `ec49015c6`, `check.sh` `bc398567…4a05` (the drawer checked it before its first run), generator `9fd248fc…`. All three files read-only on Wick.
+    - 256 rows, accepted on the drawer's 21st run of `check.sh`: 15 refused before the generator (value words or wordings already in older material, and one wrong word count), 5 refused by the generator on the token budget. The drawer's limit was 20 runs; its 20th repeated its 19th on unchanged input to see a refusal line its own output filter had cut, so 20 distinct drafts were checked. `attempts.txt` holds 5 lines, equal to the generator refusals. Read by count only, to stay blind.
+- **Ablated pin:** `s2000-ablated.uorbfy04` `8f0b94a8…7d80`, from the controls run (gate 0, 0 pairs, 0 complete, 0 P/Q hits).
 - **Files, frozen, from claude-474's run1 on Wick:**
   - `s2000` = `kv4-s2000.uorbfy04` (`41fedee0…fa94`);
   - `ablated` = `controls.sh`'s `gate0b-ablate --target copy` of it (gate 0), its sha pinned in `run-blind.sh` from the controls run (until then it refuses: `PENDING_CONTROLS`);
