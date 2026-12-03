@@ -4,7 +4,9 @@
 **Where the mathematics is used now (2 December 2026).** The forms here are stable; what changes
 is where they sit. The backend line uses ternary weights in a dense MLP, an int8 dot readout and the
 Q31 native state; M1 and FBS use the address, rotation and Hamming forms described in these pages.
-The [research journal](../research/JOURNAL.md) says which line each one is on.
+The [research journal](../research/JOURNAL.md) says which line each one is on; [where the mathematics
+is used now](../figures/geometry/current-uses.svg) draws the placement. Three current pictures: [ternary weights and the int8
+dot](../figures/geometry/ternary-dot.svg), [addresses and cells](../figures/geometry/addresses.svg), [a rotation gate](../figures/geometry/rotation.svg).
 
 
 Most chat AIs predict the next word by multiplying very large grids of decimal numbers. UOR-R4 is a bet that a different set of tools can do the same job more cheaply: rotations in a few dimensions, exact whole-number addresses built from primes, and lookup tables. This section explains those tools one chapter at a time, with pictures. It also says which ones the model uses today and which are research that has not yet been put to work. The project is pre-alpha: 1 of its 8 milestones is complete, and no model holds a useful conversation yet ([`PLAN.md`](../../PLAN.md) and rendered [`STATE.md`](../../STATE.md)).

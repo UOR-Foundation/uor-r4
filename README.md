@@ -141,23 +141,11 @@ The repository is worked by several registered AI labs under the owner's directi
 
 Cite the software with [CITATION.cff](CITATION.cff) (GitHub's "Cite this repository" button reads it). No paper is claimed. [MIT](LICENSE); third-party research and dependencies keep their own licenses.
 
-<details>
-<summary><strong>Acknowledgements</strong></summary>
+## Contributors
 
-- **Alex Flom** (UOR Foundation, [@afflom](https://github.com/afflom)): the upstream UOR framework, addressing and Lean sources this project builds on, and review of its early design.
-- **Ari** (UOR, [@auser](https://github.com/auser)): migrated the transformerless engine into this workspace and authored the R4G1/graph-compiler design and early certify measurement work.
-- **Maura** (UOR, [@maurathat](https://github.com/maurathat)): UOR contributions including uor-addr, and a README correction here (PR #235).
-- **Mark (N3mesis)**: geometry research in [NEMESIS-Theory](https://github.com/markrnd87-cmd/NEMESIS-Theory), the octonion/Fano and structure-carrying criteria that informed the substrate reviews.
-- **Matthew**: author of SpiralCore (the v63 Cl(0,6) octonion operator convention and the v68/v69 material), whose signed transport is now the trunk's projection.
-- **Gerrit** (DarkUnicorn, [LinkedIn](https://www.linkedin.com/in/gerrit-b%C3%B6hme-36b3a9413)): author of GoldSnnail and goldworm-coder, reviewed as external sources for state-layout patterns and evaluation ideas.
-- **Wil Dahn** ([W33-Theory](https://github.com/wilcompute/W33-Theory)): theory discussions on the high-level geometry and its allowed pathing; author of the W(3,3) corpus reviewed by the labs.
-- **John Haines**: theory discussions on the high-level geometry and its allowed pathing.
-- **Ron Brazil**: theory discussions, engineering design, and research and development work.
-- **Adam De Delva** ([LinkedIn](https://www.linkedin.com/in/adamdedelva/)): vision, relationships, unending support, product analysis, promotion, and commercialization efforts.
-- **Yassine Amraoui** ([LinkedIn](https://www.linkedin.com/in/amraoui-yassine/)): research and development work.
-- **Andrew Kadziolka**: development integration, assessment, analysis and conceptual design.
-- **Yazan Barakat** ([@Cyborg-Hawk-AI](https://github.com/Cyborg-Hawk-AI)): research and development work on the WebAssembly D11 integer serving runtime (#1172, PR #2654).
-- **sharmis-tp** ([@sharmis-tp](https://github.com/sharmis-tp)): the bounded `rustc --test` verifier for the frozen M6 CodeTasks panel (PR #3754, adopted and completed by the DeepSeek lab).
-- **The AI research labs** (Kimi, Claude, Antigravity, DeepSeek; Codex took part earlier and left the registry), which do most implementation under the owner's direction; owner and principal investigator Casey Allard.
+UOR-R4 is built by an owner, a group of advisors and outside contributors, and several AI research
+labs working under the owner's direction. **Everyone, with their GitHub and LinkedIn links, is in
+[CONTRIBUTORS.md](CONTRIBUTORS.md).**
 
-</details>
+Owner and principal investigator: **Casey Allard**. Research labs: Kimi, Claude, Antigravity and
+DeepSeek; Codex took part earlier and left the registry.

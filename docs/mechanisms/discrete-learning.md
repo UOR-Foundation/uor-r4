@@ -18,7 +18,7 @@ The model is a big table of small whole-number vectors, one per word, plus a few
 
 The optimiser. A transformer is trained by backpropagation: it computes a smooth slope for every weight and nudges all of them a little. Here nothing is smooth. Learning is a search over a short list of legal moves for one coordinate at a time, scored by a replay of real examples.
 
-![A loop drawn around one table entry. Step 1, counterfactual: the entry's 16 legal states (the current state plus 15 rotations) are laid out as a 4 by 4 grid of cells, each with an integer loss bar below it. Step 2, choose: the lowest bar is lit, with ties going to staying put. Step 3, apply: the entry moves to the lit state only if its bar is strictly lower than the stay-put bar. Step 4, validate: the stored table is re-checked on the device. An arrow returns to step 1 for the next coordinate.](../figures/mechanisms/discrete-learning.svg)
+![discrete learning: what happens, and the math](../figures/mechanisms/discrete-learning.svg)
 
 *One learning step on one table entry: try all 16 legal states, pick the cheapest, commit only on strict improvement, then check the stored result.*
 

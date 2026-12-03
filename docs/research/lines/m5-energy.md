@@ -1,6 +1,9 @@
 <!-- freshness: sources=archive/catalog.jsonl checked=a70d6189df3368575e745d351ed692cb000e9388 -->
 # Research line: laptop energy and cost (M5)
 
+**Status now (2 December 2026).** **OPEN.** Laptop cost has not been measured on an accepted model. This page is the line's dated record; the current state,
+including where it stopped and how it could resume, is in the [research journal](../JOURNAL.md).
+
 The project's goal is fast local AI that costs little energy. Milestone M5 asks for the proof: measured joules per token, memory use and tokens per second on an M1 laptop. This line has only four records, and the milestone is not started. The most useful record is a warning: an operation count of "90% fewer multiplies" did not become faster generation. It was 1.65 times slower.
 
 | | |

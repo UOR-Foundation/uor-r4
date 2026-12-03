@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">Ternary weights and the int8 dot readout</title>
+<desc id="d">Two panels. Left: a ternary weight takes -1, 0 or +1; the multiply becomes a sign flip or a drop, and the forward pass is a popcount accumulation. Right: the readout is an int8 dot product with per-row scales; because each side is scaled independently, an L1 distance changes meaning, while a dot factors through the scales. The backend uses the dot with dp4a. Notes: 37.9 M of 44.2 M parameters are ternary; the readout scores 256 rivals.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="430"/>
+<text class="title" x="24" y="32">Ternary weights and the int8 dot readout</text>
+<text class="sub" x="24" y="52">Two forms the backend line uses, and why the readout is a dot rather than a distance.</text>
+<rect class="card" x="24" y="72" width="440" height="250" rx="8"/>
+<text class="head" x="40" y="96">Ternary weight</text>
+<text class="lbl" x="40" y="122">w in {-1, 0, +1}</text>
+<text class="note" x="40" y="148">+1: add the activation</text><text class="note" x="40" y="166">-1: subtract it</text><text class="note" x="40" y="184">0: drop it</text>
+<text class="note" x="40" y="214">No real multiply in the forward pass: a sign</text><text class="note" x="40" y="230">and a popcount accumulation.</text>
+<text class="note" x="40" y="262">37.9 M of the model's 44.2 M parameters</text><text class="note" x="40" y="278">are ternary; the rest is the embedding.</text>
+<text class="note" x="40" y="304">Training still writes float checkpoints.</text>
+<rect class="card" x="496" y="72" width="440" height="250" rx="8"/>
+<text class="head" x="512" y="96">int8 dot readout</text>
+<text class="note" x="512" y="120">score = sum(q_i * k_i) with per-row scales</text>
+<text class="note" x="512" y="138">one dp4a instruction per four int8 pairs</text>
+<text class="note" x="512" y="168">Why not a distance: each side is scaled</text><text class="note" x="512" y="184">independently, so |a - b| changes meaning</text><text class="note" x="512" y="200">under a rescale; a dot factors through it.</text>
+<text class="note" x="512" y="232">The readout scores 256 rivals in the measured</text><text class="note" x="512" y="248">configuration; the sheet path now agrees with</text><text class="note" x="512" y="264">dense at 17.2% served against 18.1% dense.</text>
+<text class="note" x="512" y="296">Bits: dense core 5.4984 at 12,288 steps.</text>
+<rect class="card" x="24" y="342" width="912" height="66" rx="8"/>
+<text class="note" x="40" y="364">The ternary core has no integer serving path yet: it trains and exports, but the integer runtime cannot evaluate its dense ternary MLP.</text>
+<text class="note" x="40" y="382">The int8 readout itself is served. Record: docs/research/JOURNAL.md and the backend handoff.</text>
+</svg>

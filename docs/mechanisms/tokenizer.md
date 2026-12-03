@@ -18,7 +18,7 @@ The model never sees letters. It sees numbered pieces of text, and this componen
 
 It fills the same slot as a transformer's tokenizer; it replaces no transformer part with a different mechanism. A transformer has a tokenizer too, usually byte-level BPE. This page is on the board because the tokenizer fixes the vocabulary size and id space that the [prime-zeta codebook](./prime-zeta-codebook.md) and the [address-structured cells](./address-cells.md) are sized by. It also pins the identity that makes results comparable.
 
-![A sentence at the bottom as bytes, merge arcs lifting pairs into larger pieces, and the final piece ids on top, with the number 84 shown as the two pieces 8 and 4. Beside it, a ladder of 3,837 merges with a vocabulary slider, and a strip from raw text through the tokenizer to a prepared corpus file with check marks for file hash, token count and tokenizer identity.](../figures/mechanisms/tokenizer.svg)
+![tokenizer: what happens, and the math](../figures/mechanisms/tokenizer.svg)
 
 *Bytes become pieces by repeated merging, and the fingerprint of the merge table travels with every prepared file. A two-digit number is still two pieces.*
 

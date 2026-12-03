@@ -1,6 +1,9 @@
 <!-- freshness: sources=docs/research/notebook/harness-governance.md,archive/catalog.jsonl checked=a70d6189df3368575e745d351ed692cb000e9388 -->
 # Research line: research tooling and rules
 
+**Status now (2 December 2026).** **CURRENT.** The harness and rules that the loop runs on. This page is the line's dated record; the current state,
+including where it stopped and how it could resume, is in the [research journal](../JOURNAL.md).
+
 This line is not about the model. It records the rules, checkers and command-line tools the project built to keep its own research honest: who may run what, how claims are worded, and which banned operations must never creep back in. It holds 187 records and not one is a model result. Most of the effort came in two days in mid-October, when the whole tool was ported from Python to Rust.
 
 | | |

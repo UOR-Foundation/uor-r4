@@ -18,7 +18,7 @@ When asked "what is Ana's locker?", the model should copy the stored answer from
 
 The copy head, also called an induction head. In a transformer, a head learns to look back at an earlier word and copy it. Here the choice of which word to copy is steered by prime-number addresses, so it does not depend on how similar two stretches of text look.
 
-![A short passage "My locker is 47 ... What is my locker?" with a bar above every token showing the pointer's attention. One tall bar, 0.92, sits on a bare space token in the repeated frame and almost nothing on the digits 4 and 7. Beside it, the same passage with all attention forced onto the two digits. Below, two dials from the three seeds of one test: hit rate rising from 0.377 to 0.5452 while the memory score stays at 19, 21 and 23 of 40, against a control of 20.](../figures/mechanisms/pointer-key.svg)
+![pointer key: what happens, and the math](../figures/mechanisms/pointer-key.svg)
 
 *Left, where the pointer actually looks, and where the forced-copy test would put it. Right, a higher hit rate did not raise the memory score.*
 

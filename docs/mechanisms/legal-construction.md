@@ -18,7 +18,7 @@ The usual way to train a model for a small device is to train with smooth decima
 
 The optimiser plus the rounding step that follows it: train in decimals, then quantise, then check by hand what broke.
 
-![A number line for one coefficient. The unrounded training value is a dot. Fifteen evenly spaced ticks mark the legal quarter-step values from minus 7 over 4 to plus 7 over 4. A smooth step moves the dot to a new place, and rounding lands it on the nearest tick. A small box of protected answers beside the line turns red when the landing tick is on the wrong side of a guard. A second panel shows a grid of 380 guard rows against four step sizes, with many red cells after rounding and none for the unrounded step.](../figures/mechanisms/legal-construction.svg)
+![legal construction: what happens, and the math](../figures/mechanisms/legal-construction.svg)
 
 *Why rounding breaks protection: a step that passes every guard in smooth form can fail some of them once it lands on the legal grid.*
 

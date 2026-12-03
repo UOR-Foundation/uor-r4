@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 500" width="960" height="500" role="img" aria-labelledby="t d">
+<title id="t">Where the mechanisms are used now</title>
+<desc id="d">Four columns. The M1 discrete path uses the prime-zeta codebook, address cells, the Flock read, the Hamilton gate, admission, the rank-margin hinge, discrete learning and D11 integer serving, and it is complete. The FBS trunk uses the geometric stack, SpiralCore projection, recurrence gates, a Hamming read and exact-memory additions. The backend line uses a dense ternary core and an int8 dot readout, neither yet a board row, on the 941 million token reasoning corpus. The count model is a benchmark, not a mechanism. A footer says the statuses above are the 31 October review and that each mechanism page carries a dated note.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa; --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22; --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:14px;font-weight:600}
+.item{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.badge{font-size:10px;font-weight:600}.g{fill:var(--green)}.b{fill:var(--blue)}.o{fill:var(--orange)}.p{fill:var(--purple)}
+</style>
+<rect class="bg" width="960" height="500"/>
+<text class="title" x="24" y="32">Where the mechanisms are used now</text>
+<text class="sub" x="24" y="52">2 December 2026. Statuses are the 31 October review; this page shows placement, not a new status.</text>
+<rect class="card" x="24" y="72" width="216" height="340" rx="8"/>
+<text class="head" x="40" y="96">M1 discrete</text><text class="badge g" x="40" y="114">COMPLETE</text>
+<text class="item" x="40" y="140">Prime-zeta codebook</text><text class="item" x="40" y="160">Address-structured cells</text><text class="item" x="40" y="180">Flock read</text><text class="item" x="40" y="200">Hamilton rotation gate</text><text class="item" x="40" y="220">Admission</text><text class="item" x="40" y="240">Rank-margin hinge</text><text class="item" x="40" y="260">Discrete learning</text><text class="item" x="40" y="280">D11 integer serving</text><text class="note" x="40" y="312">Saved pair, two seeds, six bars.</text><text class="note" x="40" y="328">Not useful conversation: 62.5%</text><text class="note" x="40" y="344">of held-out replies are verbatim.</text>
+<rect class="card" x="252" y="72" width="216" height="340" rx="8"/>
+<text class="head" x="268" y="96">FBS trunk</text><text class="badge b" x="268" y="114">MEASURED</text>
+<text class="item" x="268" y="140">Geometric stack</text><text class="item" x="268" y="160">SpiralCore projection</text><text class="item" x="268" y="180">Recurrence gates</text><text class="item" x="268" y="200">Hamming read (XOR/popcount)</text><text class="item" x="268" y="220">Exact turn memory</text><text class="item" x="268" y="240">E8 address memory</text><text class="item" x="268" y="260">Pair experts / pair rows</text><text class="note" x="268" y="292">0.292 bits behind a matched</text><text class="note" x="268" y="308">transformer at equal core size.</text><text class="note" x="268" y="330">Replies negative: 0.023</text><text class="note" x="268" y="346">against a 0.90 bar.</text>
+<rect class="card" x="480" y="72" width="216" height="340" rx="8"/>
+<text class="head" x="496" y="96">Backend line</text><text class="badge o" x="496" y="114">CURRENT</text>
+<text class="item" x="496" y="140">Dense ternary core</text><text class="item" x="496" y="160">int8 dot readout</text><text class="item" x="496" y="180">Reasoning corpus</text><text class="item" x="496" y="200">Pinned tokenizer</text><text class="note" x="496" y="232">Neither new form is a board row;</text><text class="note" x="496" y="248">both are recorded in the journal.</text><text class="note" x="496" y="278">5.4984 bits against the sheet</text><text class="note" x="496" y="294">core's 5.6238 at 12,288 steps.</text><text class="note" x="496" y="324">Bits rise after about 4,096</text><text class="note" x="496" y="340">steps; not usable.</text>
+<rect class="card" x="708" y="72" width="228" height="340" rx="8"/>
+<text class="head" x="724" y="96">Count benchmark</text><text class="badge p" x="724" y="114">OPEN</text>
+<text class="item" x="724" y="140">Order-10 Kneser-Ney</text><text class="item" x="724" y="160">Sealed D87 test</text><text class="note" x="724" y="192">1.418136 bits/byte overall,</text><text class="note" x="724" y="208">1.743746 novel.</text><text class="note" x="724" y="238">The geometric model must reach</text><text class="note" x="724" y="254">1.134508 and 1.394996.</text><text class="note" x="724" y="284">Not a mechanism; the honest floor</text><text class="note" x="724" y="300">the model has not been scored</text><text class="note" x="724" y="316">against.</text>
+<rect class="card" x="24" y="428" width="912" height="52" rx="8"/>
+<text class="note" x="40" y="448">Each mechanism page carries a older "where this sits now" note dated 2 December 2026; its diagram shows the form reviewed on 31 October.</text>
+<text class="note" x="40" y="466">Current pipeline: figures/start/backend-line.svg and figures/research/lines.svg. Full record: docs/research/JOURNAL.md.</text>
+</svg>

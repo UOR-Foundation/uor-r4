@@ -8,6 +8,8 @@ statement about the backend line. That line trains a dense ternary core on the 9
 corpus and reads it out with an int8 dot product. The measured state of every line, including this
 one, is in the [research journal](../research/JOURNAL.md). In the backend line the feed-forward block is a dense ternary MLP, not this gate.
 
+
+![hamilton gate: what happens, and the math](../figures/mechanisms/hamilton-gate.svg)
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run or test, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).
 
 ## In plain words

@@ -18,7 +18,7 @@ A rotation state in this model is a point on a four-dimensional sphere. The Hopf
 
 Attention scoring: the rule that decides how well a query matches a stored key. A transformer uses a dot product. The Lorentz read replaces it with a curved-space distance, and the Hopf bins were meant to route a query to a small group of keys before scoring.
 
-![A unit quaternion drawn as a point on a 3-sphere, its shadow on a 2-sphere, and the fibre circle through the point. A phase slider moves the point around its circle while the shadow stays put, and a second readout accumulates the winding as the kept fibre phase. Beside it, a 512-cell sector grid with 7 cells lit, and a flat dot product against a hyperbolic disk on a tree of code scopes.](../figures/mechanisms/hopf-observation.svg)
+![hopf observation: what happens, and the math](../figures/mechanisms/hopf-observation.svg)
 
 *What the shadow forgets, and what the old routing did with it. Moving the point around the fibre changes nothing in the shadow; the kept phase records it.*
 

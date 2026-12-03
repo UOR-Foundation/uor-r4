@@ -7,6 +7,8 @@ statement about the backend line. That line trains a dense ternary core on the 9
 corpus and reads it out with an int8 dot product. The measured state of every line, including this
 one, is in the [research journal](../research/JOURNAL.md).
 
+
+![route read: what happens, and the math](../figures/mechanisms/route-read.svg)
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea (see [the charter](../../CHARTER.md), section 4.6). Unfamiliar project terms (K16, A8, admission, NOT_RUN) are in the [glossary](../start/glossary.md).
 
 ## In plain words

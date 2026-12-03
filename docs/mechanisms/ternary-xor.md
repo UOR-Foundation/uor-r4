@@ -8,6 +8,8 @@ statement about the backend line. That line trains a dense ternary core on the 9
 corpus and reads it out with an int8 dot product. The measured state of every line, including this
 one, is in the [research journal](../research/JOURNAL.md). The backend line's weights are ternary, but its readout is an int8 dot product rather than the Hamming form described here.
 
+
+![ternary xor: what happens, and the math](../figures/mechanisms/ternary-xor.svg)
 **29 Oct 2026.** The XOR/popcount piece is now the **Hamming read** on the float-trained FBS trunk: a read over 64-bit sign codes, used by copy heads and type heads. The recall probe scored 0.98–0.99 at three seeds (claude-146); language openings passed at seed 1 only. Its integer form is `lut-stack/6` (claude-188), and the copy heads' integer kernel matches an f64 reference (claude-189, #3377). The served session refuses `/6` until it serves these reads, so session hooks are next. This page stays READY: the dense ternary form is unchanged. See the [pipeline map](../model/pipeline-map.md).
 
 Labels used below: **proof** means derived from definitions or code, **measurement** means a recorded run, **hypothesis** means an untested idea. See [`docs/formal_vocabulary.md`](../formal_vocabulary.md).

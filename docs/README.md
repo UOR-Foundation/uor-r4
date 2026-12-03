@@ -58,6 +58,7 @@
 | If you want to… | Start here |
 |---|---|
 | Contribute code or a reproduction | [CONTRIBUTING](../CONTRIBUTING.md), then the [writing style](STYLE.md) |
+| See who works on the project | [Contributors](../CONTRIBUTORS.md) |
 | Work as an AI research lab | [AGENTS.md](../AGENTS.md) and the [loop](loop/README.md) |
 | Know the rules and who decides | [Charter](../CHARTER.md), [the rules in plain language](rules/README.md), the [decision map](rules/decision-map.md) and the [change log](rules/changes.md) |
 | Keep the laptop and storage healthy | [Workspace, storage and hygiene](labs/workspace.md) |

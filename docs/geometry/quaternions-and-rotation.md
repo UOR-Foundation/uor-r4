@@ -3,7 +3,7 @@
 
 A quaternion is a number with four parts. Multiplying by a unit quaternion (one of length 1) turns a point in four dimensions without stretching it, and a sandwich of two multiplications turns a point in ordinary three-dimensional space. That makes quaternions a natural way to say "turn this state" with exact, reversible steps instead of a grid of learned decimals. This chapter explains what a quaternion does, and why turning a state keeps its length while adding a new input to it does not. Terms are also defined in the [glossary](../start/glossary.md).
 
-![Left: a quaternion q rotates a 3D vector by conjugation, q v q-inverse. Right: quaternion left multiplication q h acts on a 4D state and keeps its length.](../figures/geometry/quaternion-rotation.svg)
+![quaternions and rotation: the object and the math](../figures/geometry/quaternions-and-rotation.svg)
 
 *Two different actions of the same quaternion. Conjugation turns 3D space, and left multiplication turns the whole 4D state.*
 

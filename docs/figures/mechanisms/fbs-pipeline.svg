@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+<title id="t">The FBS trunk</title>
+<desc id="d">Left to right: tokens, a SpiralCore projection, recurrence gates, a Hamming read, exact turn memory with E8 and pair additions, a rank-margin objective, and an export. Below, the measured state: the human-text gate was met, 331,698 rows against 256,660; recall is 314 to 325 of 578; without turn memory exact replies fall from 377 to 441 down to 171 to 211; Flock-g selects the fact on 494 to 504 of 512 questions but answers at 0.023 against a 0.90 bar. The matched geometric stack is 0.292 bits behind a transformer of the same core size.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="420"/>
+<text class="title" x="24" y="32">The FBS trunk</text>
+<text class="sub" x="24" y="52">The research trunk: measured, not qualified. Its replies are negative at the answer bar.</text>
+<rect class="card" x="24" y="72" width="132" height="96" rx="8"/><text class="head" x="36" y="94">Tokens</text><text class="note" x="36" y="114">same text,</text><text class="note" x="36" y="130">float trunk</text>
+<path class="arrow" d="M156 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="174" y="72" width="150" height="96" rx="8"/><text class="head" x="186" y="94">SpiralCore</text><text class="note" x="186" y="114">signed transport,</text><text class="note" x="186" y="130">ternary binders</text>
+<path class="arrow" d="M324 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="342" y="72" width="140" height="96" rx="8"/><text class="head" x="354" y="94">Recurrence</text><text class="note" x="354" y="114">gates that carry</text><text class="note" x="354" y="130">state across turns</text>
+<path class="arrow" d="M482 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="500" y="72" width="140" height="96" rx="8"/><text class="head" x="512" y="94">Hamming read</text><text class="note" x="512" y="114">XOR and popcount,</text><text class="note" x="512" y="130">not Route/Flock</text>
+<path class="arrow" d="M640 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="658" y="72" width="132" height="96" rx="8"/><text class="head" x="670" y="94">Memory</text><text class="note" x="670" y="114">exact turn table,</text><text class="note" x="670" y="130">E8, pairs</text>
+<path class="arrow" d="M790 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="808" y="72" width="128" height="96" rx="8"/><text class="head" x="820" y="94">Export</text><text class="note" x="820" y="114">lut-stack</text><text class="note" x="820" y="130">artifact</text>
+<rect class="card" x="24" y="196" width="912" height="100" rx="8"/>
+<text class="head" x="40" y="220">Measured</text>
+<text class="lbl" x="40" y="242">Human text: 331,698 rows against T2's 256,660. Recall: 314 / 320 / 325 of 578 at three seeds.</text>
+<text class="note" x="40" y="264">Turn memory is what carries the facts: exact replies 377-441 with it, 171-211 without, of 2,218.</text>
+<text class="note" x="40" y="282">Flock-g selects the right fact on 494-504 of 512 questions, then answers at 0.023 against a 0.90 bar.</text>
+<rect class="card" x="24" y="312" width="912" height="82" rx="8"/>
+<text class="head" x="40" y="336">Standing</text>
+<text class="note" x="40" y="358">Matched geometric stack: 4.7028 +/- 0.026 bits (cosine, two seeds) against a matched transformer's 4.4106 +/- 0.018: 0.292 bits</text>
+<text class="note" x="40" y="374">and 1.23x top-1 behind at equal core size, tokens, steps, panel and metric. Record: docs/research/JOURNAL.md.</text>
+</svg>

@@ -3,7 +3,7 @@
 
 The coordinates of the 120 icosian rotations contain the golden ratio, an irrational number, so a computer would normally round them. There is a way to avoid rounding altogether: keep every coordinate as a pair of whole numbers $(a, b)$ that stands for $a + b\varphi$. Adding and multiplying such pairs gives another pair, exactly. This chapter explains that arithmetic, called $\mathbb{Z}[\varphi]$, and says where the project uses it. Terms are also defined in the [glossary](../start/glossary.md).
 
-![Exact arithmetic in Z[phi]: pairs of integers add and multiply without rounding, and the coordinates of unit icosians are such pairs scaled by one half](../figures/geometry/golden-integers.svg)
+![golden integers: the object and the math](../figures/geometry/golden-integers.svg)
 
 *Exact arithmetic in $\mathbb{Z}[\varphi]$, with the coordinates of unit icosians scaled by one half.*
 

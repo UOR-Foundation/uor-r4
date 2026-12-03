@@ -18,7 +18,7 @@ This is storage, not thinking. It keeps data exactly, so a chat memory can be sa
 
 Nothing. A transformer has no part like it. It sits beneath the model as durable memory outside it. The nearest transformer idea is a key-value cache that survives a restart, but this store holds raw source bytes with no keys, no facts and no addresses. [Exact memory](./exact-memory.md) is the part that would address facts. Its node ids are content fingerprints and are never geometric addresses.
 
-![A document drawn as a row of 32-byte tiles folding into a three-child tree with a root fingerprint on top. A highlighted 23-byte range lights only the branches that cover it: 8 verified nodes, 384 bytes. Beside it, two versions of a file with shared subtrees greyed out and only the changed records travelling. Below, a bar chart of stored sizes for four test files.](../figures/mechanisms/object-store.svg)
+![object store: what happens, and the math](../figures/mechanisms/object-store.svg)
 
 *Left, a small read touches only a few verified nodes. Middle, an edit sends only the changed records. Right, repeats shrink and unique text grows.*
 

@@ -1,6 +1,9 @@
 <!-- freshness: sources=ROADMAP.md checked=a70d6189df3368575e745d351ed692cb000e9388 -->
 # Research line: API, browser runtime and Studio (M7)
 
+**Status now (2 December 2026).** **OPEN.** Accepted-model parity and a qualified bundle remain open. This page is the line's dated record; the current state,
+including where it stopped and how it could resume, is in the [research journal](../JOURNAL.md).
+
 Milestone M7 asks that the finished model be reachable through a local API, a WebAssembly runtime and a web "Studio". This line holds the early design and review work for that surface and one cleanup of the Studio. The discrete M1 pair and separate FBS export exist, but there is no accepted conversational product bundle. Runtime and Studio checks pass on a synthetic stand-in, and the public M1 trunk supports top-8 next-token prediction with its bound tokenizer. Accepted-model parity remains open.
 
 | | |

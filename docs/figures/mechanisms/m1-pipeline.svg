@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 420" width="960" height="420" role="img" aria-labelledby="t d">
+<title id="t">The M1 discrete path</title>
+<desc id="d">Left to right: a token, a prime-zeta address, address cells, a Flock read, a Hamilton rotation gate, admission, a rank-margin hinge, and two seeded integer artifacts. Below, the measured result: 7,002 and 7,001 of 14,287 development positions against 6,300 for the previous-token table and 1,226 for unigram; fresh and held-out phrasing panels also ahead; about 10,900 tokens per second on an Apple M1. The limit is that 62.5% of held-out replies are verbatim training replies.</desc>
+<style>
+svg { --bg:#ffffff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa;
+      --green:#007a5e; --blue:#0072b2; --orange:#b06d00; --verm:#d55e00; --purple:#7a4fa3; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22;
+      --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; --verm:#ff7b72; --purple:#bc8cff; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:12px;fill:var(--muted)}.head{font-size:13.5px;font-weight:600}
+.lbl{font-size:11.5px;fill:var(--body)}.note{font-size:10.5px;fill:var(--muted)}.strong{font-weight:600}
+.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}.rule{stroke:var(--rule);stroke-width:1}
+.arrow{stroke:var(--muted);stroke-width:1.8;fill:none}
+</style>
+<rect class="bg" width="960" height="420"/>
+<text class="title" x="24" y="32">The M1 discrete path</text>
+<text class="sub" x="24" y="52">The qualified path: one of eight milestones, closed 30 October 2026.</text>
+<rect class="card" x="24" y="72" width="132" height="96" rx="8"/><text class="head" x="36" y="94">Token</text><text class="note" x="36" y="114">numbered piece</text><text class="note" x="36" y="130">of text</text>
+<path class="arrow" d="M156 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="174" y="72" width="140" height="96" rx="8"/><text class="head" x="186" y="94">Address</text><text class="note" x="186" y="114">primes and zeta</text><text class="note" x="186" y="130">phases</text>
+<path class="arrow" d="M314 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="332" y="72" width="132" height="96" rx="8"/><text class="head" x="344" y="94">Cells</text><text class="note" x="344" y="114">a few address</text><text class="note" x="344" y="130">drawers open</text>
+<path class="arrow" d="M464 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="482" y="72" width="132" height="96" rx="8"/><text class="head" x="494" y="94">Flock read</text><text class="note" x="494" y="114">rotate a few</text><text class="note" x="494" y="130">neighbours</text>
+<path class="arrow" d="M614 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="632" y="72" width="140" height="96" rx="8"/><text class="head" x="644" y="94">Hamilton gate</text><text class="note" x="644" y="114">rotation, not a</text><text class="note" x="644" y="130">squashing curve</text>
+<path class="arrow" d="M772 120 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="790" y="72" width="146" height="96" rx="8"/><text class="head" x="802" y="94">D11 artifacts</text><text class="note" x="802" y="114">two seeds, whole</text><text class="note" x="802" y="130">numbers only</text>
+<rect class="card" x="24" y="196" width="912" height="88" rx="8"/>
+<text class="head" x="40" y="220">Measured</text>
+<text class="lbl" x="40" y="242">DEV 7,002 / 7,001 of 14,287 against T2 6,300 and unigram 1,226; fresh 7,215 / 7,228; held-out phrasing 7,850 / 7,872.</text>
+<text class="note" x="40" y="264">About 10,900 / 10,600 tokens per second on an Apple M1. Exact agreement with the reference on DEV.</text>
+<rect class="card" x="24" y="300" width="912" height="92" rx="8"/>
+<text class="head" x="40" y="324">Limit</text>
+<text class="note" x="40" y="346">Reads new prompt phrasings into known kinds of reply. It does not invent new replies: 62.5% of the held-out panel's reference replies occur</text>
+<text class="note" x="40" y="362">verbatim in training. It is a language base, not useful conversation, and it never joined to the FBS trunk.</text>
+</svg>

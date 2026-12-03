@@ -1,6 +1,8 @@
 <!-- freshness: sources=docs/labs/one-model-end-to-end/HANDOFF-BACKEND.md,PLAN.md checked=6da563433223654b24d1750380f0e51284476c9f -->
 # The pipeline map
 
+
+![The current pipeline, end to end: corpus, ternary core, int8 readout, export and serving](../figures/model/current-pipeline.svg)
 This page follows one token from the training data to the last word of a reply served on an Apple M1 laptop. For each stage it gives seven things, cost first:
 - its cost per token, measured where a profile exists;
 - the mechanism;

@@ -18,7 +18,7 @@ A recurrent layer keeps a running memory and decides at each step how fast old c
 
 A plain transformer has no recurrence, so this replaces nothing there directly. It belongs to the recurrent alternative to attention used in the project's older float stack. In that design it replaces four squashing functions inside the recurrence: a sigmoid opening, an exponential and softplus decay rate, and a tanh-shaped output gate.
 
-![Left: a staircase of the 16 fade rates 2 to the minus s plus 1 against the opening score from 0 to 1, laid over the smooth curve it replaces; the selected step and its two neighbours, which the credit rule compares, are marked. Middle: quaternion lanes drawn as arrows that rotate and shrink each step by the chosen rate, with the fade rate and the keep factor shown as two sides of a right triangle inscribed in a unit circle. Right: retention of one remembered token over 32 steps for several table rates, each a clean power of two, beside the historical continuous curve.](../figures/mechanisms/recurrence-gates.svg)
+![recurrence gates: what happens, and the math](../figures/mechanisms/recurrence-gates.svg)
 
 *A table of 16 fixed clocks replaces a smooth dial. Each step multiplies the old state by the chosen rate and a rotation, and adds new input scaled by the matching keep factor.*
 

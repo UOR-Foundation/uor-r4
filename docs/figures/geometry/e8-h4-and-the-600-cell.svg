@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 430" width="960" height="430" role="img" aria-labelledby="t d">
+<title id="t">E8, H4 and the 600-cell</title>
+<desc id="d">The lattices and symmetry groups behind memory and read geometry. Steps: E8: 8D lattice|nearest point; H4: 600-cell symmetry|120 roots; Icosians: unit quaternions|120 of them. Math: λ ∈ E8: nearest lattice point H4 has 120 roots, the 600-cell&#x27;s vertices icosians = binary icosahedral group. Used by E8 orbit memory and read geometry.|Research forms, not the current path.</desc>
+<style>
+svg { --bg:#fff; --ink:#1f2328; --body:#2b3138; --muted:#57606a; --rule:#d0d7de; --panel:#f6f8fa; --green:#007a5e; --blue:#0072b2; --orange:#b06d00; }
+@media (prefers-color-scheme: dark) { svg { --bg:#0d1117; --ink:#e6edf3; --body:#c9d1d9; --muted:#8b949e; --rule:#30363d; --panel:#161b22; --green:#3fb950; --blue:#58a6ff; --orange:#f0b72f; } }
+.bg{fill:var(--bg)} text{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif;fill:var(--ink)}
+.title{font-size:18px;font-weight:600}.sub{font-size:11.5px;fill:var(--muted)}.head{font-size:12.5px;font-weight:600}
+.lbl{font-size:10.5px;fill:var(--body)}.note{font-size:10px;fill:var(--muted)}.card{fill:var(--panel);stroke:var(--rule);stroke-width:1.5}
+.arrow{stroke:var(--muted);stroke-width:1.6;fill:none}.math{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12.5px;fill:var(--ink)}
+</style>
+<rect class="bg" width="960" height="430"/>
+<text class="title" x="24" y="30">E8, H4 and the 600-cell</text>
+<text class="sub" x="24" y="48">The lattices and symmetry groups behind memory and read geometry.</text>
+<rect class="card" x="24" y="66" width="288" height="104" rx="8"/>
+<text class="head" x="38" y="90">E8</text>
+<text class="lbl" x="38" y="112">8D lattice</text>
+<text class="lbl" x="38" y="128">nearest point</text>
+<path class="arrow" d="M314 118 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="332" y="66" width="288" height="104" rx="8"/>
+<text class="head" x="346" y="90">H4</text>
+<text class="lbl" x="346" y="112">600-cell symmetry</text>
+<text class="lbl" x="346" y="128">120 roots</text>
+<path class="arrow" d="M622 118 h12 m-5 -4 l5 4 l-5 4"/>
+<rect class="card" x="640" y="66" width="288" height="104" rx="8"/>
+<text class="head" x="654" y="90">Icosians</text>
+<text class="lbl" x="654" y="112">unit quaternions</text>
+<text class="lbl" x="654" y="128">120 of them</text>
+<rect class="card" x="24" y="190" width="912" height="140" rx="8"/>
+<text class="head" x="40" y="214">The math</text>
+<text class="math" x="40" y="238">λ ∈ E8: nearest lattice point</text>
+<text class="math" x="40" y="262">H4 has 120 roots, the 600-cell&#x27;s vertices</text>
+<text class="math" x="40" y="286">icosians = binary icosahedral group</text>
+<rect class="card" x="24" y="346" width="912" height="64" rx="8"/>
+<text class="note" x="40" y="368">Used by E8 orbit memory and read geometry.</text>
+<text class="note" x="40" y="384">Research forms, not the current path.</text>
+</svg>
