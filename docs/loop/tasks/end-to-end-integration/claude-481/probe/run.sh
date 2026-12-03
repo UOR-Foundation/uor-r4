@@ -21,7 +21,8 @@ WROWS=$W/c479/run1/f0-vectors.json
 G=5340   # claude-480's scale-matched gain for claude-477; the scaled arm is run but not read
 if [[ -e "$RUN" ]]; then echo "refusing to overwrite $RUN" >&2; exit 1; fi
 for pair in "$B 7b6f15f919097e44" "$T a9fb13f70c69ffe5" "$S477 ef63baca40419e30" "$WROWS 85a190f5bb623b1e" \
-            "$W/c479/run1/panels.json 0cd7ba72f8836d89" "$R480/s477.json $(grep ' s477.json$' $R480/reports.sha256 | cut -c1-16)"; do
+            "$W/c479/run1/panels.json 0cd7ba72f8836d89" "$R480/s477.json 16021ba5871abc52" "$R480/s477-rows.json 5a0f18f85dfddabf" \
+            "$R480/s468.json 34a086c3636bb5b9" "$R480/s468-rows.json a1257625e7d5d990"; do
   f=${pair% *}; want=${pair##* }
   [[ -n "$want" && "$(sha256sum "$f" | cut -c1-16)" == "$want" ]] || { echo "INPUT OFF ITS PIN: $f" >&2; exit 10; }
 done
@@ -63,11 +64,12 @@ count() { # rows.json label
      job_wordings: ([$r[] | select(.slot == "job")] | group_by(.wording) | map({wording: .[0].wording} + tally(.))),
      rows_without_both_facts: ([.[] | select(.arm == "raw" and .part1 == null)] | length)}' "$1"
 }
+cp "$R480/s468.json" s468.json   # for the cross-check below
 count "$R480/s468-rows.json" claude-468-s5000 > count-s468.json
 count s477-rows.json claude-477-s5000 > count-s477.json
 for s in s2000 s3500 s5000; do count "s481-$s-rows.json" "claude-481-$s" > "count-s481-$s.json"; done
 # Cross-check: the join counts every raw job and home row as probe480 itself did.
-for A in s477 s481-s2000 s481-s3500 s481-s5000; do
+for A in s468 s477 s481-s2000 s481-s3500 s481-s5000; do
   jq -e --slurpfile c "count-$A.json" '(.part1.job_asked.first_raw.right + .part1.job_failing.first_raw.right) == $c[0].job_all.raw
       and .part1.home_all.first_raw.right == $c[0].home_all.raw' "$A.json" > /dev/null \
     || { echo "[$A] THE JOIN COUNTS DIFFER FROM probe480'S" >&2; exit 9; }
