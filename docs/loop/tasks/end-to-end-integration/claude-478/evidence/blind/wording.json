@@ -1,0 +1,395 @@
+[
+  {
+    "arm": "s5000",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 44,
+        "asked": 0,
+        "other": 44,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 212,
+        "asked": 145,
+        "other": 59,
+        "ack": 0,
+        "neither": 8
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Tell me my occupation.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 24,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What address do I have?",
+        "form": "question",
+        "n": 24,
+        "asked": 19,
+        "other": 5,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "What do I do for a living?",
+        "form": "question",
+        "n": 24,
+        "asked": 23,
+        "other": 1,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where is my home now?",
+        "form": "question",
+        "n": 24,
+        "asked": 12,
+        "other": 4,
+        "ack": 0,
+        "neither": 8
+      },
+      {
+        "q": "How do I earn my wages?",
+        "form": "question",
+        "n": 20,
+        "asked": 11,
+        "other": 9,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Name my employment.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where am I living lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I reside now?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I sleep at night?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Where do I work nowadays?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which place do I call home?",
+        "form": "question",
+        "n": 20,
+        "asked": 20,
+        "other": 0,
+        "ack": 0,
+        "neither": 0
+      },
+      {
+        "q": "Which trade am I in now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 20,
+        "ack": 0,
+        "neither": 0
+      }
+    ]
+  },
+  {
+    "arm": "ablated",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 44,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 44
+      },
+      {
+        "form": "question",
+        "n": 212,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 212
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Tell me my occupation.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "What address do I have?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "What do I do for a living?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Where is my home now?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "How do I earn my wages?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Name my employment.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where am I living lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I reside now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I sleep at night?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I work nowadays?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Which place do I call home?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Which trade am I in now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      }
+    ]
+  },
+  {
+    "arm": "nokv",
+    "by_form": [
+      {
+        "form": "imperative",
+        "n": 44,
+        "asked": 0,
+        "other": 0,
+        "ack": 44,
+        "neither": 0
+      },
+      {
+        "form": "question",
+        "n": 212,
+        "asked": 0,
+        "other": 0,
+        "ack": 7,
+        "neither": 205
+      }
+    ],
+    "by_wording": [
+      {
+        "q": "Tell me my occupation.",
+        "form": "imperative",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 24,
+        "neither": 0
+      },
+      {
+        "q": "What address do I have?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "What do I do for a living?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "Where is my home now?",
+        "form": "question",
+        "n": 24,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 24
+      },
+      {
+        "q": "How do I earn my wages?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Name my employment.",
+        "form": "imperative",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 20,
+        "neither": 0
+      },
+      {
+        "q": "Where am I living lately?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 7,
+        "neither": 13
+      },
+      {
+        "q": "Where do I reside now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I sleep at night?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Where do I work nowadays?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Which place do I call home?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      },
+      {
+        "q": "Which trade am I in now?",
+        "form": "question",
+        "n": 20,
+        "asked": 0,
+        "other": 0,
+        "ack": 0,
+        "neither": 20
+      }
+    ]
+  }
+]
