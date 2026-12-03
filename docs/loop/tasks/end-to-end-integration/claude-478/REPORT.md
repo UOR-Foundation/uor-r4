@@ -30,9 +30,9 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0q
 
 **Kit identity, before the sealed panel was read.** claude-469's `butterfly-v4` build (`3b9f59a3…`) re-scored claude-477's `s5000` on `m2-fresh256` and reproduced claude-477's run on every field the check reads:
 
-- digest `64faae4f…0c08c`;
-- 72 pairs, 197 complete;
-- `gates_checked` true, `positions > 0`, 0 GPU diffs.
+- [claude] digest `64faae4f…0c08c`;
+- [claude] 72 pairs, 197 complete;
+- [claude] `gates_checked` true, `positions > 0`, 0 GPU diffs.
 
 **Blind, the sealed panel** ([summary.json](evidence/blind/summary.json)):
 
@@ -59,24 +59,24 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0q
 | home | "Where do I sleep at night?" | question | 20 | 20 | 0 | 0 | 0 |
 | home | "Which place do I call home?" | question | 20 | 20 | 0 | 0 | 0 |
 
-- By form: the two imperatives (44 rows, both job wordings) give the other fact on all 44. Questions give their own fact on 145/212.
-- "Own fact" is `wording.jq`'s `asked` (the asked value appears in the reply). Its total, 145, equals `value_in_reply` and is above the 126 rows that `fresh256-replay` scores complete.
-- **Overlap** ([overlap.json](evidence/blind/overlap.json)): 0 of 66 distinct panel turns and 0 of 12 distinct questions occur in the v2-noack training file.
+- [claude] By form: the two imperatives (44 rows, both job wordings) give the other fact on all 44. Questions give their own fact on 145/212.
+- [claude] "Own fact" is `wording.jq`'s `asked` (the asked value appears in the reply). Its total, 145, equals `value_in_reply` and is above the 126 rows that `fresh256-replay` scores complete.
+- [claude] **Overlap** ([overlap.json](evidence/blind/overlap.json)): 0 of 66 distinct panel turns and 0 of 12 distinct questions occur in the v2-noack training file.
 
 **Rival explanations, scored against the SHEET's falsifiers (§5):**
 
-- R1 (the acknowledgement failure is gone blind too): **supported.** 0 acknowledgement replies of 256; the rule allowed ≤ 4.
-- R2 (the read follows a cue word, not the slot): **partly clustered**, the SHEET's in-between class. Four wordings each send 15 or more rows to the other fact: the two job imperatives and two job questions, with 24, 20, 20 and 20 rows. The rule needed two or fewer for "supported".
-  - [claude]'s reading: all four are job wordings. The only job wordings that work, "What do I do for a living?" (23/24) and "How do I earn my wages?" (11/20), are the two that name neither a place ("Where…") nor a slot noun in an imperative. The table cannot tell which of these features carries the cue: 6 wordings are too few, and form and noun vary together.
-- R3 (home strong, job weak): **supported.** Home own-fact rate 111/128 = 86.7% (≥ 85%); job 34/128 = 26.6%, 60 points lower.
-- R4 (the 72 is mostly selection on the development panel): **supported.** 7 is under the pre-set 29.
+- [claude] R1 (the acknowledgement failure is gone blind too): **supported.** 0 acknowledgement replies of 256; the rule allowed ≤ 4.
+- [claude] R2 (the read follows a cue word, not the slot): **partly clustered**, the SHEET's in-between class. Four wordings each send 15 or more rows to the other fact: the two job imperatives and two job questions, with 24, 20, 20 and 20 rows. The rule needed two or fewer for "supported".
+  - [claude]'s reading: all four are job wordings. The only job wordings that work, "What do I do for a living?" (23/24) and "How do I earn my wages?" (11/20), are the only job questions that open with neither "Where…" nor "Which…"; the failing four are the two imperatives, "Where do I work nowadays?" and "Which trade am I in now?". The table cannot tell which feature carries the cue: 6 wordings are too few, and opening word, form and noun vary together.
+- [claude] R3 (home strong, job weak): **supported.** Home own-fact rate 111/128 = 86.7% (≥ 85%); job 34/128 = 26.6%, 60 points lower.
+- [claude] R4 (the 72 is mostly selection on the development panel): **supported.** 7 is under the pre-set 29.
 
 **M1** ([m1-sealed.json](evidence/m1-sealed.json)), on the sealed panel:
 
-- **Replay:** the laptop CPU replay (`butterfly-v4` `d734d1e5…`, the non-CUDA build claude-477 used, integer crate from `6f670c82`) gives Wick's digest, `f2ecc9e2…acc3`.
-- **Client:** the laptop client (`uor-chat` `55253362…`) gives Wick's replies, byte for byte, on all 256 rows (sha `e31fe916…12fd`, 0 errors, 44 s).
-- **Speed:** decode runs at 1,573.5 tok/s on the laptop CPU and 763.0 tok/s on Wick, where the GPU replay also runs its CPU cross-check.
-- `verdict.json` was written on Wick, which cannot see the laptop, so it leaves `instrument_complete: false` and `m1_digest: "pending"`. These checks close those fields, and the instrument is complete.
+- [claude] **Replay:** the laptop CPU replay (`butterfly-v4` `d734d1e5…`, the non-CUDA build claude-477 used, integer crate from `6f670c82`) gives Wick's digest, `f2ecc9e2…acc3`.
+- [claude] **Client:** the laptop client (`uor-chat` `55253362…`) gives Wick's replies, byte for byte, on all 256 rows (sha `e31fe916…12fd`, 0 errors, 44 s).
+- [claude] **Speed:** decode runs at 1,573.5 tok/s on the laptop CPU and 763.0 tok/s on Wick, where the GPU replay also runs its CPU cross-check.
+- [claude] `verdict.json` was written on Wick, which cannot see the laptop, so it leaves `instrument_complete: false` and `m1_digest: "pending"`. These checks close those fields, and the instrument is complete.
 
 ## Checks run at the head
 
