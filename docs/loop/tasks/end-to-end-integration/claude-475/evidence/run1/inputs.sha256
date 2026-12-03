@@ -1,0 +1,14 @@
+c69d339d7a7c7a3fea7141cba016d389a262e60d3a2a5f02d9db7046e9f17eae  /mnt/plexpool/uor-r4-corpus/runs/20261129-claude-448-full-f0-fa-r2/artifacts/v4f_d1024_l6_h8sk16_band1_sorted.uorbfy04
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /home/callard/work/claude/c453/chat/tokenizer.json
+03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561  /home/callard/work/claude/c471/data/dialogs-v3.json
+71c43cef32dfa01ff2f53e186d551d3e7514f49e4c9cba726ae9405abdbe8d96  /home/callard/work/claude/c475/src/docs/loop/tasks/end-to-end-integration/claude-475/gate0n/../../claude-461/gate0d/data.json
+49ba139f222e304b14e6fd5611cc681fa3db7cf1dfa9823956c36e29abdfc11f  /home/callard/work/claude/c475/src/docs/loop/tasks/end-to-end-integration/claude-475/gate0n/../../claude-462/gate0e/data.json
+1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a  /home/callard/work/claude/c461/panel/inputs.json
+3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be  /home/callard/work/claude/c461/panel/labels.json
+85b3f40269956c58102b10936741c3ae1b2a7080b8a80c6ceca41c135df7a45a  /home/callard/work/claude/c475/src/docs/loop/tasks/end-to-end-integration/claude-475/gate0n/run-dev.sh
+b5c90e2c957c57e688fddd0f9c3ef9aae0de8b244d7924f664aaf150147961e4  /home/callard/work/claude/c475/src/docs/loop/tasks/end-to-end-integration/claude-475/gate0n/../../claude-468/gate0h/wording.jq
+4545159df79cb1a7b73f3f45285b4dd763a381246f11d4746384d47914b0388a  /home/callard/work/claude/c475/src/docs/loop/tasks/end-to-end-integration/claude-475/gate0n/../../claude-466/gate0f/fresh-client.sh
+1bf6cd0a62fb40152d0d87c1f4c8f68a56f5731938c4c8aab3f4c0c4306e3b74  /home/callard/work/claude/c475/src/docs/loop/tasks/end-to-end-integration/claude-475/gate0n/../../claude-462/gate0e/score.sh
+85ef7d3bcb0f79af2ce1c6c8f15f19da22f2677913a025f15709ddead74c2bfe  /home/callard/work/claude/c475/target-cuda/release/butterfly-v4
+a19858fefba422b1d9dac5742e58bf035f95a8b4ab92de4d260844e85e924f0b  /home/callard/work/claude/c475/target-chat/release/uor-chat
+ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670  /mnt/plexpool/uor-r4-corpus/runs/20261127-antigravity-gate0-d87-proto2/corpus/train.tokens.u16
