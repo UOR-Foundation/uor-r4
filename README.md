@@ -144,6 +144,9 @@ Cite the software with [CITATION.cff](CITATION.cff) (GitHub's "Cite this reposit
 <details>
 <summary><strong>Acknowledgements</strong></summary>
 
+Every contributor, with the GitHub and LinkedIn links we can confirm, is in
+**[CONTRIBUTORS.md](CONTRIBUTORS.md)**. A missing link is a gap to fill, not a claim about the person.
+
 - **Alex Flom** (UOR Foundation, [@afflom](https://github.com/afflom)): the upstream UOR framework, addressing and Lean sources this project builds on, and review of its early design.
 - **Ari** (UOR, [@auser](https://github.com/auser)): migrated the transformerless engine into this workspace and authored the R4G1/graph-compiler design and early certify measurement work.
 - **Maura** (UOR, [@maurathat](https://github.com/maurathat)): UOR contributions including uor-addr, and a README correction here (PR #235).
