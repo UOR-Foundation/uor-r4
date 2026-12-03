@@ -1,0 +1,21 @@
+{
+  "unit": "claude-477",
+  "what": "laptop (M1) CPU fresh256-replay and uor-chat of s5000 on m2-fresh256; per-row replies are not committed",
+  "checkpoint_sha256": "ef63baca40419e30d80838428429cea6349db51f2b1e15146559845df6c0a076",
+  "laptop_replay_digest": "64faae4fd1c31a06c56ce8d02973ba96c218f61ec5ce3c0098d9964ac1b0c08c",
+  "wick_gpu_replay_digest": "64faae4fd1c31a06c56ce8d02973ba96c218f61ec5ce3c0098d9964ac1b0c08c",
+  "digest_equal": true,
+  "complete": 197,
+  "pairs": 72,
+  "decode_tok_per_s_x1000": 1537655,
+  "laptop_client_replies_sha256": "fd2d6cf2ea5592b00f7032c332f4050e81dab525e49c174c0e182feba1c203f9",
+  "wick_client_replies_sha256": "fd2d6cf2ea5592b00f7032c332f4050e81dab525e49c174c0e182feba1c203f9",
+  "client_equal": true,
+  "client_rows": 256,
+  "client_errors": 0,
+  "client_wall_s": 43,
+  "laptop_uor_chat_sha256": "55253362b066df6f6ece999a24b8a12732112cb62b44ec56545496ec6620ada3",
+  "laptop_uor_chat_built_from": "6f670c82f3895696c64df5c715041c53c322d83d (--features chat-client,butterfly-v4-client)",
+  "laptop_butterfly_v4_sha256": "d734d1e57952827daa84150daecf79f8060dbba54bfd10504f82f284a3b7dc5e",
+  "laptop_butterfly_v4_built_from": "this branch, with crates/uor-r4-integer from 6f670c82 (non-CUDA)"
+}
