@@ -1,0 +1,33 @@
+warning: function `norms` is never used
+   --> src/main.rs:139:4
+    |
+139 | fn norms(xs: &[i64]) -> Value {
+    |    ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `geometry_dot` is never used
+   --> src/main.rs:170:4
+    |
+170 | fn geometry_dot(a: &[i64], b: &[i64]) -> Value {
+    |    ^^^^^^^^^^^^
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+
+S44: all paired shared-parameter probes completed seed=44
+S44: all paired shared-parameter probes completed seed=45
+S44: all paired shared-parameter probes completed seed=46
+S44: all paired shared-parameter probes completed seed=47
+S44: all paired shared-parameter probes completed seed=48
+S44: all paired shared-parameter probes completed seed=49
+S44: all paired shared-parameter probes completed seed=50
+S44: all paired shared-parameter probes completed seed=51
+S44: native optimizer and heldout evaluation completed arm correct_estimator_descent
+S44: native optimizer and heldout evaluation completed arm correct_estimator_reverse
+S44: native optimizer and heldout evaluation completed arm exchanged_estimator_descent
+S44: native optimizer and heldout evaluation completed arm exchanged_estimator_reverse
+S44: native optimizer and heldout evaluation completed arm zero_gradient
