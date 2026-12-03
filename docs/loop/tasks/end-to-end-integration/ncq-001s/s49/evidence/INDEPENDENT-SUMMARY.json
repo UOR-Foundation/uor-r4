@@ -1,0 +1,471 @@
+{
+  "all_4_original_adamw_128step_arms_verified": true,
+  "article1_holdout_gate": true,
+  "fixed_training_panels": true,
+  "native_original_ntp_step128": {
+    "balanced_copy": {
+      "article1": 11981441,
+      "novel": 21503023,
+      "ordinary": 5228570,
+      "train2": 2628762,
+      "train8": 8699869
+    },
+    "balanced_reverse": {
+      "article1": 16066674,
+      "novel": 33569288,
+      "ordinary": 5224072,
+      "train2": 4419757,
+      "train8": 17573663
+    },
+    "unbalanced_copy": {
+      "article1": 12298217,
+      "novel": 21973051,
+      "ordinary": 5228549,
+      "train2": 2628026,
+      "train8": 9963971
+    },
+    "zero": {
+      "article1": 16080924,
+      "novel": 33208542,
+      "ordinary": 5227190,
+      "train2": 4428874,
+      "train8": 17601860
+    }
+  },
+  "new_checkpoint_promoted": false,
+  "novel_16_lexical_and_order_variation_verified": true,
+  "novel_compare_balanced_minus_unbalanced": {
+    "greedy": 1,
+    "positive": 1
+  },
+  "novel_position_invariance_gate": false,
+  "ordinary_text_holdout_gate": false,
+  "original_checkpoint_tokenizer_verified": true,
+  "original_full_native_backward_independently_derived": false,
+  "qualified_general_learning": false,
+  "receipt_rows": 215,
+  "receipt_sha256": "ce3f201c36c9ba52e90af780c73ef04e0dafaf16e3e8cb1b6a51b7cac3e2a654",
+  "reciprocal_gold_positive_gate": false,
+  "s21_test_sealed": true,
+  "schema": "ncq001s49/independent-audit/1",
+  "source_address_training": false,
+  "source_evaluation_metrics": {
+    "balanced_copy@0:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 8,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "balanced_copy@128:novel_unseen_context": {
+      "by_order": {
+        "False": {
+          "greedy": 1,
+          "n": 8,
+          "positive": 5
+        },
+        "True": {
+          "greedy": 2,
+          "n": 8,
+          "positive": 5
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 1,
+          "n": 8,
+          "positive": 5
+        },
+        "1": {
+          "greedy": 2,
+          "n": 8,
+          "positive": 5
+        }
+      },
+      "count": 16,
+      "gold_positive": 10,
+      "gold_rank1": 7,
+      "gold_top8": 16,
+      "greedy_correct": 3,
+      "reciprocal_gold_positive": 2,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "balanced_copy@128:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 2,
+          "n": 8,
+          "positive": 4
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 6
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 2,
+          "n": 8,
+          "positive": 6
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 4
+        }
+      },
+      "count": 16,
+      "gold_positive": 10,
+      "gold_rank1": 7,
+      "gold_top8": 15,
+      "greedy_correct": 2,
+      "reciprocal_gold_positive": 2,
+      "reciprocal_gold_rank1": 2,
+      "reciprocal_greedy_correct": 0
+    },
+    "balanced_reverse@0:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 8,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "balanced_reverse@128:novel_unseen_context": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 0,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "balanced_reverse@128:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 0,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "unbalanced_copy@0:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 8,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "unbalanced_copy@128:novel_unseen_context": {
+      "by_order": {
+        "False": {
+          "greedy": 1,
+          "n": 8,
+          "positive": 4
+        },
+        "True": {
+          "greedy": 1,
+          "n": 8,
+          "positive": 5
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 1,
+          "n": 8,
+          "positive": 5
+        },
+        "1": {
+          "greedy": 1,
+          "n": 8,
+          "positive": 4
+        }
+      },
+      "count": 16,
+      "gold_positive": 9,
+      "gold_rank1": 7,
+      "gold_top8": 16,
+      "greedy_correct": 2,
+      "reciprocal_gold_positive": 1,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "unbalanced_copy@128:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 2,
+          "n": 8,
+          "positive": 4
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 6
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 2,
+          "n": 8,
+          "positive": 6
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 4
+        }
+      },
+      "count": 16,
+      "gold_positive": 10,
+      "gold_rank1": 4,
+      "gold_top8": 14,
+      "greedy_correct": 2,
+      "reciprocal_gold_positive": 2,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "zero@0:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 8,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "zero@128:novel_unseen_context": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 1
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 1
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 1
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 1
+        }
+      },
+      "count": 16,
+      "gold_positive": 2,
+      "gold_rank1": 0,
+      "gold_top8": 9,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    },
+    "zero@128:s25_exposed": {
+      "by_order": {
+        "False": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "True": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "by_queried_side": {
+        "0": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        },
+        "1": {
+          "greedy": 0,
+          "n": 8,
+          "positive": 0
+        }
+      },
+      "count": 16,
+      "gold_positive": 0,
+      "gold_rank1": 0,
+      "gold_top8": 8,
+      "greedy_correct": 0,
+      "reciprocal_gold_positive": 0,
+      "reciprocal_gold_rank1": 0,
+      "reciprocal_greedy_correct": 0
+    }
+  },
+  "stage_counts": {
+    "evaluation": 192,
+    "gradient_seal": 1,
+    "input_seal": 1,
+    "integrity_gate": 1,
+    "novel_panel_loss": 4,
+    "state": 16
+  },
+  "train_descent_versus_reverse_gate": true
+}
