@@ -1,0 +1,185 @@
+{
+  "dev": {
+    "capture_offset_to_nearest_true_actor_end": {
+      "0": 8,
+      "3": 2
+    },
+    "counts": {
+      "all_three_correct": 0,
+      "any_writer_correct": 4,
+      "both_writers_correct": 0,
+      "commits": 6,
+      "correct_query_capture": 0,
+      "correct_source_capture": 4,
+      "prompts": 32,
+      "query_captures": 4,
+      "query_correct": 0,
+      "source_captures": 6,
+      "vetoes": 8,
+      "wrong_capture": 2
+    },
+    "first_wrong_capture_offset_from_first_source_actor_end": {},
+    "per_wording": {
+      "0": {
+        "commits": 0,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 0,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 0,
+        "wrong_capture": 0
+      },
+      "1": {
+        "commits": 6,
+        "correct_query_capture": 0,
+        "correct_source_capture": 4,
+        "formatted": 2,
+        "prompts": 8,
+        "query_captures": 4,
+        "source_captures": 6,
+        "wrong_capture": 2
+      },
+      "2": {
+        "commits": 0,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 0,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 0,
+        "wrong_capture": 0
+      },
+      "3": {
+        "commits": 0,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 0,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 0,
+        "wrong_capture": 0
+      }
+    },
+    "sha256": "95013996c5e5c630f1267b8793fe9c5b868f06b9cd2de3b2d7d354751637634a"
+  },
+  "no_model_fit_or_threshold_change": true,
+  "original_S21_TEST_unopened": true,
+  "posthoc": {
+    "capture_offset_to_nearest_true_actor_end": {
+      "0": 16
+    },
+    "counts": {
+      "all_three_correct": 0,
+      "any_writer_correct": 16,
+      "both_writers_correct": 0,
+      "commits": 16,
+      "correct_query_capture": 0,
+      "correct_source_capture": 16,
+      "prompts": 32,
+      "query_captures": 0,
+      "query_correct": 0,
+      "source_captures": 16,
+      "vetoes": 0,
+      "wrong_capture": 0
+    },
+    "first_wrong_capture_offset_from_first_source_actor_end": {},
+    "per_wording": {
+      "0": {
+        "commits": 8,
+        "correct_query_capture": 0,
+        "correct_source_capture": 8,
+        "formatted": 2,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 8,
+        "wrong_capture": 0
+      },
+      "1": {
+        "commits": 8,
+        "correct_query_capture": 0,
+        "correct_source_capture": 8,
+        "formatted": 2,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 8,
+        "wrong_capture": 0
+      },
+      "2": {
+        "commits": 0,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 0,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 0,
+        "wrong_capture": 0
+      },
+      "3": {
+        "commits": 0,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 0,
+        "prompts": 8,
+        "query_captures": 0,
+        "source_captures": 0,
+        "wrong_capture": 0
+      }
+    },
+    "sha256": "b36b4af07d4b2282848aca025ec4f936ad558b09d17d2139907117bd2076fe03"
+  },
+  "prospective": {
+    "capture_offset_to_nearest_true_actor_end": {
+      "-2": 1,
+      "1": 14,
+      "2": 16
+    },
+    "counts": {
+      "all_three_correct": 0,
+      "any_writer_correct": 0,
+      "both_writers_correct": 0,
+      "commits": 30,
+      "correct_query_capture": 0,
+      "correct_source_capture": 0,
+      "prompts": 64,
+      "query_captures": 0,
+      "query_correct": 0,
+      "source_captures": 31,
+      "vetoes": 0,
+      "wrong_capture": 31
+    },
+    "first_wrong_capture_offset_from_first_source_actor_end": {
+      "15": 12,
+      "16": 2,
+      "17": 6,
+      "18": 2,
+      "2": 4,
+      "28": 1
+    },
+    "per_wording": {
+      "0": {
+        "commits": 16,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 5,
+        "prompts": 32,
+        "query_captures": 0,
+        "source_captures": 17,
+        "wrong_capture": 17
+      },
+      "1": {
+        "commits": 14,
+        "correct_query_capture": 0,
+        "correct_source_capture": 0,
+        "formatted": 7,
+        "prompts": 32,
+        "query_captures": 0,
+        "source_captures": 14,
+        "wrong_capture": 14
+      }
+    },
+    "sha256": "789976a60d7c2f9b193dfd2f23258bd7fb8cede39fefc61a12a0036d4c3c1ecc"
+  },
+  "read_only_posthoc": true,
+  "schema": "ncq001s34-capture-localization/1"
+}
