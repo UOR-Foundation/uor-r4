@@ -240,14 +240,21 @@ mod tests {
         kv.o_gain_q12.fill(0); // isolate prediction-copy credit
         let mut mem = KvMemory::default();
         let mut last = None;
-        for (t, token) in [10u16, 70, 11, 71, 12, 72].iter().enumerate() {
+        // Thirteen tokens yield twelve actual memory entries, so top-eight
+        // really does exclude a causal candidate in this unit fixture.
+        for t in 0..13 {
+            let token = if t % 2 == 0 {
+                10 + t as u16
+            } else {
+                70 + t as u16
+            };
             let mut x = (0..dim)
                 .map(|d| 300 + d as i32 * 23 + t as i32 * 101)
                 .collect::<Vec<_>>();
             let embedding = (0..dim)
                 .map(|d| 100 + d as i16 * 3 + t as i16 * 7)
                 .collect::<Vec<_>>();
-            last = Some(kv_forward(&kv, &mut mem, &mut x, &embedding, *token).unwrap());
+            last = Some(kv_forward(&kv, &mut mem, &mut x, &embedding, token).unwrap());
         }
         let vocab_perm = (0..256).map(|i| i as u16).collect();
         (kv, mem, last.unwrap(), vocab_perm)
