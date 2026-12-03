@@ -1,0 +1,5 @@
+head=c79748c106c0cd38c0eb3a87ad885c30ea3c1f30 integer_from=6f670c82f3895696c64df5c715041c53c322d83d
+85ef7d3bcb0f79af2ce1c6c8f15f19da22f2677913a025f15709ddead74c2bfe  target-cuda/release/butterfly-v4
+a19858fefba422b1d9dac5742e58bf035f95a8b4ab92de4d260844e85e924f0b  target-chat/release/uor-chat
+0b73e9825464d14034283162091d3ba6e7bdf75cc022e29b742d7855b83949d8  kernels.ptx
+test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.31s

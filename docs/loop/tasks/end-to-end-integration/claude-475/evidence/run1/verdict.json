@@ -1,0 +1,280 @@
+{
+  "best": "kv4r-s2000",
+  "pairs_curve": [
+    0,
+    0,
+    0,
+    0,
+    0
+  ],
+  "P_exact": {
+    "kv4r-s500": 0,
+    "kv4r-s1000": 0,
+    "kv4r-s1500": 0,
+    "kv4r-s2000": 0,
+    "kv4r-s2500": 0,
+    "best-ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "kv4r-s500": 0,
+    "kv4r-s1000": 0,
+    "kv4r-s1500": 0,
+    "kv4r-s2000": 0,
+    "kv4r-s2500": 0,
+    "best-ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "kv4r-s500": 0,
+    "kv4r-s1000": 0,
+    "kv4r-s1500": 0,
+    "kv4r-s2000": 7,
+    "kv4r-s2500": 4,
+    "best-ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "kv4r-s500": 0,
+    "kv4r-s1000": 0,
+    "kv4r-s1500": 0,
+    "kv4r-s2000": 0,
+    "kv4r-s2500": 0,
+    "best-ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "kv4r-s500": 0,
+    "kv4r-s1000": 0,
+    "kv4r-s1500": 0,
+    "kv4r-s2000": 0,
+    "kv4r-s2500": 0,
+    "best-ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "kv4r-s500": 0,
+    "kv4r-s1000": 0,
+    "kv4r-s1500": 0,
+    "kv4r-s2000": 6,
+    "kv4r-s2500": 4,
+    "best-ablated": 0,
+    "nokv": 0
+  },
+  "current_job": {
+    "kv4r-s500": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "kv4r-s1000": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "kv4r-s1500": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "kv4r-s2000": {
+      "n": 84,
+      "asked": 2,
+      "other": 1,
+      "ack": 0,
+      "neither": 81
+    },
+    "kv4r-s2500": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "best-ablated": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 84
+    },
+    "nokv": {
+      "n": 84,
+      "asked": 0,
+      "other": 0,
+      "ack": 40,
+      "neither": 44
+    }
+  },
+  "now_job": {
+    "kv4r-s500": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    },
+    "kv4r-s1000": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    },
+    "kv4r-s1500": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    },
+    "kv4r-s2000": {
+      "n": 44,
+      "asked": 1,
+      "other": 1,
+      "ack": 0,
+      "neither": 42
+    },
+    "kv4r-s2500": {
+      "n": 44,
+      "asked": 1,
+      "other": 1,
+      "ack": 0,
+      "neither": 42
+    },
+    "best-ablated": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    },
+    "nokv": {
+      "n": 44,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 44
+    }
+  },
+  "current_home": {
+    "kv4r-s500": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "kv4r-s1000": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "kv4r-s1500": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "kv4r-s2000": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "kv4r-s2500": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "best-ablated": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 88
+    },
+    "nokv": {
+      "n": 88,
+      "asked": 0,
+      "other": 0,
+      "ack": 44,
+      "neither": 44
+    }
+  },
+  "now_home": {
+    "kv4r-s500": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 40
+    },
+    "kv4r-s1000": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 40
+    },
+    "kv4r-s1500": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 40
+    },
+    "kv4r-s2000": {
+      "n": 40,
+      "asked": 4,
+      "other": 4,
+      "ack": 0,
+      "neither": 32
+    },
+    "kv4r-s2500": {
+      "n": 40,
+      "asked": 3,
+      "other": 3,
+      "ack": 0,
+      "neither": 34
+    },
+    "best-ablated": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 0,
+      "neither": 40
+    },
+    "nokv": {
+      "n": 40,
+      "asked": 0,
+      "other": 0,
+      "ack": 20,
+      "neither": 20
+    }
+  },
+  "CONTROLS_ZERO": true,
+  "PAIRS_80": false,
+  "CURRENT_JOB_60": false,
+  "NOW_JOB_32": false,
+  "ROLE_SWAPPED_QUARTER": false,
+  "PASS": false,
+  "PEAK_ABOVE_474_S2000": false,
+  "PEAK_STEP": 2000,
+  "HOLDS_AFTER_PEAK": true,
+  "M1": "pending: PASS stands only once the laptop client equals Wick on m2-fresh256 (REPORT)",
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0
+}

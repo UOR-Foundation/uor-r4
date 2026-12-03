@@ -1,0 +1,73 @@
+{
+  "arm": "kv-ptr-adv",
+  "artifact_bytes": 21814348,
+  "base_sha256": "c69d339d7a7c7a3fea7141cba016d389a262e60d3a2a5f02d9db7046e9f17eae",
+  "batch": 32,
+  "batch_order_sha256": "40bf663b9c315cc3520640bc2fa417db9c220bf5d77ea96ef583a7143588ed5a",
+  "checkpoint_sha256": "0d4963bdb5a436a0ac4aa8d256563f45733ef8ec5fa5ea69d00092d5c81c87ef",
+  "copy_pointer": {
+    "advance": true,
+    "b_q14": [
+      1042
+    ],
+    "dim": 1024,
+    "extra_b_q14": [
+      1046,
+      986,
+      1040
+    ],
+    "heads": 4,
+    "w_max_abs": 234,
+    "w_nonzero": 1021
+  },
+  "curve": [
+    {
+      "loss_q15": 652331,
+      "lr_q8": 1989,
+      "step": 1
+    },
+    {
+      "loss_q15": 385581,
+      "lr_q8": 256,
+      "step": 30
+    }
+  ],
+  "data_sha256": "03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561",
+  "documents": 7125,
+  "epochs_started": 1,
+  "eps": 16,
+  "freeze_below": 4,
+  "frozen_params": 5784576,
+  "frozen_slices": 165,
+  "kv_heads": 4,
+  "kv_trunk_grad": true,
+  "lr_q8_init": 8192,
+  "o_gain": {
+    "max_abs_q12": 281,
+    "mean_abs_q12": 255,
+    "nonzero": 1024
+  },
+  "o_gain_init_q12": 256,
+  "params": 10903044,
+  "seconds": 46,
+  "seed": 20261130,
+  "sft_eos_shift": 2,
+  "snapshots": [
+    {
+      "checkpoint_sha256": "af712322ec85326646f7e5207b3018731ce3d03cbcdea8fc3e6a6af4e865e8f3",
+      "path": "a.uorbfy04.step-000010",
+      "step": 10
+    },
+    {
+      "checkpoint_sha256": "857bdece4ffa70919212822b463ab9c56616e04258456fe83ad3521c9f43a8fb",
+      "path": "a.uorbfy04.step-000020",
+      "step": 20
+    }
+  ],
+  "steps": 30,
+  "stride": 175,
+  "supervised_tokens": 113858,
+  "unit": "claude-474",
+  "wd_shift": 20,
+  "what": "gate0b-train"
+}

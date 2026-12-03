@@ -1,0 +1,11 @@
+[claude] claude-475 M1 step, laptop (Apple Silicon, macOS), 2026-12-03T00:48:55Z
+checkpoint 335c37c670e271ae75024268401ec9e3115dd3d79ad1eeddf913feb3b6cd44bc (kv4r-s2000, the best dev snapshot, copied from Wick)
+tokenizer a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377
+panel inputs 1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a labels 3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be
+build copy: branch d7b4cd7854dac8ffc2c3d394fdcf471e18696ab2 + crates/uor-r4-integer from 6f670c82f3895696c64df5c715041c53c322d83d
+uor-chat (laptop) a1fe0e88491cbf18a27316397b38ea0fa8a82132ce68b0a759bc4b5868495256
+butterfly-v4 (laptop, non-CUDA) d722c4e65407e4f0f152c7d1151f80995c8ebb575430d738e9dac040146fcb39
+client replies (k, reply, stop) laptop sha 5629a3480483994cc90b8f41a630391200fdf7b12c891d3ee103fb3073477318 wick sha 5629a3480483994cc90b8f41a630391200fdf7b12c891d3ee103fb3073477318
+client: laptop == Wick on 256/256 rows (text and stop)
+replay digest laptop d5e2a81fb6ce2fb4f35e57bd31659ec1e9eb781976b017de7877cf1d1d62039e wick d5e2a81fb6ce2fb4f35e57bd31659ec1e9eb781976b017de7877cf1d1d62039e
+decode_tok_per_s_x1000 laptop CPU 1422032; Wick GPU replay 764719
