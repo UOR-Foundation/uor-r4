@@ -1019,6 +1019,36 @@ pub fn copy_votes(
 }
 
 #[allow(clippy::too_many_arguments)]
+
+/// S40 research-only high-precision integer optimizer state.
+/// M = 256 * raw first moment, V = 256 * raw second moment,
+/// R = signed Q8 weight-step remainder.
+#[derive(Debug, Default)]
+pub struct V4ErrorFeedbackState {
+    inner: std::cell::RefCell<V4FeedbackInner>,
+}
+#[derive(Debug, Default)]
+struct V4FeedbackInner {
+    m: Vec<i64>,
+    v: Vec<u128>,
+    residual_q8: Vec<i64>,
+    last_active: Option<usize>,
+}
+impl V4ErrorFeedbackState {
+    pub fn new() -> Self {Self::default()}
+    pub fn coordinate(&self, i:usize)->(i64,u128,i64){
+        let s=self.inner.borrow();
+        if i>=s.m.len(){(0,0,0)}
+        else{(s.m[i],s.v[i],s.residual_q8[i])}
+    }
+    pub fn allocated_coordinates(&self)->usize{self.inner.borrow().m.len()}
+    pub fn last_active_coordinate(&self)->Option<(usize,i64,u128,i64)> {
+        let s=self.inner.borrow();
+        let p=s.last_active?;
+        Some((p,s.m[p],s.v[p],s.residual_q8[p]))
+    }
+}
+
 fn adamw_update_slice_v4(
     weights: &mut [i16],
     grads: &[i64],
@@ -1089,6 +1119,75 @@ fn adamw_update_slice_v4(
         let step_i32 = stochastic_round_shift(delta_q8, 8, key);
         let next_w = (i32::from(weights[i]) - step_i32).clamp(-clamp_hi, clamp_hi);
         weights[i] = next_w as i16;
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn adamw_update_slice_feedback_v4(
+    weights:&mut [i16],grads:&[i64],_adam_m:&mut [i32],_adam_v:&mut [u64],
+    step_lr_q8:i32,clamp_hi:i32,is_q12:bool,is_sparse:bool,no_wd:bool,
+    wd_shift:u32,eps:u64,_step_seed:u64,cursor:&mut u64,
+    feedback:&V4ErrorFeedbackState,
+){
+    let base=*cursor as usize;
+    *cursor+=weights.len() as u64;
+    if step_lr_q8<=0{return;}
+    let mut state=feedback.inner.borrow_mut();
+    let need=base+weights.len();
+    if state.m.len()<need{
+        state.m.resize(need,0);state.v.resize(need,0);
+        state.residual_q8.resize(need,0);
+    }
+    let eff_wd=wd_shift.min(30);
+    let max_step=4i128*i128::from(step_lr_q8);
+    for i in 0..weights.len(){
+        let raw_g=grads[i];
+        if is_sparse && raw_g==0{continue;}
+        let pos=base+i;
+        if raw_g!=0 {state.last_active=Some(pos);}
+        let g=i128::from(raw_g.clamp(-(1i64<<28),1i64<<28));
+        let squared=(g*g) as u128;
+        let mn=(i128::from(state.m[pos])*7+g*256)/8;
+        let m=mn.clamp(i128::from(i64::MIN),i128::from(i64::MAX)) as i64;
+        let vn=state.v[pos].saturating_mul(63)
+            .saturating_add(squared.saturating_mul(256));
+        let v=vn/64;
+        state.m[pos]=m;state.v[pos]=v;
+        let root=crate::butterfly_rotor::isqrt_u128(v);
+        let denom=16u128.saturating_mul(root)
+            .saturating_add(u128::from(eps.max(1))*256);
+        let numerator=i128::from(m)*i128::from(step_lr_q8);
+        let div=i128::try_from(denom.min(i128::MAX as u128)).unwrap();
+        let grad_step=(numerator/div).clamp(-max_step,max_step);
+        let wd_term=if eff_wd>0 && !no_wd{
+            let shift=if is_q12{eff_wd.saturating_sub(3)}else{eff_wd};
+            let anchor=if is_q12{i128::from(Q12_ONE)}else{0};
+            let n=(i128::from(weights[i])-anchor)*i128::from(step_lr_q8);
+            if n>=0{n>>shift}else{-((-n)>>shift)}
+        }else{0};
+        let total=grad_step+wd_term+i128::from(state.residual_q8[pos]);
+        let step_int=total/256;
+        let rem=total-step_int*256;
+        let proposed=i128::from(weights[i])-step_int;
+        let next=proposed.clamp(-i128::from(clamp_hi),i128::from(clamp_hi));
+        weights[i]=next as i16;
+        state.residual_q8[pos]=if next==proposed{rem as i64}else{0};
+    }
+}
+
+#[allow(clippy::too_many_arguments)]
+fn adamw_update_slice_mode_v4(
+    weights:&mut [i16],grads:&[i64],adam_m:&mut [i32],adam_v:&mut [u64],
+    lr:i32,cap:i32,is_q12:bool,is_sparse:bool,no_wd:bool,
+    wd_shift:u32,eps:u64,seed:u64,cursor:&mut u64,
+    feedback:Option<&V4ErrorFeedbackState>,
+){
+    if let Some(state)=feedback{
+        adamw_update_slice_feedback_v4(weights,grads,adam_m,adam_v,
+            lr,cap,is_q12,is_sparse,no_wd,wd_shift,eps,seed,cursor,state);
+    }else{
+        adamw_update_slice_v4(weights,grads,adam_m,adam_v,
+            lr,cap,is_q12,is_sparse,no_wd,wd_shift,eps,seed,cursor);
     }
 }
 
@@ -1736,7 +1835,8 @@ impl ButterflyV4Model {
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
-            reset_on_bos, sft_eos_shift, grad, None, false, None)
+            reset_on_bos, sft_eos_shift, grad, None, false, None,
+            crate::prediction_competition::PredictionCreditMode::Combined)
     }
 
     /// S36 research-only prediction-driven source competition. Native sparse
@@ -1753,6 +1853,16 @@ impl ButterflyV4Model {
     pub fn accumulate_sequence_grad_prediction_competition_with_evidence(
         &self, tokens: &[u16], mask: &[u8], grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64, crate::prediction_competition::PredictionCompetitionEvidence)> {
+        self.accumulate_sequence_grad_credit_mode_with_evidence(
+            tokens, mask, grad, crate::prediction_competition::PredictionCreditMode::Combined)
+    }
+
+    /// S37 fixed research-only counterfactual backward ablations. Default native
+    /// BPTT and serving remain untouched. Returns observational candidate counts.
+    pub fn accumulate_sequence_grad_credit_mode_with_evidence(
+        &self, tokens: &[u16], mask: &[u8], grad: &mut ButterflyV4Grad,
+        mode: crate::prediction_competition::PredictionCreditMode,
+    ) -> Result<(u64, u64, crate::prediction_competition::PredictionCompetitionEvidence)> {
         let mut sess = self.new_session();
         let rows = if self.has_lookback() {
             lookback_rows_for_stream(tokens, self.cfg.vocab)
@@ -1761,7 +1871,8 @@ impl ButterflyV4Model {
         };
         let mut evidence = crate::prediction_competition::PredictionCompetitionEvidence::default();
         let (loss, count) = self.accumulate_sequence_grad_inner(tokens, mask, &rows,
-            &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true, Some(&mut evidence))?;
+            &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true,
+            Some(&mut evidence), mode)?;
         Ok((loss, count, evidence))
     }
 
@@ -1772,6 +1883,7 @@ impl ButterflyV4Model {
         sft_eos_shift: u32, grad: &mut ButterflyV4Grad, source: Option<&SourceObservation<'_>>,
         prediction_competition: bool,
         mut prediction_evidence: Option<&mut crate::prediction_competition::PredictionCompetitionEvidence>,
+        prediction_mode: crate::prediction_competition::PredictionCreditMode,
     ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
@@ -2018,7 +2130,7 @@ impl ButterflyV4Model {
                     if prediction_competition && mask[t + 1] != 0 {
                         let ev = crate::prediction_competition::kv_backward_step_prediction_competition(
                             kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st,
-                            gkv, &self.vocab_perm, prediction_copy_grads[t].as_ref(),
+                            gkv, &self.vocab_perm, prediction_copy_grads[t].as_ref(), prediction_mode,
                         )?;
                         if let Some(total) = prediction_evidence.as_mut() {
                             total.visible += ev.visible;
@@ -2404,6 +2516,26 @@ impl ButterflyV4Model {
         learn_pkm_keys: bool,
         step_seed: u64,
     ) {
+        self.apply_adamw_step_mode(grad,adam,lr_q8,wd_shift,eps,
+            sparse_skip,learn_pkm_keys,step_seed,None)
+    }
+    /// S40 explicit opt-in; use a fresh, dedicated feedback and scratch Adam state.
+    #[allow(clippy::too_many_arguments)]
+    pub fn apply_adamw_step_error_feedback(
+        &mut self,grad:&ButterflyV4Grad,adam:&mut ButterflyV4AdamState,
+        feedback:&V4ErrorFeedbackState,lr_q8:i32,wd_shift:u32,eps:u64,
+        sparse_skip:bool,learn_pkm_keys:bool,step_seed:u64,
+    ){
+        self.apply_adamw_step_mode(grad,adam,lr_q8,wd_shift,eps,
+            sparse_skip,learn_pkm_keys,step_seed,Some(feedback))
+    }
+    #[allow(clippy::too_many_arguments)]
+    fn apply_adamw_step_mode(
+        &mut self,grad:&ButterflyV4Grad,adam:&mut ButterflyV4AdamState,
+        lr_q8:i32,wd_shift:u32,eps:u64,
+        sparse_skip:bool,learn_pkm_keys:bool,step_seed:u64,
+        feedback:Option<&V4ErrorFeedbackState>,
+    ){
         self.step += 1;
         let q15_lim = i32::from(Q15_MAX_I16);
         let q12_lim = 4 * i32::from(Q12_ONE);
@@ -2414,7 +2546,7 @@ impl ButterflyV4Model {
                           lg: &ButterflyLinearGrad,
                           la: &mut ButterflyLinearAdamStateV4,
                           cur: &mut u64| {
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut lin.b_in.shears,
                 &lg.b_in,
                 &mut la.m_b_in,
@@ -2428,8 +2560,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut lin.diag_q12,
                 &lg.diag_q12,
                 &mut la.m_diag,
@@ -2443,8 +2575,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut lin.b_out.shears,
                 &lg.b_out,
                 &mut la.m_b_out,
@@ -2458,13 +2590,13 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+            feedback,);
         };
         let update_diag_out = |dob: &mut DiagOutButterfly,
                                dg: &DiagOutButterflyGrad,
                                da: &mut DiagOutAdamStateV4,
                                cur: &mut u64| {
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut dob.diag_q12,
                 &dg.g_diag,
                 &mut da.m_diag,
@@ -2478,8 +2610,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut dob.b_out.shears,
                 &dg.g_b_out,
                 &mut da.m_b_out,
@@ -2493,10 +2625,10 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 cur,
-            );
+            feedback,);
         };
 
-        adamw_update_slice_v4(
+        adamw_update_slice_mode_v4(
             &mut self.embeddings,
             &grad.g_embeddings,
             &mut adam.m_embeddings,
@@ -2510,8 +2642,8 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
-        adamw_update_slice_v4(
+        feedback,);
+        adamw_update_slice_mode_v4(
             &mut self.readout_emb,
             &grad.g_readout_emb,
             &mut adam.m_readout_emb,
@@ -2525,9 +2657,9 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
+        feedback,);
         // `no_wd = true` on `coarse_centroids` prevents tail-cell `c=32..63` shrinkage.
-        adamw_update_slice_v4(
+        adamw_update_slice_mode_v4(
             &mut self.coarse_centroids,
             &grad.g_coarse_centroids,
             &mut adam.m_coarse_centroids,
@@ -2541,8 +2673,8 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
-        adamw_update_slice_v4(
+        feedback,);
+        adamw_update_slice_mode_v4(
             &mut self.final_norm_q12,
             &grad.g_final_norm,
             &mut adam.m_final_norm,
@@ -2556,7 +2688,7 @@ impl ButterflyV4Model {
             eps,
             step_seed,
             &mut cursor,
-        );
+        feedback,);
         update_lin(
             &mut self.head_proj_coarse,
             &grad.g_head_proj_coarse,
@@ -2573,7 +2705,7 @@ impl ButterflyV4Model {
         for (l_idx, layer) in self.layers.iter_mut().enumerate() {
             let lg = &grad.g_layers[l_idx];
             let la = &mut adam.m_layers[l_idx];
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut layer.norm1_q12,
                 &lg.g_norm1,
                 &mut la.m_norm1,
@@ -2587,8 +2719,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut layer.shift_mix_q15,
                 &lg.g_shift_mix,
                 &mut la.m_shift_mix,
@@ -2602,8 +2734,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut layer.gate_bias_q15,
                 &lg.g_gate_bias,
                 &mut la.m_gate_bias,
@@ -2617,8 +2749,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut layer.attn_b_in.shears,
                 &lg.g_attn_b_in,
                 &mut la.m_attn_b_in,
@@ -2632,12 +2764,12 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+            feedback,);
             update_diag_out(&mut layer.rotor_out, &lg.g_rotor, &mut la.rotor, &mut cursor);
             update_diag_out(&mut layer.key_out, &lg.g_key, &mut la.key, &mut cursor);
             update_diag_out(&mut layer.value_out, &lg.g_value, &mut la.value, &mut cursor);
             update_diag_out(&mut layer.query_out, &lg.g_query, &mut la.query, &mut cursor);
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut layer.norm2_q12,
                 &lg.g_norm2,
                 &mut la.m_norm2,
@@ -2651,8 +2783,8 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
-            adamw_update_slice_v4(
+            feedback,);
+            adamw_update_slice_mode_v4(
                 &mut layer.ffn_b_in.shears,
                 &lg.g_ffn_b_in,
                 &mut la.m_ffn_b_in,
@@ -2666,7 +2798,7 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+            feedback,);
             for br in 0..self.cfg.reglu_branches {
                 update_diag_out(
                     &mut layer.ffn_up[br],
@@ -2688,7 +2820,7 @@ impl ButterflyV4Model {
                 );
             }
             if learn_pkm_keys {
-                adamw_update_slice_v4(
+                adamw_update_slice_mode_v4(
                     &mut layer.pkm.key_a,
                     &lg.g_pkm_key_a,
                     &mut la.m_pkm_key_a,
@@ -2702,8 +2834,8 @@ impl ButterflyV4Model {
                     eps,
                     step_seed,
                     &mut cursor,
-                );
-                adamw_update_slice_v4(
+                feedback,);
+                adamw_update_slice_mode_v4(
                     &mut layer.pkm.key_b,
                     &lg.g_pkm_key_b,
                     &mut la.m_pkm_key_b,
@@ -2717,11 +2849,11 @@ impl ButterflyV4Model {
                     eps,
                     step_seed,
                     &mut cursor,
-                );
+                feedback,);
             } else {
                 cursor += (layer.pkm.key_a.len() + layer.pkm.key_b.len()) as u64;
             }
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut layer.pkm.values,
                 &lg.g_pkm_values,
                 &mut la.m_pkm_values,
@@ -2735,7 +2867,7 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+            feedback,);
         }
         // The look-back table follows the layers, at the stream position it had before the
         // in-context read existed. A model without the table uses no position here.
@@ -2745,7 +2877,7 @@ impl ButterflyV4Model {
                 (self.lookback_emb.len(), self.lookback_emb.len(), self.lookback_emb.len()),
                 "gradient and optimizer state must be shaped for a look-back model (zeros_for)"
             );
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut self.lookback_emb,
                 &grad.g_lookback_emb,
                 &mut adam.m_lookback_emb,
@@ -2759,12 +2891,12 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+            feedback,);
         }
 
         // The read's slices come last, so nothing before them moves.
         if let (Some(kv), Some(gkv), Some(akv)) = (self.kv.as_mut(), grad.g_kv.as_ref(), adam.kv.as_mut()) {
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut kv.norm_q12,
                 &gkv.norm,
                 &mut akv.m_norm,
@@ -2778,11 +2910,11 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+            feedback,);
             update_lin(&mut kv.wq, &gkv.wq, &mut akv.wq, &mut cursor);
             update_lin(&mut kv.wk, &gkv.wk, &mut akv.wk, &mut cursor);
             update_lin(&mut kv.wv, &gkv.wv, &mut akv.wv, &mut cursor);
-            adamw_update_slice_v4(
+            adamw_update_slice_mode_v4(
                 &mut kv.o_gain_q12,
                 &gkv.o_gain,
                 &mut akv.m_o_gain,
@@ -2796,7 +2928,7 @@ impl ButterflyV4Model {
                 eps,
                 step_seed,
                 &mut cursor,
-            );
+            feedback,);
             // The copy gate comes last of all (claude-459), with no weight decay.
             if let Some(gate) = kv.copy.as_mut() {
                 if akv.m_copy_w.len() != gate.w.len() || akv.m_copy_b.len() != gate.b_q14.len() {
@@ -2809,7 +2941,7 @@ impl ButterflyV4Model {
                     (&mut gate.w, &gkv.copy_w, &mut akv.m_copy_w, &mut akv.v_copy_w),
                     (&mut gate.b_q14, &gkv.copy_b, &mut akv.m_copy_b, &mut akv.v_copy_b),
                 ] {
-                    adamw_update_slice_v4(
+                    adamw_update_slice_mode_v4(
                         p,
                         g,
                         m,
@@ -2823,7 +2955,7 @@ impl ButterflyV4Model {
                         eps,
                         step_seed,
                         &mut cursor,
-                    );
+                    feedback,);
                 }
                 // The gates of read heads 1 .. H follow head 0's (claude-474), in head order.
                 if akv.copy_x.len() != gate.extra.len() {
@@ -2841,10 +2973,10 @@ impl ButterflyV4Model {
                         (&mut x.w, &gkv.copy_w_x[h], mw, vw),
                         (&mut x.b_q14, &gkv.copy_b_x[h], mb, vb),
                     ] {
-                        adamw_update_slice_v4(
+                        adamw_update_slice_mode_v4(
                             p, g, m, v, lr_q8, q15_lim, false, false, true, wd_shift, eps,
                             step_seed, &mut cursor,
-                        );
+                        feedback,);
                     }
                 }
             }
@@ -6224,5 +6356,64 @@ mod kv_tests {
         check("kv.wq.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_out.shears, &gkv.wq.b_out, 3);
         check("kv.wk.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
         check("kv.wq.b_in", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
+    }
+}
+
+#[cfg(test)]
+mod s40_error_feedback_tests {
+    use super::*;
+
+    #[test]
+    fn signed_fractional_error_feedback_moves_both_directions() {
+        let mut moves = Vec::new();
+        for sign in [-1i64, 1i64] {
+            let mut w = vec![9144i16];
+            let (mut m, mut v) = (vec![0i32], vec![0u64]);
+            let state=V4ErrorFeedbackState::new();
+            for _ in 0..32 {
+                let mut cursor=0u64;
+                adamw_update_slice_mode_v4(&mut w,&[sign*4],&mut m,&mut v,
+                    512,32767,false,false,true,20,16,40,&mut cursor,Some(&state));
+            }
+            let (mom, variance, residual) = state.coordinate(0);
+            assert_eq!(mom.signum(), sign);
+            assert!(variance>0);
+            assert!(residual.abs()<256);
+            moves.push(i32::from(w[0])-9144);
+        }
+        assert!(moves[0]>0 && moves[1]<0, "signed small gradients must move both directions");
+        assert!((moves[0]+moves[1]).abs()<=1, "symmetric micro trajectory");
+    }
+
+    #[test]
+    fn zero_gradient_error_feedback_keeps_exact_anchor_when_no_decay() {
+        let mut w=vec![9144i16];
+        let (mut m, mut v)=(vec![0i32],vec![0u64]);
+        let state=V4ErrorFeedbackState::new();
+        for _ in 0..32 {
+            let mut cursor=0u64;
+            adamw_update_slice_mode_v4(&mut w,&[0],&mut m,&mut v,
+                512,32767,false,false,true,20,16,40,&mut cursor,Some(&state));
+        }
+        assert_eq!(w,[9144]);
+        assert_eq!(state.coordinate(0),(0,0,0));
+    }
+
+    #[test]
+    fn default_kernel_still_matches_original_dispatch() {
+        let (mut orig,mut mode)=(vec![9144i16],vec![9144i16]);
+        let (mut mo,mut vo)=(vec![0i32],vec![0u64]);
+        let (mut mm,mut vm)=(vec![0i32],vec![0u64]);
+        for step in 0..16 {
+            let mut c=0;
+            adamw_update_slice_v4(&mut orig,&[(step-8) as i64*13],
+                &mut mo,&mut vo,512,32767,false,false,false,20,16,40,&mut c);
+            c=0;
+            adamw_update_slice_mode_v4(&mut mode,&[(step-8) as i64*13],
+                &mut mm,&mut vm,512,32767,false,false,false,20,16,40,&mut c,None);
+        }
+        assert_eq!(orig,mode);
+        assert_eq!(mo,mm);
+        assert_eq!(vo,vm);
     }
 }

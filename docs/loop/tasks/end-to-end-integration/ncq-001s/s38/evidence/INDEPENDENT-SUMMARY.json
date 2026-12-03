@@ -1,0 +1,201 @@
+{
+  "full_continuous_gradient_proof": false,
+  "independently_reimplemented_native_operator": false,
+  "integer_moments_independently_recomputed": true,
+  "operators": {
+    "butterfly": {
+      "cases": 108,
+      "exact_backward_recovery": 108,
+      "exact_inverse": 108,
+      "input_finite_difference": {
+        "both_nonzero": 432,
+        "median_relative_error_ppm": 8610.0,
+        "probes": 432,
+        "sign_agreement": 432,
+        "zero_observed": 0
+      },
+      "max_energy_drift_ppm": 2014,
+      "median_energy_drift_ppm": 18.0,
+      "parameter_finite_difference": {
+        "both_nonzero": 428,
+        "median_relative_error_ppm": 20903.0,
+        "probes": 432,
+        "sign_agreement": 417,
+        "zero_observed": 0
+      }
+    },
+    "butterfly_linear": {
+      "cases": 108,
+      "input_finite_difference": {
+        "both_nonzero": 432,
+        "median_relative_error_ppm": 18388.5,
+        "probes": 432,
+        "sign_agreement": 431,
+        "zero_observed": 0
+      },
+      "parameter_finite_difference": {
+        "both_nonzero": 432,
+        "median_relative_error_ppm": 97177.5,
+        "probes": 432,
+        "sign_agreement": 402,
+        "zero_observed": 0
+      }
+    },
+    "rmsnorm": {
+      "all_zero_input_adjoints": 0,
+      "cases": 108,
+      "input_finite_difference": {
+        "both_nonzero": 431,
+        "median_relative_error_ppm": 6971,
+        "probes": 432,
+        "sign_agreement": 429,
+        "zero_observed": 0
+      },
+      "max_radial_dot_relative_ppm": 6057,
+      "median_radial_dot_relative_ppm": 68.0,
+      "median_scale2_output_l1_delta": 2.0
+    }
+  },
+  "optimizer": {
+    "0": {
+      "negative": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": 0,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 0
+      },
+      "positive": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": 0,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 0
+      }
+    },
+    "1": {
+      "negative": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": 0,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 0
+      },
+      "positive": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": 0,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 0
+      }
+    },
+    "1048576": {
+      "negative": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": 2,
+        "step8_first_moment": -688275,
+        "step8_net_vs_zero": 22,
+        "step8_second_moment": 130153111105
+      },
+      "positive": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": -2,
+        "step8_first_moment": 688275,
+        "step8_net_vs_zero": -29,
+        "step8_second_moment": 130153111105
+      }
+    },
+    "16": {
+      "negative": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": -9,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 25
+      },
+      "positive": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": -1,
+        "step8_first_moment": 9,
+        "step8_net_vs_zero": -8,
+        "step8_second_moment": 25
+      }
+    },
+    "256": {
+      "negative": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": 1,
+        "step8_first_moment": -165,
+        "step8_net_vs_zero": 17,
+        "step8_second_moment": 7755
+      },
+      "positive": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": -2,
+        "step8_first_moment": 165,
+        "step8_net_vs_zero": -25,
+        "step8_second_moment": 7755
+      }
+    },
+    "4": {
+      "negative": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": 0,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 0
+      },
+      "positive": {
+        "any_param_movement_vs_zero": false,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": 0,
+        "step8_net_vs_zero": 0,
+        "step8_second_moment": 0
+      }
+    },
+    "4096": {
+      "negative": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": 1,
+        "step8_first_moment": -2687,
+        "step8_net_vs_zero": 21,
+        "step8_second_moment": 1985978
+      },
+      "positive": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": -2,
+        "step8_first_moment": 2687,
+        "step8_net_vs_zero": -29,
+        "step8_second_moment": 1985978
+      }
+    },
+    "64": {
+      "negative": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": 0,
+        "step8_first_moment": -40,
+        "step8_net_vs_zero": 9,
+        "step8_second_moment": 484
+      },
+      "positive": {
+        "any_param_movement_vs_zero": true,
+        "step1_net_vs_zero": -1,
+        "step8_first_moment": 40,
+        "step8_net_vs_zero": -17,
+        "step8_second_moment": 484
+      }
+    }
+  },
+  "receipt_rows": 453,
+  "receipt_sha256": "bf8c3d3ceca9a32b1aae5528ff7ed298257f50997a8f77b47930c854ce33e1db",
+  "schema": "ncq001s38/independent-audit/1",
+  "source_oracle_or_semantic_training": false,
+  "stage_counts": {
+    "butterfly": 108,
+    "butterfly_linear": 108,
+    "inputs": 1,
+    "optimizer": 128,
+    "rmsnorm": 108
+  },
+  "verified_original_checkpoint_and_tokenizer": true
+}
