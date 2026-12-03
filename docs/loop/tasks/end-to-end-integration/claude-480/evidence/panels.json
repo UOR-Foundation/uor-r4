@@ -1,0 +1,30 @@
+[
+  {
+    "name": "claude-469-sealed",
+    "inputs": "/home/callard/work/claude/c469/draw/sealed/inputs.json",
+    "labels": "/home/callard/work/claude/c469/draw/sealed/labels.json",
+    "pin_inputs": "ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9",
+    "pin_labels": "22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8"
+  },
+  {
+    "name": "claude-473-sealed",
+    "inputs": "/home/callard/work/claude/c473/draw/sealed/inputs.json",
+    "labels": "/home/callard/work/claude/c473/draw/sealed/labels.json",
+    "pin_inputs": "93460951b3e4f031ec0f9dc773d22e9379b251587f57922a4381b44196475887",
+    "pin_labels": "9a946bde9b9b4ad77fe6c572d922219a66a69dace5587e283c50f59df0e10caa"
+  },
+  {
+    "name": "claude-476-sealed",
+    "inputs": "/home/callard/work/claude/c476/draw/sealed/inputs.json",
+    "labels": "/home/callard/work/claude/c476/draw/sealed/labels.json",
+    "pin_inputs": "a2d8aa9051706f38c6fb91e77d8e406f33b1b0a9d59796ea631a0b8ad8b2fbb6",
+    "pin_labels": "0c8044b9e529f5adb6ccdc2783d0371df7d1da245221d167b239b9ab4e969528"
+  },
+  {
+    "name": "claude-478-sealed",
+    "inputs": "/home/callard/work/claude/c478/draw/sealed/inputs.json",
+    "labels": "/home/callard/work/claude/c478/draw/sealed/labels.json",
+    "pin_inputs": "59fed0575a92b934bc74dc80edef007341441e5c521ef7604c5d460301989c3b",
+    "pin_labels": "f3ab9e59ab0724e496d6548171de5b0f0ea6dc8fb9e4042899231269a732ffa0"
+  }
+]
