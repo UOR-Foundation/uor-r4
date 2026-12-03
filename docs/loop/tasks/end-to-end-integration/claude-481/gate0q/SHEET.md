@@ -49,7 +49,8 @@ The probe reads the first kind directly (§3, Probe). The development panel show
   - **Instrument check first:** the same binary re-run on claude-477 `s5000` must give claude-480's committed `s477.json` byte for byte. If it does not, the probe is an instrument failure.
   - The scaled-gain arm is run (the binary needs a value; claude-477's 5340 is passed) but not read.
   - Read: per row, the sign of `q·c_job − q·c_home` at the first entry of each fact (raw, and with unit-RMS keys), joined on Wick to each row's query wording. The same join is made for claude-477's and claude-468's committed-run rows (claude-480's `s477-rows.json`, `s468-rows.json`), so all three files are counted on the same rows.
-  - **Synonym rows:** the job rows whose wording contains "occupation", "trade" or "line of work" (the owner's named synonyms). Counted per wording; only wordings, counts and shas are committed.
+  - **Synonym rows:** the job rows whose wording contains "occupation", "trade" or "line of work" (the owner's named synonyms). The headline set leaves out every wording containing "work" (§4 rule 3). Counted per wording; only wordings, counts and shas are committed.
+  - **All three snapshots are probed** (about 10 CPU minutes each, FIT nit 3), so the alignment curve can be read beside the dev curve. The A-reading is taken on the best snapshot, as the ORDER fixes it.
 - **M1:** the laptop's non-CUDA `fresh256-replay` digest of the best snapshot on `m2-fresh256` must equal Wick's, and the laptop's `uor-chat` replies must equal Wick's. Decode tok/s is measured on the laptop.
 - **No panel is drawn in this unit,** whatever the result (owner: "no blind panel until we review it").
 
@@ -82,12 +83,16 @@ Probe, best snapshot (job rows count "job key higher", home rows "home key highe
    - the laptop's M1 digest and replies equal Wick's. **No verdict line is quoted before that check** (as in claude-477);
    - for the probe: the claude-477 re-run equals claude-480's `s477.json` byte for byte.
 2. **`CONTROLS_ZERO`, `DEV_ABOVE_52`, `TRUNK_ACK_SHORTCUT_GONE`:** as in claude-477's sheet, computed by the same script. `HOLDS_NEAR_468` is computed and reported; it is not this unit's question.
-3. **Alignment readings (the owner's step 3), on the synonym job rows of the best snapshot, raw `q·c`:**
-   - **A-1, flipped:** job key higher on ≥ 75% of the synonym job rows, and home key higher on ≥ 75% of all home rows.
-   - **A-2, partial:** job key higher on 50–75% of the synonym job rows, home rows as in A-1.
-   - **A-3, not flipped:** job key higher on < 50% of the synonym job rows.
-   - **A-4, collapsed:** home rows fall under 75% while the job rows rise; the key no longer separates the two slots in either direction. Reported as a negative, whatever the job count.
-   - The same four readings are also given with unit-RMS keys; the raw reading is the headline, because the client reads raw.
+3. **Alignment readings (the owner's step 3), best snapshot, raw `q·c`, first entry. Checked in this order; exactly one applies** (FIT should-fix 1):
+   - **A-4, collapsed:** home key higher on < 75% of all 512 home rows, whatever the job count. The key no longer keeps the home slot; reported as a negative.
+   - Otherwise (home ≥ 75%), on the **headline synonym rows**: job rows whose wording contains "occupation" or "trade" and does not contain "work".
+     - **A-1, flipped:** job key higher on ≥ 75% of them.
+     - **A-2, partial:** job key higher on ≥ 50% and < 75%.
+     - **A-3, not flipped:** job key higher on < 50%.
+   - The baseline is claude-477 `s5000` (and claude-468 `s5000`) counted by the same script on the same rows; the REPORT gives the three side by side.
+   - **"line of work" rows are counted separately and never decide the reading** (FIT should-fix 2): "work" is a v1–v3 word that v4 keeps ("I work as …"), so a flip there may still be the literal route. The probe script does not decode the sealed fact turns, so the split is by wording only.
+   - The same readings are also given with unit-RMS keys; the raw reading is the headline, because the client reads raw.
+   - **Limit (FIT nit 4):** in v4's ~500 `update` dialogs the gate checks the target (update) turn only; the stale first fact may share the question's noun. Named, not counted.
 4. **The probe also gives replies on the four spent panels** (pairs / complete / `role_swapped`). They are development counts on spent panels, named as such, never a blind read.
 5. **Whatever the result:** the REPORT gives the dev curve, the per-wording table, `best_snapshot` and the probe counts, and the unit stops. No blind panel, no variant, no second run.
 
