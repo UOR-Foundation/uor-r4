@@ -1,0 +1,71 @@
+{
+  "base_sha256": "c69d339d7a7c7a3fea7141cba016d389a262e60d3a2a5f02d9db7046e9f17eae",
+  "by_group": [
+    {
+      "group": "embeddings",
+      "params": 4194304,
+      "params_changed": 0,
+      "slices": 1,
+      "slices_moved": 0
+    },
+    {
+      "group": "head",
+      "params": 4283392,
+      "params_changed": 4276496,
+      "slices": 9,
+      "slices_moved": 9
+    },
+    {
+      "group": "layer0",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer1",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer2",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer3",
+      "params": 397568,
+      "params_changed": 0,
+      "slices": 41,
+      "slices_moved": 0
+    },
+    {
+      "group": "layer4",
+      "params": 397568,
+      "params_changed": 397073,
+      "slices": 41,
+      "slices_moved": 41
+    },
+    {
+      "group": "layer5",
+      "params": 397568,
+      "params_changed": 397042,
+      "slices": 41,
+      "slices_moved": 41
+    }
+  ],
+  "ckpt_sha256": "72dbfaa6921cd7dc8cc64f46703be620310af5217d553e386c1fb0a95700f7f5",
+  "freeze_below": 4,
+  "frozen_slices": 165,
+  "frozen_slices_moved": 0,
+  "lookback_emb_equal": true,
+  "pass": true,
+  "unfrozen_groups_that_did_not_move": [],
+  "unfrozen_trunk_or_head_slices_moved": 91,
+  "vocab_and_carry_tables_equal": true,
+  "what": "gate0b-freeze-check"
+}

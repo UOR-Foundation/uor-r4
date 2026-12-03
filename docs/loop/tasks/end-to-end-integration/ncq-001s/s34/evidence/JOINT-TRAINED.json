@@ -1,0 +1,377 @@
+{
+  "capture_source": {
+    "rules": [
+      {
+        "axis": {
+          "a": 17,
+          "b": 18
+        },
+        "threshold": 122640,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 238,
+          "b": 17
+        },
+        "threshold": -122100,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 184,
+          "b": 17
+        },
+        "threshold": -112268,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 17,
+          "b": 54
+        },
+        "threshold": 175506,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 86,
+          "b": 123
+        },
+        "threshold": -45867,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 30,
+          "b": 31
+        },
+        "threshold": 48399,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 16,
+          "b": 17
+        },
+        "threshold": -98828,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 17,
+          "b": 108
+        },
+        "threshold": 188733,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 30,
+          "b": 67
+        },
+        "threshold": 68645,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 85,
+          "b": 86
+        },
+        "threshold": 50322,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 57,
+          "b": 58
+        },
+        "threshold": -5858,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 54,
+          "b": 145
+        },
+        "threshold": -79544,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 73,
+          "b": 74
+        },
+        "threshold": -66395,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 53,
+          "b": 54
+        },
+        "threshold": 47247,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 74,
+          "b": 111
+        },
+        "threshold": 60141,
+        "high": true
+      }
+    ],
+    "threshold": 15
+  },
+  "capture_query": {
+    "rules": [
+      {
+        "axis": {
+          "a": 86,
+          "b": 123
+        },
+        "threshold": -63969,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 85,
+          "b": 86
+        },
+        "threshold": 68561,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 81,
+          "b": 118
+        },
+        "threshold": -193581,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 17,
+          "b": 54
+        },
+        "threshold": 165479,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 49,
+          "b": 86
+        },
+        "threshold": 60924,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 17,
+          "b": 18
+        },
+        "threshold": 96742,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 53,
+          "b": 54
+        },
+        "threshold": 73943,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 117,
+          "b": 118
+        },
+        "threshold": -183098,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 118,
+          "b": 155
+        },
+        "threshold": 183613,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 118,
+          "b": 209
+        },
+        "threshold": 166466,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 253,
+          "b": 86
+        },
+        "threshold": 47009,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 118,
+          "b": 119
+        },
+        "threshold": 196612,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 20,
+          "b": 21
+        },
+        "threshold": -35441,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 59,
+          "b": 96
+        },
+        "threshold": -54483,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 27,
+          "b": 118
+        },
+        "threshold": -191737,
+        "high": false
+      }
+    ],
+    "threshold": 14
+  },
+  "commit_source": {
+    "rules": [
+      {
+        "axis": {
+          "a": 256,
+          "b": 257
+        },
+        "threshold": 0,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 202,
+          "b": 239
+        },
+        "threshold": -104715,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 111,
+          "b": 202
+        },
+        "threshold": 121869,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 201,
+          "b": 202
+        },
+        "threshold": 111486,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 202,
+          "b": 35
+        },
+        "threshold": -92496,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 256,
+          "b": 89
+        },
+        "threshold": 19826,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 74,
+          "b": 111
+        },
+        "threshold": -28857,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 139,
+          "b": 230
+        },
+        "threshold": -42284,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 165,
+          "b": 202
+        },
+        "threshold": 85283,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 166,
+          "b": 167
+        },
+        "threshold": -87809,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 11,
+          "b": 102
+        },
+        "threshold": -31032,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 145,
+          "b": 182
+        },
+        "threshold": -151153,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 102,
+          "b": 139
+        },
+        "threshold": 41930,
+        "high": true
+      },
+      {
+        "axis": {
+          "a": 207,
+          "b": 208
+        },
+        "threshold": -57887,
+        "high": false
+      },
+      {
+        "axis": {
+          "a": 207,
+          "b": 40
+        },
+        "threshold": -42677,
+        "high": false
+      }
+    ],
+    "threshold": 10
+  }
+}

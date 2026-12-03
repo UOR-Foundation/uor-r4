@@ -1,0 +1,3 @@
+{"file":"b-fresh-replay.json","gpu":{"gate_diffs":0,"gates_checked":true,"heads":4,"positions":71774,"read_diffs":0,"token_diffs":0},"replay_digest":"a790df53c740498c9057b4ab243f8cfa2576fd792ccbd2260d8ecf20ae2b61f9","checkpoint_sha256":"b05c457c5e77eb1f5958cf13ee61bdcf250fd28c9d4816352e1d529486b0c85e"}
+{"file":"b-P-replay.json","gpu":{"gate_diffs":0,"gates_checked":true,"heads":4,"positions":17682,"read_diffs":0,"token_diffs":0},"replay_digest":"0bfb3a91c4cfe47fe933d916cdbeec8b2b9cb00225b770fd2025952f31a676b1","checkpoint_sha256":"b05c457c5e77eb1f5958cf13ee61bdcf250fd28c9d4816352e1d529486b0c85e"}
+client == replay (b-client-replies.json sha 005489cc93a5d5d50b1d25bad8d7848331558cff2500a43a8953c848326e4a31)

@@ -1,0 +1,7 @@
+A: no flag == claude-474 smoke (checkpoint, both snapshots, batch order)
+[gate0b-freeze-check] frozen_slices_moved=0 unfrozen_moved=91 pass=true
+{"replay":{"corpus_sha256":"ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670","dialog_rows_per_step":32,"dialogues":44915,"dialogues_used":960,"prefix_tokens":64000000,"rows_per_step":32,"tokens_used":162674},"seconds":66,"curve":[322646,222993]}
+{"gpu":{"gate_diffs":0,"gates_checked":true,"heads":4,"positions":71774,"read_diffs":0,"token_diffs":0},"complete":0,"pairs":0}
+B: freeze pass, GPU 0 diffs, client == replay on 256/256; peak GPU MiB 2158
+SMOKE_DONE
+SMOKE_EXIT 0
