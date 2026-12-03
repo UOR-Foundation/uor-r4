@@ -6,29 +6,29 @@ Lab: claude. [ORDER](ORDER.md). Owner release `2026-12-03T14:37:09Z`. Wick, CPU 
 
 1. **The pretrained trunk does not separate job from home at the query position (R-C).**
    - [claude] At `h_last` (the trunk output where the read forms its query, after the assistant prefix), both probes are at or under 70% for both files.
-   - `f0`: centroid 62.4%, perceptron 55.9%. `fa`: 53.6% and 57.0%.
-   - `f0`'s centroid (62.4%) is under its own permuted-label maximum (63.9%). `fa`'s centroid (53.6%) is under its own (66.0%).
-   - By the pre-registered rule this is "does not separate". The owner's second question, whether the trunk itself lacks the signal at `"Assistant:"`, is answered yes for `f0` and `fa`.
+   - [claude] `f0`: centroid 62.4%, perceptron 55.9%. `fa`: 53.6% and 57.0%.
+   - [claude] `f0`'s centroid (62.4%) is under its own permuted-label maximum (63.9%). `fa`'s centroid (53.6%) is under its own (66.0%).
+   - [claude] By the pre-registered rule this is "does not separate". The owner's second question, whether the trunk itself lacks the signal at `"Assistant:"`, is answered yes for `f0` and `fa`.
 2. **R-A is rejected: fine-tuning did not destroy a trunk signal. It added one.**
    - [claude] `h_last` goes from 55.9% / 62.4% (`f0`, perceptron / centroid) to 79.3% / 74.1% (claude-468) and 83.7% / 80.3% (claude-477).
-   - No fine-tuned file reaches the 90% "separates" mark at any position. All are "partial".
+   - [claude] No fine-tuned file reaches the 90% "separates" mark at any position. All are "partial".
 3. **On the job rows each file fails, the read's own score favours the home fact.**
    - [claude] claude-477: of 365 failing job rows, `q · c_job` exceeds `q · c_home` on only 21. The mean margin is −72,811. 353 of the 365 replies give the home fact.
    - [claude] claude-477's correct job rows: the job score is higher on 118 of 147, with a mean margin of +29,913. The sign of the score margin tracks the outcome.
    - [claude] claude-468 fails differently. Most of its 119 failing job rows are acknowledgements (59), and the margin there is near zero (mean −3,077; job higher on 48). That matches claude-477's finding that 468's failure was the ack shortcut.
 4. **Home keys are larger than job keys in every row class, in both files.**
    - [claude] Mean `||c_home||` against `||c_job||`: 340k–342k against 274k–278k for claude-468 (about 1.23×), and 391k–394k against 289k–293k for claude-477 (about 1.35×).
-   - The keys are formed from the told turns, before any question, so this ratio is the same whatever the question.
+   - [claude] The keys are formed from the told turns, before any question, so this ratio is the same whatever the question.
 5. **The query carries the slot, yet the score with the actual keys does not use it.**
-   - [claude] `q_last` probes: claude-468 82.2% / 75.7% (perceptron / centroid), claude-477 83.5% / 80.6%. That is "partial", well above the permuted maxima (58–62%).
+   - [claude] `q_last` probes: claude-468 82.2% / 75.7% (perceptron / centroid), claude-477 83.5% / 80.6%. That is "partial", well above the permuted maxima (58.2–62.5%).
    - [claude] On claude-477's failing job wordings the perceptron on `q` is often right while the score goes home. Examples: "Tell me my occupation." (probe 24/24, margin −82,314, job higher on 2/24); "State my line of work." (24/24, −96,621, 0/24).
-   - So whether a question is about the job is linearly present in `q`. What fails is the dot product with these keys: the home keys are larger and win unless `q` points strongly at the job key.
+   - [claude] So whether a question is about the job is linearly present in `q`. What fails is the dot product with these keys: on failing rows the home key scores higher, and the home keys are larger. [claude] reads the larger keys as a likely cause; it was not tested (see Still open).
 
 Pre-registered readings, as the run fell:
-- **R-C holds** for the pretrained trunk at the query position.
-- **R-A is rejected.**
-- **R-B holds by its second clause.** On failing job rows `q · c_home` exceeds `q · c_job` on most rows: 344 of 365 for claude-477. Its first clause, that `f0` separates at `h_last`, does not hold.
-- **R-D is rejected:** the score margins favour home, not job.
+- [claude] **R-C holds** for the pretrained trunk at the query position.
+- [claude] **R-A is rejected.**
+- [claude] **R-B holds by its second clause.** On failing job rows `q · c_home` exceeds `q · c_job` on most rows: 344 of 365 for claude-477. Its first clause, that `f0` separates at `h_last`, does not hold.
+- [claude] **R-D is rejected:** the score margins favour home, not job.
 
 ## What changed
 
@@ -87,7 +87,7 @@ Read scores by row class, all four panels. The margin is `q · c_job − q · c_
 
 ## Skills used
 
-- `.agents/skills/native-space-cycle/SKILL.md`, as read for earlier units: no training, an integer operator, and a replay oracle (the identity checks).
+- [claude] `.agents/skills/native-space-cycle/SKILL.md`, as read for earlier units: no training, an integer operator, and a replay oracle (the identity checks).
 
 ## Still open
 
@@ -97,7 +97,7 @@ Read scores by row class, all four panels. The margin is `q · c_job − q · c_
 
 ## Plain summary
 
-- The untrained base model does not know, at the moment it starts answering, whether a new wording asks about the job or the home. A simple linear test does no better than chance there.
+- The untrained base model does not reliably know, at the moment it starts answering, whether a new wording asks about the job or the home. Simple linear tests there are at or near chance (54–62% against 50%).
 - Over the words of the question the signal is partly there, at about 82%.
 - Fine-tuning made it clearer, not weaker: about 80–84% at the answer position and in the read's query.
-- The failure is in how the read matches the query to memory. In both fine-tuned models the remembered home fact has a 23–35% larger key than the job fact. A job question that does not point clearly at the job key therefore lands on home. That is the 344 of 365 failing job rows in claude-477.
+- The failure is in how the read matches the query to memory. In both fine-tuned models the remembered home fact has a 23–35% larger key than the job fact. In claude-477, 344 of its 365 failing job rows score the home fact higher, which is consistent with that size gap; the gap was not tested as the cause (claude-468 has a similar gap and answers 393 of 512 job rows).
