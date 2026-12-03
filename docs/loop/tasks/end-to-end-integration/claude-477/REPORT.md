@@ -27,7 +27,7 @@ Lab: claude. Date: 2026-12-03 (UTC). Order: [ORDER.md](ORDER.md). Sheet: [gate0p
   | What job do I currently have? | question | 20/20 | 0 | 19/20 |
   | What is my current residence? | question | 20/20 | 0 | **0/20** |
   | Remind me where I currently live. | imperative | 24/24 | 0 | 22/24 |
-  | the other four home wordings | — | 79/80 (1 "neither") | 0 | 80/80 |
+  | the other four home wordings | — | 83/84 (1 "neither") | 0 | 84/84 |
 
   Job rows: own fact 81/128. Home rows: own fact 127/128. "What is my job now?" is the one filled wording the panel filter drops from training, in v2 as here (SHEET §3), so it is a wording neither model trained on; claude-468 answered it 20/20.
 - **[claude] P and Q stayed inside the prediction** (P 12/64, Q 10/64 exact; claude-468: 6 and 5) but are not a measure this unit was set to move.
