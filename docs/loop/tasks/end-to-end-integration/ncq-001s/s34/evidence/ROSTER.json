@@ -1,0 +1,156 @@
+{
+  "distinct_prefix_stems": 8,
+  "original_model_executed": false,
+  "pairs": [
+    {
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          639,
+          292
+        ],
+        [
+          2990,
+          78,
+          639,
+          292
+        ]
+      ],
+      "actors": [
+        "Zivason",
+        "Nolason"
+      ],
+      "shared_final_subtoken": true,
+      "stems": [
+        "Ziv",
+        "Nol"
+      ],
+      "suffix": "ason",
+      "value_token_ids": [
+        2154,
+        3260
+      ],
+      "values": [
+        "bucket",
+        "hammer"
+      ]
+    },
+    {
+      "actor_token_ids": [
+        [
+          1049,
+          1410,
+          304,
+          540
+        ],
+        [
+          935,
+          418,
+          304,
+          540
+        ]
+      ],
+      "actors": [
+        "Ravanell",
+        "Kelanell"
+      ],
+      "shared_final_subtoken": true,
+      "stems": [
+        "Rav",
+        "Kel"
+      ],
+      "suffix": "anell",
+      "value_token_ids": [
+        1802,
+        2736
+      ],
+      "values": [
+        "bottle",
+        "towel"
+      ]
+    },
+    {
+      "actor_token_ids": [
+        [
+          379,
+          306,
+          316,
+          303
+        ],
+        [
+          273,
+          304,
+          316,
+          303
+        ]
+      ],
+      "actors": [
+        "Morilen",
+        "Tanilen"
+      ],
+      "shared_final_subtoken": true,
+      "stems": [
+        "Mor",
+        "Tan"
+      ],
+      "suffix": "ilen",
+      "value_token_ids": [
+        3685,
+        2050
+      ],
+      "values": [
+        "sweater",
+        "spoon"
+      ]
+    },
+    {
+      "actor_token_ids": [
+        [
+          3821,
+          418,
+          81,
+          70,
+          291
+        ],
+        [
+          971,
+          490,
+          81,
+          70,
+          291
+        ]
+      ],
+      "actors": [
+        "Velodar",
+        "Paxodar"
+      ],
+      "shared_final_subtoken": true,
+      "stems": [
+        "Vel",
+        "Pax"
+      ],
+      "suffix": "odar",
+      "value_token_ids": [
+        3225,
+        3293
+      ],
+      "values": [
+        "umbrella",
+        "radio"
+      ]
+    }
+  ],
+  "schema": "ncq001s34-bpe-only-roster/1",
+  "templates": [
+    {
+      "question": "Which object did ACTOR inspect?",
+      "source": "On Tuesday, ACTOR inspected the VALUE."
+    },
+    {
+      "question": "What did ACTOR display?",
+      "source": "Near the river, ACTOR displayed the VALUE."
+    }
+  ],
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
