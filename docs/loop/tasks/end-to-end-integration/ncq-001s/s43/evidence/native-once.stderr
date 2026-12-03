@@ -1,0 +1,48 @@
+warning: constant `LOCAL_KEY_DELTA` is never used
+   --> src/main.rs:135:7
+    |
+135 | const LOCAL_KEY_DELTA: i64 = 8192;
+    |       ^^^^^^^^^^^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `MAX_BOUNDARY_KEY_DELTA` is never used
+   --> src/main.rs:136:7
+    |
+136 | const MAX_BOUNDARY_KEY_DELTA: i64 = 1 << 20;
+    |       ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: constant `BOUNDARY_PADDING_SCORE` is never used
+   --> src/main.rs:137:7
+    |
+137 | const BOUNDARY_PADDING_SCORE: i64 = 512;
+    |       ^^^^^^^^^^^^^^^^^^^^^^
+
+warning: function `boundary_key_delta` is never used
+   --> src/main.rs:173:4
+    |
+173 | fn boundary_key_delta(score: i32, cutoff: i32, q: i32) -> i64 {
+    |    ^^^^^^^^^^^^^^^^^^
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+
+S43: native sparsemax candidate probes complete for exposed row 0
+S43: native sparsemax candidate probes complete for exposed row 1
+S43: native sparsemax candidate probes complete for exposed row 2
+S43: native sparsemax candidate probes complete for exposed row 3
+S43: native sparsemax candidate probes complete for exposed row 4
+S43: native sparsemax candidate probes complete for exposed row 5
+S43: native sparsemax candidate probes complete for exposed row 6
+S43: native sparsemax candidate probes complete for exposed row 7
+S43: native sparsemax candidate probes complete for exposed row 8
+S43: native sparsemax candidate probes complete for exposed row 9
+S43: native sparsemax candidate probes complete for exposed row 10
+S43: native sparsemax candidate probes complete for exposed row 11
+S43: native sparsemax candidate probes complete for exposed row 12
+S43: native sparsemax candidate probes complete for exposed row 13
+S43: native sparsemax candidate probes complete for exposed row 14
+S43: native sparsemax candidate probes complete for exposed row 15

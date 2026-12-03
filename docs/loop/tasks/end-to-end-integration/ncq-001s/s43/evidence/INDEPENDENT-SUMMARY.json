@@ -1,0 +1,340 @@
+{
+  "all_causal_visible_candidates_probed": true,
+  "causal_rates": {
+    "('correct', 'four_q15', 'off')": {
+      "cases": 388,
+      "key_capped": 0,
+      "new_positive": 388,
+      "nonflat": 381,
+      "plus_loss_changed": 381,
+      "plus_positive": 388,
+      "plus_selected": 388
+    },
+    "('correct', 'four_q15', 'off', 'combined')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 182
+    },
+    "('correct', 'four_q15', 'off', 'copy_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 182
+    },
+    "('correct', 'four_q15', 'off', 'read_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 224
+    },
+    "('correct', 'four_q15', 'on')": {
+      "cases": 128,
+      "key_capped": 0,
+      "new_positive": 108,
+      "nonflat": 128,
+      "plus_loss_changed": 115,
+      "plus_positive": 128,
+      "plus_selected": 128
+    },
+    "('correct', 'four_q15', 'on', 'combined')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 80
+    },
+    "('correct', 'four_q15', 'on', 'copy_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 80
+    },
+    "('correct', 'four_q15', 'on', 'read_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 75
+    },
+    "('correct', 'one_q15', 'off')": {
+      "cases": 388,
+      "key_capped": 0,
+      "new_positive": 23,
+      "nonflat": 21,
+      "plus_loss_changed": 21,
+      "plus_positive": 23,
+      "plus_selected": 311
+    },
+    "('correct', 'one_q15', 'off', 'combined')": {
+      "nonzero_both": 21,
+      "probes": 388,
+      "sign_match": 1
+    },
+    "('correct', 'one_q15', 'off', 'copy_only')": {
+      "nonzero_both": 21,
+      "probes": 388,
+      "sign_match": 1
+    },
+    "('correct', 'one_q15', 'off', 'read_only')": {
+      "nonzero_both": 21,
+      "probes": 388,
+      "sign_match": 13
+    },
+    "('correct', 'one_q15', 'on')": {
+      "cases": 128,
+      "key_capped": 0,
+      "new_positive": 99,
+      "nonflat": 119,
+      "plus_loss_changed": 106,
+      "plus_positive": 119,
+      "plus_selected": 128
+    },
+    "('correct', 'one_q15', 'on', 'combined')": {
+      "nonzero_both": 119,
+      "probes": 128,
+      "sign_match": 37
+    },
+    "('correct', 'one_q15', 'on', 'copy_only')": {
+      "nonzero_both": 119,
+      "probes": 128,
+      "sign_match": 37
+    },
+    "('correct', 'one_q15', 'on', 'read_only')": {
+      "nonzero_both": 119,
+      "probes": 128,
+      "sign_match": 57
+    },
+    "('correct', 'sufficient_positive', 'off')": {
+      "cases": 388,
+      "key_capped": 0,
+      "new_positive": 388,
+      "nonflat": 381,
+      "plus_loss_changed": 381,
+      "plus_positive": 388,
+      "plus_selected": 388
+    },
+    "('correct', 'sufficient_positive', 'off', 'combined')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 198
+    },
+    "('correct', 'sufficient_positive', 'off', 'copy_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 198
+    },
+    "('correct', 'sufficient_positive', 'off', 'read_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 226
+    },
+    "('correct', 'sufficient_positive', 'on')": {
+      "cases": 128,
+      "key_capped": 0,
+      "new_positive": 108,
+      "nonflat": 128,
+      "plus_loss_changed": 115,
+      "plus_positive": 128,
+      "plus_selected": 128
+    },
+    "('correct', 'sufficient_positive', 'on', 'combined')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 80
+    },
+    "('correct', 'sufficient_positive', 'on', 'copy_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 80
+    },
+    "('correct', 'sufficient_positive', 'on', 'read_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 75
+    },
+    "('exchanged', 'four_q15', 'off')": {
+      "cases": 388,
+      "key_capped": 0,
+      "new_positive": 388,
+      "nonflat": 381,
+      "plus_loss_changed": 381,
+      "plus_positive": 388,
+      "plus_selected": 388
+    },
+    "('exchanged', 'four_q15', 'off', 'combined')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 183
+    },
+    "('exchanged', 'four_q15', 'off', 'copy_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 183
+    },
+    "('exchanged', 'four_q15', 'off', 'read_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 217
+    },
+    "('exchanged', 'four_q15', 'on')": {
+      "cases": 128,
+      "key_capped": 0,
+      "new_positive": 108,
+      "nonflat": 128,
+      "plus_loss_changed": 115,
+      "plus_positive": 128,
+      "plus_selected": 128
+    },
+    "('exchanged', 'four_q15', 'on', 'combined')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 79
+    },
+    "('exchanged', 'four_q15', 'on', 'copy_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 79
+    },
+    "('exchanged', 'four_q15', 'on', 'read_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 79
+    },
+    "('exchanged', 'one_q15', 'off')": {
+      "cases": 388,
+      "key_capped": 0,
+      "new_positive": 23,
+      "nonflat": 21,
+      "plus_loss_changed": 21,
+      "plus_positive": 23,
+      "plus_selected": 311
+    },
+    "('exchanged', 'one_q15', 'off', 'combined')": {
+      "nonzero_both": 21,
+      "probes": 388,
+      "sign_match": 0
+    },
+    "('exchanged', 'one_q15', 'off', 'copy_only')": {
+      "nonzero_both": 21,
+      "probes": 388,
+      "sign_match": 0
+    },
+    "('exchanged', 'one_q15', 'off', 'read_only')": {
+      "nonzero_both": 21,
+      "probes": 388,
+      "sign_match": 13
+    },
+    "('exchanged', 'one_q15', 'on')": {
+      "cases": 128,
+      "key_capped": 0,
+      "new_positive": 99,
+      "nonflat": 116,
+      "plus_loss_changed": 103,
+      "plus_positive": 119,
+      "plus_selected": 128
+    },
+    "('exchanged', 'one_q15', 'on', 'combined')": {
+      "nonzero_both": 116,
+      "probes": 128,
+      "sign_match": 34
+    },
+    "('exchanged', 'one_q15', 'on', 'copy_only')": {
+      "nonzero_both": 116,
+      "probes": 128,
+      "sign_match": 34
+    },
+    "('exchanged', 'one_q15', 'on', 'read_only')": {
+      "nonzero_both": 116,
+      "probes": 128,
+      "sign_match": 57
+    },
+    "('exchanged', 'sufficient_positive', 'off')": {
+      "cases": 388,
+      "key_capped": 0,
+      "new_positive": 388,
+      "nonflat": 381,
+      "plus_loss_changed": 381,
+      "plus_positive": 388,
+      "plus_selected": 388
+    },
+    "('exchanged', 'sufficient_positive', 'off', 'combined')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 199
+    },
+    "('exchanged', 'sufficient_positive', 'off', 'copy_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 199
+    },
+    "('exchanged', 'sufficient_positive', 'off', 'read_only')": {
+      "nonzero_both": 381,
+      "probes": 388,
+      "sign_match": 217
+    },
+    "('exchanged', 'sufficient_positive', 'on')": {
+      "cases": 128,
+      "key_capped": 0,
+      "new_positive": 108,
+      "nonflat": 128,
+      "plus_loss_changed": 115,
+      "plus_positive": 128,
+      "plus_selected": 128
+    },
+    "('exchanged', 'sufficient_positive', 'on', 'combined')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 79
+    },
+    "('exchanged', 'sufficient_positive', 'on', 'copy_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 79
+    },
+    "('exchanged', 'sufficient_positive', 'on', 'read_only')": {
+      "nonzero_both": 128,
+      "probes": 128,
+      "sign_match": 79
+    }
+  },
+  "centered_credit_label_differences": {
+    "combined_changed": 516,
+    "combined_reversed": 32,
+    "copy_only_changed": 485,
+    "copy_only_reversed": 32,
+    "read_only_changed": 516,
+    "read_only_reversed": 256
+  },
+  "frozen_sha256s_verified": true,
+  "native_original_loss_parity_32_of_32": true,
+  "new_training_rule_qualified": false,
+  "offsupport_actual_loss_nonzero_gate_pass": true,
+  "offsupport_correct_label_directional_credit": {
+    "combined": {
+      "eligible": 381,
+      "matched": 198,
+      "passes_55_percent_with_20": false,
+      "percent": 51.968503937007874
+    },
+    "copy_only": {
+      "eligible": 381,
+      "matched": 198,
+      "passes_55_percent_with_20": false,
+      "percent": 51.968503937007874
+    },
+    "read_only": {
+      "eligible": 381,
+      "matched": 226,
+      "passes_55_percent_with_20": true,
+      "percent": 59.31758530183727
+    }
+  },
+  "offsupport_positive_activation_gate_pass": true,
+  "original_s21_test_unopened": true,
+  "positive_support_and_loss_mechanism_pass": true,
+  "proves_emergent_language_learning": false,
+  "receipt_rows": 1066,
+  "receipt_sha256": "641073bf3bedf0bc2d0ca74703c64594b92397532247a537913826f30dc9126e",
+  "schema": "ncq001s43/independent-audit/1",
+  "semantic_source_address_training": false,
+  "source_oracle_optimizer_used": false,
+  "stages": {
+    "candidate_intervention": 1032,
+    "inputs": 1,
+    "integrity_gate": 1,
+    "loss_parity": 32
+  }
+}
