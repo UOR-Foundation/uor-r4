@@ -1,0 +1,69 @@
+warning: function `norms` is never used
+   --> src/main.rs:138:4
+    |
+138 | fn norms(xs: &[i64]) -> Value {
+    |    ^^^^^
+    |
+    = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `geometry_dot` is never used
+   --> src/main.rs:169:4
+    |
+169 | fn geometry_dot(a: &[i64], b: &[i64]) -> Value {
+    |    ^^^^^^^^^^^^
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+
+S37 baseline replay complete
+S37 arm=read_only step=1 loss=4443709 geometry=fd0cb9f867b7
+S37 arm=read_only step=2 loss=4428695 geometry=932b1475a4c6
+S37 arm=read_only step=3 loss=4390400 geometry=8d5ccbd3c0a9
+S37 arm=read_only step=4 loss=4338182 geometry=65901ddfbdc1
+S37 arm=read_only step=5 loss=4277125 geometry=c63a3c87d1d8
+S37 arm=read_only step=6 loss=4214023 geometry=143fd14d8e57
+S37 arm=read_only step=7 loss=4159242 geometry=f6043cd198e7
+S37 arm=read_only step=8 loss=4139005 geometry=054f71e269e6
+S37 arm=copy_only step=1 loss=4443709 geometry=a281c4528358
+S37 arm=copy_only step=2 loss=4442215 geometry=f811a553286b
+S37 arm=copy_only step=3 loss=4438745 geometry=cadccf7b3f9c
+S37 arm=copy_only step=4 loss=3960553 geometry=81fedf7e045e
+S37 arm=copy_only step=5 loss=3239249 geometry=76588a24c125
+S37 arm=copy_only step=6 loss=2681545 geometry=c740fb63a0d0
+S37 arm=copy_only step=7 loss=2130426 geometry=02f6abb8e6b8
+S37 arm=copy_only step=8 loss=2021622 geometry=6e9005fa95b6
+S37 arm=combined step=1 loss=4443709 geometry=92a237150529
+S37 arm=combined step=2 loss=4442096 geometry=4d6e8d586aaf
+S37 arm=combined step=3 loss=4438676 geometry=a604b7f62b1c
+S37 arm=combined step=4 loss=3964688 geometry=0c1c0e3b0724
+S37 arm=combined step=5 loss=3238030 geometry=625c35ec9a6d
+S37 arm=combined step=6 loss=2669864 geometry=9314b81bedff
+S37 arm=combined step=7 loss=2121529 geometry=f7d738c6ab07
+S37 arm=combined step=8 loss=2032496 geometry=f3a3e0b96a3d
+S37 arm=original_native step=1 loss=4443709 geometry=179a2fb8089c
+S37 arm=original_native step=2 loss=4087054 geometry=ace2d14c5bfe
+S37 arm=original_native step=3 loss=3651918 geometry=82f95ba7622b
+S37 arm=original_native step=4 loss=3182911 geometry=c60e227d347f
+S37 arm=original_native step=5 loss=2815670 geometry=a59cbf350a19
+S37 arm=original_native step=6 loss=2551821 geometry=8562066f60c8
+S37 arm=original_native step=7 loss=2343817 geometry=80e26597adf1
+S37 arm=original_native step=8 loss=2168768 geometry=e447c29bd974
+S37 arm=combined_exchanged step=1 loss=4344194 geometry=e0f3329f939d
+S37 arm=combined_exchanged step=2 loss=4330810 geometry=38d3f86780dc
+S37 arm=combined_exchanged step=3 loss=4307899 geometry=749adc0b4aeb
+S37 arm=combined_exchanged step=4 loss=3758860 geometry=02c0523b0421
+S37 arm=combined_exchanged step=5 loss=3192422 geometry=050e4a608f43
+S37 arm=combined_exchanged step=6 loss=2717027 geometry=28a4a7ebde06
+S37 arm=combined_exchanged step=7 loss=2450371 geometry=03e3b8a75be0
+S37 arm=combined_exchanged step=8 loss=2495776 geometry=b872d3a63f42
+S37 arm=zero_gradient_adamw step=1 loss=0 geometry=179a2fb8089c
+S37 arm=zero_gradient_adamw step=2 loss=0 geometry=ace2d14c5bfe
+S37 arm=zero_gradient_adamw step=3 loss=0 geometry=82f95ba7622b
+S37 arm=zero_gradient_adamw step=4 loss=0 geometry=c60e227d347f
+S37 arm=zero_gradient_adamw step=5 loss=0 geometry=a59cbf350a19
+S37 arm=zero_gradient_adamw step=6 loss=0 geometry=8562066f60c8
+S37 arm=zero_gradient_adamw step=7 loss=0 geometry=80e26597adf1
+S37 arm=zero_gradient_adamw step=8 loss=0 geometry=e447c29bd974

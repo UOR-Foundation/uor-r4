@@ -1736,7 +1736,8 @@ impl ButterflyV4Model {
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
-            reset_on_bos, sft_eos_shift, grad, None, false, None)
+            reset_on_bos, sft_eos_shift, grad, None, false, None,
+            crate::prediction_competition::PredictionCreditMode::Combined)
     }
 
     /// S36 research-only prediction-driven source competition. Native sparse
@@ -1753,6 +1754,16 @@ impl ButterflyV4Model {
     pub fn accumulate_sequence_grad_prediction_competition_with_evidence(
         &self, tokens: &[u16], mask: &[u8], grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64, crate::prediction_competition::PredictionCompetitionEvidence)> {
+        self.accumulate_sequence_grad_credit_mode_with_evidence(
+            tokens, mask, grad, crate::prediction_competition::PredictionCreditMode::Combined)
+    }
+
+    /// S37 fixed research-only counterfactual backward ablations. Default native
+    /// BPTT and serving remain untouched. Returns observational candidate counts.
+    pub fn accumulate_sequence_grad_credit_mode_with_evidence(
+        &self, tokens: &[u16], mask: &[u8], grad: &mut ButterflyV4Grad,
+        mode: crate::prediction_competition::PredictionCreditMode,
+    ) -> Result<(u64, u64, crate::prediction_competition::PredictionCompetitionEvidence)> {
         let mut sess = self.new_session();
         let rows = if self.has_lookback() {
             lookback_rows_for_stream(tokens, self.cfg.vocab)
@@ -1761,7 +1772,8 @@ impl ButterflyV4Model {
         };
         let mut evidence = crate::prediction_competition::PredictionCompetitionEvidence::default();
         let (loss, count) = self.accumulate_sequence_grad_inner(tokens, mask, &rows,
-            &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true, Some(&mut evidence))?;
+            &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true,
+            Some(&mut evidence), mode)?;
         Ok((loss, count, evidence))
     }
 
@@ -1772,6 +1784,7 @@ impl ButterflyV4Model {
         sft_eos_shift: u32, grad: &mut ButterflyV4Grad, source: Option<&SourceObservation<'_>>,
         prediction_competition: bool,
         mut prediction_evidence: Option<&mut crate::prediction_competition::PredictionCompetitionEvidence>,
+        prediction_mode: crate::prediction_competition::PredictionCreditMode,
     ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
@@ -2018,7 +2031,7 @@ impl ButterflyV4Model {
                     if prediction_competition && mask[t + 1] != 0 {
                         let ev = crate::prediction_competition::kv_backward_step_prediction_competition(
                             kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st,
-                            gkv, &self.vocab_perm, prediction_copy_grads[t].as_ref(),
+                            gkv, &self.vocab_perm, prediction_copy_grads[t].as_ref(), prediction_mode,
                         )?;
                         if let Some(total) = prediction_evidence.as_mut() {
                             total.visible += ev.visible;
