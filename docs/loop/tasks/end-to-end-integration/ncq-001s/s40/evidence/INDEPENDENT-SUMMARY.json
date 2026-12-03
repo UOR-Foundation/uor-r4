@@ -1,0 +1,67 @@
+{
+  "all_feedback_integer_moments_and_delta_remainders_rederived": true,
+  "distinct_feedback_micro_trajectories_across_four_seeds": 1,
+  "fit_final_loss_by_seed_and_arm": {
+    "40": {
+      "feedback": 1436519525183,
+      "legacy": 1436187064687,
+      "zero": 1446125570503
+    },
+    "41": {
+      "feedback": 1417156015306,
+      "legacy": 1416804795299,
+      "zero": 1426751782997
+    },
+    "42": {
+      "feedback": 1419826957061,
+      "legacy": 1419441518051,
+      "zero": 1429463320711
+    },
+    "43": {
+      "feedback": 1418869717193,
+      "legacy": 1418545304343,
+      "zero": 1428399321143
+    }
+  },
+  "fit_gate": {
+    "feedback_aggregate_squared_loss": "5692372214743",
+    "feedback_better_than_zero_count": 4,
+    "feedback_noninferior_legacy_count": 0,
+    "legacy_aggregate_squared_loss": "5690978682380",
+    "pass": false,
+    "performed": true,
+    "stage": "fit_gate"
+  },
+  "four_feedback_seeds_are_independent_stochastic_trials": false,
+  "independent_native_operator_backward_proof": false,
+  "input_sha256_verified": true,
+  "micro_gate": {
+    "all_magnitudes_signed_symmetric_seeds": 4,
+    "no_zero_drift": true,
+    "pass": true,
+    "required_seeds": 3,
+    "small_gradient_signed_symmetric_seeds": 4,
+    "stage": "micro_gate",
+    "tested_seeds": 4
+  },
+  "ntp_gate": {
+    "pass": false,
+    "performed": false,
+    "reason": "original native NTP is only reached if both mechanistic gates pass",
+    "stage": "ntp_gate"
+  },
+  "receipt_rows": 2916,
+  "receipt_sha256": "b04a557cca20e97ea1bc6eb5c7351c8d5f0e9116d841796d99b40b01db6e62ad",
+  "schema": "ncq001s40/independent-audit/1",
+  "semantic_generalization_qualified": false,
+  "source_oracle_used": false,
+  "stage_counts": {
+    "fit": 96,
+    "fit_gate": 1,
+    "inputs": 1,
+    "micro": 2560,
+    "micro_gate": 1,
+    "micro_zero": 256,
+    "ntp_gate": 1
+  }
+}
