@@ -27,6 +27,8 @@ pub mod source_reader;
 #[cfg(feature = "butterfly-research")]
 pub mod source_credit;
 #[cfg(feature = "butterfly-research")]
+pub mod prediction_competition;
+#[cfg(feature = "butterfly-research")]
 pub use butterfly_rotor::*;
 pub use contract::*;
 pub use read::*;
