@@ -68,6 +68,8 @@ This unit can only show the second kind, because no panel is drawn. The first ki
    - the client equals the replay on every scored row;
    - the ablated gate is 0;
    - the laptop's M1 digest and replies equal Wick's.
+   `run-dev.sh` cannot see the laptop, so `verdict.json` says `m1_digest: "pending (laptop)"`. **No verdict line is quoted in the REPORT, the PR or to the owner until the laptop digest and replies have been checked equal to Wick's** (FIT should-fix 2); a mismatch makes the whole run an instrument failure.
+   The acknowledgement count is claude-468's `wording.jq`: a whole reply equal to one of the trained acknowledgements. A reply like "Got it, I'll remember." counts as "neither" (FIT nit 1). This is the same rule claude-468's 0 used, so the comparison is fair; the REPORT also quotes the "neither" counts.
 2. **`CONTROLS_ZERO`:** the ablated file and `nokv` score 0 on P, Q and `m2-fresh256`.
 3. **`HOLDS_NEAR_468`** (the owner's "holds near 105 with 0 acknowledgements"), all of these at `s5000`: pairs ≥ 95; acknowledgement replies 0; `no_memory` 0; `role_swapped` ≤ a quarter of complete; `CONTROLS_ZERO`.
 4. **`DEV_ABOVE_52`:** the same at `s5000` with pairs ≥ 52 and no acknowledgement condition.
@@ -76,7 +78,7 @@ This unit can only show the second kind, because no panel is drawn. The first ki
 
 ## 5. Rival explanations and falsifiers
 
-- **R1: the `ack` dialogs were the whole of v2's acknowledgement shortcut** (owner). Supported if `TRUNK_ACK_SHORTCUT_GONE` holds. Falsified if the ablated file still acknowledges > 20 imperatives with no `ack` dialog trained. The shortcut would then be `f0`'s, as `nokv`'s 84/84 (claude-466's v1 data, which had `ack`) cannot rule out.
+- **R1: the `ack` dialogs were the whole of v2's acknowledgement shortcut** (owner). Supported if `TRUNK_ACK_SHORTCUT_GONE` holds (≤ 5/84). Falsified if the ablated file still acknowledges > 20 imperatives with no `ack` dialog trained. The shortcut would then be `f0`'s, as `nokv`'s 84/84 (claude-466's v1 data, which had `ack`) cannot rule out. **6–20/84 (FIT should-fix 1):** "weakened, not gone": the `ack` dialogs carried most of it and something else (the 578 → 0 change is the only data change, so `f0` or the passages) carries the rest. Reported as not supported, with the count.
 - **R2: removing `ack` itself costs development pairs.** Then part of v3's fall to 44 was the `ack` removal, not the nouns. Supported if `s5000` pairs < 52. If `HOLDS_NEAR_468` holds instead, v3's fall came from its other changes (the uniform nouns and frames), as the owner reads it.
 - **R3: one data draw.** The recall dialogs after position 15 are a new draw from the same tables, and claude-468's 105 is itself one draw. A difference of about ten pairs either way is inside what this unit cannot separate from that noise. Named, not tested.
 - **R4: development selection.** `m2-fresh256` is a development panel: v2's templates were written after reading its failures. A high dev score is not a blind score (claude-468 went from 105 to 51; claude-474 from 75 to 22). This unit therefore makes no M2 claim.
@@ -93,4 +95,4 @@ This unit can only show the second kind, because no panel is drawn. The first ki
 
 Committed: counts, shas, the train report, `summary.json`, `verdict.json`, `wording.json` and the scripts. Never committed: the data file, any checkpoint, or per-row replies.
 
-TEST FITNESS: PENDING
+TEST FITNESS: FIT (claude-477 non-author reviewer, fresh context, 2026-12-03, head 2df4bef1. No blockers. Checked: v2-noack sets the v2 path and changes only the kind list and output labels; v1/v2/v3 paths unchanged; the generator refuses any acknowledgement turn; both tests meaningful; run-dev.sh differs from claude-470's only in the binary pin, data pin and check, unit names and verdict, keeping every exit; the training command equals claude-468's run.sh; `ed3c5144…` is the sha claude-468's run.sh pins; the verdict's field names match claude-468's committed wording.json and summary.json and its logic matches §4. Fixed before the run: R1's 6–20 band now has a reading (should-fix 1); no verdict is quoted before the laptop parity check (should-fix 2); the ack-count rule is stated (nit 1). Left as is: no test pins that `--mix v2-noack` selects `KINDS_V2_NOACK` (nit 2; the generator's ack refusal and the run's data check both fail closed if it does not); the post-`ack` redraw is stated in §3 and as R3 (nit 3).)
