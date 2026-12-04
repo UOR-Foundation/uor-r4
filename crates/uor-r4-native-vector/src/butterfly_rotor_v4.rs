@@ -518,6 +518,20 @@ pub struct V4ResearchNativeProbe {
     pub head0_positive: Vec<usize>,
 }
 
+/// AR-004 read-only-on-caller diagnostic for a single token and recurrent layer.
+/// Inference uses the original integer geometry and lexical readout.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4ResearchGateCounterfactual {
+    pub query_head0: [i32; crate::butterfly_kvread::KV_KEY_DIM],
+    pub head0_scores: Vec<(usize, i32)>,
+    pub positive_entries: Vec<usize>,
+    pub greedy_token: u16,
+    pub hidden_coarse_q15: Vec<i32>,
+    pub hidden_fine_q15: Vec<i32>,
+    pub resulting_carry: Vec<Vec<i32>>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ButterflyV4StepOutput {
     pub hidden_coarse_q15: Vec<i32>,
@@ -1533,6 +1547,23 @@ impl ButterflyV4Model {
         shift_hist: &mut [Vec<i32>],
         kv_mem: &mut KvMemory,
     ) -> Result<TokenV4StepCache> {
+        self.forward_token_internal_impl(
+            token, lb_row, carry, shift_hist, kv_mem,
+            #[cfg(feature = "butterfly-research")]
+            None,
+        )
+    }
+
+    // The optional research-only cut is absent from production builds.
+    fn forward_token_internal_impl(
+        &self,
+        token: u16,
+        lb_row: u16,
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        kv_mem: &mut KvMemory,
+        #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
+    ) -> Result<TokenV4StepCache> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
@@ -1594,6 +1625,16 @@ impl ButterflyV4Model {
                 let qq = unit_quat_wide_q15(qry_y[b + 1], qry_y[b + 2], qry_y[b + 3]);
                 let z_g = clamp_act(rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
                 let (g, _) = carry_gate_q15(z_g, carry_band_shift(band, q));
+                #[cfg(feature = "butterfly-research")]
+                let g = match gate_cut {
+                    Some((selected_layer, mode)) if selected_layer == l_idx => match mode {
+                        0 => g,        // exact sham
+                        1 => 0,        // hold rotated previous carry
+                        2 => g >> 1,   // half native write gate
+                        _ => return Err(invalid("research gate mode outside 0..=2")),
+                    },
+                    _ => g,
+                };
                 let keep = i64::from(Q15_ONE - g);
                 let g64 = i64::from(g);
 
@@ -1894,16 +1935,31 @@ impl ButterflyV4Model {
     }
 
     pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
+        self.step_internal(
+            token, session,
+            #[cfg(feature = "butterfly-research")]
+            None,
+        )
+    }
+
+    fn step_internal(
+        &self,
+        token: u16,
+        session: &mut ButterflyV4Session,
+        #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
+    ) -> Result<ButterflyV4StepOutput> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
-        let cache = self.forward_token_internal(
+        let cache = self.forward_token_internal_impl(
             token,
             lb_row,
             &mut session.carry,
             &mut session.shift_hist,
             &mut session.kv_mem,
+            #[cfg(feature = "butterfly-research")]
+            gate_cut,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -1959,6 +2015,62 @@ impl ButterflyV4Model {
             selected_coarse: best_c,
             fine_scores,
             greedy_token,
+        })
+    }
+
+    /// AR-004 copied-session single-token gate cut; no caller, checkpoint or
+    /// production-serving state is mutated. Mode 0=sham, 1=zero, 2=half.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_gate_counterfactual(
+        &self,
+        token: u16,
+        session: &ButterflyV4Session,
+        layer: usize,
+        mode: u8,
+    ) -> Result<V4ResearchGateCounterfactual> {
+        if layer >= self.cfg.layers || mode > 2 {
+            return Err(invalid("AR-004 layer/mode outside registered range"));
+        }
+        let mut serving_session = session.clone();
+        let output = self.step_internal(token, &mut serving_session, Some((layer, mode)))?;
+        let mut trace_session = session.clone();
+        let lb_row = self.observe_lookback_row(token, &mut trace_session.lookback);
+        let cache = self.forward_token_internal_impl(
+            token, lb_row, &mut trace_session.carry,
+            &mut trace_session.shift_hist, &mut trace_session.kv_mem,
+            Some((layer, mode)),
+        )?;
+        if serving_session.carry != trace_session.carry
+            || serving_session.shift_hist != trace_session.shift_hist
+            || serving_session.kv_mem != trace_session.kv_mem
+            || output.hidden_coarse_q15 != cache.h_coarse
+            || output.hidden_fine_q15 != cache.h_fine
+        {
+            return Err(invalid("AR-004 independent native forward replay differs"));
+        }
+        let kv = cache.kv.as_ref().ok_or_else(|| invalid("AR-004 missing KV"))?;
+        let mut query = [0i32; crate::butterfly_kvread::KV_KEY_DIM];
+        query.copy_from_slice(&kv.q_out[..crate::butterfly_kvread::KV_KEY_DIM]);
+        let scores = (trace_session.kv_mem.start..trace_session.kv_mem.keys.len())
+            .map(|e| (
+                e,
+                crate::butterfly_kvread::kv_score(
+                    &query, &trace_session.kv_mem.keys[e]
+                ),
+            ))
+            .collect();
+        let positive_entries = kv.picked.iter().zip(&kv.p)
+            .filter(|&(_, &weight)| weight > 0)
+            .map(|(&entry, _)| entry)
+            .collect();
+        Ok(V4ResearchGateCounterfactual {
+            query_head0: query,
+            head0_scores: scores,
+            positive_entries,
+            greedy_token: output.greedy_token,
+            hidden_coarse_q15: output.hidden_coarse_q15,
+            hidden_fine_q15: output.hidden_fine_q15,
+            resulting_carry: serving_session.carry,
         })
     }
 
