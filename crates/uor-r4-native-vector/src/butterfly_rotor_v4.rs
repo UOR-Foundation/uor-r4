@@ -39,6 +39,10 @@ use crate::butterfly_kvread::{
     kv_mix, kv_mix_heads, KvGateHead, KV_GATE_BIAS_INIT_MULTI_Q14, KV_MAX_HEADS,
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
+use crate::butterfly_attn::{
+    attn_backward_step, attn_forward, attn_step_serve, AttnBackState, AttnGrad, AttnStackMemory, AttnStepCache,
+    TrunkAttn, TrunkAttnStack,
+};
 use crate::{Error, Result};
 
 #[path = "butterfly_source_training.rs"]
@@ -61,6 +65,10 @@ pub const UORBFY04_ADVANCE_FLAG: u8 = 8;
 /// Header block bit 4: the read has four heads of 64 (claude-474). Needs bit 2; the three extra
 /// heads' gates (`w` then `b`, head order) follow head 0's gate.
 pub const UORBFY04_KV_HEADS4_FLAG: u8 = 16;
+/// Header block bit 5: the trunk has in-layer integer sparsemax attention (claude-485). Its
+/// section follows every other block: the number of attention layers (u32), their indices
+/// (u32 each), then per block `norm`, `wq`, `wk`, `wv`, `wo`, `gq`, `gk`, `g`.
+pub const UORBFY04_ATTN_FLAG: u8 = 32;
 pub const UORBFY04_VERSION: u32 = 1;
 
 /// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
@@ -477,6 +485,9 @@ pub struct ButterflyV4Model {
     /// The optional in-context associative read (claude-457, D94), applied to the trunk
     /// output before the final norm. `None` keeps the model and its artifact bytes as before.
     pub kv: Option<KvRead>,
+    /// In-trunk causal integer sparsemax attention (claude-485). `None` keeps the model and its
+    /// artifact bytes as before.
+    pub attn: Option<TrunkAttnStack>,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -489,6 +500,8 @@ pub struct ButterflyV4Session {
     pub lookback: ConversationLookback,
     /// The read's per-sequence memory (empty when the model has no read).
     pub kv_mem: KvMemory,
+    /// The trunk attention's memories (empty when the model has none).
+    pub attn_mem: AttnStackMemory,
 }
 
 impl ButterflyV4Session {
@@ -502,6 +515,8 @@ impl ButterflyV4Session {
         self.tokens_seen = 0;
         self.lookback.reset();
         self.kv_mem.clear();
+        self.attn_mem.reset();
+        self.attn_mem.next_step = 0;
     }
 }
 
@@ -549,6 +564,8 @@ struct LayerV4StepCache {
     ffn_act: Vec<Vec<i32>>,
     ffn_out_y: Vec<Vec<i32>>,
     pkm_read: MultiHeadPkmRead,
+    /// The layer's attention step (claude-485); `x_after_rotor` is then the value after it.
+    attn: Option<AttnStepCache>,
 }
 
 #[derive(Clone, Debug)]
@@ -599,6 +616,8 @@ pub struct ButterflyV4Grad {
     pub g_lookback_emb: Vec<i64>,
     /// Gradients of the read; `Some` exactly when the model has a read (see [`Self::with_kv`]).
     pub g_kv: Option<KvReadGrad>,
+    /// Gradients of the trunk attention, one per block; `Some` exactly when the model has it.
+    pub g_attn: Option<Vec<AttnGrad>>,
 }
 
 impl ButterflyV4Grad {
@@ -653,6 +672,7 @@ impl ButterflyV4Grad {
             g_layers,
             g_lookback_emb: Vec::new(),
             g_kv: None,
+            g_attn: None,
         }
     }
 
@@ -667,6 +687,10 @@ impl ButterflyV4Grad {
     pub fn zeros_for(model: &ButterflyV4Model) -> Self {
         let mut g = Self::zeros(model.cfg);
         g.g_lookback_emb = vec![0; model.lookback_emb.len()];
+        g.g_attn = model
+            .attn
+            .as_ref()
+            .map(|s| s.blocks.iter().map(AttnGrad::zeros_for).collect());
         match &model.kv {
             Some(kv) => g.with_kv(kv),
             None => g,
@@ -675,6 +699,11 @@ impl ButterflyV4Grad {
 
     pub fn zero_out(&mut self) {
         self.g_lookback_emb.fill(0);
+        if let Some(gs) = &mut self.g_attn {
+            for g in gs.iter_mut() {
+                g.zero_out();
+            }
+        }
         if let Some(g) = &mut self.g_kv {
             g.zero_out();
         }
@@ -802,6 +831,45 @@ pub struct ButterflyV4AdamState {
     pub v_lookback_emb: Vec<u64>,
     /// Moments of the read; `Some` exactly when the model has a read.
     pub kv: Option<KvAdamStateV4>,
+    /// Moments of the trunk attention (claude-485), one per block.
+    pub attn: Option<Vec<AttnAdamStateV4>>,
+}
+
+/// AdamW moments of one trunk attention block (claude-485).
+#[derive(Clone, Debug)]
+pub struct AttnAdamStateV4 {
+    pub m_norm: Vec<i32>,
+    pub v_norm: Vec<u64>,
+    pub wq: ButterflyLinearAdamStateV4,
+    pub wk: ButterflyLinearAdamStateV4,
+    pub wv: ButterflyLinearAdamStateV4,
+    pub wo: ButterflyLinearAdamStateV4,
+    pub m_gq: Vec<i32>,
+    pub v_gq: Vec<u64>,
+    pub m_gk: Vec<i32>,
+    pub v_gk: Vec<u64>,
+    pub m_g: Vec<i32>,
+    pub v_g: Vec<u64>,
+}
+
+impl AttnAdamStateV4 {
+    pub fn zeros(dim: usize) -> Self {
+        let w = crate::butterfly_attn::ATTN_WIDTH;
+        Self {
+            m_norm: vec![0; dim],
+            v_norm: vec![0; dim],
+            wq: ButterflyLinearAdamStateV4::zeros(dim),
+            wk: ButterflyLinearAdamStateV4::zeros(dim),
+            wv: ButterflyLinearAdamStateV4::zeros(dim),
+            wo: ButterflyLinearAdamStateV4::zeros(dim),
+            m_gq: vec![0; w],
+            v_gq: vec![0; w],
+            m_gk: vec![0; w],
+            v_gk: vec![0; w],
+            m_g: vec![0; dim],
+            v_g: vec![0; dim],
+        }
+    }
 }
 
 /// AdamW moments of the read's parameters.
@@ -899,6 +967,7 @@ impl ButterflyV4AdamState {
             m_lookback_emb: Vec::new(),
             v_lookback_emb: Vec::new(),
             kv: None,
+            attn: None,
         }
     }
 
@@ -923,6 +992,10 @@ impl ButterflyV4AdamState {
             }
             a.kv = Some(akv);
         }
+        a.attn = model
+            .attn
+            .as_ref()
+            .map(|s| s.blocks.iter().map(|_| AttnAdamStateV4::zeros(model.cfg.dim)).collect());
         a
     }
 }
@@ -1310,10 +1383,26 @@ impl ButterflyV4Model {
             layers,
             lookback_emb: Vec::new(),
             kv: None,
+            attn: None,
         })
     }
 
     /// Adds a fresh read (zero output gain, so outputs are unchanged until it is trained).
+    /// Adds in-trunk attention (claude-485) at `layers`, every block with `g = 0` (an exact
+    /// no-op until trained). Its parameters come from their own seed stream.
+    pub fn enable_trunk_attn(&mut self, layers: Vec<usize>) -> Result<()> {
+        if self.attn.is_some() {
+            return Err(invalid("model already has trunk attention"));
+        }
+        self.attn = Some(TrunkAttnStack::new_seeded(
+            self.cfg.dim,
+            self.cfg.layers,
+            layers,
+            self.cfg.seed,
+        )?);
+        Ok(())
+    }
+
     pub fn enable_kv_read(&mut self, seed: u64) -> Result<()> {
         if self.kv.is_some() {
             return Err(invalid("model already has a KV read"));
@@ -1474,6 +1563,7 @@ impl ButterflyV4Model {
             tokens_seen: 0,
             lookback: ConversationLookback::new(),
             kv_mem: KvMemory::default(),
+            attn_mem: AttnStackMemory::for_stack(self.attn.as_ref()),
         }
     }
 
@@ -1505,7 +1595,11 @@ impl ButterflyV4Model {
         carry: &mut [Vec<i32>],
         shift_hist: &mut [Vec<i32>],
         kv_mem: &mut KvMemory,
+        attn_mem: &mut AttnStackMemory,
     ) -> Result<TokenV4StepCache> {
+        if attn_mem.mems.len() != self.attn.as_ref().map_or(0, |s| s.blocks.len()) {
+            return Err(invalid("trunk attention memory does not match the model"));
+        }
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
@@ -1588,6 +1682,18 @@ impl ButterflyV4Model {
             }
             carry[l_idx].copy_from_slice(&h_new);
 
+            // The in-trunk attention (claude-485) reads and updates the residual here, after the
+            // carry and before the second norm; the cached `x_after_rotor` is the value after it.
+            let attn = match self.attn.as_ref().and_then(|s| s.slot(l_idx).map(|i| (s, i))) {
+                Some((s, i)) => Some(attn_forward(
+                    &s.blocks[i],
+                    &mut attn_mem.mems[i],
+                    &mut x_after_rotor,
+                    attn_mem.next_step,
+                )?),
+                None => None,
+            };
+
             let (n2, rms2) = rmsnorm_forward_fast_q15(&x_after_rotor, &layer.norm2_q12);
             let mut ffn_shared = n2.clone();
             layer.ffn_b_in.forward_inplace(&mut ffn_shared)?;
@@ -1642,8 +1748,10 @@ impl ButterflyV4Model {
                 ffn_act,
                 ffn_out_y,
                 pkm_read,
+                attn,
             });
         }
+        attn_mem.next_step += 1;
 
         let mut x_pre_final = x;
         let kv = match &self.kv {
@@ -1688,7 +1796,7 @@ impl ButterflyV4Model {
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
         let cache = self.forward_token_internal(
             token, lb_row, &mut session.carry, &mut session.shift_hist,
-            &mut session.kv_mem,
+            &mut session.kv_mem, &mut session.attn_mem,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -1757,6 +1865,7 @@ impl ButterflyV4Model {
             &mut session.carry,
             &mut session.shift_hist,
             &mut session.kv_mem,
+            &mut session.attn_mem,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -1920,7 +2029,26 @@ impl ButterflyV4Model {
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
             reset_on_bos, sft_eos_shift, grad, None, false, None,
-            crate::prediction_competition::PredictionCreditMode::Combined)
+            crate::prediction_competition::PredictionCreditMode::Combined, None)
+    }
+
+    /// `accumulate_sequence_grad_with_state` for a model with in-trunk attention (claude-485),
+    /// whose memories carry over from the previous call as the carry does. Entries from an
+    /// earlier call are read as constants: the gradient stops at the call boundary.
+    #[allow(clippy::too_many_arguments)]
+    pub fn accumulate_sequence_grad_with_attn_state(
+        &self,
+        tokens: &[u16],
+        mask: &[u8],
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        attn_mem: &mut AttnStackMemory,
+        reset_on_bos: bool,
+        grad: &mut ButterflyV4Grad,
+    ) -> Result<(u64, u64)> {
+        self.accumulate_sequence_grad_inner(tokens, mask, &[], carry, shift_hist,
+            reset_on_bos, 0, grad, None, false, None,
+            crate::prediction_competition::PredictionCreditMode::Combined, Some(attn_mem))
     }
 
     /// S36 research-only prediction-driven source competition. Native sparse
@@ -1956,7 +2084,7 @@ impl ButterflyV4Model {
         let mut evidence = crate::prediction_competition::PredictionCompetitionEvidence::default();
         let (loss, count) = self.accumulate_sequence_grad_inner(tokens, mask, &rows,
             &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true,
-            Some(&mut evidence), mode)?;
+            Some(&mut evidence), mode, None)?;
         Ok((loss, count, evidence))
     }
 
@@ -1968,6 +2096,7 @@ impl ButterflyV4Model {
         prediction_competition: bool,
         mut prediction_evidence: Option<&mut crate::prediction_competition::PredictionCompetitionEvidence>,
         prediction_mode: crate::prediction_competition::PredictionCreditMode,
+        attn_mem_in: Option<&mut AttnStackMemory>,
     ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
@@ -2014,6 +2143,16 @@ impl ButterflyV4Model {
         }
         // The read's memory spans this call only: it starts empty and a BOS hides it.
         let mut kv_mem = KvMemory::default();
+        // The trunk attention's memories carry over from the caller when it gives them.
+        let mut attn_local = AttnStackMemory::for_stack(self.attn.as_ref());
+        let attn_mem: &mut AttnStackMemory = match attn_mem_in {
+            Some(m) => m,
+            None => &mut attn_local,
+        };
+        if self.attn.as_ref().map(|s| s.blocks.len()) != grad.g_attn.as_ref().map(|g| g.len()) {
+            return Err(invalid("ButterflyV4Grad attention slots do not match the model"));
+        }
+        let attn_window_start = attn_mem.next_step;
         let mut copy_grads: Vec<Option<KvCopyGrad>> = vec![None; seq_len];
         let mut prediction_copy_grads: Vec<Option<crate::prediction_competition::PredictionCopyCredit>> =
             vec![None; seq_len];
@@ -2031,11 +2170,14 @@ impl ButterflyV4Model {
                     shift_hist[l].fill(0);
                 }
                 kv_mem.reset_keep();
+                attn_mem.reset();
                 reset_flags[t] = true;
             }
             let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
             let cache =
-                self.forward_token_internal(tokens[t], lb_row, carry, shift_hist, &mut kv_mem)?;
+                self.forward_token_internal(
+                    tokens[t], lb_row, carry, shift_hist, &mut kv_mem, attn_mem,
+                )?;
             let tgt = tokens[t + 1];
             if usize::from(tgt) >= self.cfg.vocab {
                 return Err(invalid("target token out of vocab"));
@@ -2177,6 +2319,9 @@ impl ButterflyV4Model {
         let mut d_carry = vec![vec![0i32; dim]; self.cfg.layers];
         let mut d_n1_future = vec![vec![0i32; (SHIFT_MIX_TAPS_V4 - 1) * dim]; self.cfg.layers];
         let mut kv_st = KvBackState::new(seq_len, dim);
+        let mut attn_st: Vec<AttnBackState> = (0..attn_mem.mems.len())
+            .map(|_| AttnBackState::new(attn_window_start, seq_len))
+            .collect();
 
         for t in (0..seq_len).rev() {
             let cache = &caches[t];
@@ -2349,6 +2494,17 @@ impl ButterflyV4Model {
                 let mut dx_ar = vec![0i32; dim];
                 for d in 0..dim {
                     dx_ar[d] = clamp_act(dx[d] + dx_from_n2[d]);
+                }
+                // The in-trunk attention (claude-485) sits between the carry and the second norm.
+                if let (Some(s), Some(ac)) = (self.attn.as_ref(), lc.attn.as_ref()) {
+                    let i = s
+                        .slot(l_idx)
+                        .ok_or_else(|| invalid("attention cache on a layer without attention"))?;
+                    let ga = grad
+                        .g_attn
+                        .as_mut()
+                        .ok_or_else(|| invalid("ButterflyV4Grad has no attention slots"))?;
+                    attn_backward_step(&s.blocks[i], ac, &mut dx_ar, &mut attn_st[i], &mut ga[i])?;
                 }
 
                 // 3. Stereographically gated S³ quaternion rotor backward
@@ -3066,6 +3222,33 @@ impl ButterflyV4Model {
                 }
             }
         }
+        // The trunk attention (claude-485) comes after every other block, so a model without it
+        // draws the same rounding stream as before. Gains are Q12; the output gain `g` has no
+        // weight decay (as the read's output gain).
+        if let (Some(st), Some(gs), Some(ads)) =
+            (self.attn.as_mut(), grad.g_attn.as_ref(), adam.attn.as_mut())
+        {
+            for ((b, g), a) in st.blocks.iter_mut().zip(gs).zip(ads.iter_mut()) {
+                adamw_update_slice_mode_v4(
+                    &mut b.norm_q12, &g.norm, &mut a.m_norm, &mut a.v_norm, lr_q12, q12_lim,
+                    true, false, false, wd_shift, eps, step_seed, &mut cursor, feedback,
+                );
+                update_lin(&mut b.wq, &g.wq, &mut a.wq, &mut cursor);
+                update_lin(&mut b.wk, &g.wk, &mut a.wk, &mut cursor);
+                update_lin(&mut b.wv, &g.wv, &mut a.wv, &mut cursor);
+                update_lin(&mut b.wo, &g.wo, &mut a.wo, &mut cursor);
+                for (p, gg, m, v, no_wd) in [
+                    (&mut b.gq_q12, &g.gq, &mut a.m_gq, &mut a.v_gq, false),
+                    (&mut b.gk_q12, &g.gk, &mut a.m_gk, &mut a.v_gk, false),
+                    (&mut b.g_q12, &g.g, &mut a.m_g, &mut a.v_g, true),
+                ] {
+                    adamw_update_slice_mode_v4(
+                        p, gg, m, v, lr_q12, q12_lim, true, false, no_wd, wd_shift, eps,
+                        step_seed, &mut cursor, feedback,
+                    );
+                }
+            }
+        }
     }
 
     /// S21b: research-only exactly-native AdamW update of WQ/WK, with no updates
@@ -3243,6 +3426,10 @@ impl ButterflyV4Model {
         {
             blocks |= UORBFY04_KV_HEADS4_FLAG;
         }
+        // Bit 5: the trunk has in-layer attention (claude-485).
+        if self.attn.is_some() {
+            blocks |= UORBFY04_ATTN_FLAG;
+        }
         out.push(blocks);
         out.push(0u8);
         out.extend_from_slice(&lp.to_le_bytes());
@@ -3311,6 +3498,22 @@ impl ButterflyV4Model {
                     push_i16(&mut out, &x.w);
                     push_i16(&mut out, &x.b_q14);
                 }
+            }
+        }
+        if let Some(s) = &self.attn {
+            out.extend_from_slice(&(s.layers.len() as u32).to_le_bytes());
+            for &l in &s.layers {
+                out.extend_from_slice(&(l as u32).to_le_bytes());
+            }
+            for b in &s.blocks {
+                push_i16(&mut out, &b.norm_q12);
+                push_lin(&mut out, &b.wq);
+                push_lin(&mut out, &b.wk);
+                push_lin(&mut out, &b.wv);
+                push_lin(&mut out, &b.wo);
+                push_i16(&mut out, &b.gq_q12);
+                push_i16(&mut out, &b.gk_q12);
+                push_i16(&mut out, &b.g_q12);
             }
         }
         let checksum = Self::fnv1a_64(&out);
@@ -3404,7 +3607,8 @@ impl ButterflyV4Model {
                 | UORBFY04_LOOKBACK_FLAG
                 | UORBFY04_COPY_FLAG
                 | UORBFY04_ADVANCE_FLAG
-                | UORBFY04_KV_HEADS4_FLAG)
+                | UORBFY04_KV_HEADS4_FLAG
+                | UORBFY04_ATTN_FLAG)
             || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
             || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
             || (block_flags & UORBFY04_KV_HEADS4_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
@@ -3605,6 +3809,36 @@ impl ButterflyV4Model {
         } else {
             None
         };
+        let attn = if block_flags & UORBFY04_ATTN_FLAG != 0 {
+            if dim < crate::butterfly_attn::ATTN_WIDTH {
+                return Err(invalid("UORBFY04 trunk attention needs dim >= 256"));
+            }
+            let n_attn = read_u32(&mut cur)? as usize;
+            if n_attn == 0 || n_attn > layers_n {
+                return Err(invalid("UORBFY04 trunk attention layer count out of range"));
+            }
+            let mut at_layers = Vec::with_capacity(n_attn);
+            for _ in 0..n_attn {
+                at_layers.push(read_u32(&mut cur)? as usize);
+            }
+            TrunkAttnStack::check_layers(&at_layers, layers_n)?;
+            let w = crate::butterfly_attn::ATTN_WIDTH;
+            let mut blocks = Vec::with_capacity(n_attn);
+            for _ in 0..n_attn {
+                let norm_q12 = read_i16_vec(&mut cur, dim)?;
+                let wq = read_lin(&mut cur)?;
+                let wk = read_lin(&mut cur)?;
+                let wv = read_lin(&mut cur)?;
+                let wo = read_lin(&mut cur)?;
+                let gq_q12 = read_i16_vec(&mut cur, w)?;
+                let gk_q12 = read_i16_vec(&mut cur, w)?;
+                let g_q12 = read_i16_vec(&mut cur, dim)?;
+                blocks.push(TrunkAttn { norm_q12, wq, wk, wv, wo, gq_q12, gk_q12, g_q12 });
+            }
+            Some(TrunkAttnStack { layers: at_layers, blocks })
+        } else {
+            None
+        };
         if cur != body.len() {
             return Err(invalid("trailing bytes in UORBFY04 payload"));
         }
@@ -3624,6 +3858,7 @@ impl ButterflyV4Model {
             layers,
             lookback_emb,
             kv,
+            attn,
         })
     }
 }
@@ -4019,6 +4254,8 @@ pub struct ButterflyV4FastSession {
     pub kv_mem: KvMemory,
     /// The read's last step: selected entries, scores and weights (diagnostics).
     pub kv_last: Option<KvStepCache>,
+    /// The trunk attention's memories (empty when the model has none).
+    pub attn_mem: AttnStackMemory,
 }
 
 impl ButterflyV4FastSession {
@@ -4033,6 +4270,8 @@ impl ButterflyV4FastSession {
         self.lookback.reset();
         self.kv_mem.clear();
         self.kv_last = None;
+        self.attn_mem.reset();
+        self.attn_mem.next_step = 0;
     }
 
     pub fn last_hidden_coarse_q15(&self) -> &[i32] {
@@ -4063,6 +4302,7 @@ pub struct ButterflyV4Prepared {
     head_proj_fine: PreparedLinearV4,
     layers: Vec<PreparedLayerV4>,
     kv: Option<KvRead>,
+    attn: Option<TrunkAttnStack>,
 }
 
 #[inline(always)]
@@ -4224,6 +4464,7 @@ impl ButterflyV4Prepared {
             head_proj_fine: PreparedLinearV4::from_lin(&m.head_proj_fine),
             layers,
             kv: m.kv.clone(),
+            attn: m.attn.clone(),
         })
     }
 
@@ -4255,6 +4496,7 @@ impl ButterflyV4Prepared {
             h_fine: vec![0i32; d],
             kv_mem: KvMemory::default(),
             kv_last: None,
+            attn_mem: AttnStackMemory::for_stack(self.attn.as_ref()),
         }
     }
 
@@ -4349,6 +4591,10 @@ impl ButterflyV4Prepared {
                 }
             }
 
+            if let Some(i) = self.attn.as_ref().and_then(|st| st.slot(l_idx)) {
+                let st = self.attn.as_ref().ok_or_else(|| invalid("attention slot without a stack"))?;
+                attn_step_serve(&st.blocks[i], &mut s.attn_mem.mems[i], &mut s.x, s.attn_mem.next_step)?;
+            }
             rmsnorm_fast_into_v4(&s.x, &layer.norm2_q12, &mut s.n2);
             s.shared.copy_from_slice(&s.n2);
             layer.ffn_b_in.forward_inplace(&mut s.shared);
@@ -4432,6 +4678,7 @@ impl ButterflyV4Prepared {
             }
         }
 
+        s.attn_mem.next_step += 1;
         if let Some(kv) = &self.kv {
             // The read allocates its cache; the trunk above stays allocation-free.
             s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb, token)?);
@@ -6500,5 +6747,220 @@ mod s40_error_feedback_tests {
         assert_eq!(orig,mode);
         assert_eq!(mo,mm);
         assert_eq!(vo,vm);
+    }
+}
+
+#[cfg(test)]
+mod attn_tests {
+    //! claude-485: in-trunk attention wired into the model (O1, O5 and the CPU gradient path).
+    use super::*;
+    use crate::butterfly_attn::make_live_for_tests;
+
+    fn cfg(dim: usize, layers: usize) -> ButterflyV4Config {
+        ButterflyV4Config {
+            vocab: 256,
+            dim,
+            layers,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261204,
+        }
+    }
+
+    fn attn_model(dim: usize, layers: usize, at: Vec<usize>) -> ButterflyV4Model {
+        let mut m = ButterflyV4Model::new(cfg(dim, layers)).unwrap();
+        m.enable_trunk_attn(at).unwrap();
+        for (i, b) in m.attn.as_mut().unwrap().blocks.iter_mut().enumerate() {
+            make_live_for_tests(b, 485 + i as u64);
+        }
+        m
+    }
+
+    fn stream(n: usize, seed: u64) -> Vec<u16> {
+        let mut s = seed;
+        (0..n)
+            .map(|i| {
+                s = s.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1);
+                // Repeats every 37 tokens so keys meet similar queries; never BOS (0).
+                let base = (i % 37) as u64 * 5 + 2;
+                ((if (s >> 60) == 0 { s >> 40 } else { base }) % 250 + 2) as u16
+            })
+            .collect()
+    }
+
+    /// O1: `step()` and the prepared `step_greedy()` agree bit for bit through a window wrap
+    /// (600 > 512 entries) and a mid-stream reset, and the attention changes the result.
+    #[test]
+    fn attn_prepared_matches_reference_through_wrap_and_reset() {
+        for (dim, layers, at) in [(256usize, 3usize, vec![1usize, 2]), (256, 4, vec![2])] {
+            let m = attn_model(dim, layers, at);
+            let p = ButterflyV4Prepared::from_model(&m).unwrap();
+            let mut off = m.clone();
+            for b in &mut off.attn.as_mut().unwrap().blocks {
+                b.g_q12.fill(0);
+            }
+            let (mut s, mut f, mut so) = (m.new_session(), p.new_session(), off.new_session());
+            let toks = stream(600, dim as u64 + layers as u64);
+            let mut differs = false;
+            for (i, &t) in toks.iter().enumerate() {
+                if i == 550 {
+                    s.reset();
+                    f.reset();
+                    so.reset();
+                }
+                let o = m.step(t, &mut s).unwrap();
+                let g = p.step_greedy(t, &mut f).unwrap();
+                assert_eq!(o.greedy_token, g, "step {i}");
+                assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15(), "step {i}");
+                assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15(), "step {i}");
+                differs |= off.step(t, &mut so).unwrap().hidden_fine_q15 != o.hidden_fine_q15;
+            }
+            assert_eq!(s.attn_mem, f.attn_mem);
+            assert!(s.attn_mem.mems.iter().all(|m| m.entries.len() == 50), "reset at 550");
+            assert!(differs, "attention must change the result");
+        }
+    }
+
+    /// O5: lossless codec, flag bit 5, old files unchanged, and every tamper refused.
+    #[test]
+    fn attn_codec_is_lossless_and_refuses_tampering() {
+        let m = attn_model(256, 4, vec![1, 3]);
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_ATTN_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        let mut plain = m.clone();
+        plain.attn = None;
+        let pb = plain.to_bytes();
+        assert_eq!(pb[38], 0);
+        assert_eq!(pb.len() + 4 + 4 * 2 + 2 * m.attn.as_ref().unwrap().param_count(), bytes.len());
+        let fix = |b: &mut Vec<u8>| {
+            let n = b.len() - 8;
+            let sum = ButterflyV4Model::fnv1a_64(&b[..n]);
+            b[n..].copy_from_slice(&sum.to_le_bytes());
+        };
+        // The flag without the section.
+        let mut lie = pb.clone();
+        lie[38] = UORBFY04_ATTN_FLAG;
+        fix(&mut lie);
+        assert!(ButterflyV4Model::from_bytes(&lie).is_err());
+        // The section without the flag.
+        let mut hidden = bytes.clone();
+        hidden[38] = 0;
+        fix(&mut hidden);
+        assert!(ButterflyV4Model::from_bytes(&hidden).is_err());
+        // Layer indices: out of range, repeated, zero blocks.
+        let at = pb.len() - 8;
+        for (off, val) in [(4usize, 9u32), (4, 1u32), (0, 0u32)] {
+            let mut bad = bytes.clone();
+            let pos = at + if off == 0 { 0 } else { off + 4 };
+            bad[pos..pos + 4].copy_from_slice(&val.to_le_bytes());
+            fix(&mut bad);
+            assert!(ButterflyV4Model::from_bytes(&bad).is_err(), "tamper {off}/{val}");
+        }
+        // A dim below 4 x 64 cannot hold the heads.
+        let mut small = ButterflyV4Model::new(cfg(128, 3)).unwrap();
+        assert!(small.enable_trunk_attn(vec![1]).is_err());
+    }
+
+    /// The whole-model CPU gradient reaches every attention family and agrees in sign with
+    /// central differences of the training loss; memory carried across two calls makes the
+    /// second call pick entries of the first, which get no gradient.
+    #[test]
+    fn attn_model_gradient_and_carried_memory() {
+        let m = attn_model(256, 3, vec![1, 2]);
+        let toks = stream(40, 7);
+        let mask = vec![1u8; toks.len()];
+        let loss_of = |model: &ButterflyV4Model| -> i128 {
+            let mut g = ButterflyV4Grad::zeros_for(model);
+            let mut s = model.new_session();
+            i128::from(
+                model
+                    .accumulate_sequence_grad_with_attn_state(
+                        &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false,
+                        &mut g,
+                    )
+                    .unwrap()
+                    .0,
+            )
+        };
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        m.accumulate_sequence_grad_with_attn_state(
+            &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, &mut grad,
+        )
+        .unwrap();
+        let ga = grad.g_attn.clone().unwrap();
+        type Get = fn(&mut ButterflyV4Model) -> &mut Vec<i16>;
+        let fams: [(&str, Get, Vec<i64>); 6] = [
+            ("g", |x| &mut x.attn.as_mut().unwrap().blocks[0].g_q12, ga[0].g.clone()),
+            ("gq", |x| &mut x.attn.as_mut().unwrap().blocks[0].gq_q12, ga[0].gq.clone()),
+            ("gk", |x| &mut x.attn.as_mut().unwrap().blocks[1].gk_q12, ga[1].gk.clone()),
+            ("norm", |x| &mut x.attn.as_mut().unwrap().blocks[1].norm_q12, ga[1].norm.clone()),
+            ("wv.diag", |x| &mut x.attn.as_mut().unwrap().blocks[0].wv.diag_q12, ga[0].wv.diag_q12.clone()),
+            ("wo.diag", |x| &mut x.attn.as_mut().unwrap().blocks[1].wo.diag_q12, ga[1].wo.diag_q12.clone()),
+        ];
+        for (name, get, g) in fams {
+            assert!(g.iter().any(|&v| v != 0), "{name}: no gradient");
+            let mut idx: Vec<usize> = (0..g.len()).collect();
+            idx.sort_by_key(|&i| std::cmp::Reverse(g[i].abs()));
+            let (mut checked, mut agree) = (0, 0);
+            for &i in idx.iter().take(6) {
+                let (mut mp, mut mm) = (m.clone(), m.clone());
+                get(&mut mp)[i] += 64;
+                get(&mut mm)[i] -= 64;
+                let fd = loss_of(&mp) - loss_of(&mm);
+                if fd == 0 {
+                    continue;
+                }
+                checked += 1;
+                if (fd > 0) == (g[i] > 0) {
+                    agree += 1;
+                }
+            }
+            eprintln!("model FD {name}: {agree}/{checked}");
+            assert!(checked >= 3 && agree == checked, "{name}: {agree}/{checked}");
+        }
+        // Second window, memory carried: picks reach the first window's entries.
+        let toks2 = stream(30, 8);
+        let mask2 = vec![1u8; toks2.len()];
+        let mut g2 = ButterflyV4Grad::zeros_for(&m);
+        assert_eq!(s.attn_mem.next_step, toks.len() - 1);
+        m.accumulate_sequence_grad_with_attn_state(
+            &toks2, &mask2, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, &mut g2,
+        )
+        .unwrap();
+        assert!(g2.g_attn.unwrap()[0].g.iter().any(|&v| v != 0));
+    }
+
+    /// The switch-on test: from `g = 0` at the run's step-1 learning rate (`lr_q8 = 550`), one
+    /// AdamW step moves `g` off zero; the change is logged for steps 1 to 10.
+    #[test]
+    fn attn_gain_switches_on_from_zero() {
+        let mut m = ButterflyV4Model::new(cfg(256, 3)).unwrap();
+        m.enable_trunk_attn(vec![1]).unwrap();
+        let mut adam = ButterflyV4AdamState::zeros_for(&m);
+        let toks = stream(40, 9);
+        let mask = vec![1u8; toks.len()];
+        for step in 1..=10u64 {
+            let mut grad = ButterflyV4Grad::zeros_for(&m);
+            let mut s = m.new_session();
+            m.accumulate_sequence_grad_with_attn_state(
+                &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, &mut grad,
+            )
+            .unwrap();
+            let before = m.attn.as_ref().unwrap().blocks[0].g_q12.clone();
+            m.apply_adamw_step(&grad, &mut adam, 550, 20, 16, false, true, step);
+            let after = &m.attn.as_ref().unwrap().blocks[0].g_q12;
+            let moved = before.iter().zip(after).filter(|(a, b)| a != b).count();
+            let l1: i64 = after.iter().map(|&v| i64::from(v).abs()).sum();
+            eprintln!("switch-on step {step}: g moved on {moved}/{} coords, sum|g| {l1}", after.len());
+            if step == 1 {
+                assert!(moved > 0, "g must leave zero on the first step");
+            }
+        }
     }
 }

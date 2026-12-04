@@ -55,7 +55,7 @@ fn head_range(h: usize) -> std::ops::Range<usize> {
 }
 
 /// Parameters of one attention sublayer (all i16: Q12 gains, Q15 shears).
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct TrunkAttn {
     /// Q12 gain of the sublayer's RMSNorm of the trunk state.
     pub norm_q12: Vec<i16>,
@@ -110,6 +110,17 @@ pub struct AttnGrad {
 }
 
 impl AttnGrad {
+    pub fn zero_out(&mut self) {
+        for v in [&mut self.norm, &mut self.gq, &mut self.gk, &mut self.g] {
+            v.fill(0);
+        }
+        for l in [&mut self.wq, &mut self.wk, &mut self.wv, &mut self.wo] {
+            l.b_in.fill(0);
+            l.diag_q12.fill(0);
+            l.b_out.fill(0);
+        }
+    }
+
     pub fn zeros_for(a: &TrunkAttn) -> Self {
         Self {
             norm: vec![0; a.norm_q12.len()],
@@ -263,6 +274,72 @@ pub fn attn_forward(
         r_out,
         r_zmid,
     })
+}
+
+/// The serving step (claude-485): the same integer result as [`attn_forward`] with no cache.
+/// It keeps its own top-K selection, so the parity oracle compares two selections, not one.
+pub fn attn_step_serve(
+    a: &TrunkAttn,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    let (n, _) = rmsnorm_forward_fast_q15(x, &a.norm_q12);
+    let (q_out, _) = a.wq.forward(&n)?;
+    let (k_out, _) = a.wk.forward(&n)?;
+    let (v_out, _) = a.wv.forward(&n)?;
+    let mut entry = AttnEntry {
+        step,
+        k: [[0i32; KV_KEY_DIM]; ATTN_HEADS],
+        v: [[0i32; KV_KEY_DIM]; ATTN_HEADS],
+    };
+    let mut q_hat = [[0i32; KV_KEY_DIM]; ATTN_HEADS];
+    for h in 0..ATTN_HEADS {
+        let r = head_range(h);
+        let (qn, _) = rmsnorm_forward_fast_q15(&q_out[r.clone()], &a.gq_q12[r.clone()]);
+        let (kn, _) = rmsnorm_forward_fast_q15(&k_out[r.clone()], &a.gk_q12[r.clone()]);
+        q_hat[h].copy_from_slice(&qn);
+        entry.k[h].copy_from_slice(&kn);
+        entry.v[h].copy_from_slice(&v_out[r]);
+    }
+    if mem.entries.len() == ATTN_WINDOW {
+        mem.entries.pop_front();
+    }
+    mem.entries.push_back(entry);
+    let mut o = vec![0i32; x.len()];
+    for h in 0..ATTN_HEADS {
+        // Top-K by score, descending; an equal score never displaces an earlier entry.
+        let mut top: [(usize, i32); crate::butterfly_kvread::KV_TOP_K] =
+            [(0, 0); crate::butterfly_kvread::KV_TOP_K];
+        let mut len = 0usize;
+        for (j, e) in mem.entries.iter().enumerate() {
+            let sc = kv_score(&q_hat[h], &e.k[h]);
+            let mut pos = len;
+            while pos > 0 && top[pos - 1].1 < sc {
+                pos -= 1;
+            }
+            if pos < top.len() {
+                let end = len.min(top.len() - 1);
+                let mut i = end;
+                while i > pos {
+                    top[i] = top[i - 1];
+                    i -= 1;
+                }
+                top[pos] = (j, sc);
+                len = (len + 1).min(top.len());
+            }
+        }
+        let z: Vec<i32> = top[..len].iter().map(|&(_, s)| s).collect();
+        let (p, _) = kv_sparsemax(&z);
+        let vals: Vec<&[i32]> = top[..len]
+            .iter()
+            .map(|&(j, _)| &mem.entries[j].v[h][..])
+            .collect();
+        kv_combine(&p, &vals, &mut o[head_range(h)]);
+    }
+    let (r_out, _) = a.wo.forward(&o)?;
+    kv_residual_add(x, &a.g_q12, &r_out);
+    Ok(())
 }
 
 /// Adjoint accumulators of one training window: `dk[s]`, `dv[s]` for the entry at absolute
@@ -420,6 +497,122 @@ pub fn attn_backward_step(
         dx[d] = clamp_act(i64::from(dy[d]) + i64::from(dxa[d]));
     }
     Ok(())
+}
+
+/// Seed of the block at trunk layer `layer` (each block then XORs [`ATTN_SEED_XOR`]).
+pub fn attn_block_seed(seed: u64, layer: usize) -> u64 {
+    seed.wrapping_add((layer as u64 + 1).wrapping_mul(0x9E37_79B9_7F4A_7C15))
+}
+
+/// The SHEET's placement for an `n`-layer trunk: every even layer from 2 up to `n - 2`
+/// (layers 2, 4, 6 and 8 of the 10-layer `UORBFY04` trunk).
+pub fn attn_default_layers(n_layers: usize) -> Vec<usize> {
+    (2..n_layers.saturating_sub(1)).step_by(2).collect()
+}
+
+/// The attention sublayers of a trunk: `layers[i]` (strictly increasing) holds `blocks[i]`.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct TrunkAttnStack {
+    pub layers: Vec<usize>,
+    pub blocks: Vec<TrunkAttn>,
+}
+
+impl TrunkAttnStack {
+    pub fn new_seeded(dim: usize, n_layers: usize, layers: Vec<usize>, seed: u64) -> Result<Self> {
+        Self::check_layers(&layers, n_layers)?;
+        let blocks = layers
+            .iter()
+            .map(|&l| TrunkAttn::new_seeded(dim, attn_block_seed(seed, l)))
+            .collect::<Result<Vec<_>>>()?;
+        Ok(Self { layers, blocks })
+    }
+
+    pub fn check_layers(layers: &[usize], n_layers: usize) -> Result<()> {
+        if layers.is_empty()
+            || layers.windows(2).any(|w| w[0] >= w[1])
+            || layers.iter().any(|&l| l >= n_layers)
+        {
+            return Err(crate::Error::Invalid(format!(
+                "trunk attention layers {layers:?} must be strictly increasing, nonempty and < {n_layers}"
+            )));
+        }
+        Ok(())
+    }
+
+    /// Which block sits at trunk layer `l`, if any.
+    pub fn slot(&self, l: usize) -> Option<usize> {
+        self.layers.iter().position(|&x| x == l)
+    }
+
+    pub fn param_count(&self) -> usize {
+        self.blocks.iter().map(|b| b.param_count()).sum()
+    }
+}
+
+impl TrunkAttn {
+    pub fn param_count(&self) -> usize {
+        let lin =
+            |l: &ButterflyLinear| l.b_in.shears.len() + l.diag_q12.len() + l.b_out.shears.len();
+        self.norm_q12.len()
+            + lin(&self.wq)
+            + lin(&self.wk)
+            + lin(&self.wv)
+            + lin(&self.wo)
+            + self.gq_q12.len()
+            + self.gk_q12.len()
+            + self.g_q12.len()
+    }
+}
+
+/// Per-sequence state of a trunk's attention: one memory per block and the step counter that
+/// names each entry. A BOS clears the memories; the counter keeps running.
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct AttnStackMemory {
+    pub mems: Vec<AttnMemory>,
+    pub next_step: usize,
+}
+
+impl AttnStackMemory {
+    pub fn for_stack(stack: Option<&TrunkAttnStack>) -> Self {
+        Self {
+            mems: vec![AttnMemory::default(); stack.map_or(0, |s| s.blocks.len())],
+            next_step: 0,
+        }
+    }
+
+    /// A BOS: no entry before it can be read after it.
+    pub fn reset(&mut self) {
+        for m in &mut self.mems {
+            m.reset();
+        }
+    }
+}
+
+/// Test-only: makes a block live as the SHEET's oracles require (`g` in `±[64, 2048]`, QK gains
+/// in `[2048, 3840] ∪ [4352, 6144]`, strong values, uneven norm gains).
+#[cfg(test)]
+pub(crate) fn make_live_for_tests(a: &mut TrunkAttn, seed: u64) {
+    let mut s = seed ^ 0xA77;
+    let mut next = move |m: i64| -> i64 {
+        s = s
+            .wrapping_mul(6_364_136_223_846_793_005)
+            .wrapping_add(1_442_695_040_888_963_407);
+        ((s >> 33) as i64 % (2 * m + 1)) - m
+    };
+    for g in a.g_q12.iter_mut() {
+        let m = next(2048 - 64);
+        *g = (if m >= 0 { 64 + m } else { m - 64 }) as i16;
+    }
+    for g in a.gq_q12.iter_mut().chain(a.gk_q12.iter_mut()) {
+        let m = next(896);
+        *g = (if m >= 0 { 4352 + 2 * m } else { 3840 + 2 * m }) as i16;
+    }
+    for (i, v) in a.wv.diag_q12.iter_mut().enumerate() {
+        *v = 4096 * 6 + ((i % 64) as i16) * 8;
+    }
+    for (i, n) in a.norm_q12.iter_mut().enumerate() {
+        *n = 4096 + ((i % 17) as i16) * 64 - 512;
+    }
 }
 
 #[cfg(test)]
@@ -676,6 +869,56 @@ mod tests {
             }
             assert_fd(name, &pairs, 4096.0);
         }
+    }
+
+    /// O1 forced tie: twelve entries share one key, so every head's 8th pick ties with the
+    /// 9th entry. The serving step must pick as the training forward does (lower index first).
+    #[test]
+    fn serve_matches_forward_on_a_forced_tie() {
+        let mut a = TrunkAttn::new_seeded(256, 11).unwrap();
+        super::make_live_for_tests(&mut a, 11);
+        let mut next = lcg(5);
+        let x: Vec<i32> = (0..256).map(|_| next(20_000) as i32).collect();
+        let c0 = attn_forward(&a, &mut AttnMemory::default(), &mut x.clone(), 100).unwrap();
+        let mut mem = AttnMemory::default();
+        for j in 0..12usize {
+            let mut v = [[0i32; KV_KEY_DIM]; ATTN_HEADS];
+            for (h, vh) in v.iter_mut().enumerate() {
+                for (d, vd) in vh.iter_mut().enumerate() {
+                    *vd = ((j * 977 + d * 131 + h * 61) % 8000) as i32 - 4000;
+                }
+            }
+            mem.entries.push_back(AttnEntry {
+                step: j,
+                k: c0.q_hat,
+                v,
+            });
+        }
+        let (mut m1, mut m2) = (mem.clone(), mem.clone());
+        let (mut x1, mut x2) = (x.clone(), x.clone());
+        let c1 = attn_forward(&a, &mut m1, &mut x1, 12).unwrap();
+        attn_step_serve(&a, &mut m2, &mut x2, 12).unwrap();
+        for (h, hc) in c1.heads.iter().enumerate() {
+            assert_eq!(hc.z.len(), 8);
+            let unpicked: Vec<usize> = (0..12).filter(|j| !hc.picked_step.contains(j)).collect();
+            let tie = unpicked
+                .iter()
+                .find(|&&j| kv_score(&c1.q_hat[h], &mem.entries[j].k[h]) == hc.z[7])
+                .copied();
+            let j9 =
+                tie.unwrap_or_else(|| panic!("head {h}: the 8th pick ties with no other entry"));
+            assert_ne!(
+                hc.v[7], mem.entries[j9].v[h],
+                "head {h}: tied values must differ"
+            );
+            assert!(
+                hc.p[7] > 0,
+                "head {h}: the tied 8th pick must be in the support"
+            );
+        }
+        assert_eq!(m1, m2);
+        assert_eq!(x1, x2, "serving and training forward disagree on a tie");
+        assert_ne!(x1, x, "the case must be live");
     }
 
     #[test]
