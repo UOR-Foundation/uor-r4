@@ -1,0 +1,118 @@
+name: serving
+
+# Build gate for the serving features of `crates/uor-r4-integer`: the `uor-chat`
+# client (`chat-client,butterfly-v4-client`) and the Studio's WebAssembly engine
+# (`reader-serving,butterfly-v4-serving` on wasm32, the cargo build inside
+# `web/studio/build_serve_wasm.sh`).
+#
+# Why it exists: the default `uor-r4-integer` build compiles only the facade, so
+# a merge that broke every serving feature (#4139's lossy sync merge) left main
+# green in CI and unbuildable for the chat client and the Studio until claude-486
+# repaired it. Every butterfly-v4 unit had to build from a borrowed old commit in
+# the meantime. This workflow turns that silent failure into a red check on the
+# PR that causes it.
+#
+# Path-filtered like discrete.yml, so it takes a runner slot only on PRs that can
+# change what it builds. It is advisory: no ruleset requires it, so a red run
+# shows on the PR but does not block the merge queue. Merge groups are not run,
+# because a check no ruleset requires blocks nothing there.
+#
+# It compiles and runs host unit tests only. It does not run wasm-pack, the Studio
+# build, or any model, so it adds no model or benchmark claim; the browser parity
+# check stays web/studio/verify_butterfly_v4_parity.mjs.
+on:
+  pull_request:
+    paths:
+      - 'crates/uor-r4-integer/**'
+      - 'crates/uor-r4-tokenizer/**'
+      - 'crates/uor-r4-native-vector/**'
+      - 'crates/uor-r4-vision/**'
+      - 'crates/uor-r4-discrete/count-runtime/**'
+      - 'crates/uor-r4-discrete/reader-runtime/**'
+      - 'web/studio/build_serve_wasm.sh'
+      - 'Cargo.lock'
+      - 'rust-toolchain.toml'
+      - '.github/workflows/serving.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: serving-${{ github.ref }}
+  cancel-in-progress: true
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  serving-build:
+    name: uor-r4-integer serving builds (advisory)
+    runs-on: ubuntu-latest
+    # A cold release build of uor-chat and of the wasm32 library, plus the host
+    # library tests.
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+          show-progress: false
+
+      - name: Install pinned Rust and the wasm32 target
+        run: |
+          rustup show active-toolchain
+          rustup target add wasm32-unknown-unknown
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            local/serving-target
+          key: cargo-serving-${{ runner.os }}-${{ hashFiles('Cargo.lock', 'rust-toolchain.toml') }}
+          restore-keys: cargo-serving-${{ runner.os }}-
+
+      # CARGO_TARGET_DIR is set because a checkout's `target` may be a symlink in
+      # the owner's working copy and must never be relied on.
+      - name: Build uor-chat (chat-client,butterfly-v4-client)
+        env:
+          CARGO_TARGET_DIR: local/serving-target
+        run: >
+          cargo build --release --locked -p uor-r4-integer
+          --features chat-client,butterfly-v4-client --bin uor-chat
+
+      - name: Build the Studio WASM library (wasm32, reader-serving,butterfly-v4-serving)
+        env:
+          CARGO_TARGET_DIR: local/serving-target
+          # The same flag build_serve_wasm.sh passes to wasm-pack.
+          RUSTFLAGS: '-C target-feature=-simd128'
+        run: >
+          cargo build --release --locked --lib -p uor-r4-integer
+          --target wasm32-unknown-unknown
+          --features reader-serving,butterfly-v4-serving
+
+      - name: Check every serving and client feature (library and binaries)
+        env:
+          CARGO_TARGET_DIR: local/serving-target
+        shell: bash
+        run: |
+          set -uo pipefail
+          status=0
+          for feature in serving-wasm reader-serving p1-count-serving \
+              butterfly-v4-serving butterfly-v4-client p4-only-client butterfly-v3-client; do
+            echo "::group::cargo check --features $feature"
+            cargo check --locked -p uor-r4-integer --lib --bins --features "$feature" || {
+              echo "::error::cargo check failed for feature $feature"
+              status=1
+            }
+            echo "::endgroup::"
+          done
+          exit "$status"
+
+      - name: Host library and binary tests (all four serving features)
+        env:
+          CARGO_TARGET_DIR: local/serving-target
+        run: >
+          cargo test --locked -p uor-r4-integer --lib --bins
+          --features serving-wasm,reader-serving,p1-count-serving,butterfly-v4-serving
