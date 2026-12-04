@@ -1,0 +1,34 @@
+{
+  "missing_ptx_kernels": [],
+  "missing_sass_kernels": [],
+  "pass": false,
+  "ptx_code_lines": 17,
+  "ptx_div_hits": 0,
+  "ptx_float_hits": 4,
+  "ptx_mma_hits": 0,
+  "required_kernels": [
+    "float_probe_kernel"
+  ],
+  "samples": {
+    "ptx_div": [],
+    "ptx_float": [
+      ".reg .f32 \t%f<3>;",
+      "ld.global.f32 \t%f1, [%rd4];",
+      "fma.rn.f32 \t%f2, %f1, 0f3FC00000, 0f40000000;",
+      "st.global.f32 \t[%rd4], %f2;"
+    ],
+    "ptx_mma": [],
+    "sass_float": [
+      "/*0070*/                   FFMA R5, R0, R5, 2 ;                       /* 0x4000000000057423 */"
+    ],
+    "sass_mma": []
+  },
+  "sass_float_hits": 1,
+  "sass_hfma2_mov_aliases_exempted": 0,
+  "sass_lines": 57,
+  "sass_mma_hits": 0,
+  "static_smem_bytes": {
+    "float_probe_kernel": 0
+  },
+  "static_smem_le_48kb": true
+}
