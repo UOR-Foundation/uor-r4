@@ -1,0 +1,1 @@
+AR-016 original native full experiment and independent Rust saved-only auditor both rerun byte-identically after source formatting. Original UORBFY04 and tokenizer SHA-256 verified on local Mac and Wick. No model weights or production code changed.

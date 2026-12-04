@@ -1,0 +1,13 @@
+   Compiling ncq-ar016-relation-coverage-credit v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar016)
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ncq-ar016-relation-coverage-credit` (bin "ncq-ar016-relation-coverage-credit" test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.81s
+     Running unittests src/bin/audit.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/audit-d38174f016b46266)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar016_relation_coverage_credit-f62a0082c8b054fe)
