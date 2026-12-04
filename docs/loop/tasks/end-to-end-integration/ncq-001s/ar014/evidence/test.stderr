@@ -1,0 +1,35 @@
+   Compiling ncq-ar014-native-coarse-copy-credit v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar014)
+warning: unused import: `collections::BTreeMap`
+ --> src/main.rs:7:11
+  |
+7 | use std::{collections::BTreeMap, env, fs};
+  |           ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `a`, `swap`, `rev`, and `side` are never read
+  --> src/main.rs:62:5
+   |
+61 | struct Row {
+   |        --- fields in this struct
+62 |     a: usize,
+   |     ^
+63 |     swap: bool,
+   |     ^^^^
+64 |     rev: bool,
+   |     ^^^
+65 |     side: usize,
+   |     ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+
+warning: `ncq-ar014-native-coarse-copy-credit` (bin "ncq-ar014-native-coarse-copy-credit" test) generated 3 warnings (run `cargo fix --bin "ncq-ar014-native-coarse-copy-credit" -p ncq-ar014-native-coarse-copy-credit --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 1.02s
+     Running unittests src/bin/audit.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/audit-552f8a60e4a0153d)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar014_native_coarse_copy_credit-ab386cff0f50c09b)
