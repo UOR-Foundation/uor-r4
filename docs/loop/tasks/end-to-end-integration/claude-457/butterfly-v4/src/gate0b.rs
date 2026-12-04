@@ -673,6 +673,60 @@ pub(crate) fn replay_order(n_spans: usize, seed: u64) -> Vec<usize> {
 /// `gate0b-train`: fine-tune saved `f0` on the train split (Pool A), minibatches of `--batch`
 /// conversations in a seeded epoch order; `--arm kv` (the read, `o_gain` starting at
 /// `--o-gain-init`) or `nokv` (no read); both see the same batches, steps and schedule.
+/// The model `gate0b-train` starts from. Without `resume_kv` (every unit before claude-482) the base
+/// must carry no read, and the arm's read, copy pointer, advancing copy and heads are added fresh,
+/// exactly as before. With `resume_kv` (claude-482) the base must already be a one-head `kv-ptr-adv`
+/// and nothing is added or reset: the model returned serializes to the base's own bytes.
+#[cfg_attr(not(feature = "cuda"), allow(dead_code))]
+pub(crate) fn prepare_train_base(
+    base_bytes: &[u8],
+    arm: &str,
+    resume_kv: bool,
+    kv_seed: u64,
+    o_gain_init: i16,
+    kv_heads: usize,
+) -> Res<ButterflyV4Model> {
+    let mut model = ButterflyV4Model::from_bytes(base_bytes).map_err(|e| e.to_string())?;
+    if resume_kv {
+        if arm != "kv-ptr-adv" || kv_heads != 1 {
+            return Err("--resume-kv needs --arm kv-ptr-adv with one read head".to_owned());
+        }
+        let gate = model
+            .kv
+            .as_ref()
+            .and_then(|kv| kv.copy.as_ref())
+            .ok_or("--resume-kv: the base carries no read with a copy pointer")?;
+        if !gate.advance || !gate.extra.is_empty() {
+            return Err("--resume-kv: the base's read is not a one-head advancing kv-ptr-adv".to_owned());
+        }
+        if model.to_bytes() != base_bytes {
+            return Err("--resume-kv: the base does not re-serialize to its own bytes".to_owned());
+        }
+        return Ok(model);
+    }
+    if model.kv.is_some() {
+        return Err("the base already carries a read".to_owned());
+    }
+    if arm != "nokv" {
+        model.enable_kv_read(kv_seed).map_err(|e| e.to_string())?;
+        let kv = model.kv.as_mut().ok_or("enable_kv_read left no read")?;
+        kv.o_gain_q12.iter_mut().for_each(|g| *g = o_gain_init);
+    }
+    if arm == "kv-ptr" || arm == "kv-ptr-adv" {
+        model.enable_copy_pointer().map_err(|e| e.to_string())?;
+    }
+    if arm == "kv-ptr-adv" {
+        model.enable_advancing_copy().map_err(|e| e.to_string())?;
+    }
+    if kv_heads != 1 {
+        if !(arm == "kv-ptr" || arm == "kv-ptr-adv") {
+            return Err("--kv-heads needs an arm with the copy pointer".to_owned());
+        }
+        model.enable_kv_heads(kv_heads).map_err(|e| e.to_string())?;
+    }
+    Ok(model)
+}
+
 #[cfg(feature = "cuda")]
 pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     use crate::gate0::KV_SEED_SALT;
@@ -715,34 +769,20 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         }
     }
     let base_bytes = read_and_pin(&base, Some(base_pin.as_str()), "base checkpoint")?;
-    let mut model = ButterflyV4Model::from_bytes(&base_bytes).map_err(|e| e.to_string())?;
-    if model.kv.is_some() {
-        return Err("the base already carries a read".to_owned());
-    }
-    let has_read = arm != "nokv";
-    if has_read {
-        model.enable_kv_read(seed ^ KV_SEED_SALT).map_err(|e| e.to_string())?;
-        let kv = model.kv.as_mut().ok_or("enable_kv_read left no read")?;
-        kv.o_gain_q12.iter_mut().for_each(|g| *g = o_gain_init);
-    }
-    if arm == "kv-ptr" || arm == "kv-ptr-adv" {
-        model.enable_copy_pointer().map_err(|e| e.to_string())?;
-    }
-    if arm == "kv-ptr-adv" {
-        model.enable_advancing_copy().map_err(|e| e.to_string())?;
-    }
     // claude-474: `--kv-heads 4` gives the read four heads of 64, each with its own copy gate.
     let kv_heads: usize = match opt_flag(args, "--kv-heads") {
         None => 1,
         Some(s) => s.parse().map_err(|_| format!("--kv-heads {s} is not a head count"))?,
     };
-    if kv_heads != 1 {
-        if !(arm == "kv-ptr" || arm == "kv-ptr-adv") {
-            return Err("--kv-heads needs an arm with the copy pointer".to_owned());
-        }
-        model.enable_kv_heads(kv_heads).map_err(|e| e.to_string())?;
+    // claude-482: `--resume-kv` continues a base that already carries a trained `kv-ptr-adv` read,
+    // keeping every weight of it (no fresh read, no output-gain reset). Without the flag nothing changes.
+    let resume_kv = has_flag(args, "--resume-kv");
+    if resume_kv && opt_flag(args, "--o-gain-init").is_some() {
+        return Err("--resume-kv keeps the base's output gain; drop --o-gain-init".to_owned());
     }
-    println!("[gate0b-train] kv_heads={kv_heads}");
+    let mut model = prepare_train_base(&base_bytes, &arm, resume_kv, seed ^ KV_SEED_SALT, o_gain_init, kv_heads)?;
+    let has_read = arm != "nokv";
+    println!("[gate0b-train] kv_heads={kv_heads} resume_kv={resume_kv}");
     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
 
     // `--dialogs` (claude-466): general per-turn dialogs in place of the split-A template rows.
@@ -820,6 +860,20 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         if has_read { i32::from(o_gain_init) } else { 0 }
     );
     let mut gpu = crate::cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch, stride - 1)?;
+    // claude-482: before step 1 the GPU's copy of a resumed base, read back as a snapshot is, must
+    // serialize to the base file's own bytes (0 diff), or the run stops.
+    let resume_parity = if resume_kv {
+        let mut back = model.clone();
+        let mut back_adam = adam.clone();
+        gpu.download_into(&mut back, &mut back_adam)?;
+        if back.to_bytes() != base_bytes {
+            return Err("RESUME PARITY: the GPU copy of the base differs from the base file".to_owned());
+        }
+        println!("[gate0b-train] resume parity: the GPU copy of the base equals the base file byte for byte");
+        Some(true)
+    } else {
+        None
+    };
     // claude-467: the read's query and key gradient into the trunk.
     let kv_trunk_grad = has_flag(args, "--kv-trunk-grad");
     if kv_trunk_grad {
@@ -948,12 +1002,15 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "base_sha256": base_pin, "checkpoint_sha256": sha, "artifact_bytes": bytes.len(),
         "params": model.param_count(), "steps": steps, "batch": batch, "epochs_started": epoch,
         "lr_q8_init": lr_q8, "sft_eos_shift": eos_shift, "wd_shift": wd_shift, "eps": eps, "seed": seed,
-        "o_gain_init_q12": if has_read { i32::from(o_gain_init) } else { 0 },
+        "o_gain_init_q12": if has_read && !resume_kv { i32::from(o_gain_init) } else { 0 },
         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
         "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad, "kv_heads": kv_heads,
         "freeze_below": freeze_below, "frozen_slices": frozen_slices, "frozen_params": frozen_params,
     });
+    if resume_kv {
+        report["resume_kv"] = json!({"base_sha256": base_pin, "gpu_parity_0_diff": resume_parity, "adam_moments": "zero at step 1"});
+    }
     if let Some((rt, spans, _, rows, pin)) = &replay {
         report["replay"] = json!({
             "corpus_sha256": pin, "prefix_tokens": rt.len(), "dialogues": spans.len(),
@@ -1027,5 +1084,78 @@ mod tests {
         let mut d: Vec<usize> = (0..100).collect();
         shuffle(&mut d, 8);
         assert_ne!(a, d);
+    }
+
+    // claude-482: `--resume-kv`.
+    fn tiny_base() -> ButterflyV4Model {
+        use uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Config;
+        ButterflyV4Model::new(ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: uor_r4_native_vector::LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261204,
+        })
+        .unwrap()
+    }
+
+    /// A trained-looking `kv-ptr-adv`: the fresh path, then every read weight moved off its init,
+    /// so a resume that re-initialized or reset anything would change the bytes.
+    fn trained_kv_ptr_adv() -> Vec<u8> {
+        let bare = tiny_base().to_bytes();
+        let mut m = prepare_train_base(&bare, "kv-ptr-adv", false, 7, 256, 1).unwrap();
+        let kv = m.kv.as_mut().unwrap();
+        kv.o_gain_q12.iter_mut().enumerate().for_each(|(i, g)| *g = 300 + i as i16);
+        let gate = kv.copy.as_mut().unwrap();
+        gate.w.iter_mut().enumerate().for_each(|(i, w)| *w = 5 - i as i16);
+        gate.b_q14[0] = 1234;
+        m.to_bytes()
+    }
+
+    #[test]
+    fn resume_kv_keeps_the_trained_read_byte_for_byte() {
+        let base = trained_kv_ptr_adv();
+        let m = prepare_train_base(&base, "kv-ptr-adv", true, 99, 256, 1).unwrap();
+        assert_eq!(m.to_bytes(), base);
+        let kv = m.kv.as_ref().unwrap();
+        assert!(kv.o_gain_q12.iter().all(|&g| g != 256), "the output gain was reset");
+        assert_eq!(kv.copy.as_ref().unwrap().b_q14[0], 1234);
+    }
+
+    #[test]
+    fn resume_kv_refuses_what_it_cannot_continue() {
+        let base = trained_kv_ptr_adv();
+        let bare = tiny_base().to_bytes();
+        // No read in the base.
+        assert!(prepare_train_base(&bare, "kv-ptr-adv", true, 7, 256, 1).is_err());
+        // Another arm, or four heads.
+        assert!(prepare_train_base(&base, "kv-ptr", true, 7, 256, 1).is_err());
+        assert!(prepare_train_base(&base, "kv-ptr-adv", true, 7, 256, 4).is_err());
+        // A read without the advancing copy.
+        let no_adv = prepare_train_base(&bare, "kv-ptr", false, 7, 256, 1).unwrap().to_bytes();
+        assert!(prepare_train_base(&no_adv, "kv-ptr-adv", true, 7, 256, 1).is_err());
+        // Without the flag a base with a read is still refused, as before claude-482.
+        assert_eq!(
+            prepare_train_base(&base, "kv-ptr-adv", false, 7, 256, 1).unwrap_err(),
+            "the base already carries a read"
+        );
+    }
+
+    #[test]
+    fn fresh_path_builds_the_same_model_as_before_claude_482() {
+        // The pre-claude-482 sequence, written out: read, gain, copy pointer, advancing copy.
+        let bare = tiny_base().to_bytes();
+        let mut old = ButterflyV4Model::from_bytes(&bare).unwrap();
+        old.enable_kv_read(7).unwrap();
+        old.kv.as_mut().unwrap().o_gain_q12.iter_mut().for_each(|g| *g = 256);
+        old.enable_copy_pointer().unwrap();
+        old.enable_advancing_copy().unwrap();
+        let new = prepare_train_base(&bare, "kv-ptr-adv", false, 7, 256, 1).unwrap();
+        assert_eq!(new.to_bytes(), old.to_bytes());
+        let nokv = prepare_train_base(&bare, "nokv", false, 7, 256, 1).unwrap();
+        assert_eq!(nokv.to_bytes(), bare);
     }
 }

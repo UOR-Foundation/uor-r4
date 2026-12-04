@@ -1,0 +1,88 @@
+--- a/docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/gate0b.rs
++++ b/docs/loop/tasks/end-to-end-integration/claude-457/butterfly-v4/src/gate0b.rs
+@@ -592,21 +592,43 @@
+     }
+     let base_bytes = read_and_pin(&base, Some(base_pin.as_str()), "base checkpoint")?;
+     let mut model = ButterflyV4Model::from_bytes(&base_bytes).map_err(|e| e.to_string())?;
+-    if model.kv.is_some() {
++    // claude-482: `--resume-kv` continues a base that already carries a trained `kv-ptr-adv` read,
++    // keeping every weight of it (no fresh read, no output-gain reset). Without the flag nothing changes.
++    let resume_kv = has_flag(args, "--resume-kv");
++    if resume_kv {
++        if opt_flag(args, "--o-gain-init").is_some() {
++            return Err("--resume-kv keeps the base's output gain; drop --o-gain-init".to_owned());
++        }
++        if arm != "kv-ptr-adv" {
++            return Err("--resume-kv needs --arm kv-ptr-adv".to_owned());
++        }
++        let gate = model
++            .kv
++            .as_ref()
++            .and_then(|kv| kv.copy.as_ref())
++            .ok_or("--resume-kv: the base carries no read with a copy pointer")?;
++        if !gate.advance {
++            return Err("--resume-kv: the base's read does not advance".to_owned());
++        }
++        if model.to_bytes() != base_bytes {
++            return Err("--resume-kv: the base does not re-serialize to its own bytes".to_owned());
++        }
++    } else if model.kv.is_some() {
+         return Err("the base already carries a read".to_owned());
+     }
+     let has_read = arm != "nokv";
+-    if has_read {
++    if has_read && !resume_kv {
+         model.enable_kv_read(seed ^ KV_SEED_SALT).map_err(|e| e.to_string())?;
+         let kv = model.kv.as_mut().ok_or("enable_kv_read left no read")?;
+         kv.o_gain_q12.iter_mut().for_each(|g| *g = o_gain_init);
+     }
+-    if arm == "kv-ptr" || arm == "kv-ptr-adv" {
++    if (arm == "kv-ptr" || arm == "kv-ptr-adv") && !resume_kv {
+         model.enable_copy_pointer().map_err(|e| e.to_string())?;
+     }
+-    if arm == "kv-ptr-adv" {
++    if arm == "kv-ptr-adv" && !resume_kv {
+         model.enable_advancing_copy().map_err(|e| e.to_string())?;
+     }
++    println!("[gate0b-train] resume_kv={resume_kv}");
+     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
+ 
+     // `--dialogs` (claude-466): general per-turn dialogs in place of the split-A template rows.
+@@ -648,6 +670,20 @@
+         if has_read { i32::from(o_gain_init) } else { 0 }
+     );
+     let mut gpu = crate::cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch, stride - 1)?;
++    // claude-482: before step 1 the GPU's copy of a resumed base, read back as a snapshot is, must
++    // serialize to the base file's own bytes (0 diff), or the run stops.
++    let resume_parity = if resume_kv {
++        let mut back = model.clone();
++        let mut back_adam = adam.clone();
++        gpu.download_into(&mut back, &mut back_adam)?;
++        if back.to_bytes() != base_bytes {
++            return Err("RESUME PARITY: the GPU copy of the base differs from the base file".to_owned());
++        }
++        println!("[gate0b-train] resume parity: the GPU copy of the base equals the base file byte for byte");
++        Some(true)
++    } else {
++        None
++    };
+     // claude-467: the read's query and key gradient into the trunk.
+     let kv_trunk_grad = has_flag(args, "--kv-trunk-grad");
+     if kv_trunk_grad {
+@@ -740,10 +776,15 @@
+         "base_sha256": base_pin, "checkpoint_sha256": sha, "artifact_bytes": bytes.len(),
+         "params": model.param_count(), "steps": steps, "batch": batch, "epochs_started": epoch,
+         "lr_q8_init": lr_q8, "sft_eos_shift": eos_shift, "wd_shift": wd_shift, "eps": eps, "seed": seed,
+-        "o_gain_init_q12": if has_read { i32::from(o_gain_init) } else { 0 },
++        "o_gain_init_q12": if has_read && !resume_kv { i32::from(o_gain_init) } else { 0 },
+         "stride": stride, "documents": docs.len(), "supervised_tokens": supervised,
+         "batch_order_sha256": sha256_hex(&batch_digest), "seconds": t0.elapsed().as_secs(),
+         "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad,
++        "resume_kv": if resume_kv {
++            json!({"base_sha256": base_pin, "gpu_parity_0_diff": resume_parity, "adam_moments": "zero at step 1"})
++        } else {
++            Value::Null
++        },
+     });
+     fs::write(&out_report, serde_json::to_vec_pretty(&report).map_err(|e| e.to_string())?)
+         .map_err(|e| format!("write {}: {e}", out_report.display()))?;
