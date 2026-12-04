@@ -2358,9 +2358,22 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     if kv_trunk_grad && exit_head.is_none() {
         return Err("--kv-trunk-grad needs --exit-head".to_owned());
     }
-    let max_steps: Option<usize> = opt_flag(args, "--max-steps").and_then(|s| s.parse().ok());
+    let max_steps: Option<usize> = match opt_flag(args, "--max-steps") {
+        Some(s) => Some(s.parse().map_err(|_| format!("--max-steps: not a step count: {s}"))?),
+        None => None,
+    };
     let step_log_path = opt_flag(args, "--step-log").map(PathBuf::from);
-    let g_log_steps: u64 = opt_flag(args, "--g-log-steps").and_then(|s| s.parse().ok()).unwrap_or(10);
+    let g_log_steps: u64 = match opt_flag(args, "--g-log-steps") {
+        Some(s) => s.parse().map_err(|_| format!("--g-log-steps: not a step count: {s}"))?,
+        None => 10,
+    };
+    // The step-1 switch-on stop runs inside the step log's gain check, so an attention run
+    // must keep both on.
+    if !attn_layers.is_empty() && (step_log_path.is_none() || g_log_steps == 0) {
+        return Err(
+            "--attn-layers needs --step-log and --g-log-steps >= 1 (the switch-on check)".to_owned()
+        );
+    }
     let smoke = has_flag(args, "--smoke");
 
     if pretrain_stages == 0 {

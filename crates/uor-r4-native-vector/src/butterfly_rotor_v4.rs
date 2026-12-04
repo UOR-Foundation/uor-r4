@@ -1387,7 +1387,6 @@ impl ButterflyV4Model {
         })
     }
 
-    /// Adds a fresh read (zero output gain, so outputs are unchanged until it is trained).
     /// Adds in-trunk attention (claude-485) at `layers`, every block with `g = 0` (an exact
     /// no-op until trained). Its parameters come from their own seed stream.
     pub fn enable_trunk_attn(&mut self, layers: Vec<usize>) -> Result<()> {
@@ -1403,6 +1402,7 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// Adds a fresh read (zero output gain, so outputs are unchanged until it is trained).
     pub fn enable_kv_read(&mut self, seed: u64) -> Result<()> {
         if self.kv.is_some() {
             return Err(invalid("model already has a KV read"));
@@ -3265,6 +3265,18 @@ impl ButterflyV4Model {
                 }
             }
         }
+        // A model with trunk attention must have its optimizer state and gradients; a missing
+        // one would silently stop the attention parameters from training.
+        assert_eq!(
+            self.attn.as_ref().map(|s| s.blocks.len()),
+            adam.attn.as_ref().map(|a| a.len()),
+            "AdamW state attention slots do not match the model"
+        );
+        assert_eq!(
+            self.attn.as_ref().map(|s| s.blocks.len()),
+            grad.g_attn.as_ref().map(|g| g.len()),
+            "gradient attention slots do not match the model"
+        );
         // The trunk attention (claude-485) comes after every other block, so a model without it
         // draws the same rounding stream as before. Gains are Q12; the output gain `g` has no
         // weight decay (as the read's output gain).
@@ -7008,5 +7020,17 @@ mod attn_tests {
                 assert!(moved > 0, "g must leave zero on the first step");
             }
         }
+    }
+
+    /// An attention model stepped with optimizer state that has no attention slots must stop,
+    /// not silently leave the attention parameters untrained.
+    #[test]
+    #[should_panic(expected = "AdamW state attention slots do not match the model")]
+    fn adamw_refuses_state_without_attention_slots() {
+        let mut m = ButterflyV4Model::new(cfg(256, 3)).unwrap();
+        m.enable_trunk_attn(vec![1]).unwrap();
+        let mut adam = ButterflyV4AdamState::zeros(m.cfg);
+        let grad = ButterflyV4Grad::zeros_for(&m);
+        m.apply_adamw_step(&grad, &mut adam, 550, 20, 16, false, true, 1);
     }
 }

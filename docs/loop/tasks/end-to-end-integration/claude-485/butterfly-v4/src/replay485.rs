@@ -5,8 +5,8 @@
 //! file holds D87 token ids and is never committed.
 //!
 //! `replay-digest --engine gpu|cpu` teacher-forces every prompt and hashes, for each position
-//! i ≥ 1, the greedy next-token id predicted from tokens 0..i (u16 LE) and the target mass of
-//! token i (u64 LE). GPU: the eval kernel with `reset_on_bos`. CPU: the prepared serving path
+//! i ≥ 1, the greedy id predicted for position i from tokens 0..i−1 (u16 LE) and the mass
+//! given to token i (u64 LE). GPU: the eval kernel with `reset_on_bos`. CPU: the prepared serving path
 //! (`step_greedy`, `target_q48_mass`), with a session reset at every mid-prompt BOS (id 0).
 
 use crate::{flag_val, opt_flag, sha256_hex, Res};

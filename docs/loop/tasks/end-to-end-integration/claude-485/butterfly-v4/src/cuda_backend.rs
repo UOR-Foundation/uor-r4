@@ -565,6 +565,16 @@ pub mod gpu {
                     if adam.attn.is_none() {
                         return Err("model has trunk attention but the AdamW state does not".to_string());
                     }
+                    // The kernel finds block i at the i-th set bit, so the layers must be
+                    // strictly increasing and inside the trunk, one block each.
+                    uor_r4_native_vector::butterfly_attn::TrunkAttnStack::check_layers(
+                        &st.layers,
+                        model.cfg.layers,
+                    )
+                    .map_err(|e| e.to_string())?;
+                    if st.blocks.len() != st.layers.len() {
+                        return Err("trunk attention blocks do not match its layers".to_string());
+                    }
                     (st.layers.iter().fold(0u32, |m, &l| m | (1u32 << l)), st.blocks.len())
                 }
             };

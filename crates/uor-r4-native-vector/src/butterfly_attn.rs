@@ -983,5 +983,27 @@ mod tests {
         }
         assert!(st.dk.iter().any(|s| s.iter().flatten().any(|&v| v != 0)));
         assert!(attn_backward_step(&p.a, &caches[3], &mut dxs[3], &mut st, &mut grad).is_err());
+        // The windowed state must hold exactly what a state over all eight steps holds for
+        // steps 4..8 when the same backward runs: a slot that wrapped or shifted would differ.
+        let mut grad_full = AttnGrad::zeros_for(&p.a);
+        let mut full = AttnBackState::new(0, 8);
+        let mut dxs_full = p.w.clone();
+        for t in (4..8).rev() {
+            attn_backward_step(
+                &p.a,
+                &caches[t],
+                &mut dxs_full[t],
+                &mut full,
+                &mut grad_full,
+            )
+            .unwrap();
+        }
+        assert_eq!(st.dk[..], full.dk[4..8]);
+        assert_eq!(st.dv[..], full.dv[4..8]);
+        // The full state does give the earlier entries gradient; the windowed one holds them fixed.
+        assert!(full.dk[..4]
+            .iter()
+            .any(|s| s.iter().flatten().any(|&v| v != 0)));
+        assert_eq!(dxs[4..8], dxs_full[4..8]);
     }
 }
