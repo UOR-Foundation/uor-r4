@@ -22,7 +22,7 @@ Shape only; the panel values stay on Wick. A user tells the model a job and a ho
 
 **Binary:** the claude-485 kit at `main` `9cc91e069`, rebuilt on Wick. The Stage 1 build directory (`c485/src`, `target-cuda`) is gone from Wick, so the exact Stage 1 binary no longer exists. The rebuild must pass the instrument gate (§4, rule 1) before any training step.
 
-**Data:** `D87` English, the corpus `fa` and `f0` trained on: `20261127-antigravity-gate0-d87-proto2/corpus/train.*` (737.5M tokens; `train.json` carries the `ca3d57b6…` pin, checked by sha before launch). No M2 or panel data. Disjoint contiguous spans per stage, no token seen twice.
+**Data:** `D87` English, the corpus `fa` and `f0` trained on: `20261127-antigravity-gate0-d87-proto2/corpus/train.*` (737.5M tokens; `train.json` carries the pin `ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670`; the run script checks `train.json` contains it and pins the sha of `train.tokens.u16` before launch). No M2 or panel data. Disjoint contiguous spans per stage, no token seen twice.
 
 **Budget (proposed): 300M tokens.** Batch 64 × seq 512 = 32,768 tokens per step, so 9,155 steps. At the smoke's measured ~5,000 tok/s that is ~16.7 h of training plus stage saves. For scale: `f0` saw 735M tokens (the whole train split) at `D = 1024`, 6 layers.
 
@@ -30,7 +30,9 @@ Shape only; the panel values stay on Wick. A user tells the model a job and a ho
 
 **Snapshots: every 50M tokens, six in all** (`--pretrain-stages 6 --stage-ckpt-dir`), about every 2.8 h: s50, s100, s150, s200, s250, s300. 20.6 MB each.
 
-**Command shape** (claude-485's `smoke.sh`, changed only where named): `train-int … --pretrain-tokens 300000000 --pretrain-stages 6 --stage-ckpt-dir $RUN/snap --attn-layers 2,4,6,8 --exit-head kv-ptr-adv --kv-trunk-grad --smoke --step-log … --g-log-steps 10`, no `--max-steps`.
+**Command shape** (claude-485's `smoke.sh`, changed only where named): `train-int … --pretrain-tokens 300000000 --pretrain-stages 6 --stage-ckpt-dir $RUN/snap --attn-layers 2,4,6,8 --exit-head kv-ptr-adv --kv-trunk-grad --smoke --step-log … --g-log-steps 10`, no `--max-steps`. `--smoke` only skips the M2, free-running and checkable evals (`main.rs:2389`, `2818`); it changes no step count, data path or schedule. It is kept because those evals read M2 data, which this stage must not touch.
+
+**Data span:** stage *i* (1–6) trains on `train.tokens.u16` tokens [50M·(i−1), 50M·i), contiguous and disjoint (`main.rs:2431–2455`). Tokens 300M–737.5M are not read.
 
 **Per snapshot (CPU, beside the run, 2 jobs):**
 - `attn-stats` on the 64 O4 prompts: mean sparsemax support and the ‰ of picks ≥ 8 back, per layer, against the random-init live checkpoint (906–909‰).
@@ -39,14 +41,26 @@ Shape only; the panel values stay on Wick. A user tells the model a job and a ho
 **Controls and baselines (all probe479, no training):**
 - `f0` and `fa` through the new build must reproduce claude-479's counts exactly (instrument check of the port).
 - Stage 1 smoke checkpoints A s1000 and C s1000: the 33M-token baseline with and without attention.
-- Final A with every attention `g` set to 0 at inference: reported, not a gate (an ablated trunk is off its own distribution).
+- Final A with every attention `g` set to 0 at inference: reported only if a small g-zeroing tool is added (none exists in the kit today); never a gate (an ablated trunk is off its own distribution).
 
 ## 4. Predictions and decision rules (set before any loss is seen)
 
-1. **Instrument gate, before step 1.** The rebuilt binary must (a) replay Stage 1's A s1000 to digest `5eaf85d7…` on Wick GPU and Wick CPU; (b) pass the O6 PTX/SASS scan with 0 float, 0 divide, 0 MMA; (c) pass the kit's CPU/CUDA parity tests (O1–O3, O5); (d) the probe479 port reproduces `f0` 26/48 and 30/48 and `fa` 27/48 and 27/48 at `h_last`. Any miss stops the unit before training.
+1. **Instrument gate, before step 1.** Any miss stops the unit before training.
+   - (a) The rebuilt training binary replays Stage 1's A s1000 to digest `5eaf85d7…` on Wick GPU and Wick CPU.
+   - (b) It passes the O6 PTX/SASS scan: 0 float, 0 divide, 0 MMA.
+   - (c) It passes the kit's CPU/CUDA parity tests (O1–O3, O5).
+   - (d) The probe479 port reproduces `f0` 26/48 (perceptron) and 30/48 (centroid), and `fa` 27/48 and 27/48, at `h_last`.
+   - (e) Attention path inside the probe binary: the probe binary's own CPU `replay-digest` of A s1000 equals `5eaf85d7…`. That digest covers every attention layer through the same prepared operator (`ButterflyV4Prepared`) that probe479 steps. Then probe479 on A s1000 runs on the trained-read path and its JSON reports `h_last` from `x_trunk`.
+   - (f) Pins: `sha256` of the training binary and the probe binary are written into the REPORT before launch. Every probe JSON carries the probe binary's sha, and the run script refuses any other.
+   - (g) A 2-stage, 20-step dry run on the same flags logs `lr_q8` at steps 0, 200 and the last step as 512, 8,192 and 512 for a 9,155-step total. It also logs `pretrain_total_steps = 9155`, and the stage-1 checkpoint is written.
 2. **Run health** (as Stage 1 rule 3): Δg nonzero in all four layers at step 1; no saturated or frozen loss; stop if throughput stays under half the profiled rate for 10 minutes or GPU memory exceeds the profile by 20%.
-3. **Gate (owner's): the final s300 checkpoint, untouched.** PASS if the `h_last` averaged perceptron is ≥ 39/48 (81.3%) leave-one-wording-out AND above its own permuted-label maximum. The centroid, question mean-pool and every snapshot are reported beside it. The gate reads s300, not the best snapshot.
-4. **Early stop (saves up to ~8 h).** Stop after s150 if, at both s100 and s150, the `h_last` perceptron is at or under its permuted-label maximum AND every layer's ≥ 8-back pick share is within 10‰ of the random-init value. Reported as "attention learned no read pattern in 150M tokens in this configuration", then diagnose (gain, LR, width, placement) before any further run.
+3. **Gate (owner's): the final s300 checkpoint, untouched.** PASS if the `h_last` averaged perceptron is ≥ 39/48 (81.3%) leave-one-wording-out AND above its own permuted-label maximum.
+   - 39/48 is the floor of the owner's "80–85%+" range, not a margin above it; 41/48 (85.4%) is the top.
+   - `h_last` is the trunk output (`x_trunk`) at the last prompt position, never the exit head's query `q`, which is reported separately.
+   - The centroid, question mean-pool and every snapshot are reported beside it. The gate reads s300, not the best snapshot.
+   - A PASS reads "this pretrained trunk separates job from home at `"Assistant:"`", not "attention causes it" (no matched arm C here).
+4. **Early stop, no learning (saves up to ~8 h).** Stop after s150 if, at both s100 and s150, the `h_last` perceptron is at or under its permuted-label maximum AND every layer's ≥ 8-back pick share is within 10‰ of the random-init value. Reported as "attention learned no read pattern in 150M tokens in this configuration", then diagnose (gain, LR, width, placement) before any further run.
+4b. **Early stop, plateau (the owner's "stop if it plateaus").** Stop after s200 if s200 is under 39/48 and the `h_last` perceptron gains fewer than 2 wordings from s100 to s150 and fewer than 2 from s150 to s200. Reported as "plateau below the gate in this configuration"; a configuration negative, not a mechanism one.
 5. **After the gate, the unit stops.** PASS: propose Stage 3 (M2 fine-tune of this trunk plus `kv-ptr-adv`, then one fresh sealed blind panel) to the owner. FAIL: diagnose why from the snapshot curve and attention stats; no M2 fine-tune and no panel.
 6. **Final parity:** s300's replay digest is equal on Wick GPU, Wick CPU and the M1 laptop (O4's 64 prompts).
 7. **Speed** reported on M1 at 512 context (Stage 1 bar: ≥ 200 tok/s).
