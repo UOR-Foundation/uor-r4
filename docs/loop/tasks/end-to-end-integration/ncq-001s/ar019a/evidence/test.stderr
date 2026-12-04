@@ -1,0 +1,7 @@
+   Compiling ncq-ar019a-scale-causal-falsifier v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar019a)
+    Finished `test` profile [unoptimized] target(s) in 0.87s
+     Running unittests src/lib.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar019a_scale_causal_falsifier-6027eebac3d1240c)
+     Running unittests src/bin/manifest.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/manifest-ea4ac8069f54ceef)
+     Running unittests src/bin/metrology.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/metrology-ef29a7cddfce64ae)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar019a_scale_causal_falsifier-62acebf5e5efc9db)
+   Doc-tests ncq_ar019a_scale_causal_falsifier
