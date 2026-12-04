@@ -1,0 +1,17 @@
+warning: field `positive` is never read
+  --> src/main.rs:51:20
+   |
+44 | struct Trace {
+   |        ----- field in this struct
+...
+51 |     score:[i32;2], positive:[bool;2], predicted:u16, expected:u16,
+   |                    ^^^^^^^^
+   |
+   = note: `Trace` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
