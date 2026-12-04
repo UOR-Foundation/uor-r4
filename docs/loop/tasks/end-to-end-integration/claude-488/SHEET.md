@@ -1,0 +1,71 @@
+# Pre-registration sheet: Stage 2 of Path A, a real `D87` English pretrain of claude-485's attention trunk (arm A) on Wick, then probe479 on the untouched checkpoint (`claude-488`)
+
+Status: DRAFT for the owner's approval of budget and cadence. No training starts before that approval and a non-author FIT.
+
+## 1. Why this run now
+
+- [claude] claude-479 showed that the no-attention `f0` trunk is at chance at `"Assistant:"`: `h_last` perceptron 55.9% (26/48), centroid 62.4%, leave-one-wording-out over the 48 spent job/home wordings, while the question's own tokens carry 81.6%. The question's meaning does not reach the answer position.
+- [claude] claude-485 (merged `9cc91e069`) built causal integer sparsemax attention inside the `UORBFY04` trunk at layers 2/4/6/8 and passed every parity oracle. Its 1,000-step smoke (32.8M tokens) is too short to tell anything: its picks were no more local than random init, and probe479 was not run.
+- [claude] This stage asks one question: after a real English pretrain, with no M2 data at all, does the attention trunk carry job versus home to `"Assistant:"`?
+
+## 2. The real conversation (what must be answered)
+
+Shape only; the panel values stay on Wick. A user tells the model a job and a home in one turn, then later asks a paraphrased question ("What do I do for a living?", "Where's home for me?"). At the `"Assistant:"` token the trunk must already know which of the two was asked, or the exit read cannot pick the right stored span. probe479 measures exactly that, on 48 wordings the model has never been trained on.
+
+## 3. Design
+
+**Unit id:** claude-488 (claude-486 restored main's build, #4476 merged; claude-487 is the CI gate, #4485).
+
+**Trunk:** claude-485 arm A unchanged: `D = 512`, 10 layers, ReGLU ×4, PKM 8 × 32, attention at layers 2/4/6/8 (4 heads × 64, per-head integer QK-Norm, top-8 + integer `kv_sparsemax`, 512-entry causal ring, `g` starts at 0), exit head `kv-ptr-adv` with `--kv-trunk-grad`. 10,298,625 parameters.
+
+**Start:** fresh from step 0 with the same seed (20261128), not a resume of the smoke's step 1,000. [claude]'s reasons: the trainer has no resume path (no optimizer-state load), and the smoke's schedule had already decayed to lr_q8 512, so a resume would mean a second warmup on a half-trained state. Fresh start costs 1,000 steps (~1.8 h) and gives one clean schedule.
+
+**Binary:** the claude-485 kit at `main` `9cc91e069`, rebuilt on Wick. The Stage 1 build directory (`c485/src`, `target-cuda`) is gone from Wick, so the exact Stage 1 binary no longer exists. The rebuild must pass the instrument gate (§4, rule 1) before any training step.
+
+**Data:** `D87` English, the corpus `fa` and `f0` trained on: `20261127-antigravity-gate0-d87-proto2/corpus/train.*` (737.5M tokens; `train.json` carries the `ca3d57b6…` pin, checked by sha before launch). No M2 or panel data. Disjoint contiguous spans per stage, no token seen twice.
+
+**Budget (proposed): 300M tokens.** Batch 64 × seq 512 = 32,768 tokens per step, so 9,155 steps. At the smoke's measured ~5,000 tok/s that is ~16.7 h of training plus stage saves. For scale: `f0` saw 735M tokens (the whole train split) at `D = 1024`, 6 layers.
+
+**Schedule:** `schedule_lr_q8_v4` over all 9,155 steps, one global schedule across stages: warmup 512 → 8,192 over steps 0–200, linear decay to 512 at the end. `--lr-q8 8192 --wd-shift 20 --eps 16`, as Stage 1.
+
+**Snapshots: every 50M tokens, six in all** (`--pretrain-stages 6 --stage-ckpt-dir`), about every 2.8 h: s50, s100, s150, s200, s250, s300. 20.6 MB each.
+
+**Command shape** (claude-485's `smoke.sh`, changed only where named): `train-int … --pretrain-tokens 300000000 --pretrain-stages 6 --stage-ckpt-dir $RUN/snap --attn-layers 2,4,6,8 --exit-head kv-ptr-adv --kv-trunk-grad --smoke --step-log … --g-log-steps 10`, no `--max-steps`.
+
+**Per snapshot (CPU, beside the run, 2 jobs):**
+- `attn-stats` on the 64 O4 prompts: mean sparsemax support and the ‰ of picks ≥ 8 back, per layer, against the random-init live checkpoint (906–909‰).
+- `probe479` (claude-479's module, ported into the claude-485 kit): `h_last` and question mean-pool, centroid and averaged perceptron, leave-one-wording-out over the 48 spent wordings (claude-469/473/476/478 panels, 1,024 rows), with the permuted-label maxima.
+
+**Controls and baselines (all probe479, no training):**
+- `f0` and `fa` through the new build must reproduce claude-479's counts exactly (instrument check of the port).
+- Stage 1 smoke checkpoints A s1000 and C s1000: the 33M-token baseline with and without attention.
+- Final A with every attention `g` set to 0 at inference: reported, not a gate (an ablated trunk is off its own distribution).
+
+## 4. Predictions and decision rules (set before any loss is seen)
+
+1. **Instrument gate, before step 1.** The rebuilt binary must (a) replay Stage 1's A s1000 to digest `5eaf85d7…` on Wick GPU and Wick CPU; (b) pass the O6 PTX/SASS scan with 0 float, 0 divide, 0 MMA; (c) pass the kit's CPU/CUDA parity tests (O1–O3, O5); (d) the probe479 port reproduces `f0` 26/48 and 30/48 and `fa` 27/48 and 27/48 at `h_last`. Any miss stops the unit before training.
+2. **Run health** (as Stage 1 rule 3): Δg nonzero in all four layers at step 1; no saturated or frozen loss; stop if throughput stays under half the profiled rate for 10 minutes or GPU memory exceeds the profile by 20%.
+3. **Gate (owner's): the final s300 checkpoint, untouched.** PASS if the `h_last` averaged perceptron is ≥ 39/48 (81.3%) leave-one-wording-out AND above its own permuted-label maximum. The centroid, question mean-pool and every snapshot are reported beside it. The gate reads s300, not the best snapshot.
+4. **Early stop (saves up to ~8 h).** Stop after s150 if, at both s100 and s150, the `h_last` perceptron is at or under its permuted-label maximum AND every layer's ≥ 8-back pick share is within 10‰ of the random-init value. Reported as "attention learned no read pattern in 150M tokens in this configuration", then diagnose (gain, LR, width, placement) before any further run.
+5. **After the gate, the unit stops.** PASS: propose Stage 3 (M2 fine-tune of this trunk plus `kv-ptr-adv`, then one fresh sealed blind panel) to the owner. FAIL: diagnose why from the snapshot curve and attention stats; no M2 fine-tune and no panel.
+6. **Final parity:** s300's replay digest is equal on Wick GPU, Wick CPU and the M1 laptop (O4's 64 prompts).
+7. **Speed** reported on M1 at 512 context (Stage 1 bar: ≥ 200 tok/s).
+
+## 5. Rival explanations and falsifiers
+
+- **"Any 300M-token trunk would separate; attention is not why."** Not ruled out by arm A alone. `f0` (no attention, 735M tokens) did not, but its shape differs. The fair control is arm C at the same 300M tokens. [claude] proposes running it only if A passes, so the owner can decide whether Stage 3 needs the attribution.
+- **"probe479 measures memorized surface words."** The 48 wordings were never trained on here (no M2 data), and the probe is leave-one-wording-out.
+- **"The port changed the probe."** Rule 1(d) pins the port to claude-479's own `f0`/`fa` counts.
+
+## 6. Budget
+
+- Compute: Wick's own RTX 4090, $0, no pod (D94). Smoke profile: A peaks at 8,390 MiB at batch 64. Wick's GPU had 4 MiB in use and no process at 21:06Z. Launch only if free memory exceeds the 20-step profile plus 2 GiB.
+- Wall: ~1.5 h rebuild and instrument gate, ~17 h training, ~1 h final parity and probes. About 20 h in all.
+- Disk: Wick `/` 302 GB free; `/tmp` 80% full, so `TMPDIR` is the run directory. Six snapshots 124 MB. The M1 laptop has ~13 GB free: the laptop replay build goes in one target dir, deleted after.
+
+## 7. What is committed
+
+- This sheet, the ORDER, the REPORT, the probe479 port, the run script, step logs, `attn-stats` and probe JSON per snapshot, parity digests.
+- Not committed: checkpoints, corpus, panel inputs or labels.
+
+TEST FITNESS: PENDING (non-author fresh-context review after the owner approves budget and cadence)
