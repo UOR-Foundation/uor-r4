@@ -52,7 +52,12 @@ Shape only; the panel values stay on Wick. A user tells the model a job and a ho
    - (d) The probe479 port reproduces `f0` 26/48 (perceptron) and 30/48 (centroid), and `fa` 27/48 and 27/48, at `h_last`.
    - (e) Attention path inside the probe binary: the probe binary's own CPU `replay-digest` of A s1000 equals `5eaf85d7…`. That digest covers every attention layer through the same prepared operator (`ButterflyV4Prepared`) that probe479 steps. Then probe479 on A s1000 runs on the trained-read path and its JSON reports `h_last` from `x_trunk`.
    - (f) Pins: `sha256` of the training binary and the probe binary are written into the REPORT before launch. Every probe JSON carries the probe binary's sha, and the run script refuses any other.
-   - (g) A 2-stage, 20-step dry run on the same flags logs `lr_q8` at steps 0, 200 and the last step as 512, 8,192 and 512 for a 9,155-step total. It also logs `pretrain_total_steps = 9155`, and the stage-1 checkpoint is written.
+   - (g) Stage save and one global schedule. `--max-steps` refuses more than one stage (`main.rs:2479–2486`), so this is checked on a tiny run, not a capped real one.
+     - Command: the real command with only `--pretrain-tokens 8388608 --pretrain-stages 2` changed, which gives 2 stages of about 128 steps.
+     - Pass: `snap/stage1.uorbfy04` and `stage2.uorbfy04` are written.
+     - Pass: the step log's `lr_q8` rises without a restart across the stage boundary. Stage 2's first step must not fall back to 512: warmup is `min(200, total)` steps of one schedule over both stages (`main.rs:2488–2492`, `2632`).
+     - This run's GPU time also serves as the 20-step throughput and memory profile.
+   - (h) The real run's numbers, read from its own log, not assumed. Pass: the six per-stage step counts sum to the logged total, and each is between 1,520 and 1,526 (50,000,000 / 32,768 = 1,525.9, floored per lane). The REPORT then gives `lr_q8` at gstep 200 (expected 8,192) and at the last step (expected 512). A miss is an instrument finding, reported before any probe reading.
 2. **Run health** (as Stage 1 rule 3): Δg nonzero in all four layers at step 1; no saturated or frozen loss; stop if throughput stays under half the profiled rate for 10 minutes or GPU memory exceeds the profile by 20%.
 3. **Gate (owner's): the final s300 checkpoint, untouched.** PASS if the `h_last` averaged perceptron is ≥ 39/48 (81.3%) leave-one-wording-out AND above its own permuted-label maximum.
    - 39/48 is the floor of the owner's "80–85%+" range, not a margin above it; 41/48 (85.4%) is the top.

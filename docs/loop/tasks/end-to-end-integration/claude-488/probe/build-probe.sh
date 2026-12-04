@@ -17,6 +17,9 @@ if [[ ! -d $C/psrc ]]; then
   sed -i 's/^\(\s*\)"fresh256-replay" => fresh256::cmd_fresh256_replay(&args\[2..\]),$/&\n\1"probe479" => probe479::cmd_probe479(\&args[2..]),/' "$C/psrc/$K/main.rs"
 fi
 [[ $(grep -c probe479 "$C/psrc/$K/main.rs") == 2 ]] || { echo "THE KIT main.rs IS NOT PATCHED ONCE" >&2; exit 10; }
+# psrc must equal src except the two probe files (a reused copy cannot drift).
+d=$(diff -rq "$C/src" "$C/psrc" | grep -v -e "$K/main.rs" -e "$K/probe479.rs" || true)
+[[ -z "$d" ]] || { echo "psrc DIFFERS FROM src: $d" >&2; exit 10; }
 cp "$HERE/probe479.rs" "$C/psrc/$K/probe479.rs"
 export PATH=$HOME/.cargo/bin:$PATH TMPDIR=$C/tmp
 ( cd "$C/psrc" && CARGO_TARGET_DIR=$C/target-probe cargo build -j 2 --release \
