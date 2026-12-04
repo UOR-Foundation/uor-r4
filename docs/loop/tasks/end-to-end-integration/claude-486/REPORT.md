@@ -19,7 +19,8 @@ Lab: claude. Date: 2026-12-04 (UTC). Order: [ORDER.md](ORDER.md). Evidence: [evi
   - #4139's question-reader flags and main's interval and termination flags are both kept.
   - `--say`, `--script` and `--messages` are all accepted.
   - `text_mode` keeps #4139's `(BoundDiscreteTokenizer, protocol)` pair; main's three sites read `tokenizer.codec()`.
-  - main's EOS stop (`discrete_eos_ends_generation`) replaces the branch's older check.
+  - main's EOS stop (`discrete_eos_ends_generation`) replaces the branch's older check. main pushed the EOS id into `generated_ids` before stopping, and #4139's side (like the merge base) stopped without pushing it; this keeps main's order, which `main` already had before #4139. #4139's reader replies and `--script` path do not pass through this loop.
+  - `--ordinary-termination-capture` and `--interval-features` now also refuse `--script`, as they already refused `--say` (a review finding: `--script` returns early, so the capture would have been silently skipped).
   - The `--say` prompt is encoded as #4139 does: user prefix with range, then BOS. That yields the same tokens as main's `encode_assistant_prefix`.
 - `discrete_d11.rs`:
   - `causal_geometric_read` takes the occurrence source again and calls `causal_geometric_read_with_occurrence`. That runs #4139's `causal_geometric_pre_gate`, then the pointer gate, with the occurrence or opening choice.

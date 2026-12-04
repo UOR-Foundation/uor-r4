@@ -1587,6 +1587,7 @@ fn parse_cli_args() -> CliArgs {
     if args.ordinary_termination_capture.is_some()
         && (args.discrete_path.is_none()
             || args.say.is_some()
+            || args.script_path.is_some()
             || args.prompt_ids.is_some()
             || args.interval_features.is_some()
             || args.authenticated_copy
@@ -1613,6 +1614,7 @@ fn parse_cli_args() -> CliArgs {
             || args.tokenizer_path.is_none()
             || args.protocol != 2
             || args.say.is_some()
+            || args.script_path.is_some()
             || args.prompt_ids.is_some()
             || args.interval_supplied_source.is_some()
             || args.interval_supplied_stop
