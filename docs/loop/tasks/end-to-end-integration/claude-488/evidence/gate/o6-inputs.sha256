@@ -1,0 +1,5 @@
+ae12413eff33016e2de1956a031e3c836de645c011b1d55ae1046f77647d1cac  /home/callard/work/claude/c488/src/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
+133c2301bd463da66c6fe245c03d726e77093e0bda82b3bce59c87948ab17903  /home/callard/work/claude/c488/target-cuda/release/build/butterfly-v4-757b61feec86490e/out/butterfly_kernels_v4.sm_89.cubin
+60182c0d0e13ecfd7e6415aa183111e847e0dcce2e5220a35c380e7bef6f5126  /home/callard/work/claude/c488/gate/o6/kernel.sm_89.ptx
+15c85e252d5f2b55ce9e110724c9a67dd100907e69241a737b65f52a2111701e  /home/callard/work/claude/c488/gate/o6/kernel.sm_89.res
+a17e7dba02bfb74b925d2971373089c9d0af5a7323f91a12f69f26ef294da6f5  /home/callard/work/claude/c488/gate/o6/kernel.sm_89.sass
