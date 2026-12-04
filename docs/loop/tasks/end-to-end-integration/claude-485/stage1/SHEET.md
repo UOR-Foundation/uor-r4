@@ -67,7 +67,7 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
   - Picks of entries from the previous training window add nothing: they are detached, and the CPU reference truncates at exactly the same boundary.
   - A BOS starts a new window, so no entry before it can be picked after it.
   - O2 has a case whose picks reach into the previous window, and checks that both sides give those entries zero gradient.
-- **Sparsemax backward:** the exact Jacobian, `dz_i = dp_i − mean_{j∈S} dp_j` for i in the support S (p_i > 0), else 0. The divide by |S| ≤ 8 uses `div_u64_nodiv` on CUDA. The exit read's existing backward, which averages over all 8 picks, is left unchanged.
+- **Sparsemax backward:** the exact Jacobian, `dz_i = dp_i − mean_{j∈S} dp_j` for i in the support S (p_i > 0), else 0. The mean is the floor of the signed sum over |S| ≤ 8, the same rule as `kv_floor_div`: CPU uses `kv_floor_div`; CUDA takes the magnitude through `div_u64_nodiv` and applies the same floor for negative sums. The exit read's existing backward, which averages over all 8 picks, is left unchanged.
 - **Determinism:** every product is rounded on its own and summed in i64. Values are clamped only once, when an accumulator is flushed (`clamp_i64_act`), as `kv_backward_step` already does. So the sums do not depend on order, and one block per lane runs them in a fixed sequence anyway.
 - Saved per window: n, k̂, v and the per-head picks, in global memory (~4 MiB per lane at T = 512). The kernel's 48 KB static shared memory is already about 47.5 KB used at D = 1024, so nothing new goes in shared memory.
 
@@ -81,8 +81,8 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
 - Native state (D85): one integer state; the same operators train and serve.
 
 **Parity oracles (all must hold before any smoke run).** Every O1–O4 case uses live attention:
-- `g` is drawn at random and nonzero, in [−2048, 2048] Q12.
-- `gq` and `gk` are drawn in [2048, 6144], away from 4096.
+- `g` is drawn at random from [−2048, −64] ∪ [64, 2048] Q12, so no entry is near 0.
+- `gq` and `gk` are drawn from [2048, 3840] ∪ [4352, 6144], so none is within 256 of 4096.
 - Each case asserts that the final state differs from the same model with the flag off.
 - Each case asserts that every attention parameter family has at least one nonzero gradient.
 
@@ -100,13 +100,15 @@ The oracles:
   - PTX float: `\.(f16|f16x2|bf16|bf16x2|f32|f64|tf32|e4m3|e5m2|e4m3x2|e5m2x2|approx|ftz)\b`
   - PTX divide: `\b(div|rem)\.(u|s|b)(16|32|64)\b`
   - PTX MMA: `\b(mma|wmma|wgmma|tcgen05\.mma)\b`
-  - SASS float: antigravity-7's opcode list (`FADD … MUFU|RRO`)
+  - SASS float: antigravity-7's opcode list (`FADD … MUFU|RRO`), with its move-alias exemption `\bHFMA2\s+R\d+,\s*-RZ,\s*RZ,` (a register zeroing move, not float arithmetic) applied on `sm_89` too. The count of exempted lines is reported.
+  - PTX lines are filtered as antigravity-7's `ptx_code_lines` does: comments and directives are dropped before matching.
   - SASS MMA: `(HMMA|IMMA|BMMA|DMMA|QMMA|GMMA|WMMA|UTCMMA)`
 
   Static shared memory must also stay within 49,152 B.
 - **Negative gates (each oracle must be able to fail):**
   - O2 is rerun with sparsemax τ shifted by +1 on the GPU only, and must fail.
-  - O1 is rerun with the prepared path's top-k tie rule reversed, and must fail.
+  - O1 has one case built so that two entries tie exactly at the 8th pick (identical keys written at two positions). The case asserts the tie happens. O1 is then rerun on that case with the prepared path's tie rule reversed, and must fail.
+  - O3 is rerun with the mean term dropped from the sparsemax backward, and must fail.
   - O6 is run on a deliberately compiled one-line float kernel, and must flag it.
   - Each restored build is rebuilt and passes again.
 
@@ -115,13 +117,13 @@ The oracles:
 - **Run:** the kit's trainer, 1,000 steps each, `seq_len = 512`, on `D87` English training lanes.
 - **Recipe:** antigravity-7's flags, `--lr-q8 8192 --wd-shift 20 --eps 16 --seed 20261128`.
 - **Schedule:** `schedule_lr_q8_v4` (kit `main.rs:2072`) with 1,000 total steps. That is a linear warmup from 512 to 8192 over steps 0–200, then linear decay to 512 at step 1,000 (floor 128).
-- **Batch:** 64 (32.8M tokens per arm) if arm A's profiled peak memory fits in Wick's free GPU memory minus 2 GiB at launch. Otherwise 48, otherwise 32. Both arms use the batch chosen for A.
+- **Batch:** 64 (32.8M tokens per arm) if arm A's profiled peak memory fits in Wick's free GPU memory minus 2 GiB at launch. Otherwise 48, otherwise 32. Both arms use the batch chosen for A. If even 32 does not fit, the arms wait until Wick's GPU frees, without running smaller.
 - **Before launch:** a 20-step throughput and memory profile per arm.
-- **Switch-on check:** a unit test asserts that the step-1 integer AdamW update of `g` is nonzero on a real `D87` batch. The run logs, for steps 1–10, the largest |Δg| and the count of nonzero `g` entries per attention layer.
+- **Switch-on check:** a unit test asserts that the step-1 integer AdamW update of `g` is nonzero on a real `D87` batch, with the run's own optimizer settings: `lr_q8 = schedule_lr_q8_v4(false, 1, 1000, 8192)` (550), wd-shift 20, eps 16. The run logs, for steps 1–10, the largest |Δg| and the count of nonzero `g` entries per attention layer.
 
 ## 4. Predictions and decision rules (set before any loss is seen)
 
-1. **Instrument gate.** O1–O6, O4's pre-smoke run included, and their negative gates all pass, and the switch-on unit test passes, before the smoke pair starts. If one fails, it is fixed or the unit stops there. The smoke pair never runs on code that has not passed parity. O4's second run, on A's step-1,000 checkpoint, comes after the smoke pair and must also pass.
+1. **Instrument gate.** O1–O6, O4's pre-smoke run included, and their negative gates all pass, and the switch-on unit test passes, before the smoke pair starts. If one fails, it is fixed or the unit stops there. The smoke pair never runs on code that has not passed parity. O4's second run, on A's step-1,000 checkpoint, comes after the smoke pair and must also pass. If it fails, the smoke result is void and counts as an instrument failure.
 2. **Step 0.** A's step-0 loss equals C's exactly (zero-gain init, separate attention seed stream). If not, the build is wrong; stop.
 3. **Clean descent (owner's bar).** For each arm, both must hold:
    - the mean training loss over steps 901–1,000 is below the mean over steps 1–100;
@@ -133,7 +135,7 @@ The oracles:
    - A's mean over steps 901–1,000 exceeds C's by more than 2% of C's;
    - A has any step after step 100 whose loss is above A's mean over steps 1–100, and C has no such step.
 
-   Either failure is reported as attention destabilising training in this configuration.
+   The first failure is reported as "attention worse at step 1,000 in this configuration". The second is reported as "attention destabilises training in this configuration".
 4. **Attention switches on (reported, and a stop condition only at zero).**
    - Reported: the number of attention layers with nonzero `g` at step 1,000, the mean sparsemax support size, and the fraction of picks outside the last 8 positions.
    - If `g` is still 0 in every layer at step 1,000, first check the steps-1–10 Δg log.
@@ -156,7 +158,7 @@ The oracles:
 - **Laptop:** builds and M1 timing only.
 - **Launch check:** read `nvidia-smi` for other users' processes and memory, and start only if free memory is at least the profiled need plus 2 GiB.
 - **Stop rules:**
-  - stop an arm at a hard wall-clock cap of 2× its profiled estimate;
+  - at 2× an arm's profiled time estimate, check its health. A healthy run is extended and the extension logged (AGENTS.md: never cancel a healthy run on a self-set budget); only the throughput or memory rules stop it;
   - stop an arm if its throughput falls below half the profiled rate for 10 minutes, or if GPU memory exceeds the profile by 20%;
   - stop everything on any O-oracle failure;
   - kill only own PIDs; arm a completion watcher on every detached run.
@@ -167,4 +169,4 @@ The oracles:
 - Evidence: parity outputs, the PTX scan, both loss curves (step, loss), and M1 timing.
 - Not committed: checkpoints, corpus or data.
 
-TEST FITNESS: PENDING (round 1 at 0055366b, non-author fresh context, 2026-12-04: NOT FIT. Blocker: with g = 0 the oracles could not see the attention; fixed by live-attention cases, nonzero-gradient and flag-off-difference asserts, and negative gates. Should-fix 2–8 and nits 9–11 taken: O4 before and after the smoke run, a separate attention seed stream, a g switch-on test and Δg log, the pinned recipe and batch rule, rule 3b, the backward order and window rule, a wall-clock cap and launch check, the width note, the O6 regexes, the clamp rule. Round 2 pending.)
+TEST FITNESS: PENDING (round 1 at 0055366b, non-author fresh context, 2026-12-04: NOT FIT. Blocker: with g = 0 the oracles could not see the attention; fixed by live-attention cases, nonzero-gradient and flag-off-difference asserts, and negative gates. Should-fix 2–8 and nits 9–11 taken: O4 before and after the smoke run, a separate attention seed stream, a g switch-on test and Δg log, the pinned recipe and batch rule, rule 3b, the backward order and window rule, a wall-clock cap and launch check, the width note, the O6 regexes, the clamp rule. Round 2 at ef90095f: NOT FIT on four should-fix findings, all taken: a forced-tie O1 case before its tie-rule negative gate; the switch-on test at the run's step-1 optimizer state (lr_q8 550); a health check and logged extension at 2× the estimate instead of a hard cap; the SASS move-alias exemption and PTX comment filter ported. Nits taken: g, gq, gk ranges exclude the avoided values; O4's second-run failure voids the smoke result; a wait rule below batch 32; rule 3b's two failures named apart; an O3 negative gate; the floor rule for the sparsemax mean. Round 3 pending.)
