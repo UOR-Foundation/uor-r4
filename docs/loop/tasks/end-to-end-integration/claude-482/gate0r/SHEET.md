@@ -50,7 +50,7 @@ An `m2-fresh256` row, in shape (not a panel literal):
 | `role_swapped` complete | 22 | ≤ 40 | ≤ 50 | ≤ 60 | 0 | 0 |
 | `no_memory` complete | 0 | 0 | 0 | 0 | 0 | 0 |
 | acknowledgement replies (all 256) | 0 | ≤ 2 | ≤ 2 | ≤ 2 | — | — |
-| imperatives the ablated file acknowledges /84 | 64 | 10–64 | 0–50 | 0–40 | (this row) | — |
+| imperatives the ablated file acknowledges /84 | 64 | 10–60 | 0–50 | 0–40 | (this row) | — |
 | P / Q exact /64 | 6 / 5 | 2–8 | 0–8 | 0–8 | 0 | 0 |
 
 Probe (raw `q·c`, first entry; job rows count "job key higher", home rows "home key higher"):
@@ -69,25 +69,30 @@ The direction is predicted only loosely. A quarter rate for 1,000 steps moves th
    - the new binary replays claude-468 `s5000` to claude-468's recorded digests on P, Q and `m2-fresh256`;
    - the train report shows the resume parity true, the route, the advancing copy, 1,000 steps, the rate `2048` and both snapshots, and each file is the file it names;
    - 0 GPU token, read and gate diffs; the client equals the replay on every scored row; every ablated gate is 0;
-   - the laptop's M1 digest and replies equal Wick's for the best snapshot. **No verdict line is quoted before that check;**
+   - the laptop's M1 digest and replies equal Wick's for the best snapshot and for every snapshot where C-1 holds (rule 4). **No verdict line is quoted before that check;**
    - for the probe: the claude-477 re-run equals claude-480's `s477.json` and rows byte for byte, and the wording join reproduces probe480's own job and home counts.
+   - A probe-only instrument failure voids only the probe parts: the dev curve and the rule-2 flags are still read, and C-1 is reported as "not decidable", never as C-0 or C-1.
 2. **Flags, per snapshot, computed by `run-dev.sh`:**
    - `TRUNK_ACK_SHORTCUT_GONE`: the ablated file acknowledges ≤ 5 of the 84 imperatives (claude-481's threshold).
    - `CONTROLS_ZERO`: every ablated file and `nokv` give 0 on P, Q and `m2-fresh256` complete.
    - `KEEPS_468`: pairs ≥ 95.
    - `P_Q_KEPT`: P > 0 and Q > 0, each counted separately.
 3. **The owner's combined reading, per snapshot:** **C-1, combined** when all of these hold at one snapshot. Otherwise **C-0**, with each failing part named:
-   - `TRUNK_ACK_SHORTCUT_GONE`;
+   - `TRUNK_ACK_SHORTCUT_GONE`, together with `CONTROLS_ZERO` (so a trunk that starts answering without the read cannot pass as "shortcut gone");
    - the probe's job key higher on ≥ 384/512 job rows and the home key higher on ≥ 384/512 home rows (75%, claude-481's floor for a kept slot);
    - the headline synonym rows ≥ 111/148 (75%);
-   - P > 0 and Q > 0;
+   - P > 0 and Q > 0 (both, at the same snapshot);
    - spent-panel pairs above 226.
+
+   These floors are claude's reading, which the owner can reverse; they are looser than the owner's "preserve" (claude-468 had 432, 405 and 138) and "well above 226". So C-1 has two grades, and the REPORT always gives each part as a change against claude-468's 432 / 405 / 138 / 226:
+   - **C-1 strong:** every part above holds, and also job ≥ 432, home ≥ 405, synonyms ≥ 138 and spent-panel pairs ≥ 260 (the top of the predicted range, taken as "well above").
+   - **C-1 weak:** the floors hold but the strong grade does not; the parts that fall short of claude-468 are named.
 
    The probe's row groups are claude-481's §4.3, unchanged:
    - **headline:** a job row whose wording contains "occupation" or "trade" and not "work";
    - **line of work:** counted apart, never deciding;
    - raw keys are the headline; unit-RMS keys are reported alongside.
-4. **"Best snapshot"** is the snapshot with the most `m2-fresh256` pairs; on a tie, the later one. Only the best snapshot gets the M1 check. Spent-panel pairs are development counts on spent panels, named as such, never a blind read.
+4. **"Best snapshot"** is the snapshot with the most `m2-fresh256` pairs; on a tie, the later one. The best snapshot gets the M1 check, and so does every snapshot where C-1 holds, so no C-1 claim rests on an unchecked file. Spent-panel pairs are development counts on spent panels, named as such, never a blind read.
 5. **Whatever the result:** the REPORT gives:
    - the dev curve and the per-snapshot flags;
    - the probe table against claude-468 and claude-481;
@@ -104,7 +109,7 @@ The direction is predicted only loosely. A quarter rate for 1,000 steps moves th
 - **R3, P and Q decay.** v4 has no passages, so the passage copy is never trained here.
   - Falsified if P and Q stay > 0 at `s1000`.
   - Seen against claude-481, where v4 from `f0` gave 0/64 everywhere.
-- **R4, Adam's restart jolts the model.** Moments at zero make the first updates near the full rate, whatever the gradient's scale.
+- **R4, the restart jolts the model.** Two causes, not separated by this run: Adam's moments at zero make the first updates near the full rate, whatever the gradient's scale; and the rate itself steps up, since claude-468 ended at 256 and this run starts at 512, twice its last rate.
   - Seen if `s200` is worse than `s500` on pairs or on the probe.
   - Falsified if `s200` keeps ≥ 95 pairs.
 - **R5, the instrument: the new binary is not claude-468's arithmetic.** Ruled out before training by the digest replay (rule 1). If that fails, the run does not start.
@@ -127,3 +132,5 @@ The direction is predicted only loosely. A quarter rate for 1,000 steps moves th
   - the data file or any checkpoint;
   - per-row replies;
   - any sealed literal.
+
+TEST FITNESS: FIT (claude-482 non-author reviewers, fresh context, 2026-12-04. Round 1 at c65fc4fe: NOT FIT because the review stopped after one check (context), with one should-fix. Checked: the resume path skips every read reset and gain fill, refuses --o-gain-init, a wrong arm, a base without an advancing copy, and a base that does not re-serialize to its own bytes; the GPU parity readback runs before step 1 and is the snapshot readback; the non-resume path is unchanged. Fixed: a resumed run logged o_gain_init=256 though no gain is set, now 0 in the log as in the report (binary rebuilt, 56575a69); the parity scope is written in §3. Round 2 at 96a8c494, split in two reviews, both FIT. Checked: run-dev.sh keeps every fail-closed check of claude-481's, widens the ablated-gate check to all three ablated arms, checks the train report with jq -e, and compares the instrument replay with claude-468 summary.json's kv-ptr-adv digests for P, Q and m2-fresh256; probe/run.sh differs from claude-481's only in names; each snapshot's shortcut flag reads its own ablated arm, and best snapshot ties go to the later one; the rate is the trainer's own schedule over the run's 1,000 steps, 512 to 256, a quarter of claude-468's logged 2,048 peak. Fixed from round 2: C-1 now needs CONTROLS_ZERO and has a strong grade (claude-468's 432/405/138 kept and pairs ≥ 260) and a weak grade, with each part reported against claude-468; M1 also runs on every C-1 snapshot; R4 names the rate step-up from 256 to 512; a probe-only instrument failure makes C-1 not decidable; the s200 acknowledgement prediction can now fail. Left as is: P and Q flags stay separate maps in verdict.json and the REPORT combines them; the m2-fresh256 instrument message does not print the expected digest, though it still exits 12.)
