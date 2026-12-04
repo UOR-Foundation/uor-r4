@@ -1,0 +1,22 @@
+    Checking uor-r4-native-vector v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/crates/uor-r4-native-vector)
+    Checking ncq-ar003-operator-transport v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar003)
+warning: field `positive` is never read
+  --> src/main.rs:86:5
+   |
+68 | struct Trace {
+   |        ----- field in this struct
+...
+86 |     positive: [bool; 2],
+   |     ^^^^^^^^
+   |
+   = note: `Trace` has a derived impl for the trait `Clone`, but this is intentionally ignored during dead code analysis
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+
+warning: `ncq-ar003-operator-transport` (bin "ncq-ar003-operator-transport") generated 2 warnings
+    Finished `dev` profile [unoptimized] target(s) in 1.60s
