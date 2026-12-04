@@ -1,0 +1,46 @@
+{
+  "unit": "claude-482",
+  "what": "laptop (M1) CPU fresh256-replay and uor-chat on m2-fresh256 for the best snapshot (s200, most pairs) and s1000 (the only snapshot with P>0 and Q>0, so the only possible C-1 snapshot); per-row replies are not committed",
+  "snapshots": [
+    {
+      "snapshot": "s200",
+      "checkpoint_sha256": "71f869ba5b0a6cae90dc22e8a1ecf775019635caae3ffc0cf12ae79ed9396ee2",
+      "laptop_replay_digest": "c58a4d95e0d74e7f97298fad7362b92bc7a8ac44ee0e71f16ab43090f5a1dab9",
+      "wick_gpu_replay_digest": "c58a4d95e0d74e7f97298fad7362b92bc7a8ac44ee0e71f16ab43090f5a1dab9",
+      "digest_equal": true,
+      "complete": 233,
+      "pairs": 105,
+      "laptop_decode_tok_per_s_x1000": 1498233,
+      "laptop_replay_wall_s": 35,
+      "laptop_client_replies_sha256": "2e933214d98a1beed683688e44be738b9683145e70437727902deaed9a6625b2",
+      "wick_client_replies_sha256": "2e933214d98a1beed683688e44be738b9683145e70437727902deaed9a6625b2",
+      "client_equal": true,
+      "client_rows": 256,
+      "client_errors": 0,
+      "client_wall_s": 45
+    },
+    {
+      "snapshot": "s1000",
+      "checkpoint_sha256": "88f6870cabbd97f0ea647ec3e1d03c5cba8aa2a532f19cb3eada648c0892f06b",
+      "laptop_replay_digest": "4ac10fd4cf15920609dd93ccd935a4a5bdc49d037608e0794395cb2ade75394d",
+      "wick_gpu_replay_digest": "4ac10fd4cf15920609dd93ccd935a4a5bdc49d037608e0794395cb2ade75394d",
+      "digest_equal": true,
+      "complete": 228,
+      "pairs": 100,
+      "laptop_decode_tok_per_s_x1000": 1516463,
+      "laptop_replay_wall_s": 34,
+      "laptop_client_replies_sha256": "a4d6855b0af476c482824dbc87912405391840aa25d421082737eaf33c574881",
+      "wick_client_replies_sha256": "a4d6855b0af476c482824dbc87912405391840aa25d421082737eaf33c574881",
+      "client_equal": true,
+      "client_rows": 256,
+      "client_errors": 0,
+      "client_wall_s": 43
+    }
+  ],
+  "laptop_uor_chat_sha256": "c9385c5b45767eaaac6f3a1319a1c2fe8561788000b95e83262fde8c3c710de5",
+  "laptop_uor_chat_built_from": "6f670c82f3895696c64df5c715041c53c322d83d (--features chat-client,butterfly-v4-client)",
+  "laptop_butterfly_v4_sha256": "e4b57296c60955798efd814b2f43b67b1a82f5e1ab4867f4c63fd262dc58d9c7",
+  "laptop_butterfly_v4_built_from": "claude-481 M1 binary (non-CUDA, crates/uor-r4-integer from 6f670c82)",
+  "tokenizer_sha256_prefix": "a9fb13f70c69ffe5",
+  "note": "laptop had about 7.7 GB swap in use during the run"
+}
