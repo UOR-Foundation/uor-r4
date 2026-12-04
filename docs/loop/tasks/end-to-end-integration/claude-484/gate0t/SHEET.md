@@ -59,7 +59,7 @@ A pair counts only when both questions get their own complete answer, and the tw
 - **Measures:** pairs, complete, `no_memory`, `role_swapped`, and the per-wording table ([`wording.jq`](../../claude-468/gate0h/wording.jq): asked, other, acknowledgement, neither).
 - **Overlap count (counts only, approximate):** the distinct panel turns and questions that occur verbatim in the v2-noack, v2 or v4 training file. Reported, not gated; the gate is `check.sh` at draw time.
 - **Blindness:** `run-blind.sh` prints only the verdict, the counts and the overlap counts. Per-row files are read after the verdict, for the REPORT.
-- **GPU:** `run-blind.sh` refuses to start if any other process is on the GPU or less than 16 GB is free.
+- **GPU:** `run-blind.sh` refuses to start if any other process is on the GPU or less than 16,000 MiB is free.
 - **M1 (laptop, after the Wick run; `verdict.json` says `m1_digest: "pending"` until this closes):**
   - a `butterfly-v4` build without `cuda` whose `fresh256-replay` takes the three pin flags, as in claude-478's M1 (its `evidence/m1-sealed.json` names the build); checked before use;
   - `uor-chat` with `--features chat-client,butterfly-v4-client`;
@@ -113,17 +113,21 @@ The range is wide on purpose. The blind precedents kept between a tenth and a ha
 - **R1: the trained read finds the slot blind, as claude-468's did** (claude-469 made 51 with the read `s100` was trained on from).
   - Supported: pairs ≥ 45/128.
   - Falsified: pairs below 25/128, which would put `s100` with claude-473, claude-476 and claude-478 rather than claude-469.
+  - 25–44 pairs: neither supported nor falsified.
 - **R2: the 200 `v2-noack` steps cost claude-468's blind generality.** claude-477, trained from `f0` on `v2-noack`, made 7 blind.
-  - Supported: pairs below claude-469's 51, with the other-fact misses above claude-469's count.
+  - Supported: pairs below 51 and other-fact misses above 30 of 256 (claude-469's `s5000`: 8 imperative + 22 question, its `evidence/run2/wording.json` `by_form`).
   - Falsified: pairs ≥ 51.
-- **R3: the read follows a cue word, not the slot.**
-  - Supported: blind other-fact misses cluster, at 15 or more rows each, on two or fewer wordings, read after the verdict as [claude]'s reading.
-  - Falsified: misses spread over most wordings.
-  - Between the two (misses at 15 or more rows on three or four wordings): reported as "partly clustered", neither supported nor falsified.
-- **R4: the acknowledgement shortcut returns on unseen wordings.** The ablated trunk still acknowledges 20/84 dev imperatives.
+  - Pairs below 51 with other-fact misses at 30 or fewer: neither.
+- **R3: the read follows a cue word, not the slot.** Counted from `wording.json` `by_wording` for `s100`, after the verdict, as [claude]'s reading.
+  - Not applicable: fewer than 15 other-fact misses in all.
+  - Supported: at least one and at most two wordings with 15 or more other-fact misses each.
+  - Falsified: five or more such wordings.
+  - Three or four such wordings, or none while the total is 15 or more: "partly clustered", neither supported nor falsified.
+- **R4: the acknowledgement shortcut returns on unseen wordings.** The ablated trunk still acknowledges 20/84 dev imperatives. The count is the sum of `.ack` over `s100`'s `by_form` in `wording.json`.
   - Supported: more than 10 acknowledgement replies of 256 with the read active.
   - Falsified: 4 or fewer.
-- **R5: home strong, job weak.**
+  - 5–10: neither.
+- **R5: home strong, job weak.** A slot's own-fact rate is `asked / n` summed over the `by_wording` rows of that slot's six wordings for `s100` (each wording's slot is read from the panel's labels after the verdict).
   - Supported: home own-fact rate ≥ 85% and job own-fact rate at least 20 points lower.
   - Falsified: home own-fact rate below 85%, or job within 20 points of home.
 - **Abandon condition (owner):** whatever the outcome, this unit reports and stops. It runs no variant and retrains nothing until the owner has inspected the breakdown.
@@ -134,4 +138,4 @@ The range is wide on purpose. The blind precedents kept between a tenth and a ha
 - Draw: one subagent, minutes. Kit identity and blind scoring of three files: about 15 minutes. No training.
 - A completion watcher is armed on the run.
 
-TEST FITNESS: PENDING (non-author review before the draw)
+TEST FITNESS: FIT (claude-484 non-author reviewer, fresh context, 2026-12-04, head ca1a3f0d. No blockers. The script was diffed against claude-478's and holds only the intended renames. Should-fixes applied before the draw: R1 names its 25–44 band; R2 writes claude-469's 30 other-fact misses in and names its middle case; R3 is "not applicable" under 15 misses, needs at least one clustered wording to be supported and five to be falsified; R5 defines the own-fact rate. Nits applied: the GPU memory floor reads 16,000 MiB; R4 names where its count comes from. Records for the two pins the reviewer did not trace: v2 `d438b71c…` is in claude-468's `evidence/run1/kv-ptr-adv-train.json` (`data_sha256`); claude-483 names its binary `56575a69…` in its REPORT.)
