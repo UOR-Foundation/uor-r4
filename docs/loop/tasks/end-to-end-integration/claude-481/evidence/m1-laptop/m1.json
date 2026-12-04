@@ -1,0 +1,22 @@
+{
+  "unit": "claude-481",
+  "what": "laptop (M1) CPU fresh256-replay and uor-chat of the best snapshot (s3500) on m2-fresh256; per-row replies are not committed",
+  "checkpoint_sha256": "c86f5e769fa21777cd284e33a99b3005fa5fc69a867f507ca4f6cdafcb849299",
+  "laptop_replay_digest": "cf5f8360883188a30fe174c4348441aedabcdc515a117137c8e26b16e9b280d9",
+  "wick_gpu_replay_digest": "cf5f8360883188a30fe174c4348441aedabcdc515a117137c8e26b16e9b280d9",
+  "digest_equal": true,
+  "complete": 157,
+  "pairs": 51,
+  "decode_tok_per_s_x1000": 1135741,
+  "laptop_client_replies_sha256": "8945917ebaa00348ca189471a71f33874f852433c8d8ed05c985183127c39f30",
+  "wick_client_replies_sha256": "8945917ebaa00348ca189471a71f33874f852433c8d8ed05c985183127c39f30",
+  "client_equal": true,
+  "client_rows": 256,
+  "client_errors": 0,
+  "client_wall_s": 56,
+  "laptop_uor_chat_sha256": "c9385c5b45767eaaac6f3a1319a1c2fe8561788000b95e83262fde8c3c710de5",
+  "laptop_uor_chat_built_from": "6f670c82f3895696c64df5c715041c53c322d83d (--features chat-client,butterfly-v4-client)",
+  "laptop_butterfly_v4_sha256": "e4b57296c60955798efd814b2f43b67b1a82f5e1ab4867f4c63fd262dc58d9c7",
+  "laptop_butterfly_v4_built_from": "this branch, with crates/uor-r4-integer from 6f670c82 (non-CUDA)",
+  "note": "decode speed measured with the laptop under memory pressure (about 7 GB swap in use) during a disk cleanup; claude-477 measured 1537655 on a quieter machine"
+}

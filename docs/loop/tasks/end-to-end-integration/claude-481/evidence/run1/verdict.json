@@ -1,0 +1,69 @@
+{
+  "P_exact": {
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "Q_exact": {
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_complete": {
+    "s2000": 102,
+    "s3500": 157,
+    "s5000": 132,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_pairs": {
+    "s2000": 2,
+    "s3500": 51,
+    "s5000": 32,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_no_memory_complete": {
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_role_swapped_complete": {
+    "s2000": 126,
+    "s3500": 46,
+    "s5000": 92,
+    "ablated": 0,
+    "nokv": 0
+  },
+  "m2_acknowledgements": {
+    "s2000": 0,
+    "s3500": 0,
+    "s5000": 0
+  },
+  "m2_imperative_acks_ablated": 0,
+  "claude_468_s5000": {
+    "pairs": 105,
+    "complete": 233,
+    "role_swapped": 22,
+    "no_memory": 0,
+    "acknowledgements": 0,
+    "imperative_acks_ablated": 64
+  },
+  "TRUNK_ACK_SHORTCUT_GONE": true,
+  "CONTROLS_ZERO": true,
+  "DEV_ABOVE_52": false,
+  "HOLDS_NEAR_468": false,
+  "best_snapshot": {
+    "s": "s3500",
+    "p": 51
+  },
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending (laptop)"
+}
