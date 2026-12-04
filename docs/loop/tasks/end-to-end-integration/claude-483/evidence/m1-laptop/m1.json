@@ -1,0 +1,26 @@
+{
+  "unit": "claude-483",
+  "what": "laptop (M1) CPU fresh256-replay and uor-chat on m2-fresh256 for the best snapshot (s100: no snapshot clears the owner bar, so most dev pairs, 106, tied with s25 and taken later); per-row replies are not committed",
+  "snapshots": [
+    {
+      "snapshot": "s100",
+      "checkpoint_sha256": "f2f33002d300b75b7216b9adb5634c05ff05f5e1d1b5a0875f144d827ec98811",
+      "laptop_replay_digest": "8f280bc43667f9c16fccaff6a4f8b94dde41157aa7277873eab906f62089bfd2",
+      "wick_gpu_replay_digest": "8f280bc43667f9c16fccaff6a4f8b94dde41157aa7277873eab906f62089bfd2",
+      "digest_equal": true,
+      "complete": 234,
+      "pairs": 106,
+      "laptop_decode_tok_per_s_x1000": 1563360,
+      "laptop_replay_wall_s": 34,
+      "laptop_client_dir_sha256": "e01470749cd683e180cd4395924056ef9504d4962180433e24a46b522a5d2440",
+      "wick_client_dir_sha256": "e01470749cd683e180cd4395924056ef9504d4962180433e24a46b522a5d2440",
+      "client_dir_hash": "sha256 over sorted per-file sha256 lines of the client folder (manifest.json, replies.json, r/), identical on both",
+      "client_equal": true,
+      "client_rows": 256,
+      "client_errors": 0,
+      "client_wall_s": 44
+    }
+  ],
+  "laptop_uor_chat_sha256": "c9385c5b45767eaaac6f3a1319a1c2fe8561788000b95e83262fde8c3c710de5",
+  "laptop_butterfly_v4_sha256": "e4b57296c60955798efd814b2f43b67b1a82f5e1ab4867f4c63fd262dc58d9c7"
+}

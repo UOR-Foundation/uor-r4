@@ -1,0 +1,429 @@
+{
+  "ckpt_sha256": "ed9db97cc2b62001578f27be9f93c9ed2c426992c1a613fe9f12d83b3a58555b",
+  "part1": {
+    "home_all": {
+      "counts_toward": "home higher",
+      "first_cos": {
+        "right": 396,
+        "ties": 0
+      },
+      "first_raw": {
+        "right": 431,
+        "ties": 0
+      },
+      "first_rms": {
+        "right": 396,
+        "ties": 0
+      },
+      "mean_margin_first_raw": -58394,
+      "mean_margin_first_rms": -33538,
+      "rows": 512,
+      "span_cos": {
+        "right": 387,
+        "ties": 0
+      },
+      "span_raw": {
+        "right": 427,
+        "ties": 0
+      },
+      "span_rms": {
+        "right": 387,
+        "ties": 0
+      },
+      "top1_raw": {
+        "home": 386,
+        "job": 60,
+        "none": 66
+      },
+      "top1_rms": {
+        "home": 320,
+        "job": 92,
+        "none": 100
+      }
+    },
+    "home_failing": {
+      "counts_toward": "home higher",
+      "first_cos": {
+        "right": 78,
+        "ties": 0
+      },
+      "first_raw": {
+        "right": 83,
+        "ties": 0
+      },
+      "first_rms": {
+        "right": 78,
+        "ties": 0
+      },
+      "mean_margin_first_raw": -3277,
+      "mean_margin_first_rms": 4166,
+      "rows": 156,
+      "span_cos": {
+        "right": 69,
+        "ties": 0
+      },
+      "span_raw": {
+        "right": 79,
+        "ties": 0
+      },
+      "span_rms": {
+        "right": 69,
+        "ties": 0
+      },
+      "top1_raw": {
+        "home": 38,
+        "job": 59,
+        "none": 59
+      },
+      "top1_rms": {
+        "home": 6,
+        "job": 60,
+        "none": 90
+      }
+    },
+    "job_asked": {
+      "counts_toward": "job higher",
+      "first_cos": {
+        "right": 365,
+        "ties": 0
+      },
+      "first_raw": {
+        "right": 365,
+        "ties": 0
+      },
+      "first_rms": {
+        "right": 365,
+        "ties": 0
+      },
+      "mean_margin_first_raw": 55099,
+      "mean_margin_first_rms": 62981,
+      "rows": 371,
+      "span_cos": {
+        "right": 365,
+        "ties": 0
+      },
+      "span_raw": {
+        "right": 365,
+        "ties": 0
+      },
+      "span_rms": {
+        "right": 365,
+        "ties": 0
+      },
+      "top1_raw": {
+        "home": 0,
+        "job": 365,
+        "none": 6
+      },
+      "top1_rms": {
+        "home": 0,
+        "job": 364,
+        "none": 7
+      }
+    },
+    "job_failing": {
+      "counts_toward": "job higher",
+      "first_cos": {
+        "right": 65,
+        "ties": 0
+      },
+      "first_raw": {
+        "right": 42,
+        "ties": 0
+      },
+      "first_rms": {
+        "right": 65,
+        "ties": 0
+      },
+      "mean_margin_first_raw": -11665,
+      "mean_margin_first_rms": -295,
+      "rows": 141,
+      "span_cos": {
+        "right": 68,
+        "ties": 0
+      },
+      "span_raw": {
+        "right": 44,
+        "ties": 0
+      },
+      "span_rms": {
+        "right": 68,
+        "ties": 0
+      },
+      "top1_raw": {
+        "home": 81,
+        "job": 13,
+        "none": 47
+      },
+      "top1_rms": {
+        "home": 52,
+        "job": 34,
+        "none": 55
+      }
+    }
+  },
+  "part1_job_wordings": [
+    {
+      "failing": 13,
+      "failing_cos_job_higher": 13,
+      "failing_rms_job_higher": 13,
+      "rows": 20,
+      "wording": "How do I earn my wages?"
+    },
+    {
+      "failing": 20,
+      "failing_cos_job_higher": 20,
+      "failing_rms_job_higher": 20,
+      "rows": 20,
+      "wording": "Name my current job, please."
+    },
+    {
+      "failing": 20,
+      "failing_cos_job_higher": 4,
+      "failing_rms_job_higher": 4,
+      "rows": 20,
+      "wording": "Name my employment."
+    },
+    {
+      "failing": 20,
+      "failing_cos_job_higher": 10,
+      "failing_rms_job_higher": 10,
+      "rows": 20,
+      "wording": "Name my present occupation."
+    },
+    {
+      "failing": 20,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "Recall my line of work."
+    },
+    {
+      "failing": 20,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "Recall what I work as."
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "Remind me of my job now."
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 24,
+      "wording": "State my line of work."
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "Tell me my current trade."
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 24,
+      "wording": "Tell me my occupation."
+    },
+    {
+      "failing": 4,
+      "failing_cos_job_higher": 4,
+      "failing_rms_job_higher": 4,
+      "rows": 24,
+      "wording": "Tell me my present occupation."
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 24,
+      "wording": "What do I do for a living?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "What do I do for work lately?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 24,
+      "wording": "What do I do for work now?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "What is my occupation now?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "What is my trade?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "What job do I hold today?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "What line of work am I in?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 24,
+      "wording": "What work do I do now?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "What work do I do right now?"
+    },
+    {
+      "failing": 20,
+      "failing_cos_job_higher": 10,
+      "failing_rms_job_higher": 10,
+      "rows": 20,
+      "wording": "Where do I work nowadays?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 24,
+      "wording": "Which job do I have at the moment?"
+    },
+    {
+      "failing": 4,
+      "failing_cos_job_higher": 4,
+      "failing_rms_job_higher": 4,
+      "rows": 24,
+      "wording": "Which job do I hold currently?"
+    },
+    {
+      "failing": 0,
+      "failing_cos_job_higher": 0,
+      "failing_rms_job_higher": 0,
+      "rows": 20,
+      "wording": "Which trade am I in now?"
+    }
+  ],
+  "part1_rows_without_both_facts": 0,
+  "part2": {
+    "raw": {
+      "panels": {
+        "claude-469-sealed": {
+          "complete": 182,
+          "pairs": 68,
+          "role_swapped": 29
+        },
+        "claude-473-sealed": {
+          "complete": 197,
+          "pairs": 84,
+          "role_swapped": 27
+        },
+        "claude-476-sealed": {
+          "complete": 170,
+          "pairs": 42,
+          "role_swapped": 22
+        },
+        "claude-478-sealed": {
+          "complete": 169,
+          "pairs": 54,
+          "role_swapped": 47
+        }
+      },
+      "total": {
+        "complete": 718,
+        "pairs": 248,
+        "role_swapped": 125
+      }
+    },
+    "rms": {
+      "panels": {
+        "claude-469-sealed": {
+          "complete": 170,
+          "pairs": 62,
+          "role_swapped": 30
+        },
+        "claude-473-sealed": {
+          "complete": 180,
+          "pairs": 76,
+          "role_swapped": 38
+        },
+        "claude-476-sealed": {
+          "complete": 165,
+          "pairs": 38,
+          "role_swapped": 25
+        },
+        "claude-478-sealed": {
+          "complete": 183,
+          "pairs": 55,
+          "role_swapped": 33
+        }
+      },
+      "total": {
+        "complete": 698,
+        "pairs": 231,
+        "role_swapped": 126
+      }
+    },
+    "rms_scaled": {
+      "panels": {
+        "claude-469-sealed": {
+          "complete": 172,
+          "pairs": 64,
+          "role_swapped": 32
+        },
+        "claude-473-sealed": {
+          "complete": 181,
+          "pairs": 77,
+          "role_swapped": 41
+        },
+        "claude-476-sealed": {
+          "complete": 166,
+          "pairs": 39,
+          "role_swapped": 25
+        },
+        "claude-478-sealed": {
+          "complete": 183,
+          "pairs": 55,
+          "role_swapped": 33
+        }
+      },
+      "total": {
+        "complete": 702,
+        "pairs": 235,
+        "role_swapped": 131
+      }
+    }
+  },
+  "rows": 1024,
+  "rows_sha256": "d2b17db400357e891d7a56809fa32b486d574722440530f0a3dfe1cf2c30e472",
+  "scaled_gain_q12": 5340,
+  "unit": "claude-480"
+}

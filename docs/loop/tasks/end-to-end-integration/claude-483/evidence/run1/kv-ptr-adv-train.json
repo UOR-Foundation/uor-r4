@@ -1,0 +1,93 @@
+{
+  "arm": "kv-ptr-adv",
+  "artifact_bytes": 21808198,
+  "base_sha256": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+  "batch": 32,
+  "batch_order_sha256": "a0c0c1c3bb3a16dae192e7993b6335b690f92478d2bce4669d413d22c0c52db4",
+  "checkpoint_sha256": "6296913c2bddc68be6d696ed010fa76f2b25b3f5d8b7ddc8847bfb2baf552607",
+  "copy_pointer": {
+    "advance": true,
+    "b_q14": [
+      11816
+    ],
+    "dim": 1024,
+    "w_max_abs": 20117,
+    "w_nonzero": 1024
+  },
+  "curve": [
+    {
+      "loss_q15": 13727,
+      "lr_q8": 256,
+      "step": 1
+    },
+    {
+      "loss_q15": 5176,
+      "lr_q8": 256,
+      "step": 50
+    },
+    {
+      "loss_q15": 11316,
+      "lr_q8": 256,
+      "step": 100
+    },
+    {
+      "loss_q15": 8229,
+      "lr_q8": 256,
+      "step": 150
+    },
+    {
+      "loss_q15": 4611,
+      "lr_q8": 256,
+      "step": 200
+    }
+  ],
+  "data_sha256": "0a3fdf87c1e7af60a63f6bbcc09073727e40926945da8e0a31aa97459ebe65fe",
+  "documents": 7125,
+  "epochs_started": 1,
+  "eps": 16,
+  "kv_trunk_grad": true,
+  "lr_q8_init": 1024,
+  "o_gain": {
+    "max_abs_q12": 2920,
+    "mean_abs_q12": 1286,
+    "nonzero": 1024
+  },
+  "o_gain_init_q12": 0,
+  "params": 10899969,
+  "resume_kv": {
+    "adam_moments": "zero at step 1",
+    "base_sha256": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+    "gpu_parity_0_diff": true
+  },
+  "seconds": 304,
+  "seed": 20261130,
+  "sft_eos_shift": 2,
+  "snapshots": [
+    {
+      "checkpoint_sha256": "ed9db97cc2b62001578f27be9f93c9ed2c426992c1a613fe9f12d83b3a58555b",
+      "path": "kv-ptr-adv.uorbfy04.step-000025",
+      "step": 25
+    },
+    {
+      "checkpoint_sha256": "85b372f9c1a1e673c637bcb618294040eb1f27a0067b615fa5764104ebdcb52d",
+      "path": "kv-ptr-adv.uorbfy04.step-000050",
+      "step": 50
+    },
+    {
+      "checkpoint_sha256": "f2f33002d300b75b7216b9adb5634c05ff05f5e1d1b5a0875f144d827ec98811",
+      "path": "kv-ptr-adv.uorbfy04.step-000100",
+      "step": 100
+    },
+    {
+      "checkpoint_sha256": "f287717de58931d40ae152739e439842f4b17c971a706cf3299d9bcfe1867538",
+      "path": "kv-ptr-adv.uorbfy04.step-000150",
+      "step": 150
+    }
+  ],
+  "steps": 200,
+  "stride": 175,
+  "supervised_tokens": 113858,
+  "unit": "claude-483",
+  "wd_shift": 20,
+  "what": "gate0b-train"
+}

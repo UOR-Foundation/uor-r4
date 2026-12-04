@@ -1,0 +1,1388 @@
+[
+  {
+    "file": "claude-468-s5000",
+    "job_all": {
+      "rows": 512,
+      "raw": 432,
+      "rms": 436,
+      "cos": 436
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 405,
+      "rms": 385,
+      "cos": 385
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 138,
+      "rms": 136,
+      "cos": 136
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 44,
+      "rms": 44,
+      "cos": 44
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 15,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 7,
+        "rms": 7,
+        "cos": 7
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 14,
+        "rms": 12,
+        "cos": 12
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 10,
+        "rms": 11,
+        "cos": 11
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 18,
+        "rms": 18,
+        "cos": 18
+      }
+    ],
+    "rows_without_both_facts": 0
+  },
+  {
+    "file": "claude-477-s5000",
+    "job_all": {
+      "rows": 512,
+      "raw": 139,
+      "rms": 210,
+      "cos": 210
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 499,
+      "rms": 483,
+      "cos": 483
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 3,
+      "rms": 2,
+      "cos": 2
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 0,
+      "rms": 0,
+      "cos": 0
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 8,
+        "cos": 8
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 2,
+        "rms": 2,
+        "cos": 2
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 2,
+        "cos": 2
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 2,
+        "rms": 2,
+        "cos": 2
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 0,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 1,
+        "rms": 0,
+        "cos": 0
+      }
+    ],
+    "rows_without_both_facts": 0
+  },
+  {
+    "file": "claude-483-s25",
+    "job_all": {
+      "rows": 512,
+      "raw": 407,
+      "rms": 430,
+      "cos": 430
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 431,
+      "rms": 396,
+      "cos": 396
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 133,
+      "rms": 134,
+      "cos": 134
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 44,
+      "rms": 44,
+      "cos": 44
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 8,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 4,
+        "rms": 4,
+        "cos": 4
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 9,
+        "rms": 10,
+        "cos": 10
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 10,
+        "cos": 10
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 18,
+        "rms": 18,
+        "cos": 18
+      }
+    ],
+    "rows_without_both_facts": 0
+  },
+  {
+    "file": "claude-483-s50",
+    "job_all": {
+      "rows": 512,
+      "raw": 418,
+      "rms": 429,
+      "cos": 429
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 430,
+      "rms": 386,
+      "cos": 386
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 134,
+      "rms": 133,
+      "cos": 133
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 44,
+      "rms": 44,
+      "cos": 44
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 11,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 4,
+        "rms": 4,
+        "cos": 4
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 10,
+        "rms": 9,
+        "cos": 9
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 7,
+        "rms": 10,
+        "cos": 10
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 18,
+        "rms": 18,
+        "cos": 18
+      }
+    ],
+    "rows_without_both_facts": 0
+  },
+  {
+    "file": "claude-483-s100",
+    "job_all": {
+      "rows": 512,
+      "raw": 392,
+      "rms": 422,
+      "cos": 422
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 438,
+      "rms": 399,
+      "cos": 399
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 128,
+      "rms": 127,
+      "cos": 127
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 44,
+      "rms": 44,
+      "cos": 44
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 2,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 16,
+        "rms": 19,
+        "cos": 19
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 4,
+        "rms": 4,
+        "cos": 4
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 4,
+        "rms": 3,
+        "cos": 3
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 10,
+        "cos": 10
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 18,
+        "rms": 18,
+        "cos": 18
+      }
+    ],
+    "rows_without_both_facts": 0
+  },
+  {
+    "file": "claude-483-s150",
+    "job_all": {
+      "rows": 512,
+      "raw": 427,
+      "rms": 437,
+      "cos": 437
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 393,
+      "rms": 351,
+      "cos": 351
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 136,
+      "rms": 135,
+      "cos": 135
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 44,
+      "rms": 44,
+      "cos": 44
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 19,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 4,
+        "rms": 4,
+        "cos": 4
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 12,
+        "rms": 11,
+        "cos": 11
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 5,
+        "cos": 5
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 6,
+        "rms": 11,
+        "cos": 11
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 18,
+        "rms": 18,
+        "cos": 18
+      }
+    ],
+    "rows_without_both_facts": 0
+  },
+  {
+    "file": "claude-483-s200",
+    "job_all": {
+      "rows": 512,
+      "raw": 399,
+      "rms": 424,
+      "cos": 424
+    },
+    "home_all": {
+      "rows": 512,
+      "raw": 423,
+      "rms": 388,
+      "cos": 388
+    },
+    "synonym_headline": {
+      "rows": 148,
+      "raw": 129,
+      "rms": 128,
+      "cos": 128
+    },
+    "synonym_lineofwork": {
+      "rows": 64,
+      "raw": 44,
+      "rms": 44,
+      "cos": 44
+    },
+    "job_wordings": [
+      {
+        "wording": "How do I earn my wages?",
+        "rows": 20,
+        "raw": 5,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my current job, please.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Name my employment.",
+        "rows": 20,
+        "raw": 3,
+        "rms": 4,
+        "cos": 4
+      },
+      {
+        "wording": "Name my present occupation.",
+        "rows": 20,
+        "raw": 5,
+        "rms": 4,
+        "cos": 4
+      },
+      {
+        "wording": "Recall my line of work.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 0,
+        "cos": 0
+      },
+      {
+        "wording": "Recall what I work as.",
+        "rows": 20,
+        "raw": 0,
+        "rms": 1,
+        "cos": 1
+      },
+      {
+        "wording": "Remind me of my job now.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "State my line of work.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Tell me my current trade.",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Tell me my occupation.",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "Tell me my present occupation.",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What do I do for a living?",
+        "rows": 24,
+        "raw": 22,
+        "rms": 22,
+        "cos": 22
+      },
+      {
+        "wording": "What do I do for work lately?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What do I do for work now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What is my occupation now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What is my trade?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What job do I hold today?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What line of work am I in?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "What work do I do now?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "What work do I do right now?",
+        "rows": 20,
+        "raw": 20,
+        "rms": 20,
+        "cos": 20
+      },
+      {
+        "wording": "Where do I work nowadays?",
+        "rows": 20,
+        "raw": 0,
+        "rms": 9,
+        "cos": 9
+      },
+      {
+        "wording": "Which job do I have at the moment?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which job do I hold currently?",
+        "rows": 24,
+        "raw": 24,
+        "rms": 24,
+        "cos": 24
+      },
+      {
+        "wording": "Which trade am I in now?",
+        "rows": 20,
+        "raw": 18,
+        "rms": 18,
+        "cos": 18
+      }
+    ],
+    "rows_without_both_facts": 0
+  }
+]
