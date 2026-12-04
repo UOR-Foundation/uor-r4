@@ -2032,6 +2032,8 @@ impl ButterflyV4Model {
             token, session,
             #[cfg(feature = "butterfly-research")]
             None,
+            #[cfg(feature = "butterfly-research")]
+            None,
         )
     }
 
@@ -2040,6 +2042,7 @@ impl ButterflyV4Model {
         token: u16,
         session: &mut ButterflyV4Session,
         #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
+        #[cfg(feature = "butterfly-research")] frame_cut: Option<[i32;4]>,
     ) -> Result<ButterflyV4StepOutput> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
@@ -2054,7 +2057,7 @@ impl ButterflyV4Model {
             #[cfg(feature = "butterfly-research")]
             gate_cut,
             #[cfg(feature = "butterfly-research")]
-            None,
+            frame_cut,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -2113,6 +2116,20 @@ impl ButterflyV4Model {
         })
     }
 
+    /// AR-012 exact next-BPE greedy under a causal Q8 reader-frame choice.
+    /// Never accepts a target or gold source address. Research-only copied
+    /// original native state, using the same ordinary original token decoder.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_frame_greedy(
+        &self,
+        token: u16,
+        session: &ButterflyV4Session,
+        frame: [i32;4],
+    ) -> Result<ButterflyV4StepOutput> {
+        let mut scratch=session.clone();
+        self.step_internal(token,&mut scratch,None,Some(frame))
+    }
+
     /// AR-004 copied-session single-token gate cut; no caller, checkpoint or
     /// production-serving state is mutated. Mode 0=sham, 1=zero, 2=half.
     #[cfg(feature = "butterfly-research")]
@@ -2127,7 +2144,7 @@ impl ButterflyV4Model {
             return Err(invalid("AR-004 layer/mode outside registered range"));
         }
         let mut serving_session = session.clone();
-        let output = self.step_internal(token, &mut serving_session, Some((layer, mode)))?;
+        let output = self.step_internal(token, &mut serving_session, Some((layer, mode)), None)?;
         let mut trace_session = session.clone();
         let lb_row = self.observe_lookback_row(token, &mut trace_session.lookback);
         let cache = self.forward_token_internal_impl(
