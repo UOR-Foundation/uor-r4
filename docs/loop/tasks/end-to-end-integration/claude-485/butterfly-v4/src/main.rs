@@ -20,6 +20,7 @@ mod gate0d_data;
 mod gate0d_train;
 mod gate0f_data;
 mod fresh256;
+mod ptx_scan;
 #[cfg(feature = "cuda")]
 mod gate0c;
 
@@ -3018,6 +3019,7 @@ fn main() -> Res<()> {
         "gate0c-plant" => gate0c::cmd_gate0c_plant(&args[2..]),
         #[cfg(feature = "cuda")]
         "gate0-train" => gate0::cmd_gate0_train(&args[2..]),
+        "ptx-scan" => ptx_scan::cmd_ptx_scan(&args[2..]),
         #[cfg(feature = "cuda")]
         "finite" => cmd_finite(&args[2..]),
         #[cfg(feature = "cuda")]
