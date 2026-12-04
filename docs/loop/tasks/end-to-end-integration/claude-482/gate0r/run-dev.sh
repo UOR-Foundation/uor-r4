@@ -35,7 +35,7 @@ FRESH="$E/claude-466/gate0f/fresh-client.sh"
 WORDING="$E/claude-468/gate0h/wording.jq"
 declare -A DATA=([P]="$E/claude-461/gate0d/data.json" [Q]="$E/claude-462/gate0e/data.json")
 SETS="P Q"
-BIN_SHA=2e4afd30a79e9404265367723f4c1c749e81c02182e8d081662f80a226f226c7
+BIN_SHA=56575a693067fc5db291612cb27f7de0563ebb7bffad368e6ce51dae26804a96
 BASE_SHA=2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d
 # claude-468's own replay digests of its s5000 (claude-468/evidence/run1/summary.json).
 declare -A D468=([P]=5d889eb949e62001598d3f0c4e8290d5f1a1a23677992b82e30110308b712772

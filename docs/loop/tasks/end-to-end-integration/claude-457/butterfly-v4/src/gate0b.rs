@@ -857,7 +857,7 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "[gate0b-train] arm={arm} base={base_pin} params={} docs={} batch={batch} stride={stride} supervised={supervised} steps={steps} lr_q8={lr_q8} o_gain_init={}",
         model.param_count(),
         docs.len(),
-        if has_read { i32::from(o_gain_init) } else { 0 }
+        if has_read && !resume_kv { i32::from(o_gain_init) } else { 0 }
     );
     let mut gpu = crate::cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch, stride - 1)?;
     // claude-482: before step 1 the GPU's copy of a resumed base, read back as a snapshot is, must

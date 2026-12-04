@@ -25,14 +25,14 @@ An `m2-fresh256` row, in shape (not a panel literal):
 
 - **Base:** claude-468 `s5000`, `2770e0d0…b4b66d`, loaded with `--resume-kv`.
   - Nothing in the read is reset.
-  - Before step 1, the GPU's copy is read back and must equal the base file byte for byte, or the run stops.
+  - Before step 1, the GPU's copy is read back and must equal the base file byte for byte, or the run stops. The readback is the one a snapshot uses, so it covers exactly what the engine holds and trains; a field the engine never holds is carried from the host copy, as it is in every snapshot.
   - Adam's moments start at zero; a checkpoint does not store them.
 - **Data:** claude-481's v4 file, `0be42882…ba72`, unchanged, checked by claude-481's jq gate.
 - **Recipe:** claude-468's, except for the rate and the length.
   - Rate: `--lr-q8 2048`. In SFT mode that is a peak of 512, a quarter of claude-468's 2,048, decaying linearly to the floor 256 at step 1,000.
   - Unchanged: batch 32, eos shift 2, wd shift 20, eps 16, seed 20261130, 1-head `kv-ptr-adv`, unfrozen, `--kv-trunk-grad`.
   - Steps: 1,000, with snapshots at 200 and 500.
-- **Binary:** claude-468's source tree `8ec7cf27…` plus [`../build/resume-kv-on-8ec7cf27.patch`](../build/resume-kv-on-8ec7cf27.patch), built on Wick: `2e4afd30…26c7`. The patch touches only `gate0b-train`'s setup and report. The unpatched rebuild is `96e16199…`, not `ed3c5144` (the build path is in the binary). So before training, the new binary must replay claude-468 `s5000` on P, Q and `m2-fresh256` to claude-468's recorded digests (`5d889eb9…`, `223ef89d…`, `82387a4c…`).
+- **Binary:** claude-468's source tree `8ec7cf27…` plus [`../build/resume-kv-on-8ec7cf27.patch`](../build/resume-kv-on-8ec7cf27.patch), built on Wick: `56575a69…4a96`. The patch touches only `gate0b-train`'s setup and report. The unpatched rebuild is `96e16199…`, not `ed3c5144` (the build path is in the binary). So before training, the new binary must replay claude-468 `s5000` on P, Q and `m2-fresh256` to claude-468's recorded digests (`5d889eb9…`, `223ef89d…`, `82387a4c…`).
 - **Arms scored:**
   - `s200`, `s500` and `s1000`;
   - each of those with its copy gate ablated;
