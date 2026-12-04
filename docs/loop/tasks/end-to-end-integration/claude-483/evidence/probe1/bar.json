@@ -1,0 +1,143 @@
+{
+  "owner_bar": "2026-12-04T04:28:56Z",
+  "snapshots": [
+    {
+      "snapshot": "s25",
+      "job": 407,
+      "home": 431,
+      "synonyms": 133,
+      "spent_pairs": 248,
+      "spent_complete": 718,
+      "spent_role_swapped": 125,
+      "P": 9,
+      "Q": 8,
+      "dev_pairs": 106,
+      "ablated_imperative_acks": 45,
+      "parts": {
+        "job_ge_384": true,
+        "home_ge_384": true,
+        "synonyms_ge_120": true,
+        "spent_role_swapped_le_quarter": true,
+        "shortcut_gone_controls_zero": false,
+        "p_and_q_gt_0": true,
+        "spent_pairs_gt_250": false
+      },
+      "clears_bar": false,
+      "failing": [
+        "shortcut_gone_controls_zero",
+        "spent_pairs_gt_250"
+      ]
+    },
+    {
+      "snapshot": "s50",
+      "job": 418,
+      "home": 430,
+      "synonyms": 134,
+      "spent_pairs": 249,
+      "spent_complete": 720,
+      "spent_role_swapped": 119,
+      "P": 9,
+      "Q": 9,
+      "dev_pairs": 103,
+      "ablated_imperative_acks": 63,
+      "parts": {
+        "job_ge_384": true,
+        "home_ge_384": true,
+        "synonyms_ge_120": true,
+        "spent_role_swapped_le_quarter": true,
+        "shortcut_gone_controls_zero": false,
+        "p_and_q_gt_0": true,
+        "spent_pairs_gt_250": false
+      },
+      "clears_bar": false,
+      "failing": [
+        "shortcut_gone_controls_zero",
+        "spent_pairs_gt_250"
+      ]
+    },
+    {
+      "snapshot": "s100",
+      "job": 392,
+      "home": 438,
+      "synonyms": 128,
+      "spent_pairs": 255,
+      "spent_complete": 722,
+      "spent_role_swapped": 130,
+      "P": 7,
+      "Q": 9,
+      "dev_pairs": 106,
+      "ablated_imperative_acks": 20,
+      "parts": {
+        "job_ge_384": true,
+        "home_ge_384": true,
+        "synonyms_ge_120": true,
+        "spent_role_swapped_le_quarter": true,
+        "shortcut_gone_controls_zero": false,
+        "p_and_q_gt_0": true,
+        "spent_pairs_gt_250": true
+      },
+      "clears_bar": false,
+      "failing": [
+        "shortcut_gone_controls_zero"
+      ]
+    },
+    {
+      "snapshot": "s150",
+      "job": 427,
+      "home": 393,
+      "synonyms": 136,
+      "spent_pairs": 239,
+      "spent_complete": 709,
+      "spent_role_swapped": 132,
+      "P": 10,
+      "Q": 9,
+      "dev_pairs": 105,
+      "ablated_imperative_acks": 34,
+      "parts": {
+        "job_ge_384": true,
+        "home_ge_384": true,
+        "synonyms_ge_120": true,
+        "spent_role_swapped_le_quarter": true,
+        "shortcut_gone_controls_zero": false,
+        "p_and_q_gt_0": true,
+        "spent_pairs_gt_250": false
+      },
+      "clears_bar": false,
+      "failing": [
+        "shortcut_gone_controls_zero",
+        "spent_pairs_gt_250"
+      ]
+    },
+    {
+      "snapshot": "s200",
+      "job": 399,
+      "home": 423,
+      "synonyms": 129,
+      "spent_pairs": 245,
+      "spent_complete": 705,
+      "spent_role_swapped": 121,
+      "P": 10,
+      "Q": 9,
+      "dev_pairs": 105,
+      "ablated_imperative_acks": 63,
+      "parts": {
+        "job_ge_384": true,
+        "home_ge_384": true,
+        "synonyms_ge_120": true,
+        "spent_role_swapped_le_quarter": true,
+        "shortcut_gone_controls_zero": false,
+        "p_and_q_gt_0": true,
+        "spent_pairs_gt_250": false
+      },
+      "clears_bar": false,
+      "failing": [
+        "shortcut_gone_controls_zero",
+        "spent_pairs_gt_250"
+      ]
+    }
+  ],
+  "cleared": [],
+  "best_snapshot": "s100",
+  "best_rule": "SHEET rule 4: among cleared, most spent pairs, then dev pairs, then later; else most dev pairs, then later",
+  "note": "spent-panel counts are development counts on spent panels, not a blind read; no panel is drawn here"
+}

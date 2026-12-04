@@ -1,0 +1,11 @@
+7b6f15f919097e44451270600118024062ab4ac5348220aa03d9741915930ddc  /home/callard/work/claude/c480/target/release/butterfly-v4
+3bc686c8562b778531f929f7d7563b2c99d2cd88db2cba9989464229acee2125  /home/callard/work/claude/c483/run.sh
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /home/callard/work/claude/c453/chat/tokenizer.json
+ef63baca40419e30d80838428429cea6349db51f2b1e15146559845df6c0a076  /home/callard/work/claude/c477/run1/kv-ptr-adv.uorbfy04
+85a190f5bb623b1e76e529d10ce737783c1c90979ecc6e9cebe8c451ea4db2ea  /home/callard/work/claude/c479/run1/f0-vectors.json
+ed9db97cc2b62001578f27be9f93c9ed2c426992c1a613fe9f12d83b3a58555b  /home/callard/work/claude/c483/run1/kv-ptr-adv-s25.uorbfy04
+85b372f9c1a1e673c637bcb618294040eb1f27a0067b615fa5764104ebdcb52d  /home/callard/work/claude/c483/run1/kv-ptr-adv-s50.uorbfy04
+f2f33002d300b75b7216b9adb5634c05ff05f5e1d1b5a0875f144d827ec98811  /home/callard/work/claude/c483/run1/kv-ptr-adv-s100.uorbfy04
+f287717de58931d40ae152739e439842f4b17c971a706cf3299d9bcfe1867538  /home/callard/work/claude/c483/run1/kv-ptr-adv-s150.uorbfy04
+6296913c2bddc68be6d696ed010fa76f2b25b3f5d8b7ddc8847bfb2baf552607  /home/callard/work/claude/c483/run1/kv-ptr-adv-s200.uorbfy04
+0cd7ba72f8836d895b6ba669aed97837395da9201af2731d13e5571253ee9e66  panels.json

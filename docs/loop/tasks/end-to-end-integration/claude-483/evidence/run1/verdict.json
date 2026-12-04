@@ -1,0 +1,117 @@
+{
+  "P_exact": {
+    "s25": 9,
+    "s50": 9,
+    "s100": 7,
+    "s150": 10,
+    "s200": 10
+  },
+  "Q_exact": {
+    "s25": 8,
+    "s50": 9,
+    "s100": 9,
+    "s150": 9,
+    "s200": 9
+  },
+  "m2_complete": {
+    "s25": 234,
+    "s50": 231,
+    "s100": 234,
+    "s150": 233,
+    "s200": 233
+  },
+  "m2_pairs": {
+    "s25": 106,
+    "s50": 103,
+    "s100": 106,
+    "s150": 105,
+    "s200": 105
+  },
+  "m2_no_memory_complete": {
+    "s25": 0,
+    "s50": 0,
+    "s100": 0,
+    "s150": 0,
+    "s200": 0
+  },
+  "m2_role_swapped_complete": {
+    "s25": 22,
+    "s50": 23,
+    "s100": 22,
+    "s150": 23,
+    "s200": 23
+  },
+  "ablated_and_nokv": {
+    "P": {
+      "s25": 0,
+      "s50": 0,
+      "s100": 0,
+      "s150": 0,
+      "s200": 0,
+      "nokv": 0
+    },
+    "Q": {
+      "s25": 0,
+      "s50": 0,
+      "s100": 0,
+      "s150": 0,
+      "s200": 0,
+      "nokv": 0
+    },
+    "m2_complete": {
+      "s25": 0,
+      "s50": 0,
+      "s100": 0,
+      "s150": 0,
+      "s200": 0,
+      "nokv": 0
+    }
+  },
+  "m2_acknowledgements": {
+    "s25": 0,
+    "s50": 0,
+    "s100": 0,
+    "s150": 0,
+    "s200": 0
+  },
+  "m2_imperative_acks_ablated": {
+    "s25": 45,
+    "s50": 63,
+    "s100": 20,
+    "s150": 34,
+    "s200": 63
+  },
+  "claude_468_s5000": {
+    "P": 6,
+    "Q": 5,
+    "pairs": 105,
+    "complete": 233,
+    "role_swapped": 22,
+    "no_memory": 0,
+    "acknowledgements": 0,
+    "imperative_acks_ablated": 64
+  },
+  "TRUNK_ACK_SHORTCUT_GONE": {
+    "s25": false,
+    "s50": false,
+    "s100": false,
+    "s150": false,
+    "s200": false
+  },
+  "CONTROLS_ZERO": true,
+  "P_AND_Q_KEPT": {
+    "s25": true,
+    "s50": true,
+    "s100": true,
+    "s150": true,
+    "s200": true
+  },
+  "best_snapshot": {
+    "s": "s100",
+    "p": 106
+  },
+  "instrument": "the binary replays claude-468 s5000 to claude-468 digests on P, Q and m2-fresh256",
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending (laptop)"
+}
