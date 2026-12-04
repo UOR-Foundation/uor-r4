@@ -199,6 +199,85 @@ pub fn cmd_replay_digest(args: &[String]) -> Res<()> {
     Ok(())
 }
 
+/// `attn-stats --ckpt C --prompts P --out O`: teacher-forces the O4 prompts on the CPU reference
+/// path (session reset at every mid-prompt BOS) and reports, per attention layer, the mean
+/// sparsemax support size per head-step and the share of picks at distance ≥ 8 from the current
+/// attention step (outside the last 8 positions), over all top-8 picks and over the support only.
+pub fn cmd_attn_stats(args: &[String]) -> Res<()> {
+    let ckpt = PathBuf::from(flag_val(args, "--ckpt")?);
+    let prompts_path = PathBuf::from(flag_val(args, "--prompts")?);
+    let out = PathBuf::from(flag_val(args, "--out")?);
+    let raw = fs::read(&ckpt).map_err(|e| e.to_string())?;
+    let model = ButterflyV4Model::from_bytes(&raw).map_err(|e| e.to_string())?;
+    let (prompts_sha, prompts) = load_prompts(&prompts_path)?;
+    let layers = model
+        .attn
+        .as_ref()
+        .map(|a| a.layers.clone())
+        .unwrap_or_default();
+    if layers.is_empty() {
+        return Err("checkpoint has no trunk attention".to_owned());
+    }
+    // Per layer: head-steps, support sum, picks, far picks, supported picks, far supported picks.
+    let mut acc = vec![[0u64; 6]; layers.len()];
+    for p in &prompts {
+        let mut sess = model.new_session();
+        for (i, &tok) in p.iter().enumerate() {
+            if i > 0 && tok == 0 {
+                sess.reset();
+            }
+            let rows = model
+                .step_attn_picks(tok, &mut sess)
+                .map_err(|e| e.to_string())?;
+            for (li, (_, step, heads)) in rows.iter().enumerate() {
+                let a = &mut acc[li];
+                for (support, picks) in heads {
+                    a[0] += 1;
+                    a[1] += *support as u64;
+                    for &(s, w) in picks {
+                        let far = step.saturating_sub(s) >= 8;
+                        a[2] += 1;
+                        a[3] += u64::from(far);
+                        if w > 0 {
+                            a[4] += 1;
+                            a[5] += u64::from(far);
+                        }
+                    }
+                }
+            }
+        }
+    }
+    // Integer per-mille shares and milli-units (no floating point in the report).
+    let milli = |n: u64, d: u64| if d == 0 { 0 } else { n * 1000 / d };
+    let per: Vec<Value> = layers
+        .iter()
+        .zip(&acc)
+        .map(|(l, a)| {
+            json!({
+                "layer": l,
+                "head_steps": a[0],
+                "mean_support_milli": milli(a[1], a[0]),
+                "picks": a[2],
+                "far_permille_all_picks": milli(a[3], a[2]),
+                "supported_picks": a[4],
+                "far_permille_supported": milli(a[5], a[4]),
+            })
+        })
+        .collect();
+    let v = json!({
+        "schema": "uor-r4.claude-485-attn-stats/1",
+        "artifact_sha256": sha256_hex(&raw),
+        "prompts_sha256": prompts_sha,
+        "prompts": prompts.len(),
+        "far_rule": "attention step minus picked step >= 8",
+        "layers": per,
+    });
+    let text = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())? + "\n";
+    fs::write(&out, &text).map_err(|e| e.to_string())?;
+    println!("{text}");
+    Ok(())
+}
+
 /// `replay-live-ckpt --out C`: the Stage-1 shape (D = 512, 10 layers, ReGLU ×4, PKM 8 × 32,
 /// kv-ptr-adv exit head with output gain 256, attention at 2/4/6/8) from seed 20261128, with
 /// live attention gains drawn from the SHEET's oracle ranges: g from [−2048, −64] ∪ [64, 2048],

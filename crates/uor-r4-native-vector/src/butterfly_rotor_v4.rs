@@ -1854,6 +1854,48 @@ impl ButterflyV4Model {
         })
     }
 
+    /// Advances the session by one token exactly as [`Self::step`] does and returns, for each
+    /// trunk attention layer, `(layer, attention step, per head (support, (picked step, sparsemax weight) per pick))`
+    /// (claude-485 pick statistics; the readout is not computed).
+    #[allow(clippy::type_complexity)]
+    pub fn step_attn_picks(
+        &self,
+        token: u16,
+        session: &mut ButterflyV4Session,
+    ) -> Result<Vec<(usize, usize, Vec<(usize, Vec<(usize, i32)>)>)>> {
+        if usize::from(token) >= self.cfg.vocab {
+            return Err(invalid("token id out of vocab"));
+        }
+        let lb_row = self.observe_lookback_row(token, &mut session.lookback);
+        let cache = self.forward_token_internal(
+            token,
+            lb_row,
+            &mut session.carry,
+            &mut session.shift_hist,
+            &mut session.kv_mem,
+            &mut session.attn_mem,
+        )?;
+        session.tokens_seen += 1;
+        Ok(cache
+            .layer_caches
+            .iter()
+            .enumerate()
+            .filter_map(|(l, lc)| {
+                lc.attn.as_ref().map(|a| {
+                    let heads =
+                        a.heads
+                        .iter()
+                        .map(|h| {
+                            let picks = h.picked_step.iter().copied().zip(h.p.iter().copied());
+                            (h.support, picks.collect())
+                        })
+                        .collect();
+                    (l, a.step, heads)
+                })
+            })
+            .collect())
+    }
+
     pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
