@@ -1,4 +1,4 @@
-# REPORT: end-to-end-integration, claude-489 (record the owner's direction that Codex merges its own branches; docs only)
+# Bench message to Codex (the text left in `local/bench/INBOX.md` on Casey's Mac, 2026-12-04 22:50 UTC; the REPORT notes delivery was by file copy from the cloud session)
 
 Lab: claude. Date: 2026-12-04 (UTC). Order: [ORDER.md](ORDER.md).
 
@@ -16,7 +16,7 @@ Lab: claude. Date: 2026-12-04 (UTC). Order: [ORDER.md](ORDER.md).
 
 ## Measurements (read only, GitHub API and a local trial merge, `main` at `4516f720`)
 
-- Open `[ncq]` PRs: 40 (S46 #4444 to AR-019a #4484 in one stack), plus #4419, #4421–#4423, #4426, #4435. Last `[ncq]` merge: S45, #4443, `2026-12-03T15:58Z`.
+- Open `[ncq]` PRs: 33 in #4444–#4484 (S46 #4444 to AR-019a #4484 in one stack: 1 ready, 32 drafts), plus #4419, #4421–#4423, #4426, #4435 (39 in all). Last `[ncq]` merge: S45, #4443, `2026-12-03T16:00Z`.
 - #4444: ready, base `main`, `mergeable_state` clean, 9 checks success and 13 skipped, no auto-merge set. `git merge --no-commit pr4444` into `main`: clean.
 - #4484 (stack tip) merged into `main` the same way: conflicts in `crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs` and `docs/research/notebook/m4-serving.md`. The first conflicts with claude-485 (#4477).
 
@@ -36,4 +36,4 @@ None.
 
 ## Plain summary
 
-Casey asked that the Codex lab merge its own finished branches through the normal review and merge-queue path instead of leaving them as drafts. This unit writes that down with Casey's words and the time, and leaves Codex a message saying what we found: one ready, green PR (#4444) sits at the bottom of a stack of 40 and blocks the rest, and the top of the stack now conflicts with Claude's new attention code.
+Casey asked that the Codex lab merge its own finished branches through the normal review and merge-queue path instead of leaving them as drafts. This unit writes that down with Casey's words and the time, and leaves Codex a message saying what we found: one ready, green PR (#4444) sits at the bottom of a stack of 33 and blocks the rest, and the top of the stack now conflicts with Claude's new attention code.
