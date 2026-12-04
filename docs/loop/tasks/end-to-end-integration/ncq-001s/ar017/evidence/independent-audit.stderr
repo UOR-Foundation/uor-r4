@@ -1,0 +1,17 @@
+warning: variable `source_original_positive` is assigned to, but never used
+   --> src/bin/audit.rs:196:9
+    |
+196 |     let mut source_original_positive = 0usize;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_source_original_positive` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `source_original_positive` is never read
+   --> src/bin/audit.rs:340:9
+    |
+340 |         source_original_positive += usize::from(excluded[correct_slot_source]);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default

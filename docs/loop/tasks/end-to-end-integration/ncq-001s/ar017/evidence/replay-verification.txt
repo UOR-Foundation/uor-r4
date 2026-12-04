@@ -1,0 +1,9 @@
+AR-017 original Mac native evidence SHA256:
+750cb28485fdd49e9b28683d21de0bc5d652d5f5cd56b96f9a016b2a1d32d609
+Independent saved-only Rust audit SHA256:
+6ce59ded7371a7c2d79f851e73f3ce64718c3361cf76846854e5a93bb02b0282
+Original preregistered TRAIN article0 swap0 reverse0 actor0 seal and one-row replay byte-identical SHA256:
+25e4a7eb14809c164dd5cd9e9f0725b69d839a207809529902caa9688bd26228
+Original and independent audit replay byte-identical.
+First complete 66-row initial source readout vs enhanced 66-row run: every field in initial output preserved exactly; 178 additional loss-kind and future-target-free greedy evidence fields added. No original source or loss receipt changed.
+Original UORBFY04 and tokenizer SHA seals validated before Mac run; originals on Wick, no checkpoint written. Sealed S21 TEST not accessed.
