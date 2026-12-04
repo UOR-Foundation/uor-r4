@@ -1,0 +1,16 @@
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /home/callard/work/claude/c453/chat/tokenizer.json
+0a3fdf87c1e7af60a63f6bbcc09073727e40926945da8e0a31aa97459ebe65fe  /home/callard/work/claude/c477/data/dialogs-v2-noack.json
+d438b71c3e64c62cb5bbf563601d256539096e0c50bef40288f72ba17243d9fd  /home/callard/work/claude/c468/dialogs-v2.json
+0be42882ffd93a45f5d85cc05bf8aeac9584ea166958a6ee5e708c063751ba72  /home/callard/work/claude/c481/data/dialogs-v4.json
+8314f26b49478aebc575923748f2f6f83fe01fd61589e97f4fbcfaceeeb8cb30  /home/callard/work/claude/c484/draw/sealed/inputs.json
+57d9d5311b47fe25a6cf829ac0819e5e6658a3f14cb43174338330cb2c951345  /home/callard/work/claude/c484/draw/sealed/labels.json
+8d008c560b5d9012e19d5db93f14979b6027e713b94dbbd9f3725a04abf7d9f9  /home/callard/work/claude/c484/src/docs/loop/tasks/end-to-end-integration/claude-484/gate0t/run-blind.sh
+b5c90e2c957c57e688fddd0f9c3ef9aae0de8b244d7924f664aaf150147961e4  /home/callard/work/claude/c484/src/docs/loop/tasks/end-to-end-integration/claude-484/gate0t/../../claude-468/gate0h/wording.jq
+4545159df79cb1a7b73f3f45285b4dd763a381246f11d4746384d47914b0388a  /home/callard/work/claude/c484/src/docs/loop/tasks/end-to-end-integration/claude-484/gate0t/../../claude-466/gate0f/fresh-client.sh
+3b9f59a33fd39c4cb10040b0c84ad4e0777af9385be3663f53147c29ed03ba2b  /home/callard/work/claude/c469/target-cuda/release/butterfly-v4
+213238951bd5bb5618c59254e4c1ca91f0c35d00a330cde5d3b64c59b99d30c5  /home/callard/work/claude/c477/bin/uor-chat
+f2f33002d300b75b7216b9adb5634c05ff05f5e1d1b5a0875f144d827ec98811  /home/callard/work/claude/c483/run1/kv-ptr-adv-s100.uorbfy04
+f74192ed0d1ab742e0b29704ec50412d6c7957be482de6f940ef682bdafda5b5  /home/callard/work/claude/c483/run1/kv-ptr-adv-s100-ablated.uorbfy04
+1ed60d174542fe50b254e1940982e31ac0c3703e4edfe855c332ebab7e47e1c0  /home/callard/work/claude/c483/run1/nokv.uorbfy04
+1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a  /home/callard/work/claude/c461/panel/inputs.json
+3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be  /home/callard/work/claude/c461/panel/labels.json
