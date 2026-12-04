@@ -1,0 +1,103 @@
+{
+  "P_exact": {
+    "s200": 0,
+    "s500": 2,
+    "s1000": 7
+  },
+  "Q_exact": {
+    "s200": 0,
+    "s500": 0,
+    "s1000": 4
+  },
+  "m2_complete": {
+    "s200": 233,
+    "s500": 225,
+    "s1000": 228
+  },
+  "m2_pairs": {
+    "s200": 105,
+    "s500": 97,
+    "s1000": 100
+  },
+  "m2_no_memory_complete": {
+    "s200": 0,
+    "s500": 0,
+    "s1000": 0
+  },
+  "m2_role_swapped_complete": {
+    "s200": 23,
+    "s500": 31,
+    "s1000": 28
+  },
+  "ablated_and_nokv": {
+    "P": {
+      "s200": 0,
+      "s500": 0,
+      "s1000": 0,
+      "nokv": 0
+    },
+    "Q": {
+      "s200": 0,
+      "s500": 0,
+      "s1000": 0,
+      "nokv": 0
+    },
+    "m2_complete": {
+      "s200": 0,
+      "s500": 0,
+      "s1000": 0,
+      "nokv": 0
+    }
+  },
+  "m2_acknowledgements": {
+    "s200": 0,
+    "s500": 0,
+    "s1000": 0
+  },
+  "m2_imperative_acks_ablated": {
+    "s200": 0,
+    "s500": 0,
+    "s1000": 0
+  },
+  "claude_468_s5000": {
+    "P": 6,
+    "Q": 5,
+    "pairs": 105,
+    "complete": 233,
+    "role_swapped": 22,
+    "no_memory": 0,
+    "acknowledgements": 0,
+    "imperative_acks_ablated": 64
+  },
+  "TRUNK_ACK_SHORTCUT_GONE": {
+    "s200": true,
+    "s500": true,
+    "s1000": true
+  },
+  "CONTROLS_ZERO": true,
+  "KEEPS_468": {
+    "s200": true,
+    "s500": true,
+    "s1000": true
+  },
+  "P_Q_KEPT": {
+    "P": {
+      "s200": false,
+      "s500": true,
+      "s1000": true
+    },
+    "Q": {
+      "s200": false,
+      "s500": false,
+      "s1000": true
+    }
+  },
+  "best_snapshot": {
+    "s": "s200",
+    "p": 105
+  },
+  "instrument": "the new binary replays claude-468 s5000 to claude-468 digests on P, Q and m2-fresh256",
+  "client_equals_replay": "all scored rows",
+  "replay_diffs_wick": 0,
+  "m1_digest": "pending (laptop)"
+}
