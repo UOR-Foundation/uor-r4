@@ -19,7 +19,8 @@ jq -n --slurpfile v "$RUN1/verdict.json" --slurpfile a "$PROBE/alignment.json" \
   def sp(s): ($p2[0] | map(select(.s == s))[0].t);
   [$N[] as $s | al($s) as $al | sp($s) as $t |
     if ([$al.job_all.raw, $al.home_all.raw, $al.synonym_headline.raw, $al.synonym_headline.rows, $t.pairs, $t.complete,
-         $t.role_swapped, $v.P_exact[$s], $v.Q_exact[$s]] | all(type == "number")) and $al.synonym_headline.rows == 148
+         $t.role_swapped, $v.P_exact[$s], $v.Q_exact[$s], $v.m2_pairs[$s]] | all(type == "number")) and $al.synonym_headline.rows == 148
+       and ([$v.TRUNK_ACK_SHORTCUT_GONE[$s], $v.CONTROLS_ZERO] | all(type == "boolean"))
     then . else error("a bar input for \($s) is missing") end |
     {snapshot: $s,
      job: $al.job_all.raw, home: $al.home_all.raw, synonyms: $al.synonym_headline.raw,
