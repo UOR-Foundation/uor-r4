@@ -102,7 +102,7 @@ Replies on the four spent panels: pairs / complete / `role_swapped`. These are *
   - Every input was on its pin (`inputs.sha256`), and the data passed the v4 jq gate. Wick's generator source equals this branch's `gate0f_data.rs` (sha `3c5fd63c…`).
   - The train report has the route, the copy pointer, 5,000 steps and both snapshots, and each snapshot is the file it names.
   - 0 GPU token, read and gate diffs; the client equals the replay on every scored row; the ablated gate is 0.
-  - **M1:** the laptop's non-CUDA replay digest of `s3500` (`cf5f8360…`) equals Wick's GPU digest, with the same 157 and 51. The laptop's `uor-chat` (rebuilt from `6f670c82`) gives replies equal to Wick's client byte for byte on all 256 (sha `8945917e…`).
+  - **M1:** the laptop's non-CUDA replay digest of `s3500` (`cf5f8360…`) equals Wick's GPU digest, with the same 157 and 51. The laptop's `uor-chat` (rebuilt from `6f670c82`) gives replies equal to Wick's client byte for byte on all 256 (sha `8945917e…`). `run1/verdict.json` was written on Wick before the laptop check ran, so its `m1_digest` still reads "pending (laptop)"; `m1-laptop/m1.json` holds the result.
   - **Probe instrument:** the claude-477 re-run equals claude-480's `s477.json` and rows byte for byte. The wording join reproduces probe480's own job and home counts for claude-468, claude-477 and all three claude-481 files. No row lacks either fact.
 - **[claude] Tests:** `gate0f_data` 10/10 on the laptop and on Wick at `e5c75e1e`. `gate0f_data.rs` has not changed since. They include a negative gate: with the overlap comparison disabled, the gate test fails.
 - **[claude] Wick GPU:** checked free before the launch; no other process touched. The first launch attempt exited 10 before training: the script resolves repo-relative inputs, so it was run from outside a source tree. It was relaunched from its committed path; nothing was trained or written by the failed attempt.
@@ -131,7 +131,7 @@ Replies on the four spent panels: pairs / complete / `role_swapped`. These are *
 
 The owner's idea was that the model matched the word "job" in a question to the word "job" in a fact, rather than learning what "job" means. This unit trained a new copy on data where a question never repeats a word from the fact it asks about.
 
-It changed the model's internal direction a lot. On questions like "What is my trade?", the old model pointed at the right fact 3 times out of 148; the new one does so 70 times, but the bar set in advance was 75. More importantly, the new model never keeps both facts apart at once. When it gets better at finding the job, it gets worse at finding the home, and the balance swings from one snapshot to the next.
+It changed the model's internal direction a lot. On questions like "What is my trade?", the old model pointed at the right fact 3 times out of 148; the new one does so 70 times, but the bar set in advance was half of them (74). More importantly, the new model never keeps both facts apart at once. When it gets better at finding the job, it gets worse at finding the home, and the balance swings from one snapshot to the next.
 
 On the development panel it answers 51 of 128 pairs at its best (the previous run made 72). It still never says "Noted." It answers nothing about passages, because the new data has none.
 
