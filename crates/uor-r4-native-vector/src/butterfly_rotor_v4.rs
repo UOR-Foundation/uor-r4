@@ -2044,10 +2044,11 @@ impl ButterflyV4Model {
         shift_hist: &mut [Vec<i32>],
         attn_mem: &mut AttnStackMemory,
         reset_on_bos: bool,
+        sft_eos_shift: u32,
         grad: &mut ButterflyV4Grad,
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, &[], carry, shift_hist,
-            reset_on_bos, 0, grad, None, false, None,
+            reset_on_bos, sft_eos_shift, grad, None, false, None,
             crate::prediction_competition::PredictionCreditMode::Combined, Some(attn_mem))
     }
 
@@ -3364,6 +3365,9 @@ impl ButterflyV4Model {
         n += self.lookback_emb.len();
         if let Some(kv) = &self.kv {
             n += kv.param_count();
+        }
+        if let Some(a) = &self.attn {
+            n += a.param_count();
         }
         n
     }
@@ -6880,7 +6884,7 @@ mod attn_tests {
             i128::from(
                 model
                     .accumulate_sequence_grad_with_attn_state(
-                        &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false,
+                        &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, 0,
                         &mut g,
                     )
                     .unwrap()
@@ -6890,7 +6894,7 @@ mod attn_tests {
         let mut grad = ButterflyV4Grad::zeros_for(&m);
         let mut s = m.new_session();
         m.accumulate_sequence_grad_with_attn_state(
-            &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, &mut grad,
+            &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, 0, &mut grad,
         )
         .unwrap();
         let ga = grad.g_attn.clone().unwrap();
@@ -6930,7 +6934,7 @@ mod attn_tests {
         let mut g2 = ButterflyV4Grad::zeros_for(&m);
         assert_eq!(s.attn_mem.next_step, toks.len() - 1);
         m.accumulate_sequence_grad_with_attn_state(
-            &toks2, &mask2, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, &mut g2,
+            &toks2, &mask2, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, 0, &mut g2,
         )
         .unwrap();
         assert!(g2.g_attn.unwrap()[0].g.iter().any(|&v| v != 0));
@@ -6949,7 +6953,7 @@ mod attn_tests {
             let mut grad = ButterflyV4Grad::zeros_for(&m);
             let mut s = m.new_session();
             m.accumulate_sequence_grad_with_attn_state(
-                &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, &mut grad,
+                &toks, &mask, &mut s.carry, &mut s.shift_hist, &mut s.attn_mem, false, 0, &mut grad,
             )
             .unwrap();
             let before = m.attn.as_ref().unwrap().blocks[0].g_q12.clone();
