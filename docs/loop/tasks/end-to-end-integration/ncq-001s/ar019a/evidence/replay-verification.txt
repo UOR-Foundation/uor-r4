@@ -1,0 +1,9 @@
+AR019a original frozen Mac native source gzip SHA256: da9614522ecbd2b3fae0ba65850aa767d91ae37a74d80bcb2533d8713e416711
+Full native 46 streams x256 =11776 original input steps; 736 sampled genuine hierarchical next-BPE losses. Four book archives reconstruct entire source gzip BYTE IDENTICALLY (archive-replay.jsonl).
+Original AR018b source token manifest SHA256: a2415cbc458f487f3aa7be4a3875cbc26bdb8efb3d84b679f2615946bb5bc43d
+AR019a preregistration ORDER SHA256: 203b68a7dad2974c0df72ec32241a930b69af52b554ab2f9523bcb7f2a5e108b
+Original original-token exact variant manifest SHA256: 3a403942e731041364b834e944abad60b11fa8c623b5ba2cd77b9fb458ffdb60
+Native offline 234 metric rows plus seal/summary SHA256: 2ba1d6db9dbf61521363e21c7181e8e3ea5e3e6ba1bce81b233932298c870542
+Independent saved-only Python audit JSONL SHA256: 4cb18a1acc462b7cd7bac7dd341cc3357a2135659930dd9fbf7efb58027f8627
+Independent audit PASS; 2048 archived original AR018b native state receipts and 32 previous metrology receipts exact; 3 separate TwoNN writer tests, independent n16 Kruskal MST exact; 11776 writer lag, 736 loss sample count, original target-free output and BPE input match.
+Four standalone research Rust tests PASS, original vector library 139/139 PASS and native production --no-default-features build PASS. Original trained checkpoint and tokenizer unchanged on Wick, S21 TEST sealed. No optimizer, model checkpoint, or production weights were saved or changed.
