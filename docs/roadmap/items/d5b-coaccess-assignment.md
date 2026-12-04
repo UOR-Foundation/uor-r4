@@ -16,6 +16,8 @@ An offline assignment objective needs workload co-access and cell distances befo
 
 ## What is missing
 
+**December 4, 2026.** `cargo xtask d5b-coaccess` exports the measured co-access on the public M1 writer (4,096 keys on 256 E8-orbit cells), fits a distance-weighted assignment on TRAIN and compares it on DEV. On the 307 DEV turns whose reply is not a TRAIN reply, it lowers the objective by 40.2% against the current assignment (shuffled control +24.2%). The solved table is not served, so its effect on admission is NOT_RUN. The trained turn memory is still private and was not measured. [Record](../../labs/d5b-coaccess-assignment/README.md)
+
 The owner ratified D38’s residency/sparsity split in October. The D5-b assignment instrument still lacks a workload co-access matrix and an objective that uses its distance term. The D5-a residency measurement belongs to #2862. [Issue 2657](https://github.com/UOR-Foundation/uor-r4/issues/2657#issuecomment-6301040345) · [PR 2671](https://github.com/UOR-Foundation/uor-r4/pull/2671)
 
 ## Done when
