@@ -2783,7 +2783,7 @@ impl IntegerDiscreteModel {
             full.extend_from_slice(&preamble);
             full.extend_from_slice(&encoded_header);
             reader.inner.read_to_end(&mut full)?;
-            return Self::read_container(&full, true);
+            return Self::read_container(&full, ContainerSlot::Artifact);
         }
 
         let parsed = parse_and_validate_lut_header(&encoded_header, true)?;
@@ -3020,6 +3020,8 @@ impl IntegerDiscreteModel {
             pair_rank: None,
             #[cfg(feature = "reader-serving")]
             question_reader: None,
+            #[cfg(feature = "reader-serving")]
+            role_action: None,
             assertion_arm: None,
             tokenizer_sha256: parsed.header.tokenizer_sha256,
             shape: parsed.header.shape,
@@ -3571,6 +3573,27 @@ impl IntegerDiscreteModel {
         #[cfg(feature = "reader-serving")]
         if self.role_action.is_some() {
             return action_reader::SCHEMA;
+        }
+        if self.termination.is_some() {
+            return native_termination::SCHEMA;
+        }
+        if let Some(interval) = &self.interval {
+            return interval.schema();
+        }
+        if self.whole_turn.is_some() {
+            return native_whole_turn::SCHEMA;
+        }
+        if self.source_choice.is_some() {
+            return native_source_choice::SCHEMA;
+        }
+        if self.word_ending.is_some() {
+            return native_word_ending::SCHEMA;
+        }
+        if self.occurrence.is_some() {
+            return native_occurrence::SCHEMA;
+        }
+        if self.opening.is_some() {
+            return native_opening::SCHEMA;
         }
         if let Some(bindings) = self.pair_rank_bindings() {
             return bindings.geometry.schema();
@@ -4982,15 +5005,45 @@ impl IntegerDiscreteModel {
         &self,
         prefix: &[u32],
         trace: Option<&mut Vec<u32>>,
-    ) -> Result<FlockReadParts> {
+        source: native_occurrence::OpeningChoice,
+    ) -> Result<(FlockReadParts, Option<TrunkPointerObservation>)> {
+        let occurrence = if self.trunk.is_some() && !self.state_transport_knockout {
+            self.occurrence
+                .as_ref()
+                .and_then(|reader| reader.choose(prefix, &self.codebook_roots, source))
+        } else {
+            None
+        };
+        self.causal_geometric_read_with_occurrence(prefix, trace, occurrence)
+    }
+
+    fn causal_geometric_read_with_occurrence(
+        &self,
+        prefix: &[u32],
+        trace: Option<&mut Vec<u32>>,
+        occurrence: Option<native_occurrence::Candidate>,
+    ) -> Result<(FlockReadParts, Option<TrunkPointerObservation>)> {
         let (mut blocks, relation_scores, relation_trace) =
             self.causal_geometric_pre_gate(prefix, trace)?;
-        if !self.state_transport_knockout {
-            if let Some(ref trunk) = self.trunk {
-                trunk.apply_joint_pointer_gate(prefix, &mut blocks, &self.codebook_roots)?;
+        let pointer = match (&self.trunk, self.state_transport_knockout) {
+            (Some(trunk), false) => {
+                let choice = match (occurrence, &self.opening) {
+                    (Some(candidate), _) => Some(candidate.token),
+                    (None, Some(head)) => {
+                        head.decide(self, prefix)?.map(|decision| decision.selected)
+                    }
+                    (None, None) => None,
+                };
+                Some(trunk.apply_joint_pointer_gate(
+                    prefix,
+                    &mut blocks,
+                    &self.codebook_roots,
+                    choice,
+                )?)
             }
-        }
-        Ok((blocks, relation_scores, relation_trace))
+            _ => None,
+        };
+        Ok(((blocks, relation_scores, relation_trace), pointer))
     }
 
     fn causal_geometric_pre_gate(
@@ -5009,6 +5062,17 @@ impl IntegerDiscreteModel {
             }
             DiscreteReadMode::Pick => (self.pick_row(prefix)?.blocks, None, None),
         })
+    }
+
+    fn validate_prefix(&self, prefix: &[u32]) -> Result<()> {
+        let context = self.shape.context as usize;
+        if prefix.is_empty() || prefix.len() > context {
+            return Err(invalid("prefix length must be in 1..=context"));
+        }
+        if prefix.iter().any(|&tok| tok >= self.shape.vocabulary) {
+            return Err(invalid("prefix token ID outside vocabulary"));
+        }
+        Ok(())
     }
 
     fn evaluate_prefix_internal(
@@ -5521,6 +5585,349 @@ mod tests {
             &[0; 4],
             tokenizer_sha256,
         )
+    }
+
+    #[test]
+    fn authenticated_writer_keeps_an_exact_id_outside_top_eight() {
+        let shape = DiscreteLutShape {
+            vocabulary: 12,
+            blocks: 4,
+            context: 1,
+            kept_cells: 1,
+            stages: 1,
+            read_mode: "route".into(),
+            read_kept: 0,
+            read_sweeps: 0,
+            read_position: 0,
+            objective_policy: "nearest_address_margin_v1".into(),
+            read_initialization: "zero_gates_v1".into(),
+            seed: 7,
+            epoch: 1,
+        };
+        let mut tokens = [[A; 4]; 12];
+        tokens[10] = [A, B, A, A];
+        tokens[11] = [B; 4];
+        let bytes = build_discrete_uorlut01(shape, &tokens, &[0; 4], &[0; 4]);
+        let model = IntegerDiscreteModel::from_bytes(&bytes).unwrap();
+
+        let tied = model.rank_geometric_writer(&[A; 4], Some(9)).unwrap();
+        assert_eq!(tied.ranked, [0, 1, 2, 3, 4, 5, 6, 7]);
+        assert_eq!(tied.minimum_distance, 0);
+        assert_eq!(tied.committed_id, 9);
+        assert!(tied.copied);
+
+        for source in [None, Some(10), Some(11)] {
+            let fallback = model.rank_geometric_writer(&[A; 4], source).unwrap();
+            assert_eq!(fallback.ranked, tied.ranked);
+            assert_eq!(fallback.committed_id, 0);
+            assert!(!fallback.copied);
+        }
+    }
+
+    #[test]
+    fn native_opening_packs_and_replays_the_gate_and_ordinary_writer() {
+        use std::io::Cursor;
+
+        use super::native_opening::{self, Mode};
+
+        let shape = DiscreteLutShape {
+            vocabulary: 4096,
+            blocks: 4,
+            context: 192,
+            kept_cells: 4,
+            stages: expected_stages(192).unwrap(),
+            read_mode: "route".to_owned(),
+            read_kept: 0,
+            read_sweeps: 0,
+            read_position: 0,
+            objective_policy: "nearest_address_margin_v1".to_owned(),
+            read_initialization: "zero_gates_v1".to_owned(),
+            seed: 7,
+            epoch: 1,
+        };
+        let steps = 4 * shape.stages as usize;
+        let mut tokens = vec![[A; 4]; shape.vocabulary as usize];
+        tokens[5] = [NEG_A; 4];
+        tokens[6] = [B; 4];
+        tokens[9] = [B; 4];
+        tokens[native_opening::SPACE as usize] = [D_ROOT; 4];
+        let bare = build_discrete_uorlut01(shape, &tokens, &vec![0; steps], &vec![0; steps]);
+        let header_end = 16 + u64::from_le_bytes(bare[8..16].try_into().unwrap()) as usize;
+        let mut header: DiscreteLutHeader = serde_json::from_slice(&bare[16..header_end]).unwrap();
+        let mut blob = bare[header_end.next_multiple_of(ALIGN)..].to_vec();
+        header.schema = DISCRETE_TRUNK_SCHEMA.to_owned();
+        header.tokenizer_sha256 = Some(native_opening::CANONICAL_TOKENIZER_SHA256.to_owned());
+        let mut priors = vec![0u32; 4097];
+        priors[1] = 20;
+        priors[6] = 10;
+        priors[7] = 10;
+        priors[native_opening::SPACE as usize + 1] = 15;
+        for (name, values) in [
+            ("discrete.trunk.step_candidates", [0u32; 64].as_slice()),
+            ("discrete.trunk.norm_candidates", [0u32; 4].as_slice()),
+            ("discrete.trunk.unigram", priors.as_slice()),
+        ]
+        .into_iter()
+        .chain(SPARSE_TRUNK_TABLE_NAMES.iter().map(|&name| (name, &[][..])))
+        {
+            let data: Vec<u8> = values.iter().flat_map(|x| x.to_le_bytes()).collect();
+            header.tables.push(SectionSpec {
+                name: name.to_owned(),
+                kind: SectionKind::U32,
+                len: values.len(),
+                span: push_section(&mut blob, &data),
+            });
+        }
+        let base = encode_discrete_fixture(&header, &blob);
+        let frozen = IntegerDiscreteModel::from_bytes(&base).unwrap();
+        // With identity frames and one question token the four roots are
+        // unchanged. NEG_A is root 1 and B is root 14 in each block.
+        let a_code = 0x1111u16;
+        let b_code = 0xeeeeu16;
+        let a_key =
+            (4 << native_opening::LEVEL_SHIFT) | native_opening::MARKER_BUCKET | u32::from(a_code);
+        let b_key =
+            (4 << native_opening::LEVEL_SHIFT) | native_opening::MARKER_BUCKET | u32::from(b_code);
+        let mut rows = vec![
+            (0, 1, 0, -1),
+            (0, 1, 5, 0),
+            (0, 1, 6, 0),
+            (native_opening::MARKER_BUCKET, 6, 5, -1),
+            (native_opening::MARKER_BUCKET, 6, 6, 2),
+            (native_opening::MARKER_BUCKET, 6, 9, 3),
+            (a_key, 4, 5, 2),
+            (a_key, 4, 6, -1),
+            (a_key, 4, native_opening::SPACE, 0),
+            (b_key, 3, 5, 6),
+        ];
+        rows.sort_unstable();
+        let tsv: String = rows
+            .into_iter()
+            .map(|(key, support, token, score)| format!("{key}\t{support}\t{token}\t{score}\n"))
+            .collect();
+        let pack = |mode, tsv: &str| {
+            let mut bytes = Vec::new();
+            native_opening::write_artifact(
+                Cursor::new(&base),
+                tsv.as_bytes(),
+                mode,
+                [7; 32],
+                &mut bytes,
+            )
+            .unwrap();
+            bytes
+        };
+        let bytes = pack(Mode::Marker, &tsv);
+        let served = IntegerDiscreteModel::from_reader(Cursor::new(&bytes)).unwrap();
+        assert_eq!(
+            served.artifact_sha256(),
+            IntegerDiscreteModel::from_bytes(&bytes)
+                .unwrap()
+                .artifact_sha256(),
+        );
+        let identity = served.native_opening_identity().unwrap();
+        assert_eq!(identity.base_sha256, frozen.artifact_sha256());
+        assert_eq!(identity.fit_sha256, "07".repeat(32));
+
+        let with_marker = |first| {
+            let mut prefix = vec![first];
+            prefix.extend(native_opening::ASSISTANT_MARKER);
+            prefix
+        };
+        let a = with_marker(5);
+        let b = with_marker(6);
+        let opened = served.observe_native_opening(&a, 5, 6).unwrap().unwrap();
+        assert_eq!(opened.question_state, Some(a_code));
+        assert_eq!(opened.key, Some(a_key));
+        assert_eq!(opened.support, 4);
+        assert_eq!(opened.scores, [2, -1, 0]);
+        assert_eq!(opened.ranks, [1, 4096, 3]);
+        assert_eq!((opened.selected, opened.emitted), (5, 5));
+        assert_eq!(served.evaluate_prefix(&a).unwrap().prediction, 5);
+
+        let swapped = served.observe_native_opening(&b, 5, 6).unwrap().unwrap();
+        assert_eq!(swapped.question_state, Some(b_code));
+        assert_eq!(swapped.key, Some(native_opening::MARKER_BUCKET));
+        assert_eq!((swapped.selected, swapped.emitted), (9, 6));
+        let marker_only = served
+            .observe_native_opening(&native_opening::ASSISTANT_MARKER, 5, 6)
+            .unwrap()
+            .unwrap();
+        assert_eq!(marker_only.question_state, Some(0));
+
+        let mut near_miss = a.clone();
+        near_miss[1] += 1;
+        let miss = served
+            .observe_native_opening(&near_miss, 5, 6)
+            .unwrap()
+            .unwrap();
+        assert_eq!(
+            (miss.question_state, miss.key, miss.support),
+            (None, Some(0), 1)
+        );
+        assert_eq!(miss.scores, [0, 0, 0]);
+        assert_eq!(miss.ranks, [2, 3, 1]);
+        assert_eq!(miss.emitted, native_opening::SPACE);
+
+        let colon_bytes = pack(Mode::Colon, "0\t1\t0\t-1\n");
+        let colon = IntegerDiscreteModel::from_bytes(&colon_bytes).unwrap();
+        for prefix in [&a, &b, &near_miss] {
+            let observation = colon.observe_native_opening(prefix, 0, 5).unwrap().unwrap();
+            assert_eq!(observation.question_state, None);
+            assert_eq!(observation.keys, [0, 1 << 20, 2 << 20, 3 << 20, 4 << 20]);
+            assert_eq!(observation.scores, [-1, 0, 0]);
+            assert_eq!(observation.ranks, [4096, 2, 1]);
+            assert_eq!(observation.emitted, native_opening::SPACE);
+        }
+
+        let none = IntegerDiscreteModel::from_bytes(&pack(Mode::Marker, "")).unwrap();
+        let missing = none.observe_native_opening(&a, 5, 6).unwrap().unwrap();
+        assert_eq!(
+            (missing.key, missing.support, missing.scores),
+            (None, 0, [0; 3])
+        );
+        assert_eq!((missing.selected, missing.emitted), (0, 0));
+        let non_colon = &[6, native_opening::SPACE];
+        assert!(served
+            .observe_native_opening(non_colon, 5, 6)
+            .unwrap()
+            .is_none());
+        assert_eq!(
+            served.evaluate_prefix_traced(non_colon).unwrap(),
+            frozen.evaluate_prefix_traced(non_colon).unwrap()
+        );
+
+        let outer_end = 16 + u64::from_le_bytes(bytes[8..16].try_into().unwrap()) as usize;
+        let envelope: serde_json::Value = serde_json::from_slice(&bytes[16..outer_end]).unwrap();
+        let state_offset = outer_end + base.len();
+        let rewrap = |envelope: &serde_json::Value, nested: &[u8]| {
+            let json = serde_json::to_vec(envelope).unwrap();
+            [
+                MAGIC.as_slice(),
+                &(json.len() as u64).to_le_bytes(),
+                &json,
+                nested,
+                &bytes[state_offset..],
+            ]
+            .concat()
+        };
+        let bounded_header = |header: &mut DiscreteLutHeader, payload: &[u8]| {
+            let mut end = 0u64;
+            for table in &mut header.tables {
+                table.span.offset = end.next_multiple_of(ALIGN as u64);
+                end = table.span.offset + table.span.bytes;
+            }
+            let mut nested = encode_discrete_fixture(header, payload);
+            let header_end = 16 + u64::from_le_bytes(nested[8..16].try_into().unwrap()) as usize;
+            let declared_len = header_end.next_multiple_of(ALIGN) as u64 + end;
+            if payload.is_empty() {
+                nested.truncate(header_end);
+            }
+            (nested, declared_len, header_end as u64)
+        };
+        for (index, words, expected) in [
+            (4, 65, "kind or length mismatch"),
+            (5, 5, "kind or length mismatch"),
+            (6, 4098, "kind or length mismatch"),
+            (
+                18,
+                3 * (native_opening::MAX_BASE_TABLE_TRIPLES + 1),
+                "exceeds fit layout",
+            ),
+        ] {
+            let mut malformed = header.clone();
+            malformed.tables[index].len = words;
+            malformed.tables[index].span.bytes = 4 * words as u64;
+            let (nested, declared_len, nested_header_end) = bounded_header(&mut malformed, &[]);
+            let mut invalid_envelope = envelope.clone();
+            invalid_envelope["base_bytes"] = declared_len.into();
+            let input = rewrap(&invalid_envelope, &nested);
+            let outer_header_end = 16 + u64::from_le_bytes(input[8..16].try_into().unwrap());
+            let declared_outer_len =
+                outer_header_end + declared_len + (bytes.len() - state_offset) as u64;
+            for outer_size in [None, Some(declared_outer_len)] {
+                let mut cursor = Cursor::new(&input);
+                let error = IntegerDiscreteModel::from_reader_with_len(&mut cursor, outer_size)
+                    .unwrap_err();
+                assert!(error.to_string().contains(expected), "{error}");
+                assert_eq!(cursor.position(), outer_header_end + nested_header_end);
+            }
+            let mut cursor = Cursor::new(&input);
+            let error =
+                IntegerDiscreteModel::from_reader_with_len(&mut cursor, Some(input.len() as u64))
+                    .unwrap_err();
+            assert!(error.to_string().contains("artifact length"));
+            assert_eq!(cursor.position(), outer_header_end);
+        }
+        let mut truncated = header.clone();
+        truncated.tables[18].len = 3 * native_opening::MAX_BASE_TABLE_TRIPLES;
+        truncated.tables[18].span.bytes = 4 * truncated.tables[18].len as u64;
+        let (nested, declared_len, _) = bounded_header(&mut truncated, &blob);
+        let mut cursor = Cursor::new(&nested);
+        let error =
+            IntegerDiscreteModel::read_reader(&mut cursor, Some(declared_len), true).unwrap_err();
+        assert!(error
+            .to_string()
+            .contains("sparse trunk count table span out of bounds"));
+        assert_eq!(cursor.position(), nested.len() as u64);
+
+        let mut oversized_base = envelope.clone();
+        oversized_base["base_bytes"] = (native_opening::MAX_BASE_BYTES + 1).into();
+        let wrapped = rewrap(&oversized_base, &base);
+        let oversized_header_end = 16 + u64::from_le_bytes(wrapped[8..16].try_into().unwrap());
+        let mut cursor = Cursor::new(&wrapped);
+        assert!(IntegerDiscreteModel::from_reader(&mut cursor).is_err());
+        assert_eq!(cursor.position(), oversized_header_end);
+
+        for tokenizer in [None, Some("55".repeat(32))] {
+            header.tokenizer_sha256 = tokenizer;
+            let wrong_base = encode_discrete_fixture(&header, &blob);
+            let error = native_opening::write_artifact(
+                Cursor::new(&wrong_base),
+                tsv.as_bytes(),
+                Mode::Marker,
+                [7; 32],
+                Vec::new(),
+            )
+            .unwrap_err();
+            assert!(error.to_string().contains("canonical tokenizer"));
+
+            let mut wrong_envelope = envelope.clone();
+            wrong_envelope["base_bytes"] = wrong_base.len().into();
+            wrong_envelope["base_sha256"] = hex::encode(Sha256::digest(&wrong_base)).into();
+            let incompatible = rewrap(&wrong_envelope, &wrong_base);
+            let error = IntegerDiscreteModel::from_reader(Cursor::new(&incompatible)).unwrap_err();
+            assert!(error.to_string().contains("canonical tokenizer"));
+            assert!(IntegerDiscreteModel::from_bytes(&incompatible).is_err());
+        }
+        let mut nested = Cursor::new(&bare);
+        let error = IntegerDiscreteModel::read_reader(&mut nested, Some(bare.len() as u64), true)
+            .unwrap_err();
+        assert!(error.to_string().contains("plain nested D11"));
+        assert_eq!(nested.position(), header_end as u64);
+
+        let mut oversized = envelope.clone();
+        oversized["state_bytes"] = u32::MAX.into();
+        let wrapped = rewrap(&oversized, &base);
+        let outer_oversized_end = 16 + u64::from_le_bytes(wrapped[8..16].try_into().unwrap());
+        let mut cursor = Cursor::new(&wrapped);
+        assert!(IntegerDiscreteModel::from_reader(&mut cursor).is_err());
+        assert_eq!(cursor.position(), outer_oversized_end);
+
+        let mut bad_dimensions = bytes.clone();
+        bad_dimensions[state_offset + 8..state_offset + 12]
+            .copy_from_slice(&u32::MAX.to_le_bytes());
+        let mut cursor = Cursor::new(&bad_dimensions);
+        let error = IntegerDiscreteModel::from_reader(&mut cursor).unwrap_err();
+        assert!(error.to_string().contains("state dimensions disagree"));
+        assert_eq!(cursor.position(), (state_offset + 16) as u64);
+
+        let mut tampered = bytes.clone();
+        *tampered.last_mut().unwrap() ^= 1;
+        assert!(IntegerDiscreteModel::from_reader(Cursor::new(tampered)).is_err());
+        let mut trailing = bytes;
+        trailing.push(0);
+        assert!(IntegerDiscreteModel::from_reader(Cursor::new(trailing)).is_err());
     }
 
     #[test]

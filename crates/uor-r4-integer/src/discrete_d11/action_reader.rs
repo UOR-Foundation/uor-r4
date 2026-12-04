@@ -208,6 +208,7 @@ impl IntegerDiscreteModel {
 #[cfg(test)]
 mod tests {
     use super::*;
+    use std::collections::BTreeMap;
     use crate::role_action::{
         clause_relation::{Attachment, Policy as Relation},
         instruction::{ending_locator::Locator, Bank, Mode, Phase, Policy, Prototype, Route},
