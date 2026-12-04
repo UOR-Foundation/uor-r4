@@ -43,7 +43,9 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
   - The other 256 coordinates of `o` are 0.
   - Then `r = Wo(o)`, and `x = kv_residual_add(x, g_q12, r)`.
 - **New parameters per attention layer:** `norm_a`, Wq, Wk, Wv, Wo, gq (4 × 64), gk (4 × 64) and g (512).
-- **Initialization:** `g = 0`, so every attention layer starts as an exact no-op. At step 0 the new trunk equals the no-attention trunk with the same seed, bit for bit. `g` still receives a gradient (`dL/dg = dy ⊙ r`), so the read switches on as training needs it.
+- **Initialization:** `g = 0`, so every attention layer starts as an exact no-op. `g` still receives a gradient (`dL/dg = dy ⊙ r`), so the read switches on as training needs it. While `g = 0` every other attention parameter gets exactly zero gradient (`dr = g ⊙ dy`), so the oracles below never use this init (FIT finding 1).
+- **Seeds:** the trunk draws its parameters exactly as today. The attention parameters come from their own stream (`seed ^ 0x485A_7754_4E00_0000`), drawn after every trunk parameter. So the step-0 trunk of arm A equals arm C's bit for bit.
+- **Width:** Wq, Wk and Wv produce 512 coordinates and only the first 256 are used. `ButterflyLinear` is fixed at dim → dim, so this waste is deliberate; the unused half gets zero gradient, and the REPORT counts its cost.
 
 **Exit head:** `kv-ptr-adv` (`kv_on` bits 1|2|4|8) unchanged.
 
@@ -56,7 +58,17 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
 **Backward:** inside the kit's reverse-time pass (`t = T−1 … 0`, layers reversed).
 - At token t, the attention backward first gives dq̂ for each head (through sparsemax's support and the `kv_score` shift). It then adds dk̂_j and dv_j into per-layer i64 accumulators for every picked entry j in the current window.
 - When the reverse loop reaches token j, every token t ≥ j has already been processed, j's own pick included, so its accumulators are complete. They are then pushed back through QK-Norm (`rmsnorm_backward_fast_q15`), Wk, Wv and `norm_a` into dx.
-- Order is fixed (one block per lane, sequential), so the i64 sums are deterministic.
+- **Order inside one (t, l):**
+  1. The query side runs first: dq̂ per head, plus dk̂_j and dv_j added for every pick j, including j = t itself.
+  2. Then token t's own accumulators are flushed through QK-Norm(k), Wk and Wv.
+  3. Then dq̂ goes through QK-Norm(q) and Wq.
+  4. The three dn sums go through `norm_a` into dx.
+- **Window boundaries:**
+  - Picks of entries from the previous training window add nothing: they are detached, and the CPU reference truncates at exactly the same boundary.
+  - A BOS starts a new window, so no entry before it can be picked after it.
+  - O2 has a case whose picks reach into the previous window, and checks that both sides give those entries zero gradient.
+- **Sparsemax backward:** the exact Jacobian, `dz_i = dp_i − mean_{j∈S} dp_j` for i in the support S (p_i > 0), else 0. The divide by |S| ≤ 8 uses `div_u64_nodiv` on CUDA. The exit read's existing backward, which averages over all 8 picks, is left unchanged.
+- **Determinism:** every product is rounded on its own and summed in i64. Values are clamped only once, when an accumulator is flushed (`clamp_i64_act`), as `kv_backward_step` already does. So the sums do not depend on order, and one block per lane runs them in a fixed sequence anyway.
 - Saved per window: n, k̂, v and the per-head picks, in global memory (~4 MiB per lane at T = 512). The kernel's 48 KB static shared memory is already about 47.5 KB used at D = 1024, so nothing new goes in shared memory.
 
 **Division:**
@@ -68,31 +80,65 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
 - Every parameter is i16 in [−32767, 32767], as now.
 - Native state (D85): one integer state; the same operators train and serve.
 
-**Parity oracles (all must hold before any smoke run):**
-- **O1, M1 fast path:** CPU reference `step()` = prepared `step_greedy()` bit for bit. This extends the tests at `butterfly_rotor_v4.rs:4855,4996` to the new layers: attention on, mid-stream BOS, ring wrap past 512 entries, 4 heads.
-- **O2, CUDA = CPU forward and backward:** extends antigravity-7's Gate-2 pure-integer parity to attention on. Required: `loss_diffs = 0`, `grad_diffs = 0`, `state_diffs = 0`, at `D = 64`, `256` and `512`, with 1–4 attention layers, a window wrap, BOS at t = 0 and mid-stream, and carry carried over.
-- **O3, CPU gradient against central finite differences:** for each new parameter family (`norm_a`, Wq, Wk, Wv, Wo, gq, gk, g), with the existing test's tolerance pattern; f64 appears only in the test.
-- **O4, cross-machine replay:** the smoke checkpoint's replay digest is equal on Wick's GPU, Wick's CPU and the M1 laptop, for 64 fixed `D87` held-out prompts (not a panel).
+**Parity oracles (all must hold before any smoke run).** Every O1–O4 case uses live attention:
+- `g` is drawn at random and nonzero, in [−2048, 2048] Q12.
+- `gq` and `gk` are drawn in [2048, 6144], away from 4096.
+- Each case asserts that the final state differs from the same model with the flag off.
+- Each case asserts that every attention parameter family has at least one nonzero gradient.
+
+The oracles:
+- **O1, M1 fast path:** CPU reference `step()` = prepared `step_greedy()` bit for bit. This extends the tests at `butterfly_rotor_v4.rs:4855,4996` to the new layers: mid-stream BOS, ring wrap past 512 entries, 4 heads.
+- **O2, CUDA = CPU forward and backward:** extends antigravity-7's Gate-2 pure-integer parity to attention on.
+  - Required: `loss_diffs = 0`, `grad_diffs = 0`, `state_diffs = 0`.
+  - Cases: `D = 64`, `256` and `512`; 1–4 attention layers; a window wrap; BOS at t = 0 and mid-stream; carry carried over, with picks into the previous window.
+- **O3, CPU gradient against central finite differences:** for each new parameter family (`norm_a`, Wq, Wk, Wv, Wo, gq, gk, g), with the existing test's tolerance pattern. f64 appears only in the test.
+- **O4, cross-machine replay:** the replay digest must be equal on Wick's GPU, Wick's CPU and the M1 laptop, for 64 fixed `D87` held-out prompts (not a panel), 16 of them longer than 512 tokens.
+  - Run before the smoke pair on a random live-attention `D = 512` checkpoint.
+  - Run again on A's step-1,000 checkpoint.
 - **O5, format:** `f0` and claude-468 `s5000` bytes round-trip unchanged; a checkpoint with attention round-trips; every tamper test rejects.
-- **O6, PTX:** the scan antigravity-7 used for its `sm_120` cubin, rerun on the new cubin. Required: 0 float instructions (`.f16/.f32/.f64` arithmetic or `cvt` to or from float), 0 hardware `div`/`rem`, 0 `mma`/`wmma`. If that scan is not in the repo, its rules are ported into the kit as a test.
+- **O6, PTX and SASS:** antigravity-7's Gate-1 audit rules (`antigravity-7/dispatch.sh:96-126`), ported to a Rust check in the kit and run on the new `sm_89` PTX and SASS. Required: zero matching code lines for each of:
+  - PTX float: `\.(f16|f16x2|bf16|bf16x2|f32|f64|tf32|e4m3|e5m2|e4m3x2|e5m2x2|approx|ftz)\b`
+  - PTX divide: `\b(div|rem)\.(u|s|b)(16|32|64)\b`
+  - PTX MMA: `\b(mma|wmma|wgmma|tcgen05\.mma)\b`
+  - SASS float: antigravity-7's opcode list (`FADD … MUFU|RRO`)
+  - SASS MMA: `(HMMA|IMMA|BMMA|DMMA|QMMA|GMMA|WMMA|UTCMMA)`
+
+  Static shared memory must also stay within 49,152 B.
+- **Negative gates (each oracle must be able to fail):**
+  - O2 is rerun with sparsemax τ shifted by +1 on the GPU only, and must fail.
+  - O1 is rerun with the prepared path's top-k tie rule reversed, and must fail.
+  - O6 is run on a deliberately compiled one-line float kernel, and must flag it.
+  - Each restored build is rebuilt and passes again.
 
 **Smoke pair on Wick:**
 - **Arms:** A = new trunk; C = the same trunk with the attention flag off. Same seed, same data order, both trained from scratch.
-- **Run:** the kit's trainer, 1,000 steps each, `seq_len = 512`, batch 64 (32.8M tokens per arm), antigravity-7's learning rate and schedule, on `D87` English training lanes.
-- **Before launch:** a 20-step throughput and memory profile per arm, to set the batch inside Wick's free GPU memory.
+- **Run:** the kit's trainer, 1,000 steps each, `seq_len = 512`, on `D87` English training lanes.
+- **Recipe:** antigravity-7's flags, `--lr-q8 8192 --wd-shift 20 --eps 16 --seed 20261128`.
+- **Schedule:** `schedule_lr_q8_v4` (kit `main.rs:2072`) with 1,000 total steps. That is a linear warmup from 512 to 8192 over steps 0–200, then linear decay to 512 at step 1,000 (floor 128).
+- **Batch:** 64 (32.8M tokens per arm) if arm A's profiled peak memory fits in Wick's free GPU memory minus 2 GiB at launch. Otherwise 48, otherwise 32. Both arms use the batch chosen for A.
+- **Before launch:** a 20-step throughput and memory profile per arm.
+- **Switch-on check:** a unit test asserts that the step-1 integer AdamW update of `g` is nonzero on a real `D87` batch. The run logs, for steps 1–10, the largest |Δg| and the count of nonzero `g` entries per attention layer.
 
 ## 4. Predictions and decision rules (set before any loss is seen)
 
-1. **Instrument gate.** O1–O6 all pass before the smoke pair starts. If one fails, it is fixed or the unit stops there; the smoke pair never runs on code that has not passed parity.
-2. **Step 0.** A's step-0 loss equals C's exactly (zero-gain init). If not, the build is wrong; stop.
+1. **Instrument gate.** O1–O6, O4's pre-smoke run included, and their negative gates all pass, and the switch-on unit test passes, before the smoke pair starts. If one fails, it is fixed or the unit stops there. The smoke pair never runs on code that has not passed parity. O4's second run, on A's step-1,000 checkpoint, comes after the smoke pair and must also pass.
+2. **Step 0.** A's step-0 loss equals C's exactly (zero-gain init, separate attention seed stream). If not, the build is wrong; stop.
 3. **Clean descent (owner's bar).** For each arm, both must hold:
    - the mean training loss over steps 901–1,000 is below the mean over steps 1–100;
    - no step's loss is a saturated sentinel or unchanged for 50 steps.
 
-   A passing this is the Stage-1 pass. C failing it as well means the recipe is wrong, not the attention.
+   C failing as well means the recipe is wrong, not the attention. A's Stage-1 pass also needs rule 3b.
+
+   **3b. Stability of A against C.** Both conditions are measured on the logged training loss, and each one fails Stage 1 for this configuration:
+   - A's mean over steps 901–1,000 exceeds C's by more than 2% of C's;
+   - A has any step after step 100 whose loss is above A's mean over steps 1–100, and C has no such step.
+
+   Either failure is reported as attention destabilising training in this configuration.
 4. **Attention switches on (reported, and a stop condition only at zero).**
    - Reported: the number of attention layers with nonzero `g` at step 1,000, the mean sparsemax support size, and the fraction of picks outside the last 8 positions.
-   - If `g` is still 0 in every layer at step 1,000, the reading is "the trunk never used the read in 1,000 steps". That is reported as a Stage-1 negative of this configuration, not of the mechanism. Stage 2 is not proposed on it.
+   - If `g` is still 0 in every layer at step 1,000, first check the steps-1–10 Δg log.
+     - If Δg was 0 from step 1, the update is the fault: an instrument failure, fixed and rerun.
+     - Otherwise the reading is "the trunk never used the read in 1,000 steps". That is a Stage-1 negative of this configuration, not of the mechanism, and Stage 2 is not proposed on it.
 5. **A against C (reported, not a gate).** Held-out `D87` loss at step 1,000 for both arms. 1,000 steps cannot decide whether attention helps; that is Stage 2.
 6. **Speed (owner's bar).** M1 single-core decode with the prepared path on A's checkpoint must be ≥ 200 tok/s at 512 tokens of context (the full window). It is also reported at 64 and 1,024 tokens. Below 200, the configuration fails the speed bar and the REPORT names the cost by layer.
 
@@ -108,7 +154,9 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
 - **Compute:** Wick's own RTX 4090, $0, no pod (D94). Wick's GPU is shared, so the start bar is the profiled need plus a margin.
 - **Expected time:** the two arms take about 1–3 h together, after the profile; builds and parity runs add less than 1 h.
 - **Laptop:** builds and M1 timing only.
+- **Launch check:** read `nvidia-smi` for other users' processes and memory, and start only if free memory is at least the profiled need plus 2 GiB.
 - **Stop rules:**
+  - stop an arm at a hard wall-clock cap of 2× its profiled estimate;
   - stop an arm if its throughput falls below half the profiled rate for 10 minutes, or if GPU memory exceeds the profile by 20%;
   - stop everything on any O-oracle failure;
   - kill only own PIDs; arm a completion watcher on every detached run.
@@ -119,4 +167,4 @@ What the new trunk must make possible at `Assistant:`: a head in layer l scores 
 - Evidence: parity outputs, the PTX scan, both loss curves (step, loss), and M1 timing.
 - Not committed: checkpoints, corpus or data.
 
-TEST FITNESS: PENDING (non-author fresh-context read requested before any GPU run)
+TEST FITNESS: PENDING (round 1 at 0055366b, non-author fresh context, 2026-12-04: NOT FIT. Blocker: with g = 0 the oracles could not see the attention; fixed by live-attention cases, nonzero-gradient and flag-off-difference asserts, and negative gates. Should-fix 2–8 and nits 9–11 taken: O4 before and after the smoke run, a separate attention seed stream, a g switch-on test and Δg log, the pinned recipe and batch rule, rule 3b, the backward order and window rule, a wall-clock cap and launch check, the width note, the O6 regexes, the clamp rule. Round 2 pending.)
