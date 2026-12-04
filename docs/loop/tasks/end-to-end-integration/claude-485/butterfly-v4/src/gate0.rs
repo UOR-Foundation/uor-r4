@@ -600,7 +600,8 @@ mod tests {
 
     #[test]
     fn conversations_switch_only_the_fact_and_swap_exchanges_it() {
-        let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("../gate0/passages.json");
+        // The kit is a copy of claude-457's; the passages stay in claude-457's folder.
+        let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../claude-457/gate0/passages.json");
         let plain = load_convs(&p, false).unwrap();
         let swap = load_convs(&p, true).unwrap();
         assert_eq!(plain.len(), 20);
