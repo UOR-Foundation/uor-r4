@@ -2,7 +2,7 @@
 # AR-019a saved-only original native metrology audit, no model weights.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")" && pwd)"
-SCRATCH="$(mktemp -d /tmp/ar019a-audit.XXXXXXXX)"
+SCRATCH="$(mktemp -d "${TMPDIR:-/tmp}/ar019a-audit.XXXXXXXX")"
 trap 'rm -rf -- "$SCRATCH"' EXIT
 python3 "$ROOT/split_trace.py" join \
   "$ROOT/evidence/trace-parts" "$SCRATCH/original-native.jsonl.gz"
