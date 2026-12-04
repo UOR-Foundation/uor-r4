@@ -640,6 +640,38 @@ pub fn kv_forward(
     emb_row: &[i16],
     tok: u16,
 ) -> Result<KvStepCache> {
+    kv_forward_internal(
+        kv, mem, x, emb_row, tok,
+        #[cfg(feature = "butterfly-research")]
+        None,
+    )
+}
+
+/// Same native read including original sparsemax, cursor and value combination.
+/// Optional frame is compiled ONLY in the research configuration.
+/// Research-only Q8 head-0 query-frame intervention, all writer keys stay fixed.
+/// Uses the genuine KV read path, including full visible-key scan, sparsemax,
+/// value combination, advancing cursor and copy-vote bookkeeping.
+#[cfg(feature = "butterfly-research")]
+pub fn kv_forward_reader_frame(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    frame: [i32;4],
+) -> Result<KvStepCache> {
+    kv_forward_internal(kv,mem,x,emb_row,tok,Some(frame))
+}
+
+fn kv_forward_internal(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    #[cfg(feature = "butterfly-research")] reader_frame: Option<[i32;4]>,
+) -> Result<KvStepCache> {
     let step = mem.steps;
     mem.steps += 1;
     let x_trunk = x.to_vec();
@@ -682,6 +714,17 @@ pub fn kv_forward(
     let select = |h: usize, mem: &KvMemory| {
         let mut q = [0i32; KV_KEY_DIM];
         q.copy_from_slice(&q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM]);
+        #[cfg(feature = "butterfly-research")]
+        if let Some(g) = reader_frame {
+            if h == 0 {
+                for lane in q.chunks_exact_mut(4) {
+                    let v = crate::butterfly_rotor::quat_mul_q15(
+                        g, [lane[0],lane[1],lane[2],lane[3]]
+                    );
+                    lane.copy_from_slice(&v);
+                }
+            }
+        }
         let keys = if h == 0 {
             &mem.keys
         } else {

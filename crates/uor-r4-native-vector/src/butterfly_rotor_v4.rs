@@ -516,6 +516,9 @@ pub struct V4ResearchNativeProbe {
     pub head0_scores: Vec<(usize, i32)>,
     pub head0_picked: Vec<usize>,
     pub head0_positive: Vec<usize>,
+    /// Exact keys after this input token's pending-key append, for independent
+    /// verification of every visible native rival score, including newest entry.
+    pub visible_keys_head0: Vec<(usize, [i32;crate::butterfly_kvread::KV_KEY_DIM])>,
 }
 
 /// AR-004 read-only-on-caller diagnostic for a single token and recurrent layer.
@@ -1551,6 +1554,8 @@ impl ButterflyV4Model {
             token, lb_row, carry, shift_hist, kv_mem,
             #[cfg(feature = "butterfly-research")]
             None,
+            #[cfg(feature = "butterfly-research")]
+            None,
         )
     }
 
@@ -1563,6 +1568,7 @@ impl ButterflyV4Model {
         shift_hist: &mut [Vec<i32>],
         kv_mem: &mut KvMemory,
         #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
+        #[cfg(feature = "butterfly-research")] reader_frame: Option<[i32;4]>,
     ) -> Result<TokenV4StepCache> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
@@ -1715,7 +1721,18 @@ impl ButterflyV4Model {
 
         let mut x_pre_final = x;
         let kv = match &self.kv {
-            Some(kv) => Some(kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?),
+            Some(kv) => {
+                #[cfg(feature = "butterfly-research")]
+                let read = match reader_frame {
+                    Some(frame) => crate::butterfly_kvread::kv_forward_reader_frame(
+                        kv, kv_mem, &mut x_pre_final, emb_row, token, frame,
+                    )?,
+                    None => kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?,
+                };
+                #[cfg(not(feature = "butterfly-research"))]
+                let read = kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?;
+                Some(read)
+            },
             None => None,
         };
         let (h_norm, rms_final) = rmsnorm_forward_fast_q15(&x_pre_final, &self.final_norm_q12);
@@ -1928,9 +1945,85 @@ impl ButterflyV4Model {
             coarse_loss: lc,
             fine_loss: lf,
             query_head0: query,
-            head0_scores: all_scores,
+            head0_scores: all_scores.clone(),
             head0_picked: kv.picked.clone(),
             head0_positive: positive,
+            visible_keys_head0: all_scores.iter().map(|&(e,_)|(e,session.kv_mem.keys[e])).collect(),
+        })
+    }
+
+    /// AR-011 research-only cloned-session exhaustive Q8 reader-frame probe.
+    /// The actual original KV read, sparse top-k, sparsemax, copy, cursor,
+    /// coarse/fine head and target NTP loss remain the source of truth.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_frame_loss_probe(
+        &self,
+        token: u16,
+        target: u16,
+        session: &ButterflyV4Session,
+        frame: [i32; 4],
+    ) -> Result<V4ResearchNativeProbe> {
+        if usize::from(token) >= self.cfg.vocab || usize::from(target) >= self.cfg.vocab {
+            return Err(invalid("AR-011 token or target outside original vocabulary"));
+        }
+        let mut scratch = session.clone();
+        let lb_row = self.observe_lookback_row(token, &mut scratch.lookback);
+        let cache = self.forward_token_internal_impl(
+            token, lb_row, &mut scratch.carry, &mut scratch.shift_hist,
+            &mut scratch.kv_mem, None, Some(frame),
+        )?;
+        scratch.tokens_seen += 1;
+        let dim = self.cfg.dim;
+        let slot = usize::from(self.vocab_perm[usize::from(target)]);
+        let tc = slot / HIER_FINE;
+        let tf = slot % HIER_FINE;
+        let copy = copy_votes(
+            self.kv.as_ref(), cache.kv.as_ref(), &scratch.kv_mem, &self.vocab_perm,
+        );
+        let mut coarse = [0i32; HIER_COARSE];
+        for c in 0..HIER_COARSE {
+            let raw = Self::head_dot_q15(
+                &cache.h_coarse, &self.coarse_centroids[c * dim..(c+1)*dim],
+            );
+            coarse[c] = copy.as_ref().map_or(raw, |v| v.mix_coarse(raw, c));
+        }
+        let (lc, _) = loss_and_grad_64(&coarse, tc, self.cfg.loss_kind);
+        let fc = copy.as_ref().map(|v| v.fine(tc));
+        let mut fine = [0i32; HIER_FINE];
+        for f in 0..HIER_FINE {
+            let slot = tc * HIER_FINE + f;
+            let raw = Self::head_dot_q15(
+                &cache.h_fine, &self.readout_emb[slot * dim..(slot+1)*dim],
+            );
+            fine[f] = match (&copy, &fc) {
+                (Some(v), Some(fc)) => v.mix_fine(raw, fc, f),
+                _ => raw,
+            };
+        }
+        let (lf, _) = loss_and_grad_64(&fine, tf, self.cfg.loss_kind);
+        let kv = cache.kv.as_ref().ok_or_else(|| invalid("AR-011 requires original KV read"))?;
+        let mut query = [0i32; crate::butterfly_kvread::KV_KEY_DIM];
+        query.copy_from_slice(&kv.q_out[..crate::butterfly_kvread::KV_KEY_DIM]);
+        let mut effective_query = query;
+        for lane in effective_query.chunks_exact_mut(4) {
+            let v = quat_mul_q15(frame, [lane[0],lane[1],lane[2],lane[3]]);
+            lane.copy_from_slice(&v);
+        }
+        let mut all_scores = Vec::new();
+        for e in scratch.kv_mem.start..scratch.kv_mem.keys.len() {
+            if scratch.kv_mem.entry_step[e] <= kv.step {
+                all_scores.push((
+                    e,crate::butterfly_kvread::kv_score(&effective_query,&scratch.kv_mem.keys[e])
+                ));
+            }
+        }
+        let positive = kv.picked.iter().zip(&kv.p)
+            .filter(|&(_, &w)| w > 0).map(|(&entry, _)|entry).collect::<Vec<_>>();
+        Ok(V4ResearchNativeProbe {
+            loss:lc.saturating_add(lf),coarse_loss:lc,fine_loss:lf,
+            query_head0:effective_query,head0_scores:all_scores.clone(),
+            head0_picked:kv.picked.clone(),head0_positive:positive,
+            visible_keys_head0: all_scores.iter().map(|&(e,_)|(e,scratch.kv_mem.keys[e])).collect(),
         })
     }
 
@@ -1960,6 +2053,8 @@ impl ButterflyV4Model {
             &mut session.kv_mem,
             #[cfg(feature = "butterfly-research")]
             gate_cut,
+            #[cfg(feature = "butterfly-research")]
+            None,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -2039,6 +2134,7 @@ impl ButterflyV4Model {
             token, lb_row, &mut trace_session.carry,
             &mut trace_session.shift_hist, &mut trace_session.kv_mem,
             Some((layer, mode)),
+            None,
         )?;
         if serving_session.carry != trace_session.carry
             || serving_session.shift_hist != trace_session.shift_hist

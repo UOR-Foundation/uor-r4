@@ -1,0 +1,28 @@
+# AR-011 internal adversarial instrument review
+
+**Review classification:** The authoring session inspected the original native code, registered order, original frozen evidence and separate Rust saved-data audit. This is an **internal design and receipt critique**, not a fresh-context independent exact-head PR review. Review must not authorize a model promotion.
+
+| Review gate | Result and source of evidence |
+|---|---|
+| R1 Original unchanged model/tokenizer | **PASS**: frozen UORBFY04 and original ByteBPE exact SHAs, model codec roundtrip, no trained checkpoint; source original on Wick |
+| R2 Real native next-BPE loss | **PASS, original harness only**: identity frame matches the native `accumulate_sequence_grad` true next-BPE loss (one supervised token) on all 24 historical TRAIN rows. Nonidentity frame branches share the same native `kv_forward` and `loss_and_grad_64` coarse/fine calculation; the saved-only auditor cannot independently recompute the learned output-head logits |
+| R3 All source rivals and original KV memory | **PASS**: copied original one-token predecessor state, all 780 visible original source-entry references and actual original 64D keys logged. 6,240 native integer source scores recomputed independently with Q8 rotation; no injected key, source address or rival deletion |
+| R4 Sparse top-eight and sparsemax parity | **PASS**: 192/192 original Q8 frame candidates have independently reconstructed top-eight choices and positive sparsemax support from the exact original score cells |
+| R5 Advancing cursor/copy path | **ORIGINAL INTEGRATION CODE PATH USED; NOT SEPARATELY ATTESTED**: `kv_forward_internal` updates the real cursor and other read heads; `copy_votes` and coarse/fine loss are invoked by the same original native research probe. The independent auditor does not rerun the native hidden-state projection, cursor evolution or output-head scores from a checkpoint. They were verified in original frozen reference/prepared parity for the identity case |
+| R6 Identity sham and caller mutation | **PASS**: 24 identity frames matched the old original native probe in every field, and repeated cloned-session calls preserved their original starting session |
+| R7 Nonzero prediction frame sensitivity | **PASS, instrument scope only**: all 24 rows have nonzero genuine full native next-BPE loss differences, changed sparse picks, and a lower-loss posthoc candidate. The per-row oracle choice is a **prohibited deployment technique**, not a trained selector |
+| R8 Semantic correctness | **FAIL / NOT DEMONSTRATED**: historical TRAIN frozen first-source bias 23/24, correct second-source 0/12. Constant frame2 minimizes *aggregate loss* among tested fixed frames but has unchanged 11/24 correct source and zero reciprocal pairs. Some frames yield 1/12 reciprocal ranking with worse total target loss; changed-frame greedy answers were not separately measured |
+| R9 Causal input ambiguity refusal | **LIMITED PASS**: independent evidence auditor checks exact-prefix and reduced reader-query+keys collisions for contradictory next-token targets, with zero observed collisions in 24 rows. This cannot establish hidden-state sufficiency for general actor binding, or trainability of a frame estimator |
+| R10 Hard Q8 frame learning | **NOT IMPLEMENTED**: no trainable frame descriptor, no native next-BPE-derived optimizer update to a frame-choice mechanism and no generalization. Ordinary BPTT has no gradient through discrete hard argmax absent a new candidate-credit mechanism |
+| R11 Production feature isolation | **PASS, source/build scope**: original serving `kv_forward` defaults to no frame cut and `kv_forward_reader_frame` is compiled only under `butterfly-research`; no-default-features native build passes. No GPU/WASM parity or decode tokens/s measured |
+| R12 Independent fresh-context exact-head adversarial review | **OPEN**: separate Rust audit is mathematically independent saved-data recomputation, not a non-author review of the design. Must request independently after commit, before making training or release claims |
+
+## Hard rejection tests for AR-012
+
+A frame-selection proposal is **rejected** if it reads the correct actor's source-entry index, the known gold value, the future answer token, a memorized per-actor name mapping, or a hand-coded source position before selecting the frame at inference. During training, the real next-BPE target may only enter the lawful loss function and its candidate credit, not the feature state `f(h)`. Original physical keys must continue to lag the writer by exactly one token; any new descriptor must lag and reset with the same memory entries.
+
+A source-margin-only improvement without a genuine output-token improvement is diagnostic. A posthoc per-row best frame is a **target-label oracle upper bound** and must not be fitted into a lookup or called a learned model. Under identical causal state with contradictory required outcomes, refuse rather than magically classify. A fixed-frame scalar optimization might lower prediction loss without representing actor–value relations: the newly recorded original TRAIN fixed-frame table demonstrates this confound.
+
+## Verdict
+
+**Accept AR-011 as a true-loss frame-sensitivity research instrument only.** Its independent integer key-score and sparsemax receipt checks are sufficient for that narrow diagnostic. **Block learned-frame qualification and promotion.** The next appropriate single unit is a preregistered actor-agnostic causal selector with bounded genuine next-BPE candidate credit and explicit fresh actor/ordinary controls; it must undergo an actual independent review and decision gate before any training or serving modification.
