@@ -521,6 +521,58 @@ pub struct V4ResearchNativeProbe {
     pub visible_keys_head0: Vec<(usize, [i32;crate::butterfly_kvread::KV_KEY_DIM])>,
 }
 
+/// AR-017 original-native hierarchical loss with a read-only full-source
+/// lexical-vote counterfactual. Earlier KV residual is original sparse read.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4ResearchFullSourceLoss {
+    pub loss:u64,
+    pub coarse_loss:u64,
+    pub fine_loss:u64,
+    pub source_scores:Vec<i32>,
+    pub original_source_scores:Vec<i32>,
+    pub source_weights:Vec<i32>,
+    pub source_slots:Vec<(usize,i32)>,
+    pub source_tokens:Vec<u16>,
+    pub original_sparse_positive:Vec<bool>,
+    pub gate_q15:i32,
+    pub raw_coarse:[i32;HIER_COARSE],
+    pub raw_target_fine:[i32;HIER_FINE],
+    pub coarse:[i32;HIER_COARSE],
+    pub target_fine:[i32;HIER_FINE],
+    pub target_coarse:usize,
+    pub target_fine_index:usize,
+    pub physical_start:usize,
+}
+
+/// AR-017 saved original native full-source finite-score loss diagnosis.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4ResearchFullSourceFinite {
+    pub physical_entry:usize,
+    pub original_sparse_positive:bool,
+    pub base_q15_weight:i32,
+    pub plus_q15_weight:i32,
+    pub minus_q15_weight:i32,
+    pub plus_loss:u64,
+    pub minus_loss:u64,
+    pub plus_coarse_loss:u64,
+    pub minus_coarse_loss:u64,
+    pub plus_fine_loss:u64,
+    pub minus_fine_loss:u64,
+}
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4ResearchFullSourceBatch {
+    pub original_sparse:V4ResearchFullSourceLoss,
+    pub full_source:V4ResearchFullSourceLoss,
+    pub finite:Vec<V4ResearchFullSourceFinite>,
+    pub original_model_greedy:u16,
+    /// True future-target-free final-copy-only counterfactual greedy BPE.
+    pub full_source_greedy:u16,
+    pub full_source_greedy_coarse:usize,
+}
+
 /// AR-013 original multi-head sparse-to-copy-to-lexical evidence only.
 #[cfg(feature="butterfly-research")]
 #[derive(Clone,Debug,PartialEq,Eq)]
@@ -1993,6 +2045,262 @@ impl ButterflyV4Model {
             head0_picked: kv.picked.clone(),
             head0_positive: positive,
             visible_keys_head0: all_scores.iter().map(|&(e,_)|(e,session.kv_mem.keys[e])).collect(),
+        })
+    }
+
+    /// AR-017 read-only native hierarchical next-BPE credit through the
+    /// original frozen coarse/fine readout, given source-address-free
+    /// Q15 all-memory lexical votes. Does NOT replace the earlier KV residual.
+    /// A known target is used ONLY by the original loss function, never
+    /// the source weights, original physical values or chosen source.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_full_source_lexical_loss(
+        &self,
+        token: u16,
+        target: u16,
+        session: &ButterflyV4Session,
+        scores_override: Option<&[i32]>,
+        use_original_sparse: bool,
+    ) -> Result<V4ResearchFullSourceLoss> {
+        if usize::from(token)>=self.cfg.vocab || usize::from(target)>=self.cfg.vocab {
+            return Err(invalid("AR-017 token/target outside native vocabulary"));
+        }
+        let mut scratch=session.clone();
+        let lb_row=self.observe_lookback_row(token,&mut scratch.lookback);
+        let cache=self.forward_token_internal(
+            token,lb_row,&mut scratch.carry,&mut scratch.shift_hist,&mut scratch.kv_mem,
+        )?;
+        scratch.tokens_seen+=1;
+        let original=copy_votes(self.kv.as_ref(),cache.kv.as_ref(),&scratch.kv_mem,&self.vocab_perm);
+        let kv=cache.kv.as_ref().ok_or_else(||invalid("AR-017 requires native KV"))?;
+        if !kv.extra.is_empty(){
+            return Err(invalid("AR-017 fixed one-head frozen research only"));
+        }
+        let gates=original.as_ref().ok_or_else(||invalid("AR-017 original native copy gate absent"))?.gates();
+        if gates.len()!=1 {
+            return Err(invalid("AR-017 original frozen single head only"));
+        }
+        let q:&[i32;crate::butterfly_kvread::KV_KEY_DIM]=kv.q_out[..crate::butterfly_kvread::KV_KEY_DIM]
+            .try_into().map_err(|_|invalid("AR-017 query head size"))?;
+        let mem=&scratch.kv_mem;
+        let end=mem.keys.len();
+        let start=mem.start;
+        let n=end.saturating_sub(start);
+        if n==0 || n>64 {return Err(invalid("AR-017 original visible entries outside 1..64"));}
+        let original_scores=(start..end)
+            .map(|e|crate::butterfly_kvread::kv_score(q,&mem.keys[e])).collect::<Vec<_>>();
+        let scores=match scores_override {
+            Some(xs) => {
+                if xs.len()!=n{return Err(invalid("AR-017 full-score override count mismatch"));}
+                xs.to_vec()
+            },
+            None=>original_scores.clone(),
+        };
+        let weights=if use_original_sparse {
+            Vec::<i32>::new()
+        }else{
+            let min=i64::from(*scores.iter().min().unwrap());
+            let units=scores.iter().map(|&sc|65_536+i64::from(sc)-min).collect::<Vec<_>>();
+            let total=units.iter().sum::<i64>();
+            let mut w=units.iter().map(|&v|(32768*v/total) as i32).collect::<Vec<_>>();
+            let remain=(32768-w.iter().map(|&v|i64::from(v)).sum::<i64>()) as usize;
+            let mut order=(0..n).collect::<Vec<_>>();
+            order.sort_by(|&a,&b|
+                (32768*units[b]%total).cmp(&(32768*units[a]%total)).then_with(||a.cmp(&b))
+            );
+            for &j in order.iter().take(remain){w[j]+=1;}
+            if w.iter().any(|&v|v<=0) {
+                return Err(invalid("AR-017 Q15 source normalization no full support"));
+            }
+            w
+        };
+        let voted=if use_original_sparse{
+            original.as_ref().unwrap().slots.clone()
+        }else{
+            (start..end).zip(&weights)
+                .map(|(e,&w)|(usize::from(self.vocab_perm[usize::from(mem.tokens[e])]),w))
+                .collect::<Vec<_>>()
+        };
+        let mut coarse=[0i32;HIER_COARSE];
+        let mut fine=[0i32;HIER_FINE];
+        let mut raw_coarse=[0i32;HIER_COARSE];
+        let mut raw_fine=[0i32;HIER_FINE];
+        let cg=kv_copy_coarse(&voted);
+        let target_slot=usize::from(self.vocab_perm[usize::from(target)]);
+        let tc=target_slot/HIER_FINE;
+        let tf=target_slot%HIER_FINE;
+        let fg=kv_copy_fine(&voted,tc);
+        for c in 0..HIER_COARSE{
+            let raw=Self::head_dot_q15(
+                &cache.h_coarse,
+                &self.coarse_centroids[c*self.cfg.dim..(c+1)*self.cfg.dim],
+            );
+            raw_coarse[c]=raw;
+            coarse[c]=kv_mix_heads(raw,&[(cg[c],gates[0])]);
+        }
+        for f in 0..HIER_FINE {
+            let slot=tc*HIER_FINE+f;
+            let raw=Self::head_dot_q15(
+                &cache.h_fine,
+                &self.readout_emb[slot*self.cfg.dim..(slot+1)*self.cfg.dim],
+            );
+            raw_fine[f]=raw;
+            fine[f]=kv_mix_heads(raw,&[(fg[f],gates[0])]);
+        }
+        let (lc,_)=loss_and_grad_64(&coarse,tc,self.cfg.loss_kind);
+        let (lf,_)=loss_and_grad_64(&fine,tf,self.cfg.loss_kind);
+        Ok(V4ResearchFullSourceLoss{
+            loss:lc.saturating_add(lf),coarse_loss:lc,fine_loss:lf,
+            source_scores:scores,
+            original_source_scores:original_scores,
+            source_weights:weights,
+            source_slots:voted,
+            source_tokens:(start..end).map(|e|mem.tokens[e]).collect(),
+            original_sparse_positive:(start..end).map(|e|
+                kv.picked.iter().zip(&kv.p).any(|(&ix,&w)|ix==e&&w>0)
+            ).collect(),
+            gate_q15:gates[0],
+            raw_coarse,raw_target_fine:raw_fine,coarse,target_fine:fine,
+            target_coarse:tc,target_fine_index:tf,
+            physical_start:start,
+        })
+    }
+
+    /// AR-017 target-free counterfactual final lexical copy read.
+    /// The original upstream KV residual remains sparse and unchanged.
+    /// No future target or gold memory source can enter this method.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_full_source_greedy(
+        &self,token:u16,session:&ButterflyV4Session,
+    ) -> Result<(u16,usize)> {
+        // Use the causal input token as a dummy solely to obtain the
+        // target-independent 64 coarse scores under original native hidden state.
+        let out=self.research_native_full_source_lexical_loss(
+            token,token,session,None,false,
+        )?;
+        let coarse=(0..HIER_COARSE).filter(|&c|
+            (0..HIER_FINE).any(|f|
+                self.is_admissible_output_token(
+                    usize::from(self.vocab_inv[c*HIER_FINE+f])
+                )
+            )
+        ).max_by(|&a,&b|out.coarse[a].cmp(&out.coarse[b]).then_with(||b.cmp(&a)))
+            .ok_or_else(||invalid("AR-017 no admissible coarse output"))?;
+        let dummy=(0..HIER_FINE).map(|f|self.vocab_inv[coarse*HIER_FINE+f])
+            .find(|&tok|self.is_admissible_output_token(usize::from(tok)))
+            .ok_or_else(||invalid("AR-017 no admissible target cell dummy"))?;
+        let conditional=self.research_native_full_source_lexical_loss(
+            token,dummy,session,None,false,
+        )?;
+        if conditional.target_coarse!=coarse{
+            return Err(invalid("AR-017 dummy fine output cell mismatch"));
+        }
+        let f=(0..HIER_FINE).filter(|&f|
+            self.is_admissible_output_token(
+                usize::from(self.vocab_inv[coarse*HIER_FINE+f])
+            )
+        ).max_by(|&a,&b|
+            conditional.target_fine[a].cmp(&conditional.target_fine[b])
+                .then_with(||b.cmp(&a))
+        ).ok_or_else(||invalid("AR-017 no admissible fine candidate"))?;
+        Ok((self.vocab_inv[coarse*HIER_FINE+f],coarse))
+    }
+
+    /// AR-017 bounded batched native hierarchical next-BPE loss differences.
+    /// Each original physical source score is independently shifted ±1024,
+    /// with no target-conditioned source choice; target is used only in
+    /// the original native loss_and_grad_64 of coarse and target-cell fine.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_full_source_batch_credit(
+        &self,
+        token:u16,
+        target:u16,
+        session:&ButterflyV4Session,
+    ) -> Result<V4ResearchFullSourceBatch> {
+        let original_sparse=self.research_native_full_source_lexical_loss(
+            token,target,session,None,true,
+        )?;
+        let full_source=self.research_native_full_source_lexical_loss(
+            token,target,session,None,false,
+        )?;
+        let greedy=self.research_native_frame_greedy(
+            token,session,[Q15_ONE,0,0,0]
+        )?.greedy_token;
+        if original_sparse.original_source_scores!=full_source.original_source_scores
+            || original_sparse.gate_q15!=full_source.gate_q15
+            || original_sparse.raw_coarse!=full_source.raw_coarse
+            || original_sparse.raw_target_fine!=full_source.raw_target_fine
+            || original_sparse.target_coarse!=full_source.target_coarse
+            || original_sparse.target_fine_index!=full_source.target_fine_index
+            || original_sparse.source_tokens!=full_source.source_tokens {
+            return Err(invalid("AR-017 sham and full-source native state mismatch"));
+        }
+        let original_scores=&full_source.source_scores;
+        let lo=full_source.physical_start;
+        let n=original_scores.len();
+        let eval=|scores:&[i32]| -> Result<(u64,u64,u64,Vec<i32>)>{
+            let min=i64::from(*scores.iter().min().unwrap());
+            let u=scores.iter().map(|&z|65_536+i64::from(z)-min).collect::<Vec<_>>();
+            let den=u.iter().sum::<i64>();
+            let mut weight=u.iter().map(|&x|(32768*x/den) as i32).collect::<Vec<_>>();
+            let remaining=(32768-weight.iter().map(|&x|i64::from(x)).sum::<i64>()) as usize;
+            let mut indices=(0..n).collect::<Vec<_>>();
+            indices.sort_by(|&a,&b|
+                (32768*u[b]%den).cmp(&(32768*u[a]%den)).then_with(||a.cmp(&b))
+            );
+            for &e in indices.iter().take(remaining) {weight[e]+=1;}
+            if weight.iter().any(|&x|x<=0){
+                return Err(invalid("AR-017 finite candidate not full support"));
+            }
+            let slots=full_source.source_slots.iter().zip(&weight).map(|(&(s,_),&w)|(s,w))
+                .collect::<Vec<_>>();
+            let cc=kv_copy_coarse(&slots);
+            let ff=kv_copy_fine(&slots,full_source.target_coarse);
+            let mut c=[0i32;HIER_COARSE];
+            let mut f=[0i32;HIER_FINE];
+            for j in 0..HIER_COARSE{
+                c[j]=kv_mix_heads(full_source.raw_coarse[j],&[(cc[j],full_source.gate_q15)]);
+            }
+            for j in 0..HIER_FINE{
+                f[j]=kv_mix_heads(full_source.raw_target_fine[j],&[(ff[j],full_source.gate_q15)]);
+            }
+            let (lc,_)=loss_and_grad_64(&c,full_source.target_coarse,self.cfg.loss_kind);
+            let (lf,_)=loss_and_grad_64(&f,full_source.target_fine_index,self.cfg.loss_kind);
+            Ok((lc.saturating_add(lf),lc,lf,weight))
+        };
+        let original_eval=eval(original_scores)?;
+        if original_eval.0!=full_source.loss
+            || original_eval.1!=full_source.coarse_loss
+            || original_eval.2!=full_source.fine_loss
+            || original_eval.3!=full_source.source_weights {
+            return Err(invalid("AR-017 internal full source baseline loss mismatch"));
+        }
+        let (full_greedy,full_greedy_coarse)=
+            self.research_native_full_source_greedy(token,session)?;
+        let mut finite=Vec::with_capacity(n);
+        for j in 0..n {
+            let mut plus=original_scores.clone();
+            let mut minus=original_scores.clone();
+            plus[j]=plus[j].checked_add(1024).ok_or_else(||invalid("AR-017 plus overflow"))?;
+            minus[j]=minus[j].checked_sub(1024).ok_or_else(||invalid("AR-017 minus overflow"))?;
+            let p=eval(&plus)?;
+            let m=eval(&minus)?;
+            finite.push(V4ResearchFullSourceFinite {
+                physical_entry:lo+j,
+                original_sparse_positive:full_source.original_sparse_positive[j],
+                base_q15_weight:full_source.source_weights[j],
+                plus_q15_weight:p.3[j],
+                minus_q15_weight:m.3[j],
+                plus_loss:p.0,minus_loss:m.0,
+                plus_coarse_loss:p.1,minus_coarse_loss:m.1,
+                plus_fine_loss:p.2,minus_fine_loss:m.2,
+            });
+        }
+        Ok(V4ResearchFullSourceBatch{
+            original_sparse,full_source,finite,
+            original_model_greedy:greedy,
+            full_source_greedy:full_greedy,
+            full_source_greedy_coarse:full_greedy_coarse,
         })
     }
 

@@ -1,0 +1,32 @@
+   Compiling ncq-ar017-full-source-ntp-credit v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar017)
+warning: variable `source_original_positive` is assigned to, but never used
+   --> src/bin/audit.rs:196:9
+    |
+196 |     let mut source_original_positive = 0usize;
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = note: consider using `_source_original_positive` instead
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: value assigned to `source_original_positive` is never read
+   --> src/bin/audit.rs:340:9
+    |
+340 |         source_original_positive += usize::from(excluded[correct_slot_source]);
+    |         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    |
+    = help: maybe it is overwritten before being read?
+    = note: `#[warn(unused_assignments)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ncq-ar017-full-source-ntp-credit` (bin "ncq-ar017-full-source-ntp-credit" test) generated 1 warning
+warning: `ncq-ar017-full-source-ntp-credit` (bin "audit" test) generated 2 warnings
+    Finished `test` profile [unoptimized] target(s) in 0.79s
+     Running unittests src/bin/audit.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/audit-0002988dad06994a)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar017_full_source_ntp_credit-5636b0ff88c2a3cd)
