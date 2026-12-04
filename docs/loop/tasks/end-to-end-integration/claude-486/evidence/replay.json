@@ -1,0 +1,23 @@
+{
+  "unit": "claude-486",
+  "host": "wick (CPU, bare metal)",
+  "branch_commit": "7e8faeecc6e31365033dd4e864f59a72ec5e23f2",
+  "build": "cargo build --release -p uor-r4-integer --features chat-client,butterfly-v4-client --bin uor-chat",
+  "uor_chat_sha256": "0141bc51237fe03811572309069519ed2e4173fd8910f851c6725d74b2122a83",
+  "checkpoint": "claude-468 s5000 kv-ptr-adv.uorbfy04",
+  "checkpoint_sha256": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "client_script": "claude-466/gate0f/fresh-client.sh (unchanged)",
+  "conversations": 256,
+  "conversation_roles": "user,user,user on 256/256",
+  "client_errors": 0,
+  "stops": {
+    "eos": 256
+  },
+  "wall_seconds": 37,
+  "projection": "jq -c \"[.[] | [.k, .reply, .stop]]\" replies.json",
+  "replies_sha256": "a241932831e352d1b9f2c5f4dbf7f04cba85a508a0b397f2597090c3a6254246",
+  "reference": "claude-468/evidence/run1/kv-ptr-adv-fresh-client-replies.json",
+  "reference_sha256": "a241932831e352d1b9f2c5f4dbf7f04cba85a508a0b397f2597090c3a6254246",
+  "cmp": "identical"
+}
