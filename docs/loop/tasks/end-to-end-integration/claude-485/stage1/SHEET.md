@@ -91,7 +91,7 @@ The oracles:
 - **O2, CUDA = CPU forward and backward:** extends antigravity-7's Gate-2 pure-integer parity to attention on.
   - Required: `loss_diffs = 0`, `grad_diffs = 0`, `state_diffs = 0`.
   - Cases: `D = 64`, `256` and `512`; 1–4 attention layers; a window wrap; BOS at t = 0 and mid-stream; carry carried over, with picks into the previous window.
-- **O3, CPU gradient against central finite differences:** for each new parameter family (`norm_a`, Wq, Wk, Wv, Wo, gq, gk, g), with the existing test's tolerance pattern. f64 appears only in the test.
+- **O3, CPU gradient against central finite differences:** for each new parameter family (`norm_a`, Wq, Wk, Wv, Wo, gq, gk, g), with the existing test's tolerance pattern. f64 appears only in the test. At least one case has a negative signed sparsemax sum that |S| does not divide, and asserts that it occurs, so the floor rule for negative sums is exercised (O2 then compares it with CUDA).
 - **O4, cross-machine replay:** the replay digest must be equal on Wick's GPU, Wick's CPU and the M1 laptop, for 64 fixed `D87` held-out prompts (not a panel), 16 of them longer than 512 tokens.
   - Run before the smoke pair on a random live-attention `D = 512` checkpoint.
   - Run again on A's step-1,000 checkpoint.
@@ -100,14 +100,14 @@ The oracles:
   - PTX float: `\.(f16|f16x2|bf16|bf16x2|f32|f64|tf32|e4m3|e5m2|e4m3x2|e5m2x2|approx|ftz)\b`
   - PTX divide: `\b(div|rem)\.(u|s|b)(16|32|64)\b`
   - PTX MMA: `\b(mma|wmma|wgmma|tcgen05\.mma)\b`
-  - SASS float: antigravity-7's opcode list (`FADD … MUFU|RRO`), with its move-alias exemption `\bHFMA2\s+R\d+,\s*-RZ,\s*RZ,` (a register zeroing move, not float arithmetic) applied on `sm_89` too. The count of exempted lines is reported.
+  - SASS float: antigravity-7's opcode list (`FADD … MUFU|RRO`), with its move-alias exemption widened for sm_8x printing: `\bHFMA2(\.MMA)?\s+R\d+,\s*-RZ,\s*RZ,` (a register zeroing move, not float arithmetic). The count of exempted lines is reported. Baseline, measured 2026-12-04: the current claude-457 kernel compiled for `sm_89` on Wick (`nvcc -cubin -O3`, 225,395 SASS lines) has 0 lines matching the SASS float list, 0 MMA lines and 0 `HFMA2` lines; its register moves print as `IMAD.MOV`.
   - PTX lines are filtered as antigravity-7's `ptx_code_lines` does: comments and directives are dropped before matching.
   - SASS MMA: `(HMMA|IMMA|BMMA|DMMA|QMMA|GMMA|WMMA|UTCMMA)`
 
   Static shared memory must also stay within 49,152 B.
 - **Negative gates (each oracle must be able to fail):**
   - O2 is rerun with sparsemax τ shifted by +1 on the GPU only, and must fail.
-  - O1 has one case built so that two entries tie exactly at the 8th pick (identical keys written at two positions). The case asserts the tie happens. O1 is then rerun on that case with the prepared path's tie rule reversed, and must fail.
+  - O1 has one case built so that two entries tie exactly at the 8th pick (identical keys written at two positions, with different values). The case asserts three things: the tie happens, the two tied entries' values differ, and the 8th pick is inside the sparsemax support (p > 0). Without all three, reversing the tie rule cannot change the output. O1 is then rerun on that case with the prepared path's tie rule reversed, and must fail.
   - O3 is rerun with the mean term dropped from the sparsemax backward, and must fail.
   - O6 is run on a deliberately compiled one-line float kernel, and must flag it.
   - Each restored build is rebuilt and passes again.
@@ -169,4 +169,4 @@ The oracles:
 - Evidence: parity outputs, the PTX scan, both loss curves (step, loss), and M1 timing.
 - Not committed: checkpoints, corpus or data.
 
-TEST FITNESS: PENDING (round 1 at 0055366b, non-author fresh context, 2026-12-04: NOT FIT. Blocker: with g = 0 the oracles could not see the attention; fixed by live-attention cases, nonzero-gradient and flag-off-difference asserts, and negative gates. Should-fix 2–8 and nits 9–11 taken: O4 before and after the smoke run, a separate attention seed stream, a g switch-on test and Δg log, the pinned recipe and batch rule, rule 3b, the backward order and window rule, a wall-clock cap and launch check, the width note, the O6 regexes, the clamp rule. Round 2 at ef90095f: NOT FIT on four should-fix findings, all taken: a forced-tie O1 case before its tie-rule negative gate; the switch-on test at the run's step-1 optimizer state (lr_q8 550); a health check and logged extension at 2× the estimate instead of a hard cap; the SASS move-alias exemption and PTX comment filter ported. Nits taken: g, gq, gk ranges exclude the avoided values; O4's second-run failure voids the smoke result; a wait rule below batch 32; rule 3b's two failures named apart; an O3 negative gate; the floor rule for the sparsemax mean. Round 3 pending.)
+TEST FITNESS: PENDING (round 1 at 0055366b, non-author fresh context, 2026-12-04: NOT FIT. Blocker: with g = 0 the oracles could not see the attention; fixed by live-attention cases, nonzero-gradient and flag-off-difference asserts, and negative gates. Should-fix 2–8 and nits 9–11 taken: O4 before and after the smoke run, a separate attention seed stream, a g switch-on test and Δg log, the pinned recipe and batch rule, rule 3b, the backward order and window rule, a wall-clock cap and launch check, the width note, the O6 regexes, the clamp rule. Round 2 at ef90095f: NOT FIT on four should-fix findings, all taken: a forced-tie O1 case before its tie-rule negative gate; the switch-on test at the run's step-1 optimizer state (lr_q8 550); a health check and logged extension at 2× the estimate instead of a hard cap; the SASS move-alias exemption and PTX comment filter ported. Nits taken: g, gq, gk ranges exclude the avoided values; O4's second-run failure voids the smoke result; a wait rule below batch 32; rule 3b's two failures named apart; an O3 negative gate; the floor rule for the sparsemax mean. Round 3 at dc7b7d86: NOT FIT on two should-fix findings, both taken: the forced-tie case also asserts different values and a tied 8th pick inside the support; the SASS alias exemption is widened to `HFMA2(.MMA)?` for sm_8x, with a measured sm_89 baseline of 0 float, 0 MMA and 0 HFMA2 lines. Nit taken: an O3 case with a negative sum that |S| does not divide. Round 4 pending.)
