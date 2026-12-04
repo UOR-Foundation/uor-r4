@@ -27,8 +27,11 @@ on:
       - 'crates/uor-r4-tokenizer/**'
       - 'crates/uor-r4-native-vector/**'
       - 'crates/uor-r4-vision/**'
-      - 'crates/uor-r4-discrete/count-runtime/**'
-      - 'crates/uor-r4-discrete/reader-runtime/**'
+      # The count and reader runtime crates compile source from the parent
+      # crate's src/ (`[lib] path = "../src/..."`), so the filter names that folder.
+      - 'crates/uor-r4-discrete/**'
+      - 'Cargo.toml'
+      - 'third_party/arrayref/**'
       - 'web/studio/build_serve_wasm.sh'
       - 'Cargo.lock'
       - 'rust-toolchain.toml'
@@ -85,14 +88,16 @@ jobs:
       - name: Build the Studio WASM library (wasm32, reader-serving,butterfly-v4-serving)
         env:
           CARGO_TARGET_DIR: local/serving-target
-          # The same flag build_serve_wasm.sh passes to wasm-pack.
+          # The same flag build_serve_wasm.sh passes to wasm-pack. It replaces the
+          # wasm32 rustflags in .cargo/config.toml (+simd128, stack size), exactly as
+          # in that script; do not drop it, or CI builds a different binary.
           RUSTFLAGS: '-C target-feature=-simd128'
         run: >
           cargo build --release --locked --lib -p uor-r4-integer
           --target wasm32-unknown-unknown
           --features reader-serving,butterfly-v4-serving
 
-      - name: Check every serving and client feature (library and binaries)
+      - name: Check each listed serving and client feature (library and binaries)
         env:
           CARGO_TARGET_DIR: local/serving-target
         shell: bash
