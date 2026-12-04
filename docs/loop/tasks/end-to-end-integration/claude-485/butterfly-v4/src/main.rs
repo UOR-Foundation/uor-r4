@@ -21,6 +21,7 @@ mod gate0d_train;
 mod gate0f_data;
 mod fresh256;
 mod ptx_scan;
+mod replay485;
 #[cfg(feature = "cuda")]
 mod gate0c;
 
@@ -1968,13 +1969,28 @@ where
         let off = offs[0] as usize;
         let len = (lens[0] as usize).min(65);
         let mut sess = model.new_session();
+        // With a copy pointer the mass is of the mixed scores (claude-485): the votes come from
+        // a prepared session stepped alongside, as in the `finite` oracle. Without one they are
+        // `None` and this is the plain mass, as before.
+        let prepared = ButterflyV4Prepared::from_model(model).map_err(|e| e.to_string())?;
+        let mut fast_sess = prepared.new_session();
         for pos in 0..len - 1 {
             if flat_t[off + pos] == 0 && pos > 0 {
                 sess.reset();
+                fast_sess.reset();
             }
             let out = model.step(flat_t[off + pos], &mut sess).map_err(|e| e.to_string())?;
+            prepared
+                .step_greedy(flat_t[off + pos], &mut fast_sess)
+                .map_err(|e| e.to_string())?;
+            let votes = prepared.last_copy_votes(&fast_sess);
             let m_cpu = model
-                .target_q48_mass(&out.hidden_coarse_q15, &out.hidden_fine_q15, flat_t[off + pos + 1])
+                .target_q48_mass_with_votes(
+                    &out.hidden_coarse_q15,
+                    &out.hidden_fine_q15,
+                    flat_t[off + pos + 1],
+                    votes.as_ref(),
+                )
                 .map_err(|e| e.to_string())?;
             if m_cpu != masses[off + pos + 1] || out.greedy_token != greedy[off + pos + 1] {
                 cpu_spot_diffs += 1;
@@ -2278,7 +2294,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     let corpus_dir = PathBuf::from(flag_val(args, "--corpus-dir")?);
     let heldout_path = PathBuf::from(flag_val(args, "--heldout")?);
     let tok_path = PathBuf::from(flag_val(args, "--tokenizer")?);
-    let m2_dir = PathBuf::from(flag_val(args, "--m2-dir")?);
+    let m2_dir = opt_flag(args, "--m2-dir").map(PathBuf::from);
     let out_ckpt = PathBuf::from(flag_val(args, "--out-ckpt")?);
     let out_report = PathBuf::from(flag_val(args, "--out-report")?);
     let out_replay = opt_flag(args, "--out-replay").map(PathBuf::from);
@@ -2326,6 +2342,26 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     }
     // Optional folder that receives one saved model per finished stage. Off unless given.
     let stage_ckpt_dir = opt_flag(args, "--stage-ckpt-dir").map(PathBuf::from);
+    // claude-485 Stage 1 smoke run. `--attn-layers 2,4,6,8` adds in-trunk attention (g = 0 at
+    // init); `--exit-head kv-ptr-adv` adds the advancing copy head (with `--kv-trunk-grad`, kv_on
+    // bits 1|2|4|8); `--max-steps` caps the run and its schedule; `--step-log` writes one line
+    // per step plus the steps-1..=`--g-log-steps` gain log; `--smoke` skips the M2/E2-E4 evals.
+    let attn_layers: Vec<usize> = match opt_flag(args, "--attn-layers") {
+        Some(s) if !s.is_empty() && s != "none" => s
+            .split(',')
+            .map(|x| x.parse().map_err(|_| format!("--attn-layers: bad layer `{x}`")))
+            .collect::<Res<Vec<usize>>>()?,
+        _ => Vec::new(),
+    };
+    let exit_head = opt_flag(args, "--exit-head");
+    let kv_trunk_grad = has_flag(args, "--kv-trunk-grad");
+    if kv_trunk_grad && exit_head.is_none() {
+        return Err("--kv-trunk-grad needs --exit-head".to_owned());
+    }
+    let max_steps: Option<usize> = opt_flag(args, "--max-steps").and_then(|s| s.parse().ok());
+    let step_log_path = opt_flag(args, "--step-log").map(PathBuf::from);
+    let g_log_steps: u64 = opt_flag(args, "--g-log-steps").and_then(|s| s.parse().ok()).unwrap_or(10);
+    let smoke = has_flag(args, "--smoke");
 
     if pretrain_stages == 0 {
         return Err("pretrain_stages must be >= 1".to_owned());
@@ -2337,7 +2373,12 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     let tok_bytes = read_and_pin(&tok_path, Some(PIN_TOKENIZER_SHA256), "tokenizer.json")?;
     let tok = ByteBpeTokenizer::from_tokenizer_json_bytes(&tok_bytes)
         .ok_or_else(|| "failed to load tokenizer.json".to_owned())?;
-    let m2_cases = load_fresh256_cases(&m2_dir, &tok)?;
+    // The M2 panel is read only for the E3 eval, which `--smoke` skips.
+    let m2_cases = if smoke {
+        Vec::new()
+    } else {
+        load_fresh256_cases(m2_dir.as_deref().ok_or("missing --m2-dir")?, &tok)?
+    };
     let mut tok_byte_lens = vec![0u64; HIER_VOCAB];
     for id in 0..HIER_VOCAB {
         tok_byte_lens[id] = tok.decode(&[id as u32]).len() as u64;
@@ -2421,10 +2462,20 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     drop(train_toks);
     drop(train_mask);
 
+    let step_cap = max_steps.unwrap_or(usize::MAX);
+    if let Some(m) = max_steps {
+        if stage_plans.len() != 1 || stage_plans[0].3.steps < m {
+            return Err(format!(
+                "--max-steps {m} needs one stage of at least {m} steps (stages {}, steps {})",
+                stage_plans.len(),
+                stage_plans.first().map_or(0, |p| p.3.steps)
+            ));
+        }
+    }
     let pretrain_total_steps: u64 = stage_plans
         .iter()
         .filter(|(_, is_sft, _, _)| !*is_sft)
-        .map(|(_, _, _, p)| p.steps as u64)
+        .map(|(_, _, _, p)| p.steps.min(step_cap) as u64)
         .sum();
     let sft_total_steps: u64 = stage_plans
         .iter()
@@ -2446,8 +2497,40 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     model.init_carry_bands(carry_band).map_err(|e| e.to_string())?;
     let perm = vocab_table_perm(&vocab_table, &train_counts)?;
     model.set_vocab_perm(perm).map_err(|e| e.to_string())?;
-    let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros(cfg);
+    if let Some(ref arm) = exit_head {
+        // The exit head is built exactly as gate0b-train builds it on a fresh base (output gain
+        // 256, the read's own seed), so its parameters do not depend on the attention flag.
+        model = gate0b::prepare_train_base(
+            &model.to_bytes(),
+            arm,
+            false,
+            seed ^ gate0::KV_SEED_SALT,
+            256,
+            1,
+        )?;
+    }
+    if !attn_layers.is_empty() {
+        model.enable_trunk_attn(attn_layers.clone()).map_err(|e| e.to_string())?;
+    }
+    let mut adam =
+        uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
     let mut gpu = cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch_size, seq_len)?;
+    if kv_trunk_grad {
+        gpu.set_kv_trunk_grad(true)?;
+    }
+    println!(
+        "[v4 build] attn_layers={attn_layers:?} exit_head={exit_head:?} kv_trunk_grad={kv_trunk_grad} max_steps={max_steps:?} smoke={smoke} params={}",
+        model.param_count()
+    );
+    let mut step_log = match &step_log_path {
+        Some(p) => Some(std::io::BufWriter::new(File::create(p).map_err(|e| e.to_string())?)),
+        None => None,
+    };
+    // Per attention block: the output gain before the step, for the steps-1..=N |Δg| log.
+    let gains = |m: &ButterflyV4Model| -> Vec<Vec<i16>> {
+        m.attn.as_ref().map_or(Vec::new(), |a| a.blocks.iter().map(|b| b.g_q12.clone()).collect())
+    };
+    let mut g_prev = gains(&model);
 
     let eos_id = EOS_ID;
     let t_start = Instant::now();
@@ -2509,9 +2592,10 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
         let mut win_loss_mid = 0u64;
         let mut win_loss_last = 0u64;
         let mut window_curve = Vec::new();
-        let mid_step = plan.steps / 2;
+        let n_steps = plan.steps.min(step_cap);
+        let mid_step = n_steps / 2;
 
-        for k in 0..plan.steps {
+        for k in 0..n_steps {
             let off = k * seq_len;
             for bi in 0..batch_size {
                 b_toks[bi * stride..(bi + 1) * stride]
@@ -2540,7 +2624,43 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             let step_seed = seed ^ (global_step.wrapping_mul(0x9E37_79B9_7F4A_7C15));
             gpu.apply_adamw_step(step_seed, lr_now, wd_shift, eps, true, learn_pkm_keys)?;
 
-            if (k + 1) % 100 == 0 || k + 1 == plan.steps {
+            if let Some(w) = step_log.as_mut() {
+                use std::io::Write;
+                let step_loss = (bloss / u128::from(bsup.max(1))) as u64;
+                writeln!(w, "step {global_step} loss_q15 {step_loss} sup {bsup} lr_q8 {lr_now}")
+                    .map_err(|e| e.to_string())?;
+                if !g_prev.is_empty() && global_step <= g_log_steps {
+                    gpu.download_into(&mut model, &mut adam)?;
+                    let g_now = gains(&model);
+                    let mut any_moved = false;
+                    for (bi, (now, prev)) in g_now.iter().zip(&g_prev).enumerate() {
+                        let max_dg = now
+                            .iter()
+                            .zip(prev)
+                            .map(|(a, b)| (i32::from(*a) - i32::from(*b)).abs())
+                            .max()
+                            .unwrap_or(0);
+                        let nonzero = now.iter().filter(|g| **g != 0).count();
+                        any_moved |= max_dg != 0;
+                        writeln!(
+                            w,
+                            "glog step {global_step} layer {} max_abs_dg {max_dg} nonzero_g {nonzero}/{}",
+                            attn_layers[bi],
+                            now.len()
+                        )
+                        .map_err(|e| e.to_string())?;
+                    }
+                    w.flush().map_err(|e| e.to_string())?;
+                    // SHEET switch-on check, on the run's own first batch and optimizer state:
+                    // the step-1 AdamW update of `g` must be nonzero, or the run stops here.
+                    if global_step == 1 && !any_moved {
+                        return Err("switch-on check FAILED: step-1 update of g is 0 in every attention layer".to_owned());
+                    }
+                    g_prev = g_now;
+                }
+            }
+
+            if (k + 1) % 100 == 0 || k + 1 == n_steps {
                 let elapsed_ms = st_t0.elapsed().as_millis().max(1);
                 let tok_s = (u128::from(st_tok_sum) * 1000) / elapsed_ms;
                 let mean_loss = (st_loss_sum / u128::from(st_sup_sum.max(1))) as u64;
@@ -2553,7 +2673,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
                 println!(
                     "  [v4 stage {stage_num}/{total_stages} ({phase}) {}/{} gstep={global_step}] win_loss_q15={win_loss} st_loss_q15={mean_loss} tok/s={tok_s} lr_q8={lr_now}",
                     k + 1,
-                    plan.steps
+                    n_steps
                 );
                 win_loss_sum = 0;
                 win_sup_sum = 0;
@@ -2614,7 +2734,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
         stage_logs.push(json!({
             "stage": stage_num,
             "phase": phase,
-            "steps_in_stage": plan.steps,
+            "steps_in_stage": n_steps,
             "steps_total": global_step,
             "dialogues_in_stage": plan.total_dialogues,
             "tokens_seen": plan.total_tokens,
@@ -2682,6 +2802,10 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             .map_err(|e| e.to_string())?;
     }
 
+    // `--smoke` (claude-485 Stage 1) runs no free-running, M2 or checkable evals.
+    let (best_unwrapped, sft_unwrapped) = if smoke {
+        (json!("skipped: --smoke"), json!("skipped: --smoke"))
+    } else {
     let e2 = eval_e2_freerun_cpu(&cold_prepared, &tok, &dev_recs, 200, 128)?;
     let e3 = eval_e3_m2_unwrapped_cpu(&cold_prepared, &tok, &m2_cases)?;
     let e4 = eval_e4_checkable_cpu(&cold_prepared, &tok)?;
@@ -2703,6 +2827,8 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
         }
     } else {
         best_unwrapped.clone()
+    };
+        (best_unwrapped, sft_unwrapped)
     };
 
     let report = json!({
@@ -2730,6 +2856,11 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             "wd_shift": wd_shift,
             "eps": eps,
             "seed": seed,
+            "attn_layers": attn_layers,
+            "exit_head": exit_head,
+            "kv_trunk_grad": kv_trunk_grad,
+            "max_steps": max_steps,
+            "smoke": smoke,
             "carry_band_code": best_model.carry_band_code,
             "vocab_table": vocab_table,
             "param_count": best_model.param_count(),
@@ -2740,6 +2871,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
         "best_stage": best_stage,
         "best_dev_e1_all_micro_bpb": best_dev_mbpb,
         "stages": stage_logs,
+        "attn_final": attn_gain_summary(&best_model),
         "unwrapped_eval_best_cold": best_unwrapped,
         "unwrapped_eval_sft_cold": sft_unwrapped,
     });
@@ -3021,6 +3153,10 @@ fn main() -> Res<()> {
         "gate0-train" => gate0::cmd_gate0_train(&args[2..]),
         "ptx-scan" => ptx_scan::cmd_ptx_scan(&args[2..]),
         #[cfg(feature = "cuda")]
+        "replay-prompts" => replay485::cmd_replay_prompts(&args[2..]),
+        "replay-digest" => replay485::cmd_replay_digest(&args[2..]),
+        "replay-live-ckpt" => replay485::cmd_replay_live_ckpt(&args[2..]),
+        #[cfg(feature = "cuda")]
         "finite" => cmd_finite(&args[2..]),
         #[cfg(feature = "cuda")]
         "train-int" => cmd_train_int(&args[2..]),
@@ -3268,4 +3404,29 @@ mod tests {
             4_229_183
         );
     }
+}
+
+/// claude-485: per attention layer, the nonzero count and range of `g`, and the ranges of the
+/// QK-Norm gains `gq` and `gk` (Q12), read from a saved model.
+fn attn_gain_summary(m: &ButterflyV4Model) -> Value {
+    let Some(a) = m.attn.as_ref() else {
+        return json!(null);
+    };
+    let range = |v: &[i16]| json!([v.iter().min().copied().unwrap_or(0), v.iter().max().copied().unwrap_or(0)]);
+    let layers: Vec<Value> = a
+        .layers
+        .iter()
+        .zip(&a.blocks)
+        .map(|(l, b)| {
+            json!({
+                "layer": l,
+                "g_nonzero": b.g_q12.iter().filter(|g| **g != 0).count(),
+                "g_len": b.g_q12.len(),
+                "g_range": range(&b.g_q12),
+                "gq_range": range(&b.gq_q12),
+                "gk_range": range(&b.gk_q12),
+            })
+        })
+        .collect();
+    json!({ "layers": layers })
 }
