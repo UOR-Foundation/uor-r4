@@ -261,3 +261,62 @@ pub fn cmd_replay_live_ckpt(args: &[String]) -> Res<()> {
     );
     Ok(())
 }
+
+/// O5: `o5-roundtrip --ckpt A [--ckpt B ...] --out J`. Each file must parse and re-serialize to
+/// the same bytes; a byte flip at the start, the flag byte (38), the middle, the attention
+/// section's first byte (when present) and the checksum, and a one-byte truncation, must each
+/// be refused. Exits with an error if any check fails.
+pub fn cmd_o5_roundtrip(args: &[String]) -> Res<()> {
+    let out = PathBuf::from(flag_val(args, "--out")?);
+    let paths: Vec<PathBuf> = args
+        .windows(2)
+        .filter(|w| w[0] == "--ckpt")
+        .map(|w| PathBuf::from(&w[1]))
+        .collect();
+    if paths.is_empty() {
+        return Err("give at least one --ckpt".to_owned());
+    }
+    let mut rows = Vec::new();
+    let mut pass = true;
+    for p in &paths {
+        let raw = fs::read(p).map_err(|e| format!("read {}: {e}", p.display()))?;
+        let m = ButterflyV4Model::from_bytes(&raw).map_err(|e| format!("{}: {e}", p.display()))?;
+        let same = m.to_bytes() == raw;
+        let mut flips = vec![0usize, 38, raw.len() / 2, raw.len() - 1];
+        if let Some(a) = m.attn.as_ref() {
+            // The section is the last 4 + 4·blocks + 2·params bytes before the 8-byte checksum.
+            let sec = 4 + 4 * a.blocks.len() + 2 * a.param_count();
+            flips.push(raw.len() - 8 - sec);
+        }
+        let mut refused = Vec::new();
+        for &at in &flips {
+            let mut bad = raw.clone();
+            bad[at] ^= 0x5A;
+            refused.push(
+                json!({"flip_at": at, "refused": ButterflyV4Model::from_bytes(&bad).is_err()}),
+            );
+        }
+        let trunc_refused = ButterflyV4Model::from_bytes(&raw[..raw.len() - 1]).is_err();
+        let all_refused = trunc_refused && refused.iter().all(|r| r["refused"] == true);
+        pass &= same && all_refused;
+        rows.push(json!({
+            "file": p.file_name().map(|f| f.to_string_lossy().into_owned()),
+            "bytes": raw.len(),
+            "sha256": sha256_hex(&raw),
+            "attn_layers": m.attn.as_ref().map(|a| a.layers.clone()),
+            "has_read": m.kv.is_some(),
+            "roundtrip_byte_identical": same,
+            "tamper": refused,
+            "truncation_refused": trunc_refused,
+        }));
+    }
+    let v = json!({"schema": "uor-r4.claude-485-o5/1", "files": rows, "pass": pass});
+    let text = serde_json::to_string_pretty(&v).map_err(|e| e.to_string())? + "\n";
+    fs::write(&out, &text).map_err(|e| e.to_string())?;
+    print!("{text}");
+    if pass {
+        Ok(())
+    } else {
+        Err("O5 FAILED".to_owned())
+    }
+}

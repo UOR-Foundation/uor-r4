@@ -3156,6 +3156,7 @@ fn main() -> Res<()> {
         "replay-prompts" => replay485::cmd_replay_prompts(&args[2..]),
         "replay-digest" => replay485::cmd_replay_digest(&args[2..]),
         "replay-live-ckpt" => replay485::cmd_replay_live_ckpt(&args[2..]),
+        "o5-roundtrip" => replay485::cmd_o5_roundtrip(&args[2..]),
         #[cfg(feature = "cuda")]
         "finite" => cmd_finite(&args[2..]),
         #[cfg(feature = "cuda")]
