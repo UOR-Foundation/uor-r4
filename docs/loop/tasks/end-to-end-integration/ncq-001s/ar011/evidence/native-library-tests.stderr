@@ -1,0 +1,3 @@
+   Compiling uor-r4-native-vector v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/crates/uor-r4-native-vector)
+    Finished `test` profile [unoptimized] target(s) in 12.61s
+     Running unittests src/lib.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/uor_r4_native_vector-49967718c237c937)
