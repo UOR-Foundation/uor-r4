@@ -1,0 +1,7 @@
+warning: unused import: `KV_KEY_DIM`
+ --> src/bin/audit.rs:6:30
+  |
+6 |  butterfly_kvread::{kv_score,KV_KEY_DIM},
+  |                              ^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
