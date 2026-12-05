@@ -1,0 +1,171 @@
+{
+  "direct_by_mask": {
+    "joint_b_out": {
+      "clamped_minus": 0,
+      "clamped_plus": 0,
+      "loss_nonflat": 3,
+      "pairs": 9,
+      "small_nonflat": 0,
+      "support_changes_between_signs": 3
+    },
+    "joint_full": {
+      "clamped_minus": 0,
+      "clamped_plus": 0,
+      "loss_nonflat": 5,
+      "pairs": 9,
+      "small_nonflat": 2,
+      "support_changes_between_signs": 1
+    },
+    "wk_full": {
+      "clamped_minus": 0,
+      "clamped_plus": 0,
+      "loss_nonflat": 3,
+      "pairs": 9,
+      "small_nonflat": 0,
+      "support_changes_between_signs": 2
+    },
+    "wq_full": {
+      "clamped_minus": 0,
+      "clamped_plus": 0,
+      "loss_nonflat": 4,
+      "pairs": 9,
+      "small_nonflat": 1,
+      "support_changes_between_signs": 1
+    }
+  },
+  "frozen_checkpoint_and_tokenizer_verified": true,
+  "independently_rederived_full_native_gradient": false,
+  "learning_gate": {
+    "pass": false,
+    "performed": false,
+    "reason": "S46 causal optimizer-reachability experiment; no qualified original NTP-derived learning gradient after hard mechanistic gates",
+    "stage": "learning_gate"
+  },
+  "mechanism_gate": {
+    "finite_mechanism_pass": true,
+    "finite_nonflat_joint": 5,
+    "finite_nonflat_joint_below_or_equal512": 2,
+    "native_optimizer_mechanism_pass": false,
+    "optimizer_loss_changes": 0,
+    "optimizer_support_changes": 0,
+    "optimizer_true_weight_moved": 48,
+    "pass": false,
+    "stage": "mechanism_gate",
+    "surrogate_gradient_direction_matches": 6
+  },
+  "no_source_oracle_training": true,
+  "no_training_method_qualified": true,
+  "optimizer_by_mask": {
+    "joint_b_out": {
+      "large_gradient_weight_moved": 6,
+      "medium_gradient_weight_moved": 6,
+      "small_gradient_weight_moved": 0,
+      "source_support_changed": 0,
+      "train_loss_changed": 0,
+      "trials": 18,
+      "weight_moved": 12
+    },
+    "joint_full": {
+      "large_gradient_weight_moved": 6,
+      "medium_gradient_weight_moved": 6,
+      "small_gradient_weight_moved": 0,
+      "source_support_changed": 0,
+      "train_loss_changed": 0,
+      "trials": 18,
+      "weight_moved": 12
+    },
+    "wk_full": {
+      "large_gradient_weight_moved": 6,
+      "medium_gradient_weight_moved": 6,
+      "small_gradient_weight_moved": 0,
+      "source_support_changed": 0,
+      "train_loss_changed": 0,
+      "trials": 18,
+      "weight_moved": 12
+    },
+    "wq_full": {
+      "large_gradient_weight_moved": 6,
+      "medium_gradient_weight_moved": 6,
+      "small_gradient_weight_moved": 0,
+      "source_support_changed": 0,
+      "train_loss_changed": 0,
+      "trials": 18,
+      "weight_moved": 12
+    }
+  },
+  "optimizer_true_weight_movement_arms": 48,
+  "original_native_backward_nz": 0,
+  "original_s21_test_unopened": true,
+  "receipt_rows": 241,
+  "receipt_sha256": "fefd2079735da659c60fdc1c2e0061d6a2561b8b85e549970e334cfaf851e9be",
+  "replay_checks": {
+    "joint_b_out_seed46_minus4096": {
+      "full_rank1": 2,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 7,
+      "source_margin_sum": -19782,
+      "top8": 10
+    },
+    "joint_b_out_seed46_plus4096": {
+      "full_rank1": 0,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 1,
+      "source_margin_sum": 42442,
+      "top8": 2
+    },
+    "joint_full_seed46_minus4096": {
+      "full_rank1": 0,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 0,
+      "source_margin_sum": -43210,
+      "top8": 0
+    },
+    "joint_full_seed46_plus4096": {
+      "full_rank1": 3,
+      "greedy_next_correct": 2,
+      "positive_sparsemax": 6,
+      "source_margin_sum": -7078,
+      "top8": 14
+    },
+    "wk_full_seed46_minus4096": {
+      "full_rank1": 0,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 0,
+      "source_margin_sum": -48318,
+      "top8": 0
+    },
+    "wk_full_seed46_plus4096": {
+      "full_rank1": 0,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 0,
+      "source_margin_sum": 39049,
+      "top8": 0
+    },
+    "wq_full_seed46_minus4096": {
+      "full_rank1": 0,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 0,
+      "source_margin_sum": 15153,
+      "top8": 0
+    },
+    "wq_full_seed46_plus4096": {
+      "full_rank1": 0,
+      "greedy_next_correct": 0,
+      "positive_sparsemax": 0,
+      "source_margin_sum": 73088,
+      "top8": 2
+    }
+  },
+  "schema": "ncq001s46/independent-audit/1",
+  "stages": {
+    "direct_pair": 36,
+    "gradient_baseline": 1,
+    "input_seal": 1,
+    "learning_gate": 1,
+    "mechanism_gate": 1,
+    "optimizer_trial": 72,
+    "replay": 128,
+    "zero_optimizer": 1
+  },
+  "surrogate_nz": 20352
+}
