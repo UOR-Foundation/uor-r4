@@ -1,6 +1,6 @@
 # Program management
 
-How UOR-R4 is run as a research lab: roles, portfolio, cadence. Written 5 Dec 2026 by the program manager (PM). It layers on CHARTER and AGENTS.md. The only edit to an owner path is one pointer row in AGENTS.md, made under Casey's 5 Dec direction ("you may merge your own github prs and fix anything you'd like in the entire github"). Everything in these files is a proposal until the owner or the PM seat holder accepts it; it is not a rule source (docs/harness/rule-sources.json is unchanged).
+How UOR-R4 is run as a research lab: roles, portfolio, cadence. Written 5 Dec 2026 by the program manager (PM). It layers on CHARTER and AGENTS.md. Owner-path edits (CHARTER 5.2, one sentence; milestones.json M2 headline) are made under Casey's 5 Dec direction ("you may merge your own github prs and fix anything you'd like in the entire github"). Everything in these files is a proposal until the owner or the PM seat holder accepts it; it is not a rule source (docs/harness/rule-sources.json is unchanged).
 
 | File | What |
 |---|---|

@@ -12,6 +12,7 @@ Moved from `AGENTS.md` on 5 Dec 2026 (owner decision, 5 Dec 2026 01:14Z: "2a - y
 | Current plan and approved sequences | [PLAN.md](../../PLAN.md) |
 | The loop: sessions, orders, reports, review, build plan | [docs/loop/README.md](../../docs/loop/README.md) (§5.10) |
 | PM rules | [docs/harness/pm-rules.md](../../docs/harness/pm-rules.md) |
+| Program: bets, roles, cadence, 2-week roadmap | [docs/program/README.md](../program/README.md) |
 | Mechanism board (ACTIVE / READY / PARKED) | [docs/mechanisms/README.md](../../docs/mechanisms/README.md) |
 | Research notebooks, one page per line | [docs/research/notebook/](../../docs/research/notebook/) |
 | Decision index | [docs/integration/DECISIONS.md](../../docs/integration/DECISIONS.md) |
