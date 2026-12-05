@@ -1,0 +1,43 @@
+{
+  "all": {
+    "bits_q12": "392995289670",
+    "bpb_micro": "4375412",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "gate_c": null,
+  "kn_highest": 0,
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "28ff0bd1f2c9b649d99c44141b91ef1d969609cd2f55cc85b29d53bdd95a6e32",
+  "novel": {
+    "bits_q12": "283898946210",
+    "bpb_micro": "4333085",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "orders": [
+    {
+      "context_sha256": "737734337395fdee67090235bc59fec824de6b38462c5bc9e2f38f3618c26cca",
+      "contexts": 1,
+      "count_of_counts": [
+        2,
+        2,
+        2,
+        0
+      ],
+      "grams": 4077,
+      "kept_contexts": 1,
+      "kept_triples": 3920,
+      "order": 0,
+      "pieces": 1,
+      "targets": 734455886,
+      "triple_sha256": "402b92ae2563307e928115796c93986fe5fbbe334958d73ab4be33f63b4428e8"
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "seconds": 18,
+  "train_sha256": "6e23ac9d5cfaf87a05381473de8adb9a62df3106314da6890c74037ddb08bdb1",
+  "train_tokens": 734971210,
+  "unit": "claude-500"
+}

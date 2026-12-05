@@ -1,0 +1,65 @@
+{
+  "all": {
+    "bits_q12": "269265390641",
+    "bpb_micro": "2997865",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "gate_c": {
+    "published_all_bpb_micro": "2757974",
+    "published_masses_sha256": "acd374cb327eb14ec288b4cff3a83c3bb71ed622fefa73dd46f2911272347c45",
+    "published_novel_bpb_micro": "2859024",
+    "reproduced_bit_exact": false
+  },
+  "kn_highest": 1,
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "b5681d2467794950eb17f6081c586cbdf19069c873afb12c3e248819da73abb7",
+  "novel": {
+    "bits_q12": "205056458651",
+    "bpb_micro": "3129730",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "orders": [
+    {
+      "context_sha256": "e0630940e1244fd14d717adfcb44df91c72be55553670881d18e1731249ff8f4",
+      "contexts": 1,
+      "count_of_counts": [
+        21,
+        17,
+        20,
+        22
+      ],
+      "grams": 4068,
+      "kept_contexts": 1,
+      "kept_triples": 3920,
+      "order": 0,
+      "pieces": 1,
+      "targets": 1753997,
+      "triple_sha256": "d7e00bd288359041ffb455ea7b5ed84d003311edccc5c32c990d04c57354850a"
+    },
+    {
+      "context_sha256": "d7b3e50876405ecfcbe82789cb8409b85285bf31655bc98d071c249638d177ed",
+      "contexts": 4069,
+      "count_of_counts": [
+        573172,
+        240223,
+        139168,
+        96122
+      ],
+      "grams": 1753997,
+      "kept_contexts": 3920,
+      "kept_triples": 366939,
+      "order": 1,
+      "pieces": 64,
+      "targets": 249811220,
+      "triple_sha256": "42afbe7dd287e2ff55f107aa038244db14969eabad6e4b9e4c9e5913f9196eff"
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "seconds": 29,
+  "train_sha256": "afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264",
+  "train_tokens": 249987889,
+  "unit": "claude-500"
+}
