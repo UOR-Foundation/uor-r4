@@ -872,6 +872,34 @@ impl KvBackState {
     }
 }
 
+/// AR024b original-native gradient support trace; observations only.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvOriginalCreditStep {
+    pub step: usize,
+    pub final_supervised: bool,
+    pub picked: usize,
+    pub sparse_support: usize,
+    pub copy_grad_present: bool,
+    pub copy_dp_nonzero: usize,
+    pub copy_dg_nonzero: usize,
+    pub gate_q15: i32,
+    pub cursor_nonempty: bool,
+    pub dx_nonzero: usize,
+    pub dr_nonzero: usize,
+    pub read_dp_nonzero: usize,
+    pub combined_dp_nonzero: usize,
+    pub dz_nonzero: usize,
+    pub q_product_pre_nonzero: usize,
+    pub q_product_post_nonzero: usize,
+    pub k_product_pre_nonzero: usize,
+    pub k_product_post_nonzero: usize,
+    pub dq_full_nonzero: usize,
+    pub dc_full_nonzero: usize,
+    pub wq_param_nonzero_after: usize,
+    pub wk_param_nonzero_after: usize,
+}
+
 /// Backward of one step, called in reverse step order. `dx` is the gradient at the residual
 /// after the read. It always passes to the trunk; when `grad.trunk` is set (claude-467) the
 /// query and key gradient is added to it through the read's RMSNorm, so on return `dx` is
@@ -889,9 +917,40 @@ pub fn kv_backward_step(
     st: &mut KvBackState,
     grad: &mut KvReadGrad,
 ) -> Result<()> {
+    kv_backward_step_with_trace(kv,mem,cache,dx,copy,st,grad,None,false)
+}
+
+#[cfg(feature = "butterfly-research")]
+#[allow(clippy::too_many_arguments)]
+pub fn kv_backward_step_research_trace(
+    kv:&KvRead,mem:&KvMemory,cache:&KvStepCache,dx:&mut [i32],
+    copy:Option<&KvCopyGrad>,st:&mut KvBackState,grad:&mut KvReadGrad,
+    trace:&mut KvOriginalCreditStep,final_supervised:bool,
+)->Result<()>{
+    kv_backward_step_with_trace(kv,mem,cache,dx,copy,st,grad,Some(trace),final_supervised)
+}
+
+#[allow(clippy::too_many_arguments)]
+fn kv_backward_step_with_trace(
+    kv:&KvRead,mem:&KvMemory,cache:&KvStepCache,dx:&mut [i32],
+    copy:Option<&KvCopyGrad>,st:&mut KvBackState,grad:&mut KvReadGrad,
+    #[cfg(feature = "butterfly-research")] mut trace:Option<&mut KvOriginalCreditStep>,
+    #[cfg(not(feature = "butterfly-research"))] _trace:Option<&mut ()>,
+    final_supervised:bool,
+)->Result<()>{
     let dim = dx.len();
     let t = cache.step;
     let heads = cache.heads();
+    #[cfg(feature = "butterfly-research")]
+    if let Some(ref mut e)=trace {
+        e.step=t;e.final_supervised=final_supervised;e.picked=cache.picked.len();
+        e.sparse_support=cache.p.iter().filter(|&&p|p>0).count();
+        e.copy_grad_present=copy.is_some();
+        e.copy_dp_nonzero=copy.map_or(0,|v|v.dp.iter().filter(|&&x|x!=0).count());
+        e.copy_dg_nonzero=usize::from(copy.is_some_and(|c|c.dg!=0));
+        e.gate_q15=cache.g;e.cursor_nonempty=!cache.cursor.is_empty();
+        e.dx_nonzero=dx.iter().filter(|&&x|x!=0).count();
+    }
     if st.dc_x.len() != heads - 1 {
         st.dc_x = vec![vec![[0i64; KV_KEY_DIM]; st.dc.len()]; heads - 1];
     }
@@ -903,6 +962,8 @@ pub fn kv_backward_step(
             grad.o_gain[d] += round_shift_i64(i64::from(dx[d]) * i64::from(cache.r[d]), 12);
             dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
         }
+        #[cfg(feature = "butterfly-research")]
+        if let Some(ref mut e)=trace {e.dr_nonzero=dr.iter().filter(|&&v|v!=0).count();}
         // `r = clamp(sum_h r_h)`, so every head's `r_h` gets the same `dr`.
         for (h, dq_h) in dq.iter_mut().enumerate() {
             let (picked, p, k, _, _, cursor) = cache.head(h);
@@ -921,7 +982,12 @@ pub fn kv_backward_step(
                 } else {
                     0
                 };
-                *dpi = round_shift_i64(acc, 15) + copy_dp;
+                let read_dp=round_shift_i64(acc,15);
+                #[cfg(feature = "butterfly-research")]
+                if let Some(ref mut e)=trace {e.read_dp_nonzero+=usize::from(read_dp!=0);}
+                *dpi = read_dp + copy_dp;
+                #[cfg(feature = "butterfly-research")]
+                if let Some(ref mut e)=trace {e.combined_dp_nonzero+=usize::from(*dpi!=0);}
             }
             let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
             let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
@@ -929,6 +995,8 @@ pub fn kv_backward_step(
                 let e = picked[i];
                 let dz = dp[i] - mean;
                 let key = mem.key(h, e);
+                #[cfg(feature = "butterfly-research")]
+                if let Some(ref mut ev)=trace {ev.dz_nonzero+=usize::from(dz!=0);}
                 let key_step = mem.entry_step[e] - 1;
                 let dc_row = if h == 0 {
                     &mut st.dc[key_step]
@@ -936,8 +1004,19 @@ pub fn kv_backward_step(
                     &mut st.dc_x[h - 1][key_step]
                 };
                 for d in 0..KV_KEY_DIM {
-                    dq_h[d] += round_shift_i64(dz * i64::from(key[d]), KV_SCORE_SHIFT);
-                    dc_row[d] += round_shift_i64(dz * i64::from(q_h[d]), KV_SCORE_SHIFT);
+                    let raw_q=dz*i64::from(key[d]);
+                    let raw_k=dz*i64::from(q_h[d]);
+                    let adj_q=round_shift_i64(raw_q,KV_SCORE_SHIFT);
+                    let adj_k=round_shift_i64(raw_k,KV_SCORE_SHIFT);
+                    #[cfg(feature = "butterfly-research")]
+                    if let Some(ref mut ev)=trace {
+                        ev.q_product_pre_nonzero+=usize::from(raw_q!=0);
+                        ev.q_product_post_nonzero+=usize::from(adj_q!=0);
+                        ev.k_product_pre_nonzero+=usize::from(raw_k!=0);
+                        ev.k_product_post_nonzero+=usize::from(adj_k!=0);
+                    }
+                    dq_h[d] += adj_q;
+                    dc_row[d] += adj_k;
                 }
             }
             for (i, &e) in picked.iter().enumerate() {
@@ -988,6 +1067,11 @@ pub fn kv_backward_step(
             dc_full[h * KV_KEY_DIM + d] = clamp_i64_act(dc_t[d]);
         }
     }
+    #[cfg(feature = "butterfly-research")]
+    if let Some(ref mut ev)=trace {
+        ev.dq_full_nonzero=dq_full.iter().filter(|&&v|v!=0).count();
+        ev.dc_full_nonzero=dc_full.iter().filter(|&&v|v!=0).count();
+    }
     let du_full: Vec<i32> = st.du[t].iter().map(|&v| clamp_i64_act(v)).collect();
     let dn_q = kv
         .wq
@@ -998,6 +1082,11 @@ pub fn kv_backward_step(
     let _ = kv
         .wv
         .backward(&cache.u_out, &cache.u_zmid, &du_full, &mut grad.wv)?;
+    #[cfg(feature = "butterfly-research")]
+    if let Some(ref mut ev)=trace {
+        ev.wq_param_nonzero_after=grad.wq.b_in.iter().chain(&grad.wq.diag_q12).chain(&grad.wq.b_out).filter(|&&x|x!=0).count();
+        ev.wk_param_nonzero_after=grad.wk.b_in.iter().chain(&grad.wk.diag_q12).chain(&grad.wk.b_out).filter(|&&x|x!=0).count();
+    }
     let dn: Vec<i32> = dn_q
         .iter()
         .zip(&dn_c)
