@@ -29,8 +29,7 @@ confirmed; where one is missing it is marked —, not guessed.
 ## The AI research labs
 
 Implementation is done mostly by registered labs under the owner's direction, each tagged in its
-work: **Kimi**, **Claude**, **Antigravity** and **DeepSeek**. **Codex** took part earlier and left the
-registry. Labs have no individual profiles; the loop they work in is [docs/loop](docs/loop/README.md)
+work: **Antigravity**, **Claude**, **Codex**, **DeepSeek** and **Kimi**. Labs have no individual profiles; the loop they work in is [docs/loop](docs/loop/README.md)
 and the registry is [docs/harness/labs.json](docs/harness/labs.json).
 
 ## How links were checked

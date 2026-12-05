@@ -147,5 +147,5 @@ UOR-R4 is built by an owner, a group of advisors and outside contributors, and s
 labs working under the owner's direction. **Everyone, with their GitHub and LinkedIn links, is in
 [CONTRIBUTORS.md](CONTRIBUTORS.md).**
 
-Owner and principal investigator: **Casey Allard**. Research labs: Kimi, Claude, Antigravity and
-DeepSeek; Codex took part earlier and left the registry.
+Owner and principal investigator: **Casey Allard**. Research labs: Antigravity, Claude, Codex,
+DeepSeek and Kimi (the registry is [docs/harness/labs.json](docs/harness/labs.json)).
