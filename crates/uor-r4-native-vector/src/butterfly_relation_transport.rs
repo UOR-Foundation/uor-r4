@@ -103,7 +103,7 @@ impl RelationTransport {
     }
 
     /// Straight-through integer adjoint: transpose of quantized rotation for
-    /// input, central finite difference over theta±32 for angular parameters.
+    /// input plus conditioning chain term, analytic Cayley angular surrogate.
     /// Angle gradient is an explicit surrogate of the piecewise-rounding map,
     /// not a differentiable exact gradient through integer rounding or top-k.
     pub fn backward_head(
@@ -117,8 +117,13 @@ impl RelationTransport {
         for pair in 0..RELATION_PAIRS {
             let (c, s) = Self::coefficients_for_q15_angle(
                 self.conditioned_angle(pair, raw[2*pair], raw[2*pair+1]), direction);
-            let dx = i64::from(output_adjoint[2 * pair]);
-            let dy = i64::from(output_adjoint[2 * pair + 1]);
+            let mut dx = i64::from(output_adjoint[2 * pair]);
+            let mut dy = i64::from(output_adjoint[2 * pair + 1]);
+            let px = i64::from(raw[2*pair]);
+            let py = i64::from(raw[2*pair+1]);
+            let lim = i64::from(ACT_CLAMP);
+            if ((c*px-s*py+HALF)>>15).abs() >= lim { dx=0; }
+            if ((s*px+c*py+HALF)>>15).abs() >= lim { dy=0; }
             input_adjoint[2 * pair] = ((c * dx + s * dy + HALF) >> 15)
                 .clamp(-i64::from(ACT_CLAMP), i64::from(ACT_CLAMP))
                 as i32;
@@ -127,24 +132,36 @@ impl RelationTransport {
                 as i32;
 
             let at = i32::from(self.half_angles_q15[pair]);
-            // Central-difference derivative in the half-angle integer unit.
-            let up = (at + 32).clamp(-8192, 8192) as i16;
-            let down = (at - 32).clamp(-8192, 8192) as i16;
-            if up == down {
-                continue;
-            }
-            let mut perturbed = self.clone();
-            perturbed.half_angles_q15[pair] = up;
-            let result_up = perturbed.apply_head(raw, direction);
-            perturbed.half_angles_q15[pair] = down;
-            let result_down = perturbed.apply_head(raw, direction);
-            let dx_dtheta = i64::from(result_up[2 * pair]) - i64::from(result_down[2 * pair]);
-            let dy_dtheta =
-                i64::from(result_up[2 * pair + 1]) - i64::from(result_down[2 * pair + 1]);
-            let numerator = i64::from(output_adjoint[2 * pair]) * dx_dtheta
-                + i64::from(output_adjoint[2 * pair + 1]) * dy_dtheta;
-            let local_angle_grad = numerator / i64::from(i32::from(up) - i32::from(down));
+            // Analytic straight-through derivative in integer half-angle units.
+            let x = i64::from(raw[2*pair]);
+            let y = i64::from(raw[2*pair+1]);
+            let offset = self.local_conditioner.as_ref().map_or(0, |w|
+                (i64::from(w[pair][0])*x+i64::from(w[pair][1])*y)>>17);
+            let t = i64::from(self.conditioned_angle(pair, x as i32, y as i32));
+            let active = i64::from(at)+offset;
+            let zx = (c*x-s*y+HALF)>>15;
+            let zy = (s*x+c*y+HALF)>>15;
+            let limit = i64::from(ACT_CLAMP);
+            let gx = if zx.abs() < limit {dx} else {0};
+            let gy = if zy.abs() < limit {dy} else {0};
+            let numerator = 2*i128::from(ONE)*i128::from(direction)*
+                (i128::from(gy)*i128::from(zx)-i128::from(gx)*i128::from(zy) );
+            let local_angle_grad = if active.abs() >= 8192 {0} else {
+                (numerator / i128::from(ONE*ONE+t*t)) as i64
+            };
             theta_grad[pair] += local_angle_grad;
+            // Straight-through chain term for the input-conditioned angle.
+            // Accumulate before clipping; wide intermediate avoids overflow.
+            if let Some(w) = &self.local_conditioner {
+                let limit = i64::from(ACT_CLAMP);
+                for (j, direct) in [(0, (c*dx+s*dy+HALF)>>15),
+                                    (1, (-s*dx+c*dy+HALF)>>15)] {
+                    let chain = ((i128::from(local_angle_grad)
+                        * i128::from(w[pair][j])) >> 17) as i64;
+                    input_adjoint[2*pair+j] = (direct+chain).clamp(-limit,limit) as i32;
+                }
+            }
+
         }
         input_adjoint
     }
@@ -274,4 +291,70 @@ mod tests {
         assert_eq!(back, [0; 64]);
         assert_eq!(grad, [0; 32]);
     }
+#[test]
+fn conditioned_input_adjoint() {
+    use super::*;
+    for direction in [-1,1] {
+        let mut t=RelationTransport::default();
+        t.enable_local_conditioner().unwrap();
+        t.local_conditioner.as_mut().unwrap()[0]=[8192,-4096];
+        let mut x=[0;64]; x[0]=34000; x[1]=19000;
+        let mut g=[0;64]; g[0]=45000; g[1]=-20000;
+        let mut a=[0;32];
+        let pred=t.backward_head(&x,&g,direction,&mut a);
+        let score=|v:&[i32;64]| {let y=t.apply_head(v,direction); i64::from(y[0])*45000-i64::from(y[1])*20000};
+        for j in 0..2 {
+            let mut u=x; let mut l=x; u[j]+=256; l[j]-=256;
+            let fd=(score(&u)-score(&l))/512;
+            println!("dir={direction} axis={j} predicted={} finite_difference={fd}",pred[j]);
+            assert!((i64::from(pred[j])-fd).abs() < 500);
+        }
+    }
+}
+#[test]
+fn saturated_angle_chain_is_zero() {
+use super::*;
+for sign in [-1,1] {for direction in [-1,1] {
+let mut t=RelationTransport::default();
+t.local_conditioner=Some([[8192,0];32]);
+let mut x=[0;64]; x[0]=sign*300000;
+let mut g=[0;64]; g[0]=45000;g[1]=-20000;
+let mut a=[0;32]; let pred=t.backward_head(&x,&g,direction,&mut a);
+assert_eq!(a[0],0);
+let mut fixed=RelationTransport::default();fixed.half_angles_q15[0]=sign as i16*8192;
+assert_eq!(pred,fixed.backward_head(&x,&g,direction,&mut [0;32]));
+}}
+}
+
+#[test]
+fn randomized_interior() {
+use super::*;
+let mut seed=123456789u64;
+let mut rand=|n:i32| {seed=seed.wrapping_mul(6364136223846793005).wrapping_add(1); ((seed>>32)%(2*n+1) as u64) as i32-n};
+let mut maxerr=0f64;let mut sum=0f64;let mut count=0;let mut failures=0;
+for _ in 0..1000 {
+let mut t=RelationTransport::default();t.half_angles_q15[0]=rand(4000) as i16;
+let mut w=[[0;2];32];w[0]=[rand(4096) as i16,rand(4096) as i16];t.local_conditioner=Some(w);
+let mut x=[0;64];x[0]=rand(100000);x[1]=rand(100000);
+let mut g=[0;64];g[0]=rand(100000);g[1]=rand(100000);
+for dir in [-1,1] {
+let pred=t.backward_head(&x,&g,dir,&mut [0;32]);
+let score=|v:&[i32;64]|{let y=t.apply_head(v,dir);i64::from(y[0])*i64::from(g[0])+i64::from(y[1])*i64::from(g[1])};
+for j in 0..2 {let mut u=x;let mut l=x;u[j]+=512;l[j]-=512;let fd=(score(&u)-score(&l))/1024;
+let scale=(i64::from(g[0]).abs()+i64::from(g[1]).abs()).max(1) as f64;
+let e=(i64::from(pred[j])-fd).abs() as f64/scale;maxerr=maxerr.max(e);sum+=e;count+=1;if e>0.02 {failures+=1;}
+}
+}}
+println!("samples={count} max_normalized_error={maxerr} mean={} failures={failures}",sum/count as f64);assert_eq!(failures,0);
+}
+#[test]
+fn output_clipping_probe(){
+use super::*;
+let mut t=RelationTransport::default();t.half_angles_q15[0]=4096;
+let mut x=[0;64];x[0]=4194304;x[1]=-4194304;
+let mut g=[0;64];g[0]=10000;
+let y=t.apply_head(&x,1);assert_eq!(y[0],4194304);
+let pred=t.backward_head(&x,&g,1,&mut [0;32]);println!("clipped output upstream={:?}",&pred[..2]);assert_eq!(&pred[..2],&[0,0]);
+}
+
 }

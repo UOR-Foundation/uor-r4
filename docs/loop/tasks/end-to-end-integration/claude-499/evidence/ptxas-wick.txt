@@ -1,0 +1,24 @@
+Build cuda_13.1.r13.1/compiler.37061995_0
+== maxrregcount none
+ptxas info    : Compiling entry function 'bfy_v4_eval_records_kernel' for 'sm_89'
+    880 bytes stack frame, 82 bytes spill stores, 276 bytes spill loads
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+    1312 bytes stack frame, 1496 bytes spill stores, 1676 bytes spill loads
+== maxrregcount 128
+ptxas info    : Compiling entry function 'bfy_v4_eval_records_kernel' for 'sm_89'
+    1872 bytes stack frame, 4340 bytes spill stores, 3912 bytes spill loads
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+    2224 bytes stack frame, 5194 bytes spill stores, 8072 bytes spill loads
+== maxrregcount 96
+ptxas info    : Compiling entry function 'bfy_v4_eval_records_kernel' for 'sm_89'
+    2096 bytes stack frame, 5392 bytes spill stores, 5360 bytes spill loads
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+    2352 bytes stack frame, 5686 bytes spill stores, 9692 bytes spill loads
+== maxrregcount 84
+ptxas info    : Compiling entry function 'bfy_v4_eval_records_kernel' for 'sm_89'
+    2192 bytes stack frame, 5828 bytes spill stores, 6308 bytes spill loads
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+    2416 bytes stack frame, 6242 bytes spill stores, 10704 bytes spill loads
+== registers and smem, no flag
+ptxas info    : Used 255 registers, used 1 barriers, 1312 bytes cumulative stack size, 46512 bytes smem, 600 bytes cmem[0], 88 bytes cmem[2]
+ae12413eff33016e2de1956a031e3c836de645c011b1d55ae1046f77647d1cac  main.cu

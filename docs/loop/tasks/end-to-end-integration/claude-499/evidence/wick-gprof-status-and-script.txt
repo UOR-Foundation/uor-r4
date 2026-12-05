@@ -1,0 +1,29 @@
+waiting for Stage 2 (pid 1907436) 2026-12-05T18:23:31Z
+stage2 exited 2026-12-05T20:03:31Z; report.json /home/callard/work/claude/c488/run-A300/report.json
+plain exit 0
+nsys exit 1
+stats exit 1
+done 2026-12-05T20:15:41Z
+WARNING: CPU context switch tracing not supported, disabling.
+Try the 'nsys status --environment' command to learn more.
+
+Failed to write CUDA config file
+#!/usr/bin/env bash
+# claude-498: per-kernel GPU training profile of the Stage 2 configuration (100 steps), after Stage 2 ends.
+set -uo pipefail
+G=$HOME/work/claude/e2/gprof; mkdir -p $G/snap; S=$G/status
+export PATH=/usr/local/cuda/bin:$HOME/.cargo/bin:$PATH TMPDIR=$HOME/work/claude/e2/tmp
+echo "waiting for Stage 2 (pid 1907436) $(date -u +%FT%TZ)" > $S
+while kill -0 1907436 2>/dev/null; do sleep 30; done
+echo "stage2 exited $(date -u +%FT%TZ); report.json $(ls ~/work/claude/c488/run-A300/report.json 2>&1)" >> $S
+nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader > $G/co-tenants-before.txt
+nvidia-smi --query-gpu=memory.used,memory.total,utilization.gpu,clocks.sm --format=csv,noheader >> $G/co-tenants-before.txt
+B=$HOME/work/claude/c488/target-cuda/release/butterfly-v4
+ARGS=$(cut -d" " -f2- $HOME/work/claude/e2/stage2-argv.txt | sed -e "s#--pretrain-tokens 300000000#--pretrain-tokens 3276800#" -e "s#--pretrain-stages 6#--pretrain-stages 1#" -e "s#/home/callard/work/claude/c488/run-A300#$G#g")
+echo "$ARGS" > $G/argv.txt
+# 1) plain timing run (no profiler), then 2) nsys with CUDA trace and per-kernel stats
+( $B $ARGS ) > $G/plain.log 2>&1; echo "plain exit $?" >> $S
+rm -rf $G/snap/* ; ( nsys profile --trace=cuda,osrt --sample=none --stats=false -o $G/train100 --force-overwrite true $B $ARGS ) > $G/nsys.log 2>&1; echo "nsys exit $?" >> $S
+nsys stats --report cuda_gpu_kern_sum,cuda_api_sum,cuda_gpu_mem_time_sum --format csv -o $G/stats $G/train100.nsys-rep > $G/stats.log 2>&1; echo "stats exit $?" >> $S
+nvidia-smi --query-compute-apps=pid,process_name,used_memory --format=csv,noheader > $G/co-tenants-after.txt
+echo "done $(date -u +%FT%TZ)" >> $S

@@ -1,0 +1,63 @@
+{
+  "check": "disjointness",
+  "dev": {
+    "records": 2670,
+    "sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+    "window_tokens": 64,
+    "windows": 167509
+  },
+  "lab": "claude",
+  "record_mask": {
+    "bit_i": "stream i (order of --train) holds a window of the record",
+    "path": "out/disjoint-mask.u8",
+    "sha256": "6d922051703cf2ad69d90e96cbd32a189eaa4417ccb6d83b322fa3848ba8b42b"
+  },
+  "streams": [
+    {
+      "dev_records_exactly_matched": 0,
+      "dev_records_with_any_window_found": 978,
+      "dev_records_with_half_or_more_windows_found": 68,
+      "exact_record_matches": 0,
+      "excludes_models_trained_on_it": true,
+      "hash_hits_failing_verification": 0,
+      "name": "proto2-train",
+      "path": "/mnt/plexpool/uor-r4-corpus/runs/20261127-antigravity-gate0-d87-proto2/corpus/train.tokens.u16",
+      "records": 516861,
+      "sha256": "ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670",
+      "tokens": 737542620,
+      "windows_found": 12331,
+      "windows_total": 167509
+    },
+    {
+      "dev_records_exactly_matched": 0,
+      "dev_records_with_any_window_found": 0,
+      "dev_records_with_half_or_more_windows_found": 0,
+      "exact_record_matches": 0,
+      "excludes_models_trained_on_it": false,
+      "hash_hits_failing_verification": 0,
+      "name": "told-fact-slice",
+      "path": "/home/callard/work/claude/c456/recall-10m/train/tokens.u16",
+      "records": 83000,
+      "sha256": "b6a2fbce62b89293ab8bf707689c6ef4f3a8ce13f96f88a46feb8026595f7ebb",
+      "tokens": 10157943,
+      "windows_found": 0,
+      "windows_total": 167509
+    },
+    {
+      "dev_records_exactly_matched": 0,
+      "dev_records_with_any_window_found": 1125,
+      "dev_records_with_half_or_more_windows_found": 119,
+      "exact_record_matches": 0,
+      "excludes_models_trained_on_it": true,
+      "hash_hits_failing_verification": 0,
+      "name": "c420-train-rstar",
+      "path": "/home/callard/uor-codex/20261118-diagnostics/inputs/c420/train.tokens.u16",
+      "records": 519580,
+      "sha256": "c6cba29ead4c745fb47b3f87007d982e72defc9f04102a268709ba0d34d51460",
+      "tokens": 2091560001,
+      "windows_found": 14084,
+      "windows_total": 167509
+    }
+  ],
+  "unit": "claude-500"
+}
