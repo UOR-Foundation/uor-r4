@@ -5,6 +5,7 @@
 //! toward +inf), the convention of `head_dot_q15` in `butterfly_rotor_v4.rs`.
 
 use crate::butterfly_rotor::ACT_CLAMP;
+use crate::butterfly_relation_transport::{RelationTransport, RELATION_PAIRS};
 
 /// Width of the query and key vectors.
 pub const KV_KEY_DIM: usize = 64;
@@ -144,6 +145,8 @@ pub struct KvRead {
     pub o_gain_q12: Vec<i16>,
     /// The pointer's copy gate (claude-459); `None` is the read without a pointer.
     pub copy: Option<KvCopyGate>,
+    /// The explicit opt-in, research-only native causal geometric read/write.
+    pub relation_transport: Option<RelationTransport>,
 }
 
 impl KvRead {
@@ -161,6 +164,7 @@ impl KvRead {
             wv: ButterflyLinear::new_seeded(dim, seed ^ 0x4B56_5600_0000_0003, KV_INIT_SHEAR)?,
             o_gain_q12: vec![0; dim],
             copy: None,
+            relation_transport: None,
         })
     }
 
@@ -574,6 +578,9 @@ pub struct KvStepCache {
     pub q_zmid: Vec<i32>,
     pub c_out: Vec<i32>,
     pub c_zmid: Vec<i32>,
+    /// Original untransported projector outputs for true native WQ/WK BPTT.
+    pub relation_raw_q: Option<Vec<i32>>,
+    pub relation_raw_c: Option<Vec<i32>>,
     pub u_out: Vec<i32>,
     pub u_zmid: Vec<i32>,
     /// Absolute entry indices of the selection, in descending score order.
@@ -644,8 +651,16 @@ pub fn kv_forward(
     mem.steps += 1;
     let x_trunk = x.to_vec();
     let (n, rms) = rmsnorm_forward_fast_q15(&x_trunk, &kv.norm_q12);
-    let (q_out, q_zmid) = kv.wq.forward(&n)?;
-    let (c_out, c_zmid) = kv.wk.forward(&n)?;
+    let (mut q_out, q_zmid) = kv.wq.forward(&n)?;
+    let (mut c_out, c_zmid) = kv.wk.forward(&n)?;
+    // Actual original native Q/K forward and physically lagged writer-key
+    // transport, shared exactly by reference and prepared inference.
+    let relation_raw_q = kv.relation_transport.as_ref().map(|_| q_out.clone());
+    let relation_raw_c = kv.relation_transport.as_ref().map(|_| c_out.clone());
+    if let Some(transport) = kv.relation_transport.as_ref() {
+        transport.apply_heads(&mut q_out, 1);
+        transport.apply_heads(&mut c_out, -1);
+    }
     let e_in: Vec<i32> = emb_row.iter().map(|&v| i32::from(v)).collect();
     let (u_out, u_zmid) = kv.wv.forward(&e_in)?;
 
@@ -782,6 +797,8 @@ pub fn kv_forward(
         q_zmid,
         c_out,
         c_zmid,
+        relation_raw_q,
+        relation_raw_c,
         u_out,
         u_zmid,
         picked,
@@ -814,6 +831,8 @@ pub struct KvReadGrad {
     /// trunk (claude-467); when false it stops at `n`, as through claude-466. Not a parameter:
     /// [`Self::zero_out`] keeps it.
     pub trunk: bool,
+    /// Angular straight-through gradient from real original masked next BPE.
+    pub relation_theta: [i64; RELATION_PAIRS],
 }
 
 impl KvReadGrad {
@@ -833,11 +852,13 @@ impl KvReadGrad {
                 g.extra.iter().map(|x| vec![0; x.b_q14.len()]).collect()
             }),
             trunk: false,
+            relation_theta: [0; RELATION_PAIRS],
         }
     }
 
     pub fn zero_out(&mut self) {
         self.norm.fill(0);
+        self.relation_theta.fill(0);
         for g in [&mut self.wq, &mut self.wk, &mut self.wv] {
             g.b_in.fill(0);
             g.diag_q12.fill(0);
@@ -1078,13 +1099,25 @@ fn kv_backward_step_with_trace(
         ev.dq_full_nonzero=dq_full.iter().filter(|&&v|v!=0).count();
         ev.dc_full_nonzero=dc_full.iter().filter(|&&v|v!=0).count();
     }
+    // Restore original WQ/WK projector coordinates after real native source
+    // competition, with a bounded straight-through Q15 angle adjoint. Integer
+    // top-k and sparsemax are not claimed to possess an exact smooth Jacobian.
+    let (raw_q, raw_c) = if let Some(transport) = kv.relation_transport.as_ref() {
+        let raw_q = cache.relation_raw_q.as_ref().expect("missing raw geometric query");
+        let raw_c = cache.relation_raw_c.as_ref().expect("missing raw geometric writer");
+        transport.backward_heads(raw_q, &mut dq_full, 1, &mut grad.relation_theta);
+        transport.backward_heads(raw_c, &mut dc_full, -1, &mut grad.relation_theta);
+        (raw_q.as_slice(), raw_c.as_slice())
+    } else {
+        (cache.q_out.as_slice(), cache.c_out.as_slice())
+    };
     let du_full: Vec<i32> = st.du[t].iter().map(|&v| clamp_i64_act(v)).collect();
     let dn_q = kv
         .wq
-        .backward(&cache.q_out, &cache.q_zmid, &dq_full, &mut grad.wq)?;
+        .backward(raw_q, &cache.q_zmid, &dq_full, &mut grad.wq)?;
     let dn_c = kv
         .wk
-        .backward(&cache.c_out, &cache.c_zmid, &dc_full, &mut grad.wk)?;
+        .backward(raw_c, &cache.c_zmid, &dc_full, &mut grad.wk)?;
     let _ = kv
         .wv
         .backward(&cache.u_out, &cache.u_zmid, &du_full, &mut grad.wv)?;
