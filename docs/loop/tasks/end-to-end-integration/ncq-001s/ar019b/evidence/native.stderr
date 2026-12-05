@@ -1,0 +1,15 @@
+STREAM 11 ordered correct=39 loss_sample_sum=23829109
+STREAM 11 paragraph_reversed correct=38 loss_sample_sum=22778724
+STREAM 11 sentence_reversed correct=36 loss_sample_sum=20594518
+STREAM 11 block32_reversed correct=40 loss_sample_sum=27002345
+STREAM 11 token_shuffled correct=17 loss_sample_sum=28644877
+STREAM 98 ordered correct=50 loss_sample_sum=24425503
+STREAM 98 paragraph_reversed correct=50 loss_sample_sum=24833253
+STREAM 98 sentence_reversed correct=54 loss_sample_sum=19956554
+STREAM 98 block32_reversed correct=55 loss_sample_sum=26472649
+STREAM 98 token_shuffled correct=27 loss_sample_sum=27945343
+STREAM 345 ordered correct=54 loss_sample_sum=18067881
+STREAM 345 paragraph_reversed correct=53 loss_sample_sum=18615116
+STREAM 345 sentence_reversed correct=49 loss_sample_sum=18148932
+STREAM 345 block32_reversed correct=49 loss_sample_sum=26131280
+STREAM 345 token_shuffled correct=21 loss_sample_sum=23950300

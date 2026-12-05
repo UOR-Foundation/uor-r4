@@ -1,0 +1,52 @@
+{
+  "actual_source_checksum_files_not_reopened": true,
+  "correct": {
+    "irrelevant_after": 0,
+    "irrelevant_before": 0,
+    "original": 0
+  },
+  "counts": {
+    "irrelevant_after": 56,
+    "irrelevant_before": 56,
+    "original": 56
+  },
+  "frozen_input_sha256_claim_verified_against_receipts": true,
+  "greedy_changed_vs_original": {
+    "irrelevant_after": 8,
+    "irrelevant_before": 50
+  },
+  "group_targets_invariant": true,
+  "loss_sum": {
+    "irrelevant_after": 116207295,
+    "irrelevant_before": 117338808,
+    "original": 116598184
+  },
+  "model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "native_engine_independently_reimplemented": false,
+  "native_receipt_sha256": "f9214275feafdb934ef87511ef9dd077b6299a25519f44bfc1e28d57370fab4b",
+  "ordinary_controls": 4,
+  "ordinary_correct": 0,
+  "positive": {
+    "irrelevant_after": 4,
+    "irrelevant_before": 0,
+    "original": 4
+  },
+  "qualified": false,
+  "rank1": {
+    "irrelevant_after": 0,
+    "irrelevant_before": 0,
+    "original": 0
+  },
+  "reciprocal_full_correct_by_condition": {
+    "irrelevant_after": 0,
+    "irrelevant_before": 0,
+    "original": 0
+  },
+  "recorded_native_steps": 6764,
+  "relational_sessions": 168,
+  "rows": 174,
+  "schema": "ar019d/independent-saved-receipt-audit/1",
+  "source_occurrence_indexes_verified_from_native_receipts_not_independent_tokenizer": true,
+  "source_text_reconstructed": true,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
