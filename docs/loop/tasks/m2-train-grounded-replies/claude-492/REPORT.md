@@ -45,4 +45,7 @@ The averaged query works. The averaged key used as an entry address does not, an
 Any next unit needs a fresh protocol and Casey's agreement for GPU work. This KILL closes this configuration, not the read.
 
 ## Stage 2 (claude-488) reading
-Before the run, the log read 4,920 tok/s at gstep 5566 (12:10:06 UTC), with nvidia-smi at 100 % / 145 W / 4,710 MiB, and no probe running. The first log line after the run is in `a20/evidence/after-tok.txt`. Wick work dir: 67 MB.
+Before the run, the log read 4,920 tok/s at gstep 5566 (12:10:06 UTC), with nvidia-smi at 100 % / 145 W / 4,710 MiB, and no probe running. The after-run reading is not in this PR's evidence; it was not committed with the run. Wick work dir: 67 MB.
+
+## Headline and sealed panels
+Headline unchanged: M2 R1 blind stays at 21/128 (bar 52/128). The S21 TEST panel and the blind M2 panels were not opened. All counts are on one template family (3 articles, 6 names); the S25 identities were already seen in earlier research.
