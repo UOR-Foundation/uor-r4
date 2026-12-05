@@ -1,0 +1,82 @@
+{
+  "all_192_bytelevel_native_BPE_prefixes_decoded": true,
+  "all_192_generic_pointer_predictions_reconstructed": true,
+  "all_192_input_sentences_independently_reconstructed": true,
+  "chosen_config_frozen_from_AR019h": true,
+  "control_32_cross_checked_against_AR019i": true,
+  "full_native_engine_independently_reimplemented": false,
+  "native_receipt_sha256": "dc7a0698bc20c40c627f9937a92ef42204d366cb27b6ff0b65f27b8fb6ad054a",
+  "original_model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "original_tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "panel_results": [
+    {
+      "abstentions": 0,
+      "candidate_correct": 32,
+      "first_correct": 16,
+      "n": 32,
+      "original_correct": 0,
+      "panel": "control",
+      "reciprocal": 16,
+      "reciprocal_opportunities": 16,
+      "second_correct": 16
+    },
+    {
+      "abstentions": 0,
+      "candidate_correct": 0,
+      "first_correct": 0,
+      "n": 32,
+      "original_correct": 0,
+      "panel": "variable_clause",
+      "reciprocal": 0,
+      "reciprocal_opportunities": 16,
+      "second_correct": 0
+    },
+    {
+      "abstentions": 0,
+      "candidate_correct": 0,
+      "first_correct": 0,
+      "n": 32,
+      "original_correct": 0,
+      "panel": "passive_voice",
+      "reciprocal": 0,
+      "reciprocal_opportunities": 16,
+      "second_correct": 0
+    },
+    {
+      "abstentions": 32,
+      "candidate_correct": 0,
+      "first_correct": 0,
+      "n": 32,
+      "original_correct": 0,
+      "panel": "pronoun_reference",
+      "reciprocal": 0,
+      "reciprocal_opportunities": 16,
+      "second_correct": 0
+    },
+    {
+      "abstentions": 0,
+      "candidate_correct": 0,
+      "first_correct": 0,
+      "n": 32,
+      "original_correct": 0,
+      "panel": "two_hop_container",
+      "reciprocal": 0,
+      "reciprocal_opportunities": 16,
+      "second_correct": 0
+    },
+    {
+      "abstentions": 0,
+      "candidate_correct": 0,
+      "first_correct": 0,
+      "n": 32,
+      "original_correct": 0,
+      "panel": "repeated_actor_distractors",
+      "reciprocal": 0,
+      "reciprocal_opportunities": 16,
+      "second_correct": 0
+    }
+  ],
+  "schema": "ar019j/independent-compositional-audit/1",
+  "source_answer_labels_not_used_in_pointer": true,
+  "strong_out_of_template_transfer": false
+}
