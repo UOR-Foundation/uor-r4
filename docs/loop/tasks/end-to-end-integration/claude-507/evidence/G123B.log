@@ -1,0 +1,5 @@
+div-fast-check mode=0 count=16777216 mismatches=0 secs=0 (G1 every n, d < 2^12)
+div-fast-check mode=1 count=4294967295 mismatches=0 secs=0 (G2 2^40 / r for r in [1, 2^32))
+div-fast-check mode=2 count=262144 mismatches=0 secs=0 (G2 stereographic gate pairs, z in [1, 2^18])
+div-fast-check mode=3 count=4294967296 mismatches=0 secs=0 (G3 random widths and edges)
+div-fast-check mode=4 count=1073741824 mismatches=0 secs=0 (isqrt_u64 vs isqrt_u128 on random u64)

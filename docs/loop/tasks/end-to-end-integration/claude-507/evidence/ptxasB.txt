@@ -1,0 +1,7 @@
+ptxas info    : Compiling entry function 'bfy_v4_div_fast_check_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_div_fast_check_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+--
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_batch_fwd_bwd_kernel
+    1424 bytes stack frame, 1496 bytes spill stores, 1724 bytes spill loads

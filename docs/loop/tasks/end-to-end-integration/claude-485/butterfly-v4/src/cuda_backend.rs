@@ -484,32 +484,6 @@ pub mod gpu {
         Ok((bad_b, bad_d))
     }
 
-    /// claude-507 (E12): counts `div_u64_fast` (and the RMSNorm isqrt narrowing) mismatches against the
-    /// shift-subtract references over `count` cases of gate `mode` (see `bfy_v4_div_fast_check_kernel`).
-    pub fn div_fast_check(mode: u32, count: u64, seed: u64) -> Result<u64, String> {
-        let ctx = CudaContext::new(0).map_err(|e| format!("CUDA init failed: {e}"))?;
-        let stream = ctx.default_stream();
-        let module = ctx
-            .load_module(Ptx::from_binary(INT_V4_CUBIN_BYTES.to_vec()))
-            .map_err(|e| format!("AOT v4 int cubin load failed: {e}"))?;
-        let f = module
-            .load_function("bfy_v4_div_fast_check_kernel")
-            .map_err(|e| format!("load bfy_v4_div_fast_check_kernel: {e}"))?;
-        let mut d_bad = stream.alloc_zeros::<u64>(1).map_err(|e| e.to_string())?;
-        let cfg = LaunchConfig { grid_dim: (4096, 1, 1), block_dim: (256, 1, 1), shared_mem_bytes: 0 };
-        let mut b = stream.launch_builder(&f);
-        b.arg(&mode);
-        b.arg(&count);
-        b.arg(&seed);
-        b.arg(&mut d_bad);
-        #[allow(unsafe_code)]
-        unsafe {
-            b.launch(cfg).map_err(|e| format!("launch bfy_v4_div_fast_check: {e}"))?;
-        }
-        let h = stream.clone_dtoh(&d_bad).map_err(|e| e.to_string())?;
-        Ok(h[0])
-    }
-
     pub struct CudaV4ButterflyEngine {
         #[allow(dead_code)]
         pub ctx: Arc<CudaContext>,

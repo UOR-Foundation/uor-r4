@@ -1,0 +1,13 @@
+start 2026-12-05T22:57:00Z nvcc=Build cuda_12.8.r12.8/compiler.35583870_0
+N: #define BFY_DIV_FAST_NO_CORRECTION 1
+buildB exit 0 2026-12-05T22:57:42Z
+7b8930b074a747b38a21ca318e60a8e7b3ff553bbe3114c4348f42108af41b14  /workspace/c507/binB
+buildN exit 0 2026-12-05T22:58:23Z
+66c906e31cc99f396b8c301deb607c1a20a418e4bf60aa8a407b890e2652d882  /workspace/c507/binN
+buildA exit 0 2026-12-05T22:59:05Z
+6eba41c0985b3dd949e1a20ed19075954b842d677750a099eb1f4506965fd952  /workspace/c507/binA
+G6 ptx-scan rc=0 "pass": true
+G1-3 B rc=0 div-fast-check mode=0 count=16777216 mismatches=0 secs=0 (G1 every n, d < 2^12)|div-fast-check mode=1 count=4294967295 mismatches=0 secs=0 (G2 2^40 / r for r in [1, 2^32))|div-fast-check mode=2 count=262144 mismatches=0 secs=0 (G2 stereographic gate pairs, z in [1, 2^18])|div-fast-check mode=3 count=4294967296 mismatches=0 secs=0 (G3 random widths and edges)|div-fast-check mode=4 count=1073741824 mismatches=0 secs=0 (isqrt_u64 vs isqrt_u128 on random u64)|
+G5 N rc=1 div-fast-check mode=0 count=16777216 mismatches=34053 secs=0 (G1 every n, d < 2^12)|div-fast-check mode=1 count=4294967295 mismatches=293258 secs=0 (G2 2^40 / r for r in [1, 2^32))|div-fast-check mode=2 count=262144 mismatches=1834 secs=0 (G2 stereographic gate pairs, z in [1, 2^18])|div-fast-check mode=3 count=4294967296 mismatches=34752639 secs=0 (G3 random widths and edges)|div-fast-check mode=4 count=1073741824 mismatches=0 secs=0 (isqrt_u64 vs isqrt_u128 on random u64)|Error: "div_u64_fast differs from div_u64_nodiv in 35081784 cases"|
+givens-table-check: 65536 alphas, beta mismatches=0, dbeta mismatches=0
+done 2026-12-05T22:59:45Z

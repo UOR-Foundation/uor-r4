@@ -998,29 +998,6 @@ fn cmd_givens_table_check() -> Res<()> {
     Ok(())
 }
 
-/// claude-507 gates G1-G3 (and the isqrt narrowing): `div_u64_fast` against `div_u64_nodiv`.
-#[cfg(feature = "cuda")]
-fn cmd_div_fast_check() -> Res<()> {
-    let cases: [(u32, u64, &str); 5] = [
-        (0, 1u64 << 24, "G1 every n, d < 2^12"),
-        (1, (1u64 << 32) - 1, "G2 2^40 / r for r in [1, 2^32)"),
-        (2, 1u64 << 18, "G2 stereographic gate pairs, z in [1, 2^18]"),
-        (3, 1u64 << 32, "G3 random widths and edges"),
-        (4, 1u64 << 30, "isqrt_u64 vs isqrt_u128 on random u64"),
-    ];
-    let mut total = 0u64;
-    for (mode, count, name) in cases {
-        let t0 = std::time::Instant::now();
-        let bad = cuda_backend::gpu::div_fast_check(mode, count, 0x5EED_0507)?;
-        println!("div-fast-check mode={mode} count={count} mismatches={bad} secs={} ({name})", t0.elapsed().as_secs());
-        total += bad;
-    }
-    if total != 0 {
-        return Err(format!("div_u64_fast differs from div_u64_nodiv in {total} cases"));
-    }
-    Ok(())
-}
-
 #[cfg(feature = "cuda")]
 fn cmd_finite(args: &[String]) -> Res<()> {
     let out_path = PathBuf::from(flag_val(args, "--out")?);
@@ -3217,8 +3194,6 @@ fn main() -> Res<()> {
         "ptx-scan" => ptx_scan::cmd_ptx_scan(&args[2..]),
         #[cfg(feature = "cuda")]
         "givens-table-check" => cmd_givens_table_check(),
-        #[cfg(feature = "cuda")]
-        "div-fast-check" => cmd_div_fast_check(),
         #[cfg(feature = "cuda")]
         "replay-prompts" => replay485::cmd_replay_prompts(&args[2..]),
         "replay-digest" => replay485::cmd_replay_digest(&args[2..]),
