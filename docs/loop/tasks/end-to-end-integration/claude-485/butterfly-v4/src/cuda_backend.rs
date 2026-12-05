@@ -442,6 +442,48 @@ pub mod gpu {
         pub g: Vec<i32>,
     }
 
+    /// Gate 1 of claude-504: fills the Givens table on the GPU for all 65,536 int16 shears and
+    /// compares each entry with the CPU reference. Returns (beta mismatches, dbeta mismatches).
+    pub fn givens_table_exhaustive_check() -> Result<(u64, u64), String> {
+        use uor_r4_native_vector::butterfly_rotor::{givens_beta_q15, givens_dbeta_dalpha_q15};
+        let ctx = CudaContext::new(0).map_err(|e| format!("CUDA init failed: {e}"))?;
+        let stream = ctx.default_stream();
+        let module = ctx
+            .load_module(Ptx::from_binary(INT_V4_CUBIN_BYTES.to_vec()))
+            .map_err(|e| format!("AOT v4 int cubin load failed: {e}"))?;
+        let f = module
+            .load_function("bfy_v4_givens_table_kernel")
+            .map_err(|e| format!("load bfy_v4_givens_table_kernel: {e}"))?;
+        let alphas: Vec<i16> = (i16::MIN..=i16::MAX).collect();
+        let n = alphas.len() as u64;
+        let d_w = stream.clone_htod(&alphas).map_err(|e| e.to_string())?;
+        let mut d_b = stream.alloc_zeros::<i16>(alphas.len()).map_err(|e| e.to_string())?;
+        let mut d_d = stream.alloc_zeros::<i32>(alphas.len()).map_err(|e| e.to_string())?;
+        let cfg = LaunchConfig { grid_dim: (256, 1, 1), block_dim: (256, 1, 1), shared_mem_bytes: 0 };
+        let mut b = stream.launch_builder(&f);
+        b.arg(&d_w);
+        b.arg(&n);
+        b.arg(&mut d_b);
+        b.arg(&mut d_d);
+        #[allow(unsafe_code)]
+        unsafe {
+            b.launch(cfg).map_err(|e| format!("launch bfy_v4_givens_table: {e}"))?;
+        }
+        let hb = stream.clone_dtoh(&d_b).map_err(|e| e.to_string())?;
+        let hd = stream.clone_dtoh(&d_d).map_err(|e| e.to_string())?;
+        let mut bad_b = 0u64;
+        let mut bad_d = 0u64;
+        for (k, &a) in alphas.iter().enumerate() {
+            if i32::from(hb[k]) != givens_beta_q15(i32::from(a)) {
+                bad_b += 1;
+            }
+            if hd[k] != givens_dbeta_dalpha_q15(i32::from(a)) {
+                bad_d += 1;
+            }
+        }
+        Ok((bad_b, bad_d))
+    }
+
     pub struct CudaV4ButterflyEngine {
         #[allow(dead_code)]
         pub ctx: Arc<CudaContext>,
@@ -449,10 +491,16 @@ pub mod gpu {
         pub fn_fwd_bwd: CudaFunction,
         pub fn_adamw: CudaFunction,
         pub fn_eval: CudaFunction,
+        /// Givens beta table fill and staleness check (claude-504).
+        pub fn_givens: CudaFunction,
+        pub fn_givens_check: CudaFunction,
         pub cfg: ButterflyV4Config,
         /// Packed carry band shifts of the model this engine was built from.
         pub carry_band: u32,
         pub d_weights: CudaSlice<i16>,
+        /// `beta(alpha)` and `dbeta/dalpha` of every flat weight, refreshed after every write of `d_weights`.
+        pub d_beta_tab: CudaSlice<i16>,
+        pub d_dbeta_tab: CudaSlice<i32>,
         pub d_grads: CudaSlice<i64>,
         pub d_adam_m: CudaSlice<i32>,
         pub d_adam_v: CudaSlice<u64>,
@@ -520,10 +568,18 @@ pub mod gpu {
             let fn_eval = module
                 .load_function("bfy_v4_eval_records_kernel")
                 .map_err(|e| format!("load bfy_v4_eval_records_kernel: {e}"))?;
+            let fn_givens = module
+                .load_function("bfy_v4_givens_table_kernel")
+                .map_err(|e| format!("load bfy_v4_givens_table_kernel: {e}"))?;
+            let fn_givens_check = module
+                .load_function("bfy_v4_givens_table_check_kernel")
+                .map_err(|e| format!("load bfy_v4_givens_table_check_kernel: {e}"))?;
 
             let flat = FlatV4AdamWBuffers::pack(model, adam);
             let n_params = flat.weights.len();
             let d_weights = stream.clone_htod(&flat.weights).map_err(|e| e.to_string())?;
+            let d_beta_tab = stream.alloc_zeros::<i16>(n_params).map_err(|e| e.to_string())?;
+            let d_dbeta_tab = stream.alloc_zeros::<i32>(n_params).map_err(|e| e.to_string())?;
             let d_grads = stream.alloc_zeros::<i64>(n_params).map_err(|e| e.to_string())?;
             let d_adam_m = stream.clone_htod(&flat.adam_m).map_err(|e| e.to_string())?;
             let d_adam_v = stream.clone_htod(&flat.adam_v).map_err(|e| e.to_string())?;
@@ -605,15 +661,19 @@ pub mod gpu {
             let d_kv_ws32 = stream.alloc_zeros::<i32>(kv32).map_err(|e| e.to_string())?;
             let d_kv_ws64 = stream.alloc_zeros::<i64>(kv64).map_err(|e| e.to_string())?;
 
-            Ok(Self {
+            let mut engine = Self {
                 ctx,
                 stream,
                 fn_fwd_bwd,
                 fn_adamw,
                 fn_eval,
+                fn_givens,
+                fn_givens_check,
                 cfg: model.cfg,
                 carry_band,
                 d_weights,
+                d_beta_tab,
+                d_dbeta_tab,
                 d_grads,
                 d_adam_m,
                 d_adam_v,
@@ -643,7 +703,46 @@ pub mod gpu {
                 max_seq_len,
                 slice_frozen: vec![false; flat.slices.offsets.len()],
                 slices: flat.slices,
-            })
+            };
+            engine.refresh_givens_table()?;
+            engine.stream.synchronize().map_err(|e| e.to_string())?;
+            Ok(engine)
+        }
+
+        /// Fills the Givens beta table from `d_weights` (claude-504). Called after the upload and after
+        /// every AdamW step, on this engine's one stream, so the next launch reads current entries.
+        pub fn refresh_givens_table(&mut self) -> Result<(), String> {
+            let n = self.d_weights.len() as u64;
+            let cfg = LaunchConfig { grid_dim: (1024, 1, 1), block_dim: (256, 1, 1), shared_mem_bytes: 0 };
+            let mut b = self.stream.launch_builder(&self.fn_givens);
+            b.arg(&self.d_weights);
+            b.arg(&n);
+            b.arg(&mut self.d_beta_tab);
+            b.arg(&mut self.d_dbeta_tab);
+            #[allow(unsafe_code)]
+            unsafe {
+                b.launch(cfg).map_err(|e| format!("launch bfy_v4_givens_table: {e}"))?;
+            }
+            Ok(())
+        }
+
+        /// Number of weight indices whose table entry differs from a fresh computation (0 when current).
+        pub fn givens_table_stale_count(&self) -> Result<u64, String> {
+            let n = self.d_weights.len() as u64;
+            let mut d_stale = self.stream.alloc_zeros::<u64>(1).map_err(|e| e.to_string())?;
+            let cfg = LaunchConfig { grid_dim: (1024, 1, 1), block_dim: (256, 1, 1), shared_mem_bytes: 0 };
+            let mut b = self.stream.launch_builder(&self.fn_givens_check);
+            b.arg(&self.d_weights);
+            b.arg(&n);
+            b.arg(&self.d_beta_tab);
+            b.arg(&self.d_dbeta_tab);
+            b.arg(&mut d_stale);
+            #[allow(unsafe_code)]
+            unsafe {
+                b.launch(cfg).map_err(|e| format!("launch bfy_v4_givens_table_check: {e}"))?;
+            }
+            let h = self.stream.clone_dtoh(&d_stale).map_err(|e| e.to_string())?;
+            Ok(h[0])
         }
 
         /// Route the read's query and key gradient into the trunk (claude-467, `kv_on & 8`);
@@ -836,6 +935,7 @@ pub mod gpu {
             unsafe {
                 b.launch(cfg).map_err(|e| format!("launch bfy_v4_adamw_update: {e}"))?;
             }
+            self.refresh_givens_table()?;
             self.stream.synchronize().map_err(|e| e.to_string())
         }
 
