@@ -1,0 +1,11 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4333322 E1_all=6006255 E1_nov=4287294 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/2 (pretrain_stage_1_all_non_bos) 100/125 gstep=100] win_loss_q15=1388205 st_loss_q15=1388205 tok/s=4987 lr_q8=4352
+  [v4 stage 1/2 (pretrain_stage_1_all_non_bos) 125/125 gstep=125] win_loss_q15=663945 st_loss_q15=1243350 tok/s=4989 lr_q8=5312
+[v4 stage 1 DONE in 820s] chat-v0-p2=3433902 top1=31‰ E1_all=4491199 E1_nov=3677213 shuf_delta=48125 gold_eos=0/82 win_mid=1388205 win_last=663945
+[v4 save] stage 1 /home/callard/work/claude/c488/run-tiny/snap/stage1.uorbfy04 sha256=5dd3049ed2b1cce1639f5e281692dfc93fe3b465c4bace1c77d2c6ee3da6861d
+  [v4 stage 2/2 (pretrain_stage_2_all_non_bos) 100/125 gstep=225] win_loss_q15=591824 st_loss_q15=591824 tok/s=4993 lr_q8=4352
+  [v4 stage 2/2 (pretrain_stage_2_all_non_bos) 125/125 gstep=250] win_loss_q15=527240 st_loss_q15=578908 tok/s=4992 lr_q8=512
+[v4 stage 2 DONE in 820s] chat-v0-p2=3316907 top1=49‰ E1_all=4166422 E1_nov=3583199 shuf_delta=51589 gold_eos=0/82 win_mid=591824 win_last=527240
+[v4 save] stage 2 /home/callard/work/claude/c488/run-tiny/snap/stage2.uorbfy04 sha256=a6bc406e44c80e3ace786df21b3bc83804baccd57689f8491ac58e8d1e3e1b5c
+Saved /home/callard/work/claude/c488/run-tiny/model.uorbfy04 (20605530 B, sha256=a6bc406e44c8) & /home/callard/work/claude/c488/run-tiny/report.json
