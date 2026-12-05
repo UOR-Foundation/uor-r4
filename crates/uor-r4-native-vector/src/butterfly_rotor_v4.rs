@@ -7118,6 +7118,7 @@ mod simd_level_tests {
             let lift = LiftingButterfly::new_seeded(dim, 0x496 ^ dim as u64, 32_767).unwrap();
             let prep = PreparedButterflyV4::from_lifting(&lift);
             let mut clamped_inputs = 0usize;
+            let mut clamped_runs = [0usize; 3];
             for case in 0..400 {
                 // Case mix: small (unclamped), large spikes and full-range (clamped branch).
                 let x: Vec<i32> = (0..dim)
@@ -7143,6 +7144,10 @@ mod simd_level_tests {
                 }
                 let mut want = x.clone();
                 prep.forward_inplace_with_norm_body(&mut want, norm2, max_abs);
+                // The clamped leaf dispatches on the cached process level when reached through
+                // `forward_inplace_with_norm`, so it is also called directly at each level here.
+                let mut want_clamped = x.clone();
+                prep.forward_inplace_clamped_body(&mut want_clamped);
                 let mut want_lift = x.clone();
                 lift.forward_inplace_body(&mut want_lift).unwrap();
                 for &lvl in &levels {
@@ -7161,6 +7166,17 @@ mod simd_level_tests {
                     let mut got = x.clone();
                     call2_at(
                         lvl,
+                        &prep,
+                        got.as_mut_slice(),
+                        PreparedButterflyV4::forward_inplace_clamped_body,
+                        PreparedButterflyV4::forward_inplace_clamped_v3,
+                        PreparedButterflyV4::forward_inplace_clamped_v4,
+                    );
+                    assert_eq!(got, want_clamped, "clamped dim {dim} case {case} level {}", lvl.name());
+                    clamped_runs[lvl as usize] += 1;
+                    let mut got = x.clone();
+                    call2_at(
+                        lvl,
                         &lift,
                         got.as_mut_slice(),
                         LiftingButterfly::forward_inplace_body,
@@ -7172,7 +7188,10 @@ mod simd_level_tests {
                 }
             }
             assert!(clamped_inputs >= 100, "dim {dim}: clamped branch ran {clamped_inputs} < 100 times");
-            eprintln!("simd_level_tests: dim {dim} clamped-branch inputs {clamped_inputs} per level");
+            for &lvl in &levels {
+                assert!(clamped_runs[lvl as usize] >= 100, "dim {dim}: clamped body ran {} < 100 times at {}", clamped_runs[lvl as usize], lvl.name());
+            }
+            eprintln!("simd_level_tests: dim {dim} clamped-branch inputs {clamped_inputs}; direct clamped-body runs per level {clamped_runs:?}");
         }
     }
 }
