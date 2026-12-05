@@ -22,4 +22,4 @@ Bet 4 Step 0 fallback (coordinator, 5 Dec 15:41Z): if antigravity or deepseek ha
 - block2 `79a1c39e3e1a9e0aa9b8637c97881f86fcb2fd3f3dd19427ea06dbe8d18698be`
 - block3 `79167b14b1e9c54f3f9259e82044a240f25c92b4f6762c6972bebe48c1c5507c`
 - block4 `e04953f4775c894ea2285168d7e8e78c6a3da437277aed90a83501c0b5922586`
-Scorer parser fixed before any read, from the author's note that side fields use raw ids (value 192..255) while tokens use offset ids; the frozen models are unchanged. Reads: block1 next.
+Scorer parser fixed before any read, from the author's note that side fields use raw ids (value 192..255) while tokens use offset ids; the frozen models are unchanged. Reads: block1 read 5 Dec ~17:50Z: seed 1 and seed 2 each 400/400 real, 100/100 and 100/100 no-source (REPORT.md). Blocks 2 to 4 unopened.
