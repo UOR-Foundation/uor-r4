@@ -1,0 +1,10 @@
+digest-auto.json "digest": "b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286"
+digest-baseline.json "digest": "b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286"
+digest-v3.json "digest": "b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286"
+digest-v4.json "digest": "b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286"
+simd_level_tests: levels tested ["baseline", "v3", "v4"]
+shear_q15_i32: 6424832 pairs equal (37 edge b values)
+test butterfly_rotor_v4::shear_q15_i32_tests::shear_q15_i32_equals_i64_reference ... ok
+stage4: 40000 projection probes, 600 tokens step == step_greedy
+test result: ok. 157 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 4.36s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

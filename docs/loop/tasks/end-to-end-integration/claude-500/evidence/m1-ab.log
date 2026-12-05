@@ -1,0 +1,7 @@
+M1 (aarch64), bench-cpu --context 512 --gen 128 --runs 5, stage4.uorbfy04, interleaved, split form on all targets (first patch)
+1 main decode(128)=1206 tok/s
+1 e5 decode(128)=1074 tok/s
+2 main decode(128)=1187 tok/s
+2 e5 decode(128)=1031 tok/s
+3 main decode(128)=1242 tok/s
+3 e5 decode(128)=1114 tok/s

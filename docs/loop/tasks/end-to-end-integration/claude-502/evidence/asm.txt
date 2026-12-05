@@ -1,0 +1,2 @@
+/home/callard/work/claude/e2/target-main0/release/butterfly-v4      17 cmovl      47 vpmaxsq      47 vpminsq      11 vpmuldq 
+/home/callard/work/claude/e2/target-e8/release/butterfly-v4       8 cmovl      33 vpmaxsq      33 vpminsq      66 vpmuldq 

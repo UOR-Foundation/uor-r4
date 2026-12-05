@@ -1,0 +1,3 @@
+Wick, objdump of forward_inplace_with_norm_v4 (first 12,000 bytes), counts of lane-width instructions:
+main 8e52586e (target-main0): 33 vpmovqd, 36 vpmuldq   (64-bit lanes, narrowed)
+claude-500 split (target-e5):  70 vpmulld, 70 vpsrad   (32-bit lanes, no narrows)
