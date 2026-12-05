@@ -110,6 +110,7 @@ impl ButterflyV4Model {
             None,
             crate::prediction_competition::PredictionCreditMode::Combined,
             None,
+            None,
         )
     }
 }

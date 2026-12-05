@@ -1,0 +1,30 @@
+{
+  "all12_active_source_gradients_have_final_dz_nonzero": true,
+  "all12_zero_source_gradients_have_final_dz_zero": true,
+  "copy_credit_present_in_all24_final_steps": true,
+  "forward_reference_prepared_exact_asserted_by_native": true,
+  "full_original_NTP_and_22528_gradient_SHAs_crossverified_all24": true,
+  "native_trace_receipt_sha256": "21ee5d0e059214e3ac5e9724d0acc7d7efce43e26a227a1d06569cce2c9d8e9e",
+  "no_model_promoted": true,
+  "nonzero_read_residual_in_all24_final_steps": true,
+  "original_AR024_receipt_sha256": "0070076fde3b0b9fdd3fe0cd03352ae91639bfa535fe4cd1c41d397046d47cd4",
+  "original_BPTT_independently_reimplemented": false,
+  "original_KvBackward_numerical_operations_unchanged": true,
+  "original_model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "outside_final_supervised_step_all_dz_zero": true,
+  "proven_boundary": "sparsemax_single_support_centering_to_zero_original_dz",
+  "schema": "ar024b/saved-only-native-gradient-support-audit/1",
+  "source_cases": 24,
+  "source_support_2or3_nonzero_pairs": 12,
+  "source_support_one_zero_pairs": 12,
+  "source_zero_by_article": {
+    "0": 8,
+    "2": 3,
+    "3": 1
+  },
+  "source_zero_cases": 12,
+  "surrogate_prediction_competition_control_unmeasured": true,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "total_original_backward_step_records": 804,
+  "unproven": "why_gate_or_geometry_enters_single_support; whether altered surrogate preserves semantics"
+}
