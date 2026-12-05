@@ -1,0 +1,3 @@
+seed 2 sweep 100 base 126 val 187 best_val 187 stale 0
+seed 2 sweep 200 base 63 val 84 best_val 60 stale 53
+seed 2 done: sweeps 207 best_val 60 tau 35
