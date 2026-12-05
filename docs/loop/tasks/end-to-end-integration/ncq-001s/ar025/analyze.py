@@ -28,7 +28,7 @@ def inv_chart(c):
     return np.concatenate([2*c/(1+r2),(r2-1)/(1+r2)],axis=1)
 def rank_neighbors(d,k):
     o=np.argsort(d,axis=1,kind="stable")
-    return o[:,1:k+1]
+    return o[:,:k]
 def metrology(x):
     x=np.unique(np.asarray(x,dtype=np.float64),axis=0)
     n=len(x)
