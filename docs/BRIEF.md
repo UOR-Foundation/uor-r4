@@ -1,6 +1,6 @@
 # UOR-R4 brief
 
-Every session reads this first, then only the card for its line in [docs/cards/](docs/cards/README.md). It summarizes; CHARTER wins, then AGENTS, PLAN, DECISIONS, milestones.json. Status as of 5 Dec 2026, assembled by hand from PLAN, DECISIONS and the owner's directions. STATE.md and milestones.json stay the authority for numbers; if they disagree with this page, they win and this page is stale. Owner decisions are indexed in [docs/decisions/](docs/decisions/README.md).
+Every session reads this first, then only the card for its line in [docs/cards/](cards/README.md). It summarizes; CHARTER wins, then AGENTS, PLAN, DECISIONS, milestones.json. Status as of 5 Dec 2026, assembled by hand from PLAN, DECISIONS and the owner's directions. STATE.md and milestones.json stay the authority for numbers; if they disagree with this page, they win and this page is stale. Owner decisions are indexed in [docs/decisions/](decisions/README.md).
 
 ## Goal
 A geometric language model that replaces transformers: frontier-quality, integer-served, running in a browser on a laptop. Pre-alpha: 1 of 8 milestones (M1) complete.

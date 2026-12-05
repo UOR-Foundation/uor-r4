@@ -1,6 +1,6 @@
 # Line cards
 
-One card of about 200 words per line of research: what it tried, what it proved or killed, what is open, and links. Read [BRIEF.md](../../BRIEF.md) first, then only your line's card. A card summarizes its notebook in `docs/research/notebook/` and never replaces it; a row in the notebook wins over a card.
+One card of about 200 words per line of research: what it tried, what it proved or killed, what is open, and links. Read [BRIEF.md](../BRIEF.md) first, then only your line's card. A card summarizes its notebook in `docs/research/notebook/` and never replaces it; a row in the notebook wins over a card.
 
 Rules: a card is edited by the owning lab, cites a PR, report or notebook row for every number, and is never deleted (a retired line's card moves to `archive/`).
 
