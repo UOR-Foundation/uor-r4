@@ -94,6 +94,14 @@ So it only helps a wide exact accumulator. There are two in the trainer:
 
 The only products above 64 bits are `x · gain · (2^40/rms)`, about 2^77. Each is a single product followed straight away by a rescale-and-round, which is exactly what RNS cannot do without reconstructing the value. **Answer: CRT would not cut these divides.** The bit-serial divides went away here through a per-step table, because the divisor depended only on weights that change once per step.
 
+## Review
+
+A fresh-context review at `1fc06d4e` gave APPROVE-with-nits. It traced every shear pointer to `weights`, found the only two writers of `d_weights`, and confirmed per-module descriptors and the widths. Its nits:
+- N1: a non-zero stale count now fails the run instead of only printing.
+- N2: gate 1 is the `givens-table-check` subcommand run on the pod ([gate1.log](evidence/runs/gate1.log)), not a CI test, because CI has no GPU.
+- N3: arms C and R were derived with the one-line `sed` edits recorded in [build.sh](evidence/build.sh) and [build.status](evidence/build.status).
+- N4: the shear-from-`weights` invariant is a convention, stated in the kernel comment and checkable with the range-trap build.
+
 ## Compute
 
 - `vast-64296771`, 2 × RTX 4090 at $1.669/h, rented at Casey's 21:07Z direction so that this unit ran in parallel with claude-503 on `vast-64285608`.

@@ -2741,7 +2741,11 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             win_loss_mid,
             win_loss_last
         );
-        println!("[v4 stage {stage_num}] givens_table_stale={}", gpu.givens_table_stale_count()?);
+        let givens_stale = gpu.givens_table_stale_count()?;
+        println!("[v4 stage {stage_num}] givens_table_stale={givens_stale}");
+        if givens_stale != 0 {
+            return Err(format!("Givens table stale at {givens_stale} weight indices (claude-504)"));
+        }
         if let Some(dir) = &stage_ckpt_dir {
             // A stage save is insurance, never a result: a failed write is reported and the
             // run goes on, so a long run is not lost to it.
