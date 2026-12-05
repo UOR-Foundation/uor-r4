@@ -1,0 +1,16 @@
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+S46: registered coordinated direct mask wq_full complete
+S46: registered coordinated direct mask wk_full complete
+S46: registered coordinated direct mask joint_full complete
+S46: registered coordinated direct mask joint_b_out complete
+S46: original native AdamW coordinated mask wq_full complete
+S46: original native AdamW coordinated mask wk_full complete
+S46: original native AdamW coordinated mask joint_full complete
+S46: original native AdamW coordinated mask joint_b_out complete

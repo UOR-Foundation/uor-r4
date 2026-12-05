@@ -1,0 +1,96 @@
+{
+  "files": [
+    {
+      "attn_layers": null,
+      "bytes": 21734468,
+      "file": "f0.uorbfy04",
+      "has_read": false,
+      "roundtrip_byte_identical": true,
+      "sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+      "tamper": [
+        {
+          "flip_at": 0,
+          "refused": true
+        },
+        {
+          "flip_at": 38,
+          "refused": true
+        },
+        {
+          "flip_at": 10867234,
+          "refused": true
+        },
+        {
+          "flip_at": 21734467,
+          "refused": true
+        }
+      ],
+      "truncation_refused": true
+    },
+    {
+      "attn_layers": null,
+      "bytes": 21808198,
+      "file": "c468-s5000.uorbfy04",
+      "has_read": true,
+      "roundtrip_byte_identical": true,
+      "sha256": "2770e0d00d5ed5dc7b1f1d1e42e667069941ca4a463abc7025e076b7ffb4b66d",
+      "tamper": [
+        {
+          "flip_at": 0,
+          "refused": true
+        },
+        {
+          "flip_at": 38,
+          "refused": true
+        },
+        {
+          "flip_at": 10904099,
+          "refused": true
+        },
+        {
+          "flip_at": 21808197,
+          "refused": true
+        }
+      ],
+      "truncation_refused": true
+    },
+    {
+      "attn_layers": [
+        2,
+        4,
+        6,
+        8
+      ],
+      "bytes": 20605530,
+      "file": "live.uorbfy04",
+      "has_read": true,
+      "roundtrip_byte_identical": true,
+      "sha256": "81bb3ac9699b38be5dad0b09d6acc401df585323ae7e01429f1d1ac652b50fc2",
+      "tamper": [
+        {
+          "flip_at": 0,
+          "refused": true
+        },
+        {
+          "flip_at": 38,
+          "refused": true
+        },
+        {
+          "flip_at": 10302765,
+          "refused": true
+        },
+        {
+          "flip_at": 20605529,
+          "refused": true
+        },
+        {
+          "flip_at": 20429374,
+          "refused": true
+        }
+      ],
+      "truncation_refused": true
+    }
+  ],
+  "pass": true,
+  "schema": "uor-r4.claude-485-o5/1"
+}
