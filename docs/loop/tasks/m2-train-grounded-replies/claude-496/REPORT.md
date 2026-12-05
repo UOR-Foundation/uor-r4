@@ -46,6 +46,19 @@ Mean candidates per item: 43 on B1, 20 on S25. The native read (R2) is 0 everywh
 - A tokenizer-only dry run of B1 was not run (refused for the same reason); the drop counts above come from the pass-2 extraction.
 - Wick had no checkout; the device session cloned the branch shallowly. Wick `/tmp` was full, so builds used a private TMPDIR. A status-wrapper bug logged exit 1 for runs that exited 0; all extractor and trainer exits were 0.
 
+## Additional disclosures (from the fresh-context review)
+
+- **Random-frame control is not the registered one.** The ORDER asked for a random frame of equal norm from the same passage. `slot1/src/stats.rs` replaces the query with the next row's 12-frame query. Rows are in id order, so for order-0 rows that is usually the twin: the same passage asked about the other actor. It is closer to the named-actor swap than to a noise query. Negatives 2 and 5 should be read with that in mind; the shuffled-key control is built as specified (a seeded permutation of keys across the gated set).
+- **Named-actor swap** (selection must move between twins): B1 block 1 seed 1 4 of 26 (1538 bp), seed 2 5 of 26 (1923 bp); S25 9 of 28 and 15 of 28. All far below the registered 90%, a further failed control.
+- **Key window.** `data.rs` takes the key as the mean of the 6 frames ending at step t minus 1 (the value token's own frame is excluded), the claude-492 A2-0 convention (the extractor stores the state after reading each token). The ORDER text says "ending at t". This was a code-level reading, not registered.
+- **Drop rule.** The extractor drops the whole item when any fact in the passage, distractors included, has a multi-BPE value. With 2 to 5 actors this is a product over every value, which is why 398 of 450 real items were lost. The panel author's ignorance of the tokenizer is the underlying cause; the any-fact rule made it severe.
+- **Sealed text before the freeze.** B1 blocks 1 to 4 were committed to the PR branch with item text at 18:45Z, and the overlap with A1 identities and the disjoint-id list were computed from B1 contents (18:36Z to 18:53Z), all before the 19:03:38Z freeze. No model or frame touched B1 before the freeze, and the recipe was chosen on A1 only. Blocks 2 to 4 are now in git history and can no longer be treated as sealed. The statement above that nothing sealed was read before the freeze means no model read.
+- **Frozen recipe is not the code default.** The committed defaults are patience 150, minibatch 512, all 388 moves per sweep. The frozen seeds used `SLOT1_PATIENCE=600`, `SLOT1_MAXSWEEPS=4000`, all 388 moves, minibatch 512, on the pass-1 run 1 frames. This recipe is recorded here only; `frozen.json` does not carry it.
+- **Extractor source edit after the run.** The comment at `extract/src/main.rs:7` was reworded after the 19:07Z extraction to clear the banned-term grep. The reported extractor binary hash belongs to the earlier source; the change is comment-only.
+- **No-source count.** B1 block 1 has 150 no-source rows, not the registered 100. The gate fails either way.
+- **Banned-term grep.** It is not literally empty: it matches the ORDER's own rule statement and a hex checksum in `extract/Cargo.lock` (a false positive). `uor-harness ratchet d32` was not run for this unit; no `crates/` file changed.
+- ORDER Amendment 1 does not exist for this unit (the claude-495 ORDER had one); only Amendment 2 applies.
+
 ## What this does and does not show
 
 It shows that ternary-masked mean-frame keys over the frozen Stage 2 frames, trained by greedy counterfactual moves, do not select the gold value step on a different-template panel, and only reach 56% in distribution. It does not show that no trained slot read can work: the trainer underfits, B1 has 52 real rows, and the output head (bet 1's single-gate copy head) was never reached. The Stage 2 native read still scores 0 of 478 on A1 validation and 0 of 52 on B1.
@@ -54,6 +67,16 @@ It shows that ternary-masked mean-frame keys over the frozen Stage 2 frames, tra
 
 Do not open blocks 2 to 4, and do not rerun this recipe. Another variant of the same test is the L-008 pattern. A successor ORDER would need a tokenizer-aware panel (values pre-checked as one BPE), a key family that is not limited to ternary masks over 6- and 12-frame means, and a trainer whose training accuracy clears 80% before any sealed read.
 
+## Successor proposal (pre-registered, not an ORDER; handed to bet 3's lead because it overlaps trained binding)
+
+Slot addressing stays alive only as a successor with these terms, written before any run:
+1. **Tokenizer-aware panels.** Every value and name is checked as the extractor would (single-BPE values, unique spans) before the panel is sealed, using `SINGLE_BPE_FILE` mode, with at least 300 surviving real and 100 no-source items per block, and the drop rule recorded in the ORDER.
+2. **Learned keys from the trunk.** Small integer linear key and query maps from the 64-wide frame (not ternary masks over fixed 6- and 12-frame means), trained with the bet 3 binding trainer or an integer counterfactual search, and a write gate on the same frames.
+3. **A pre-read training gate.** Training-set selection accuracy of at least 80% on a TRAIN generator with both orders, before any sealed panel is opened. This run would have stopped there at 66 to 68%.
+4. **Controls built as registered:** shuffled keys, a random-frame query from the same passage with equal norm, named-actor swap at 90% or more, no-source rejection at 80% or more, and attribution rows.
+5. **Same outcome table:** PASS needs a Wilson lower bound of 80% in both seeds on one sealed block; a bound below 80% in either seed is KILL.
+6. The output head stays bet 1's single-gate copy head; a read that cannot clear selection has no head to hand off to.
+
 ## Files
 
-`ORDER.md` (with Amendments 1 and 2), `CONTRACT-B1.md`, `extract/`, `slot1/`, `evidence/` (A1 hashes, frozen seeds), `panel-b1/` (sealed files, block 1 read once; blocks 2 to 4 unopened), `panel-s25/`.
+`ORDER.md` (with Amendment 2), `CONTRACT-B1.md`, `extract/`, `slot1/`, `evidence/` (A1 hashes, frozen seeds), `panel-b1/` (sealed files, block 1 read once; blocks 2 to 4 unopened), `panel-s25/`.
