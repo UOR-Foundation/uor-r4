@@ -12,7 +12,7 @@
 | A3 TRAIN, rejection off | 3747/5000 | 3671/5000 | not a gate |
 | A3 validation, rejection off | 984/1200 | 1014/1200 | not a gate |
 
-2. **The validation numbers are optimistic and must not be read as a near pass.** The model was selected on the same validation set (best of about 35 to 40 evaluated states per seed), as the ORDER said in advance. The last training states score 947/1200 and 964/1200 with rejection off, which is at or under 80% before tau is applied.
+2. **The validation numbers are optimistic and must not be read as a near pass.** The model was selected on the same validation set (best of 33 and 41 evaluated states), as the ORDER said in advance. The last training states score 947/1200 and 964/1200 with rejection off, which is at or under 80% before tau is applied.
 3. **No-source rejection is weak**: 63/150 and 75/150 of validation no-source items rejected. The registered control needs a lower bound of 80%. This alone would have failed the unit on H2.
 4. **Training stalled early.** Validation reached 856/1200 and 743/1200 by sweep 25 and peaked at 984 and 1014; patience ended the runs at sweeps 824 and 1024 of 4000. The key loss fell from about 2.7e8 to about 0.8e8 to 0.9e8 and stayed there.
 5. **No held-out evidence exists for this unit.** Every number here is A3: this unit's own generator, the same 24 clause frames and 10 question frames in training and validation, disjoint identities. Rows R0, ones, R2, R3, R4, the four controls and the label strip exist and pass on planted data (11 unit tests) but were **never run on real frames**.
@@ -37,9 +37,9 @@ With the true positions given (row R0's rule, validation, selected state) the sa
 Reading (mine, from these counts only): the dominant failure is still **localisation**. About a fifth to a quarter of reads select a pair in which the passage position is not a name-end at all; confusing one actor with another is rare (under 1.1%). When the selected pair is the true pair the answer follows 93 to 94% of the time. The loss is concentrated on the first-written actor (TRAIN 65 to 66% against 82 to 84% for later actors). Compared with claude-501 the gate-free read does localise most items without being told positions (validation slot is the asked name-end on 956 and 954 of 1200, against a shut gate in claude-501), but not enough, and it fits its own training set worse than its validation set.
 
 ## Rival explanations not excluded
-- **Why TRAIN is below validation is not established.** Candidates: selection on validation favours states that suit the 24 or so validation identities; TRAIN has about four times as many identities for the same 64-entry ternary masks (25 to 27 non-zero entries per mask), so it may simply be a capacity limit that validation's smaller identity set hides; or the generator's split differs in some way I did not measure. None was tested.
+- **Why TRAIN is below validation is not established.** Candidates: selection on validation favours states that suit the 24 or so validation identities; TRAIN has about four times as many identities for the same 64-entry ternary masks (23 to 27 non-zero entries in each of the key and query masks), so it may simply be a capacity limit that validation's smaller identity set hides; or the generator's split differs in some way I did not measure. None was tested.
 - **The query-position and first-actor effects are confounded.** The pair is chosen jointly, so a poor passage key for the first-written name (its state has little left context, close to the role prefix) also moves the selected question position. The breakdown cannot say which side fails.
-- **The optimiser may be the limit, not the information**: one best single-entry move per sweep on a 512-item minibatch, stalled by sweep 100 or so. A different integer optimiser was not tried and, under the kill rule, will not be tried in this unit.
+- **The optimiser may be the limit, not the information**: one best single-entry move per sweep on a 512-item minibatch. A different integer optimiser was not tried and, under the kill rule, will not be tried in this unit.
 - The R0 and pointer numbers are on the unit's own frames and may be frame memorisation; only H2 could say, and it was not read.
 
 ## What ran
@@ -55,7 +55,7 @@ Reading (mine, from these counts only): the dominant failure is still **localisa
 4. PR #4546 was opened stacked on claude-501's branch; that PR (#4541) has since merged and main was merged into this branch.
 5. Outputs on Wick were committed by the device-side session of this thread, whose commits carry its own co-author line.
 6. I acted on the coordinator's relay of the assignment and rulings (5 Dec 21:10Z), not on Casey's own words.
-7. Banned-term grep over the unit folder matches only the ORDER's and this REPORT's rule text.
+7. Banned-term grep over the unit folder matches only the ORDER's rule text.
 
 ## Decision and recommendation
 KILL, by the registered rule; no third variant (coordinator ruling, 5 Dec 21:10Z). H2 block 1 (`811172e0…facfa`) and strict panel c (`d3d0b7c1…5a2c`) remain sealed for whichever unit comes next.
