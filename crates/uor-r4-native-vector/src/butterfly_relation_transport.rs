@@ -190,6 +190,33 @@ impl RelationTransport {
 mod tests {
     use super::*;
 
+    /// Post-native-run arithmetic robustness test; no experimental retraining.
+    #[test]
+    fn ar027b_local_conditioning_adjoint_matches_integer_finite_difference_sign() {
+        let mut transport=RelationTransport::default();
+        transport.enable_local_conditioner().unwrap();
+        let mut raw=[0i32; 64];
+        raw[0]=34_000; raw[1]=19_000;
+        let mut adj=[0i32; 64];
+        adj[0]=45_000; adj[1]=-20_000;
+        let mut theta=[0i64;RELATION_PAIRS];
+        let mut weights=[[0i64;2];RELATION_PAIRS];
+        let mut out=adj;
+        transport.backward_heads_conditioned(&raw,&mut out,1,&mut theta,&mut weights);
+        assert_ne!(weights[0][0],0);
+        let mut plus=transport.clone();
+        let mut minus=transport.clone();
+        plus.local_conditioner.as_mut().unwrap()[0][0]=128;
+        minus.local_conditioner.as_mut().unwrap()[0][0]=-128;
+        let score=|t:&RelationTransport| {
+            let y=t.apply_head(&raw,1);
+            i64::from(y[0])*i64::from(adj[0]) + i64::from(y[1])*i64::from(adj[1])
+        };
+        let empirical=score(&plus)-score(&minus);
+        assert_ne!(empirical,0);
+        assert_eq!(empirical.signum(),weights[0][0].signum());
+    }
+
     #[test]
     fn ar027b_zero_conditioner_identical_and_causal_nonlinearity() {
         let mut original=RelationTransport::new([0;RELATION_PAIRS]).unwrap();
