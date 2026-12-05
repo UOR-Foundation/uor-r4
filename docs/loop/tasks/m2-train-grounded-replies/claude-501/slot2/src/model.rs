@@ -438,74 +438,103 @@ pub fn choose_tau(p: &Params, train: &[Item]) -> i64 {
 pub mod synth {
     use super::*;
     pub const A: i32 = 100;
-    /// Planted-structure items: clause = [name, a, b, value, e, DOT]; name-end frame carries a gate bit (dim 0) and a
-    /// per-name identity code (dims 1..8); the value frame carries a pointer bit (dim 20). The question repeats the name.
-    pub fn item(r: &mut Rng, codes: &[[i32; 8]], real: bool, id: usize) -> Item {
-        let e = 2 + r.below(3);
-        let mut names: Vec<usize> = Vec::new();
-        while names.len() < e + 1 {
-            let x = r.below(codes.len());
-            if !names.contains(&x) {
-                names.push(x);
-            }
-        }
-        let absent = names.pop().unwrap();
-        let noise = |r: &mut Rng| -> [i32; D] { std::array::from_fn(|_| (r.below(11) as i32) - 5) };
-        let mut frames: Vec<[i32; D]> = (0..4).map(|_| noise(r)).collect();
-        let mut dots = vec![false; 4];
-        let (mut ne, mut vs) = (vec![], vec![]);
-        for &n in &names {
-            for k in 0..6 {
-                let mut f = noise(r);
-                if k == 0 {
-                    for j in 0..16 {
-                        f[j] = A;
-                    }
-                    for j in 0..8 {
-                        f[16 + j] = A * codes[n][j];
-                    }
-                    ne.push(frames.len());
-                }
-                if k == 3 {
-                    for j in 30..46 {
-                        f[j] = A;
-                    }
-                    vs.push(frames.len());
-                }
-                frames.push(f);
-                dots.push(k == 5);
-            }
-        }
-        let qstart = frames.len();
-        let asked_i = if real { if id % 2 == 0 { 0 } else { e - 1 } } else { 0 };
-        let qn = if real { names[asked_i] } else { absent };
-        for k in 0..4 {
-            let mut f = noise(r);
-            if k == 2 {
-                for j in 0..16 {
-                    f[j] = A;
-                }
-                for j in 0..8 {
-                    f[16 + j] = A * codes[qn][j];
-                }
-            }
-            frames.push(f);
-            dots.push(false);
-        }
-        let qm = frames.len() - 1;
-        frames.push(noise(r));
-        dots.push(false);
-        let len = frames.len();
-        Item {
-            obs: Obs { id: format!("s{}", id), ids: vec![0; len], qm, qstart, frames, dots, native_best: None },
-            lab: Lab { real, order: (id % 2) as i64, pair: String::new(), twin: String::new(), name_ends: ne, value_steps: vs,
-                asked: if real { Some(asked_i) } else { None }, qname_end: if real { Some(qstart + 2) } else { None } },
-        }
+    /// Planted-structure items. Clause = [name, a, b, value, e, DOT]; a name-end frame carries a gate pattern (dims 0..16)
+    /// and a per-name identity code (dims 16..24); a value frame carries a pointer pattern (dims 30..46). The question
+    /// repeats the name. Twins share a passage (first- and last-written actor asked); every 4th passage adds a no-source item.
+    fn noise(r: &mut Rng) -> [i32; D] {
+        std::array::from_fn(|_| (r.below(11) as i32) - 5)
     }
-    pub fn set(seed: u64, n: usize) -> Vec<Item> {
+    fn name_frame(r: &mut Rng, code: &[i32; 8]) -> [i32; D] {
+        let mut f = noise(r);
+        for j in 0..16 {
+            f[j] = A;
+        }
+        for j in 0..8 {
+            f[16 + j] = A * code[j];
+        }
+        f
+    }
+    pub fn set(seed: u64, passages: usize) -> Vec<Item> {
         let mut r = Rng(splitmix(seed));
         let codes: Vec<[i32; 8]> = (0..12).map(|_| std::array::from_fn(|_| if r.below(2) == 0 { -1 } else { 1 })).collect();
-        (0..n).map(|i| item(&mut r, &codes, i % 5 != 4, i)).collect()
+        let mut out = Vec::new();
+        for b in 0..passages {
+            let e = 2 + r.below(3);
+            let mut names: Vec<usize> = Vec::new();
+            while names.len() < e + 1 {
+                let x = r.below(codes.len());
+                if !names.contains(&x) {
+                    names.push(x);
+                }
+            }
+            let absent = names.pop().unwrap();
+            let mut frames: Vec<[i32; D]> = (0..4).map(|_| noise(&mut r)).collect();
+            let mut ids: Vec<u16> = vec![1; 4];
+            let mut dots = vec![false; 4];
+            let (mut ne, mut vs) = (vec![], vec![]);
+            for &n in &names {
+                for k in 0..6 {
+                    let mut f = noise(&mut r);
+                    let mut id = 1u16;
+                    if k == 0 {
+                        f = name_frame(&mut r, &codes[n]);
+                        id = 100 + n as u16;
+                        ne.push(frames.len());
+                    }
+                    if k == 3 {
+                        for j in 30..46 {
+                            f[j] = A;
+                        }
+                        vs.push(frames.len());
+                    }
+                    frames.push(f);
+                    ids.push(id);
+                    dots.push(k == 5);
+                }
+            }
+            let qstart = frames.len();
+            let mut mk = |r: &mut Rng, qn: usize, real: bool, asked: Option<usize>, order: i64, tag: &str| {
+                let (mut fr, mut id, mut dt) = (frames.clone(), ids.clone(), dots.clone());
+                for k in 0..4 {
+                    let f = if k == 2 { name_frame(r, &codes[qn]) } else { noise(r) };
+                    fr.push(f);
+                    id.push(if k == 2 { 100 + qn as u16 } else { 1 });
+                    dt.push(false);
+                }
+                let qm = fr.len() - 1;
+                fr.push(noise(r));
+                id.push(1);
+                dt.push(false);
+                Item {
+                    obs: Obs { id: format!("s{}-{}", b, tag), ids: id, qm, qstart, frames: fr, dots: dt, native_best: None },
+                    lab: Lab { real, order, pair: if real { format!("s{}", b) } else { String::new() }, twin: String::new(),
+                        name_ends: ne.clone(), value_steps: vs.clone(), asked, qname_end: if real { Some(qstart + 2) } else { None } },
+                }
+            };
+            out.push(mk(&mut r, names[0], true, Some(0), 0, "0"));
+            out.push(mk(&mut r, names[e - 1], true, Some(e - 1), 1, "1"));
+            if b % 4 == 0 {
+                out.push(mk(&mut r, absent, false, None, 0, "n"));
+            }
+        }
+        out
+    }
+    /// the same items with every label removed (what `load(.., strip=true)` yields)
+    pub fn stripped(items: &[Item]) -> Vec<Item> {
+        items.iter().map(|it| Item {
+            obs: Obs { id: it.obs.id.clone(), ids: it.obs.ids.clone(), qm: it.obs.qm, qstart: it.obs.qstart, frames: it.obs.frames.clone(), dots: it.obs.dots.clone(), native_best: it.obs.native_best },
+            lab: Lab { real: false, order: 0, pair: String::new(), twin: String::new(), name_ends: vec![], value_steps: vec![], asked: None, qname_end: None },
+        }).collect()
+    }
+    pub fn trained() -> (Params, Vec<Item>, Vec<Item>) {
+        let all = set(1, 360);
+        let cut = all.len() * 2 / 3;
+        let mut tr = all;
+        let va = tr.split_off(cut);
+        let cfg = TrainCfg { patience: 200, max_sweeps: 400, minibatch: 96, threads: 4, log_every: 10 };
+        let mut p = train(3, &tr, &va, &cfg, &mut |_| {});
+        p.tau = choose_tau(&p, &tr);
+        (p, tr, va)
     }
 }
 
@@ -514,18 +543,10 @@ mod tests {
     use super::*;
     #[test]
     fn planted_structure_is_learned() {
-        let (tr, va) = (synth::set(1, 400), synth::set(1, 400)); // same codes (same seed), fresh draws are fine: identities shared
-        let va: Vec<Item> = va.into_iter().skip(200).collect();
-        let cfg = TrainCfg { patience: 200, max_sweeps: 400, minibatch: 96, threads: 4, log_every: 10 };
-        let mut lines = Vec::new();
-        let p = train(3, &tr, &va, &cfg, &mut |s| lines.push(s));
+        let (p, _tr, va) = synth::trained();
         let (k, n) = acc(&p, &va);
-        for l in lines.iter().step_by(3) { eprintln!("{}", l); }
         assert!(k * 100 >= n * 90, "val {}/{}", k, n);
-        let tau = choose_tau(&p, &tr);
-        let mut q = p.clone();
-        q.tau = tau;
-        let rej = va.iter().filter(|i| !i.lab.real).filter(|i| predict(&q, &i.obs, Mode::Gate).rejected).count();
+        let rej = va.iter().filter(|i| !i.lab.real).filter(|i| predict(&p, &i.obs, Mode::Gate).rejected).count();
         let tot = va.iter().filter(|i| !i.lab.real).count();
         assert!(rej * 100 >= tot * 80, "nosrc rejected {}/{}", rej, tot);
     }
