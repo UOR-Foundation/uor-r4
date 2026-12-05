@@ -2,7 +2,8 @@
 //! Identities come only from the A2 pools (lists/pool-a2-*.txt); train and validation use disjoint
 //! identity subsets chosen by a salted hash. CONTRACT-H2 was committed before this file existed.
 //! Real items come in twins (first-written and last-written actor asked); no-source items ask for a
-//! name the passage never writes. At least 40% of real passages contain two actors whose names share a
+//! name the passage never writes (its `facts` still list the passage actors: A2 TRAIN needs the true
+//! name-ends of every passage as training targets; the H2 contract keeps `facts` empty for no-source). At least 40% of real passages contain two actors whose names share a
 //! final BPE token (groups taken from the vetted names file), so the key cannot rely on the last token.
 use crate::rng::{splitmix, Rng};
 use serde_json::{json, Value};
@@ -137,7 +138,7 @@ pub fn gen(seed: u64, val: bool, bases: usize) -> Vec<Value> {
         }
         if b % 4 == 0 {
             out.push(json!({"id": id("n"), "kind": "nosrc", "pair": "", "twin": "", "family": "A2", "order": 0,
-                "passage": passage, "question": qs(absent), "facts": [], "asked": absent, "answer": Value::Null}));
+                "passage": passage, "question": qs(absent), "facts": facts, "asked": absent, "answer": Value::Null}));
         }
     }
     out
