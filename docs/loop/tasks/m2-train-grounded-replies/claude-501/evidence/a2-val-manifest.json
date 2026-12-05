@@ -1,0 +1,14 @@
+{
+  "dot_id": 16,
+  "dropped": 0,
+  "dropped_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "frame_dim": 64,
+  "frames": 82405,
+  "frames_sha256": "83e8067130aceb4e64f5808e190c5f827468f40cde8eeeecc6ab5dfbfd8c8d1f",
+  "items_in": 1350,
+  "items_sha256": "3c42e4d222146cfe5ff8f278eaa022b768da2acf3a2d90db5d7bc8840d8131d7",
+  "model_sha256": "c35f974e302c6fdd48e6b50aa72bb23814a589ae32fb1d11df55b835a18dba1a",
+  "rows": 1350,
+  "rows_sha256": "58976e10ca6f25539f563385ef936b27ae50faa7bcd649858d189d6856d43b35",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

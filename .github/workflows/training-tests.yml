@@ -1,0 +1,57 @@
+name: training-tests
+
+# Runs `cargo test -p uor-r4-training` so main cannot silently break the trainers or their corpus
+# writers (5 Dec 2026: the m-world-recall-corpus oracle test sat red on main because nothing ran it).
+# Not a required check: it is path-filtered and slow-ish, and must not compete for the shared
+# runner slots on unrelated PRs. A red run here is a signal to fix, not a merge block.
+on:
+  pull_request:
+    paths:
+      - 'crates/uor-r4-training/**'
+      - 'crates/uor-r4-integer/**'
+      - 'crates/uor-r4-cpu-train/**'
+      - 'crates/uor-r4-core/**'
+      - 'crates/uor-r4-tokenizer/**'
+      - 'Cargo.lock'
+      - '.github/workflows/training-tests.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'crates/uor-r4-training/**'
+      - 'crates/uor-r4-integer/**'
+      - 'crates/uor-r4-cpu-train/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: training-tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  training:
+    name: uor-r4-training tests (CPU only)
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install Rust (stable)
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: actions/cache@v4
+        with:
+          path: |
+            ~/.cargo/registry
+            ~/.cargo/git
+            target
+          key: cargo-training-${{ runner.os }}-${{ hashFiles('Cargo.lock') }}
+          restore-keys: |
+            cargo-training-${{ runner.os }}-
+
+      - name: Test uor-r4-training
+        run: cargo test -p uor-r4-training --no-fail-fast

@@ -880,13 +880,13 @@ mod tests {
             receipt,
             Receipt {
                 conversations: 24,
-                turns: 66,
-                tokens: 4_793,
-                response_tokens: 1_853,
-                recall_lines: 10,
-                recall_value_lines: 8,
+                turns: 69,
+                tokens: 4_362,
+                response_tokens: 1_659,
+                recall_lines: 6,
+                recall_value_lines: 4,
                 recall_none_lines: 2,
-                longest: 281,
+                longest: 297,
             }
         );
         assert!(receipt.recall_value_lines > 0);

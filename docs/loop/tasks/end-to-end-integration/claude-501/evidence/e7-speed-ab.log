@@ -1,0 +1,10 @@
+pair 1 main | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=41ms (prep=5ms) prefill(512)=316ms decode(128)=1568 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +83.0°C | load 7.83 6.32 5.05
+pair 1 e7 | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=41ms (prep=5ms) prefill(512)=516ms decode(128)=958 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +82.9°C | load 7.84 6.35 5.07
+pair 2 main | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=42ms (prep=5ms) prefill(512)=318ms decode(128)=1404 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +82.9°C | load 7.84 6.35 5.07
+pair 2 e7 | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=40ms (prep=5ms) prefill(512)=507ms decode(128)=989 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +82.2°C | load 7.77 6.36 5.08
+pair 3 main | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=40ms (prep=5ms) prefill(512)=315ms decode(128)=1567 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +82.0°C | load 7.77 6.36 5.08
+pair 3 e7 | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=40ms (prep=5ms) prefill(512)=508ms decode(128)=983 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +81.8°C | load 7.71 6.37 5.09
+pair 4 main | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=40ms (prep=5ms) prefill(512)=313ms decode(128)=1570 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +81.8°C | load 7.65 6.38 5.10
+pair 4 e7 | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=40ms (prep=5ms) prefill(512)=507ms decode(128)=986 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +81.5°C | load 7.65 6.38 5.10
+pair 5 main | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=41ms (prep=5ms) prefill(512)=309ms decode(128)=1580 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +81.5°C | load 7.60 6.39 5.11
+pair 5 e7 | CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=44ms (prep=6ms) prefill(512)=507ms decode(128)=989 tok/s replay_diffs=0 cuda_replay_diffs=0 | Tctl +81.5°C | load 7.60 6.39 5.11

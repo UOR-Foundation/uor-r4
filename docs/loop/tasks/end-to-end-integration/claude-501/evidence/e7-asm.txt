@@ -1,0 +1,2 @@
+/home/callard/work/claude/e2/target-main0/release/butterfly-v4      48 imul      33 vpmovqd      36 vpmuldq 
+/home/callard/work/claude/e2/target-e7/release/butterfly-v4      73 imul       6 vpmovqd       6 vpmuldq 

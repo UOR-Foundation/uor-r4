@@ -1,0 +1,123 @@
+diff --git a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+index b6a2e3cb7..75fd6c544 100644
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+@@ -4095,101 +4095,30 @@ impl PreparedButterflyV4 {
+ 
+     #[inline(always)]
+     fn forward_inplace_noclamp(&self, x: &mut [i32]) {
++        // claude-502 probe: indexed loop shape (left scalar by LLVM in claude-501's measurement).
+         let half_dim = self.dim >> 1;
+-        let shears = &self.shears;
+-        let betas = &self.betas;
+-        if self.stages > 0 {
+-            let a_s = &shears[..half_dim];
+-            let b_s = &betas[..half_dim];
+-            for (p, chunk) in x.chunks_exact_mut(2).enumerate() {
+-                let alpha = i64::from(a_s[p]);
+-                let beta = i64::from(b_s[p]);
+-                let a = chunk[0];
+-                let b = chunk[1];
+-                let a1 = a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                let b1 = b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                let a2 = a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                chunk[0] = a2;
+-                chunk[1] = b1;
+-            }
+-        }
+-        if self.stages > 1 {
+-            let a_s = &shears[half_dim..2 * half_dim];
+-            let b_s = &betas[half_dim..2 * half_dim];
+-            for ((chunk, ac), bc) in x
+-                .chunks_exact_mut(4)
+-                .zip(a_s.chunks_exact(2))
+-                .zip(b_s.chunks_exact(2))
+-            {
+-                for off in 0..2 {
+-                    let alpha = i64::from(ac[off]);
+-                    let beta = i64::from(bc[off]);
+-                    let a = chunk[off];
+-                    let b = chunk[off + 2];
+-                    let a1 =
+-                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let b1 =
+-                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let a2 =
+-                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    chunk[off] = a2;
+-                    chunk[off + 2] = b1;
+-                }
+-            }
+-        }
+-        if self.stages > 2 {
+-            let a_s = &shears[2 * half_dim..3 * half_dim];
+-            let b_s = &betas[2 * half_dim..3 * half_dim];
+-            for ((chunk, ac), bc) in x
+-                .chunks_exact_mut(8)
+-                .zip(a_s.chunks_exact(4))
+-                .zip(b_s.chunks_exact(4))
+-            {
+-                let mut a1 = [0i32; 4];
+-                let mut b1 = [0i32; 4];
+-                for off in 0..4 {
+-                    a1[off] = chunk[off].wrapping_add(
+-                        ((i64::from(ac[off]) * i64::from(chunk[off + 4]) + Q15_HALF) >> Q15_SHIFT)
+-                            as i32,
+-                    );
+-                }
+-                for off in 0..4 {
+-                    b1[off] = chunk[off + 4].wrapping_add(
+-                        ((i64::from(bc[off]) * i64::from(a1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+-                    );
+-                }
+-                for off in 0..4 {
+-                    chunk[off] = a1[off].wrapping_add(
+-                        ((i64::from(ac[off]) * i64::from(b1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+-                    );
+-                    chunk[off + 4] = b1[off];
+-                }
+-            }
+-        }
+-        for s in 3..self.stages {
++        for s in 0..self.stages {
+             let stride = 1usize << s;
+             let block = stride << 1;
+             let stage_base = s * half_dim;
+             let mut pair_idx = 0usize;
+-            for chunk in x.chunks_exact_mut(block) {
+-                let (lo, hi) = chunk.split_at_mut(stride);
+-                let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+-                let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
++            let mut base = 0usize;
++            while base < self.dim {
+                 for off in 0..stride {
+-                    let alpha = i64::from(a_slice[off]);
+-                    let beta = i64::from(b_slice[off]);
+-                    let a = lo[off];
+-                    let b = hi[off];
+-                    let a1 =
+-                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let b1 =
+-                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let a2 =
+-                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    lo[off] = a2;
+-                    hi[off] = b1;
++                    let i = base + off;
++                    let j = i + stride;
++                    let alpha = i64::from(self.shears[stage_base + pair_idx]);
++                    let beta = i64::from(self.betas[stage_base + pair_idx]);
++                    let a = x[i];
++                    let b = x[j];
++                    let a1 = a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
++                    let b1 = b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
++                    let a2 = a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
++                    x[i] = a2;
++                    x[j] = b1;
++                    pair_idx += 1;
+                 }
+-                pair_idx += stride;
++                base += block;
+             }
+         }
+     }

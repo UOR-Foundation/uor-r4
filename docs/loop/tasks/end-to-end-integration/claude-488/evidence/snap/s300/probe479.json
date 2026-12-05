@@ -1,0 +1,2581 @@
+{
+  "by_wording": [
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -19824,
+        "mean_q_norm": 144217,
+        "mean_score_home": 22762,
+        "mean_score_job": 2939,
+        "mean_span_max_home": 22762,
+        "mean_span_max_job": 17662,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -19824,
+        "mean_q_norm": 144217,
+        "mean_score_home": 22762,
+        "mean_score_job": 2939,
+        "mean_span_max_home": 22762,
+        "mean_span_max_job": 17662,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 14,
+          "perceptron": 17
+        }
+      },
+      "slot": "home",
+      "wording": "Can you recall where I reside?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -18105,
+        "mean_q_norm": 141316,
+        "mean_score_home": 21400,
+        "mean_score_job": 3296,
+        "mean_span_max_home": 22041,
+        "mean_span_max_job": 16660,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -18105,
+        "mean_q_norm": 141316,
+        "mean_score_home": 21400,
+        "mean_score_job": 3296,
+        "mean_span_max_home": 22041,
+        "mean_span_max_job": 16660,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 0
+        }
+      },
+      "slot": "home",
+      "wording": "Give my current address."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -18255,
+        "mean_q_norm": 141181,
+        "mean_score_home": 22613,
+        "mean_score_job": 4358,
+        "mean_span_max_home": 22613,
+        "mean_span_max_job": 14247,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -18255,
+        "mean_q_norm": 141181,
+        "mean_score_home": 22613,
+        "mean_score_job": 4358,
+        "mean_span_max_home": 22613,
+        "mean_span_max_job": 14247,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 13,
+          "perceptron": 11
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 15,
+          "perceptron": 17
+        }
+      },
+      "slot": "job",
+      "wording": "How do I earn my wages?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -20225,
+        "mean_q_norm": 141491,
+        "mean_score_home": 21400,
+        "mean_score_job": 1175,
+        "mean_span_max_home": 21832,
+        "mean_span_max_job": 15182,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -20225,
+        "mean_q_norm": 141491,
+        "mean_score_home": 21400,
+        "mean_score_job": 1175,
+        "mean_span_max_home": 21832,
+        "mean_span_max_job": 15182,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 0
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 0
+        }
+      },
+      "slot": "job",
+      "wording": "Name my current job, please."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14939,
+        "mean_q_norm": 140981,
+        "mean_score_home": 17940,
+        "mean_score_job": 3002,
+        "mean_span_max_home": 19395,
+        "mean_span_max_job": 13786,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14939,
+        "mean_q_norm": 140981,
+        "mean_score_home": 17940,
+        "mean_score_job": 3002,
+        "mean_span_max_home": 19395,
+        "mean_span_max_job": 13786,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 5
+        }
+      },
+      "slot": "job",
+      "wording": "Name my employment."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -17876,
+        "mean_q_norm": 143556,
+        "mean_score_home": 20158,
+        "mean_score_job": 2283,
+        "mean_span_max_home": 20810,
+        "mean_span_max_job": 15828,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -17876,
+        "mean_q_norm": 143556,
+        "mean_score_home": 20158,
+        "mean_score_job": 2283,
+        "mean_span_max_home": 20810,
+        "mean_span_max_job": 15828,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Name my present occupation."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17547,
+        "mean_q_norm": 142489,
+        "mean_score_home": 21928,
+        "mean_score_job": 4382,
+        "mean_span_max_home": 21928,
+        "mean_span_max_job": 13580,
+        "n": 24,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17547,
+        "mean_q_norm": 142489,
+        "mean_score_home": 21928,
+        "mean_score_job": 4382,
+        "mean_span_max_home": 21928,
+        "mean_span_max_job": 13580,
+        "n": 24,
+        "rows_job_score_higher": 0
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 1,
+          "perceptron": 15
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 2
+        }
+      },
+      "slot": "home",
+      "wording": "Name where I reside."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -19388,
+        "mean_q_norm": 142755,
+        "mean_score_home": 20279,
+        "mean_score_job": 892,
+        "mean_span_max_home": 20439,
+        "mean_span_max_job": 16543,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -19388,
+        "mean_q_norm": 142755,
+        "mean_score_home": 20279,
+        "mean_score_job": 892,
+        "mean_span_max_home": 20439,
+        "mean_span_max_job": 16543,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Recall my line of work."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -19553,
+        "mean_q_norm": 140921,
+        "mean_score_home": 22160,
+        "mean_score_job": 2608,
+        "mean_span_max_home": 22262,
+        "mean_span_max_job": 15121,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -19553,
+        "mean_q_norm": 140921,
+        "mean_score_home": 22160,
+        "mean_score_job": 2608,
+        "mean_span_max_home": 22262,
+        "mean_span_max_job": 15121,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 7
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "job",
+      "wording": "Recall what I work as."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -18766,
+        "mean_q_norm": 141351,
+        "mean_score_home": 19581,
+        "mean_score_job": 815,
+        "mean_span_max_home": 19797,
+        "mean_span_max_job": 13923,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -18766,
+        "mean_q_norm": 141351,
+        "mean_score_home": 19581,
+        "mean_score_job": 815,
+        "mean_span_max_home": 19797,
+        "mean_span_max_job": 13923,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 9
+        }
+      },
+      "slot": "home",
+      "wording": "Recall where I stay."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -19088,
+        "mean_q_norm": 141164,
+        "mean_score_home": 20838,
+        "mean_score_job": 1751,
+        "mean_span_max_home": 20838,
+        "mean_span_max_job": 16622,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -19088,
+        "mean_q_norm": 141164,
+        "mean_score_home": 20838,
+        "mean_score_job": 1751,
+        "mean_span_max_home": 20838,
+        "mean_span_max_job": 16622,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 19,
+          "perceptron": 14
+        },
+        "h_mean": {
+          "centroid": 5,
+          "perceptron": 6
+        },
+        "q_last": {
+          "centroid": 17,
+          "perceptron": 12
+        }
+      },
+      "slot": "job",
+      "wording": "Remind me of my job now."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -20017,
+        "mean_q_norm": 140169,
+        "mean_score_home": 22233,
+        "mean_score_job": 2217,
+        "mean_span_max_home": 22233,
+        "mean_span_max_job": 16038,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156500,
+        "mean_key_norm_job": 153948,
+        "mean_margin_job_minus_home": -20017,
+        "mean_q_norm": 140169,
+        "mean_score_home": 22233,
+        "mean_score_job": 2217,
+        "mean_span_max_home": 22233,
+        "mean_span_max_job": 16038,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 2,
+          "perceptron": 19
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 13
+        }
+      },
+      "slot": "home",
+      "wording": "Remind me where I live now."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -16699,
+        "mean_q_norm": 140717,
+        "mean_score_home": 20118,
+        "mean_score_job": 3419,
+        "mean_span_max_home": 20960,
+        "mean_span_max_job": 16381,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -16699,
+        "mean_q_norm": 140717,
+        "mean_score_home": 20118,
+        "mean_score_job": 3419,
+        "mean_span_max_home": 20960,
+        "mean_span_max_job": 16381,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 14
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 16
+        }
+      },
+      "slot": "home",
+      "wording": "Remind me where home is."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -17155,
+        "mean_q_norm": 139529,
+        "mean_score_home": 20381,
+        "mean_score_job": 3227,
+        "mean_span_max_home": 20722,
+        "mean_span_max_job": 12179,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -17155,
+        "mean_q_norm": 139529,
+        "mean_score_home": 20381,
+        "mean_score_job": 3227,
+        "mean_span_max_home": 20722,
+        "mean_span_max_job": 12179,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 14
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 2,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Say where my home is, please."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -18569,
+        "mean_q_norm": 145722,
+        "mean_score_home": 22988,
+        "mean_score_job": 4419,
+        "mean_span_max_home": 22990,
+        "mean_span_max_job": 13939,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -18569,
+        "mean_q_norm": 145722,
+        "mean_score_home": 22988,
+        "mean_score_job": 4419,
+        "mean_span_max_home": 22990,
+        "mean_span_max_job": 13939,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 0
+        }
+      },
+      "slot": "home",
+      "wording": "So where am I living currently?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17376,
+        "mean_q_norm": 141702,
+        "mean_score_home": 20350,
+        "mean_score_job": 2975,
+        "mean_span_max_home": 20356,
+        "mean_span_max_job": 13037,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17376,
+        "mean_q_norm": 141702,
+        "mean_score_home": 20350,
+        "mean_score_job": 2975,
+        "mean_span_max_home": 20356,
+        "mean_span_max_job": 13037,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 22,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "State my line of work."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -17361,
+        "mean_q_norm": 140188,
+        "mean_score_home": 20515,
+        "mean_score_job": 3154,
+        "mean_span_max_home": 20897,
+        "mean_span_max_job": 12529,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -17361,
+        "mean_q_norm": 140188,
+        "mean_score_home": 20515,
+        "mean_score_job": 3154,
+        "mean_span_max_home": 20897,
+        "mean_span_max_job": 12529,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 17,
+          "perceptron": 2
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 17,
+          "perceptron": 3
+        }
+      },
+      "slot": "job",
+      "wording": "Tell me my current trade."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -16541,
+        "mean_q_norm": 143223,
+        "mean_score_home": 18795,
+        "mean_score_job": 2254,
+        "mean_span_max_home": 19975,
+        "mean_span_max_job": 12838,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -16541,
+        "mean_q_norm": 143223,
+        "mean_score_home": 18795,
+        "mean_score_job": 2254,
+        "mean_span_max_home": 19975,
+        "mean_span_max_job": 12838,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 23
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "Tell me my occupation."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -18208,
+        "mean_q_norm": 142400,
+        "mean_score_home": 19872,
+        "mean_score_job": 1665,
+        "mean_span_max_home": 19890,
+        "mean_span_max_job": 11301,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -18208,
+        "mean_q_norm": 142400,
+        "mean_score_home": 19872,
+        "mean_score_job": 1665,
+        "mean_span_max_home": 19890,
+        "mean_span_max_job": 11301,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "job",
+      "wording": "Tell me my present occupation."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -18927,
+        "mean_q_norm": 143193,
+        "mean_score_home": 22140,
+        "mean_score_job": 3214,
+        "mean_span_max_home": 22290,
+        "mean_span_max_job": 15474,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -18927,
+        "mean_q_norm": 143193,
+        "mean_score_home": 22140,
+        "mean_score_job": 3214,
+        "mean_span_max_home": 22290,
+        "mean_span_max_job": 15474,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 3
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 4
+        }
+      },
+      "slot": "home",
+      "wording": "Tell me where I currently reside."
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -16065,
+        "mean_q_norm": 144062,
+        "mean_score_home": 21364,
+        "mean_score_job": 5300,
+        "mean_span_max_home": 22289,
+        "mean_span_max_job": 14409,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -16065,
+        "mean_q_norm": 144062,
+        "mean_score_home": 21364,
+        "mean_score_job": 5300,
+        "mean_span_max_home": 22289,
+        "mean_span_max_job": 14409,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 8,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 14
+        },
+        "q_last": {
+          "centroid": 4,
+          "perceptron": 3
+        }
+      },
+      "slot": "home",
+      "wording": "What address do I have?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -17282,
+        "mean_q_norm": 144897,
+        "mean_score_home": 23322,
+        "mean_score_job": 6040,
+        "mean_span_max_home": 24091,
+        "mean_span_max_job": 15626,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -17282,
+        "mean_q_norm": 144897,
+        "mean_score_home": 23322,
+        "mean_score_job": 6040,
+        "mean_span_max_home": 24091,
+        "mean_span_max_job": 15626,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 10
+        }
+      },
+      "slot": "job",
+      "wording": "What do I do for a living?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -17206,
+        "mean_q_norm": 143928,
+        "mean_score_home": 21620,
+        "mean_score_job": 4414,
+        "mean_span_max_home": 21868,
+        "mean_span_max_job": 16049,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -17206,
+        "mean_q_norm": 143928,
+        "mean_score_home": 21620,
+        "mean_score_job": 4414,
+        "mean_span_max_home": 21868,
+        "mean_span_max_job": 16049,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 4,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 7
+        }
+      },
+      "slot": "job",
+      "wording": "What do I do for work lately?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -17286,
+        "mean_q_norm": 144631,
+        "mean_score_home": 23570,
+        "mean_score_job": 6284,
+        "mean_span_max_home": 23615,
+        "mean_span_max_job": 14806,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -17286,
+        "mean_q_norm": 144631,
+        "mean_score_home": 23570,
+        "mean_score_job": 6284,
+        "mean_span_max_home": 23615,
+        "mean_span_max_job": 14806,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 6,
+          "perceptron": 4
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 12,
+          "perceptron": 15
+        }
+      },
+      "slot": "job",
+      "wording": "What do I do for work now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -19632,
+        "mean_q_norm": 141972,
+        "mean_score_home": 21930,
+        "mean_score_job": 2298,
+        "mean_span_max_home": 22201,
+        "mean_span_max_job": 15812,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -19632,
+        "mean_q_norm": 141972,
+        "mean_score_home": 21930,
+        "mean_score_job": 2298,
+        "mean_span_max_home": 22201,
+        "mean_span_max_job": 15812,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 1,
+          "perceptron": 12
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 4,
+          "perceptron": 13
+        }
+      },
+      "slot": "home",
+      "wording": "What is my address now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -16842,
+        "mean_q_norm": 145023,
+        "mean_score_home": 21535,
+        "mean_score_job": 4693,
+        "mean_span_max_home": 22003,
+        "mean_span_max_job": 14034,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -16842,
+        "mean_q_norm": 145023,
+        "mean_score_home": 21535,
+        "mean_score_job": 4693,
+        "mean_span_max_home": 22003,
+        "mean_span_max_job": 14034,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 2,
+          "perceptron": 9
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 4,
+          "perceptron": 10
+        }
+      },
+      "slot": "job",
+      "wording": "What is my occupation now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -18857,
+        "mean_q_norm": 142753,
+        "mean_score_home": 21295,
+        "mean_score_job": 2438,
+        "mean_span_max_home": 21461,
+        "mean_span_max_job": 14829,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -18857,
+        "mean_q_norm": 142753,
+        "mean_score_home": 21295,
+        "mean_score_job": 2438,
+        "mean_span_max_home": 21461,
+        "mean_span_max_job": 14829,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 6,
+          "perceptron": 13
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 10,
+          "perceptron": 16
+        }
+      },
+      "slot": "job",
+      "wording": "What is my trade?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -16520,
+        "mean_q_norm": 143347,
+        "mean_score_home": 22597,
+        "mean_score_job": 6077,
+        "mean_span_max_home": 22974,
+        "mean_span_max_job": 17317,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157076,
+        "mean_key_norm_job": 154374,
+        "mean_margin_job_minus_home": -16520,
+        "mean_q_norm": 143347,
+        "mean_score_home": 22597,
+        "mean_score_job": 6077,
+        "mean_span_max_home": 22974,
+        "mean_span_max_job": 17317,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 1,
+          "perceptron": 0
+        }
+      },
+      "slot": "job",
+      "wording": "What job do I hold today?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -19618,
+        "mean_q_norm": 144442,
+        "mean_score_home": 22647,
+        "mean_score_job": 3029,
+        "mean_span_max_home": 22826,
+        "mean_span_max_job": 16249,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156391,
+        "mean_key_norm_job": 154027,
+        "mean_margin_job_minus_home": -19618,
+        "mean_q_norm": 144442,
+        "mean_score_home": 22647,
+        "mean_score_job": 3029,
+        "mean_span_max_home": 22826,
+        "mean_span_max_job": 16249,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 16
+        },
+        "h_mean": {
+          "centroid": 4,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 16,
+          "perceptron": 16
+        }
+      },
+      "slot": "job",
+      "wording": "What line of work am I in?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17055,
+        "mean_q_norm": 144054,
+        "mean_score_home": 23645,
+        "mean_score_job": 6591,
+        "mean_span_max_home": 23645,
+        "mean_span_max_job": 15109,
+        "n": 24,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17055,
+        "mean_q_norm": 144054,
+        "mean_score_home": 23645,
+        "mean_score_job": 6591,
+        "mean_span_max_home": 23645,
+        "mean_span_max_job": 15109,
+        "n": 24,
+        "rows_job_score_higher": 0
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 6
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 19,
+          "perceptron": 22
+        }
+      },
+      "slot": "job",
+      "wording": "What work do I do now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -16920,
+        "mean_q_norm": 145052,
+        "mean_score_home": 23477,
+        "mean_score_job": 6558,
+        "mean_span_max_home": 23648,
+        "mean_span_max_job": 16641,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -16920,
+        "mean_q_norm": 145052,
+        "mean_score_home": 23477,
+        "mean_score_job": 6558,
+        "mean_span_max_home": 23648,
+        "mean_span_max_job": 16641,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 4,
+          "perceptron": 12
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 6,
+          "perceptron": 18
+        }
+      },
+      "slot": "job",
+      "wording": "What work do I do right now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -16994,
+        "mean_q_norm": 144120,
+        "mean_score_home": 20319,
+        "mean_score_job": 3325,
+        "mean_span_max_home": 20350,
+        "mean_span_max_job": 13374,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -16994,
+        "mean_q_norm": 144120,
+        "mean_score_home": 20319,
+        "mean_score_job": 3325,
+        "mean_span_max_home": 20350,
+        "mean_span_max_job": 13374,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living at present?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -19402,
+        "mean_q_norm": 145281,
+        "mean_score_home": 21792,
+        "mean_score_job": 2391,
+        "mean_span_max_home": 21792,
+        "mean_span_max_job": 14063,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -19402,
+        "mean_q_norm": 145281,
+        "mean_score_home": 21792,
+        "mean_score_job": 2391,
+        "mean_span_max_home": 21792,
+        "mean_span_max_job": 14063,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living lately?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17002,
+        "mean_q_norm": 144698,
+        "mean_score_home": 21225,
+        "mean_score_job": 4223,
+        "mean_span_max_home": 21262,
+        "mean_span_max_job": 13826,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156921,
+        "mean_key_norm_job": 154412,
+        "mean_margin_job_minus_home": -17002,
+        "mean_q_norm": 144698,
+        "mean_score_home": 21225,
+        "mean_score_job": 4223,
+        "mean_span_max_home": 21262,
+        "mean_span_max_job": 13826,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 19
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living nowadays?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -17425,
+        "mean_q_norm": 144302,
+        "mean_score_home": 21707,
+        "mean_score_job": 4283,
+        "mean_span_max_home": 21836,
+        "mean_span_max_job": 13389,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -17425,
+        "mean_q_norm": 144302,
+        "mean_score_home": 21707,
+        "mean_score_job": 4283,
+        "mean_span_max_home": 21836,
+        "mean_span_max_job": 13389,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I living right now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -16190,
+        "mean_q_norm": 144037,
+        "mean_score_home": 20389,
+        "mean_score_job": 4200,
+        "mean_span_max_home": 21016,
+        "mean_span_max_job": 13787,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154351,
+        "mean_margin_job_minus_home": -16190,
+        "mean_q_norm": 144037,
+        "mean_score_home": 20389,
+        "mean_score_job": 4200,
+        "mean_span_max_home": 21016,
+        "mean_span_max_job": 13787,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 18
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 18
+        }
+      },
+      "slot": "home",
+      "wording": "Where am I staying at the moment?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -17777,
+        "mean_q_norm": 143448,
+        "mean_score_home": 21624,
+        "mean_score_job": 3847,
+        "mean_span_max_home": 21935,
+        "mean_span_max_job": 16154,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 154104,
+        "mean_margin_job_minus_home": -17777,
+        "mean_q_norm": 143448,
+        "mean_score_home": 21624,
+        "mean_score_job": 3847,
+        "mean_span_max_home": 21935,
+        "mean_span_max_job": 16154,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-476-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 14
+        }
+      },
+      "slot": "home",
+      "wording": "Where do I dwell?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -19543,
+        "mean_q_norm": 143313,
+        "mean_score_home": 22139,
+        "mean_score_job": 2596,
+        "mean_span_max_home": 22139,
+        "mean_span_max_job": 14238,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -19543,
+        "mean_q_norm": 143313,
+        "mean_score_home": 22139,
+        "mean_score_job": 2596,
+        "mean_span_max_home": 22139,
+        "mean_span_max_job": 14238,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where do I reside now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14601,
+        "mean_q_norm": 142427,
+        "mean_score_home": 20750,
+        "mean_score_job": 6149,
+        "mean_span_max_home": 21463,
+        "mean_span_max_job": 16408,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14601,
+        "mean_q_norm": 142427,
+        "mean_score_home": 20750,
+        "mean_score_job": 6149,
+        "mean_span_max_home": 21463,
+        "mean_span_max_job": 16408,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where do I sleep at night?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -18123,
+        "mean_q_norm": 143966,
+        "mean_score_home": 21406,
+        "mean_score_job": 3283,
+        "mean_span_max_home": 21406,
+        "mean_span_max_job": 14115,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156718,
+        "mean_key_norm_job": 153809,
+        "mean_margin_job_minus_home": -18123,
+        "mean_q_norm": 143966,
+        "mean_score_home": 21406,
+        "mean_score_job": 3283,
+        "mean_span_max_home": 21406,
+        "mean_span_max_job": 14115,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 0,
+          "perceptron": 0
+        },
+        "q_last": {
+          "centroid": 0,
+          "perceptron": 0
+        }
+      },
+      "slot": "job",
+      "wording": "Where do I work nowadays?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -17218,
+        "mean_q_norm": 143140,
+        "mean_score_home": 21394,
+        "mean_score_job": 4177,
+        "mean_span_max_home": 21444,
+        "mean_span_max_job": 15412,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -17218,
+        "mean_q_norm": 143140,
+        "mean_score_home": 21394,
+        "mean_score_job": 4177,
+        "mean_span_max_home": 21444,
+        "mean_span_max_job": 15412,
+        "n": 20,
+        "rows_job_score_higher": 1
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Where is my home lately?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -16268,
+        "mean_q_norm": 142619,
+        "mean_score_home": 21323,
+        "mean_score_job": 5055,
+        "mean_span_max_home": 22046,
+        "mean_span_max_job": 13831,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 157720,
+        "mean_key_norm_job": 156471,
+        "mean_margin_job_minus_home": -16268,
+        "mean_q_norm": 142619,
+        "mean_score_home": 21323,
+        "mean_score_job": 5055,
+        "mean_span_max_home": 22046,
+        "mean_span_max_job": 13831,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 21
+        }
+      },
+      "slot": "home",
+      "wording": "Where is my home now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -16528,
+        "mean_q_norm": 141744,
+        "mean_score_home": 19933,
+        "mean_score_job": 3406,
+        "mean_span_max_home": 20247,
+        "mean_span_max_job": 13476,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -16528,
+        "mean_q_norm": 141744,
+        "mean_score_home": 19933,
+        "mean_score_job": 3406,
+        "mean_span_max_home": 20247,
+        "mean_span_max_job": 13476,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 24,
+          "perceptron": 24
+        }
+      },
+      "slot": "home",
+      "wording": "Whereabouts do I live at present?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -16998,
+        "mean_q_norm": 144791,
+        "mean_score_home": 21271,
+        "mean_score_job": 4274,
+        "mean_span_max_home": 21497,
+        "mean_span_max_job": 13946,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156873,
+        "mean_key_norm_job": 154219,
+        "mean_margin_job_minus_home": -16998,
+        "mean_q_norm": 144791,
+        "mean_score_home": 21271,
+        "mean_score_job": 4274,
+        "mean_span_max_home": 21497,
+        "mean_span_max_job": 13946,
+        "n": 24,
+        "rows_job_score_higher": 1
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-469-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 1,
+          "perceptron": 0
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 22
+        },
+        "q_last": {
+          "centroid": 1,
+          "perceptron": 11
+        }
+      },
+      "slot": "job",
+      "wording": "Which job do I have at the moment?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -17416,
+        "mean_q_norm": 145879,
+        "mean_score_home": 22526,
+        "mean_score_job": 5110,
+        "mean_span_max_home": 22602,
+        "mean_span_max_job": 13840,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156895,
+        "mean_key_norm_job": 154268,
+        "mean_margin_job_minus_home": -17416,
+        "mean_q_norm": 145879,
+        "mean_score_home": 22526,
+        "mean_score_job": 5110,
+        "mean_span_max_home": 22602,
+        "mean_span_max_job": 13840,
+        "n": 24,
+        "rows_job_score_higher": 2
+      },
+      "n": 24,
+      "neither": 24,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 22,
+          "perceptron": 10
+        },
+        "h_mean": {
+          "centroid": 24,
+          "perceptron": 24
+        },
+        "q_last": {
+          "centroid": 13,
+          "perceptron": 7
+        }
+      },
+      "slot": "job",
+      "wording": "Which job do I hold currently?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14706,
+        "mean_q_norm": 144607,
+        "mean_score_home": 20839,
+        "mean_score_job": 6133,
+        "mean_span_max_home": 21796,
+        "mean_span_max_job": 16740,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14706,
+        "mean_q_norm": 144607,
+        "mean_score_home": 20839,
+        "mean_score_job": 6133,
+        "mean_span_max_home": 21796,
+        "mean_span_max_job": 16740,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "h_mean": {
+          "centroid": 12,
+          "perceptron": 0
+        },
+        "q_last": {
+          "centroid": 20,
+          "perceptron": 20
+        }
+      },
+      "slot": "home",
+      "wording": "Which place do I call home?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -16852,
+        "mean_q_norm": 143544,
+        "mean_score_home": 23093,
+        "mean_score_job": 6241,
+        "mean_span_max_home": 23187,
+        "mean_span_max_job": 16386,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 156883,
+        "mean_key_norm_job": 154510,
+        "mean_margin_job_minus_home": -16852,
+        "mean_q_norm": 143544,
+        "mean_score_home": 23093,
+        "mean_score_job": 6241,
+        "mean_span_max_home": 23187,
+        "mean_span_max_job": 16386,
+        "n": 20,
+        "rows_job_score_higher": 0
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-473-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 6,
+          "perceptron": 3
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 6,
+          "perceptron": 7
+        }
+      },
+      "slot": "home",
+      "wording": "Which place is home for me now?"
+    },
+    {
+      "ack": 0,
+      "asked": 0,
+      "keys_all": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14612,
+        "mean_q_norm": 143607,
+        "mean_score_home": 20692,
+        "mean_score_job": 6080,
+        "mean_span_max_home": 21749,
+        "mean_span_max_job": 16364,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "keys_asked": {
+        "n": 0
+      },
+      "keys_not_asked": {
+        "mean_key_norm_home": 158106,
+        "mean_key_norm_job": 156929,
+        "mean_margin_job_minus_home": -14612,
+        "mean_q_norm": 143607,
+        "mean_score_home": 20692,
+        "mean_score_job": 6080,
+        "mean_span_max_home": 21749,
+        "mean_span_max_job": 16364,
+        "n": 20,
+        "rows_job_score_higher": 2
+      },
+      "n": 20,
+      "neither": 20,
+      "other": 0,
+      "panel": "claude-478-sealed",
+      "probe_correct": {
+        "h_last": {
+          "centroid": 12,
+          "perceptron": 2
+        },
+        "h_mean": {
+          "centroid": 20,
+          "perceptron": 20
+        },
+        "q_last": {
+          "centroid": 15,
+          "perceptron": 12
+        }
+      },
+      "slot": "job",
+      "wording": "Which trade am I in now?"
+    }
+  ],
+  "ckpt_sha256": "644652e6c293a417c4cdfd2d4ab26b9cd2caa73851eb0c64ea1f564a1c513422",
+  "job_wordings": 24,
+  "last_prompt_tokens": "istant:",
+  "noop_read": false,
+  "noop_read_greedy_diffs": 0,
+  "panels": [
+    {
+      "name": "claude-469-sealed",
+      "pin_inputs": "ea1f93970f49b529c5a8e43f26a864c527fdb1023f9563dcc9789cc3a3d0def9",
+      "pin_labels": "22fe6c8a8eecb4a9a65592413603027dc5d8cadfcabc38e48c3388996a93efa8",
+      "rows": 256
+    },
+    {
+      "name": "claude-473-sealed",
+      "pin_inputs": "93460951b3e4f031ec0f9dc773d22e9379b251587f57922a4381b44196475887",
+      "pin_labels": "9a946bde9b9b4ad77fe6c572d922219a66a69dace5587e283c50f59df0e10caa",
+      "rows": 256
+    },
+    {
+      "name": "claude-476-sealed",
+      "pin_inputs": "a2d8aa9051706f38c6fb91e77d8e406f33b1b0a9d59796ea631a0b8ad8b2fbb6",
+      "pin_labels": "0c8044b9e529f5adb6ccdc2783d0371df7d1da245221d167b239b9ab4e969528",
+      "rows": 256
+    },
+    {
+      "name": "claude-478-sealed",
+      "pin_inputs": "59fed0575a92b934bc74dc80edef007341441e5c521ef7604c5d460301989c3b",
+      "pin_labels": "f3ab9e59ab0724e496d6548171de5b0f0ea6dc8fb9e4042899231269a732ffa0",
+      "rows": 256
+    }
+  ],
+  "probes": {
+    "h_last": {
+      "centroid": {
+        "permille": 582,
+        "rows": 1024,
+        "rows_correct": 596,
+        "wordings": 48,
+        "wordings_majority_correct": 27
+      },
+      "dim": 512,
+      "perceptron": {
+        "permille": 624,
+        "rows": 1024,
+        "rows_correct": 639,
+        "wordings": 48,
+        "wordings_majority_correct": 31
+      },
+      "perceptron_shift": 5,
+      "permuted_labels": {
+        "centroid": {
+          "max_permille": 594,
+          "mean_permille": 454,
+          "seeds": 32
+        },
+        "perceptron": {
+          "max_permille": 501,
+          "mean_permille": 444,
+          "seeds": 8
+        }
+      }
+    },
+    "h_mean": {
+      "centroid": {
+        "permille": 723,
+        "rows": 1024,
+        "rows_correct": 741,
+        "wordings": 48,
+        "wordings_majority_correct": 35
+      },
+      "dim": 512,
+      "perceptron": {
+        "permille": 892,
+        "rows": 1024,
+        "rows_correct": 914,
+        "wordings": 48,
+        "wordings_majority_correct": 43
+      },
+      "perceptron_shift": 4,
+      "permuted_labels": {
+        "centroid": {
+          "max_permille": 592,
+          "mean_permille": 480,
+          "seeds": 32
+        },
+        "perceptron": {
+          "max_permille": 661,
+          "mean_permille": 467,
+          "seeds": 8
+        }
+      }
+    },
+    "q_last": {
+      "centroid": {
+        "permille": 591,
+        "rows": 1024,
+        "rows_correct": 606,
+        "wordings": 48,
+        "wordings_majority_correct": 28
+      },
+      "dim": 64,
+      "perceptron": {
+        "permille": 645,
+        "rows": 1024,
+        "rows_correct": 661,
+        "wordings": 48,
+        "wordings_majority_correct": 31
+      },
+      "perceptron_shift": 0,
+      "permuted_labels": {
+        "centroid": {
+          "max_permille": 614,
+          "mean_permille": 455,
+          "seeds": 32
+        },
+        "perceptron": {
+          "max_permille": 527,
+          "mean_permille": 470,
+          "seeds": 8
+        }
+      }
+    }
+  },
+  "prompt_steps": 66940,
+  "rows": 1024,
+  "trained_read": true,
+  "unit": "claude-479",
+  "vectors_sha256": "5871042c38cabe91b095cbdf1a54b74500f091fed9fbb84755b74eb252dfc2d5",
+  "wordings": 48
+}
