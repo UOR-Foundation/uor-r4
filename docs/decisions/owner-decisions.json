@@ -1,128 +1,159 @@
 {
- "schema": 1,
- "note": "owner_words are verbatim where recorded. effect is the lab's summary of the decision, not owner words; where DECISIONS.md separates the two, DECISIONS.md wins.",
- "decisions": [
-  {
-   "id": "D83",
-   "time": "2026-10-30",
-   "status": "done",
-   "owner_words": [],
-   "effect": "M1 complete on bars a to f; limitation kept: 62.5% of p-f reference replies are verbatim TRAIN replies",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "D84",
-   "time": "2026-11-01",
-   "status": "done",
-   "owner_words": [],
-   "effect": "named CPU training program authorized as development research; GPU remains the qualification authority",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "D85",
-   "time": "2026-11-13",
-   "status": "done",
-   "owner_words": [
-    "see here I thought we were training directly to vector space, carrying the same space, and serving the same space with identical attention mechanisms in training and serving",
-    "yes please update your corvuswing loopkit and harness too so that you can continue down the correct path"
-   ],
-   "effect": "one persistent native integer state for training and serving; same operators; bit-identical replay",
-   "source": "docs/integration/DECISIONS.md",
-   "recorded": "2026-11-14T02:57:18Z"
-  },
-  {
-   "id": "D89",
-   "time": "2026-11-16",
-   "status": "done",
-   "owner_words": [
-    "i can just stream deepseek from api"
-   ],
-   "effect": "rest of the D87 donor corpus streamed from DeepSeek's API",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "D90",
-   "time": "2026-11-22T21:39:18Z",
-   "status": "done",
-   "owner_words": [
-    "Approve D88 Studio-only exemption AND run a fresh GPU LoRA fine-tune of Qwen3-0.6B on Vast.ai specifically for Foundry's full toolset (workspace, GitHub, PrismPM, LexLean, standards, Linux VM) and publish new UORR4V13 shards"
-   ],
-   "effect": "temporary Studio-only exemption for the pure-integer Qwen3-0.6B runtime; native M1 to M8 paths unchanged",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "D92",
-   "time": "2026-11-30T03:03:39Z",
-   "status": "done",
-   "owner_words": [
-    "Drop the reader line"
-   ],
-   "effect": "no lab opens a further unit on the M2 question reader",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "D93",
-   "time": "2026-11-30T03:41:08Z",
-   "status": "done",
-   "owner_words": [
-    "Yes, all labs"
-   ],
-   "effect": "D92 applies to every lab",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "D94",
-   "time": "2026-11-30T04:10Z",
-   "status": "open",
-   "owner_words": [
-    "Record as D94 (Recommended)",
-    "Let it finish (Recommended)"
-   ],
-   "effect": "CHARTER 3.3 amended (bounded integer dot products in routing, in-context KV reads, hierarchical heads); freeze on rented pods and full-corpus runs until Gate 0 passes",
-   "source": "docs/integration/DECISIONS.md"
-  },
-  {
-   "id": "2026-12-04-codex-merge",
-   "time": "2026-12-04T22:41:42Z",
-   "status": "open",
-   "owner_words": [
-    "can you please take into account the work that codex has been doing (probably in drafts or separate branches) and can you please put a note for codex to automatically merge its branches but get into what it has been doing because its very interesting"
-   ],
-   "effect": "the Codex lab delivers its own PRs through the loop",
-   "source": "PLAN.md Owner directions"
-  },
-  {
-   "id": "2026-12-04-merge-queue",
-   "time": "2026-12-05T00:08:00Z",
-   "status": "open",
-   "owner_words": [
-    "you bots may place your queues in the merge queue and watch to make sure they merge correctly instead of getting stuck"
-   ],
-   "effect": "standing OK to queue own reviewed PRs and watch until merged",
-   "source": "owner message relayed in project thread (not in repository)"
-  },
-  {
-   "id": "2026-12-05-standards",
-   "time": "2026-12-05T00:14:14Z",
-   "status": "open",
-   "owner_words": [
-    "the whole uor-r4 repo must be brought up to a proper project standard to be honest - there is a lot to do to try and get us back on a disciplined track towards a project that can actually work."
-   ],
-   "effect": "standards consolidation; target contract/2",
-   "source": "owner message relayed in project thread (not in repository)"
-  },
-  {
-   "id": "2026-12-05-contract2",
-   "time": "2026-12-05T01:14:26Z",
-   "status": "open",
-   "owner_words": [
-    "approved, launch Stage 2 training on Wick",
-    "2a - yes",
-    "b - yes",
-    "c - no dont merge verdantui and uor-r4 completely yet, I was just saying if the underlying pieces of verdant enable a platform where llama.cpp can run qwen3 4b then it's worth looking at what we can steal and incorporate into our own geometric explorations"
-   ],
-   "effect": "target contract/2; AGENTS.md onboarding moves to docs/start/; verdantUI is a source of pieces to borrow, not the delivery shell. The mapping of 2a/2b/c to questions is the coordinator's, not the owner's",
-   "source": "owner message relayed in project thread (not in repository)"
-  }
- ]
+  "schema": 1,
+  "note": "owner_words are verbatim where recorded. effect is the lab's summary of the decision, not owner words; where DECISIONS.md separates the two, DECISIONS.md wins.",
+  "decisions": [
+    {
+      "id": "D83",
+      "time": "2026-10-30",
+      "status": "done",
+      "owner_words": [],
+      "effect": "M1 complete on bars a to f; limitation kept: 62.5% of p-f reference replies are verbatim TRAIN replies",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "D84",
+      "time": "2026-11-01",
+      "status": "done",
+      "owner_words": [],
+      "effect": "named CPU training program authorized as development research; GPU remains the qualification authority",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "D85",
+      "time": "2026-11-13",
+      "status": "done",
+      "owner_words": [
+        "see here I thought we were training directly to vector space, carrying the same space, and serving the same space with identical attention mechanisms in training and serving",
+        "yes please update your corvuswing loopkit and harness too so that you can continue down the correct path"
+      ],
+      "effect": "one persistent native integer state for training and serving; same operators; bit-identical replay",
+      "source": "docs/integration/DECISIONS.md",
+      "recorded": "2026-11-14T02:57:18Z"
+    },
+    {
+      "id": "D89",
+      "time": "2026-11-16",
+      "status": "done",
+      "owner_words": [
+        "i can just stream deepseek from api"
+      ],
+      "effect": "rest of the D87 donor corpus streamed from DeepSeek's API",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "D90",
+      "time": "2026-11-22T21:39:18Z",
+      "status": "done",
+      "owner_words": [
+        "Approve D88 Studio-only exemption AND run a fresh GPU LoRA fine-tune of Qwen3-0.6B on Vast.ai specifically for Foundry's full toolset (workspace, GitHub, PrismPM, LexLean, standards, Linux VM) and publish new UORR4V13 shards"
+      ],
+      "effect": "temporary Studio-only exemption for the pure-integer Qwen3-0.6B runtime; native M1 to M8 paths unchanged",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "D92",
+      "time": "2026-11-30T03:03:39Z",
+      "status": "done",
+      "owner_words": [
+        "Drop the reader line"
+      ],
+      "effect": "no lab opens a further unit on the M2 question reader",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "D93",
+      "time": "2026-11-30T03:41:08Z",
+      "status": "done",
+      "owner_words": [
+        "Yes, all labs"
+      ],
+      "effect": "D92 applies to every lab",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "D94",
+      "time": "2026-11-30T04:10Z",
+      "status": "open",
+      "owner_words": [
+        "Record as D94 (Recommended)",
+        "Let it finish (Recommended)"
+      ],
+      "effect": "CHARTER 3.3 amended (bounded integer dot products in routing, in-context KV reads, hierarchical heads); freeze on rented pods and full-corpus runs until Gate 0 passes",
+      "source": "docs/integration/DECISIONS.md"
+    },
+    {
+      "id": "2026-12-04-codex-merge",
+      "time": "2026-12-04T22:41:42Z",
+      "status": "open",
+      "owner_words": [
+        "can you please take into account the work that codex has been doing (probably in drafts or separate branches) and can you please put a note for codex to automatically merge its branches but get into what it has been doing because its very interesting"
+      ],
+      "effect": "the Codex lab delivers its own PRs through the loop",
+      "source": "PLAN.md Owner directions"
+    },
+    {
+      "id": "2026-12-04-merge-queue",
+      "time": "2026-12-05T00:08:00Z",
+      "status": "open",
+      "owner_words": [
+        "you bots may place your queues in the merge queue and watch to make sure they merge correctly instead of getting stuck"
+      ],
+      "effect": "standing OK to queue own reviewed PRs and watch until merged",
+      "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-standards",
+      "time": "2026-12-05T00:14:14Z",
+      "status": "open",
+      "owner_words": [
+        "the whole uor-r4 repo must be brought up to a proper project standard to be honest - there is a lot to do to try and get us back on a disciplined track towards a project that can actually work."
+      ],
+      "effect": "standards consolidation; target contract/2",
+      "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-contract2",
+      "time": "2026-12-05T01:14:26Z",
+      "status": "open",
+      "owner_words": [
+        "approved, launch Stage 2 training on Wick",
+        "2a - yes",
+        "b - yes",
+        "c - no dont merge verdantui and uor-r4 completely yet, I was just saying if the underlying pieces of verdant enable a platform where llama.cpp can run qwen3 4b then it's worth looking at what we can steal and incorporate into our own geometric explorations"
+      ],
+      "effect": "target contract/2; AGENTS.md onboarding moves to docs/start/; verdantUI is a source of pieces to borrow, not the delivery shell. The mapping of 2a/2b/c to questions is the coordinator's, not the owner's",
+      "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-blind-pause-lifted",
+      "time": "2026-12-05T15:23:01Z",
+      "status": "open",
+      "owner_words": [
+        "lift any of the blind panel pauses... and what is the d92/d93 ruling you need from me?"
+      ],
+      "effect": "lifts the 3 Dec 14:37Z pause on training and blind panels; fresh sealed-panel reads scheduled Mon 7 Dec and Fri 18 Dec under the measurement owner; the DEV-test panel stays sealed (lab's reading)",
+      "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-d92-inside-read",
+      "time": "2026-12-05T15:23:47Z",
+      "status": "open",
+      "owner_words": [
+        "allow it"
+      ],
+      "effect": "answer to the coordinator's question whether a read built inside the one model, trained end to end in geometry (explicit slot addressing: each fact written to an addressed slot keyed by who did it, read back by address), is the dropped D92/D93 reader line. Allowed; it is not the dropped line. The wording of the question is the coordinator's, the two words are the owner's",
+      "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-no-pause-for-monday",
+      "time": "2026-12-05T15:24:17Z",
+      "status": "open",
+      "owner_words": [
+        "also don't pause for money or whatever - I am working on this project 24/7",
+        "*don't pause for monday is what I meant"
+      ],
+      "effect": "corrected by the owner at 15:24:17Z: the first message said \"money\", the owner meant \"Monday\". Work does not wait for the Monday review or for weekends; the next units start as soon as Stage 2's gate reads out, with red-team pre-registration as usual. The Monday review is a written checkpoint, not a start gate. Spend rules and the D94 rented-pod freeze are unchanged (lab's reading)",
+      "source": "owner message relayed in project thread (not in repository)"
+    }
+  ]
 }
