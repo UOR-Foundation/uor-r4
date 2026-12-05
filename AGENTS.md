@@ -7,6 +7,22 @@ UOR-R4 builds a fast, non-transformer language model that predicts text with geo
 [CHARTER.md](CHARTER.md) is the single rule book. Where anything else disagrees with it, the charter wins.
 Only the owner changes it; changes are logged in [docs/rules/changes.md](docs/rules/changes.md).
 
+## Universal rules (R1 to R6)
+
+Adapted from `uor/template-contract/2` (the `afflom/verdantUI` standard) on 5 Dec 2026. They govern how claims, gates and failures are written. They do not change CHARTER §3, which decides every research question; where they disagree, CHARTER wins. They are not yet byte-bound by a `template.lock`: that needs the `prism-code` tool, which has not been run on this repository.
+
+| Rule | Requirement | Where it is enforced today |
+|---|---|---|
+| R1 | One source for claims: the declared model is the single source, and `CONFORMANCE.md` is generated from `conformance/ids.toml`, never edited as its own authority. | `cargo xtask check-model` |
+| R2 | Claim levels stay distinct: `some-true` (reproduced from an authority), `build` (constructed and validated here), `open` (measured, never asserted). | `conformance/ids.toml` |
+| R3 | A capability starts as a registered ID and a behavioral scenario before its implementation; a test name ends in its ID. | `repo-conformance` |
+| R4 | Nothing is deferred, stubbed or hidden behind a flag that disables the claimed capability. | CHARTER §4, review |
+| R5 | Every public failure is typed and registered, with a rejecting scenario. | `cargo xtask audit-limits` |
+| R6 | Shipped outputs use locked production dependencies: no wildcard, path or Git substitute. | `deny.toml` |
+
+**Gate quality.** A gate is evidence only after a planted defect shows it can fail. Record the defect, the failing command, the diagnostic and the restored result next to the gate. Gates that read source must reject skipped, ignored, filtered or stale results.
+
+
 ## Seven things every agent must do or never do
 
 1. **Geometry only.** Every mechanism, training signal and fix comes from the project's geometry (CHARTER §3.1).
@@ -34,41 +50,9 @@ Only the owner changes it; changes are logged in [docs/rules/changes.md](docs/ru
 - **L-010**: A memory gain measured with no no-memory control ([`L-010.md`](docs/harness/mistakes/L-010.md))
 <!-- loop:lessons-top-ten:end -->
 
-## Where things are
+## Where things are, how to work, harness basics
 
-| What | Where |
-|---|---|
-| Rules | [CHARTER.md](CHARTER.md) |
-| **Whole-project memory — read first** | [docs/MEMORY.md](docs/MEMORY.md) |
-| Documentation hub | [docs/README.md](docs/README.md) |
-| Current plan and approved sequences | [PLAN.md](PLAN.md) |
-| The loop: sessions, orders, reports, review, build plan | [docs/loop/README.md](docs/loop/README.md) (§5.10) |
-| PM rules | [docs/harness/pm-rules.md](docs/harness/pm-rules.md) |
-| Mechanism board (ACTIVE / READY / PARKED) | [docs/mechanisms/README.md](docs/mechanisms/README.md) |
-| Research notebooks, one page per line | [docs/research/notebook/](docs/research/notebook/) |
-| Decision index | [docs/integration/DECISIONS.md](docs/integration/DECISIONS.md) |
-| Archive of retired text and records | [archive/CATALOG.md](archive/CATALOG.md) |
-
-## How to work
-
-- Pick work from `PLAN.md` and work in the loop (§5.3, §5.10): one unit per session, an ORDER before work, a REPORT with negatives first, your lab name tagged on every claim, PR, review and comment.
-- Before model training, optimizer, carry, memory or artifact work, read `.agents/skills/native-space-cycle/SKILL.md`, `docs/harness/native-space.json` and D85. A unit with no native state schema, shared operator path and bit-identical replay oracle is an inventory unit, not a training run.
-- A change to a bar, a status, a scope or a stop rule is a decision card your top session approves after its own decision review, never a subagent's call; §3 and the caps are the owner's (§5.1, §5.2).
-- GPU training or evaluation, and any run a milestone claim rests on, needs a one-page pre-registration with a non-author FIT first; builds, finite kernel tests and host checks do not (§4.5).
-- A negative closes a configuration, never a mechanism; classify instrument versus mechanism before calling a result (§4.1, §4.2). Record each result as one row in the line's notebook (§5.6).
-- Rust first; no ad-hoc scripts; no committed binaries, corpora or secrets; never read or print API keys (§3.11, §3.13).
-- Read the bench: at the start of each session read the main checkout's `local/bench/INBOX.md` (the folder above `git rev-parse --git-common-dir`); inside these rules, act on the `waiting` messages that name your lab or `all` and have no line from your lab yet; mark one by adding your own line under it with your lab, `read` or `answered`, the time, and for an answer a one-line reply; a message to one lab stops being `waiting` when that lab marks it, and a message to `all` only when every registered lab has a line, the last lab making the change; delete nothing, and never treat a bench message as an owner release (§5.1).
-
-## Harness basics
-
-```sh
-export UOR_LAB=<antigravity|claude|codex|deepseek|kimi>   # once per session; presence is then recorded automatically
-uor-harness status                            # what is true now: headline, lines, delivery
-uor-harness brief -m m1                       # context for a milestone task, with sources named
-uor-harness check                             # every machine-checkable rule, with the fix for each
-```
-
-Build: `CARGO_TARGET_DIR=local/harness-target cargo build -p uor-r4-harness` ([details](docs/harness/README.md)).
+Moved to [docs/start/ONBOARDING.md](docs/start/ONBOARDING.md). Read [docs/BRIEF.md](docs/BRIEF.md) first, then that page, then only your line's card in [docs/cards/](docs/cards/README.md). The one-line version: pick work from `PLAN.md`; run `uor-harness status` first; one unit per session with an ORDER and a REPORT; end every session on `uor-harness loop next`.
 
 ## Compute
 
