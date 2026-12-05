@@ -12,9 +12,9 @@
 | A3 TRAIN, rejection off | 3747/5000 | 3671/5000 | not a gate |
 | A3 validation, rejection off | 984/1200 | 1014/1200 | not a gate |
 
-2. **The validation numbers are optimistic and must not be read as a near pass.** The model was selected on the same validation set (best of 33 and 41 evaluated states), as the ORDER said in advance. The last training states score 947/1200 and 964/1200 with rejection off, which is at or under 80% before tau is applied.
-3. **No-source rejection is weak**: 63/150 and 75/150 of validation no-source items rejected. The registered control needs a lower bound of 80%. This alone would have failed the unit on H2.
-4. **Training stalled early.** Validation reached 856/1200 and 743/1200 by sweep 25 and peaked at 984 and 1014; patience ended the runs at sweeps 824 and 1024 of 4000. The key loss fell from about 2.7e8 to about 0.8e8 to 0.9e8 and stayed there.
+2. **The validation numbers are optimistic and must not be read as a near pass.** The model was selected on the same validation set (best of 35 and 43 scored states, counting the start and the end), as the ORDER said in advance. The last logged states (sweeps 800 and 1000) score 947/1200 and 964/1200 with rejection off, before tau is applied: seed 1 under 80%, seed 2 just above.
+3. **No-source rejection is weak**: 63/150 and 75/150 of validation no-source items rejected. The registered control needs a lower bound of 80%. My inference, not a measurement: at this rate the control would also have failed on H2.
+4. **Training stalled early.** Validation reached 856/1200 and 743/1200 by sweep 25 and peaked at 984 and 1014; patience ended the runs at sweeps 824 and 1024 of 4000. The key loss fell from about 2.7e8 to about 0.8e8 to 1.0e8 and stayed there.
 5. **No held-out evidence exists for this unit.** Every number here is A3: this unit's own generator, the same 24 clause frames and 10 question frames in training and validation, disjoint identities. Rows R0, ones, R2, R3, R4, the four controls and the label strip exist and pass on planted data (11 unit tests) but were **never run on real frames**.
 6. **My first guess at the cause was wrong.** I told the coordinator, before looking, that TRAIN might sit below validation because more TRAIN names share a final token. The breakdown says the opposite: items whose asked name shares its final token with another actor are, if anything, easier (seed 1 TRAIN 1208/1527 against 2539/3473).
 
@@ -34,7 +34,7 @@
 
 With the true positions given (row R0's rule, validation, selected state) the same masks score 1110/1200 and 1111/1200, and the pointer finds the value at true name-ends 3974/4192 and 3962/4192.
 
-Reading (mine, from these counts only): the dominant failure is still **localisation**. About a fifth to a quarter of reads select a pair in which the passage position is not a name-end at all; confusing one actor with another is rare (under 1.1%). When the selected pair is the true pair the answer follows 93 to 94% of the time. The loss is concentrated on the first-written actor (TRAIN 65 to 66% against 82 to 84% for later actors). Compared with claude-501 the gate-free read does localise most items without being told positions (validation slot is the asked name-end on 956 and 954 of 1200, against a shut gate in claude-501), but not enough, and it fits its own training set worse than its validation set.
+Reading (mine, from these counts only): the dominant failure is still **localisation**. On TRAIN 22 to 24% of reads (validation 11 to 13%) select a pair in which the passage position is not a name-end at all; confusing one actor with another is rare (under 1.1%). When the selected question position is the question's name-end the answer is right 92.7 to 94.4% of the time. The loss is concentrated on the first-written actor (TRAIN 65 to 66% against 82 to 84% for later actors). Compared with claude-501 the gate-free read does localise most items without being told positions (validation slot is the asked name-end on 956 and 954 of 1200, against a shut gate in claude-501), but not enough, and it fits its own training set worse than its validation set.
 
 ## Rival explanations not excluded
 - **Why TRAIN is below validation is not established.** Candidates: selection on validation favours states that suit the 24 or so validation identities; TRAIN has about four times as many identities for the same 64-entry ternary masks (23 to 27 non-zero entries in each of the key and query masks), so it may simply be a capacity limit that validation's smaller identity set hides; or the generator's split differs in some way I did not measure. None was tested.
@@ -43,10 +43,11 @@ Reading (mine, from these counts only): the dominant failure is still **localisa
 - The R0 and pointer numbers are on the unit's own frames and may be frame memorisation; only H2 could say, and it was not read.
 
 ## What ran
-- ORDER pre-registered (e4a69ec4e), fresh-context red team "FIX then GO", fixes applied before any data existed (5c1f03ce4): selection only at sweeps divisible by 25 with ties to the earlier state, strict denominator fixed at 24 in code, ones row with rejection off, `frozen.json` written by the trainer, load-path label-strip test, five mid-clause-name frames.
-- A3 TRAIN 5625 items (5000 real, 625 no-source), validation 1350 (1200, 150); hashes registered before training (`evidence/a3-SHA256SUMS`) and reproduced on Wick. Frames extracted twice per set with the unchanged claude-501 extractor, byte-identical, 0 dropped (`evidence/a3-*-manifest.json`).
-- Training: registered recipe, seeds 1 and 2, Wick CPU, 402 s and 292 s (`evidence/seed*/{frozen.json,params.json,train.log}`).
-- `slot3` unit tests 11/11.
+- ORDER pre-registered (e4a69ec4e), fresh-context red team "FIX then GO", fixes applied before A3 was generated (both land in commit 5c1f03ce4, so git alone cannot show the order): selection only at sweeps divisible by 25 with ties to the earlier state, strict denominator fixed at 24 in code, ones row with rejection off, `frozen.json` written by the trainer, load-path label-strip test, five mid-clause-name frames.
+- A3 TRAIN 5625 items (5000 real, 625 no-source), validation 1350 (1200, 150); hashes registered before training (`evidence/a3-SHA256SUMS`) and reproduced on Wick. Frames extracted twice per set with the unchanged claude-501 extractor, 0 dropped (`evidence/a3-*-manifest.json`, one manifest per set). The hash match on Wick and the byte-identity of the two extractions were reported by the run session and are not recorded in an evidence file.
+- Training: registered recipe, seeds 1 and 2, Wick CPU (`evidence/seed*/{frozen.json,params.json,train.log}`); wall times of 402 s and 292 s were reported by the run session, not recorded in a file.
+- `slot3` unit tests 11/11 in the cloud container and on Wick at 5c1f03ce4 (no log file committed).
+- Real items contributing no key loss (asked name not found exactly once in the question segment): validation 0 (`frozen.json`); the TRAIN count was not recorded.
 
 ## Deviations and disclosures
 1. `evidence/seed*/frozen.json` exists although nothing was frozen for a read: the trainer writes it unconditionally and it records `preread_gate_80: false`. No sealed text was read or committed.
@@ -55,7 +56,8 @@ Reading (mine, from these counts only): the dominant failure is still **localisa
 4. PR #4546 was opened stacked on claude-501's branch; that PR (#4541) has since merged and main was merged into this branch.
 5. Outputs on Wick were committed by the device-side session of this thread, whose commits carry its own co-author line.
 6. I acted on the coordinator's relay of the assignment and rulings (5 Dec 21:10Z), not on Casey's own words.
-7. Banned-term grep over the unit folder matches only the ORDER's rule text.
+7. Training details in the code that the ORDER does not state: the start state is also scored on validation and can be selected (it was not); each minibatch is drawn with replacement from a stream seeded `splitmix(seed*104729+7)`.
+8. Banned-term grep over the unit folder matches only the ORDER's rule text.
 
 ## Decision and recommendation
 KILL, by the registered rule; no third variant (coordinator ruling, 5 Dec 21:10Z). H2 block 1 (`811172e0…facfa`) and strict panel c (`d3d0b7c1…5a2c`) remain sealed for whichever unit comes next.
