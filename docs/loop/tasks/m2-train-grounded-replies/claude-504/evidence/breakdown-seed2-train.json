@@ -1,0 +1,66 @@
+{
+  "actors=2": [
+    472,
+    1266
+  ],
+  "actors=3": [
+    333,
+    1248
+  ],
+  "actors=4": [
+    255,
+    1196
+  ],
+  "actors=5": [
+    225,
+    1290
+  ],
+  "asked_final_token_shared=true": [
+    1285,
+    5000
+  ],
+  "asked_index=0": [
+    712,
+    2500
+  ],
+  "asked_index=1": [
+    209,
+    633
+  ],
+  "asked_index=2": [
+    155,
+    624
+  ],
+  "asked_index=3": [
+    110,
+    598
+  ],
+  "asked_index=4": [
+    99,
+    645
+  ],
+  "outcome_rejection_off=asked_slot_wrong_payload": [
+    153,
+    153
+  ],
+  "outcome_rejection_off=correct": [
+    1285,
+    1285
+  ],
+  "outcome_rejection_off=dot_of_a_sentence_without_a_fact": [
+    673,
+    673
+  ],
+  "outcome_rejection_off=other_actor_anchor": [
+    2889,
+    2889
+  ],
+  "qpos_is_question_name_end=true": [
+    1285,
+    5000
+  ],
+  "rejected_with_tau_when_correct": [
+    0,
+    5000
+  ]
+}

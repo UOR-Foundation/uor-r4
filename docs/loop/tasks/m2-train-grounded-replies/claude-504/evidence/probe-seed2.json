@@ -1,0 +1,61 @@
+{
+  "seed": 2,
+  "shift": 8,
+  "steps": 200000,
+  "train": {
+    "chance_bp": 2653,
+    "first_written": {
+      "hi_bp": 5379,
+      "k": 1296,
+      "lo_bp": 4988,
+      "n": 2500,
+      "point_bp": 5184
+    },
+    "later": {
+      "hi_bp": 2579,
+      "k": 602,
+      "lo_bp": 2244,
+      "n": 2500,
+      "point_bp": 2408
+    },
+    "sentence_right": {
+      "hi_bp": 3931,
+      "k": 1898,
+      "lo_bp": 3662,
+      "n": 5000,
+      "point_bp": 3796
+    }
+  },
+  "val": {
+    "chance_bp": 2611,
+    "first_written": {
+      "hi_bp": 5183,
+      "k": 287,
+      "lo_bp": 4386,
+      "n": 600,
+      "point_bp": 4783
+    },
+    "later": {
+      "hi_bp": 2478,
+      "k": 128,
+      "lo_bp": 1824,
+      "n": 600,
+      "point_bp": 2133
+    },
+    "sentence_right": {
+      "hi_bp": 3731,
+      "k": 415,
+      "lo_bp": 3194,
+      "n": 1200,
+      "point_bp": 3458
+    }
+  },
+  "val_plain_l1_no_fit": {
+    "hi_bp": 3214,
+    "k": 354,
+    "lo_bp": 2698,
+    "n": 1200,
+    "point_bp": 2950
+  },
+  "weights": 192
+}
