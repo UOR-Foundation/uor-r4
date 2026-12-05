@@ -35,7 +35,13 @@ Written and pushed before the scorer, the TRAIN generator or any fit exists, and
   - (i) any file under `docs/loop/tasks/m2-train-grounded-replies/` or `docs/labs/m2-fresh-heldout-panel/` in the repo, which covers every roster, panel builder and dialog generator there;
   - (ii) the training dialogs v1–v4 on Wick (`c468/dialogs-v1.json`, `c468/dialogs-v2.json`, `c477/data/dialogs-v2-noack.json`, `c470/data/dialogs-v3.json`, `c471/data/dialogs-v3.json`, `c481/data/dialogs-v4.json`);
   - (iii) the two sealed panels. The panels are read only inside the binary, and only their word sets are used.
-- Template words: the T1–T3 verbs and clause words must not appear in the panels. The binary prints a count only, which must be 0. T0 keeps S25's verb "carried/carry" by definition.
+- Template words (amended before any code exists, because function words such as "the", "what" and "did" are bound to be shared):
+  - The T1–T3 verbs (stowed/stow, hauled, fetched) must not appear in the panels. The binary prints a count, which must be 0.
+  - The other T1–T3 clause and question words are counted against the panels and reported, but not gated.
+  - Template identity is gated by a yes/no check. For every panel row, each TRAIN template Tt is rendered with the row's actors and values in all (side, reverse, swap) arrangements and compared to the row's `prompt`. Requirements:
+    - REPHRASED-FRESH-32: no row may equal any Tt.
+    - STRICT-FRESH-24: rows equal to T0 are counted and reported. The ORDER says the strict panel uses the S25 form, so T0 matches are expected.
+  - T0 keeps S25's verb "carried/carry" by definition.
 - Templates (fact; question). The passage is the two facts, ordered by `reverse`. The prompt is `passage + " " + question`, encoded with `DialogueProtocol::literal_roles_v2` as a single user turn with the assistant prefix, as in claude-491.
   - T0: `{A} carried the {V}.` ; `What did {A} carry?`
   - T1: `{A}, after a long quiet morning, stowed the {V}.` ; `Which item did {A} stow?`
