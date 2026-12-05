@@ -278,7 +278,44 @@ pub fn attn_forward(
 
 /// The serving step (claude-485): the same integer result as [`attn_forward`] with no cache.
 /// It keeps its own top-K selection, so the parity oracle compares two selections, not one.
+/// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
 pub fn attn_step_serve(
+    a: &TrunkAttn,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    crate::simd_level::simd_dispatch!(
+        call4; attn_step_serve_body, attn_step_serve_v3, attn_step_serve_v4; a, mem, x, step
+    )
+}
+
+/// [`attn_step_serve`] compiled for x86-64-v3; called only through [`crate::simd_level::call4`].
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe")]
+fn attn_step_serve_v3(
+    a: &TrunkAttn,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    attn_step_serve_body(a, mem, x, step)
+}
+
+/// [`attn_step_serve`] compiled for x86-64-v4; called only through [`crate::simd_level::call4`].
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe,avx512f,avx512bw,avx512cd,avx512dq,avx512vl")]
+fn attn_step_serve_v4(
+    a: &TrunkAttn,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    attn_step_serve_body(a, mem, x, step)
+}
+
+#[inline(always)]
+fn attn_step_serve_body(
     a: &TrunkAttn,
     mem: &mut AttnMemory,
     x: &mut [i32],

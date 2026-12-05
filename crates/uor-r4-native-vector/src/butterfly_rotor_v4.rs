@@ -4023,8 +4023,26 @@ impl PreparedButterflyV4 {
         self.forward_inplace_with_norm(x, norm2, max_abs);
     }
 
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     #[inline(never)]
     fn forward_inplace_with_norm(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
+        crate::simd_level::simd_dispatch!(
+            call4;
+            Self::forward_inplace_with_norm_body,
+            Self::forward_inplace_with_norm_v3,
+            Self::forward_inplace_with_norm_v4;
+            self, x, norm2, max_abs
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn forward_inplace_with_norm_v3, forward_inplace_with_norm_v4(
+            &self, x: &mut [i32], norm2: u64, max_abs: u32
+        ) => forward_inplace_with_norm_body
+    );
+
+    #[inline(always)]
+    fn forward_inplace_with_norm_body(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
         // Exact orthogonal norm bound: each lifting stage is an SO(2) Givens rotation
         // (`||[a2,b1]||_2 == ||[a,b]||_2` up to `<= 2` LSB/stage). For `S <= 12` stages and
         // `||x||_2 <= ACT_CLAMP / 2 = 2,097,152`, every intermediate stays bounded by about
@@ -4144,8 +4162,25 @@ impl PreparedButterflyV4 {
         }
     }
 
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     #[inline(never)]
     fn forward_inplace_clamped(&self, x: &mut [i32]) {
+        crate::simd_level::simd_dispatch!(
+            call2;
+            Self::forward_inplace_clamped_body,
+            Self::forward_inplace_clamped_v3,
+            Self::forward_inplace_clamped_v4;
+            self, x
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn forward_inplace_clamped_v3, forward_inplace_clamped_v4(&self, x: &mut [i32])
+            => forward_inplace_clamped_body
+    );
+
+    #[inline(always)]
+    fn forward_inplace_clamped_body(&self, x: &mut [i32]) {
         let half_dim = self.dim >> 1;
         let shears = &self.shears;
         let betas = &self.betas;
@@ -4559,8 +4594,20 @@ impl ButterflyV4Prepared {
     }
 
     /// Zero-allocation incremental step returning the greedy output token id.
-    /// Bit-identical to `ButterflyV4Model::step()`.
+    /// Bit-identical to `ButterflyV4Model::step()`, at every x86-64 level ([`crate::simd_level`]).
     pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
+        crate::simd_level::simd_dispatch!(
+            call3; Self::step_greedy_body, Self::step_greedy_v3, Self::step_greedy_v4; self, token, s
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn step_greedy_v3, step_greedy_v4(&self, token: u16, s: &mut ButterflyV4FastSession)
+            -> Result<u16> => step_greedy_body
+    );
+
+    #[inline(always)]
+    fn step_greedy_body(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }

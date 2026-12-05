@@ -275,7 +275,21 @@ impl LiftingButterfly {
     }
 
     /// Exact orthogonal forward transform in place (`O(D log D)`, `||B||_2 == 1.0`, zero dense matmul).
+    ///
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     pub fn forward_inplace(&self, x: &mut [i32]) -> Result<()> {
+        crate::simd_level::simd_dispatch!(
+            call2; Self::forward_inplace_body, Self::forward_inplace_v3, Self::forward_inplace_v4; self, x
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        pub(crate) fn forward_inplace_v3, forward_inplace_v4(&self, x: &mut [i32]) -> Result<()>
+            => forward_inplace_body
+    );
+
+    #[inline(always)]
+    pub(crate) fn forward_inplace_body(&self, x: &mut [i32]) -> Result<()> {
         if x.len() != self.dim {
             return Err(invalid("butterfly input length mismatch"));
         }
