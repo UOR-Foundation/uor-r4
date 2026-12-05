@@ -74,3 +74,6 @@ CPU only (named in the REPORT, D84), no GPU, no pod. About 10^8 integer operatio
 - The bench seals no panel B, or B's contract needs a vocabulary this unit cannot realise.
 - A control needs a change to the registered bar or the direction lock.
 - Anything outside the files in scope is needed, or Step 1 is wanted before bet 1's gate result.
+
+## Amendment 1 (5 Dec 15:55Z, at the coordinator's request; nothing sealed had been read)
+Training both seeds may run before panel B is sealed. The leak this ORDER guards against is B written against generator A, not training before B exists, and freezing first is stronger against tuning. `evidence/seed1/frozen.json` and `evidence/seed2/frozen.json` are committed before B exists. If the bench has not sealed B by 17:50Z, a fresh-context subagent that has not seen `slot0` or this ORDER builds B from CONTRACT.md alone, and the substitution is recorded in `docs/program/panels.md`. Wording above that says "before training starts" is superseded by this amendment.
