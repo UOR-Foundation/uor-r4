@@ -1,6 +1,6 @@
-# claude-494 order (DRAFT, not for running yet) — a confident copy vote wins the coarse cell (M2 head unit) [claude]
+# claude-494 order (H0 run and KILLED; H1 not started) — a confident copy vote wins the coarse cell (M2 head unit) [claude]
 
-M2, #2030. Headline targeted: R1 blind panel, today best **21/128** (claude-484), bar **52/128**. Not moved by this PR. This is a candidate bet for the M2 portfolio; the coordinator ranks it. Do not run until it is ranked and Casey agrees.
+M2, #2030. Headline targeted: R1 blind panel, today best **21/128** (claude-484), bar **52/128**. Not moved by this PR. This is a candidate bet for the M2 portfolio; the coordinator ranks it. Do not run H1 until it is ranked and Casey agrees. **Status 5 Dec:** H0 (CPU, no training) ran once under the coordinator's release (H0-PROTOCOL.md) and was KILLED; see REPORT.md. H1 is closed for this design; the follow-up is the single-gate copy head bet card.
 
 ## Basis (measured, negatives first)
 - claude-492 A2-0: gold was in the sparsemax support 56/56, but the coarse-cell and greedy-token measures were 0/56 on both panels. The copy gate sat at about 13 %, support 6 to 8 picks wide, top weight at most about 39 %.
