@@ -6,7 +6,7 @@ Dates are Saturday 5 Dec to Saturday 19 Dec. Weekly reviews are Mondays 7 and 14
 |---|---|---|---|
 | Sat 5 - Sun 6 Dec | Casey's four calls (see brief); PM publishes bet cards; freeze new stacked `[ncq]` PRs; ask Codex for one consolidation PR | PM, Casey | Decision log entries |
 | Sat 5 - Sun 6 Dec | Stage 2 reaches s300; probe479 gate readout (>= 800 per mille) | claude lead | Gate result in the REPORT |
-| Sun 6 - Mon 7 Dec | Workstream 0: panel ledger, fresh strict-heldout panel (24 pairs) sealed on Wick; headline PR | measurement owner | Ledger, sealed panel |
+| Sun 6 - Mon 7 Dec | Workstream 0: panel ledger, fresh strict-heldout panel (12 pairs x 2 orders) sealed on Wick; headline PR | measurement owner | Ledger, sealed panel |
 | Mon 7 Dec | **Weekly review 1 / Gate 1**: native `kv_score` read of bet 1 vs PASS 20/24, KILL 17/24 | measurement owner reads, red team challenges, PM decides | Continue, kill, or one more seed |
 | Tue 8 - Fri 11 Dec | If bet 1 KILL or weak: bet 2 A2-0 CPU gate runs (claude-492 rescoped, 493 folded in). If bet 1 PASS: skip to blind panel prep and one fine-tune order. Bet 3 runs only if Casey approves | claude lead | A2-0 report with negatives first |
 | Fri 11 Dec | Red team challenge of every PASS claimed so far | red team | One page, attached to the review |

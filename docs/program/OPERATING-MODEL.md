@@ -1,12 +1,12 @@
 # UOR-R4 operating model (draft v1, 5 Dec 2026)
 
-Status: proposal from the program manager (PM). Nothing here edits CHARTER, AGENTS.md or an owner path; section 6 lists what would need Casey. It sits on top of the existing harness and removes work from it, it does not add a second system.
+Status: proposal from the program manager (PM), not a rule source. It does not edit CHARTER; the one AGENTS.md change is a pointer row to docs/program/ (Casey, 5 Dec: "fix anything you'd like in the entire github"). Section 6 lists what would need Casey. Where this file says a lab "stops" or the PM "decides", read it as a recommendation until CHARTER 5.2 (PM seat) is settled. It sits on top of the existing harness and removes work from it, it does not add a second system.
 
 ## 1. Why change
 
 Facts from the repo, not opinion (checked 5 Dec):
-- 85 PRs merged since 1 Nov (30 `[ncq]`, 26 `[claude]`); 42 PRs open, about 33 of them one stacked Codex draft chain. M2's headline has not moved: best blind read 51/128 (claude-469, bar 52), latest 21/128.
-- The harness is heavy: 313 pre-registration sheets, 229 `docs/labs` folders, 24 recorded lessons. L-008 ("48 merged PRs and no milestone moved") and L-016 already describe this failure; the rules that detect it have no one whose job is to act on them.
+- 85 PRs merged since 1 Nov (30 `[ncq]`, 26 `[claude]`); on 5 Dec 12:20Z about 42 open (count drifts), most of them one stacked Codex draft chain. M2's headline has not moved: best blind read 51/128 (claude-469, bar 52), latest 21/128.
+- The harness is heavy: 313 pre-registration sheets, 229 entries in `docs/labs`, 25 lessons (L-025 not yet indexed in LESSONS.md). L-008 ("48 merged PRs and no milestone moved") and L-016 already describe this failure; the rules that detect it have no one whose job is to act on them.
 - Every lab picks its own work, reviews itself, and decides its own stop. Nobody owns the portfolio, the panels, or the question "which bets are we running and why".
 
 So the problem is structure, not effort: no portfolio, no independent measurement, no calendar gate that kills.
@@ -24,24 +24,24 @@ So the problem is structure, not effort: no portfolio, no independent measuremen
 | Role | Who fills it | Owns | Does not |
 |---|---|---|---|
 | **Program manager** | Claude PM thread (proposed; CHARTER 5.2 currently names Kimi as the PM seat, see section 6) | Portfolio, bet cards, weekly review, decision log, kill calls under pre-registered criteria, Casey's one-page brief | Write research code or edit panels |
-| **Research lead (per bet)** | One lab session per bet: claude for the M2 read bets, codex for its own bet if it keeps one | Hypothesis, ORDERs, REPORTs, one open PR at a time | Choose its own kill rule after seeing numbers; read sealed panels |
+| **Research lead (per bet)** | One lab session per bet: claude for the M2 read bets, codex for its own bet if it keeps one (proposed) | Hypothesis, ORDERs, REPORTs, at most the existing `open_pr_limit` (3) open PRs | Choose its own kill rule after seeing numbers; read sealed panels |
 | **Measurement owner** | A lab different from the lead of the bet being measured (default: antigravity, with deepseek as cover); fresh-context subagent for scorer audits | Panels, scorer, bar definitions, blind reads, the milestones.json headline wording | Tune models |
 | **Red team** | Fresh-context skeptic subagent (no repo scratch, no plan) | FIT of every pre-registration; a one-page challenge of every PASS before it is quoted in BRIEF or sent to Casey | Veto spend. It reports; the PM decides |
 | **Infra / compute** | deepseek (serving lab) with the PM as tiebreaker | The Wick queue (one GPU job at a time, `nvidia-smi` check, no disk fill), builds, replay digests, CI gate health | Choose experiments |
-| **Repo maintainer** | Casey (sole maintainer); Rajaykumar12 (Write, can add and change but not remove) for hygiene PRs | Merge queue, owner paths, contributor policy | Review science |
+| **Repo maintainer** | Casey (sole maintainer); Rajaykumar12 (outside collaborator with Write per Casey, 5 Dec; recorded in draft PR #4495) for hygiene PRs | Merge queue, owner paths, contributor policy | Review science |
 
 Rules for filling roles: one person or lab holds at most one of {lead, measurement owner} for the same bet. Subagents fill red team and scorer-audit roles only; they never claim a branch, open a PR or decide (CHARTER 5.2 unchanged).
 
 ## 4. Cadence
 
-- **Daily (PM, 5 minutes):** read open-PR and Wick state, update `docs/program/STATUS.md` (one table: bet, state, next gate date, blocker). No standup meeting.
+- **Daily (PM, 5 minutes):** read open-PR and Wick state, `docs/program/STATUS.md` (one table) is rewritten only when a bet's state, gate date or blocker changes, never as a receipt log (CHARTER 5.6). No standup meeting.
 - **Weekly program review (Monday):** the PM writes `docs/program/reviews/YYYY-MM-DD.md`, one page: per bet, what was spent, what evidence arrived, kill criterion status, decision (continue, kill, pivot), next seven days. The red team's challenge of any PASS goes in the same page. Casey gets a five-line summary, not the page.
 - **Decision log:** `docs/program/DECISION-LOG.md`, append-only, one line per decision: date, decider, decision, evidence link. Owner decisions stay in `docs/decisions/owner-decisions.json`; the PM log only records program decisions and points at owner ones.
 - **Gate dates, not session timeouts:** each bet card carries a gate date and a CPU or GPU budget. The 2-hour session check-in stays as is.
 
 ### When Casey is consulted
 
-Only for: CHARTER, AGENTS.md or owner-path edits; any spend beyond the $0 Wick and the $8/h pod cap, and lifting the D94 pod freeze; changing the registered M2 bar or unsealing the DEV-test panel; adding a fourth bet, or dropping the M2 definition; anything published outside the repo. Everything else (start a probe, kill a bet under its own criterion, rotate a lead, merge a docs PR) the PM decides and logs.
+Only for: CHARTER, AGENTS.md or owner-path edits beyond the 5 Dec pointer row, and closing a mechanism (CHARTER 4.1: a negative closes a configuration, and stopping a mechanism needs the owner); any spend beyond the $0 Wick and the $8/h pod cap, and lifting the D94 pod freeze; changing the registered M2 bar or unsealing the DEV-test panel; adding a fourth bet, or dropping the M2 definition; anything published outside the repo. Everything else (start a probe, end a bet's configuration under its own pre-registered criterion, rotate a lead, merge a docs PR) the PM recommends and logs; a lab or the PM seat holder (CHARTER 5.2) acts.
 
 ## 5. Bet card (the one new artifact, 12 lines)
 
@@ -57,7 +57,7 @@ Controls:   <non-neural baselines, shuffled control, the model's own read vs sco
 Owner calls needed: <none | list>
 ```
 
-Cards live in `docs/program/bets/`. A bet whose card has a "Why not a variant" line the red team rejects does not start.
+Cards live in `docs/program/bets/`. A bet whose card has a "Why not a variant" line the red team rejects is returned to its lead; starting anyway is the lead's call (CHARTER 5.3 self-direction).
 
 ## 6. Proposed charter-side changes (for Casey, not made here)
 
@@ -67,8 +67,8 @@ Cards live in `docs/program/bets/`. A bet whose card has a "Why not a variant" l
 4. `docs/harness/owner-paths.json`: add `docs/program/panels/` (sealed panel manifests) so a lead cannot edit them in a PR.
 5. milestones.json M2 headline: currently counts dev replies (512, target 256/512) while the registered bar is 52/128 blind. Make the headline the blind number, or label both.
 
-## 7. What stops now
+## 7. Proposed stops
 
-- No new stacked `[ncq]` draft PRs. The existing chain is consolidated into one summary REPORT plus an archive patch (R6 preserves it); Codex may keep one bet through a bet card.
+- Proposed to Codex and Casey: no new stacked `[ncq]` draft PRs; consolidate the existing chain into one summary REPORT plus an archive patch (R6 preserves it); Codex may keep one bet through a bet card. Not a hold: CHARTER 5.1 says other labs speed work up or reverse it, never hold it.
 - No separate lab "question-reader" units (D92/D93 unchanged).
-- No pre-registration sheet for a CPU probe; the red team's one-page challenge and the bet card replace it. GPU runs keep a FIT, now by the red team.
+- Proposed: no separate pre-registration sheet for an exploratory CPU probe inside a bet; the bet card and the red team's one-page challenge replace it. Any GPU run and any run a milestone claim rests on keeps its sheet and FIT (CHARTER 4.5); a fresh-context subagent counts as non-author.
