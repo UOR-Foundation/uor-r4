@@ -1,0 +1,24 @@
+start 2026-12-05T20:42:14Z
+p1A arm=A batch=64 seed=20261128 rc=0 done_s=
+630 win_last=1186737 model=79917e2ced73a27f tok/s=5044 2026-12-05T20:54:13Z
+p1B arm=B batch=64 seed=20261128 rc=0 done_s=
+652 win_last=1186737 model=79917e2ced73a27f tok/s=4874 2026-12-05T21:06:35Z
+p2A arm=A batch=64 seed=20261128 rc=0 done_s=
+630 win_last=1186737 model=79917e2ced73a27f tok/s=5044 2026-12-05T21:18:34Z
+p2B arm=B batch=64 seed=20261128 rc=0 done_s=
+651 win_last=1186737 model=79917e2ced73a27f tok/s=4876 2026-12-05T21:30:54Z
+p3A arm=A batch=64 seed=20261128 rc=0 done_s=
+630 win_last=1186737 model=79917e2ced73a27f tok/s=5043 2026-12-05T21:42:54Z
+p3B arm=B batch=64 seed=20261128 rc=0 done_s=
+652 win_last=1186737 model=79917e2ced73a27f tok/s=4875 2026-12-05T21:55:14Z
+b128A arm=A batch=128 seed=20261128 rc=0 done_s=
+308 win_last=1408479 model=6d4159672a4be74d tok/s=9996 2026-12-05T22:01:51Z
+b128B arm=B batch=128 seed=20261128 rc=0 done_s=
+319 win_last=1408479 model=6d4159672a4be74d tok/s=9658 2026-12-05T22:08:39Z
+b256A arm=A batch=256 seed=20261128 rc=0 done_s=
+288 win_last=1644082 model=c9723d10f90277e0 tok/s=10013 2026-12-05T22:14:56Z
+b256B arm=B batch=256 seed=20261128 rc=0 done_s=
+208 win_last=1644082 model=c9723d10f90277e0 tok/s=13846 2026-12-05T22:19:54Z
+negA arm=A batch=64 seed=20261129 rc=0 done_s=
+623 win_last=1179386 model=79a0c355d9122e33 tok/s=5045 2026-12-05T22:31:46Z
+done 2026-12-05T22:31:46Z

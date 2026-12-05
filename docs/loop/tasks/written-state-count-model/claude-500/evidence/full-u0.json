@@ -1,0 +1,50 @@
+{
+  "cfg": {
+    "dim": 1024,
+    "has_kv_read": false,
+    "layers": 6,
+    "loss_kind": "HuiBelkinRescaledSquare { pos_weight_k: 64 }",
+    "pkm_heads": 8,
+    "pkm_sub_keys": 16,
+    "reglu_branches": 4,
+    "seed": 20261128,
+    "vocab": 4096
+  },
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "gate_b": null,
+  "k": -2,
+  "lab": "claude",
+  "limit_targets": null,
+  "masses_bytes": 86459336,
+  "masses_sha256": "78490f7148ef734c84c9c6fd7c8da2bbd24b3a86b3740d9526fe050147aae34f",
+  "model": {
+    "kind": "untrained",
+    "shape_and_vocab_table_from": "/mnt/plexpool/uor-r4-corpus/runs/20261129-claude-448-full-f0-fa-r2/artifacts/v4f_d1024_l6_h8sk16_band0_sorted.uorbfy04",
+    "shape_source_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+    "untrained_to_bytes_sha256": "6177f35b6766672cd0028ef0c8c77ed11742a850cd948e04a784c7a5e24f1861"
+  },
+  "pre_gate": {
+    "every_mass_in_1_to_2pow48": true,
+    "every_position_sums_to_2pow48": true,
+    "floor_below_1_per_mille": false,
+    "pass": false
+  },
+  "records": 2670,
+  "seconds": 1747,
+  "stats": {
+    "bits_q12": "558592873848",
+    "both_numerators_zero": 3197330,
+    "coarse_numerator_zero": 5780550,
+    "fine_numerator_zero": 5939295,
+    "floor_per_mille_x1000": "6959",
+    "floor_targets": 75214,
+    "mass_exactly_one": 0,
+    "masses_outside_1_to_2pow48": 0,
+    "mean_top1_mass_ppm": "3265",
+    "positions_not_summing_to_2pow48": 0,
+    "target_is_top1": 2419,
+    "targets": 10807417
+  },
+  "threads": 4,
+  "unit": "claude-500"
+}

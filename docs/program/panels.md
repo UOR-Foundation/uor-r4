@@ -50,7 +50,7 @@ Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/blind12
 Reads: none. Scheduled read: one, by the measurement owner, of a saved integrated model.
 
 ## strict-fresh-20261205c (sealed 5 Dec 2026 by fresh-context builders on Wick; no lead has read the rows) [claude]
-Status: **sealed, unread; reserved for the bet 4 successor unit (id to follow); no unit scores it before that lead freezes and commits its model.** It was built for bet 4 Step 2 (claude-501); that unit closed as KILL and will not use it.
+Status: **sealed, unread, unreserved; no unit scores it before its lead freezes and commits its model.** It was built for bet 4 Step 2 (claude-501), which closed as KILL without using it; the successor claude-502 failed its pre-read training gate (5 Dec 21:44Z) and also never opened it. The next unit that needs a fresh strict panel may reserve it here.
 
 Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/strict-fresh-20261205c/`. Files are 440, the directory is 550, and `sha256sum -c SHA256SUMS` gives 7 OK. A new secret seed was used and is not reported. Every record's `seed` field is the `sha256:` commitment to the seed, the same in every record, not the seed itself. Tokenizer a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377, checked with the real tokenizer. Validator `SUMMARY pass=35 fail=0 unverified=0`. Generator count line: repo_files=141142 name_candidates=217 pair_groups=23 value_candidates=435.
 - STRICT-FRESH-24 `strict-fresh-24.jsonl` `d3d0b7c18f136b487dd69273c2100e0c2485fb69adb3ed7b1384cd90ace25a2c` (14,136 B, 24 records)
@@ -63,7 +63,7 @@ Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/strict-
 - `SHA256SUMS` `cb03b0266467d3c98219c8f697e5bfb91a0f0e5bc526ac194a909473dbb6daf1`
 - The candidate counter `c501-work/tmp/litsplit2.py` `73440c5917456f24630e88df77be33fefbb616d30300684deea1bf123f9c2539` is kept on Wick outside the sealed directory.
 
-**Difference from b: the value rule.** b's rule was single-BPE dictionary words that appear nowhere in the repo. That rule could not be met. Only 79 single-token dictionary words pass b's repo literal ban, and earlier rosters had used all 79; bet 3 TRAIN alone holds 61 of them as gold or rival values. The coordinator's rule for c (5 Dec 21:28Z), as decided:
+**Difference from b: the value rule.** b's rule was single-BPE dictionary words that appear nowhere in the repo. That rule could not be met. Only 79 single-token dictionary words pass b's repo literal ban, and earlier rosters had used all 79; bet 3 TRAIN alone holds 61 of them as gold or rival values. The panel owner's rule for c (bet 3 lead thread, 5 Dec 21:28Z), as decided:
 - Values are dictionary words (/usr/share/dict/words, `[a-z]{3,10}`, as in b) that are a single token under a9fb13f7. The following are removed:
   - (a) every word of a repo roster file or of `docs/labs/m2-fresh-heldout-panel/`;
   - (b) every word that occupies a name or value field (gold and rival/distractor included) in an earlier panel or training record. Sources: the rows of strict-fresh v1 and b, the sealed blind128 rows, bet 3 TRAIN `.gold`/`.exchanged` (claude-498 on Wick, numbered claude-499 in the repo), claude-496 `a1-train`/`a1-val` `.facts[].name`/`.facts[].value`/`.answer`, the claude-490a1..494 data, claude-498 `s0/` including `used_words.txt`, and the bet 4 lead's `pool-a2-nouns.txt`/`pool-h2-nouns.txt` (PR #4541; these remove 0 beyond the rest);
