@@ -8,7 +8,7 @@ A geometric language model that replaces transformers: frontier-quality, integer
 ## Direction lock (Casey's words win over written acceptance text)
 - "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix comes from the project's geometry.
 - No softmax anywhere, not even for training. No dense MLP (the geometric Hamilton-gate FF is fine). No matmul/GEMM.
-- D94 (30 Nov) amended CHARTER §3.3: bounded integer dot products are allowed in routing, in-context KV reads and hierarchical heads. Tensor-core/MMA stays banned.
+- D94 (30 Nov) amends §3.3 (recorded in DECISIONS.md; the CHARTER.md text itself is not yet updated): bounded integer dot products are allowed in routing, in-context KV reads and hierarchical heads. Tensor-core/MMA stays banned.
 - D85: one native integer state; training and serving use the same operators and replay bit-identically.
 - GPU first; headline metric is tokens per second. CPU numbers never stand in for a GPU milestone.
 - No neural comparators (D28). Do not propose a transformer baseline to "check" the geometry.
@@ -17,7 +17,7 @@ A geometric language model that replaces transformers: frontier-quality, integer
 | Milestone | State | Number |
 |---|---|---|
 | M1 language base | complete 30 Oct (D83) | 6/6 bars; M1 decode about 10.9k tok/s. Not chat: 62.5% of reference replies are verbatim TRAIN |
-| M2 grounded reply | in progress | bar 52/128 on the blind panel. Best blind reads: 51/128 (claude-469), 21/128 (claude-484) |
+| M2 grounded reply | in progress | registered bar 52/128 complete, distinct fresh pairs on the blind panel (milestones.json's headline counts dev replies, target 256/512). Best blind reads: 51/128 (claude-469), 21/128 (claude-484) |
 | M3 durable memory | in progress | |
 | M4 to M6, M8 | not started | |
 | M7 distribution (Studio, WASM) | in progress | Butterfly V4 c0 runs in the Studio, parity 128/128 with uor-chat; short stock replies, 0/256 told-fact recall |
@@ -25,8 +25,8 @@ A geometric language model that replaces transformers: frontier-quality, integer
 ## One active line per lab
 | Lab | Active line | Open question |
 |---|---|---|
-| claude | Path A: in-trunk integer sparsemax attention on UORBFY04 (Stage 1 merged #4477; Stage 2 pretrain with probe479 gate merged #4486) | does a pretrained attention trunk separate job from home at "Assistant:"? |
-| codex / ncq | NCQ-001S on the frozen UORBFY04 checkpoint, S46 to AR-019a, 33+ stacked PRs, unmerged | why a held fact does not become a generated answer (first-fact bias, sparsemax support barrier, coarse head) |
+| claude | Path A: in-trunk integer sparsemax attention on UORBFY04 (Stage 1 merged #4477; Stage 2 sheet merged #4486; owner approved launching Stage 2 on 5 Dec 01:14Z, no result yet) | does a pretrained attention trunk separate job from home at "Assistant:"? |
+| codex / ncq | NCQ-001S on the frozen UORBFY04 checkpoint, S46 merged (#4444); S47 to AR-019a, about 33 stacked PRs, unmerged | why a held fact does not become a generated answer (first-fact bias, sparsemax support barrier, coarse head) |
 | antigravity | M1 close, serving parity | |
 | deepseek | M4 serving | |
 | kimi | (not confirmed in project memory) | |
