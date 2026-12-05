@@ -1,0 +1,17 @@
+arm,panel,n,medP,med|B|,P/|B|,raw,global_offset,per_pair_debias_ceiling
+balanced_source,extra_identity8,4,56447,3285,17.2,4/8,4/8,8/8
+balanced_source,lexical_heldout32,16,55020,1994,27.6,16/32,19/32,24/32
+balanced_source,source_train24,12,47725,3996,11.9,12/24,13/24,18/24
+balanced_source,strict_heldout24,12,49799,1224,40.7,12/24,12/24,8/24
+second_plus_readout_ordinary,extra_identity8,4,40022,3334,12.0,4/8,4/8,8/8
+second_plus_readout_ordinary,lexical_heldout32,16,40131,2122,18.9,16/32,20/32,24/32
+second_plus_readout_ordinary,source_train24,12,33781,3894,8.7,11/24,13/24,20/24
+second_plus_readout_ordinary,strict_heldout24,12,36292,1235,29.4,12/24,13/24,8/24
+second_source,extra_identity8,4,40022,3334,12.0,4/8,4/8,8/8
+second_source,lexical_heldout32,16,40131,2122,18.9,16/32,20/32,24/32
+second_source,source_train24,12,33781,3894,8.7,11/24,13/24,20/24
+second_source,strict_heldout24,12,36292,1235,29.4,12/24,13/24,8/24
+zero,extra_identity8,4,30148,2854,10.6,4/8,4/8,8/8
+zero,lexical_heldout32,16,38533,2030,19.0,16/32,18/32,24/32
+zero,source_train24,12,31974,3358,9.5,12/24,11/24,18/24
+zero,strict_heldout24,12,34098,1032,33.0,12/24,11/24,10/24
