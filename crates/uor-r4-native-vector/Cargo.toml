@@ -13,6 +13,9 @@ path = "src/lib.rs"
 # serving requests the Q31 operators with default features disabled.
 default = ["butterfly-research"]
 butterfly-research = []
+# claude-506 U3 only: admits a `UORBFY04` model with `layers = 0` (embedding, final norm and head, no
+# trunk) as a measurement control. Off by default; no served model uses it.
+butterfly-zero-layer-control = []
 
 [dev-dependencies]
 hex = "0.4"
