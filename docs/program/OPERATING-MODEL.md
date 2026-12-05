@@ -1,6 +1,6 @@
 # UOR-R4 operating model (draft v1, 5 Dec 2026)
 
-Status: binding on bet cards, panel custody and the blind-read schedule from 5 Dec 2026 (CHARTER 5.2 amended on the owner's direction); recommendation elsewhere. Not a rule source in `rule-sources.json`. It does not edit CHARTER; the one AGENTS.md change is a pointer row to docs/program/ (Casey, 5 Dec: "fix anything you'd like in the entire github"). Section 6 lists what would need Casey. Where this file says a lab "stops" or the PM "decides", read it as a recommendation until CHARTER 5.2 (PM seat) is settled. It sits on top of the existing harness and removes work from it, it does not add a second system.
+Status: binding on bet cards, panel custody and the blind-read schedule from 5 Dec 2026 (CHARTER 5.2 amended on the owner's direction); recommendation elsewhere. Not a rule source in `rule-sources.json`. Owner-path edits made with it: one sentence in CHARTER 5.2 plus a changes.md entry, and the M2 headline in milestones.json, both approved by Casey on a decision card (5 Dec 12:42Z). Section 6 lists what would need Casey. Where this file says a lab "stops" or the PM "decides", read it as a recommendation until CHARTER 5.2 (PM seat) is settled. It sits on top of the existing harness and removes work from it, it does not add a second system.
 
 ## 1. Why change
 
