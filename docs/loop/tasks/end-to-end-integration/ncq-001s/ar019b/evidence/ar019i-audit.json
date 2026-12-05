@@ -1,0 +1,74 @@
+{
+  "all_preregistered_fixture_gates_passed": true,
+  "eligible_articles": [
+    0,
+    1,
+    2,
+    3
+  ],
+  "general_language_model_qualified": false,
+  "model_forward_independently_reimplemented": false,
+  "model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "native_input_steps": 5744,
+  "native_prefixes": 160,
+  "native_receipt_sha256": "c3d83fbe197c18258efd8ad5d6e4862bd8c4d70f48b6954501e5b5c8c0eee8b7",
+  "one_BPE_target_identity_independently_verified": true,
+  "original_bytelevel_BPE_decoding_independently_reproduced": true,
+  "original_input_text_independently_reconstructed": true,
+  "panel_results": [
+    {
+      "candidate_correct": 32,
+      "first_correct": 16,
+      "n": 32,
+      "original_greedy_correct": 0,
+      "panel": "original",
+      "reciprocal": 16,
+      "reciprocal_opportunities": 16,
+      "second_correct": 16
+    },
+    {
+      "candidate_correct": 32,
+      "first_correct": 16,
+      "n": 32,
+      "original_greedy_correct": 0,
+      "panel": "alternate_question",
+      "reciprocal": 16,
+      "reciprocal_opportunities": 16,
+      "second_correct": 16
+    },
+    {
+      "candidate_correct": 32,
+      "first_correct": 16,
+      "n": 32,
+      "original_greedy_correct": 0,
+      "panel": "different_predicate",
+      "reciprocal": 16,
+      "reciprocal_opportunities": 16,
+      "second_correct": 16
+    },
+    {
+      "candidate_correct": 32,
+      "first_correct": 16,
+      "n": 32,
+      "original_greedy_correct": 0,
+      "panel": "distractor_before",
+      "reciprocal": 16,
+      "reciprocal_opportunities": 16,
+      "second_correct": 16
+    },
+    {
+      "candidate_correct": 32,
+      "first_correct": 16,
+      "n": 32,
+      "original_greedy_correct": 0,
+      "panel": "distractor_middle",
+      "reciprocal": 16,
+      "reciprocal_opportunities": 16,
+      "second_correct": 16
+    }
+  ],
+  "raw_token_ngram_pointer_independently_reproduced": true,
+  "rejected_articles": [],
+  "schema": "ar019i/independent-prospective-stress-audit/1",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
