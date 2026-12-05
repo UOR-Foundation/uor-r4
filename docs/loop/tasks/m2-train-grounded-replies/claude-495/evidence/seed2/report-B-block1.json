@@ -1,0 +1,263 @@
+{
+  "G1_untrained_init": {
+    "answer_real": {
+      "hi_bp": 95,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 400,
+      "point_bp": 0
+    },
+    "chance_selection_bp": 1466,
+    "nosource_a_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "nosource_b_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "selection_order0": {
+      "hi_bp": 188,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 200,
+      "point_bp": 0
+    },
+    "selection_order1": {
+      "hi_bp": 188,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 200,
+      "point_bp": 0
+    },
+    "selection_real": {
+      "hi_bp": 95,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 400,
+      "point_bp": 0
+    }
+  },
+  "G2_name_only_lookup": {
+    "answer_real": {
+      "hi_bp": 5512,
+      "k": 201,
+      "lo_bp": 4537,
+      "n": 400,
+      "point_bp": 5025
+    },
+    "chance_selection_bp": 1449,
+    "nosource_a_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "nosource_b_selects_nothing": {
+      "hi_bp": 369,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 100,
+      "point_bp": 0
+    },
+    "selection_order0": {
+      "hi_bp": 10000,
+      "k": 200,
+      "lo_bp": 9811,
+      "n": 200,
+      "point_bp": 10000
+    },
+    "selection_order1": {
+      "hi_bp": 188,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 200,
+      "point_bp": 0
+    },
+    "selection_real": {
+      "hi_bp": 5487,
+      "k": 200,
+      "lo_bp": 4512,
+      "n": 400,
+      "point_bp": 5000
+    }
+  },
+  "count_table_real_asked_pairs_seen_in_train": 0,
+  "exchanged_answer_flip": {
+    "hi_bp": 10000,
+    "k": 389,
+    "lo_bp": 9902,
+    "n": 389,
+    "point_bp": 10000
+  },
+  "hand_lookup_trained_cues": {
+    "answer_real": {
+      "hi_bp": 1388,
+      "k": 42,
+      "lo_bp": 786,
+      "n": 400,
+      "point_bp": 1050
+    },
+    "chance_selection_bp": 1449,
+    "nosource_a_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "nosource_b_selects_nothing": {
+      "hi_bp": 5179,
+      "k": 42,
+      "lo_bp": 3279,
+      "n": 100,
+      "point_bp": 4200
+    },
+    "selection_order0": {
+      "hi_bp": 1836,
+      "k": 26,
+      "lo_bp": 902,
+      "n": 200,
+      "point_bp": 1300
+    },
+    "selection_order1": {
+      "hi_bp": 1200,
+      "k": 15,
+      "lo_bp": 459,
+      "n": 200,
+      "point_bp": 750
+    },
+    "selection_real": {
+      "hi_bp": 1361,
+      "k": 41,
+      "lo_bp": 764,
+      "n": 400,
+      "point_bp": 1025
+    }
+  },
+  "hash_baseline_fields": {
+    "nosource_selects_nothing": {
+      "hi_bp": 7033,
+      "k": 128,
+      "lo_bp": 5714,
+      "n": 200,
+      "point_bp": 6400
+    },
+    "real": {
+      "hi_bp": 8270,
+      "k": 316,
+      "lo_bp": 7474,
+      "n": 400,
+      "point_bp": 7900
+    }
+  },
+  "model": {
+    "answer_real": {
+      "hi_bp": 10000,
+      "k": 400,
+      "lo_bp": 9904,
+      "n": 400,
+      "point_bp": 10000
+    },
+    "chance_selection_bp": 1449,
+    "nosource_a_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "nosource_b_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "selection_order0": {
+      "hi_bp": 10000,
+      "k": 200,
+      "lo_bp": 9811,
+      "n": 200,
+      "point_bp": 10000
+    },
+    "selection_order1": {
+      "hi_bp": 10000,
+      "k": 200,
+      "lo_bp": 9811,
+      "n": 200,
+      "point_bp": 10000
+    },
+    "selection_real": {
+      "hi_bp": 10000,
+      "k": 400,
+      "lo_bp": 9904,
+      "n": 400,
+      "point_bp": 10000
+    }
+  },
+  "n_real": 400,
+  "oracle_ceiling_fields": {
+    "hi_bp": 10000,
+    "k": 400,
+    "lo_bp": 9904,
+    "n": 400,
+    "point_bp": 10000
+  },
+  "panel": "B",
+  "params_sha256": "3205e35d94cc06d7347670b58781ac2b34df90c82da55323299562723c89e2b0",
+  "seed": 2,
+  "shuffled_key_control": {
+    "answer_real": {
+      "hi_bp": 516,
+      "k": 12,
+      "lo_bp": 172,
+      "n": 400,
+      "point_bp": 300
+    },
+    "chance_selection_bp": 1449,
+    "nosource_a_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "nosource_b_selects_nothing": {
+      "hi_bp": 10000,
+      "k": 100,
+      "lo_bp": 9630,
+      "n": 100,
+      "point_bp": 10000
+    },
+    "selection_order0": {
+      "hi_bp": 188,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 200,
+      "point_bp": 0
+    },
+    "selection_order1": {
+      "hi_bp": 188,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 200,
+      "point_bp": 0
+    },
+    "selection_real": {
+      "hi_bp": 95,
+      "k": 0,
+      "lo_bp": 0,
+      "n": 400,
+      "point_bp": 0
+    }
+  },
+  "tau": 35
+}
