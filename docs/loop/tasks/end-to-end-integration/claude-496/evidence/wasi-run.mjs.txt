@@ -1,0 +1,8 @@
+// Runs a wasm32-wasip1 CLI under Node's WASI with one preopened directory. argv[2]=wasm, argv[3]=dir, rest=args.
+import { readFile } from 'node:fs/promises';
+import { WASI } from 'node:wasi';
+const [wasm, dir, ...args] = process.argv.slice(2);
+const wasi = new WASI({ version: 'preview1', args: ['butterfly-v4', ...args], env: {}, preopens: { '/d': dir }, returnOnExit: true });
+const mod = await WebAssembly.compile(await readFile(wasm));
+const inst = await WebAssembly.instantiate(mod, wasi.getImportObject());
+process.exitCode = wasi.start(inst);
