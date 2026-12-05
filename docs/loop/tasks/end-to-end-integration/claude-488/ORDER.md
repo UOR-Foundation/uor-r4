@@ -1,6 +1,6 @@
 # ORDER — claude-488: Path A Stage 2 pretrain of the attention trunk, probe479 gate
 
-Lab: [claude]. Unit: claude-488. Pre-registration: [SHEET.md](SHEET.md) (FIT, round 3).
+Lab: claude. Item: [End-to-end integration](../../../../roadmap/items/end-to-end-integration.md). References #2028. Follows [claude-485](../claude-485/REPORT.md). Pre-registration: [SHEET.md](SHEET.md) (FIT, round 3).
 
 ## Owner approval
 
