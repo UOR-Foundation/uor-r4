@@ -15,6 +15,7 @@
 - **AVX-512 buys nothing over AVX2 here.** Forced v3 gave 1,062 tok/s in one run, against 1,044 median for auto (which picks v4). This is not retuned, as the ORDER says. The claim is for Zen 5 (9950X) only.
 - **Clocks were not recorded.** My per-pair probe read an empty `cpu MHz` field. Tctl was recorded: 63.4–65.1 °C across all ten runs, load 4.3–5.3 (Stage 2 training holds the GPU and one host thread).
 - **First test run on Wick failed as an instrument fault.** My trimmed source archive lacked `docs/labs/*/instrument`, which the workspace needs. A full archive fixed it; the code was unchanged.
+- **The first F1 test run on Wick hit a per-user quota on `/tmp`** (a shared 30 GB tmpfs, 81% full with other sessions' files, which I left alone). rustc could not write its temporary files. With `TMPDIR` in my own folder the run passed. Class: instrument.
 
 ## What changed
 
@@ -38,6 +39,7 @@
   - It covers every available level at dim 64 and 512, with 400 inputs per dim (small, large, wrapped full-range, and the `ACT_CLAMP` / `i32::MIN` / `i32::MAX` edges).
   - Prepared outputs are compared on both branches, and `LiftingButterfly` outputs too.
   - It asserts that at least 100 inputs per dim take the clamped branch; 200 do.
+  - After review finding F1 it also calls each level's `forward_inplace_clamped` directly (through `call2_at`) on every input and compares it with the clamped body. That entry point otherwise re-dispatches on the process-wide level, so a fault in one level's clamped wrapper could hide behind the reference. Each level runs 400 direct clamped calls per dim.
   - `UOR_R4_SIMD_REQUIRE=v3,v4` makes it fail when a named level is missing.
 - No model, checkpoint, training, GPU or float change. No new dependency.
 
@@ -74,12 +76,13 @@ All raw logs and scripts are in [evidence/](evidence/).
 ## Checks run at the head
 
 - `cargo test --release -p uor-r4-native-vector --features butterfly-research`: Wick 153 passed, M1 152 passed (the level test is x86-only), 0 failed.
-- `UOR_R4_SIMD_REQUIRE=v3,v4 … -- simd_level_tests` on Wick: passed. Levels tested: baseline, v3, v4. Clamped-branch inputs: 200 per dim per level.
+- `UOR_R4_SIMD_REQUIRE=v3,v4 … -- simd_level_tests` on Wick at `622a2dee` (a shallow clone of the pushed branch): passed. Levels tested: baseline, v3, v4. Clamped-branch inputs: 200 per dim per level; direct clamped calls: 400 per dim per level ([evidence/f1-level-test.log](evidence/f1-level-test.log)).
 - **Negative gate (gate 5).** I applied [evidence/sabotage.patch.txt](evidence/sabotage.patch.txt), which makes v4 add one to `x[0]` after the prepared butterfly. Results:
   - the level test failed (`prepared dim 64 case 0 level v4`);
   - forced v4 gave digest `cfeb62a9…` and forced baseline `b29b03cf…`.
 
   The patch was then reversed, and `grep SABOTAGE` finds 0 lines.
+- **Second negative gate (F1).** [evidence/sabotage2.patch.txt](evidence/sabotage2.patch.txt) adds one to `x[0]` in `forward_inplace_clamped_v4` only. The level test failed with `clamped dim 64 case 0 level v4` ([evidence/neg2-clamped-v4.log](evidence/neg2-clamped-v4.log)). The patch was reversed; `grep SABOTAGE2` finds 0 lines and the clone has no changes.
 - Unsafe placement: `#![forbid(unsafe_code)]` is still in `butterfly_rotor.rs`, `butterfly_rotor_v3.rs` and `butterfly_rotor_v4.rs`, and the crate builds for x86_64 and aarch64.
 
 ## Skills used

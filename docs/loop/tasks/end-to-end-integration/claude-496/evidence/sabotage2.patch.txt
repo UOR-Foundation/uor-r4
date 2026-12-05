@@ -1,0 +1,26 @@
+diff --git a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+index 61494c086..3d3424493 100644
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+@@ -4174,10 +4174,17 @@ impl PreparedButterflyV4 {
+         )
+     }
+ 
+-    crate::simd_level::simd_level_methods!(
+-        fn forward_inplace_clamped_v3, forward_inplace_clamped_v4(&self, x: &mut [i32])
+-            => forward_inplace_clamped_body
+-    );
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe")]
++    fn forward_inplace_clamped_v3(&self, x: &mut [i32]) {
++        self.forward_inplace_clamped_body(x)
++    }
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe,avx512f,avx512bw,avx512cd,avx512dq,avx512vl")]
++    fn forward_inplace_clamped_v4(&self, x: &mut [i32]) {
++        self.forward_inplace_clamped_body(x);
++        x[0] = x[0].wrapping_add(1); // SABOTAGE2
++    }
+ 
+     #[inline(always)]
+     fn forward_inplace_clamped_body(&self, x: &mut [i32]) {
