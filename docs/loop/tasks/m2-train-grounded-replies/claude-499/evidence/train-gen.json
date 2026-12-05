@@ -1,0 +1,97 @@
+{
+  "bpe_piece_overlap_train_names_panel_capitalised": 42,
+  "candidate_pairs": 400,
+  "clause_words_in_panels_reported": {
+    "a": true,
+    "after": true,
+    "all": false,
+    "anyone": false,
+    "at": true,
+    "by": false,
+    "did": true,
+    "it": false,
+    "item": false,
+    "later": false,
+    "long": true,
+    "morning": true,
+    "object": true,
+    "quiet": false,
+    "same": false,
+    "so": false,
+    "telling": false,
+    "that": true,
+    "the": true,
+    "was": true,
+    "week": false,
+    "what": true,
+    "which": true,
+    "without": false
+  },
+  "exclusion_dialogs": [
+    {
+      "file": "dialogs-v1.json",
+      "sha256": "473efa7bd2c097e51c5781c99db62be2d9a642240d6a2da73af5fb687997ff50"
+    },
+    {
+      "file": "dialogs-v2.json",
+      "sha256": "d438b71c3e64c62cb5bbf563601d256539096e0c50bef40288f72ba17243d9fd"
+    },
+    {
+      "file": "dialogs-v2-noack.json",
+      "sha256": "0a3fdf87c1e7af60a63f6bbcc09073727e40926945da8e0a31aa97459ebe65fe"
+    },
+    {
+      "file": "dialogs-v3.json",
+      "sha256": "03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561"
+    },
+    {
+      "file": "dialogs-v3.json",
+      "sha256": "03987e056ce6ef4e905d2fb6c006fcfa9186b56a6ead10f3984427666c9a9561"
+    },
+    {
+      "file": "dialogs-v4.json",
+      "sha256": "0be42882ffd93a45f5d85cc05bf8aeac9584ea166958a6ee5e708c063751ba72"
+    }
+  ],
+  "exclusion_repo_files": 8662,
+  "gated_template_verbs_in_panels": 0,
+  "gates_pass": true,
+  "overlap_names_values_with_source": {
+    "dialog:dialogs-v1.json": 0,
+    "dialog:dialogs-v2-noack.json": 0,
+    "dialog:dialogs-v2.json": 0,
+    "dialog:dialogs-v3.json": 0,
+    "dialog:dialogs-v4.json": 0,
+    "panels": 0,
+    "repo:docs/labs/m2-fresh-heldout-panel": 0,
+    "repo:docs/loop/tasks/m2-train-grounded-replies": 0
+  },
+  "overlap_train_val_words": 0,
+  "pairs": 320,
+  "pairs_rejected_by_span_checks": 0,
+  "panel_sha256": {
+    "rephrased": "787e3284f0443265f160dd76b7baf47b4b09c9caa35b9c6762a32c95679a0fe8",
+    "strict": "4dab5f26ca908269f9e8e19dca57b50a0e332462b59dce0f6b447cecc457b30a"
+  },
+  "template_identity": {
+    "rephrased_rows": 32,
+    "rephrased_rows_equal_Tt": [
+      0,
+      0,
+      0,
+      0
+    ],
+    "strict_rows": 24,
+    "strict_rows_equal_Tt": [
+      24,
+      0,
+      0,
+      0
+    ]
+  },
+  "template_identity_rephrased_any": false,
+  "train_prompts": 8192,
+  "train_sha256": "05237708b0eb14873fc9fc44c1501b60a85c98ce11715691b1ac4a41cecc6f64",
+  "val_prompts": 2048,
+  "value_candidates_after_exclusion": 645
+}

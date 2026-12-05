@@ -1,0 +1,6 @@
+[c498] frames: train 8192 val 2048
+[c498] bilinear {"cg_iterations":4261,"cg_relative_residual":9.235092103227187e-11,"lambda":5.20891960835065,"true_relative_residual":1.2409468160105783e-10}
+[c498] adam step 0 loss 1.259101794543517
+[c498] adam step 500 loss 0.8209245820732824
+[c498] adam step 1000 loss 0.6719505675927755
+[c498] adam step 1500 loss 0.6050891370318386
