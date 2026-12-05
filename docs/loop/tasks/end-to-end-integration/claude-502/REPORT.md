@@ -17,7 +17,22 @@
 
 Why the guarded branch is exact: the stage-wise Givens norm bound already relied on by the trunk keeps every intermediate below 2,969,500 < `ACT_CLAMP`. So `round_shift_q15`'s clamp never fires and no `i32` add wraps.
 
-## Checks
+## Measurements
+
+Wick (Ryzen 9 9950X), core 12, `bench-cpu --context 512 --gen 128 --runs 5`, snapshot `stage4.uorbfy04`. Main is `8e52586e`. Both builds are default release builds at auto level (v4), and the pairs are interleaved in one session.
+
+| Pair | main decode tok/s | E8 decode tok/s | main prefill(512) | E8 prefill(512) |
+|---|---|---|---|---|
+| 1 | 1,596 | 1,627 | 303 ms | 302 ms |
+| 2 | 1,630 | 1,660 | 301 ms | 298 ms |
+| 3 | 1,592 | 1,625 | 307 ms | 301 ms |
+| 4 | 1,598 | 1,656 | 308 ms | 297 ms |
+| 5 | 1,571 | 1,632 | 309 ms | 298 ms |
+| **median** | **1,596** | **1,632** (1.02×; bar 1.05×) | 307 ms | 298 ms |
+
+M1 (loaded, unresolved): decode median 1,158 → 1,233, and prefill median 432 → 371 ms. Raw logs are in [evidence/](evidence/).
+
+## Checks run at the head
 
 | Check | Result |
 |---|---|

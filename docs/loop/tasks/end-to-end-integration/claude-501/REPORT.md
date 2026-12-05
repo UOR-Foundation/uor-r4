@@ -9,7 +9,15 @@
 - **The M1 number is weak.** The Mac's load average was 21–24 while it ran, mostly Spotlight indexing (`mds_stores` at 88% CPU) and other apps. Across 8 interleaved pairs the medians were 1,222 against 1,262. E6 won 5 of 8, and the spread within each arm was 240–310 tok/s ([m1-ab.log](evidence/m1-ab.log)). That meets the M1 bar of ≥ 1.00× on paper, but this instrument cannot resolve a 3% difference.
 - **What the two negatives together say, read with probe E7 below.** claude-500's 32-bit lanes cost twice the multiplies. Here the vector loop clamps every shear in 64-bit lanes. Probe E7 shows that vectorization itself still pays heavily in the trunk. So the cost is the per-shear clamp, not the vector lanes.
 
-## What held
+## What changed
+
+Nothing from this unit is merged as code. The E6 loop (`PreparedLifting` storing `i16` alpha/beta and iterating with `chunks_exact_mut` + `split_at_mut`, clamp kept) was measured and then reverted. Its patch is [evidence/e6-vector-lifting.patch.txt](evidence/e6-vector-lifting.patch.txt). The E7 probe patch is [evidence/e7-scalar-trunk-probe.patch.txt](evidence/e7-scalar-trunk-probe.patch.txt). This PR carries only the docs and evidence.
+
+## Measurements
+
+Wick, core 12, `bench-cpu --context 512 --gen 128 --runs 5`, 5 interleaved pairs: main median 1,593 against E6 median 1,533 decode tok/s (0.96×), with prefill(512) 309 → 321 ms. M1, 8 pairs under load: 1,222 → 1,262 (unresolved). Per-pair values are under "What did not work, first" and in the logs. Probe E7 is below.
+
+## Checks run at the head
 
 | Check | Result |
 |---|---|
@@ -23,7 +31,7 @@
 
 - `native-space-cycle` (read): a serving-only loop reorder. The same integer operator runs in the same order within each pair, so training and serving stay bit-identical.
 
-## Probe E7: is a scalar trunk faster? No.
+### Probe E7: is a scalar trunk faster? No.
 
 I tested the reverse of these two negatives in the same unit: the trunk's noclamp stages given the indexed loop shape that LLVM leaves scalar ([patch](evidence/e7-scalar-trunk-probe.patch.txt)).
 
