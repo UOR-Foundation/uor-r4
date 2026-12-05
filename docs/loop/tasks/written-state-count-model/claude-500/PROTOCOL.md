@@ -52,6 +52,21 @@ Written and committed before any DEV-tune number exists. Where it differs from `
 ### Deviation 1 (gate (c)), my decision review
 The ORDER names R*'s order-10 number. R*'s DEV-tune masses tape (`ae8518d5…`) is not kept on Wick, and remaking it needs the GPU counter, which Q0 excludes. Instead, on CPU, the repo's host count oracle (`ngram_count_oracle::oracle_adjusted`) counts the reference TRAIN for orders 0 to 2, `KnTables` scores DEV-tune at `N = 1` and `N = 2`, and the scorer must reproduce claude-422's `sweep-1.json` and `sweep-2.json` exactly: the masses sha256 (`acd374cb…`, `4593dd93…`) and the all and novel `bits_q12`, bytes, targets and `bpb_micro` (N = 1: 2,757,974 / 2,859,024; N = 2: 2,004,736 / 2,194,312). That tests the same tally and the same masses-to-bits path end to end on independent counts. The tally code is copied from `docs/labs/kn-reference/instrument/src/main.rs` (`Tally`, `tally`) and takes `uor_r4_integer::lawful_likelihood::bits_q12`. The order-10 number enters only as the published constant. The REPORT marks the order-10 reproduction UNVERIFIED.
 
+### Clarification 1 (gate (b) ties; written before any code ran)
+The map sends several scores to one probability: Hui-Belkin divides a positive score by about `k = 64`, and every score at or below 0 gets the same value. Its rounding remainder then goes to the first index with the largest probability. So the first index of the largest mass can be a cell whose posterior numerator only ties the served one. At every slice position the binary checks that the strict hierarchical mass argmax equals `step_greedy`, and sorts each mismatch into one of two kinds:
+- a tie: the served id's Hui-Belkin numerator (`p_q15`) equals the largest admissible numerator at both levels;
+- a disagreement: anything else.
+Gate (b) passes when there are no disagreements. Ties are counted and reported.
+
+### Clarification 2 (how the CPU counts are made; written before any code ran)
+`oracle_adjusted` keeps every gram of an order in one ordered map. For order 2 over 2.09B tokens, that would not fit in Wick's free memory beside the GPU run. So the binary counts in pieces:
+- It calls the oracle's own `oracle_partition` on ranges of the partition digit.
+- It applies the oracle's adjusted-count rule, as written in `oracle_adjusted`, to the same range.
+- It pushes the pieces in ascending order into the counter's own `NgramAssembler::new_adjusted`.
+- It keeps the query's grams with kn-reference's `KnQuery` filter, as kn-reference does with the device's partitions.
+- Order 0 has a single context, so it is one piece.
+Gate (c) is the check on this.
+
 ### Deviation 2 (the T2 and unigram controls), my decision review
 - `T2` is the order-2 Kneser–Ney table of the reference TRAIN (`N = 2`, two tokens of context), P0's own order-2 reference, scored through the same masses-to-bits path.
 - The unigram control is the KN table at `N = 0` if `KnTables` accepts it; otherwise `N = 1` is reported as the shortest count table and named as such.
@@ -61,6 +76,21 @@ The ORDER names R*'s order-10 number. R*'s DEV-tune masses tape (`ae8518d5…`) 
 - Record hash: the sha256 of every DEV-tune record's token run strictly between BOS and EOS, against the same for every record of each stream. Any exact match is reported.
 - Window check (the `proto2` records carry chat framing, so a whole-record hash alone can miss shared text): every DEV-tune record is cut into non-overlapping 64-token windows of its interior. A window is found when the same 64 tokens occur contiguously in a training stream (rolling hash, every hit verified token by token).
 - Rule: a model is excluded if any DEV-tune record matches exactly, or has at least half of its windows found. Reported either way: exact matches, records with at least one window found, and windows found out of all windows.
+
+### Amendment 1: the window rule (my decision review, after the disjointness counts and before any DEV-tune score)
+The disjointness run (`evidence/disjoint.json`, binary `fa0f32b4…`) found these counts:
+
+| Stream | Exact record matches | DEV windows found (of 167,509) | DEV records with any window found | DEV records with at least half their windows found |
+|---|---|---|---|---|
+| `proto2` TRAIN | 0 | 12,331 | 978 | 68 |
+| told-fact slice | 0 | 0 | 0 | 0 |
+| R*'s own TRAIN (`c420/train.tokens.u16`, added to the run for comparison) | 0 | 14,084 | 1,125 | 119 |
+
+- Every DEV record with a window in `proto2` also has one in R*'s TRAIN (`evidence/disjoint-mask.u8`, `6d922051…`; mask byte 5 on 978 records, 4 on 147, 0 on 1,545).
+- So the shared 64-token runs are near-duplicate documents across the D87 split, and they reach the reference more than the models. They do not reach the models alone.
+- The ORDER's rule is the record hash, and it finds 0 for every stream. The window rule was my own addition, and it would exclude the reference by the same measure. By this page's first line, the ORDER wins.
+- So `f0` and `c0` are not excluded.
+- Every number in U3 is also reported on the 1,545 DEV records that no stream holds a window of (`tally --mask`), as a sensitivity check. The decision table is read on all records, as the ORDER says.
 
 ## U3 scoring
 - Every non-BOS target of DEV-tune, each record from a fresh session starting at its BOS, for `f0`, `c0` (if not excluded), `u0`, `T2` and the unigram control.
