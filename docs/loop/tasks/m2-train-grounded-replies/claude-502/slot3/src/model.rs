@@ -117,9 +117,9 @@ pub fn tcands(o: &Obs) -> Vec<usize> {
 pub fn predict(p: &Params, o: &Obs) -> Pred {
     read(p, o, &qcands(o), &tcands(o), &p.m[K], &p.m[Q], true)
 }
-/// attribution row: same pair search on raw centred frames (all-ones masks), trained pointer
+/// attribution row: same pair search on raw centred frames (all-ones masks), trained pointer, rejection off
 pub fn predict_ones(p: &Params, o: &Obs) -> Pred {
-    read(p, o, &qcands(o), &tcands(o), &vec![1; D], &vec![1; D], true)
+    read(p, o, &qcands(o), &tcands(o), &vec![1; D], &vec![1; D], false)
 }
 /// R0: true passage name-ends as the only candidates and the true question name-end as the query (labels: diagnostic row)
 pub fn predict_oracle(p: &Params, it: &Item) -> Pred {
@@ -329,7 +329,8 @@ pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut
             lg[fi * 2] = base;
             lg[fi * 2 + 1] = bl;
         }
-        if sweep % cfg.log_every == 0 || !moved {
+        let _ = moved;
+        if sweep % cfg.log_every == 0 {
             let (k, n) = acc(&p, val);
             if k > best.0 {
                 best = (k, p.clone());
@@ -344,7 +345,7 @@ pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut
         }
     }
     let (k, _) = acc(&p, val);
-    if k >= best.0 {
+    if k > best.0 {
         best = (k, p.clone());
     }
     (best.1, p)
@@ -393,7 +394,7 @@ pub fn diag(p: &Params, items: &[Item]) -> serde_json::Value {
             if window_best(p, &it.obs, t) == Some(l.value_steps[i]) { ptr_ok += 1 }
         }
     }
-    serde_json::json!({"real": n, "slot_is_asked_name_end": slot_ok, "qpos_is_question_name_end": q_ok, "r0_oracle_correct": r0, "pointer_at_true_name_ends": [ptr_ok, ptr_n],
+    serde_json::json!({"real": n, "real_without_question_name_end": items.iter().filter(|i| i.lab.real && i.lab.qname_end.is_none()).count(), "slot_is_asked_name_end": slot_ok, "qpos_is_question_name_end": q_ok, "r0_oracle_correct": r0, "pointer_at_true_name_ends": [ptr_ok, ptr_n],
         "nonzero_mask_entries": [p.m[0].iter().filter(|&&x| x != 0).count(), p.m[1].iter().filter(|&&x| x != 0).count(), p.m[2].iter().filter(|&&x| x != 0).count()]})
 }
 
@@ -490,7 +491,7 @@ pub mod synth {
         }).collect()
     }
     pub fn trained() -> (Params, Vec<Item>, Vec<Item>) {
-        let all = set(1, 360);
+        let all = set(1, 720); // 60 no-source validation items: 30 cannot show an 80% lower bound short of 29/30
         let cut = all.len() * 2 / 3;
         let mut tr = all;
         let va = tr.split_off(cut);

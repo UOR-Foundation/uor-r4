@@ -3,7 +3,7 @@
 //! identity subsets chosen by a salted hash. CONTRACT-H2 was committed before this file existed.
 //! Real items come in twins (first-written and last-written actor asked); no-source items ask for a
 //! name the passage never writes (its `facts` still list the passage actors: A2 TRAIN needs the true
-//! name-ends of every passage as training targets; the H2 contract keeps `facts` empty for no-source). At least 40% of real passages contain two actors whose names share a
+//! name-ends of every passage as training targets; the H2 contract keeps `facts` empty for no-source). About 40% of passages are drawn to contain (the unit test asserts at least 30%) two actors whose names share a
 //! final BPE token (groups taken from the vetted names file), so the key cannot rely on the last token.
 use crate::rng::{splitmix, Rng};
 use serde_json::{json, Value};
@@ -14,33 +14,33 @@ const A2_NAMES: &str = include_str!("../../../claude-501/lists/pool-a2-names.txt
 const A2_NOUNS: &str = include_str!("../../../claude-501/lists/pool-a2-nouns.txt");
 const NAMES_VET: &str = include_str!("../../../claude-501/lists/names-vet.txt");
 
-/// 24 clause frames (none of CONTRACT-H2's illustrations, never "carried"). {N} name, {O} object. The object is at most
-/// five words after the name, with no other name and no full stop between.
+/// 24 clause frames (none of CONTRACT-H2's illustrations, never "carried"). {N} name, {O} object, always after "the". The object
+/// is at most five words after the name, with no other name and no full stop between. Five frames put the name mid-clause.
 pub const CLAUSES: [&str; 24] = [
     "{N} brought the {O} to the market.",
     "{N} found the {O} under a hedge.",
     "{N} had borrowed the {O} last week.",
     "{N} sold the {O} for a fair price.",
     "{N} left the {O} by the door.",
-    "{N} was holding a {O} at noon.",
+    "{N} was holding the {O} at noon.",
     "{N} now owns the {O} outright.",
     "{N} showed the {O} to a neighbour.",
     "{N} bought the {O} on Friday.",
     "{N} lost the {O} near the river.",
     "{N} picked up the {O} this morning.",
     "{N} is looking after the {O} for now.",
-    "{N} took a {O} along on the trip.",
+    "Later that day {N} fetched the {O}.",
     "{N} has the {O} at home.",
     "{N} won the {O} at the fair.",
     "{N} wrapped the {O} in old paper.",
     "{N} hid the {O} behind the stairs.",
-    "{N} still has a {O} from that summer.",
+    "They say {N} inherited the {O}.",
     "{N} mended the {O} with great care.",
     "{N} ordered the {O} from a catalogue.",
     "{N} placed the {O} on the top step.",
-    "{N} got hold of the {O} somehow.",
-    "{N} traded for the {O} in spring.",
-    "{N} cleaned the {O} before supper.",
+    "At the sale {N} chose the {O} first.",
+    "Last spring {N} built the {O} alone.",
+    "In the end {N} kept the {O}.",
 ];
 pub const FILL: [&str; 16] = [
     "The sky was grey.",

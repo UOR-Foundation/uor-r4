@@ -1,6 +1,6 @@
 //! claude-502 slot3. USAGE:
 //!   slot3 gen <train|val> SEED BASES            items.jsonl to stdout, sha256 to stderr
-//!   slot3 train SEED TRAIN_DIR VAL_DIR OUT_DIR  registered recipe (TrainCfg::default()); writes params.json, train.log, train-result.json
+//!   slot3 train SEED TRAIN_DIR VAL_DIR OUT_DIR CODE_COMMIT  registered recipe (TrainCfg::default()); writes params.json, train.log, frozen.json
 //!   slot3 score SEED PARAMS ITEMS_DIR TRAIN_DIR rows, controls and gates on one item set
 //!   slot3 strict PARAMS ITEMS_DIR               strict-panel slot-correct count over surviving rows
 mod data;
@@ -36,7 +36,7 @@ fn main() {
             let (kt, kv, nt, nv) = (rate(&p, &tr), rate(&p, &va), nreal(&tr), nreal(&va));
             let nrej = va.iter().filter(|i| !i.lab.real).filter(|i| model::predict(&p, &i.obs).rejected).count();
             let pj = serde_json::to_string(&p).unwrap();
-            let res = serde_json::json!({"seed": seed, "recipe": cfg, "margins": "b,c,d,e = 2c", "tau": p.tau, "c": p.c,
+            let res = serde_json::json!({"seed": seed, "code_commit": a[6], "recipe": cfg, "selection": "A3 validation slot-correct, rejection off, at sweeps divisible by 25, ties to the earlier state", "margins": "b,c,d,e = 2c", "tau": p.tau, "c": p.c,
                 "mu_sha256": format!("{:x}", Sha256::digest(serde_json::to_string(&p.mu).unwrap().as_bytes())),
                 "params_sha256": format!("{:x}", Sha256::digest(pj.as_bytes())),
                 "train_slot_correct_with_tau": [kt, nt], "val_slot_correct_with_tau": [kv, nv],
@@ -45,7 +45,7 @@ fn main() {
                 "preread_gate_80": kt * 100 >= nt * 80 && kv * 100 >= nv * 80,
                 "diag_selected_val": model::diag(&p, &va), "diag_last_val": model::diag(&last, &va)});
             std::fs::write(format!("{}/params.json", out), pj).unwrap();
-            std::fs::write(format!("{}/train-result.json", out), serde_json::to_string_pretty(&res).unwrap()).unwrap();
+            std::fs::write(format!("{}/frozen.json", out), serde_json::to_string_pretty(&res).unwrap()).unwrap();
             println!("{}", serde_json::to_string_pretty(&res).unwrap());
         }
         Some("score") => {

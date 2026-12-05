@@ -194,9 +194,12 @@ pub fn score(p: &Params, seed: u64, items: &[Item], stripped: &[Item], train: &[
     })
 }
 /// strict panel: slot-correct count over the surviving rows; the caller fixes the denominator (24) and counts dropped items wrong
+pub const STRICT_DEN: usize = 24;
+pub const STRICT_BAR: usize = 17;
 pub fn strict(p: &Params, items: &[Item]) -> Value {
+    assert!(items.len() <= STRICT_DEN, "strict panel has more rows than its fixed denominator");
     let k = items.iter().filter(|it| correct(&predict(p, &it.obs), gold_of(&it.lab))).count();
-    json!({"correct": k, "rows": items.len(), "ids_correct": items.iter().filter(|it| correct(&predict(p, &it.obs), gold_of(&it.lab))).map(|it| it.obs.id.clone()).collect::<Vec<_>>()})
+    json!({"correct": k, "rows": items.len(), "denominator": STRICT_DEN, "dropped_counted_wrong": STRICT_DEN - items.len(), "g2_strict_ge_17_of_24": k >= STRICT_BAR, "ids_correct": items.iter().filter(|it| correct(&predict(p, &it.obs), gold_of(&it.lab))).map(|it| it.obs.id.clone()).collect::<Vec<_>>()})
 }
 
 #[cfg(test)]
