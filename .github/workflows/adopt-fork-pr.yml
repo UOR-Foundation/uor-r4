@@ -1,0 +1,121 @@
+name: adopt fork PR
+
+# A PR opened from a fork gets a read-only token, so the job that publishes the five required
+# status names cannot create its check runs (docs/contributing/OUTSIDE.md, "What happens to your
+# PR"). A maintainer runs this workflow by hand to copy the fork's commits onto a branch in this
+# repository and open a PR for it, crediting the author. Nothing from the fork is built or run
+# here: the job only fetches commits, merges main, pushes and opens a PR. Once the branch is
+# pushed, this repository's own pull_request CI runs the fork's code, so review the fork's diff
+# BEFORE dispatching. Needs Settings > Actions > "Allow GitHub Actions to create and approve pull
+# requests" (or the ADOPT_TOKEN secret), otherwise the run leaves only the pushed branch.
+#
+# Run it: Actions > "adopt fork PR" > Run workflow > enter the fork PR number.
+# Optional secret ADOPT_TOKEN (a fine-grained PAT or app token with contents and pull-requests
+# write): PRs opened with the built-in GITHUB_TOKEN do not start CI, so without it a maintainer
+# has to close and reopen the adopt PR once. See the step summary.
+
+on:
+  workflow_dispatch:
+    inputs:
+      pr_number:
+        description: "Number of the open fork PR to adopt"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+  pull-requests: write
+
+concurrency:
+  group: adopt-fork-pr-${{ inputs.pr_number }}
+  cancel-in-progress: false
+
+jobs:
+  adopt:
+    name: adopt (git only, no fork code runs)
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      PR_NUMBER: ${{ inputs.pr_number }}
+      GH_TOKEN: ${{ secrets.ADOPT_TOKEN || github.token }}
+      REPO: ${{ github.repository }}
+      USED_FALLBACK: ${{ secrets.ADOPT_TOKEN == '' }}
+    steps:
+      - name: Check the input is a number
+        run: |
+          case "$PR_NUMBER" in ''|*[!0-9]*) echo "pr_number must be digits only"; exit 1;; esac
+
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+
+      - name: Read the PR and refuse what a maintainer must decide
+        id: pr
+        run: |
+          set -euo pipefail
+          gh api "repos/$REPO/pulls/$PR_NUMBER" > pr.json
+          state=$(jq -r .state pr.json)
+          same=$(jq -r '.head.repo.full_name == .base.repo.full_name' pr.json)
+          [ "$state" = open ] || { echo "PR #$PR_NUMBER is not open"; exit 1; }
+          if [ "$same" = true ]; then echo "PR #$PR_NUMBER is not from a fork: nothing to adopt"; exit 1; fi
+          echo "author=$(jq -r .user.login pr.json)" >> "$GITHUB_OUTPUT"
+          echo "branch=adopt/pr-$PR_NUMBER" >> "$GITHUB_OUTPUT"
+          jq -r .title pr.json > title.txt
+          # Owner-only paths and workflow files are never adopted automatically, and the built-in
+          # token cannot push workflow changes anyway.
+          gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
+          bad=$(python3 - <<'PY'
+          import json, fnmatch
+          owner = [p["path"] for p in json.load(open("docs/harness/owner-paths.json"))["paths"]]
+          hits = []
+          for f in open("files.txt").read().split():
+              for p in owner:
+                  if p.endswith("/**"):
+                      if f.startswith(p[:-2]):
+                          hits.append(f)
+                  elif f == p:
+                      hits.append(f)
+          print("\n".join(sorted(set(hits))))
+          PY
+          )
+          if [ -n "$bad" ]; then
+            echo "This PR touches owner-only paths; the owner adopts it by hand:"; echo "$bad"; exit 1
+          fi
+
+      - name: Copy the fork's commits to a branch and merge main
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git fetch origin "pull/$PR_NUMBER/head:refs/heads/$BRANCH"
+          git checkout "$BRANCH"
+          git merge --no-edit origin/main -m "Merge main into $BRANCH"
+          git remote set-url origin "https://x-access-token:${GH_TOKEN}@github.com/${REPO}.git"
+          git push origin "HEAD:refs/heads/$BRANCH"
+
+      - name: Open the adopting PR and mark the original
+        env:
+          BRANCH: ${{ steps.pr.outputs.branch }}
+          AUTHOR: ${{ steps.pr.outputs.author }}
+        run: |
+          set -euo pipefail
+          {
+            printf 'Adopts #%s by @%s onto a branch in this repository so the required checks can run.\n\n' "$PR_NUMBER" "$AUTHOR"
+            printf 'The original commits are kept with their authorship; main was merged in. Review as usual; when this merges, #%s is closed as adopted.\n\n' "$PR_NUMBER"
+            printf 'See [docs/contributing/OUTSIDE.md](docs/contributing/OUTSIDE.md).\n\n'
+            printf '_Opened by the adopt fork PR workflow._\n'
+          } > body.md
+          title="$(cat title.txt)"
+          url=$(gh pr create --repo "$REPO" --base main --head "$BRANCH" --draft --title "$title (adopts #$PR_NUMBER)" --body-file body.md)
+          printf 'Thank you, @%s. A maintainer has adopted this PR as %s because fork PRs cannot publish the required checks. Your commits are kept; this PR will be closed as adopted when that one merges.\n\n---\n_Generated by the adopt fork PR workflow_\n' "$AUTHOR" "$url" > comment.md
+          gh pr comment "$PR_NUMBER" --repo "$REPO" --body-file comment.md
+          {
+            echo "### Adopted #$PR_NUMBER"
+            echo "Opened $url as a draft."
+            if [ "$USED_FALLBACK" = true ]; then
+              echo "The built-in token was used, so CI did not start. Close and reopen the new PR once, or set the ADOPT_TOKEN secret."
+            fi
+          } >> "$GITHUB_STEP_SUMMARY"

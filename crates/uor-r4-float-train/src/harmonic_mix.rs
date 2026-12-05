@@ -3,7 +3,7 @@
 //! `harmonic_mix` transforms the time axis, scales each frequency by a learned complex gain, and
 //! transforms back. Every stage is a butterfly — split, add, subtract, twiddle multiply — expressed
 //! with existing tensor ops, so Candle derives the adjoint and no hand-written backward or CUDA kernel
-//! is needed. No matmul and no softmax enter.
+//! is needed. No matmul and no normalized exponential enter.
 //!
 //! The f64 reference in `uor_r4_core::harmonic_mix` is the parity oracle; the test below pins the
 //! transform round trip against it.

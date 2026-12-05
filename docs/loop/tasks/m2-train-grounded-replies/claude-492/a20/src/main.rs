@@ -1,0 +1,606 @@
+//! claude-492 A2-0: the averaged-frame read served at the assistant end (see A2-0-PROTOCOL.md).
+//! Standalone: production files are not edited. The read's scores go through the public
+//! production functions (kv_score, kv_top_k, kv_sparsemax, kv_head_slots, kv_combine,
+//! kv_residual_add, CopyVotes mixing); the head is recomputed from the model's public fields
+//! and must reproduce the model's own greedy token with its own read (instrument gate 3).
+//! Integer only: no softmax, no matmul, no trained parameter, no gold index in any score.
+mod roster;
+use roster::*;
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{collections::HashMap, fs};
+use uor_r4_native_vector::{
+    butterfly_kvread::{
+        kv_combine, kv_copy_coarse, kv_floor_div, kv_head_slots, kv_residual_add, kv_score,
+        kv_sparsemax, kv_top_k, KvMemory, KvStepCache, KV_KEY_DIM,
+    },
+    butterfly_rotor::{clamp_act, isqrt_u64, HIER_COARSE, HIER_FINE},
+    butterfly_rotor_v3::rmsnorm_forward_fast_q15,
+    butterfly_rotor_v4::{ButterflyV4Model, ButterflyV4Prepared, CopyVotes},
+};
+use uor_r4_tokenizer::{
+    dialogue::{DialogueProtocol, Message},
+    ByteBpeTokenizer,
+};
+const D: usize = KV_KEY_DIM;
+const M_SHA: &str = "c35f974e302c6fdd48e6b50aa72bb23814a589ae32fb1d11df55b835a18dba1a";
+const T_SHA: &str = "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
+const SEAL_SHA: &str = "6bc60dcc60e185e258d0030d2ee4213b517e18d997fe3a43df7840d36704e22e";
+const TRAIN: [usize; 3] = [0, 2, 3];
+const STRICT: [usize; 3] = [1, 4, 5];
+const LEXICAL: [usize; 4] = [1, 4, 5, 6];
+const ONE_Q15: i64 = 1 << 15;
+const J: usize = 6;
+const W: usize = 12;
+const QMARK: u16 = 33;
+
+fn sha(b: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(b))
+}
+fn one(h: &[u16], n: &[u16]) -> usize {
+    let f: Vec<_> = h
+        .windows(n.len())
+        .enumerate()
+        .filter_map(|(i, x)| (x == n).then_some(i))
+        .collect();
+    assert_eq!(f.len(), 1, "registered span must be unique");
+    f[0]
+}
+fn tokenize(tok: &ByteBpeTokenizer, s: &str) -> Vec<u16> {
+    tok.encode(s)
+        .iter()
+        .map(|&x| u16::try_from(x).unwrap())
+        .collect()
+}
+#[derive(Clone, Copy, PartialEq)]
+enum Panel {
+    Train,
+    Strict,
+    Lexical,
+}
+impl Panel {
+    fn name(self) -> &'static str {
+        match self {
+            Panel::Train => "train",
+            Panel::Strict => "strict_heldout24",
+            Panel::Lexical => "lexical_heldout32",
+        }
+    }
+}
+struct Case {
+    panel: Panel,
+    article: usize,
+    side: usize,
+    reverse: bool,
+    swap: bool,
+    ids: Vec<u16>,
+    frames: Vec<[i32; D]>,
+    last: usize,
+    qm: usize,
+    value_step: [usize; 2],
+    value_tok: [u16; 2],
+    mem: KvMemory,
+    cache: KvStepCache,
+    prep_greedy: u16,
+    model_cell: usize,
+    model_greedy: u16,
+}
+#[allow(clippy::too_many_arguments)]
+fn run_case(
+    model: &ButterflyV4Model,
+    p: &ButterflyV4Prepared,
+    tok: &ByteBpeTokenizer,
+    panel: Panel,
+    a: usize,
+    side: usize,
+    rev: bool,
+    swap: bool,
+) -> Case {
+    let proto = DialogueProtocol::literal_roles_v2(tok).unwrap();
+    let enc = proto.bind(tok).unwrap();
+    let source = passage(a, rev, swap);
+    let content = match panel {
+        Panel::Lexical => format!("{} Which item did {} carry?", source, ACTORS[2 * a + side]),
+        _ => text(a, side, rev, swap),
+    };
+    let e = enc.encode_assistant_prefix(&[Message {
+        role: "user",
+        content: &content,
+    }]);
+    assert_eq!(e.special_token_occurrences, 0);
+    let ids: Vec<u16> = e
+        .tokens
+        .iter()
+        .map(|&x| u16::try_from(x).unwrap())
+        .collect();
+    assert_eq!(&ids[..4], &[0, 55, 2728, 28]);
+    let src = tokenize(tok, &format!(" {}", source));
+    let end = 4 + src.len();
+    assert_eq!(&ids[4..end], src.as_slice());
+    let mut value_step = [0usize; 2];
+    let mut value_tok = [0u16; 2];
+    for s in 0..2 {
+        let name = tokenize(tok, &format!(" {}", ACTORS[2 * a + s]));
+        let word = tokenize(
+            tok,
+            &format!(" {}", VALUES[2 * a + (s ^ usize::from(swap))]),
+        );
+        assert_eq!(word.len(), 1, "value must be single BPE");
+        let actor_pos = 4 + one(&ids[4..end], &name);
+        value_step[s] = 4 + one(&ids[4..end], &word);
+        assert!(actor_pos + name.len() < value_step[s]);
+        value_tok[s] = word[0];
+    }
+    let qm = end + one(&ids[end..], &[QMARK]);
+    let last = ids.len() - 1;
+    assert!(qm < last && qm + 1 >= W);
+    let mut sess = p.new_session();
+    let mut msess = model.new_session();
+    let mut frames = Vec::with_capacity(ids.len());
+    let (mut prep_greedy, mut model_cell, mut model_greedy) = (0u16, 0usize, 0u16);
+    for (pos, &id) in ids.iter().enumerate() {
+        let g = p.step_greedy(id, &mut sess).unwrap();
+        let c = sess.kv_last.as_ref().expect("model must carry a KV read");
+        assert_eq!(c.step, pos);
+        frames.push(c.n[..D].try_into().unwrap());
+        if pos == last {
+            prep_greedy = g;
+        }
+        let o = model.step(id, &mut msess).unwrap();
+        if pos == last {
+            model_cell = o.selected_coarse;
+            model_greedy = o.greedy_token;
+        }
+    }
+    let cache = sess.kv_last.clone().unwrap();
+    assert!(cache.extra.is_empty(), "one read head expected");
+    Case {
+        panel,
+        article: a,
+        side,
+        reverse: rev,
+        swap,
+        ids,
+        frames,
+        last,
+        qm,
+        value_step,
+        value_tok,
+        mem: sess.kv_mem.clone(),
+        cache,
+        prep_greedy,
+        model_cell,
+        model_greedy,
+    }
+}
+/// Φ: 16 blocks of 4, each scaled to a Q15 unit quaternion; zero blocks stay zero (A1 map).
+fn phi(x: &[i64; D], zb: &mut usize) -> [i64; D] {
+    let mut u = [0i64; D];
+    for b in 0..D / 4 {
+        let blk = &x[4 * b..4 * b + 4];
+        let s: u64 = blk.iter().map(|&v| (v * v) as u64).sum();
+        let r = isqrt_u64(s) as i64;
+        if r == 0 {
+            *zb += 1;
+            continue;
+        }
+        for c in 0..4 {
+            let n = blk[c] * ONE_Q15;
+            let (q, rem) = (n / r, n % r);
+            u[4 * b + c] = q + if 2 * rem.abs() >= r { n.signum() } else { 0 };
+        }
+    }
+    u
+}
+fn to_i32(v: &[i64; D]) -> [i32; D] {
+    std::array::from_fn(|i| i32::try_from(v[i]).unwrap())
+}
+fn span_mean(c: &Case, lo: usize, hi: usize) -> [i64; D] {
+    let mut s = [0i64; D];
+    for t in lo..=hi {
+        for i in 0..D {
+            s[i] += i64::from(c.frames[t][i]);
+        }
+    }
+    let n = (hi + 1 - lo) as i64;
+    std::array::from_fn(|i| kv_floor_div(s[i], n))
+}
+fn dot(a: &[i64; D], b: &[i64; D]) -> i64 {
+    (0..D).map(|i| a[i] * b[i]).sum()
+}
+/// Model's private `head_dot_q15`, recomputed from public pieces.
+fn head_dot(h: &[i32], row: &[i16]) -> i32 {
+    let mut acc = 0i64;
+    for (&hi, &wi) in h.iter().zip(row) {
+        acc += i64::from(hi) * i64::from(wi);
+    }
+    let ts = ButterflyV4Model::head_dot_shift(h.len());
+    let half = 1i64 << (ts - 1);
+    clamp_act(((acc + half) >> ts) as i32)
+}
+fn admissible(m: &ButterflyV4Model, t: usize) -> bool {
+    t < m.cfg.vocab && (m.cfg.vocab == 1 || t != 0)
+}
+/// Production-path head at step L for a given selection: residual read, final norm,
+/// residual head projections, coarse head mixed with copy votes, fine head in that cell.
+fn head(
+    m: &ButterflyV4Model,
+    c: &Case,
+    picks: &[usize],
+    p: &[i32],
+    cursor: &[(usize, i32)],
+) -> (usize, u16) {
+    let kv = m.kv.as_ref().unwrap();
+    let dim = m.cfg.dim;
+    let mut x = c.cache.x_trunk.clone();
+    if !picks.is_empty() {
+        let vals: Vec<&[i32]> = picks.iter().map(|&e| c.mem.values[e].as_slice()).collect();
+        let mut r = vec![0i32; dim];
+        kv_combine(p, &vals, &mut r);
+        kv_residual_add(&mut x, &kv.o_gain_q12, &r);
+    }
+    let (h_norm, _) = rmsnorm_forward_fast_q15(&x, &m.final_norm_q12);
+    let (hpc, _) = m.head_proj_coarse.forward(&h_norm).unwrap();
+    let (hpf, _) = m.head_proj_fine.forward(&h_norm).unwrap();
+    let hc: Vec<i32> = (0..dim).map(|d| clamp_act(h_norm[d] + hpc[d])).collect();
+    let hf: Vec<i32> = (0..dim).map(|d| clamp_act(h_norm[d] + hpf[d])).collect();
+    let slots = kv_head_slots(picks, p, cursor, &c.mem, &m.vocab_perm);
+    let votes = CopyVotes {
+        g: c.cache.g,
+        coarse: kv_copy_coarse(&slots),
+        slots,
+        extra: Vec::new(),
+    };
+    let mut best_c: Option<usize> = None;
+    let mut bcs = i32::MIN;
+    for cell in 0..HIER_COARSE {
+        let sc = votes.mix_coarse(
+            head_dot(&hc, &m.coarse_centroids[cell * dim..(cell + 1) * dim]),
+            cell,
+        );
+        let has = (0..HIER_FINE)
+            .any(|f| admissible(m, usize::from(m.vocab_inv[cell * HIER_FINE + f])));
+        if has && (best_c.is_none() || sc > bcs) {
+            bcs = sc;
+            best_c = Some(cell);
+        }
+    }
+    let bc = best_c.unwrap();
+    let fc = votes.fine(bc);
+    let mut best_f: Option<usize> = None;
+    let mut bfs = i32::MIN;
+    for f in 0..HIER_FINE {
+        let slot = bc * HIER_FINE + f;
+        let sc = votes.mix_fine(
+            head_dot(&hf, &m.readout_emb[slot * dim..(slot + 1) * dim]),
+            &fc,
+            f,
+        );
+        if admissible(m, usize::from(m.vocab_inv[slot])) && (best_f.is_none() || sc > bfs) {
+            bfs = sc;
+            best_f = Some(f);
+        }
+    }
+    (bc, m.vocab_inv[bc * HIER_FINE + best_f.unwrap()])
+}
+#[derive(Default)]
+struct Abcd {
+    n: usize,
+    a: usize,
+    b: usize,
+    c: usize,
+    d: usize,
+    a_fail_b: usize,
+    b_fail_c: usize,
+    c_fail_d: usize,
+}
+impl Abcd {
+    fn add(&mut self, a: bool, b: bool, c: bool, d: bool) {
+        self.n += 1;
+        self.a += usize::from(a);
+        self.b += usize::from(b);
+        self.c += usize::from(c);
+        self.d += usize::from(d);
+        if a && !b {
+            self.a_fail_b += 1;
+        }
+        if a && b && !c {
+            self.c_fail();
+        }
+        if a && b && c && !d {
+            self.c_fail_d += 1;
+        }
+    }
+    fn c_fail(&mut self) {
+        self.b_fail_c += 1;
+    }
+    fn js(&self) -> Value {
+        json!({"n":self.n,"a_gold_rank1":self.a,"b_gold_in_support":self.b,
+            "c_gold_coarse_cell":self.c,"d_gold_greedy":self.d,
+            "cascade":{"a_pass_fail_b":self.a_fail_b,"ab_pass_fail_c":self.b_fail_c,
+                "abc_pass_fail_d":self.c_fail_d,"abcd_pass":self.a - self.a_fail_b - self.b_fail_c - self.c_fail_d}})
+    }
+}
+#[derive(Default)]
+struct Stats {
+    read: Abcd,
+    native: Abcd,
+    two: [usize; 3],
+    all_rank1: usize,
+    cursor_nonempty: usize,
+    pairs: HashMap<(usize, bool, usize), Vec<bool>>,
+}
+impl Stats {
+    fn pairs_both(&self) -> usize {
+        self.pairs
+            .values()
+            .filter(|v| v.len() == 2 && v[0] && v[1])
+            .count()
+    }
+}
+fn seal_map(v: &Value) -> HashMap<(usize, usize, bool, bool), (String, u64)> {
+    v.as_array()
+        .unwrap()
+        .iter()
+        .map(|r| {
+            (
+                (
+                    r["article"].as_u64().unwrap() as usize,
+                    r["side"].as_u64().unwrap() as usize,
+                    r["reverse"].as_bool().unwrap(),
+                    r["swap"].as_bool().unwrap(),
+                ),
+                (
+                    r["prefix_sha256"].as_str().unwrap().to_string(),
+                    r["target"].as_u64().unwrap(),
+                ),
+            )
+        })
+        .collect()
+}
+fn main() {
+    let a: Vec<String> = std::env::args().collect();
+    assert_eq!(a.len(), 5, "USAGE MODEL TOKENIZER S58_INPUT_SEAL_LINE C491_JSONL");
+    let mb = fs::read(&a[1]).unwrap();
+    let tb = fs::read(&a[2]).unwrap();
+    let sb = fs::read(&a[3]).unwrap();
+    assert_eq!(sha(&mb), M_SHA, "model sha");
+    assert_eq!(sha(&tb), T_SHA, "tokenizer sha");
+    let seal_line: Vec<u8> = sb.strip_suffix(b"\n").unwrap_or(&sb).to_vec();
+    assert_eq!(sha(&[seal_line.as_slice(), b"\n"].concat()), SEAL_SHA, "S58 seal line sha");
+    let seal: Value = serde_json::from_slice(&seal_line).unwrap();
+    assert_eq!(seal["stage"], "input_seal");
+    let c491: Vec<Value> = fs::read(&a[4])
+        .unwrap()
+        .split(|&c| c == b'\n')
+        .filter(|l| !l.is_empty())
+        .map(|l| serde_json::from_slice(l).unwrap())
+        .collect();
+    let model = ButterflyV4Model::from_bytes(&mb).unwrap();
+    assert!(
+        model.kv.as_ref().and_then(|k| k.copy.as_ref()).is_some(),
+        "KV read with copy gate"
+    );
+    let prep = ButterflyV4Prepared::from_model(&model).unwrap();
+    let tok = ByteBpeTokenizer::from_tokenizer_json_bytes(&tb).unwrap();
+
+    let mut cases = Vec::new();
+    for (panel, arts) in [
+        (Panel::Train, &TRAIN[..]),
+        (Panel::Strict, &STRICT[..]),
+        (Panel::Lexical, &LEXICAL[..]),
+    ] {
+        for &art in arts {
+            for rev in [false, true] {
+                for swap in [false, true] {
+                    for side in [0, 1] {
+                        cases.push(run_case(&model, &prep, &tok, panel, art, side, rev, swap));
+                    }
+                }
+            }
+        }
+    }
+    // Instrument gate 2: panels match the S58 seal.
+    for (panel, key) in [
+        (Panel::Strict, "strict_heldout_contexts"),
+        (Panel::Lexical, "lexical_heldout_contexts"),
+    ] {
+        let sm = seal_map(&seal[key]);
+        let mine: Vec<&Case> = cases.iter().filter(|c| c.panel == panel).collect();
+        assert_eq!(sm.len(), mine.len(), "{key} size");
+        for c in mine {
+            let (ps, tg) = &sm[&(c.article, c.side, c.reverse, c.swap)];
+            let bytes: Vec<u8> = c.ids.iter().flat_map(|x| x.to_le_bytes()).collect();
+            assert_eq!(&sha(&bytes), ps, "{key} prefix");
+            assert_eq!(*tg, u64::from(c.value_tok[c.side]), "{key} target");
+        }
+    }
+    // Instrument gate 3: head recomputed with the model's own read reproduces the model.
+    for c in &cases {
+        let (cell, g) = head(&model, c, &c.cache.picked, &c.cache.p, &c.cache.cursor);
+        assert_eq!(g, c.prep_greedy, "head parity: prepared greedy");
+        assert_eq!(g, c.model_greedy, "head parity: model greedy");
+        assert_eq!(cell, c.model_cell, "head parity: model coarse cell");
+    }
+    eprintln!(
+        "[a20] instrument gates: {} prompts; S58 seal 24 strict + 32 lexical match; head parity {}/{}",
+        cases.len(),
+        cases.len(),
+        cases.len()
+    );
+
+    let mut zb = 0usize;
+    let (mut msum, mut mn) = ([0i64; D], 0i64); // running mean of query windows (gate read)
+    let (mut qsum, mut qn) = ([0i64; D], 0i64); // D-q: running mean of `?` windows (train+strict)
+    let mut st: HashMap<&'static str, Stats> = HashMap::new();
+    let mut rows = Vec::new();
+    let mut dq_checked = 0usize;
+    for c in &cases {
+        let l = c.last;
+        let abar = span_mean(c, l + 1 - W, l);
+        let qbar = span_mean(c, c.qm + 1 - W, c.qm);
+        let mut row = json!({"panel":c.panel.name(),"article":c.article,"side":c.side,
+            "reverse":c.reverse,"swap":c.swap,"prompt_len":c.ids.len()});
+        if mn > 0 {
+            let (g, o) = (c.side, 1 - c.side);
+            let m: [i64; D] = std::array::from_fn(|i| kv_floor_div(msum[i], mn));
+            let q = phi(&std::array::from_fn(|i| abar[i] - m[i]), &mut zb);
+            let qi = to_i32(&q);
+            let mem = &c.mem;
+            let entry_of = |s: usize| {
+                (mem.start..mem.keys.len())
+                    .find(|&e| mem.entry_step[e] == c.value_step[s] && mem.tokens[e] == c.ids[c.value_step[s]])
+                    .expect("value entry")
+            };
+            let (eg, eo) = (entry_of(g), entry_of(o));
+            let key = |e: usize, zb: &mut usize| {
+                let s = mem.entry_step[e];
+                phi(&span_mean(c, s.saturating_sub(J), s - 1), zb)
+            };
+            // Gate read over the candidates (key span before the query window).
+            let mut cand = Vec::new();
+            let mut zs = Vec::new();
+            let mut all_scores = Vec::new();
+            for e in mem.start..mem.keys.len() {
+                if mem.entry_step[e] == 0 {
+                    continue;
+                }
+                let k = key(e, &mut zb);
+                let z = kv_score(&qi, &to_i32(&k));
+                all_scores.push((e, z));
+                if mem.entry_step[e] - 1 < l + 1 - W {
+                    cand.push(e);
+                    zs.push(z);
+                }
+            }
+            assert!(cand.contains(&eg) && cand.contains(&eo));
+            let top = kv_top_k(&zs);
+            let rank1 = cand[top[0].0];
+            let z_top: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
+            let picks: Vec<usize> = top.iter().map(|&(i, _)| cand[i]).collect();
+            let (p, support) = kv_sparsemax(&z_top);
+            let gold_cell = usize::from(model.vocab_perm[usize::from(c.value_tok[g])]) / HIER_FINE;
+            let (cell, greedy) = head(&model, c, &picks, &p, &c.cache.cursor);
+            let ra = rank1 == eg;
+            let rb = picks.iter().zip(&p).any(|(&e, &w)| e == eg && w > 0);
+            let rc = cell == gold_cell;
+            let rd = greedy == c.value_tok[g];
+            let gold_rank = 1 + zs
+                .iter()
+                .enumerate()
+                .filter(|&(i, &z)| {
+                    let gi = cand.iter().position(|&e| e == eg).unwrap();
+                    z > zs[gi] || (z == zs[gi] && i < gi)
+                })
+                .count();
+            // D-native: the model's own read at L.
+            let np = &c.cache.picked;
+            let na = np.first() == Some(&eg);
+            let nb = np.iter().zip(&c.cache.p).any(|(&e, &w)| e == eg && w > 0);
+            let nc = c.model_cell == gold_cell;
+            let nd = c.prep_greedy == c.value_tok[g];
+            // D-all: no candidate exclusion.
+            let all_z: Vec<i32> = all_scores.iter().map(|&(_, z)| z).collect();
+            let all_rank1 = all_scores[kv_top_k(&all_z)[0].0].0 == eg;
+            // D-two: claude-491 R3 election at this window (exact dot, two value entries).
+            let two = dot(&q, &key(eg, &mut zb)) - dot(&q, &key(eo, &mut zb));
+            let s = st.entry(c.panel.name()).or_default();
+            if c.panel != Panel::Train {
+                s.read.add(ra, rb, rc, rd);
+                s.native.add(na, nb, nc, nd);
+                s.pairs
+                    .entry((c.article, c.swap, c.side))
+                    .or_default()
+                    .push(ra);
+            } else {
+                s.read.add(ra, rb, rc, rd);
+            }
+            s.two[if two > 0 { 0 } else if two < 0 { 1 } else { 2 }] += 1;
+            s.all_rank1 += usize::from(all_rank1);
+            s.cursor_nonempty += usize::from(!c.cache.cursor.is_empty());
+            row["a"] = json!(ra);
+            row["b"] = json!(rb);
+            row["c"] = json!(rc);
+            row["d"] = json!(rd);
+            row["gold_rank"] = json!(gold_rank);
+            row["candidates"] = json!(cand.len());
+            row["rank1_entry_step_minus_L"] = json!(mem.entry_step[rank1] as i64 - l as i64);
+            row["rank1_is_exchanged"] = json!(rank1 == eo);
+            row["support"] = json!(support);
+            row["picks_entry_steps"] = json!(picks.iter().map(|&e| mem.entry_step[e]).collect::<Vec<_>>());
+            row["p"] = json!(p);
+            row["gold_cell"] = json!(gold_cell);
+            row["cell"] = json!(cell);
+            row["greedy"] = json!(greedy);
+            row["gold_token"] = json!(c.value_tok[g]);
+            row["gate_g"] = json!(c.cache.g);
+            row["cursor_nonempty"] = json!(!c.cache.cursor.is_empty());
+            row["native"] = json!({"a":na,"b":nb,"c":nc,"d":nd,"greedy":c.prep_greedy});
+            row["d_all_rank1"] = json!(all_rank1);
+            row["d_two_margin"] = json!(two);
+        } else {
+            row["warmup_unscored"] = json!(true);
+        }
+        // D-q: claude-491 R3 (window ending at `?`) on train + strict; must reproduce claude-491.
+        if c.panel != Panel::Lexical {
+            if qn > 0 {
+                let mq: [i64; D] = std::array::from_fn(|i| kv_floor_div(qsum[i], qn));
+                let q = phi(&std::array::from_fn(|i| qbar[i] - mq[i]), &mut zb);
+                let k = [0, 1].map(|s| {
+                    let w = c.value_step[s] - 1;
+                    phi(&span_mean(c, w + 1 - J, w), &mut zb)
+                });
+                let (g, o) = (c.side, 1 - c.side);
+                let margin = dot(&q, &k[g]) - dot(&q, &k[o]);
+                row["dq_r3_margin"] = json!(margin);
+                if let Some(r) = c491.iter().find(|r| {
+                    r["model"] == "stage3_s150"
+                        && r["article"] == c.article
+                        && r["side"] == c.side
+                        && r["reverse"] == c.reverse
+                        && r["swap"] == c.swap
+                        && r.get("r3_margin").is_some()
+                }) {
+                    assert_eq!(r["r3_margin"].as_i64(), Some(margin), "D-q reproduces claude-491 R3");
+                    dq_checked += 1;
+                }
+            }
+            for i in 0..D {
+                qsum[i] += qbar[i];
+            }
+            qn += 1;
+        }
+        for i in 0..D {
+            msum[i] += abar[i];
+        }
+        mn += 1;
+        rows.push(row);
+    }
+    assert_eq!(dq_checked, 47, "claude-491 R3 cross-check");
+    let s = &st["strict_heldout24"];
+    let x = &st["lexical_heldout32"];
+    assert_eq!((s.read.n, x.read.n), (24, 32));
+    let verdict = if s.read.a <= 16 || x.read.a <= 15 {
+        "KILL"
+    } else if s.read.a >= 20 && x.read.a >= 22 && s.pairs_both() >= 10 {
+        "PASS"
+    } else {
+        "UNRESOLVED"
+    };
+    for r in &rows {
+        println!("{}", r);
+    }
+    let panel_js = |p: &Stats| {
+        json!({"read":p.read.js(),"native":p.native.js(),"order_pairs_a_both":p.pairs_both(),
+            "order_pairs":p.pairs.len(),"d_two_gold_exch_tie":p.two,"d_all_rank1":p.all_rank1,
+            "cursor_nonempty":p.cursor_nonempty})
+    };
+    println!(
+        "{}",
+        json!({"summary":"claude-492 A2-0","model_sha256":M_SHA,"tokenizer_sha256":T_SHA,
+            "s58_seal_line_sha256":SEAL_SHA,"J":J,"W":W,"verdict":verdict,
+            "strict_heldout24":panel_js(s),"lexical_heldout32":panel_js(x),
+            "train":panel_js(&st["train"]),"dq_claude491_r3_reproduced":dq_checked,
+            "zero_quaternion_blocks":zb})
+    );
+}

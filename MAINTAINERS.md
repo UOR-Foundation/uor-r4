@@ -1,7 +1,7 @@
 # Maintainer directory
 
 This is an evidence-based contributor and ownership-reference directory for
-[UOR-R4](https://github.com/UOR-Foundation/uor-r4), observed on 2026-11-24.
+[UOR-R4](https://github.com/UOR-Foundation/uor-r4), observed on 2026-11-24 and updated 2026-12-05.
 It does not modify or replace the binding [CHARTER.md](CHARTER.md).
 
 ## Owner authority
@@ -10,10 +10,14 @@ The charter states that the **owner is Casey** and reserves charter
 changes to the owner, with change records in
 [docs/rules/changes.md](docs/rules/changes.md). The available evidence in
 this file does not establish a verified correspondence between that name,
-a GitHub account, GitHub administration permissions, or a Discord identity.
-There is no `.github/CODEOWNERS` on the inspected default branch.
+a Discord identity and Casey's GitHub account; the GitHub account `Casey-allard` owns the repository
+and is the owner of record.
 
-Formally appointed GitHub maintainers and review authority: **NOT VERIFIED**.
+Casey is the sole owner and maintainer. Rajaykumar12 (R Ajay Kumar) helps maintain the repo and fix
+issues as a trusted outside contributor with Write access, given by the owner on 5 Dec 2026: he can
+add and change files through pull requests but does not remove things, and he holds no owner
+authority. This is not a maintainer appointment. Owner-only paths are listed in
+[docs/harness/owner-paths.json](docs/harness/owner-paths.json) and in [docs/CODEOWNERS](docs/CODEOWNERS).
 
 ## Accepted GitHub contributors
 

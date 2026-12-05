@@ -2,7 +2,7 @@
 //!
 //! Why this exists. The table tagger (`slot-table-build`) is not a model: it answers only wordings it
 //! contains, and a transformer does not work that way — its address function (Q·K) is learned, and
-//! the store is the KV cache. We cannot use Q·K (matmul) or softmax, so the lawful analogue is:
+//! the store is the KV cache. We cannot use Q·K (matmul) or a normalized exponential, so the lawful analogue is:
 //!
 //! * every word carries a learned quaternion `q_w` (four integers, held as f64 during research
 //!   training only, per D84);
@@ -228,7 +228,7 @@ fn run() -> Result<()> {
 
     // Training: a paraphrase-invariant address. Each TRAIN fact contributes (question, own
     // statement) as the positive and every other TRAIN statement as a hard negative; the hinge is
-    // on the dot product (a hard margin, no softmax).
+    // on the dot product (a hard margin, no normalized exponential).
     let train_facts: Vec<(usize, usize)> = train.to_vec();
     let margin = 0.30f64;
     for epoch in 0..epochs {
@@ -302,7 +302,7 @@ fn run() -> Result<()> {
         held.len()
     );
     println!(
-        "address is learned: {} word quaternions ({} parameters), no table, no matmul, no softmax",
+        "address is learned: {} word quaternions ({} parameters), no table, no matmul, no normalized exponential",
         embed.len(),
         embed.len() * 4
     );

@@ -1,0 +1,14 @@
+# Owner-only paths (mirrors docs/harness/owner-paths.json). Casey reviews any change to these.
+/CHARTER.md @Casey-allard
+/AGENTS.md @Casey-allard
+/docs/rules/changes.md @Casey-allard
+/docs/integration/DECISIONS.md @Casey-allard
+/.github/ @Casey-allard
+/docs/harness/labs.json @Casey-allard
+/docs/harness/native-space.json @Casey-allard
+/docs/harness/owner-paths.json @Casey-allard
+/docs/harness/rule-sources.json @Casey-allard
+/docs/harness/branches.json @Casey-allard
+/docs/harness/d59.json @Casey-allard
+/scripts/pod/uor-pod @Casey-allard
+/docs/CODEOWNERS @Casey-allard

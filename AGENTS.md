@@ -7,6 +7,21 @@ UOR-R4 builds a fast, non-transformer language model that predicts text with geo
 [CHARTER.md](CHARTER.md) is the single rule book. Where anything else disagrees with it, the charter wins.
 Only the owner changes it; changes are logged in [docs/rules/changes.md](docs/rules/changes.md).
 
+## Universal rules (R1 to R6)
+
+Adapted from `uor/template-contract/2` (the `afflom/verdantUI` standard) on 5 Dec 2026. They govern how claims, gates and failures are written. They do not change CHARTER §3, which decides every research question; where they disagree, CHARTER wins. They are not yet byte-bound by a `template.lock`: that needs the `prism-code` tool, which has not been run on this repository.
+
+| Rule | Requirement | Where it is enforced today |
+|---|---|---|
+| R1 | One source for claims: the declared model is the single source, and `CONFORMANCE.md` is generated from `conformance/ids.toml`, never edited as its own authority. | `cargo xtask check-model` |
+| R2 | Claim levels stay distinct: `some-true` (reproduced from an authority), `build` (constructed and validated here), `open` (measured, never asserted). | `conformance/ids.toml` |
+| R3 | A capability starts as a registered ID and a behavioral scenario before its implementation; a test name ends in its ID. | `repo-conformance` |
+| R4 | Nothing is deferred, stubbed or hidden behind a flag that disables the claimed capability. | CHARTER §4, review |
+| R5 | Every public failure is typed and registered, with a rejecting scenario. | `cargo xtask audit-limits` |
+| R6 | Shipped outputs use locked production dependencies: no wildcard, path or Git substitute. | `deny.toml` |
+
+**Gate quality.** A gate is evidence only after a planted defect shows it can fail. Record the defect, the failing command, the diagnostic and the restored result next to the gate. Gates that read source must reject skipped, ignored, filtered or stale results.
+
 ## Seven things every agent must do or never do
 
 1. **Geometry only.** Every mechanism, training signal and fix comes from the project's geometry (CHARTER §3.1).
@@ -34,8 +49,9 @@ Only the owner changes it; changes are logged in [docs/rules/changes.md](docs/ru
 - **L-010**: A memory gain measured with no no-memory control ([`L-010.md`](docs/harness/mistakes/L-010.md))
 <!-- loop:lessons-top-ten:end -->
 
-## Where things are
+## Where things are, how to work, harness basics
 
+<<<<<<< HEAD
 | What | Where |
 |---|---|
 | Rules | [CHARTER.md](CHARTER.md) |
@@ -70,6 +86,9 @@ uor-harness check                             # every machine-checkable rule, wi
 ```
 
 Build: `CARGO_TARGET_DIR=local/harness-target cargo build -p uor-r4-harness` ([details](docs/harness/README.md)).
+=======
+Moved to [docs/start/ONBOARDING.md](docs/start/ONBOARDING.md). Read [docs/BRIEF.md](docs/BRIEF.md) first, then that page, then only your line's card in [docs/cards/](docs/cards/README.md). The one-line version: pick work from `PLAN.md`; run `uor-harness status` first; one unit per session with an ORDER and a REPORT; end every session on `uor-harness loop next`.
+>>>>>>> origin/main
 
 ## Compute
 

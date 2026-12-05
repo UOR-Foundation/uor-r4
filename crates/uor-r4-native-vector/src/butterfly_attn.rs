@@ -11,7 +11,7 @@
 //! x = kv_residual_add(x, g, Wo(o))
 //! ```
 //!
-//! Integer only: no float, no exp, no softmax, no matrix product. The integer divisions are
+//! Integer only: no float, no exp, no normalized exponential, no matrix product. The integer divisions are
 //! the ones the kit already uses (RMSNorm's one reciprocal per vector, sparsemax's floor).
 //! `g = 0` makes the sublayer an exact no-op (the training init); it still gets a gradient.
 //! Every product in the backward is rounded on its own and summed in i64; values are clamped

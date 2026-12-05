@@ -29,6 +29,7 @@ So the problem is structure, not effort: no portfolio, no independent measuremen
 | **Red team** | Fresh-context skeptic subagent (no repo scratch, no plan) | FIT of every pre-registration; a one-page challenge of every PASS before it is quoted in BRIEF or sent to Casey | Veto spend. It reports; the PM decides |
 | **Infra / compute** | deepseek (serving lab) with the PM as tiebreaker | The Wick queue (one GPU job at a time, `nvidia-smi` check, no disk fill), builds, replay digests, CI gate health | Choose experiments |
 | **Repo maintainer** | Casey (sole maintainer); Rajaykumar12 (outside collaborator with Write per Casey, 5 Dec; recorded in draft PR #4495) for hygiene PRs | Merge queue, owner paths, contributor policy | Review science |
+| **Repo steward** | Steward session per [docs/ops/STEWARDSHIP.md](../ops/STEWARDSHIP.md) | Front door, contributor and maintainer files, CODEOWNERS, fork-PR adoption, twice-weekly hygiene pass | Change CHARTER or the direction lock; delete anything (R6) |
 
 Rules for filling roles: one person or lab holds at most one of {lead, measurement owner} for the same bet. Subagents fill red team and scorer-audit roles only; they never claim a branch, open a PR or decide (CHARTER 5.2 unchanged).
 

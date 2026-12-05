@@ -23,8 +23,10 @@ confirmed; where one is missing it is marked —, not guessed.
 | **Andrew Kadziolka** | Development integration, assessment, analysis, conceptual design | [Andrewkadz](https://github.com/Andrewkadz) | [phi-pi-epsilon](https://www.linkedin.com/in/phi-pi-epsilon/) |
 | **Yazan Barakat** | WebAssembly D11 integer serving runtime (#1172, PR #2654) | [Cyborg-Hawk-AI](https://github.com/Cyborg-Hawk-AI) | [yazanbarakatce](https://www.linkedin.com/in/yazanbarakatce) |
 | **sharmis-tp** | Bounded `rustc --test` verifier for the frozen M6 CodeTasks panel (PR #3754, completed by the DeepSeek lab) | [sharmis-tp](https://github.com/sharmis-tp) | — |
-| **R Ajay Kumar** | Outside contributor: integer cost controls (#4294) and the Studio's discrete unload (#4373) | [Rajaykumar12](https://github.com/Rajaykumar12) | [r-ajay-kumar](https://www.linkedin.com/in/r-ajay-kumar-ab8859289/) |
+| **R Ajay Kumar** | Helps maintain the repo and fix issues (Write access from the owner, 5 Dec 2026): integer cost controls (#4294), the Studio's discrete unload (#4373), the d5b co-access measurement (#4480) | [Rajaykumar12](https://github.com/Rajaykumar12) | [r-ajay-kumar](https://www.linkedin.com/in/r-ajay-kumar-ab8859289/) |
 | **Kevin Knapp** | Outside contributor: maintainer evidence (#4242) | [Knapp-Kevin](https://github.com/Knapp-Kevin) | [kevin-r-knapp](https://www.linkedin.com/in/kevin-r-knapp/) |
+| **michaelmanly** | Outside contributor: raised preserving RunPod pod cleanup across the API migration (issue #3957) | [michaelmanly](https://github.com/michaelmanly) | — |
+| **humuhumu33** | Outside contributor: proposed the Atlas cross-reference (issue #4368) | [humuhumu33](https://github.com/humuhumu33) | — |
 
 ## The AI research labs
 
@@ -36,5 +38,6 @@ and the registry is [docs/harness/labs.json](docs/harness/labs.json).
 
 GitHub handles were resolved through the GitHub API and confirmed to exist. LinkedIn profiles came
 from the people themselves (or from their own sites), and only those were used; no profile was
-inferred from a name search. One LinkedIn is still missing: **sharmis-tp** has not shared theirs, and
-their real name is not public.
+inferred from a name search. LinkedIn is still missing for **sharmis-tp**, **michaelmanly** and **humuhumu33**, who have not shared
+theirs; we do not list real names for them. This list is checked against the
+GitHub pull-request and issue authors of this repository; add yourself in your first PR.

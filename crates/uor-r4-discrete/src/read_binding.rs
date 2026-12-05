@@ -9,7 +9,7 @@
 //! the best competing leaf are ranked among the eligible candidates, and the
 //! margin is the number of places the bound is ahead.
 //!
-//! Every quantity is integer; no float, softmax or matmul. The serving pass reads
+//! Every quantity is integer; no float, normalized exponential or matmul. The serving pass reads
 //! none of this: it is a training-time sidecar cost.
 
 /// The sidecar's absent marker: a row with this span is not a supervised memory row.
