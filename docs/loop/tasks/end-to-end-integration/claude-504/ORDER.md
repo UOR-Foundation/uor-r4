@@ -1,6 +1,6 @@
 # ORDER: end-to-end-integration, claude-504 (workstream E, unit E10: divide and rescale audit; first site, the Givens beta table per step)
 
-Lab: claude. Coordinator direction 2026-12-05T21:05Z: "E10 divide/rescale audit. List every remaining integer divide, modulo, sqrt and rescale-and-round … convert to a power-of-two shift, or a precomputed reciprocal … wherever the result is provably bit-identical … ORDER + fresh-context red-team first." Casey 21:04Z asked whether the Chinese remainder theorem (CRT) would help cut the butterfly divides.
+Lab: claude. Item: [End-to-end integration](../../../../roadmap/items/end-to-end-integration.md). Coordinator direction 2026-12-05T21:05Z: "E10 divide/rescale audit. List every remaining integer divide, modulo, sqrt and rescale-and-round … convert to a power-of-two shift, or a precomputed reciprocal … wherever the result is provably bit-identical … ORDER + fresh-context red-team first." Casey 21:04Z asked whether the Chinese remainder theorem (CRT) would help cut the butterfly divides.
 
 ## What the inventory found
 

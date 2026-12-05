@@ -1,6 +1,6 @@
 # ORDER: end-to-end-integration, claude-503 (workstream E, unit E9: occupancy of the fused v4 training kernel)
 
-Lab: claude. Coordinator direction 2026-12-05T20:36Z: "E9 kernel occupancy: probe `__launch_bounds__(256,2)` … integer-only and bit-identical … fair baseline = same pod, same session, A/B." Casey 15:27Z: "we should always be optimizing our training to be faster … operation efficiency is what ultimately will get us to the model we want."
+Lab: claude. Item: [End-to-end integration](../../../../roadmap/items/end-to-end-integration.md). Coordinator direction 2026-12-05T20:36Z: "E9 kernel occupancy: probe `__launch_bounds__(256,2)` … integer-only and bit-identical … fair baseline = same pod, same session, A/B." Casey 15:27Z: "we should always be optimizing our training to be faster … operation efficiency is what ultimately will get us to the model we want."
 
 ## Why
 
