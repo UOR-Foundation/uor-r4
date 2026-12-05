@@ -1,0 +1,61 @@
+{
+  "candidate_runs": 1440,
+  "checkpoint_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "chosen_a": 2,
+  "chosen_k": 8,
+  "full_native_engine_independently_reimplemented": false,
+  "integer_query_effective_recomputed": true,
+  "native_receipt_sha256": "1da8625da5aa94430c9a0d9699993c7837406d84d6d43f3bfacb74961ba7df68",
+  "native_reference_prepared_parity_assertion_verified_from_receipt": true,
+  "original_context_cross_receipt_verified": 56,
+  "original_kv_score_independently_recomputed": true,
+  "panel_results": {
+    "extra8": {
+      "baseline_copy_correct": 0,
+      "baseline_rr_sum": 0.8924534247114893,
+      "chosen_copy_correct": 0,
+      "chosen_rr_sum": 1.170401337792642,
+      "native_greedy_correct": 0
+    },
+    "ordinary16": {
+      "baseline_copy_correct": 1,
+      "baseline_rr_sum": 1.0,
+      "chosen_copy_correct": 1,
+      "chosen_rr_sum": 1.0,
+      "native_greedy_correct": 0
+    },
+    "rephrase24": {
+      "baseline_copy_correct": 0,
+      "baseline_rr_sum": 2.690181990310899,
+      "chosen_copy_correct": 0,
+      "chosen_rr_sum": 2.120086476990502,
+      "first_correct": 0,
+      "native_greedy_correct": 0,
+      "reciprocal_episodes": 0,
+      "second_correct": 0
+    },
+    "strict24": {
+      "baseline_copy_correct": 0,
+      "baseline_rr_sum": 3.2293973999856354,
+      "chosen_copy_correct": 0,
+      "chosen_rr_sum": 2.8510537208363296,
+      "first_correct": 0,
+      "native_greedy_correct": 0,
+      "reciprocal_episodes": 0,
+      "second_correct": 0
+    },
+    "train24": {
+      "baseline_copy_correct": 0,
+      "baseline_rr_sum": 4.571560846560846,
+      "chosen_copy_correct": 3,
+      "chosen_rr_sum": 8.614880952380952,
+      "native_greedy_correct": 0
+    }
+  },
+  "prefixes": 96,
+  "rephrased_context_cross_receipt_verified": 24,
+  "schema": "ar019g/saved-only-native-score-audit/1",
+  "strictly_qualified": false,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "train_only_calibration_recomputed": true
+}

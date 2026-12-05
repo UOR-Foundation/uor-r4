@@ -1,0 +1,2 @@
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1200/1522 gstep=5766] win_loss_q15=193966 st_loss_q15=196142 tok/s=4753 lr_q8=3407
+2026-12-05T12:37:41Z

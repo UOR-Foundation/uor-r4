@@ -1,0 +1,65 @@
+{
+  "all_1512_training_configs_recomputed": true,
+  "all_96_decisions_recomputed": true,
+  "chosen": {
+    "ngram_len": 3,
+    "post_match_distance": 2,
+    "q": 8,
+    "tie_last": false
+  },
+  "cross_receipt_96_native_inputs_verified": true,
+  "full_geometric_language_model_qualification": false,
+  "grammar_parser_not_used_by_operator": true,
+  "historical_fixture_only": true,
+  "integer_token_equality_only": true,
+  "model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "native_engine_independently_reimplemented": false,
+  "panels": {
+    "extra8": {
+      "abstained": 0,
+      "candidate_correct": 8,
+      "n": 8,
+      "native_correct": 0
+    },
+    "ordinary16": {
+      "abstained": 16,
+      "candidate_correct": 0,
+      "n": 16,
+      "native_correct": 0
+    },
+    "rephrase24": {
+      "abstained": 0,
+      "candidate_correct": 24,
+      "first_correct": 12,
+      "n": 24,
+      "native_correct": 0,
+      "reciprocal": 12,
+      "reciprocal_identities": 3,
+      "second_correct": 12
+    },
+    "strict24": {
+      "abstained": 0,
+      "candidate_correct": 24,
+      "first_correct": 12,
+      "n": 24,
+      "native_correct": 0,
+      "reciprocal": 12,
+      "reciprocal_identities": 3,
+      "second_correct": 12
+    },
+    "train24": {
+      "abstained": 0,
+      "candidate_correct": 24,
+      "first_correct": 12,
+      "n": 24,
+      "native_correct": 0,
+      "reciprocal": 12,
+      "reciprocal_identities": 3,
+      "second_correct": 12
+    }
+  },
+  "preregistered_fixture_gate_pass": true,
+  "receipt_sha256": "28c653f9b4bc4081cdb5834a7442551c28084fb57e8fd47ffd96a7e6eeeaa721",
+  "schema": "ar019h/independent-token-binding-audit/1",
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}

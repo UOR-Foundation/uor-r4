@@ -1,0 +1,4 @@
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1300/1522 gstep=5866] win_loss_q15=188516 st_loss_q15=195555 tok/s=4590 lr_q8=3321
+2026-12-05T12:45:41Z
+100 %, 148.09 W, 4710 MiB
+1907436, /home/callard/work/claude/c488/target-cuda/release/butterfly-v4, 4700 MiB
