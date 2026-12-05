@@ -22,7 +22,6 @@ Adapted from `uor/template-contract/2` (the `afflom/verdantUI` standard) on 5 De
 
 **Gate quality.** A gate is evidence only after a planted defect shows it can fail. Record the defect, the failing command, the diagnostic and the restored result next to the gate. Gates that read source must reject skipped, ignored, filtered or stale results.
 
-
 ## Seven things every agent must do or never do
 
 1. **Geometry only.** Every mechanism, training signal and fix comes from the project's geometry (CHARTER §3.1).

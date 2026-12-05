@@ -1,6 +1,6 @@
 # Onboarding: where things are, how to work, harness basics
 
-Moved from `AGENTS.md` on 5 Dec 2026 (owner decision, 5 Dec 2026 01:14Z: "2a - yes"), byte-identical apart from this heading and relative links. `AGENTS.md` keeps the rules; this page keeps the walkthrough. Read [BRIEF.md](../BRIEF.md) first.
+Moved from `AGENTS.md` on 5 Dec 2026 (owner decision, 5 Dec 2026 01:14Z: "2a - yes"), byte-identical apart from this heading, relative links and one reworded row (whole-project memory, now "after BRIEF.md"). `AGENTS.md` keeps the rules; this page keeps the walkthrough. Read [BRIEF.md](../BRIEF.md) first.
 
 ## Where things are
 
