@@ -1,0 +1,59 @@
+{
+  "cfg": {
+    "dim": 1024,
+    "has_kv_read": false,
+    "layers": 6,
+    "loss_kind": "HuiBelkinRescaledSquare { pos_weight_k: 64 }",
+    "pkm_heads": 8,
+    "pkm_sub_keys": 16,
+    "reglu_branches": 4,
+    "seed": 20261128,
+    "vocab": 4096
+  },
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "gate_b": {
+    "disagreements": 0,
+    "joint_argmax_equals_served": 1192,
+    "k0_parity_bad": 0,
+    "k0_parity_with_target_q48_mass_with_votes_ok": 0,
+    "pass": true,
+    "positions": 2000,
+    "strict_mass_argmax_equals_served": 1798,
+    "ties": 202
+  },
+  "k": -2,
+  "lab": "claude",
+  "limit_targets": 2000,
+  "masses_bytes": 16000,
+  "masses_sha256": "d61abf1a0dc0f6022496db265cd556d61b3c17bee43499b6cbfc783fb96e056a",
+  "model": {
+    "kind": "untrained",
+    "shape_and_vocab_table_from": "/mnt/plexpool/uor-r4-corpus/runs/20261129-claude-448-full-f0-fa-r2/artifacts/v4f_d1024_l6_h8sk16_band0_sorted.uorbfy04",
+    "shape_source_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+    "untrained_to_bytes_sha256": "6177f35b6766672cd0028ef0c8c77ed11742a850cd948e04a784c7a5e24f1861"
+  },
+  "pre_gate": {
+    "every_mass_in_1_to_2pow48": true,
+    "every_position_sums_to_2pow48": true,
+    "floor_below_1_per_mille": false,
+    "pass": false
+  },
+  "records": 2,
+  "seconds": 1,
+  "stats": {
+    "bits_q12": "103607383",
+    "both_numerators_zero": 617,
+    "coarse_numerator_zero": 1096,
+    "fine_numerator_zero": 1088,
+    "floor_per_mille_x1000": "9000",
+    "floor_targets": 18,
+    "mass_exactly_one": 0,
+    "masses_outside_1_to_2pow48": 0,
+    "mean_top1_mass_ppm": "3266",
+    "positions_not_summing_to_2pow48": 0,
+    "target_is_top1": 0,
+    "targets": 2000
+  },
+  "threads": 1,
+  "unit": "claude-500"
+}
