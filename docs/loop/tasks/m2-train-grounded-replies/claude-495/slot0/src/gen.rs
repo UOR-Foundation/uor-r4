@@ -204,12 +204,12 @@ pub fn from_panel_line(l: &str) -> Election {
         clauses: p
             .clauses
             .into_iter()
-            .map(|c| c.map(|c| Fact { name: c.name, home: c.role == "home", value: c.value }))
+            .map(|c| c.map(|c| { let home = c.role == "home"; Fact { name: c.name, home, value: c.value + if home { HOME_BASE } else { JOB_BASE } } }))
             .collect(),
         asked_name: p.asked_name,
         asked_home: p.asked_role == "home",
         gold_clause: p.gold_clause,
-        answer: p.answer,
+        answer: p.answer.map(|v| v + if p.asked_role == "home" { HOME_BASE } else { JOB_BASE }),
         kind: match p.kind.as_str() {
             "real" => 0,
             "nosrc_a" => 1,
