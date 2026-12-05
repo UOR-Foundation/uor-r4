@@ -1,4 +1,4 @@
-//! claude-495 slot0: bet 4 Step 0. Integer only: no floats, no softmax, no matmul.
+//! claude-495 slot0: bet 4 Step 0. Integer arithmetic only.
 //! `slot0 train <seed> <outdir>` trains, freezes tau, writes frozen.json and an A-heldout report.
 //! `slot0 score-b <outdir> <panel.jsonl>...` scores a sealed panel with the frozen model.
 mod gen;
