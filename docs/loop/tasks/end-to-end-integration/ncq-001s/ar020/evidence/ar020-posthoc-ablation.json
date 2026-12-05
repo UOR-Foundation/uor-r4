@@ -1,0 +1,220 @@
+{
+  "explicitly_exploratory_after_primary_results": true,
+  "features_dropped_at_inference_only": true,
+  "heldout_rows": 96,
+  "no_retraining_or_hyperparameter_selection": true,
+  "original_weight_sha256": "d4f52368de113c72291de5f8c84c6cf9081f7098405101a2c2311d58c6b668cc",
+  "results": [
+    {
+      "correct": 16,
+      "mode": "all",
+      "n": 16,
+      "panel": "control",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "all",
+      "n": 16,
+      "panel": "variable_clause",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "all",
+      "n": 16,
+      "panel": "passive_voice",
+      "reciprocal": 8
+    },
+    {
+      "correct": 8,
+      "mode": "all",
+      "n": 16,
+      "panel": "pronoun_reference",
+      "reciprocal": 0
+    },
+    {
+      "correct": 16,
+      "mode": "all",
+      "n": 16,
+      "panel": "two_hop_container",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "all",
+      "n": 16,
+      "panel": "repeated_actor_distractors",
+      "reciprocal": 8
+    },
+    {
+      "correct": 8,
+      "mode": "no_query_overlap",
+      "n": 16,
+      "panel": "control",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "no_query_overlap",
+      "n": 16,
+      "panel": "variable_clause",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "no_query_overlap",
+      "n": 16,
+      "panel": "passive_voice",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "no_query_overlap",
+      "n": 16,
+      "panel": "pronoun_reference",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "no_query_overlap",
+      "n": 16,
+      "panel": "two_hop_container",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "no_query_overlap",
+      "n": 16,
+      "panel": "repeated_actor_distractors",
+      "reciprocal": 0
+    },
+    {
+      "correct": 16,
+      "mode": "no_local_vocabulary",
+      "n": 16,
+      "panel": "control",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "no_local_vocabulary",
+      "n": 16,
+      "panel": "variable_clause",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "no_local_vocabulary",
+      "n": 16,
+      "panel": "passive_voice",
+      "reciprocal": 8
+    },
+    {
+      "correct": 0,
+      "mode": "no_local_vocabulary",
+      "n": 16,
+      "panel": "pronoun_reference",
+      "reciprocal": 0
+    },
+    {
+      "correct": 16,
+      "mode": "no_local_vocabulary",
+      "n": 16,
+      "panel": "two_hop_container",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "no_local_vocabulary",
+      "n": 16,
+      "panel": "repeated_actor_distractors",
+      "reciprocal": 8
+    },
+    {
+      "correct": 8,
+      "mode": "position_only",
+      "n": 16,
+      "panel": "control",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "position_only",
+      "n": 16,
+      "panel": "variable_clause",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "position_only",
+      "n": 16,
+      "panel": "passive_voice",
+      "reciprocal": 0
+    },
+    {
+      "correct": 0,
+      "mode": "position_only",
+      "n": 16,
+      "panel": "pronoun_reference",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "position_only",
+      "n": 16,
+      "panel": "two_hop_container",
+      "reciprocal": 0
+    },
+    {
+      "correct": 8,
+      "mode": "position_only",
+      "n": 16,
+      "panel": "repeated_actor_distractors",
+      "reciprocal": 0
+    },
+    {
+      "correct": 16,
+      "mode": "no_position",
+      "n": 16,
+      "panel": "control",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "no_position",
+      "n": 16,
+      "panel": "variable_clause",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "no_position",
+      "n": 16,
+      "panel": "passive_voice",
+      "reciprocal": 8
+    },
+    {
+      "correct": 8,
+      "mode": "no_position",
+      "n": 16,
+      "panel": "pronoun_reference",
+      "reciprocal": 0
+    },
+    {
+      "correct": 16,
+      "mode": "no_position",
+      "n": 16,
+      "panel": "two_hop_container",
+      "reciprocal": 8
+    },
+    {
+      "correct": 16,
+      "mode": "no_position",
+      "n": 16,
+      "panel": "repeated_actor_distractors",
+      "reciprocal": 8
+    }
+  ],
+  "schema": "ar020/posthoc-feature-ablation/1"
+}
