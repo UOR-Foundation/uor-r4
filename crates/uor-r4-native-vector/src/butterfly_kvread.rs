@@ -833,6 +833,7 @@ pub struct KvReadGrad {
     pub trunk: bool,
     /// Angular straight-through gradient from real original masked next BPE.
     pub relation_theta: [i64; RELATION_PAIRS],
+    pub relation_conditioner: [[i64; 2]; RELATION_PAIRS],
 }
 
 impl KvReadGrad {
@@ -853,12 +854,14 @@ impl KvReadGrad {
             }),
             trunk: false,
             relation_theta: [0; RELATION_PAIRS],
+            relation_conditioner: [[0; 2]; RELATION_PAIRS],
         }
     }
 
     pub fn zero_out(&mut self) {
         self.norm.fill(0);
         self.relation_theta.fill(0);
+        self.relation_conditioner.fill([0; 2]);
         for g in [&mut self.wq, &mut self.wk, &mut self.wv] {
             g.b_in.fill(0);
             g.diag_q12.fill(0);
@@ -1105,8 +1108,15 @@ fn kv_backward_step_with_trace(
     let (raw_q, raw_c) = if let Some(transport) = kv.relation_transport.as_ref() {
         let raw_q = cache.relation_raw_q.as_ref().expect("missing raw geometric query");
         let raw_c = cache.relation_raw_c.as_ref().expect("missing raw geometric writer");
-        transport.backward_heads(raw_q, &mut dq_full, 1, &mut grad.relation_theta);
-        transport.backward_heads(raw_c, &mut dc_full, -1, &mut grad.relation_theta);
+        if transport.local_conditioner.is_some() {
+            transport.backward_heads_conditioned(raw_q,&mut dq_full,1,
+                &mut grad.relation_theta,&mut grad.relation_conditioner);
+            transport.backward_heads_conditioned(raw_c,&mut dc_full,-1,
+                &mut grad.relation_theta,&mut grad.relation_conditioner);
+        } else {
+            transport.backward_heads(raw_q, &mut dq_full, 1, &mut grad.relation_theta);
+            transport.backward_heads(raw_c, &mut dc_full, -1, &mut grad.relation_theta);
+        }
         (raw_q.as_slice(), raw_c.as_slice())
     } else {
         (cache.q_out.as_slice(), cache.c_out.as_slice())
