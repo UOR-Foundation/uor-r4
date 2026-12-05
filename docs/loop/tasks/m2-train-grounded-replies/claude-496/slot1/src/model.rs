@@ -237,12 +237,15 @@ pub fn train(seed: u64, train: &[Item], val: &[Item]) -> Params {
     let mut best_val = loss_items(&p, &vl);
     let (mut stale, mut sweep) = (0usize, 0usize);
     let maxs: usize = std::env::var("SLOT1_MAXSWEEPS").ok().and_then(|v| v.parse().ok()).unwrap_or(4000);
-    while sweep < maxs && stale < 60 {
-        let mb: Vec<&Item> = (0..256).map(|_| tr[rng.below(tr.len())]).collect();
+    let patience: usize = std::env::var("SLOT1_PATIENCE").ok().and_then(|v| v.parse().ok()).unwrap_or(150);
+    let mbn: usize = std::env::var("SLOT1_MB").ok().and_then(|v| v.parse().ok()).unwrap_or(512);
+    let ncand: usize = std::env::var("SLOT1_CANDS").ok().and_then(|v| v.parse().ok()).unwrap_or(NCAND);
+    while sweep < maxs && stale < patience {
+        let mb: Vec<&Item> = (0..mbn).map(|_| tr[rng.below(tr.len())]).collect();
         let base = loss_items(&p, &mb);
         let (mut bl, mut bc) = (base, None);
-        for _ in 0..96 {
-            let c = rng.below(NCAND);
+        for k in 0..ncand {
+            let c = if ncand >= NCAND { k } else { rng.below(NCAND) };
             let u = apply(&mut p, c);
             let l = loss_items(&p, &mb);
             undo(&mut p, u);

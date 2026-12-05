@@ -36,6 +36,20 @@ fn find_all(h: &[u16], n: &[u16]) -> Vec<usize> {
 
 fn main() {
     let a: Vec<String> = std::env::args().collect();
+    // SINGLE_BPE_FILE=words.txt: tokenizer only; print the words whose " word" is one BPE token, then exit.
+    if let Ok(wf) = std::env::var("SINGLE_BPE_FILE") {
+        let tb = fs::read(&a[2]).unwrap();
+        assert_eq!(sha(&tb), T_SHA, "tokenizer sha");
+        let tok = ByteBpeTokenizer::from_tokenizer_json_bytes(&tb).unwrap();
+        for w in fs::read_to_string(wf).unwrap().split_whitespace() {
+            if tokenize(&tok, &format!(" {}", w)).len() == 1 {
+                println!("{}", w);
+            }
+        }
+        return;
+    }
+    // EXTRACT_DRYRUN=1: tokenisation checks only (no model step); rows carry ids, drops are real.
+    let dry = std::env::var("EXTRACT_DRYRUN").is_ok();
     assert_eq!(a.len(), 5, "USAGE MODEL TOKENIZER ITEMS OUTDIR");
     let mb = fs::read(&a[1]).unwrap();
     let tb = fs::read(&a[2]).unwrap();
@@ -111,6 +125,10 @@ fn main() {
         }
         let asked = it["asked"].as_str().unwrap();
         let asked_idx = it["facts"].as_array().unwrap().iter().position(|f| f["name"] == asked);
+        if dry {
+            rows.push(json!({"id": id, "kind": it["kind"]}));
+            continue;
+        }
         let mut sess = prep.new_session();
         let off = nframes;
         for &id_ in &ids {

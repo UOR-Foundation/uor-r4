@@ -49,6 +49,9 @@ fn main() {
             let init0 = model::init(seed, &tr);
             let rep = stats::report(&fr.params, &vl, &init0, "A1-val (not a gate)");
             fs::write(format!("{}/report-a1-val.json", a[5]), serde_json::to_string_pretty(&rep).unwrap()).unwrap();
+            let sub: Vec<data::Item> = tr.iter().take(1500).cloned().collect();
+            let rep_t = stats::report(&fr.params, &sub, &init0, "A1-train first 1500 rows (diagnostic)");
+            fs::write(format!("{}/report-a1-trainsub.json", a[5]), serde_json::to_string_pretty(&rep_t).unwrap()).unwrap();
             println!("{}", serde_json::to_string_pretty(&rep).unwrap());
         }
         Some("score") => {
