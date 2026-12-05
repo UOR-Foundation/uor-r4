@@ -43,6 +43,8 @@ use crate::butterfly_attn::{
     attn_backward_step, attn_forward, attn_step_serve_with, AttnBackState, AttnGrad, AttnStackMemory, AttnStepCache,
     PreparedAttn, TrunkAttn, TrunkAttnStack,
 };
+#[cfg(feature = "butterfly-research")]
+use crate::butterfly_kvread::{kv_backward_step_research_trace,KvOriginalCreditStep};
 use crate::{Error, Result};
 
 #[path = "butterfly_source_training.rs"]
@@ -2071,7 +2073,7 @@ impl ButterflyV4Model {
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
             reset_on_bos, sft_eos_shift, grad, None, false, None,
-            crate::prediction_competition::PredictionCreditMode::Combined, None)
+            crate::prediction_competition::PredictionCreditMode::Combined, None, None)
     }
 
     /// `accumulate_sequence_grad_with_state` for a model with in-trunk attention (claude-485),
@@ -2091,7 +2093,7 @@ impl ButterflyV4Model {
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, &[], carry, shift_hist,
             reset_on_bos, sft_eos_shift, grad, None, false, None,
-            crate::prediction_competition::PredictionCreditMode::Combined, Some(attn_mem))
+            crate::prediction_competition::PredictionCreditMode::Combined, Some(attn_mem), None)
     }
 
     /// S36 research-only prediction-driven source competition. Native sparse
@@ -2127,8 +2129,26 @@ impl ButterflyV4Model {
         let mut evidence = crate::prediction_competition::PredictionCompetitionEvidence::default();
         let (loss, count) = self.accumulate_sequence_grad_inner(tokens, mask, &rows,
             &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true,
-            Some(&mut evidence), mode, None)?;
+            Some(&mut evidence), mode, None, None)?;
         Ok((loss, count, evidence))
+    }
+
+    /// AR024b read-only original BPTT evidence, no change to original objective.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_original_gradient_support_trace(
+        &self,tokens:&[u16],mask:&[u8],grad:&mut ButterflyV4Grad,
+    )->Result<(u64,u64,Vec<KvOriginalCreditStep>)>{
+        let mut sess=self.new_session();
+        let rows=if self.has_lookback(){
+            lookback_rows_for_stream(tokens,self.cfg.vocab)
+        }else{Vec::new()};
+        let mut trace=Vec::new();
+        let (loss,count)=self.accumulate_sequence_grad_inner(
+            tokens,mask,&rows,&mut sess.carry,&mut sess.shift_hist,
+            false,0,grad,None,false,None,
+            crate::prediction_competition::PredictionCreditMode::Combined,
+            None,Some(&mut trace))?;
+        Ok((loss,count,trace))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -2140,6 +2160,7 @@ impl ButterflyV4Model {
         mut prediction_evidence: Option<&mut crate::prediction_competition::PredictionCompetitionEvidence>,
         prediction_mode: crate::prediction_competition::PredictionCreditMode,
         attn_mem_in: Option<&mut AttnStackMemory>,
+        #[cfg(feature = "butterfly-research")] mut original_credit_trace: Option<&mut Vec<KvOriginalCreditStep>>,
     ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
@@ -2413,6 +2434,17 @@ impl ButterflyV4Model {
                         total.candidates.extend(ev.candidates);
                         }
                     } else {
+                        #[cfg(feature = "butterfly-research")]
+                        if let Some(ref mut trace)=original_credit_trace {
+                            let mut record=KvOriginalCreditStep::default();
+                            kv_backward_step_research_trace(
+                                kv,&kv_mem,kvc,&mut dx,copy_grads[t].as_ref(),&mut kv_st,gkv,
+                                &mut record,mask[t+1]!=0)?;
+                            trace.push(record);
+                        } else {
+                            kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                        }
+                        #[cfg(not(feature = "butterfly-research"))]
                         kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
                     }
                 }
