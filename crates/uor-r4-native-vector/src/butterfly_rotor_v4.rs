@@ -6982,7 +6982,7 @@ mod attn_tests {
                             seed = seed
                                 .wrapping_mul(6_364_136_223_846_793_005)
                                 .wrapping_add(1_442_695_040_888_963_407);
-                            (((seed >> 33) as i64 % (2 * mag + 1)) - mag) as i32
+                            (((seed >> 32) as i64 % (2 * mag + 1)) - mag) as i32
                         })
                         .collect();
                     assert_eq!(p.forward(&x).unwrap(), w.forward(&x).unwrap().0);
@@ -6993,7 +6993,7 @@ mod attn_tests {
         let p = ButterflyV4Prepared::from_model(&m).unwrap();
         let (mut s, mut f) = (m.new_session(), p.new_session());
         let toks = stream(600, 0x4970);
-        for (i, t) in toks.iter().map(|&t| t % m.cfg.vocab as u16).enumerate() {
+        for (i, t) in toks.iter().map(|&t| (usize::from(t) % m.cfg.vocab) as u16).enumerate() {
             let o = m.step(t, &mut s).unwrap();
             assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap(), "step {i}");
             assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15(), "step {i}");

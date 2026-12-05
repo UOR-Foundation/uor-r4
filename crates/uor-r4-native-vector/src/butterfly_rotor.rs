@@ -562,7 +562,6 @@ impl PreparedButterflyLinear {
 }
 
 impl ButterflyLinear {
-
     /// Exact integer backward pass.
     pub fn backward(
         &self,

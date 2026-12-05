@@ -60,6 +60,10 @@ The raw logs, binary hashes and the Wick script are in [evidence/](evidence/).
   - `attn_prepared_matches_reference_through_wrap_and_reset`.
 
   The sabotage was then reverted, and `grep SABOTAGE3` finds 0 lines.
+- **Reviewer negative gates (M1).** Two more sabotages, each reverted afterwards:
+  - Reading `coef[pair_idx ^ 1]` in `PreparedLifting` fails `prepared_projection_equals_reference`.
+  - Using `attn_prep.get(0)` for every slot fails `attn_prepared_projections_follow_a_rebuilt_model`.
+- After review, the stage4 test draws full-range probes over both signs (`seed >> 32`) and takes token ids modulo the vocabulary without a narrowing cast. It was rerun on the M1 with `UOR_R4_STAGE4` set and passed.
 - `#![forbid(unsafe_code)]` is unchanged in the butterfly modules. This change adds no `unsafe`.
 
 ## Skills used
@@ -68,6 +72,7 @@ The raw logs, binary hashes and the Wick script are in [evidence/](evidence/).
 
 ## Still open
 
+- Each `PreparedAttn` holds a copy of its `TrunkAttn` beside `ButterflyV4Prepared.attn`. That is about 160 KB extra for the 4 blocks of this model, so it was left as is. Only the norm and gain arrays are needed.
 - From the claude-496 review: label the level test's `clamped_runs` floor as a reachability check.
 - RMSNorm, ReGLU, PKM and the KV read are still not dispatched by SIMD level (from E2).
 - Studio does not serve attention checkpoints yet, so a WASM parity run was not required. The serving build compiles.
