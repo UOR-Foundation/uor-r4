@@ -1,0 +1,15 @@
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+S54: native original fine readout arm zero completed
+S54: native original fine readout arm source_reverse completed
+S54: native original fine readout arm source_wqwk completed
+S54: native original fine readout arm source_coarse completed
+S54: native original fine readout arm source_coarse_fine completed
+S54: native original fine readout arm source_coarse_ordinary_fine completed
+S54: native original fine readout arm source_coarse_fine_ordinary_quarter completed
