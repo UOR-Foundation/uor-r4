@@ -1,5 +1,5 @@
 //! AR-019g: preregistered target-blind integer delta-query physical KV candidate scoring.
-#[path = "../../../s56/src/roster.rs"]
+#[path = "../../../s49/src/roster.rs"]
 mod roster;
 use roster::*;
 use serde_json::{json, Value};

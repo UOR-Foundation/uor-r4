@@ -1,7 +1,7 @@
 //! AR-019f pre-registered actual original native query-gradient training falsification.
 #![recursion_limit = "512"]
 //! No training-time source labels enter the next-token loss or optimizer.
-#[path = "../../../s56/src/roster.rs"]
+#[path = "../../../s49/src/roster.rs"]
 mod roster;
 use roster::*;
 use serde_json::{json, Value};

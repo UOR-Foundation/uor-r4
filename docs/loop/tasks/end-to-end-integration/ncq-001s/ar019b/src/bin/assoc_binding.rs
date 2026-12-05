@@ -1,6 +1,6 @@
 //! AR-019h: general BPE ngram equality kernel with trained discrete offsets.
 //! Positive-control candidate, not a native GLM learning claim.
-#[path = "../../../s56/src/roster.rs"]
+#[path = "../../../s49/src/roster.rs"]
 mod roster;
 use roster::*;
 use serde_json::{json, Value};
