@@ -7,7 +7,7 @@ I pushed the protocol `A1B-PROTOCOL.md` (commit `360b38bf3`) and the scorer `a1b
 ### Negatives
 1. **KILL on the alignment clause.** The winning alignment is the name end (the last BPE of the name on both sides) in only **4/24** elections; the bar was ≥ 13. Without a position, the max over (t, j) does not find the name-end match A1 was handed.
 2. **19/24 gold elections** would have been unresolved anyway (bar 20). **7/12** order pairs were gold in both fact orders (bar 10).
-3. **All 5 wrong elections have the same cause.** The exchanged entry's best pair is a passage frame inside the 12-frame window (t = `?` − 10 or − 11) matched to the frame one step before its writer (j = 1, " the"). With W = 12, the window reaches back into the end of the passage, and those frames match the other fact's template tokens. In 15 of the 19 gold wins, the exchanged entry's best pair is also a passage frame inside the window (t ≤ `?` − 7). Gold won those on margin.
+3. **All 5 wrong elections have the same cause.** The exchanged entry's best pair is a passage frame inside the 12-frame window (t = `?` − 10 or − 11) matched to the frame one step before its writer (j = 1, the position one step before the writer step; token not decoded). With W = 12, the window reaches back into the end of the passage, and those frames match the other fact's template tokens. In 15 of the 19 gold wins, the exchanged entry's best pair is also a passage frame inside the window (t ≤ `?` − 7). Gold won those on margin.
 4. **A1's 24/24 does not survive removing the supplied positions.** The binding signal is there (controls below), but a parameter-free max over a 12 × 6 grid is not a read that finds it.
 
 ### Counts (strict heldout, n = 24)
@@ -58,13 +58,13 @@ Protocol `A1-PROTOCOL.md` (commit `44cb9f2f2`) and scorer `a1/` (commit `5c637b7
 | Exchanged-answer control within 2 of real | KILL if yes | no (0 vs 24) |
 | **Verdict** | | **PASS** |
 
-Smallest strict-heldout margin 1,038,230,611 of a maximum score of 17,179,869,184 (16 unit quaternions in Q15); smallest TRAIN margin 2,491,988,906. TRAIN under the same map (D4): 23/23 scored (the first stream question warms the mean and is not scored). No zero quaternion blocks.
+Smallest strict-heldout margin 1,038,230,611 of a maximum score of 17,179,869,184 (16 unit quaternions in Q15); smallest TRAIN margin 2,361,278,536. TRAIN under the same map (D4): 23/23 scored (the first stream question warms the mean and is not scored). No zero quaternion blocks.
 
 ### What it means
-For identities the frozen checkpoint never trained on, the trunk state at the end of a name carries that name's identity, and a parameter-free integer read (16 unit quaternions per frame, bounded inner product, running-mean query) matches the question's name to the right fact in every case and in both fact orders. The binding Codex could not find at the read position exists at the actor-end frame on both sides. Per the ORDER, A2 (GPU, a hinge-trained read whose value keys carry the actor-end frame) now waits on Casey's agreement and on Stage 2 releasing the card.
+For identities the frozen checkpoint never trained on, the trunk state at the end of a name carries that name's identity, and a parameter-free integer read (16 unit quaternions per frame, bounded inner product, running-mean query) matches the question's name to the right fact in every case when given the name-end positions (superseded by A1b: without positions it does not hold) and in both fact orders. The binding Codex could not find at the read position exists at the actor-end frame on both sides. Per the ORDER, A2 is not run on this design: A1b was a KILL (see above); the L-008 pivot is that the identity is stored in frames but the name cannot be found in the question without a rule.
 
 ### Stage 2 (claude-488) was not slowed
-Stage 2 log tok/s (cumulative over the stage): 4,941 at gstep 4866 and 4966 before the run; 4,941 at gstep 5066 (11:06 UTC), the first line after it. nvidia-smi before 100 % / 137 W / 4,710 MiB, after 100 % / 146 W / 4,710 MiB. The A1 run used 4 pinned cores at nice 10 for 3 s wall, 75 MB resident, 68 MB on Wick disk (build dir included). Readings in `a1/evidence/before-*.txt` and `after-tok.txt`.
+Stage 2 log tok/s (cumulative over the stage): 4,941 at gstep 4966 and 4966 before the run; 4,941 at gstep 5066 (11:06 UTC), the first line after it. nvidia-smi before 100 % / 137 W / 4,710 MiB, after 100 % / 146 W / 4,710 MiB. The A1 run used 4 pinned cores at nice 10 for 3 s wall, 75 MB resident, 68 MB on Wick disk (build dir included). Readings in `a1/evidence/before-*.txt` and `after-tok.txt`.
 
 # A0 (negatives first)
 
@@ -73,7 +73,7 @@ Source: Codex S58 receipts, `native-once.jsonl` of PR #4458 head `84cad9f65c08c1
 ## Negatives
 1. **Removing first-fact bias cannot fix identity-disjoint reads on this checkpoint.** Strict heldout, 12 pairs (24 elections): as-is 12/24 in all four arms; best single global offset 11 to 13/24; the per-passage ceiling (correct iff the binding contrast is positive) is 8 to 10/24, below chance. The binding contrast has the wrong sign in 7 to 8 of 12 passages.
 2. **The bias swamps the signal.** Median position offset over median binding contrast: 29 to 41x on strict heldout, 9 to 12x on TRAIN, 19 to 28x on lexical heldout.
-3. **Second-focused and combined training do not change this.** They lower the offset (34k to 36k vs 50k balanced) but leave the strict-heldout ceiling at 8/24.
+3. **Second-focused and combined training do not change this.** They lower the offset (36k vs 50k balanced; the zero arm is 34k with a ceiling of 10/24) and leave the strict-heldout ceiling at 8/24. The second_source and second_plus_readout_ordinary rows are identical in the receipt, so they may be one underlying result.
 
 ## Positives (weak)
 - TRAIN and lexical-heldout passages keep a positive binding contrast in 18 to 20/24 and 24/32 elections at the ceiling, so the key/query geometry does carry a binding signal for seen identities.

@@ -1,6 +1,6 @@
 # claude-490 order — binding at the read position (Codex NCQ blockers, M2)
 
-M2, #2030. Headline moved: R1 blind panel, today best **21/128** (claude-484), bar **52/128**. This unit does not move R1 by itself. It is a gate that decides whether the next trunk read (Stage 2/3, claude-488) can reach the bar. If the gate fails, no GPU run follows.
+M2, #2030. Headline targeted: R1 blind panel, today best **21/128** (claude-484), bar **52/128**. This unit does not move R1 by itself. It is a gate that decides whether the next trunk read (Stage 2/3, claude-488) can reach the bar. If the gate fails, no GPU run follows.
 
 ## Which blocker first, and why
 Codex's three blockers are (1) universal first-fact copying, (2) the sparsemax support barrier, (3) the 64-cell coarse head. The S58 same-passage receipts (see REPORT.md) show (1) is a symptom: the first-minus-second score offset is 9 to 40 times the binding contrast, and on identity-disjoint actors the binding contrast has the wrong sign in 7 to 8 of 12 passages. Removing the offset perfectly, per passage, scores 8 to 10 of 24 on strict heldout (chance is 12). So debiasing the key/ring geometry cannot pass; the signal that would be un-biased is not there at the read position. Blockers 2 and 3 only matter after that. Attack the missing binding first.
