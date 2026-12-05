@@ -6,6 +6,9 @@ name: harness
 #
 # Path-filtered so it never competes with the shared `required-transport` runner slot
 # on unrelated PRs.
+# It also runs on every push to main. The check is path-filtered on pull requests, so a change
+# outside these paths (a float probe over the D32 baseline, for one) could turn it red on main
+# with no PR to show it. The push run makes that visible the moment it happens.
 on:
   pull_request:
     paths:
@@ -14,6 +17,8 @@ on:
       - 'Cargo.toml'
       - 'Cargo.lock'
       - '.github/workflows/harness.yml'
+  push:
+    branches: [main]
   workflow_dispatch:
 
 permissions:
