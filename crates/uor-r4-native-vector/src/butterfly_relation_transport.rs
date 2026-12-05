@@ -103,7 +103,7 @@ impl RelationTransport {
     }
 
     /// Straight-through integer adjoint: transpose of quantized rotation for
-    /// input, central finite difference over theta±32 for angular parameters.
+    /// input plus conditioning chain term, central difference over theta±32.
     /// Angle gradient is an explicit surrogate of the piecewise-rounding map,
     /// not a differentiable exact gradient through integer rounding or top-k.
     pub fn backward_head(
@@ -133,18 +133,38 @@ impl RelationTransport {
             if up == down {
                 continue;
             }
-            let mut perturbed = self.clone();
-            perturbed.half_angles_q15[pair] = up;
-            let result_up = perturbed.apply_head(raw, direction);
-            perturbed.half_angles_q15[pair] = down;
-            let result_down = perturbed.apply_head(raw, direction);
-            let dx_dtheta = i64::from(result_up[2 * pair]) - i64::from(result_down[2 * pair]);
-            let dy_dtheta =
-                i64::from(result_up[2 * pair + 1]) - i64::from(result_down[2 * pair + 1]);
+            // Only this plane can change: avoid 64 full-head rotations per head.
+            let plane = |base: i16| {
+                let x = i64::from(raw[2 * pair]);
+                let y = i64::from(raw[2 * pair + 1]);
+                let offset = self.local_conditioner.as_ref().map_or(0, |w|
+                    (i64::from(w[pair][0]) * x + i64::from(w[pair][1]) * y) >> 17);
+                let angle = (i64::from(base) + offset).clamp(-8192, 8192) as i16;
+                let (c, s) = Self::coefficients_for_q15_angle(angle, direction);
+                let limit = i64::from(ACT_CLAMP);
+                (((c*x-s*y+HALF)>>15).clamp(-limit,limit),
+                 ((s*x+c*y+HALF)>>15).clamp(-limit,limit))
+            };
+            let (ux, uy) = plane(up);
+            let (lx, ly) = plane(down);
+            let dx_dtheta = ux - lx;
+            let dy_dtheta = uy - ly;
             let numerator = i64::from(output_adjoint[2 * pair]) * dx_dtheta
                 + i64::from(output_adjoint[2 * pair + 1]) * dy_dtheta;
             let local_angle_grad = numerator / i64::from(i32::from(up) - i32::from(down));
             theta_grad[pair] += local_angle_grad;
+            // Straight-through chain term for the input-conditioned angle.
+            // Accumulate before clipping; wide intermediate avoids overflow.
+            if let Some(w) = &self.local_conditioner {
+                let limit = i64::from(ACT_CLAMP);
+                for (j, direct) in [(0, (c*dx+s*dy+HALF)>>15),
+                                    (1, (-s*dx+c*dy+HALF)>>15)] {
+                    let chain = ((i128::from(local_angle_grad)
+                        * i128::from(w[pair][j])) >> 17) as i64;
+                    input_adjoint[2*pair+j] = (direct+chain).clamp(-limit,limit) as i32;
+                }
+            }
+
         }
         input_adjoint
     }
@@ -274,4 +294,39 @@ mod tests {
         assert_eq!(back, [0; 64]);
         assert_eq!(grad, [0; 32]);
     }
+#[test]
+fn conditioned_input_adjoint() {
+    use super::*;
+    for direction in [-1,1] {
+        let mut t=RelationTransport::default();
+        t.enable_local_conditioner().unwrap();
+        t.local_conditioner.as_mut().unwrap()[0]=[8192,-4096];
+        let mut x=[0;64]; x[0]=34000; x[1]=19000;
+        let mut g=[0;64]; g[0]=45000; g[1]=-20000;
+        let mut a=[0;32];
+        let pred=t.backward_head(&x,&g,direction,&mut a);
+        let score=|v:&[i32;64]| {let y=t.apply_head(v,direction); i64::from(y[0])*45000-i64::from(y[1])*20000};
+        for j in 0..2 {
+            let mut u=x; let mut l=x; u[j]+=256; l[j]-=256;
+            let fd=(score(&u)-score(&l))/512;
+            println!("dir={direction} axis={j} predicted={} finite_difference={fd}",pred[j]);
+            assert!((i64::from(pred[j])-fd).abs() < 500);
+        }
+    }
+}
+#[test]
+fn saturated_angle_chain_is_zero() {
+use super::*;
+for sign in [-1,1] {for direction in [-1,1] {
+let mut t=RelationTransport::default();
+t.local_conditioner=Some([[8192,0];32]);
+let mut x=[0;64]; x[0]=sign*300000;
+let mut g=[0;64]; g[0]=45000;g[1]=-20000;
+let mut a=[0;32]; let pred=t.backward_head(&x,&g,direction,&mut a);
+assert_eq!(a[0],0);
+let mut fixed=RelationTransport::default();fixed.half_angles_q15[0]=sign as i16*8192;
+assert_eq!(pred,fixed.backward_head(&x,&g,direction,&mut [0;32]));
+}}
+}
+
 }
