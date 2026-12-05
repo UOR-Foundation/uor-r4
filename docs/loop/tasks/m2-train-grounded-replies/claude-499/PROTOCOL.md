@@ -1,4 +1,4 @@
-# claude-498 protocol — U0 instrument and U1 ceiling probe [claude]
+# claude-499 protocol — U0 instrument and U1 ceiling probe [claude]
 
 Written and pushed before the scorer, the TRAIN generator or any fit exists, and before any panel row is read. It fixes everything listed below. Where it differs from `ORDER.md` (with Amendment 1), the ORDER wins and the difference is a protocol error. This task runs U0 and U1 only. U2 and U3 are not run in this task, whatever U1 shows.
 
@@ -25,7 +25,7 @@ Written and pushed before the scorer, the TRAIN generator or any fit exists, and
 - (c) Head parity on `stage5`: on 20 prompts (S25 TRAIN articles 0, 2, 3, the first 20 cases in claude-491's `build` order), the token returned by `ButterflyV4Prepared::step_greedy` equals `ButterflyV4Model::step(..).greedy_token` at every position.
 - (d) Key identity on `stage5`, every TRAIN-val prompt: for both fact entries, `mem.keys[e]` equals `c_out[..64]` of step `value_step − 1`, and so `kv_score(q_last, mem.keys[e])` equals the score rebuilt from the frame at `value_step − 1`.
 
-## TRAIN generator (`claude-498` binary, subcommand `gen`; deterministic, seed 498)
+## TRAIN generator (`claude-499` binary, subcommand `gen`; deterministic, seed 498)
 - Names: words in `/usr/share/dict/words` on Wick matching `^[A-Z][a-z]{3,9}$`.
   - Each must encode (leading space) to at least 2 tokens.
   - Grouped by final token id; within a group, sorted, shuffled with seed 498, and paired consecutively. Each name is used once.

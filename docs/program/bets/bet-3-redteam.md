@@ -1,6 +1,6 @@
 # Red team: bet 3, local rank-margin read (Skeptic)
 
-Sources read: bet card, claude-498 ORDER, bet-1 red team (format), POSTMORTEM-M2, `butterfly_kvread.rs`, claude-490 and 491 REPORTs. Not read, so UNVERIFIED: CHARTER (4.5 text), D37, D92, D93, D94, claude-492/493/494, panels.md, the NCQ S35/38/45/46 reports (48/72 and 22,528 are the card's figures), the probe479 numbers, the stage5 snapshot. Numbers below are mine from the binomial and are exact where stated.
+Sources read: bet card, claude-499 ORDER, bet-1 red team (format), POSTMORTEM-M2, `butterfly_kvread.rs`, claude-490 and 491 REPORTs. Not read, so UNVERIFIED: CHARTER (4.5 text), D37, D92, D93, D94, claude-492/493/494, panels.md, the NCQ S35/38/45/46 reports (48/72 and 22,528 are the card's figures), the probe479 numbers, the stage5 snapshot. Numbers below are mine from the binomial and are exact where stated.
 
 ## 1. "Why not a variant" is only half true
 - The card says "none trained a parameter". That holds for 490-494 only. POSTMORTEM section 1 lists NCQ S35/38/45/46 (Wq/Wk trained by next-token gradients and by integer AdamW) and AR-014 coarse-centroid credit (moves 11,473 coordinates, language unchanged). Stage 2 also trains this very read end to end. The comparison class was chosen to exclude them.

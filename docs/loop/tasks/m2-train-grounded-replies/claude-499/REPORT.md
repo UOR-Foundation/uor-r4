@@ -1,4 +1,4 @@
-# claude-498 REPORT — U0 instrument gate and U1 ceiling probe [claude]
+# claude-499 REPORT — U0 instrument gate and U1 ceiling probe [claude]
 
 Bet 3 (local credit read). Run on Wick CPU, 4 pinned cores (24–27), nice 10, no GPU. U2 and U3 were not run.
 

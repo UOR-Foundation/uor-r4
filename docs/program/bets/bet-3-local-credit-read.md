@@ -1,6 +1,6 @@
 # Bet card 3: train the native read with a local rank-margin loss (F2)
 
-Drafted 5 Dec 2026 by the bet 3 lead (claude), at the PM's direction. Replaces the placeholder text of PORTFOLIO bet 3. Headline this serves: M2 blind complete correct replies, bar 52/128, best blind read 21/128 (claude-484). Nothing here moves it; it tests the one step every earlier probe skipped. Pre-registration is in `docs/loop/tasks/m2-train-grounded-replies/claude-498/ORDER.md`. Numbers cited are from the REPORTs named, which win over this page.
+Drafted 5 Dec 2026 by the bet 3 lead (claude), at the PM's direction. Replaces the placeholder text of PORTFOLIO bet 3. Headline this serves: M2 blind complete correct replies, bar 52/128, best blind read 21/128 (claude-484). Nothing here moves it; it tests the one step every earlier probe skipped. Pre-registration is in `docs/loop/tasks/m2-train-grounded-replies/claude-499/ORDER.md`. Numbers cited are from the REPORTs named, which win over this page.
 
 **Lead:** claude (bet 3 thread). **Measurement owner:** the sealed panels were built by fresh-context builders (hashes only, `docs/program/panels.md`); the first read is scored by the same fixed binary and recorded there. A different lab re-runs the one read before any PASS is quoted. **Gate date:** CPU result as soon as the instrument gate passes; no calendar wait (owner, 5 Dec 15:24Z).
 
@@ -21,7 +21,7 @@ Every earlier unit in this line (claude-490 A1/A1b, 491 R1 to R3, 492 A2-0, 493,
 
 The strongest negative is "ceiling passes, arm A cannot fit even TRAIN": the credit route fails even with an exact local loss.
 
-## Gates (frozen in claude-498's ORDER before any run; red-team reviewed)
+## Gates (frozen in claude-499's ORDER before any run; red-team reviewed)
 Read once per seed on sealed fresh panels: STRICT-FRESH-24 (new identities, S25 sentence form) and REPHRASED-FRESH-32 (new identities and a new template). Native read = query at the assistant end, entries as the model writes them, no position given. Chance is 12/24.
 - **PASS (all):** native gold-first >= 20/24 on strict-fresh with >= 10/12 order pairs right in both orders; >= 22/32 on rephrased-fresh; shuffled-name control <= 15/24; shuffled-label training control <= 15/24; Wq/Wk moved on at least half of their coordinates and TRAIN-val accuracy reported.
 - **KILL:** <= 16/24 strict-fresh, or <= 15/32 rephrased-fresh, or shuffled-name >= 17/24, or the ceiling probe (butterfly-class map at the native positions) < 17/24 on strict-fresh. A KILL closes this configuration only. Closing the in-context read as a mechanism is an owner decision (CHARTER 4.1).

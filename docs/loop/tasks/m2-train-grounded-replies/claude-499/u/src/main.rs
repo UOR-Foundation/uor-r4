@@ -1,4 +1,4 @@
-//! claude-498: U0 instrument gate and U1 ceiling probe (see ../PROTOCOL.md).
+//! claude-499: U0 instrument gate and U1 ceiling probe (see ../PROTOCOL.md).
 //! Subcommands: `gen` (TRAIN generator), `u0` (instrument gate), `u1fit` (fit both maps on TRAIN,
 //! score TRAIN and TRAIN-val, write the frozen maps), `u1score` (score the sealed panels with the
 //! frozen maps). The model path is integer; the U1 maps are offline float diagnostics (D37).
