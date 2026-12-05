@@ -52,7 +52,7 @@ pub fn gen(seed: u64, val: bool, bases: usize) -> Vec<Value> {
     let mut r = Rng(splitmix(seed * 31 + if val { 7 } else { 3 }));
     let mut out = Vec::new();
     for b in 0..bases {
-        let e = 2 + r.below(3); // 2..=4 actors
+        let e = 2 + r.below(4); // 2..=5 actors
         let names = pick_distinct(&mut r, &np, e + 1);
         let vals = pick_distinct(&mut r, &op, e);
         // passage clauses, filler allowed between them

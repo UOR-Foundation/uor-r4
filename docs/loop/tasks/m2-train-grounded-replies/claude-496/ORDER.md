@@ -53,3 +53,15 @@ Red team 2 findings answered (this revision); A1 and slot1 committed with hashes
 
 ## Stop and ask if
 The Mac or Wick session cannot start; B1 cannot be sealed by a party that has not seen A1; the snapshot or frame width differs from the pinned one; a control needs a change to the direction lock or the registered bar.
+
+## Amendment 2 (5 Dec, before any real frame is extracted)
+
+Made while building the instrument, before any A1 or B1 frame exists. These replace the conflicting lines above.
+
+1. **Fact shape and order.** A1 and B1 facts are one clause per actor, "X carried the Y."-like. `order` is the rank of the asked fact among the written facts: 0 = first written, 1 = last written. Each A1 base passage yields a twin pair, same passage, asked for its first-written and its last-written actor. A "pair" is a twin pair; both must be right. This replaces the "job-like and place-like, two facts per actor" wording in Definitions. A1 uses 2 to 5 actors, optional filler, plus one no-source item (asked name unwritten) per four passages.
+2. **Clamp and reject.** The clamp `c` is the TRAIN 99th percentile of |P − μ| over all components, frozen. `tau` is chosen on TRAIN items only (gold accepted with the right step, no-source rejected), ties to the smaller value. Both are in `frozen.json`.
+3. **R1** is the parameter-free averaged read: key mean P, query mean Q, both centred by the frozen μ, all-ones masks, no clamp, no gate, no reject. **R3** is the untrained masks (seeded init) with the frozen μ and c, no reject. Neither sees B1 statistics.
+4. **Exchanged-value check dropped** from the controls (it is a construction check and was never a gate here). The named-actor swap is measured on twin pairs: the two twins must select different steps.
+5. **Extractor drops.** An item is dropped before any model output is read if its value is not one BPE token, a name or value is not unique in the passage, the name follows the value, the question mark is not unique, or the prompt is shorter than the 12-frame window. Drops are listed in `dropped.jsonl` with reasons. B1 is over-sampled by 1.5x so that four blocks of 300 real items survive; if fewer survive, the shortfall is reported and the blocks are the first 300 survivors by id.
+6. **Attribution rows** (trained gate with all-ones key masks; every candidate with the trained masks) and **McNemar** (exact, two-sided, p < 0.01, model-only wins must exceed reference-only wins) are computed by `slot1 score`. McNemar covers R1, R2 and both attribution rows.
+7. **Validation split.** A1 validation uses the last fifth of each name and noun pool, disjoint from A1 TRAIN; its report is development evidence, not a gate.
