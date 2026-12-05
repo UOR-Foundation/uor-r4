@@ -1,6 +1,6 @@
 # UOR-R4 operating model (draft v1, 5 Dec 2026)
 
-Status: proposal from the program manager (PM), not a rule source. It does not edit CHARTER; the one AGENTS.md change is a pointer row to docs/program/ (Casey, 5 Dec: "fix anything you'd like in the entire github"). Section 6 lists what would need Casey. Where this file says a lab "stops" or the PM "decides", read it as a recommendation until CHARTER 5.2 (PM seat) is settled. It sits on top of the existing harness and removes work from it, it does not add a second system.
+Status: binding on bet cards, panel custody and the blind-read schedule from 5 Dec 2026 (CHARTER 5.2 amended on the owner's direction); recommendation elsewhere. Not a rule source in `rule-sources.json`. It does not edit CHARTER; the one AGENTS.md change is a pointer row to docs/program/ (Casey, 5 Dec: "fix anything you'd like in the entire github"). Section 6 lists what would need Casey. Where this file says a lab "stops" or the PM "decides", read it as a recommendation until CHARTER 5.2 (PM seat) is settled. It sits on top of the existing harness and removes work from it, it does not add a second system.
 
 ## 1. Why change
 
@@ -61,11 +61,11 @@ Cards live in `docs/program/bets/`. A bet whose card has a "Why not a variant" l
 
 ## 6. Proposed charter-side changes (for Casey, not made here)
 
-1. CHARTER 5.2: name the Claude PM thread as the program manager seat, or confirm Kimi still holds it and the program PM works alongside as portfolio owner.
+1. CHARTER 5.2: done 5 Dec on Casey's direction (changes.md entry); Kimi stays the registered `pm` lab for harness hygiene.
 2. CHARTER 4.4 / L-008: replace "after three results that do not move the headline, write a pivot note" with the bet-level gate date and kill criterion. The note keeps working as a backstop.
 3. CHARTER 5.1 ("never wait"): add one sentence that a lab may not self-approve its own bet's kill criterion or bar after seeing numbers. Today the lab's own decision review can.
 4. `docs/harness/owner-paths.json`: add `docs/program/panels/` (sealed panel manifests) so a lead cannot edit them in a PR.
-5. milestones.json M2 headline: currently counts dev replies (512, target 256/512) while the registered bar is 52/128 blind. Make the headline the blind number, or label both.
+5. milestones.json M2 headline: done 5 Dec, now the blind count 21/128 against the registered bar 52 with the interval stated.
 
 ## 7. Proposed stops
 

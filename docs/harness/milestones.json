@@ -112,11 +112,11 @@
       "lab": "",
       "status": "in-progress",
       "headline": {
-        "label": "complete correct replies on one accepted saved model (dev)",
-        "current": 512,
-        "target": 256,
-        "of": 512,
-        "unit": "replies",
+        "label": "blind complete correct replies, registered bar (one SD is about 5.5 pairs; report the 95% interval)",
+        "current": 21,
+        "target": 52,
+        "of": 128,
+        "unit": "pairs",
         "direction": "open"
       },
       "secondary": [

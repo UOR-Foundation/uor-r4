@@ -14,6 +14,14 @@ flowchart LR
 
 An entry gives the date, what changed, which charter clauses it touches, and who decided. The owner's own words are recorded verbatim when they are the reason. Old text is never edited or deleted: it moves unchanged to the `archive/` folder, and the live decision index keeps one line saying where each decision went (see the [decision map](decision-map.md)).
 
+## 5 December 2026: a program manager seat for the research program
+
+Owner Casey Allard, in the project thread, received at `2026-12-05T12:21Z` and `12:24Z`, and confirmed on a decision card at `12:42Z`. Charter clause changed: §5.2 (one sentence added). Made by the Claude PM thread under that direction.
+
+- **In the owner's words:** "please treat yourself as the program manager of uor-r4 and spin up what support you need for other positions from subagents to pursue the project from a professionally staffed AI research lab working on this problem - I think our program structure is far too loose and its probably why we continue to fail to make progress"; and "so you may merge your own github prs and fix anything you'd like in the entire github".
+- **What changed:** §5.2 names the Claude PM thread as holder of the research-program PM seat and points to `docs/program/`. The M2 headline in `docs/harness/milestones.json` is now the blind count against the registered 52/128 bar. Kimi's `pm` role in `docs/harness/labs.json` is unchanged.
+- **The lab's reading, not the owner's words:** the seat does not override §3, §4.1 (only the owner stops a mechanism) or §5.1 (no lab holds another lab's work). The direction lock and §3 are untouched.
+
 ## 30 November 2026: bounded integer dot products in routing, in-context reads and output heads; a freeze until Gate 0 (D94)
 
 Owner Casey Allard, in the chat of the [claude] top session, received at about `2026-11-30T04:10Z`. Charter clause changed: §3.3. [D94](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it (`claude-456`).
@@ -457,7 +465,7 @@ The owner answered eight questions. One line each, with the clause it changed:
 | Item | State | Source |
 |---|---|---|
 | Charter in force | Yes, since 19 October 2026. | `CHARTER.md` |
-| Entries in this log | 22 | this page |
+| Entries in this log | 23 | this page |
 | Open owner questions on the charter | None recorded at adoption: all 16 rows marked "owner decision needed" in the working rule map were resolved by the eight answers. | `charter-diff-notes.md` |
 
 ## Go deeper
