@@ -2277,11 +2277,12 @@ fn schedule_lr_q8_v4(
     phase_step: u64,
     phase_total_steps: u64,
     lr_q8_init: i32,
+    warmup_steps: u64,
 ) -> i32 {
     let total = phase_total_steps.max(1) as i64;
     let step = phase_step.min(phase_total_steps) as i64;
     if !is_sft {
-        let warmup = 200i64.min(total);
+        let warmup = (warmup_steps as i64).min(total);
         if step <= warmup {
             let lo = 512i64.min(i64::from(lr_q8_init));
             let span = i64::from(lr_q8_init) - lo;
@@ -2336,6 +2337,15 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     let batch_size: usize = opt_flag(args, "--batch").and_then(|s| s.parse().ok()).unwrap_or(192);
     let seq_len: usize = opt_flag(args, "--seq-len").and_then(|s| s.parse().ok()).unwrap_or(512);
     let lr_q8_init: i32 = opt_flag(args, "--lr-q8").and_then(|s| s.parse().ok()).unwrap_or(8_192);
+    // claude-506: `--warmup-tokens N` sets the pretrain warmup to N / (batch × seq_len) steps, so
+    // runs at different batch sizes warm up over the same tokens. Absent: 200 steps, as before.
+    let warmup_steps: u64 = match opt_flag(args, "--warmup-tokens") {
+        Some(s) => {
+            let t: u64 = s.parse().map_err(|_| format!("--warmup-tokens: not a count: {s}"))?;
+            (t / (batch_size as u64 * seq_len as u64).max(1)).max(1)
+        }
+        None => 200,
+    };
     let wd_shift: u32 = opt_flag(args, "--wd-shift").and_then(|s| s.parse().ok()).unwrap_or(20);
     let eps: u64 = opt_flag(args, "--eps").and_then(|s| s.parse().ok()).unwrap_or(16);
     let seed: u64 = opt_flag(args, "--seed").and_then(|s| s.parse().ok()).unwrap_or(20261128);
@@ -2640,10 +2650,10 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             global_step += 1;
             let lr_now = if !*is_sft {
                 pretrain_step += 1;
-                schedule_lr_q8_v4(false, pretrain_step, pretrain_total_steps, lr_q8_init)
+                schedule_lr_q8_v4(false, pretrain_step, pretrain_total_steps, lr_q8_init, warmup_steps)
             } else {
                 sft_step += 1;
-                schedule_lr_q8_v4(true, sft_step, sft_total_steps, lr_q8_init)
+                schedule_lr_q8_v4(true, sft_step, sft_total_steps, lr_q8_init, warmup_steps)
             };
             let step_seed = seed ^ (global_step.wrapping_mul(0x9E37_79B9_7F4A_7C15));
             gpu.apply_adamw_step(step_seed, lr_now, wd_shift, eps, true, learn_pkm_keys)?;
@@ -2882,6 +2892,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             "carry_preserving": true,
             "reset_on_bos": true,
             "lr_q8_init": lr_q8_init,
+            "warmup_steps": warmup_steps,
             "wd_shift": wd_shift,
             "eps": eps,
             "seed": seed,
@@ -3421,11 +3432,15 @@ mod tests {
             assert_eq!(lane[0], 0);
         }
 
-        assert_eq!(schedule_lr_q8_v4(false, 0, 2000, 8192), 512);
-        assert_eq!(schedule_lr_q8_v4(false, 200, 2000, 8192), 8192);
-        assert_eq!(schedule_lr_q8_v4(false, 2000, 2000, 8192), 512);
-        assert_eq!(schedule_lr_q8_v4(true, 0, 500, 8192), 2048);
-        assert_eq!(schedule_lr_q8_v4(true, 500, 500, 8192), 256);
+        assert_eq!(schedule_lr_q8_v4(false, 0, 2000, 8192, 200), 512);
+        assert_eq!(schedule_lr_q8_v4(false, 200, 2000, 8192, 200), 8192);
+        assert_eq!(schedule_lr_q8_v4(false, 2000, 2000, 8192, 200), 512);
+        assert_eq!(schedule_lr_q8_v4(true, 0, 500, 8192, 200), 2048);
+        assert_eq!(schedule_lr_q8_v4(true, 500, 500, 8192, 200), 256);
+        // claude-506: a 4x larger batch with a 4x shorter warmup has the same shape per token.
+        assert_eq!(schedule_lr_q8_v4(false, 50, 100, 16384, 50), 16384);
+        assert_eq!(schedule_lr_q8_v4(false, 25, 100, 16384, 50), 512 + (16384 - 512) / 2);
+        assert_eq!(schedule_lr_q8_v4(false, 100, 100, 16384, 50), 512);
     }
 
     #[test]
