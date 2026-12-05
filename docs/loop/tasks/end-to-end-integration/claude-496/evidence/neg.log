@@ -1,0 +1,4 @@
+patching file crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+patching file crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+restore exit 0
+0

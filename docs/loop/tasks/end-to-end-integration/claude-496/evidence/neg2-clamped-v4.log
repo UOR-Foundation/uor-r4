@@ -1,0 +1,23 @@
+   Compiling uor-r4-native-vector v0.1.0 (/home/callard/work/claude/e2/src-git/crates/uor-r4-native-vector)
+    Finished `release` profile [optimized] target(s) in 10.10s
+     Running unittests src/lib.rs (../target-test/release/deps/uor_r4_native_vector-03db46846e31d93f)
+
+running 1 test
+simd_level_tests: levels tested ["baseline", "v3", "v4"]
+
+thread 'butterfly_rotor_v4::simd_level_tests::every_level_matches_baseline_on_both_branches' (3895887) panicked at crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs:7182:21:
+assertion `left == right` failed: clamped dim 64 case 0 level v4
+  left: [-1664, 118, -316, 788, 2625, -967, -658, 1756, -161, 771, 2193, -213, -1845, -209, -448, -999, 1762, -795, 756, -419, -1220, -581, 963, -1625, 1104, 1790, 1422, 1974, -2102, 58, 33, -672, 1420, -1809, 104, 28, 579, 209, 641, 1019, -172, 49, -20, -441, -1294, -447, 377, 3224, -1786, 1885, 1029, 837, 181, -310, 996, 938, 1265, -233, 621, -464, -507, 1247, 364, -927]
+ right: [-1665, 118, -316, 788, 2625, -967, -658, 1756, -161, 771, 2193, -213, -1845, -209, -448, -999, 1762, -795, 756, -419, -1220, -581, 963, -1625, 1104, 1790, 1422, 1974, -2102, 58, 33, -672, 1420, -1809, 104, 28, 579, 209, 641, 1019, -172, 49, -20, -441, -1294, -447, 377, 3224, -1786, 1885, 1029, 837, 181, -310, 996, 938, 1265, -233, 621, -464, -507, 1247, 364, -927]
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+test butterfly_rotor_v4::simd_level_tests::every_level_matches_baseline_on_both_branches ... FAILED
+
+failures:
+
+failures:
+    butterfly_rotor_v4::simd_level_tests::every_level_matches_baseline_on_both_branches
+
+test result: FAILED. 0 passed; 1 failed; 0 ignored; 0 measured; 152 filtered out; finished in 0.00s
+
+error: test failed, to rerun pass `-p uor-r4-native-vector --lib`
+exit 101

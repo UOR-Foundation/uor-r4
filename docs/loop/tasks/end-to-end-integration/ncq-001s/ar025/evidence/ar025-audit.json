@@ -1,0 +1,117 @@
+{
+  "Apollonian_control_is_approximate_finite_circle_sampling": true,
+  "S21_TEST_unopened": true,
+  "all_4_native_QK_basis_chart_results_recomputed": true,
+  "all_96_original_native_actor_key_pairs_and_chart_elections_recomputed": true,
+  "chart_inverse_and_fixed_3D_QK_neighbor_rank_independently_reimplemented": true,
+  "chart_inverse_max_error": 2.830524433501838e-16,
+  "finite_sample_estimators_are_not_Hausdorff_proofs": true,
+  "full64_to_chart_top5_neighbor_overlap": 0.1875,
+  "independent_reparsed_original_native_192_streams": true,
+  "known_Sierpinski_true_dimension": 1.5849625007211563,
+  "model_promoted": false,
+  "native_token_steps_verified_from_original_seal": 8208,
+  "no_learned_geometric_transport_in_this_study": true,
+  "original_native_forward_independently_reimplemented": false,
+  "original_source_SHA256": [
+    "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+    "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "bd29cdc9260d27fd6fa6b9dfdf950f19d1e22316a1f0e1c2a372b0e4f2391ff8",
+    "b0677ddff9e96f532829b9be6eee9da33f9a3a2993af5686a478217525a1a198",
+    "dc7a0698bc20c40c627f9937a92ef42204d366cb27b6ff0b65f27b8fb6ad054a"
+  ],
+  "panel_actor_pairs": {
+    "control": {
+      "chart_physical": 0,
+      "eligible": 16,
+      "native_generated": 0,
+      "native_physical": 0
+    },
+    "passive_voice": {
+      "chart_physical": 0,
+      "eligible": 16,
+      "native_generated": 0,
+      "native_physical": 0
+    },
+    "pronoun_reference": {
+      "chart_physical": 2,
+      "eligible": 16,
+      "native_generated": 0,
+      "native_physical": 0
+    },
+    "repeated_actor_distractors": {
+      "chart_physical": 0,
+      "eligible": 16,
+      "native_generated": 0,
+      "native_physical": 0
+    },
+    "two_hop_container": {
+      "chart_physical": 0,
+      "eligible": 16,
+      "native_generated": 0,
+      "native_physical": 0
+    },
+    "variable_clause": {
+      "chart_physical": 1,
+      "eligible": 16,
+      "native_generated": 0,
+      "native_physical": 0
+    }
+  },
+  "recomputed_4_chart_populations": [
+    {
+      "basis": [
+        0,
+        1,
+        2
+      ],
+      "full64_to_chart_retained_90pct": false,
+      "full64_to_chart_top5": 0.1875,
+      "inverse_max_error": 2.830524433501838e-16,
+      "population": "native_Q64_final",
+      "sphere_to_stereographic_top5": 0.9604166666666667
+    },
+    {
+      "basis": [
+        17,
+        33,
+        49
+      ],
+      "full64_to_chart_retained_90pct": false,
+      "full64_to_chart_top5": 0.21285714285714286,
+      "inverse_max_error": 6.955527313080394e-16,
+      "population": "native_Q64_final",
+      "sphere_to_stereographic_top5": 0.8942857142857144
+    },
+    {
+      "basis": [
+        0,
+        1,
+        2
+      ],
+      "full64_to_chart_retained_90pct": false,
+      "full64_to_chart_top5": 0.21271676300578038,
+      "inverse_max_error": 8.899114524108741e-16,
+      "population": "native_K64_final",
+      "sphere_to_stereographic_top5": 0.9329479768786128
+    },
+    {
+      "basis": [
+        17,
+        33,
+        49
+      ],
+      "full64_to_chart_retained_90pct": false,
+      "full64_to_chart_top5": 0.22303664921465968,
+      "inverse_max_error": 6.894341957538586e-16,
+      "population": "native_K64_final",
+      "sphere_to_stereographic_top5": 0.9329842931937172
+    }
+  ],
+  "registered_full_semantic_gate_passed": false,
+  "schema": "ar025/independent-original-native-chart-packing-audit/1",
+  "sphere_to_chart_top5_neighbor_overlap": 0.9604166666666667,
+  "total_actual_original_native_reciprocal_generated_pairs": 0,
+  "total_chart_reciprocal_physical_source_pairs": 3,
+  "total_eligible_actor_pairs": 96
+}

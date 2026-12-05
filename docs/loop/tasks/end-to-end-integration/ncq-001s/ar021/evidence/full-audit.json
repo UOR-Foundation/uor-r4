@@ -1,0 +1,27 @@
+{
+  "all_12_training_epochs_independently_recomputed_for_both_arms": true,
+  "all_192_original_QK_token_streams_verified_against_original_BPE": true,
+  "all_320_integer_weights_identical": true,
+  "all_36_panel_metrics_recomputed": true,
+  "all_576_decisions_recomputed": true,
+  "all_native_320D_candidate_features_independently_reconstructed": true,
+  "all_physical_writer_previous_step_lag_verified": true,
+  "basic_source_binding_gate": false,
+  "full_original_butterfly_forward_independently_implemented": false,
+  "heldout_correct": {
+    "learned": 38,
+    "swapped_label": 48,
+    "zero": 0
+  },
+  "input_sha256": "dc7a0698bc20c40c627f9937a92ef42204d366cb27b6ff0b65f27b8fb6ad054a",
+  "model_promoted": false,
+  "native_candidate_feature_vectors": 2768,
+  "normal_weight_sha256": "e52b621305f62eeb1b48f608000ace9cdf3379a86a018a42600f5d2b79c5ca44",
+  "original_learning_receipt_sha256": "f61c6e4f9c2704386bb515e9fa87ef42f6e7405ac1f4b077fc29ed8fe50541b3",
+  "original_model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "original_native_model_updated": false,
+  "original_native_state_receipt_sha256": "b0677ddff9e96f532829b9be6eee9da33f9a3a2993af5686a478217525a1a198",
+  "original_tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "schema": "ar021/independent-native-QK-geometric-training-audit/1",
+  "wrong_label_weight_sha256": "2351310e7bfa458bc668d32aefd9627d7d61980e011bad2468fa7041e9575fe7"
+}

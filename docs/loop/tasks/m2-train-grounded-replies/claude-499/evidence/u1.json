@@ -1,0 +1,330 @@
+{
+  "bilinear": {
+    "cg_iterations": 4261,
+    "cg_relative_residual": 9.235092103227187e-11,
+    "lambda": 5.20891960835065,
+    "true_relative_residual": 1.2409468160105783e-10
+  },
+  "butterfly": {
+    "adam_loss": {
+      "0": 1.259101794543517,
+      "1000": 0.6719505675927755,
+      "1500": 0.6050891370318386,
+      "2000": 0.5326873362148703,
+      "500": 0.8209245820732824
+    }
+  },
+  "butterfly_init_sign_agreement_train_val": {
+    "agree": 2048,
+    "of": 2048
+  },
+  "gate_butterfly_strict_ge_17": false,
+  "inputs": {
+    "maps_bin_sha256": "d854c5c1210193cd998045d30b981066b4c6fedcbdf1791ae53bcee8223daf6f",
+    "rephrased_sha256": "787e3284f0443265f160dd76b7baf47b4b09c9caa35b9c6762a32c95679a0fe8",
+    "stage5": "3b69df8221950168ad1823219f19d15d6d6cb0388a3044c47d593627534e397b",
+    "strict_sha256": "4dab5f26ca908269f9e8e19dca57b50a0e332462b59dce0f6b447cecc457b30a",
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "train_jsonl": "05237708b0eb14873fc9fc44c1501b60a85c98ce11715691b1ac4a41cecc6f64"
+  },
+  "maps_bin_sha256": "d854c5c1210193cd998045d30b981066b4c6fedcbdf1791ae53bcee8223daf6f",
+  "maps_layout": "f64 LE: M[512*512] row-major, then Bq[a_in 2304|g 512|a_out 2304], Bk[same]",
+  "rephrased_articles_at_floor_5": {
+    "bilinear": 1,
+    "butterfly": 0,
+    "native": 0
+  },
+  "rephrased_fresh_32": {
+    "bilinear": {
+      "by_group": {
+        "0": [
+          6,
+          8
+        ],
+        "1": [
+          4,
+          8
+        ],
+        "2": [
+          4,
+          8
+        ],
+        "3": [
+          4,
+          8
+        ]
+      },
+      "gold": 18,
+      "of": 32,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 8
+    },
+    "butterfly": {
+      "by_group": {
+        "0": [
+          4,
+          8
+        ],
+        "1": [
+          4,
+          8
+        ],
+        "2": [
+          4,
+          8
+        ],
+        "3": [
+          1,
+          8
+        ]
+      },
+      "gold": 13,
+      "of": 32,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 6
+    },
+    "native": {
+      "by_group": {
+        "0": [
+          4,
+          8
+        ],
+        "1": [
+          4,
+          8
+        ],
+        "2": [
+          4,
+          8
+        ],
+        "3": [
+          4,
+          8
+        ]
+      },
+      "gold": 16,
+      "of": 32,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 6
+    },
+    "native_gold_first_among_all_entries": 0
+  },
+  "strict_articles_at_floor_6": {
+    "bilinear": 0,
+    "butterfly": 2,
+    "native": 0
+  },
+  "strict_fresh_24": {
+    "bilinear": {
+      "by_group": {
+        "0": [
+          4,
+          8
+        ],
+        "1": [
+          5,
+          8
+        ],
+        "2": [
+          4,
+          8
+        ]
+      },
+      "gold": 13,
+      "of": 24,
+      "order_pairs": 12,
+      "order_pairs_gold_both": 6
+    },
+    "butterfly": {
+      "by_group": {
+        "0": [
+          6,
+          8
+        ],
+        "1": [
+          6,
+          8
+        ],
+        "2": [
+          4,
+          8
+        ]
+      },
+      "gold": 16,
+      "of": 24,
+      "order_pairs": 12,
+      "order_pairs_gold_both": 6
+    },
+    "native": {
+      "by_group": {
+        "0": [
+          4,
+          8
+        ],
+        "1": [
+          4,
+          8
+        ],
+        "2": [
+          4,
+          8
+        ]
+      },
+      "gold": 12,
+      "of": 24,
+      "order_pairs": 12,
+      "order_pairs_gold_both": 0
+    },
+    "native_gold_first_among_all_entries": 0
+  },
+  "train_fit": {
+    "bilinear": {
+      "by_group": {
+        "0": [
+          2048,
+          2048
+        ],
+        "1": [
+          1946,
+          2048
+        ],
+        "2": [
+          2043,
+          2048
+        ],
+        "3": [
+          1796,
+          2048
+        ]
+      },
+      "gold": 7833,
+      "of": 8192,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 0
+    },
+    "butterfly": {
+      "by_group": {
+        "0": [
+          2018,
+          2048
+        ],
+        "1": [
+          1570,
+          2048
+        ],
+        "2": [
+          1807,
+          2048
+        ],
+        "3": [
+          1467,
+          2048
+        ]
+      },
+      "gold": 6862,
+      "of": 8192,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 0
+    },
+    "native": {
+      "by_group": {
+        "0": [
+          1026,
+          2048
+        ],
+        "1": [
+          1020,
+          2048
+        ],
+        "2": [
+          1028,
+          2048
+        ],
+        "3": [
+          1020,
+          2048
+        ]
+      },
+      "gold": 4094,
+      "of": 8192,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 0
+    },
+    "native_gold_first_among_all_entries": 0
+  },
+  "train_val": {
+    "bilinear": {
+      "by_group": {
+        "0": [
+          318,
+          512
+        ],
+        "1": [
+          341,
+          512
+        ],
+        "2": [
+          377,
+          512
+        ],
+        "3": [
+          343,
+          512
+        ]
+      },
+      "gold": 1379,
+      "of": 2048,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 0
+    },
+    "butterfly": {
+      "by_group": {
+        "0": [
+          339,
+          512
+        ],
+        "1": [
+          319,
+          512
+        ],
+        "2": [
+          366,
+          512
+        ],
+        "3": [
+          323,
+          512
+        ]
+      },
+      "gold": 1347,
+      "of": 2048,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 0
+    },
+    "native": {
+      "by_group": {
+        "0": [
+          260,
+          512
+        ],
+        "1": [
+          258,
+          512
+        ],
+        "2": [
+          258,
+          512
+        ],
+        "3": [
+          257,
+          512
+        ]
+      },
+      "gold": 1033,
+      "of": 2048,
+      "order_pairs": 16,
+      "order_pairs_gold_both": 0
+    },
+    "native_gold_first_among_all_entries": 0
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "a_native_margins_equal_c491_stage3": {
+    "d3_gold": 11,
+    "equal": 24,
+    "mine": 24,
+    "of": 24,
+    "pass": true,
+    "want_d3_gold": 11
+  },
+  "all_pass": true,
+  "b_r3_averaged_stage3": {
+    "gold": 24,
+    "order_pairs_both": 12,
+    "pass": true
+  },
+  "c_head_parity_stage5": {
+    "mismatches": 0,
+    "pass": true,
+    "positions": 668,
+    "prompts": 20
+  },
+  "d_key_identity_stage5_train_val": {
+    "key_equal": 2048,
+    "pass": true,
+    "prompts": 2048
+  },
+  "inputs": {
+    "c491_jsonl": "cdcf93def09b847f3f4de5ed5c5d593e21ba1d9c9404bc4661e65d6a758cb84b",
+    "stage3": "c35f974e302c6fdd48e6b50aa72bb23814a589ae32fb1d11df55b835a18dba1a",
+    "stage5": "3b69df8221950168ad1823219f19d15d6d6cb0388a3044c47d593627534e397b",
+    "tokenizer": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+    "train_jsonl": "05237708b0eb14873fc9fc44c1501b60a85c98ce11715691b1ac4a41cecc6f64"
+  }
+}

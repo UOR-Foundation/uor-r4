@@ -1,0 +1,46 @@
+# AR-023: Online native hierarchical gradients improve loss slightly, reciprocal binding remains absent
+
+**Disposition:** COMPLETE preregistered original native experimental execution on Wick, exit0; independent saved-only audit PASS. Original production forward/BPTT/AdamW source and original UORBFY04 checkpoint unchanged; no model promoted. All five arms fail original native heldout generated next-BPE accuracy and reciprocal binding.
+
+## Frozen provenance and actual execution
+
+- Registered ORDER.md BEFORE code and original native model training: commit 5bc321095. Original release Rust executable and exact five-arm parameters pinned before inference: eab9c370d.
+- Read-only original UORBFY04 checkpoint SHA256 672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e; original ByteBPE SHA256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377; original 192-prefix AR019j native next-BPE input SHA256 dc7a0698bc20c40c627f9937a92ef42204d366cb27b6ff0b65f27b8fb6ad054a. All original source bytes were verified by the original Rust executable and independent auditor. Reserved S21 TEST unopened.
+- TRAIN: every original AR019j article0/1 actor context (96 examples), six compositional panels, source order, value swaps, actor queries. Fixed 12 minibatches exactly 8 examples each, sorted by registered panel, swap, article, reverse, side; each training example used **once per arm**. STRICT article2/3 contexts (96 original full prefixes /48 reciprocal actor-query episodes) excluded from ALL gradient updates and model selection. Identities were studied previously across the project, so NOT unobserved programme-wide examples.
+- One original native UORBFY04 experimental release run, exit0. Five independent native AdamW training arms each with 12 updates (60 original AdamW steps total), learning rate Q8 512, wd_shift20, eps16, step_seed23023. Original hierarchical masked next-token BPE supervision: each source prefix plus true target, mask1 only on target; no physical memory address or named actor-rule supervision. Exactly original ButterflyV4Model.accumulate_sequence_grad and original ButterflyV4Model.apply_adamw_step; zero external pointer reweighting, no softmax/transformer/dense inference matmul.
+- Native research-only Rust tests 2/2 PASS, including signed gradient normalization toward zero and last-label masking. Model original checkpoint hash identical after execution; updated experimental weights only held in memory, not saved or promoted. Zero-gradient 12-step native AdamW model is distinct from untouched initial checkpoint due native decay/rounding, so only matched step12 zero is a valid optimizer control.
+- Original immutable native JSONL SHA256 35948b0bcb8c58a16ed36fffd4e65f1164df18ff304fcecb9277e6e932bb883c, exactly 669 records: seal1, frozen minibatch gradient seal1, train step60, trained state5, training complete seal1, strict original native generated decisions480, original panel aggregations30, original ordinary heldout decisions80, ordinary aggregations10, final1.
+
+## Mechanistic test: frozen vs recomputed training gradients
+
+The original native WQ/WK, original coarse centroid/projection and original fine readout/projection gradient are isolated from native full BPTT and integer-normalized by4. Other parameter-group training gradients are zero. A matched frozen_joint arm precomputes original 12 distinct minibatch gradients on the initial frozen model. For online_readout, online_joint, and online_joint_ordinary, the same original native gradient is **RECOMPUTED on each arm's evolved native model at every minibatch step**. Online_readout applies only coarse/fine, online_joint applies WQ/WK+coarse+fine, and online_joint_ordinary also recomputes four disjoint S54 ordinary calibration sentence gradients on the evolving model at every step and quarter-adds the normalized original ordinary fine gradient.
+
+All original gradient and parameter SHA256s are recorded before any STRICT evaluation. Source WQ/WK gradient SHA256 differs from the corresponding original frozen minibatch in **11/12** steps for online_joint and online_joint_ordinary, but **0/12** for frozen_joint. Original WQ/WK parameters change in both online joint arms; readout-only retains the WQ/WK parameter digest of matched zero, while other groups change. The native training complete seal appears before any heldout decision, with all five exact final parameter hashes preserved. No after-result retuning or arm selection.
+
+## Original native actual heldout results
+
+For each of the five trained states, run exact original ButterflyV4Model::step and optimized ButterflyV4Prepared::step_greedy on each of 96 heldout BPE prefixes, independently resetting sessions and checking original coarse/fine hidden, carry, full physical causal KV and previous-step writer-key lag at every input step. Original research target probe full/coarse/fine loss must equal original masked accumulate_sequence_grad loss for every heldout source. Same true original masked loss and actual greedy checked for 16 unrelated ordinary-last-BPE strings per arm.
+
+| Native original training arm | STRICT real correct greedy /96 | STRICT total true hierarchical next-BPE loss | Full reciprocal pairs /48 | Original ordinary4 NTP | Original ordinary16 NTP |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| Matched zero gradient | **0** | 181,294,004 | 0 | 5,224,767 | 25,261,058 |
+| Frozen WQ/WK+coarse+fine minibatch gradients | **0** | 173,495,040 | 0 | 5,222,150 | 25,254,777 |
+| Online recalculated coarse+fine only | **0** | 179,895,894 | 0 | 5,222,173 | 25,254,833 |
+| Online recalculated WQ/WK+coarse+fine | **0** | **173,336,284** | 0 | 5,222,344 | 25,255,270 |
+| Online recalculated joint+ordinary quarter fine | **0** | 173,347,321 | 0 | **5,221,656** | **25,226,691** |
+
+- Both full online joint arms reduce total strict original native loss versus matched step12 zero by about 4.4%. Online_joint improves 158,756 loss units (about 0.09%) relative to frozen_joint with the same minibatch order/optimizer count. Online_readout-only is worse than frozen_joint despite genuine recomputed gradients.
+- Online_joint_ordinary improves original ordinary16 last-token loss 34,367 vs matched step12 zero and slightly improves ordinary4 subset, but is 11,037 units worse than online_joint on the 96 relational source test. These ordinary examples overlap as registered: ordinary4 equals first4 of ordinary16, not 20 independent examples. Their next-token correctness remains poor and does not establish fluent prose.
+- ALL five original native arms score exactly **0/96 actual heldout BPE greedy answers**, **0/48 full actor-pair reciprocal episodes**, and zero successful first- or second-presented fact answers on EVERY six fixed heldout panels. Both basic and strong preregistered relational qualification gates FAIL. Loss improvement alone is not a semantic victory.
+
+## Independent saved-only audit
+
+A separate Python implementation, audit.py, independently rehashes all original input/model/tokenizer bytes and reconstructs the exact 12x8 TRAIN schedule and the independent STRICT article2/3 split. It validates 60 original native training-step gradient/parameter receipt identities, the frozen-gradient control and online-gradient hash divergence, all five final model-hash seals BEFORE heldout, all **480** original heldout actual-token decisions and 30 independently recomputed panel/reciprocal aggregates, all **80** ordinary native decisions and 10 original ordinary NTP aggregations. It checks true original masked loss versus native probe assertion flags, native original reference/fast equality, source writer lag and coarse+fine original hierarchical loss decomposition, the independent AR019h ordinary target IDs, and all preregistered basic gates. **AUDIT PASS: no qualified arm**.
+
+The auditor does NOT independently implement native full ButterflyV4 forward/BPTT or AdamW; it audits the original native execution, mathematically consistent outputs and hashes, not a second native inference engine. The original frozen UORBFY04 model and reserved S21 TEST remain untouched. No trained checkpoint or source selector was promoted.
+
+## Falsification and next scientific direction
+
+Recomputing original hierarchical next-BPE loss gradients on the evolving geometry does change the upstream WQ/WK learning direction and yields a small real heldout loss gain versus fixed gradients. It is NOT sufficient in twelve passes over 96 familiar compositional contexts to learn even one heldout correct next token, nor reciprocal actor binding. This falsifies this **specific** bounded online original-native packet, not geometric language modeling generally.
+
+A next experiment should investigate causal source-identity transport in the ORIGINAL geometry with explicit gradient-path instrumentation, verify that correct next-BPE credit reaches the queried physical relation rather than a generic copy preference, and discriminate representation learning from mere adjustment of output-head scores. It must use genuinely new act/predicate structure panels and a substantially broader ordinary-language next-token qualification set, while preserving the no-transformer/no-softmax/no-runtime-matmul charter. Do not use hand-picked source addresses, posthoc rule selection, or early checkpoint promotion.

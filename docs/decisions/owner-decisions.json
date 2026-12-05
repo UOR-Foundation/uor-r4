@@ -170,6 +170,16 @@
       ],
       "effect": "Proposed number D95 (maintainer to confirm in docs/integration/DECISIONS.md). Amends D94: rented pods (Vast.ai first, RunPod allowed) are allowed for exploration that moves the project forward, only when they are the appropriate option; Wick GPU and CPU stay first. Before spend in the hundreds of dollars, tell Casey why, why it makes sense and why it is needed at this point. Existing caps (4 pods, $8/h, completion watcher) stay (lab's reading). Operation efficiency is a standing priority: workstream E in docs/program/PORTFOLIO.md. Candidate techniques stay inside the direction lock (lab's reading).",
       "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-quaternion-blocks-allowed",
+      "time": "2026-12-05T19:00:54Z",
+      "status": "open",
+      "owner_words": [
+        "two calls - 1, yes. 2, yes"
+      ],
+      "effect": "Answers two questions the PM put on a card. (1) Yes: per-block quaternion / Cayley-Dickson products count as allowed geometry under CHARTER 3.3 (lab's reading: not GEMM, no dense matrix product; the tensor-core/MMA ban stands and the no-softmax rule is unchanged). (2) Yes: merge the pods-with-notice rule (PR 4510, D95: Wick first, inform Casey before spend in the hundreds). Proposed number D96 for (1) (maintainer to confirm in docs/integration/DECISIONS.md).",
+      "source": "owner message relayed in project thread (not in repository)"
     }
   ]
 }

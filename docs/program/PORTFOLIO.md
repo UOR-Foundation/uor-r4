@@ -2,6 +2,8 @@
 
 Headline all bets serve: **M2 blind complete correct replies, bar 52/128, best recent read 21/128.** All bets obey the direction lock (geometry only, no softmax, no matmul/MMA, no dense MLP; D94 bounded integer dot products and integer sparsemax allowed). Compute: Wick RTX 4090 at $0, one GPU job at a time; no rented pods (D94 freeze). Source of the ranking: the independent skeptic post-mortem ([POSTMORTEM-M2.md](POSTMORTEM-M2.md)) plus the live PR state; the single open scientific question is **credit assignment: can the project's integer optimizer train a native read that binds a name to its fact on unseen identities, with no positions supplied?** Probes with hand-supplied positions (R1/R3) show information exists; the model's own read is still at chance (11/24).
 
+> **State at 5 Dec 2026 21:15Z:** bets 1 to 4 below all closed their first gates negative (see [STATUS.md](STATUS.md)). The cards are kept as the record. Current work is set by [PIVOT-2026-12-05.md](PIVOT-2026-12-05.md) (option 3) and ranked against the gap map in [ARCHITECTURE-GAP-ANALYSIS.md](ARCHITECTURE-GAP-ANALYSIS.md) section 3: G1 (credit to the read and a head that honours it) is served by write-time slots; G2 (language-modelling quality at scale, never measured) by the quality gate [bet Q](bets/bet-q-quality-gate.md); G5 (fast serving) by Workstream E. Pods are allowed with notice (D95), which supersedes the "no rented pods" lines below.
+
 ## Ranked bets
 
 ### 1. Single-gate copy head, confidence from the score margin (revised 5 Dec after H0)

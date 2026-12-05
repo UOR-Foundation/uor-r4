@@ -40,9 +40,11 @@ use crate::butterfly_kvread::{
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
 use crate::butterfly_attn::{
-    attn_backward_step, attn_forward, attn_step_serve, AttnBackState, AttnGrad, AttnStackMemory, AttnStepCache,
-    TrunkAttn, TrunkAttnStack,
+    attn_backward_step, attn_forward, attn_step_serve_with, AttnBackState, AttnGrad, AttnStackMemory, AttnStepCache,
+    PreparedAttn, TrunkAttn, TrunkAttnStack,
 };
+#[cfg(feature = "butterfly-research")]
+use crate::butterfly_kvread::{kv_backward_step_research_trace,KvOriginalCreditStep};
 use crate::{Error, Result};
 
 #[path = "butterfly_source_training.rs"]
@@ -2071,7 +2073,7 @@ impl ButterflyV4Model {
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, lookback_rows, carry, shift_hist,
             reset_on_bos, sft_eos_shift, grad, None, false, None,
-            crate::prediction_competition::PredictionCreditMode::Combined, None)
+            crate::prediction_competition::PredictionCreditMode::Combined, None, None)
     }
 
     /// `accumulate_sequence_grad_with_state` for a model with in-trunk attention (claude-485),
@@ -2091,7 +2093,7 @@ impl ButterflyV4Model {
     ) -> Result<(u64, u64)> {
         self.accumulate_sequence_grad_inner(tokens, mask, &[], carry, shift_hist,
             reset_on_bos, sft_eos_shift, grad, None, false, None,
-            crate::prediction_competition::PredictionCreditMode::Combined, Some(attn_mem))
+            crate::prediction_competition::PredictionCreditMode::Combined, Some(attn_mem), None)
     }
 
     /// S36 research-only prediction-driven source competition. Native sparse
@@ -2127,8 +2129,26 @@ impl ButterflyV4Model {
         let mut evidence = crate::prediction_competition::PredictionCompetitionEvidence::default();
         let (loss, count) = self.accumulate_sequence_grad_inner(tokens, mask, &rows,
             &mut sess.carry, &mut sess.shift_hist, false, 0, grad, None, true,
-            Some(&mut evidence), mode, None)?;
+            Some(&mut evidence), mode, None, None)?;
         Ok((loss, count, evidence))
+    }
+
+    /// AR024b read-only original BPTT evidence, no change to original objective.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_original_gradient_support_trace(
+        &self,tokens:&[u16],mask:&[u8],grad:&mut ButterflyV4Grad,
+    )->Result<(u64,u64,Vec<KvOriginalCreditStep>)>{
+        let mut sess=self.new_session();
+        let rows=if self.has_lookback(){
+            lookback_rows_for_stream(tokens,self.cfg.vocab)
+        }else{Vec::new()};
+        let mut trace=Vec::new();
+        let (loss,count)=self.accumulate_sequence_grad_inner(
+            tokens,mask,&rows,&mut sess.carry,&mut sess.shift_hist,
+            false,0,grad,None,false,None,
+            crate::prediction_competition::PredictionCreditMode::Combined,
+            None,Some(&mut trace))?;
+        Ok((loss,count,trace))
     }
 
     #[allow(clippy::too_many_arguments)]
@@ -2140,6 +2160,7 @@ impl ButterflyV4Model {
         mut prediction_evidence: Option<&mut crate::prediction_competition::PredictionCompetitionEvidence>,
         prediction_mode: crate::prediction_competition::PredictionCreditMode,
         attn_mem_in: Option<&mut AttnStackMemory>,
+        #[cfg(feature = "butterfly-research")] mut original_credit_trace: Option<&mut Vec<KvOriginalCreditStep>>,
     ) -> Result<(u64, u64)> {
         if tokens.len() < 2 || tokens.len() != mask.len() {
             return Err(invalid("sequence requires tokens.len() == mask.len() >= 2"));
@@ -2413,6 +2434,17 @@ impl ButterflyV4Model {
                         total.candidates.extend(ev.candidates);
                         }
                     } else {
+                        #[cfg(feature = "butterfly-research")]
+                        if let Some(ref mut trace)=original_credit_trace {
+                            let mut record=KvOriginalCreditStep::default();
+                            kv_backward_step_research_trace(
+                                kv,&kv_mem,kvc,&mut dx,copy_grads[t].as_ref(),&mut kv_st,gkv,
+                                &mut record,mask[t+1]!=0)?;
+                            trace.push(record);
+                        } else {
+                            kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
+                        }
+                        #[cfg(not(feature = "butterfly-research"))]
                         kv_backward_step(kv, &kv_mem, kvc, &mut dx, copy_grads[t].as_ref(), &mut kv_st, gkv)?;
                     }
                 }
@@ -4023,8 +4055,26 @@ impl PreparedButterflyV4 {
         self.forward_inplace_with_norm(x, norm2, max_abs);
     }
 
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     #[inline(never)]
     fn forward_inplace_with_norm(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
+        crate::simd_level::simd_dispatch!(
+            call4;
+            Self::forward_inplace_with_norm_body,
+            Self::forward_inplace_with_norm_v3,
+            Self::forward_inplace_with_norm_v4;
+            self, x, norm2, max_abs
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn forward_inplace_with_norm_v3, forward_inplace_with_norm_v4(
+            &self, x: &mut [i32], norm2: u64, max_abs: u32
+        ) => forward_inplace_with_norm_body
+    );
+
+    #[inline(always)]
+    fn forward_inplace_with_norm_body(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
         // Exact orthogonal norm bound: each lifting stage is an SO(2) Givens rotation
         // (`||[a2,b1]||_2 == ||[a,b]||_2` up to `<= 2` LSB/stage). For `S <= 12` stages and
         // `||x||_2 <= ACT_CLAMP / 2 = 2,097,152`, every intermediate stays bounded by about
@@ -4144,8 +4194,25 @@ impl PreparedButterflyV4 {
         }
     }
 
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     #[inline(never)]
     fn forward_inplace_clamped(&self, x: &mut [i32]) {
+        crate::simd_level::simd_dispatch!(
+            call2;
+            Self::forward_inplace_clamped_body,
+            Self::forward_inplace_clamped_v3,
+            Self::forward_inplace_clamped_v4;
+            self, x
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn forward_inplace_clamped_v3, forward_inplace_clamped_v4(&self, x: &mut [i32])
+            => forward_inplace_clamped_body
+    );
+
+    #[inline(always)]
+    fn forward_inplace_clamped_body(&self, x: &mut [i32]) {
         let half_dim = self.dim >> 1;
         let shears = &self.shears;
         let betas = &self.betas;
@@ -4361,6 +4428,8 @@ pub struct ButterflyV4Prepared {
     layers: Vec<PreparedLayerV4>,
     kv: Option<KvRead>,
     attn: Option<TrunkAttnStack>,
+    /// `attn.blocks` with their projections prepared (claude-497), one per block.
+    attn_prep: Vec<PreparedAttn>,
 }
 
 #[inline(always)]
@@ -4523,6 +4592,11 @@ impl ButterflyV4Prepared {
             layers,
             kv: m.kv.clone(),
             attn: m.attn.clone(),
+            attn_prep: m
+                .attn
+                .as_ref()
+                .map(|st| st.blocks.iter().map(PreparedAttn::new).collect())
+                .unwrap_or_default(),
         })
     }
 
@@ -4559,8 +4633,20 @@ impl ButterflyV4Prepared {
     }
 
     /// Zero-allocation incremental step returning the greedy output token id.
-    /// Bit-identical to `ButterflyV4Model::step()`.
+    /// Bit-identical to `ButterflyV4Model::step()`, at every x86-64 level ([`crate::simd_level`]).
     pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
+        crate::simd_level::simd_dispatch!(
+            call3; Self::step_greedy_body, Self::step_greedy_v3, Self::step_greedy_v4; self, token, s
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn step_greedy_v3, step_greedy_v4(&self, token: u16, s: &mut ButterflyV4FastSession)
+            -> Result<u16> => step_greedy_body
+    );
+
+    #[inline(always)]
+    fn step_greedy_body(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
@@ -4650,8 +4736,8 @@ impl ButterflyV4Prepared {
             }
 
             if let Some(i) = self.attn.as_ref().and_then(|st| st.slot(l_idx)) {
-                let st = self.attn.as_ref().ok_or_else(|| invalid("attention slot without a stack"))?;
-                attn_step_serve(&st.blocks[i], &mut s.attn_mem.mems[i], &mut s.x, s.attn_mem.next_step)?;
+                let pa = self.attn_prep.get(i).ok_or_else(|| invalid("attention slot without a prepared block"))?;
+                attn_step_serve_with(pa, &mut s.attn_mem.mems[i], &mut s.x, s.attn_mem.next_step)?;
             }
             rmsnorm_fast_into_v4(&s.x, &layer.norm2_q12, &mut s.n2);
             s.shared.copy_from_slice(&s.n2);
@@ -6881,6 +6967,73 @@ mod attn_tests {
         }
     }
 
+    /// claude-497 staleness: the prepared attention projections are built from the model, so
+    /// a changed attention shear is followed by a rebuilt `Prepared` and not by the old one.
+    #[test]
+    fn attn_prepared_projections_follow_a_rebuilt_model() {
+        let m = attn_model(256, 3, vec![1, 2]);
+        let old = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut m2 = m.clone();
+        let w = &mut m2.attn.as_mut().unwrap().blocks[0].wq.b_in.shears[0];
+        *w = if *w > 0 { -12_000 } else { 12_000 };
+        let new = ButterflyV4Prepared::from_model(&m2).unwrap();
+        let (mut s, mut f, mut fo) = (m2.new_session(), new.new_session(), old.new_session());
+        let mut stale_differs = false;
+        for (i, &t) in stream(96, 0x497).iter().enumerate() {
+            let o = m2.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, new.step_greedy(t, &mut f).unwrap(), "step {i}");
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15(), "step {i}");
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15(), "step {i}");
+            old.step_greedy(t, &mut fo).unwrap();
+            stale_differs |= fo.last_hidden_fine_q15() != o.hidden_fine_q15;
+        }
+        assert!(stale_differs, "the shear change must be visible, or this test pins nothing");
+    }
+
+    /// claude-497 on a real checkpoint (`UOR_R4_STAGE4=<path to a UORBFY04 file>`; skipped
+    /// when unset): the prepared projection equals the reference on every attention block's
+    /// four projections, and `step_greedy` equals `step` per token on its hidden states.
+    #[test]
+    fn stage4_prepared_attention_matches_reference() {
+        let Ok(path) = std::env::var("UOR_R4_STAGE4") else {
+            eprintln!("stage4 test skipped: UOR_R4_STAGE4 unset");
+            return;
+        };
+        let m = ButterflyV4Model::from_bytes(&std::fs::read(&path).unwrap()).unwrap();
+        let st = m.attn.as_ref().expect("checkpoint has attention");
+        let mut seed = 0x497u64;
+        let mut probes = 0usize;
+        for b in &st.blocks {
+            for w in [&b.wq, &b.wk, &b.wv, &b.wo] {
+                let p = w.prepare();
+                let dim = w.diag_q12.len();
+                for k in 0..2_500 {
+                    let mag: i64 = [1_000, i64::from(ACT_CLAMP), i64::from(i32::MAX)][k % 3];
+                    let x: Vec<i32> = (0..dim)
+                        .map(|_| {
+                            seed = seed
+                                .wrapping_mul(6_364_136_223_846_793_005)
+                                .wrapping_add(1_442_695_040_888_963_407);
+                            (((seed >> 32) as i64 % (2 * mag + 1)) - mag) as i32
+                        })
+                        .collect();
+                    assert_eq!(p.forward(&x).unwrap(), w.forward(&x).unwrap().0);
+                    probes += 1;
+                }
+            }
+        }
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let toks = stream(600, 0x4970);
+        for (i, t) in toks.iter().map(|&t| (usize::from(t) % m.cfg.vocab) as u16).enumerate() {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap(), "step {i}");
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15(), "step {i}");
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15(), "step {i}");
+        }
+        eprintln!("stage4: {probes} projection probes, {} tokens step == step_greedy", toks.len());
+    }
+
     /// O5: lossless codec, flag bit 5, old files unchanged, and every tamper refused.
     #[test]
     fn attn_codec_is_lossless_and_refuses_tampering() {
@@ -7032,5 +7185,119 @@ mod attn_tests {
         let mut adam = ButterflyV4AdamState::zeros(m.cfg);
         let grad = ButterflyV4Grad::zeros_for(&m);
         m.apply_adamw_step(&grad, &mut adam, 550, 20, 16, false, true, 1);
+    }
+}
+
+/// claude-496 gate 4: every x86-64 level gives the same outputs as the baseline body, on both
+/// branches of the prepared butterfly (unclamped and clamped) and on `LiftingButterfly`.
+/// `UOR_R4_SIMD_REQUIRE=v3,v4` makes the test fail when a named level is missing (set on Wick).
+#[cfg(all(test, target_arch = "x86_64"))]
+mod simd_level_tests {
+    use super::*;
+    use crate::simd_level::{call2_at, call4_at, SimdLevel};
+
+    fn next(s: &mut u64) -> u64 {
+        *s = s.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+        *s >> 11
+    }
+
+    fn levels() -> Vec<SimdLevel> {
+        let all = [SimdLevel::Baseline, SimdLevel::V3, SimdLevel::V4];
+        if let Ok(req) = std::env::var("UOR_R4_SIMD_REQUIRE") {
+            for name in req.split(',') {
+                let lvl = all.iter().copied().find(|l| l.name() == name);
+                let lvl = lvl.unwrap_or_else(|| panic!("UOR_R4_SIMD_REQUIRE: unknown level {name}"));
+                assert!(lvl.available(), "required SIMD level {name} not detected on this CPU");
+            }
+        }
+        let got: Vec<SimdLevel> = all.into_iter().filter(|l| l.available()).collect();
+        eprintln!("simd_level_tests: levels tested {:?}", got.iter().map(|l| l.name()).collect::<Vec<_>>());
+        got
+    }
+
+    #[test]
+    fn every_level_matches_baseline_on_both_branches() {
+        const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
+        let levels = levels();
+        let mut seed = 0x0496_u64;
+        for dim in [64usize, 512] {
+            let lift = LiftingButterfly::new_seeded(dim, 0x496 ^ dim as u64, 32_767).unwrap();
+            let prep = PreparedButterflyV4::from_lifting(&lift);
+            let mut clamped_inputs = 0usize;
+            let mut clamped_runs = [0usize; 3];
+            for case in 0..400 {
+                // Case mix: small (unclamped), large spikes and full-range (clamped branch).
+                let x: Vec<i32> = (0..dim)
+                    .map(|_| {
+                        let r = next(&mut seed);
+                        match case % 4 {
+                            0 => (r % 4001) as i32 - 2000,
+                            1 => (r % 200_001) as i32 - 100_000,
+                            2 => (r as i32).wrapping_mul(97),
+                            _ => [ACT_CLAMP - 1, ACT_CLAMP, ACT_CLAMP + 1, -ACT_CLAMP, i32::MAX, i32::MIN][(r % 6) as usize],
+                        }
+                    })
+                    .collect();
+                let mut norm2 = 0u64;
+                let mut max_abs = 0u32;
+                for &v in &x {
+                    max_abs = max_abs.max(v.unsigned_abs());
+                    let a = i64::from(v);
+                    norm2 = norm2.wrapping_add((a * a) as u64);
+                }
+                if !(max_abs <= ACT_CLAMP as u32 && norm2 <= SAFE_NORM2) {
+                    clamped_inputs += 1;
+                }
+                let mut want = x.clone();
+                prep.forward_inplace_with_norm_body(&mut want, norm2, max_abs);
+                // The clamped leaf dispatches on the cached process level when reached through
+                // `forward_inplace_with_norm`, so it is also called directly at each level here.
+                let mut want_clamped = x.clone();
+                prep.forward_inplace_clamped_body(&mut want_clamped);
+                let mut want_lift = x.clone();
+                lift.forward_inplace_body(&mut want_lift).unwrap();
+                for &lvl in &levels {
+                    let mut got = x.clone();
+                    call4_at(
+                        lvl,
+                        &prep,
+                        got.as_mut_slice(),
+                        norm2,
+                        max_abs,
+                        PreparedButterflyV4::forward_inplace_with_norm_body,
+                        PreparedButterflyV4::forward_inplace_with_norm_v3,
+                        PreparedButterflyV4::forward_inplace_with_norm_v4,
+                    );
+                    assert_eq!(got, want, "prepared dim {dim} case {case} level {}", lvl.name());
+                    let mut got = x.clone();
+                    call2_at(
+                        lvl,
+                        &prep,
+                        got.as_mut_slice(),
+                        PreparedButterflyV4::forward_inplace_clamped_body,
+                        PreparedButterflyV4::forward_inplace_clamped_v3,
+                        PreparedButterflyV4::forward_inplace_clamped_v4,
+                    );
+                    assert_eq!(got, want_clamped, "clamped dim {dim} case {case} level {}", lvl.name());
+                    clamped_runs[lvl as usize] += 1;
+                    let mut got = x.clone();
+                    call2_at(
+                        lvl,
+                        &lift,
+                        got.as_mut_slice(),
+                        LiftingButterfly::forward_inplace_body,
+                        LiftingButterfly::forward_inplace_v3,
+                        LiftingButterfly::forward_inplace_v4,
+                    )
+                    .unwrap();
+                    assert_eq!(got, want_lift, "lifting dim {dim} case {case} level {}", lvl.name());
+                }
+            }
+            assert!(clamped_inputs >= 100, "dim {dim}: clamped branch ran {clamped_inputs} < 100 times");
+            for &lvl in &levels {
+                assert!(clamped_runs[lvl as usize] >= 100, "dim {dim}: clamped body ran {} < 100 times at {}", clamped_runs[lvl as usize], lvl.name());
+            }
+            eprintln!("simd_level_tests: dim {dim} clamped-branch inputs {clamped_inputs}; direct clamped-body runs per level {clamped_runs:?}");
+        }
     }
 }

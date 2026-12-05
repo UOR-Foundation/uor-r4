@@ -1,0 +1,6 @@
+dispatch-v4 r1: SIMD level v4 (forced by UOR_R4_SIMD) decode(128)=1039 tok/s replay_diffs=0 replay_diffs=0 
+static-v4   r1: decode(128)=1193 tok/s replay_diffs=0 replay_diffs=0 
+dispatch-v4 r2: SIMD level v4 (forced by UOR_R4_SIMD) decode(128)=1053 tok/s replay_diffs=0 replay_diffs=0 
+static-v4   r2: decode(128)=1181 tok/s replay_diffs=0 replay_diffs=0 
+dispatch-v4 r3: SIMD level v4 (forced by UOR_R4_SIMD) decode(128)=1051 tok/s replay_diffs=0 replay_diffs=0 
+static-v4   r3: decode(128)=1192 tok/s replay_diffs=0 replay_diffs=0 

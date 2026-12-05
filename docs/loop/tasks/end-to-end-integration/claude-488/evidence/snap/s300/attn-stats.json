@@ -1,0 +1,45 @@
+{
+  "artifact_sha256": "644652e6c293a417c4cdfd2d4ab26b9cd2caa73851eb0c64ea1f564a1c513422",
+  "far_rule": "attention step minus picked step >= 8",
+  "layers": [
+    {
+      "far_permille_all_picks": 900,
+      "far_permille_supported": 919,
+      "head_steps": 144128,
+      "layer": 2,
+      "mean_support_milli": 4020,
+      "picks": 1142720,
+      "supported_picks": 579406
+    },
+    {
+      "far_permille_all_picks": 905,
+      "far_permille_supported": 925,
+      "head_steps": 144128,
+      "layer": 4,
+      "mean_support_milli": 4475,
+      "picks": 1142720,
+      "supported_picks": 645113
+    },
+    {
+      "far_permille_all_picks": 904,
+      "far_permille_supported": 924,
+      "head_steps": 144128,
+      "layer": 6,
+      "mean_support_milli": 5198,
+      "picks": 1142720,
+      "supported_picks": 749316
+    },
+    {
+      "far_permille_all_picks": 903,
+      "far_permille_supported": 923,
+      "head_steps": 144128,
+      "layer": 8,
+      "mean_support_milli": 4972,
+      "picks": 1142720,
+      "supported_picks": 716644
+    }
+  ],
+  "prompts": 64,
+  "prompts_sha256": "c1953f8e0dc088d13d47de314f780681c18d31729a5fbd53209eec4000d7184e",
+  "schema": "uor-r4.claude-485-attn-stats/1"
+}
