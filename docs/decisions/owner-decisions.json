@@ -154,6 +154,22 @@
       ],
       "effect": "corrected by the owner at 15:24:17Z: the first message said \"money\", the owner meant \"Monday\". Work does not wait for the Monday review or for weekends; the next units start as soon as Stage 2's gate reads out, with red-team pre-registration as usual. The Monday review is a written checkpoint, not a start gate. Spend rules and the D94 rented-pod freeze are unchanged (lab's reading)",
       "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-pods-and-efficiency",
+      "time": "2026-12-05T15:27:29Z",
+      "status": "open",
+      "owner_words": [
+        "but yes, you may use runpods also, don't spend hundreds of dollars without informing me for a reason you want to spend that much, why it is makes sense, and why it is necessary for this exact point in the project to move it forward",
+        "you may use spend on pods for exploration to move the project forward",
+        "do not use pods just because you can though - use them if they are the appropriate option",
+        "wick still has a card and a cpu to use, if possible they should be the priority",
+        "we should always be optimizing our training to be faster, same with our testing and serving",
+        "unique ways to compute things quickly like converting to terenary modulu z/256z for bitwise popcount xor's and caley dickson to defeat the heavy matmul",
+        "operation efficiency is what ultimately will get us to the model we want"
+      ],
+      "effect": "Proposed number D95 (maintainer to confirm in docs/integration/DECISIONS.md). Amends D94: rented pods (Vast.ai first, RunPod allowed) are allowed for exploration that moves the project forward, only when they are the appropriate option; Wick GPU and CPU stay first. Before spend in the hundreds of dollars, tell Casey why, why it makes sense and why it is needed at this point. Existing caps (4 pods, $8/h, completion watcher) stay (lab's reading). Operation efficiency is a standing priority: workstream E in docs/program/PORTFOLIO.md. Candidate techniques stay inside the direction lock (lab's reading).",
+      "source": "owner message relayed in project thread (not in repository)"
     }
   ]
 }
