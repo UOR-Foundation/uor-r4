@@ -7,16 +7,16 @@ Status: a proposal to the coordinator. Nothing here is decided or started. M2 bl
 |---|---|---|
 | claude-496 | mean-frame ternary keys on the frozen trunk | KILL, 7/52 held out |
 | claude-501 | write gate at the name-end, keyed from its state | KILL at the training gate; the gate shut |
-| claude-502 | pair read over every position, no gate | KILL at the training gate; 22 to 24% of reads land off any name-end |
+| claude-502 | pair read over every position, no gate | KILL at the training gate; 22 to 24% of TRAIN reads (11 to 13% of validation reads) land off any name-end |
 | claude-503 | label-given probes for the name-end | NOT SEPARABLE; precision under 51%, a third of name interiors flagged |
 
-Two things held every time positions were **given**: the name-end state keys the right slot for unseen names (92 to 98% on each unit's own validation data) and a small pointer finds the value from there (95 to 97%). One thing failed every time positions were **not** given: finding the name-end. The probe says why this is unlikely to be a reader problem: a causal state at the last BPE of an unseen name cannot know the name is over.
+Two things held every time positions were **given**: the name-end state keys the right slot for unseen names (92 to 98% on each unit's own validation data) and a small pointer finds the value from there (94.5 to 97%). One thing failed every time positions were **not** given: finding the name-end. The probe adds that this is probably not only a ternary-reader problem: with labels given, linear and nearest-neighbour integer probes did not find it either. Why is not established; one hypothesis is that a causal state at the last BPE of a multi-BPE name cannot tell the name is over, but a lookahead probe did not fix it.
 
 None of this has held-out support. All of it is on generators A2 and A3; H2 block 1 and strict panel c are sealed and unspent.
 
 ## What should stop
 - Any further read that needs the name-end as a position (gates, pair reads, masks) on this snapshot.
-- Unit 2 as it was described (train a marking signal **at** the name-end). The boundary is not causally decidable at that position for an unseen multi-BPE name, so the signal would have to be learned per name token, which is what the token-identity baseline already does (59.7% recall, 0 on unseen final tokens).
+- Unit 2 as it was described (train a marking signal **at** the name-end). Four causal probes with the labels given did not find a transferable marking at that position, and if the boundary is not decidable there for a multi-BPE name (a hypothesis), a trained signal would be learned per name token, which is what the token-identity baseline already does (59.7% recall, 0 on unseen final tokens).
 
 ## Options (recommendation first)
 1. **Punctuation-anchored slots (recommended).** Move both ends of the read to positions that are found by token id and are causal: write one slot per clause **at its closing DOT** (the state there has seen the whole name and the value), and read **at the question mark** (the state there has seen the whole asked name). Localisation is then free; the burden moves to whether the trunk carries the actor's identity forward a few tokens to those two positions.

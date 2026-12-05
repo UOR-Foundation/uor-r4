@@ -45,10 +45,10 @@
   },
   "code_commit": "2fdff86be6c75b8dd5a5b59544fbecebc0a26d9b",
   "inputs_sha256": {
-    "/home/callard/work/claude/c502/out-a3/train-r1/frames.i32le": "d895ca761da8a429d8ee8c7a15e1a2226d35ec865259942efca7e745d8d924e8",
-    "/home/callard/work/claude/c502/out-a3/train-r1/rows.jsonl": "529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0",
-    "/home/callard/work/claude/c502/out-a3/val-r1/frames.i32le": "f8e2c70515bbdb3487e8f59647105c021186ebe53185262b2bce5be425c3c45c",
-    "/home/callard/work/claude/c502/out-a3/val-r1/rows.jsonl": "22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf"
+    "out-a3/train-r1/frames.i32le": "d895ca761da8a429d8ee8c7a15e1a2226d35ec865259942efca7e745d8d924e8",
+    "out-a3/train-r1/rows.jsonl": "529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0",
+    "out-a3/val-r1/frames.i32le": "f8e2c70515bbdb3487e8f59647105c021186ebe53185262b2bce5be425c3c45c",
+    "out-a3/val-r1/rows.jsonl": "22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf"
   },
   "recipe": {
     "bias_unit": 64,
