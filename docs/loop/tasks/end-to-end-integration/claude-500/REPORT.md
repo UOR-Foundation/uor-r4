@@ -7,7 +7,7 @@
 - **Classification: mechanism (this form of the shear), not instrument.**
   - The asm check shows the change did what it meant to. Main's v4 trunk has 36 `vpmuldq` and 33 `vpmovqd` narrows. E5's has 70 `vpmulld` and no narrows ([asm-check.txt](evidence/asm-check.txt)).
   - So the 32-bit lanes were emitted and they are slower. Two `vpmulld` plus the split's shift, mask and add cost more on Zen 5 than one `vpmuldq` plus a narrow. Each pair's three shears are serially dependent, which also lengthens the latency chain per shear.
-  - This closes the split form only. It does not close the idea of narrower shear arithmetic. One untested lead: NEON `sqrdmulh` on `alpha << 16` computes exactly `(alpha*b + 2^14) >> 15` with one corner (`alpha = b` sign-minimum) to guard. It would need intrinsics, and the butterfly modules forbid `unsafe`.
+  - This closes the split form only. It does not close the idea of narrower shear arithmetic. One untested lead: NEON `sqrdmulh` on `alpha << 16` computes exactly `(alpha*b + 2^14) >> 15` with one corner (`alpha = -32768` with `b = i32::MIN`) to guard. It would need intrinsics, and the butterfly modules forbid `unsafe`.
 - **Gate 4 (negative gate) was not run.** Its purpose is to show the identity test can fail before the code merges. The code does not merge, so I skipped it.
 - **Gate 1 had 37 edge `b` values, not the 64 the ORDER named.** After deduplication the edge list I wrote has 37 entries. They include every `bl = 0xFFFF` and sign-minimum case the red-team checked.
 
