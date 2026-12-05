@@ -16,6 +16,8 @@ pub mod butterfly_rotor;
 #[cfg(feature = "butterfly-research")]
 pub mod butterfly_kvread;
 #[cfg(feature = "butterfly-research")]
+pub mod butterfly_relation_transport;
+#[cfg(feature = "butterfly-research")]
 pub mod butterfly_attn;
 #[cfg(feature = "butterfly-research")]
 pub mod butterfly_rotor_v3;

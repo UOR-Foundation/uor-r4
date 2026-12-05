@@ -276,6 +276,8 @@ mod tests {
             q_zmid: vec![0; KV_KEY_DIM],
             c_out: vec![0; KV_KEY_DIM],
             c_zmid: vec![0; KV_KEY_DIM],
+            relation_raw_q: None,
+            relation_raw_c: None,
             u_out: vec![0; KV_KEY_DIM],
             u_zmid: vec![0; KV_KEY_DIM],
             picked: vec![3],
