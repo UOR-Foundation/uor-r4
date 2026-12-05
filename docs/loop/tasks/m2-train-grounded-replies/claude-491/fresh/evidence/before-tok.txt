@@ -1,0 +1,3 @@
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 800/1522 gstep=5366] win_loss_q15=199615 st_loss_q15=197426 tok/s=4941 lr_q8=3751
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 900/1522 gstep=5466] win_loss_q15=191453 st_loss_q15=196762 tok/s=4941 lr_q8=3665
+2026-12-05T11:52:23Z
