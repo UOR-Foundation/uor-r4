@@ -1,6 +1,6 @@
 # claude-495 report: bet 4 Step 0, explicit slot addressing [claude]
 
-Headline served: M2 blind complete correct replies, bar 52/128, best read 21/128. **This report moves no headline number and is not evidence about the bar.** Hardware (D84): CPU only, a cloud container, see the `lscpu` line in the PR description; trainer about 6 seconds per seed.
+Headline served: M2 blind complete correct replies, bar 52/128, best read 21/128. **This report moves no headline number and is not evidence about the bar.** Hardware (D84): CPU only, a cloud container with 4 vCPUs (Intel Xeon @ 2.30GHz); trainer about 6 seconds per seed.
 
 ## Negatives and limits first
 1. **The PASS is a precondition check and is reachable by construction.** Token type comes from the codebook block layout, clauses are cut by DOT, name codes are fixed hashes and the payload is the value code. What was learned is about 64 mask entries, about 40 cue/filler embeddings and one threshold. The red team said so before the run and the ORDER says so; nothing here counts toward the portfolio.
