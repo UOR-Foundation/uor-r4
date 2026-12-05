@@ -154,6 +154,16 @@
       ],
       "effect": "corrected by the owner at 15:24:17Z: the first message said \"money\", the owner meant \"Monday\". Work does not wait for the Monday review or for weekends; the next units start as soon as Stage 2's gate reads out, with red-team pre-registration as usual. The Monday review is a written checkpoint, not a start gate. Spend rules and the D94 rented-pod freeze are unchanged (lab's reading)",
       "source": "owner message relayed in project thread (not in repository)"
+    },
+    {
+      "id": "2026-12-05-quaternion-blocks-allowed",
+      "time": "2026-12-05T19:00:54Z",
+      "status": "open",
+      "owner_words": [
+        "two calls - 1, yes. 2, yes"
+      ],
+      "effect": "Answers two questions the PM put on a card. (1) Yes: per-block quaternion / Cayley-Dickson products count as allowed geometry under CHARTER 3.3 (lab's reading: not GEMM, no dense matrix product; the tensor-core/MMA ban stands and the no-softmax rule is unchanged). (2) Yes: merge the pods-with-notice rule (PR 4510, D95: Wick first, inform Casey before spend in the hundreds). Proposed number D96 for (1) (maintainer to confirm in docs/integration/DECISIONS.md).",
+      "source": "owner message relayed in project thread (not in repository)"
     }
   ]
 }
