@@ -1,0 +1,48 @@
+{
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "distinct_contexts": 3921,
+  "first_2000_targets_differing_from_tape": 0,
+  "kn_highest": 1,
+  "lab": "claude",
+  "name": "S735-kn1",
+  "orders": [
+    {
+      "context_sha256": "4a64ba3b71e1cf2d9e1b605f040f1806fe13029ab71b8771fa4da7241d8bcab7",
+      "contexts": 1,
+      "count_of_counts": [
+        8,
+        7,
+        11,
+        12
+      ],
+      "grams": 4077,
+      "order": 0,
+      "triple_sha256": "533af79b6929ed76beb0617398d9c856e3f749bc4dc757325ee4340b2c40fbb4"
+    },
+    {
+      "context_sha256": "14f3405d7bfa3c2294d35c3cf2c7a698850d8557114347279711d4eeaa24b5b8",
+      "contexts": 4078,
+      "count_of_counts": [
+        721322,
+        321382,
+        190878,
+        136408
+      ],
+      "grams": 2539137,
+      "order": 1,
+      "triple_sha256": "4d91d06dccb2c79a07cdc75c26fed8e083539fe23fb9f7031f62e791141ee5a5"
+    }
+  ],
+  "slice_sha256": "6e23ac9d5cfaf87a05381473de8adb9a62df3106314da6890c74037ddb08bdb1",
+  "tape_sha256": "76d1c266fd1a2fc1c682b9b3cedab55fa0ecae853df332dc0c1efcac68b5c5e7",
+  "target_is_top1": 1994364,
+  "target_is_top1_ppm": "184536",
+  "targets": 10807417,
+  "targets_differing_from_tape": 0,
+  "targets_whose_context_has_a_tied_maximum": 0,
+  "tie_rule": {
+    "model_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+    "order": "head slots of the model's vocabulary table"
+  },
+  "unit": "claude-506"
+}
