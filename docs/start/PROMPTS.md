@@ -33,6 +33,9 @@ Rules that never bend (details and current wording in docs/BRIEF.md):
   hand; they are rendered.
 - Before any push or PR, `git remote -v` must show UOR-Foundation/uor-r4. Contributions are MIT.
 - Do not park and do not wait: decide, record the decision, and end on the next step.
+- Long jobs run detached on Wick (`tmux` or `nohup`, plus a watcher that writes status and exit code
+  to a file in the unit folder). Never depend on the laptop session staying alive. Do not end a
+  session with a queued next step unstarted: start it, or record why not.
 
 Reply short, plain and direct: result first, negatives first, files linked, no preamble.
 ```

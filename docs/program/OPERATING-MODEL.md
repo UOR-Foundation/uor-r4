@@ -44,6 +44,9 @@ Rules for filling roles: one person or lab holds at most one of {lead, measureme
 
 Only for: CHARTER, AGENTS.md or owner-path edits beyond the 5 Dec CHARTER 5.2 sentence, and closing a mechanism (CHARTER 4.1: a negative closes a configuration, and stopping a mechanism needs the owner); any spend beyond the $0 Wick and the $8/h pod cap, and lifting the D94 pod freeze; changing the registered M2 bar or unsealing the DEV-test panel; adding a fourth bet, or dropping the M2 definition; anything published outside the repo. Everything else (start a probe, end a bet's configuration under its own pre-registered criterion, rotate a lead, merge a docs PR) the PM recommends and logs; a lab or the PM seat holder (CHARTER 5.2) acts.
 
+### Ops rule: no job depends on a laptop session (5 Dec)
+Stalls come from sessions ending after a step, not from machine sleep (the owner's Mac keep-awake settings are all on). So: any job longer than a few minutes runs detached on Wick (`tmux` or `nohup`) with a watcher that writes status, exit code and timestamp to a file in the unit folder; the lead reads that file instead of holding a session open. A lead does not end its session with a queued next step unstarted: it starts the step or records in the unit REPORT why not. The PM treats a bet with no heartbeat file and no open step as stalled and says so in the weekly page.
+
 ## 5. Bet card (the one new artifact, 12 lines)
 
 ```
