@@ -163,7 +163,15 @@ impl Loss {
         self.a + self.b + self.c + self.d + self.e
     }
 }
-pub fn item_loss(p: &Params, it: &Item, tau: i64, out: &mut Loss) {
+#[derive(Clone, Copy)]
+pub struct GateCfg {
+    pub num: i64,
+    pub den: i64,
+    pub balance: bool,
+    pub only: bool,
+}
+pub const GATE_501: GateCfg = GateCfg { num: 8, den: 1, balance: false, only: false };
+pub fn item_loss(p: &Params, it: &Item, tau: i64, g: GateCfg, out: &mut Loss) {
     let (o, l) = (&it.obs, &it.lab);
     let c = p.c as i64;
     let gd = gdots(p, o);
@@ -172,14 +180,16 @@ pub fn item_loss(p: &Params, it: &Item, tau: i64, out: &mut Loss) {
     if let Some(q) = l.qname_end {
         pos.push(q);
     }
+    let gm = c * g.num / g.den;
+    let wpos = if g.balance && !pos.is_empty() { ((o.qm + 1 - pos.len()) / pos.len()).max(1) as i64 } else { 1 };
     for t in 0..=o.qm {
         if pos.contains(&t) {
-            out.a += (p.theta + 8 * c - gd[t]).max(0);
+            out.a += wpos * (p.theta + gm - gd[t]).max(0);
         } else {
-            out.a += (gd[t] - p.theta + 8 * c).max(0);
+            out.a += (gd[t] - p.theta + gm).max(0);
         }
     }
-    if l.name_ends.is_empty() {
+    if l.name_ends.is_empty() || g.only {
         return;
     }
     let qp = qpos_of(&gd, o);
@@ -219,10 +229,10 @@ pub fn item_loss(p: &Params, it: &Item, tau: i64, out: &mut Loss) {
         }
     }
 }
-pub fn batch_loss(p: &Params, items: &[&Item], tau: i64) -> i64 {
+pub fn batch_loss(p: &Params, items: &[&Item], tau: i64, g: GateCfg) -> i64 {
     let mut l = Loss { a: 0, b: 0, c: 0, d: 0, e: 0 };
     for it in items {
-        item_loss(p, it, tau, &mut l);
+        item_loss(p, it, tau, g, &mut l);
     }
     l.total()
 }
@@ -337,6 +347,10 @@ pub fn acc(p: &Params, items: &[Item]) -> (u64, u64) {
     (k, n)
 }
 pub struct TrainCfg {
+    pub gate_margin_c_num: i64, // gate margin = c * num / den (claude-501 registered 8/1; claude-502 amends it)
+    pub gate_margin_c_den: i64,
+    pub gate_balance: bool,     // weight the positive gate hinge by floor(negatives/positives) per item (claude-502)
+    pub gate_only: bool,        // diagnosis: only the gate mask and theta move, loss = hinge (a)
     pub patience: usize,
     pub max_sweeps: usize,
     pub minibatch: usize,
@@ -345,7 +359,7 @@ pub struct TrainCfg {
 }
 impl Default for TrainCfg {
     fn default() -> Self {
-        TrainCfg { patience: 600, max_sweeps: 4000, minibatch: 512, threads: 4, log_every: 25 }
+        TrainCfg { gate_margin_c_num: 8, gate_margin_c_den: 1, gate_balance: false, gate_only: false, patience: 600, max_sweeps: 4000, minibatch: 512, threads: 4, log_every: 25 }
     }
 }
 /// Steepest counterfactual descent: per sweep every move is evaluated on one minibatch; the best strictly improving move is applied.
@@ -355,15 +369,17 @@ pub fn train(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut 
 /// returns (selected by validation, last state)
 pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut dyn FnMut(String)) -> (Params, Params) {
     let mut p = init(seed, train);
-    let moves = all_moves(p.c);
+    let g = GateCfg { num: cfg.gate_margin_c_num, den: cfg.gate_margin_c_den, balance: cfg.gate_balance, only: cfg.gate_only };
+    let moves: Vec<Move> = all_moves(p.c).into_iter().filter(|m| !cfg.gate_only || matches!(m, Move::Mask(0, _, _) | Move::Theta(_))).collect();
     let mut rng = Rng(splitmix(seed * 104729 + 7));
-    let mut best = (acc(&p, val).0, p.clone());
+    let monitor = |p: &Params| -> u64 { if cfg.gate_only { gate_score(p, val) } else { acc(p, val).0 } };
+    let mut best = (monitor(&p), p.clone());
     let mut since = 0usize;
     for sweep in 0..cfg.max_sweeps {
         let idx: Vec<usize> = (0..cfg.minibatch.min(train.len())).map(|_| rng.below(train.len())).collect();
         let mb: Vec<&Item> = idx.iter().map(|&i| &train[i]).collect();
         let tau = tau_cur(&p, &mb);
-        let base = batch_loss(&p, &mb, tau);
+        let base = batch_loss(&p, &mb, tau, g);
         let mut res: Vec<i64> = vec![i64::MAX; moves.len()];
         let nt = cfg.threads.max(1);
         std::thread::scope(|s| {
@@ -374,7 +390,7 @@ pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut
                 s.spawn(move || {
                     for (j, slot) in ch.iter_mut().enumerate() {
                         if let Some(q) = apply(p, moves[base_i + j]) {
-                            *slot = batch_loss(&q, mb, tau);
+                            *slot = batch_loss(&q, mb, tau, g);
                         }
                     }
                 });
@@ -391,12 +407,12 @@ pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut
             p = apply(&p, moves[bi]).unwrap();
         }
         if sweep % cfg.log_every == 0 || bi == usize::MAX {
-            let (k, n) = acc(&p, val);
+            let k = monitor(&p);
             if k > best.0 {
                 best = (k, p.clone());
                 since = 0;
             }
-            log(format!("sweep {} loss {} -> {} tau_cur {} val {}/{} best {}", sweep, base, bl, tau, k, n, best.0));
+            log(format!("sweep {} loss {} -> {} tau_cur {} val {} best {}", sweep, base, bl, tau, k, best.0));
         }
         since += 1;
         if since >= cfg.patience {
@@ -404,11 +420,20 @@ pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut
             break;
         }
     }
-    let (k, _) = acc(&p, val);
+    let k = monitor(&p);
     if k >= best.0 {
         best = (k, p.clone());
     }
     (best.1, p)
+}
+/// gate-only monitor: items whose written set equals the true name-end set and whose question argmax is the true question name-end
+pub fn gate_score(p: &Params, items: &[Item]) -> u64 {
+    items.iter().filter(|it| {
+        let (o, l) = (&it.obs, &it.lab);
+        let gd = gdots(p, o);
+        let wr = written_of(p, &gd, o, Mode::Gate);
+        wr == l.name_ends && l.qname_end.map_or(true, |q| qpos_of(&gd, o) == q)
+    }).count() as u64
 }
 /// Diagnosis on labelled A2 data only (never on a sealed panel): per-hinge loss, gate separation, component accuracies.
 pub fn diag(p: &Params, items: &[Item]) -> serde_json::Value {
@@ -417,7 +442,7 @@ pub fn diag(p: &Params, items: &[Item]) -> serde_json::Value {
     let refs: Vec<&Item> = items.iter().collect();
     let tau = tau_cur(p, &refs);
     for it in &refs {
-        item_loss(p, it, tau, &mut l);
+        item_loss(p, it, tau, GATE_501, &mut l);
     }
     let (mut pos, mut neg): (Vec<i64>, Vec<i64>) = (vec![], vec![]);
     let (mut ne_tot, mut ne_written, mut written_tot, mut q_ok, mut q_n) = (0u64, 0u64, 0u64, 0u64, 0u64);
@@ -596,7 +621,7 @@ pub mod synth {
         let cut = all.len() * 2 / 3;
         let mut tr = all;
         let va = tr.split_off(cut);
-        let cfg = TrainCfg { patience: 200, max_sweeps: 400, minibatch: 96, threads: 4, log_every: 10 };
+        let cfg = TrainCfg { patience: 200, max_sweeps: 400, minibatch: 96, threads: 4, log_every: 10, ..TrainCfg::default() };
         let mut p = train(3, &tr, &va, &cfg, &mut |_| {});
         p.tau = choose_tau(&p, &tr);
         (p, tr, va)

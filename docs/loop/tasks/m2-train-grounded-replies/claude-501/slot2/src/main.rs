@@ -55,6 +55,17 @@ fn main() {
                 "init_val": model::diag(&init, &va), "last_val": model::diag(&last, &va), "selected_val": model::diag(&sel, &va),
                 "last_val_acc_rejection_off": model::acc(&last, &va).0})).unwrap());
         }
+        Some("gatefit") => {
+            // gatefit SEED TRAIN_DIR VAL_DIR NUM DEN : A2-only diagnosis. Trains the gate alone (hinge a, balanced) with margin c*NUM/DEN.
+            let seed: u64 = a[2].parse().unwrap();
+            let (tr, va) = (data::load(&a[3], false), data::load(&a[4], false));
+            let cfg = model::TrainCfg { gate_margin_c_num: a[5].parse().unwrap(), gate_margin_c_den: a[6].parse().unwrap(), gate_balance: true, gate_only: true, ..Default::default() };
+            let (sel, last) = model::train2(seed, &tr, &va, &cfg, &mut |_| {});
+            let d = |p: &model::Params| { let v = model::diag(p, &va); serde_json::json!({"exact_items": model::gate_score(p, &va), "items": va.len(),
+                "name_ends_written": v["name_ends_written"], "written_total": v["written_total"], "query_pos_correct": v["query_pos_correct"],
+                "gate_minus_theta_over_c": v["gate_minus_theta_over_c"], "theta_over_c": v["theta_over_c"]}) };
+            println!("{}", serde_json::to_string(&serde_json::json!({"seed": seed, "margin_c": [cfg.gate_margin_c_num, cfg.gate_margin_c_den], "selected": d(&sel), "last": d(&last)})).unwrap());
+        }
         Some("score") => {
             // score SEED PARAMS_JSON ITEMS_DIR TRAIN_DIR
             let seed: u64 = a[2].parse().unwrap();
