@@ -49,6 +49,51 @@ Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/blind12
 - plan.json `62624bd26c86c1d19e868cceea1f9372a6b081db1c0814c60ee5f0332b693395` (121,928 B)
 Reads: none. Scheduled read: one, by the measurement owner, of a saved integrated model.
 
+## strict-fresh-20261205c (sealed 5 Dec 2026 by fresh-context builders on Wick; no lead has read the rows) [claude]
+Status: **sealed, unread; reserved for the bet 4 successor unit (id to follow); no unit scores it before that lead freezes and commits its model.** It was built for bet 4 Step 2 (claude-501); that unit closed as KILL and will not use it.
+
+Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/strict-fresh-20261205c/`. Files are 440, the directory is 550, and `sha256sum -c SHA256SUMS` gives 7 OK. A new secret seed was used and is not reported. Every record's `seed` field is the `sha256:` commitment to the seed, the same in every record, not the seed itself. Tokenizer a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377, checked with the real tokenizer. Validator `SUMMARY pass=35 fail=0 unverified=0`. Generator count line: repo_files=141142 name_candidates=217 pair_groups=23 value_candidates=435.
+- STRICT-FRESH-24 `strict-fresh-24.jsonl` `d3d0b7c18f136b487dd69273c2100e0c2485fb69adb3ed7b1384cd90ace25a2c` (14,136 B, 24 records)
+- REPHRASED-FRESH-32 `rephrased-fresh-32.jsonl` `1b92809d8de5b4113ee4179b2ee0a23b5cef58cba931d19ce7890f90cf744c61` (22,560 B, 32 records)
+- generator `generate.py` `e2e62111b96acf4f55f5ddb2bb9041f53fb828621eb4a86b3202fbb04784b700` (b's, plus `--exclude`, `--value-pool` and `--top-ids`)
+- validator `validate.py` `5465ef486c328379eaf71a79679fb3ddde336daab1aead7e0af4930026de6db6`
+- `value-candidates.txt` `c5cbd5d8d6cf66ef9169430cf3f38c1a7531028676c31bb8f0a41a20f212fb1a` (435 words)
+- `exclude-used-v3.txt` `8095f6eeb1e987e79c2750ea44328297d2ce3cb57703692b16d44870e42afca7` (3,227 words)
+- `top2000-ids.txt` `cf664883fdd71f1dd2e302ab36e5e17d478cb40070351183f6a0536491a299f2`
+- `SHA256SUMS` `cb03b0266467d3c98219c8f697e5bfb91a0f0e5bc526ac194a909473dbb6daf1`
+- The candidate counter `c501-work/tmp/litsplit2.py` `73440c5917456f24630e88df77be33fefbb616d30300684deea1bf123f9c2539` is kept on Wick outside the sealed directory.
+
+**Difference from b: the value rule.** b's rule was single-BPE dictionary words that appear nowhere in the repo. That rule could not be met. Only 79 single-token dictionary words pass b's repo literal ban, and earlier rosters had used all 79; bet 3 TRAIN alone holds 61 of them as gold or rival values. The coordinator's rule for c (5 Dec 21:28Z), as decided:
+- Values are dictionary words (/usr/share/dict/words, `[a-z]{3,10}`, as in b) that are a single token under a9fb13f7. The following are removed:
+  - (a) every word of a repo roster file or of `docs/labs/m2-fresh-heldout-panel/`;
+  - (b) every word that occupies a name or value field (gold and rival/distractor included) in an earlier panel or training record. Sources: the rows of strict-fresh v1 and b, the sealed blind128 rows, bet 3 TRAIN `.gold`/`.exchanged` (claude-498 on Wick, numbered claude-499 in the repo), claude-496 `a1-train`/`a1-val` `.facts[].name`/`.facts[].value`/`.answer`, the claude-490a1..494 data, claude-498 `s0/` including `used_words.txt`, and the bet 4 lead's `pool-a2-nouns.txt`/`pool-h2-nouns.txt` (PR #4541; these remove 0 beyond the rest);
+  - (c) the 2,000 most frequent token ids, counted over the first 200M ids of the c420 TRAIN stream.
+- b's other literal bans (every word of string literals in task/lab code, and single-word code strings) do not apply to values.
+- Names keep b's full rule: nowhere in the repo, pairs share a final BPE, and they are not in (b).
+- **Definition of "fresh" for c:** a value never appeared in a roster, a panel, or a name/value field of any training record. It may have appeared as ordinary filler text in training data or in repo prose and code.
+- Candidates at each step: 52,271 dictionary words → 2,112 single token → 1,565 after (a) → 683 after (b) → 435 after (c). 14 values were drawn.
+
+**Checks.** Overlap of the 28 new names and values (case-insensitive) with the rows of v1, b and blind128 (its 5 json files): 0, 0 and 0. The validator checks every value independently for single BPE, (a), (b) and (c). It also checks names against the whole repo, b's literal ban, and (b).
+
+**Item format (schema only; placeholders, no row).** One JSON object per line, with the same keys in both files:
+- `id` str, shaped `<panel>-<letters>-NN-xN-xN-xN-xN`
+- `panel` str: `STRICT-FRESH-24` or `REPHRASED-FRESH-32`
+- `article` int: 3 articles in STRICT (0..2, 8 records each) and 4 in REPHRASED (0..3, 8 each)
+- `actors` [str, str] = [{A}, {B}], a name pair sharing a final BPE
+- `values` [str, str] = [{V1}, {V2}]
+- `asked_actor` str: one of `actors`, index 0 or 1, balanced
+- `gold` str: the value at the same index as `asked_actor` in `values`, so the gold answer is `.gold`
+- `exchanged` str: the other value, the rival
+- `side` int 0/1 (balanced), `reverse` bool (balanced), `swap` bool (balanced)
+- `template` str: a short form label of 3 to 4 words, the same in every record of a file, not a format string
+- `prompt` str (the rendered fact and question text) and `prompt_wrap` str (the chat-wrapped prompt)
+- `clauses`: null in STRICT, list[str] in REPHRASED (the inserted clause)
+- `seed` str: the sha256 commitment
+- Fact order is encoded by `reverse`, value assignment by `swap`, and the question variant by `side` and `asked_actor`. These roles are read from b's generator, which sits in the sealed directory and can be read without opening rows. Confirm them there before writing a converter. Both the counted fields and the validator's "prompt re-renders from template" check pass.
+
+**Caveats.** The builders' attempt count is not known: the output was cut, and the validator output kept is from the passing attempt. Building took four fresh-context subagents. Two of them stopped at their context limit before writing anything. Only the last one drew the panel, and no lead saw a row, name, value or the seed. The repo snapshot used for the checks was main `d402be9a` plus the docs of four unmerged bet branches, indexed with `git add -A -f`, which makes the checks stricter.
+Reads: none.
+
 ## strict-fresh-20261205b (sealed 5 Dec 2026 by fresh-context builders; the bet 3 lead has not read the rows) [claude]
 Files on Wick in `/mnt/plexpool/uor-r4-archive/uor-r4-panels/strict-fresh-20261205b/` (outside git, read-only, `SHA256SUMS` checks OK), with the generator and validator. New secret seed, not reported. Validator against tokenizer a9fb13f7… and the repo: `SUMMARY pass=32 fail=0 unverified=0`. Overlap with the withdrawn panel: 0 of 14 names, 0 of 14 values.
 - STRICT-FRESH-24 (24 elections, new identities, S25 form): `strict-fresh-24.jsonl` sha256 `4dab5f26ca908269f9e8e19dca57b50a0e332462b59dce0f6b447cecc457b30a` (13,920 B)
