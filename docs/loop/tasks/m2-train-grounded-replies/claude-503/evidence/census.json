@@ -1,0 +1,44 @@
+{
+  "clause_signatures": {
+    "name_mid_clause": {
+      "held": 2,
+      "total": 5
+    },
+    "name_opens_clause": {
+      "held": 7,
+      "total": 19
+    },
+    "no_fact": {
+      "held": 6,
+      "total": 16
+    }
+  },
+  "distinct_names": 122,
+  "gated_group_sizes_val": {
+    "first_written_after_another_clause": 208,
+    "first_written_opening_clause": 392,
+    "holdout_mid_clause_name_ends": 180,
+    "unseen_final_token_name_ends": 845
+  },
+  "groups_under_100": [],
+  "stop_and_ask": false,
+  "train": {
+    "ambiguous_skipped": 0,
+    "kept_for_holdout_fit": 72741,
+    "name_end_token_ids": 63,
+    "name_ends": 8755,
+    "passages": 2500,
+    "positions": 112357
+  },
+  "val": {
+    "ambiguous_name_ends": 0,
+    "ambiguous_skipped": 0,
+    "multi_bpe_name_ends": 2006,
+    "name_ends": 2096,
+    "nonfinal_name_bpe": 4509,
+    "passages": 600,
+    "passages_with_an_ambiguous_position": 0,
+    "positions": 27221,
+    "positions_in_held_clauses": 9543
+  }
+}
