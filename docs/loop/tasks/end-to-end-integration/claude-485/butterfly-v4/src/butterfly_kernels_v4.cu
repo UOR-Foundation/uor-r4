@@ -398,10 +398,73 @@ __device__ __forceinline__ int32_t givens_dbeta_dalpha_q15_dev(int32_t alpha) {
     return (int32_t)q;
 }
 
+// Givens beta table (claude-504). `beta` and `dbeta/dalpha` depend only on the int16 shear, and
+// the shears change only in `bfy_v4_adamw_update_kernel`. `bfy_v4_givens_table_kernel` therefore
+// fills one entry per flat weight index from the same device functions, after the weight upload
+// and after every AdamW step, on the one stream. Every shear pointer the lifting functions
+// receive is derived from the kernel's `weights` argument, so `shears - w0` is its flat index.
+struct GivensTab {
+    const int16_t* w0;
+    const int16_t* beta;
+    const int32_t* dbeta;
+    uint64_t n;
+};
+__device__ GivensTab g_givens_tab;
+
+extern "C" __global__ void bfy_v4_givens_table_kernel(
+    const int16_t* __restrict__ weights,
+    uint64_t n,
+    int16_t* __restrict__ beta_tab,
+    int32_t* __restrict__ dbeta_tab
+) {
+    if (blockIdx.x == 0U && threadIdx.x == 0U) {
+        GivensTab t;
+        t.w0 = weights;
+        t.beta = beta_tab;
+        t.dbeta = dbeta_tab;
+        t.n = n;
+        g_givens_tab = t;
+    }
+    uint64_t step = (uint64_t)gridDim.x * (uint64_t)blockDim.x;
+    for (uint64_t k = (uint64_t)blockIdx.x * (uint64_t)blockDim.x + (uint64_t)threadIdx.x; k < n; k += step) {
+        int32_t a = (int32_t)weights[k];
+        beta_tab[k] = (int16_t)givens_beta_q15_dev(a);
+        dbeta_tab[k] = givens_dbeta_dalpha_q15_dev(a);
+    }
+}
+
+// Staleness check: counts the indices whose table entry differs from a fresh computation.
+extern "C" __global__ void bfy_v4_givens_table_check_kernel(
+    const int16_t* __restrict__ weights,
+    uint64_t n,
+    const int16_t* __restrict__ beta_tab,
+    const int32_t* __restrict__ dbeta_tab,
+    unsigned long long* __restrict__ stale
+) {
+    uint64_t step = (uint64_t)gridDim.x * (uint64_t)blockDim.x;
+    unsigned long long local = 0ULL;
+    for (uint64_t k = (uint64_t)blockIdx.x * (uint64_t)blockDim.x + (uint64_t)threadIdx.x; k < n; k += step) {
+        int32_t a = (int32_t)weights[k];
+        if ((int32_t)beta_tab[k] != givens_beta_q15_dev(a) || dbeta_tab[k] != givens_dbeta_dalpha_q15_dev(a)) {
+            local += 1ULL;
+        }
+    }
+    if (local != 0ULL) atomicAdd(stale, local);
+}
+
+__device__ __forceinline__ uint64_t givens_tab_base(const int16_t* shears, uint32_t stages, uint32_t half_dim) {
+    uint64_t base = (uint64_t)(shears - g_givens_tab.w0);
+#ifdef BFY_GIVENS_TABLE_RANGE_CHECK
+    if (shears < g_givens_tab.w0 || base + (uint64_t)stages * (uint64_t)half_dim > g_givens_tab.n) __trap();
+#endif
+    return base;
+}
+
 __device__ void block_lifting_forward(int32_t* x, const int16_t* shears, uint32_t dim, uint32_t stages) {
     uint32_t tid = threadIdx.x;
     uint32_t bdim = blockDim.x;
     uint32_t half_dim = dim >> 1;
+    const int16_t* beta_tab = g_givens_tab.beta + givens_tab_base(shears, stages, half_dim);
     for (uint32_t s = 0U; s < stages; ++s) {
         uint32_t stride = 1U << s;
         uint32_t stage_base = s * half_dim;
@@ -412,7 +475,7 @@ __device__ void block_lifting_forward(int32_t* x, const int16_t* shears, uint32_
             uint32_t j = i + stride;
             int32_t alpha_i32 = (int32_t)shears[stage_base + p];
             int64_t alpha = (int64_t)alpha_i32;
-            int64_t beta = (int64_t)givens_beta_q15_dev(alpha_i32);
+            int64_t beta = (int64_t)beta_tab[stage_base + p];
             int32_t a = x[i];
             int32_t b = x[j];
             int32_t a1 = (int32_t)((uint32_t)a + (uint32_t)round_shift_q15(alpha * (int64_t)b));
@@ -436,6 +499,9 @@ __device__ void block_lifting_backward(
     uint32_t tid = threadIdx.x;
     uint32_t bdim = blockDim.x;
     uint32_t half_dim = dim >> 1;
+    uint64_t tab_base = givens_tab_base(shears, stages, half_dim);
+    const int16_t* beta_tab = g_givens_tab.beta + tab_base;
+    const int32_t* dbeta_tab = g_givens_tab.dbeta + tab_base;
     for (int s = (int)stages - 1; s >= 0; --s) {
         uint32_t su = (uint32_t)s;
         uint32_t stride = 1U << su;
@@ -448,8 +514,8 @@ __device__ void block_lifting_backward(
             uint32_t w_idx = stage_base + p;
             int32_t alpha_i32 = (int32_t)shears[w_idx];
             int64_t alpha = (int64_t)alpha_i32;
-            int64_t beta = (int64_t)givens_beta_q15_dev(alpha_i32);
-            int64_t dbeta_da = (int64_t)givens_dbeta_dalpha_q15_dev(alpha_i32);
+            int64_t beta = (int64_t)beta_tab[w_idx];
+            int64_t dbeta_da = (int64_t)dbeta_tab[w_idx];
 
             int32_t a2 = x_out[i];
             int32_t b1 = x_out[j];

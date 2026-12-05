@@ -1,0 +1,17 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4342274 E1_all=6032610 E1_nov=4295892 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 97/97 gstep=97] win_loss_q15=1186737 st_loss_q15=1186737 tok/s=5051 lr_q8=8192
+[v4 stage 1 DONE in 629s] chat-v0-p2=3432124 top1=33‰ E1_all=4476260 E1_nov=3710632 shuf_delta=33629 gold_eos=0/82 win_mid=1186737 win_last=1186737
+real	11m57.784s
+user	11m49.289s
+===
+b128
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 47/47 gstep=47] win_loss_q15=1408479 st_loss_q15=1408479 tok/s=10011 lr_q8=8192
+[v4 stage 1 DONE in 307s] chat-v0-p2=3473624 top1=30‰ E1_all=4578890 E1_nov=3752103 shuf_delta=36123 gold_eos=0/82 win_mid=1408479 win_last=1408479
+real	6m36.887s
+b256
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 22/22 gstep=22] win_loss_q15=1644082 st_loss_q15=1644082 tok/s=10024 lr_q8=8192
+[v4 stage 1 DONE in 287s] chat-v0-p2=3646060 top1=29‰ E1_all=4912878 E1_nov=3753442 shuf_delta=28375 gold_eos=0/82 win_mid=1644082 win_last=1644082
+real	6m17.126s
+547b317a806c1c5ac00ce5ee645b0cd4aadbd104027edd04423b3c606cb31363  out/train100.nsys-rep
+c995ad6dd326c0f2132b41dc2dffdc3c08e1e4f741898468c2606cd5625b0fb4  in/home/callard/work/claude/c488/target-cuda/release/butterfly-v4

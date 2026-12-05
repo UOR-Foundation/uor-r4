@@ -987,6 +987,17 @@ fn eval_e4_checkable_cpu(prepared: &ButterflyV4Prepared, tok: &ByteBpeTokenizer)
 // carryover + mid-stream & t==0 BOS resets, 4x-EOS SFT, and ButterflyV4Prepared!
 // ---------------------------------------------------------------------------
 
+/// claude-504 gate 1: the GPU Givens table equals the CPU reference for all 65,536 int16 shears.
+#[cfg(feature = "cuda")]
+fn cmd_givens_table_check() -> Res<()> {
+    let (bad_beta, bad_dbeta) = cuda_backend::gpu::givens_table_exhaustive_check()?;
+    println!("givens-table-check: 65536 alphas, beta mismatches={bad_beta}, dbeta mismatches={bad_dbeta}");
+    if bad_beta != 0 || bad_dbeta != 0 {
+        return Err("givens table differs from the CPU reference".into());
+    }
+    Ok(())
+}
+
 #[cfg(feature = "cuda")]
 fn cmd_finite(args: &[String]) -> Res<()> {
     let out_path = PathBuf::from(flag_val(args, "--out")?);
@@ -2730,6 +2741,11 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             win_loss_mid,
             win_loss_last
         );
+        let givens_stale = gpu.givens_table_stale_count()?;
+        println!("[v4 stage {stage_num}] givens_table_stale={givens_stale}");
+        if givens_stale != 0 {
+            return Err(format!("Givens table stale at {givens_stale} weight indices (claude-504)"));
+        }
         if let Some(dir) = &stage_ckpt_dir {
             // A stage save is insurance, never a result: a failed write is reported and the
             // run goes on, so a long run is not lost to it.
@@ -3165,6 +3181,8 @@ fn main() -> Res<()> {
         #[cfg(feature = "cuda")]
         "gate0-train" => gate0::cmd_gate0_train(&args[2..]),
         "ptx-scan" => ptx_scan::cmd_ptx_scan(&args[2..]),
+        #[cfg(feature = "cuda")]
+        "givens-table-check" => cmd_givens_table_check(),
         #[cfg(feature = "cuda")]
         "replay-prompts" => replay485::cmd_replay_prompts(&args[2..]),
         "replay-digest" => replay485::cmd_replay_digest(&args[2..]),
