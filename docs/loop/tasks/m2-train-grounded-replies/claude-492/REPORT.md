@@ -46,3 +46,6 @@ Any next unit needs a fresh protocol and Casey's agreement for GPU work. This KI
 
 ## Stage 2 (claude-488) reading
 Before the run, the log read 4,920 tok/s at gstep 5566 (12:10:06 UTC), with nvidia-smi at 100 % / 145 W / 4,710 MiB, and no probe running. The first log line after the run read **4,871 tok/s** at gstep 5666 (12:14:27 UTC), with nvidia-smi at 100 % / 187 W / 5,143 MiB: a 1.0 % drop in the logged figure. If that figure is a stage-cumulative mean, the last 100 steps ran at about 4,430 tok/s, roughly 10 % slower. This run used 4 cores at nice 10 for 15 s of the roughly 10-minute window, which cannot explain 10 %. At 12:14:37 UTC a second GPU process was on the card, `c7_gpu_e8_master` (pid 3097074, 428 MiB), which is not this unit; GPU memory and power rose with it. Evidence in `a20/evidence/after-tok.txt`. Wick work dir: 67 MB.
+
+## Headline and sealed panels
+Headline unchanged: M2 R1 blind stays at 21/128 (bar 52/128). The S21 TEST panel and the blind M2 panels were not opened. All counts are on one template family (3 articles, 6 names); the S25 identities were already seen in earlier research.
