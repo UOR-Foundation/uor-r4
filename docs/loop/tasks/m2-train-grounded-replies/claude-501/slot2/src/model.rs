@@ -350,6 +350,10 @@ impl Default for TrainCfg {
 }
 /// Steepest counterfactual descent: per sweep every move is evaluated on one minibatch; the best strictly improving move is applied.
 pub fn train(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut dyn FnMut(String)) -> Params {
+    train2(seed, train, val, cfg, log).0
+}
+/// returns (selected by validation, last state)
+pub fn train2(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut dyn FnMut(String)) -> (Params, Params) {
     let mut p = init(seed, train);
     let moves = all_moves(p.c);
     let mut rng = Rng(splitmix(seed * 104729 + 7));
@@ -404,7 +408,68 @@ pub fn train(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut 
     if k >= best.0 {
         best = (k, p.clone());
     }
-    best.1
+    (best.1, p)
+}
+/// Diagnosis on labelled A2 data only (never on a sealed panel): per-hinge loss, gate separation, component accuracies.
+pub fn diag(p: &Params, items: &[Item]) -> serde_json::Value {
+    let c = p.c as i64;
+    let mut l = Loss { a: 0, b: 0, c: 0, d: 0, e: 0 };
+    let refs: Vec<&Item> = items.iter().collect();
+    let tau = tau_cur(p, &refs);
+    for it in &refs {
+        item_loss(p, it, tau, &mut l);
+    }
+    let (mut pos, mut neg): (Vec<i64>, Vec<i64>) = (vec![], vec![]);
+    let (mut ne_tot, mut ne_written, mut written_tot, mut q_ok, mut q_n) = (0u64, 0u64, 0u64, 0u64, 0u64);
+    let (mut key_ok, mut key_n, mut ptr_ok, mut ptr_n) = (0u64, 0u64, 0u64, 0u64);
+    // ideal ternary gate gap: sum over dims of |mean(name-end) - mean(other)|
+    let (mut sp, mut sn) = (vec![0i64; D], vec![0i64; D]);
+    let (mut np_, mut nn) = (0i64, 0i64);
+    for it in items {
+        let (o, lb) = (&it.obs, &it.lab);
+        let gd = gdots(p, o);
+        let mut ps = lb.name_ends.clone();
+        if let Some(q) = lb.qname_end {
+            ps.push(q);
+        }
+        for t in 0..=o.qm {
+            let isp = ps.contains(&t);
+            if isp { pos.push(gd[t] - p.theta) } else { neg.push(gd[t] - p.theta) }
+            for d in 0..D {
+                let v = (o.frames[t][d] - p.mu[d]) as i64;
+                if isp { sp[d] += v } else { sn[d] += v }
+            }
+            if isp { np_ += 1 } else { nn += 1 }
+        }
+        let wr = written_of(p, &gd, o, Mode::Gate);
+        written_tot += wr.len() as u64;
+        ne_tot += lb.name_ends.len() as u64;
+        ne_written += lb.name_ends.iter().filter(|t| wr.contains(t)).count() as u64;
+        if let (Some(qe), true) = (lb.qname_end, lb.real) {
+            q_n += 1;
+            if qpos_of(&gd, o) == qe { q_ok += 1 }
+            // key with oracle slots and oracle query, rejection off
+            let pr = read(p, o, &lb.name_ends, qe, true, &p.m[K], &p.m[Q], false);
+            key_n += 1;
+            if pr.slot == lb.asked.map(|a| lb.name_ends[a]) { key_ok += 1 }
+        }
+        if lb.real {
+            for (i, &t) in lb.name_ends.iter().enumerate() {
+                ptr_n += 1;
+                if window_best(p, o, t, &lb.name_ends, true) == Some(lb.value_steps[i]) { ptr_ok += 1 }
+            }
+        }
+    }
+    let gap: i64 = (0..D).map(|d| (sp[d] / np_.max(1) - sn[d] / nn.max(1)).abs()).sum();
+    let pc = |v: &mut Vec<i64>, a: usize| percentile(v, a, 100) / c.max(1);
+    serde_json::json!({"c": c, "theta_over_c": p.theta / c.max(1), "tau_cur": tau,
+        "hinge": {"a_gate": l.a, "b_key": l.b, "c_key_tau": l.c, "d_nosrc": l.d, "e_pointer": l.e},
+        "gate_minus_theta_over_c": {"pos_p10": pc(&mut pos, 10), "pos_p50": pc(&mut pos, 50), "pos_p90": pc(&mut pos, 90),
+                                     "neg_p10": pc(&mut neg, 10), "neg_p50": pc(&mut neg, 50), "neg_p90": pc(&mut neg, 90), "neg_p99": pc(&mut neg, 99)},
+        "ideal_ternary_gate_gap_over_c_x100": gap * 100 / c.max(1),
+        "name_ends_written": [ne_written, ne_tot], "written_total": written_tot, "items": items.len(),
+        "query_pos_correct": [q_ok, q_n], "key_oracle_slots_and_query": [key_ok, key_n], "pointer_at_true_name_ends": [ptr_ok, ptr_n],
+        "nonzero_mask_entries": [p.m[0].iter().filter(|&&x| x != 0).count(), p.m[1].iter().filter(|&&x| x != 0).count(), p.m[2].iter().filter(|&&x| x != 0).count(), p.m[3].iter().filter(|&&x| x != 0).count()]})
 }
 /// frozen tau on TRAIN: maximise (real correct and within tau) + (no-source beyond tau); ties to the smaller tau
 pub fn choose_tau(p: &Params, train: &[Item]) -> i64 {

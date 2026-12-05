@@ -42,6 +42,19 @@ fn main() {
             std::fs::write(format!("{}/train-result.json", out), serde_json::to_string_pretty(&res).unwrap()).unwrap();
             println!("{}", serde_json::to_string_pretty(&res).unwrap());
         }
+        Some("diag") => {
+            // diag SEED TRAIN_DIR VAL_DIR : A2 only. Trains with the registered recipe, then reports the init, last and selected states.
+            let seed: u64 = a[2].parse().unwrap();
+            let (tr, va) = (data::load(&a[3], false), data::load(&a[4], false));
+            let cfg = model::TrainCfg::default();
+            let (sel, last) = model::train2(seed, &tr, &va, &cfg, &mut |_| {});
+            let init = model::init(seed, &tr);
+            let sub: Vec<data::Item> = Vec::new();
+            let _ = sub;
+            println!("{}", serde_json::to_string_pretty(&serde_json::json!({
+                "init_val": model::diag(&init, &va), "last_val": model::diag(&last, &va), "selected_val": model::diag(&sel, &va),
+                "last_val_acc_rejection_off": model::acc(&last, &va).0})).unwrap());
+        }
         Some("score") => {
             // score SEED PARAMS_JSON ITEMS_DIR TRAIN_DIR
             let seed: u64 = a[2].parse().unwrap();
