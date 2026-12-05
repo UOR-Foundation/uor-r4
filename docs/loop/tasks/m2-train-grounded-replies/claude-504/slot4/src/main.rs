@@ -1,6 +1,6 @@
 //! claude-504 slot4 (punctuation-anchored read; from claude-502 slot3). USAGE:
 //!   slot4 gen joined SEED BASES                 reported-only joined/unclosed wordings (3 families x BASES x 2 twins)
-//!   slot4 probe SEED PARAMS TRAIN_DIR VAL_DIR   reported-only bilinear ranking probe at the anchors
+//!   slot4 probe SEED PARAMS TRAIN_DIR VAL_DIR   reported-only per-coordinate distance probe at the anchors
 //!   slot4 joined PARAMS ITEMS_DIR               reported-only read on the joined wordings, by family
 //!   slot4 gen <train|val> SEED BASES            items.jsonl to stdout, sha256 to stderr
 //!   slot4 train SEED TRAIN_DIR VAL_DIR OUT_DIR CODE_COMMIT  registered recipe (TrainCfg::default()); writes params.json, train.log, frozen.json
@@ -68,7 +68,7 @@ fn main() {
         Some("probe") => {
             let p: model::Params = serde_json::from_str(&std::fs::read_to_string(&a[3]).unwrap()).unwrap();
             let (tr, va) = (data::load(&a[4], false), data::load(&a[5], false));
-            println!("{}", serde_json::to_string_pretty(&score::bilinear_probe(&p, a[2].parse().unwrap(), &tr, &va)).unwrap());
+            println!("{}", serde_json::to_string_pretty(&score::coord_probe(&p, a[2].parse().unwrap(), &tr, &va)).unwrap());
         }
         Some("joined") => {
             let p: model::Params = serde_json::from_str(&std::fs::read_to_string(&a[2]).unwrap()).unwrap();

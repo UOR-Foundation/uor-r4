@@ -134,7 +134,7 @@ pub fn score(p: &Params, seed: u64, items: &[Item], stripped: &[Item], train: &[
             }
         }
     }
-    let sum_inv: u64 = real.iter().map(|&i| 10000 / items[i].lab.name_ends.len().max(1) as u64).sum();
+    let sum_inv: u64 = real.iter().map(|&i| 10000 / tcands(&items[i].obs).len().max(1) as u64).sum();
     let chance_bp = if n > 0 { sum_inv / n } else { 0 };
     // control 1
     let c1: Vec<bool> = (0..items.len()).map(|i| {
@@ -186,13 +186,18 @@ pub fn score(p: &Params, seed: u64, items: &[Item], stripped: &[Item], train: &[
     let ctl3 = sw_den > 0 && sw_ok * 100 >= sw_den * 90;
     let ctl4 = lo(&nb) >= 8000;
     let slot_ok = real.iter().filter(|&&i| full[i].slot.is_some() && full[i].slot == gold_slot(i)).count() as u64;
+    let single: Vec<usize> = real.iter().copied().filter(|&i| tcands(&items[i].obs).len() < 2).collect();
+    let (s_n, s_ok) = (single.len() as u64, single.iter().filter(|&&i| okf[i]).count() as u64);
+    let c1_unshuffled = real.iter().filter(|&&i| items[i].lab.name_ends.len() < 2).count() as u64;
     json!({
+        "by_candidates": {"one_full_stop": bin(s_ok, s_n), "two_or_more": bin(cnt(&okf) - s_ok, n - s_n)},
+        "control1_items_with_under_two_anchored_facts_scored_unshuffled": c1_unshuffled,
         "n_real": n, "n_nosrc": nos.len(), "reachable_label": bin(reach, n), "slot_is_asked_name_end": bin(slot_ok, n),
         "rows": {"full": b_full, "r0_oracle_positions": bin(cnt(&ok0), n), "ones_masks_attribution": bin(cnt(&oko), n),
                  "r2_native": bin(cnt(&r2), n), "r3_untrained": bin(cnt(&ok3), n), "r4_token_overlap_reader_reported_only": bin(cnt(&ok4), n)},
         "pairs_both_right": {"pairs": pairs, "both": both},
         "mcnemar_full_vs": {"r2": m_r2, "r3": m_r3, "r4": m_r4, "shuffled_keys": m_c1},
-        "controls": {"shuffled_keys": c1b, "chance_sum_inv_a_bp": chance_bp, "random_passage_query": c2b, "best_always_kth_actor_bp": best_k_bp,
+        "controls": {"shuffled_keys": c1b, "chance_mean_inv_candidates_bp": chance_bp, "random_passage_query": c2b, "best_always_kth_actor_bp": best_k_bp,
                      "swap": {"den": sw_den, "ok": sw_ok}, "nosrc_rejection": nb},
         "pass_flags": {"g1_lower_bound_ge_80": g1, "g3_pairs_ge_70": g3, "g4_mcnemar_r2_r3": g4, "ctl_shuffled": ctl1, "ctl_random_query": ctl2,
                        "ctl_swap_ge_90": ctl3, "ctl_nosrc_lb_ge_80": ctl4, "label_strip_identical": strip_ok},
@@ -214,13 +219,16 @@ pub fn strict(p: &Params, items: &[Item]) -> Value {
 pub fn joined(p: &Params, items: &[Item], fam_of: &dyn Fn(&str) -> String) -> Value {
     let mut q = p.clone();
     q.tau = i64::MAX;
-    let mut m: std::collections::BTreeMap<String, [u64; 4]> = Default::default();
+    let mut m: std::collections::BTreeMap<String, [u64; 5]> = Default::default();
     for it in items.iter().filter(|i| i.lab.real) {
-        let e = m.entry(fam_of(&it.obs.id)).or_insert([0; 4]);
+        let e = m.entry(fam_of(&it.obs.id)).or_insert([0; 5]);
         e[0] += 1;
         if it.lab.unanchored {
             e[3] += 1;
             continue;
+        }
+        if it.lab.asked.map_or(false, |a| window(&it.obs, it.lab.name_ends[a]).contains(&it.lab.value_steps[a])) {
+            e[4] += 1;
         }
         let pr = predict(&q, &it.obs);
         if pr.slot.is_some() && pr.slot == it.lab.asked.map(|a| it.lab.name_ends[a]) {
@@ -230,7 +238,7 @@ pub fn joined(p: &Params, items: &[Item], fam_of: &dyn Fn(&str) -> String) -> Va
             e[2] += 1;
         }
     }
-    json!(m.into_iter().map(|(k, v)| (k, json!({"real": v[0], "sentence_right": bin(v[1], v[0]), "slot_correct": bin(v[2], v[0]), "asked_fact_has_no_closing_dot": v[3]}))).collect::<serde_json::Map<_, _>>())
+    json!(m.into_iter().map(|(k, v)| (k, json!({"real": v[0], "sentence_right": bin(v[1], v[0]), "slot_correct": bin(v[2], v[0]), "asked_fact_has_no_closing_dot": v[3], "gold_value_inside_anchor_window": bin(v[4], v[0])}))).collect::<serde_json::Map<_, _>>())
 }
 
 pub const BSHIFT: u32 = 8;
@@ -238,54 +246,59 @@ pub const BSTEPS: usize = 200_000;
 fn bfeat(p: &Params, f: &[i32; D]) -> [i64; D] {
     std::array::from_fn(|d| ((f[d] - p.mu[d]).clamp(-p.c, p.c) >> BSHIFT) as i64)
 }
-/// Reported only (measurement, not a model path): an averaged integer ranking perceptron on a bilinear form q^T W k between the
-/// question-mark frame and each DOT frame. It asks whether the asked actor's sentence can be picked out at the anchors at all,
-/// so that a failed ternary read is not blamed on the masks alone. Labels train it; validation identities are unseen.
-pub fn bilinear_probe(p: &Params, seed: u64, train: &[Item], val: &[Item]) -> Value {
+pub const NF: usize = 3 * D;
+/// Reported only (measurement, not a model path): an averaged integer ranking perceptron on a per-coordinate weighted integer
+/// distance between the question-mark frame q and each DOT frame k: cost(k) = sum_d a_d|q_d - k_d| + b_d|q_d + k_d| + e_d|k_d|,
+/// integer weights, lowest cost wins (ties to the earlier DOT). The family contains every ternary mask pair of the registered
+/// read with integer weights instead of {0,1}; it has no cross-coordinate term, so it is a distance and not a matrix product.
+/// It asks whether the asked actor's sentence can be picked out at the anchors by a per-coordinate distance at all, so that a
+/// failed ternary read is not blamed on the masks alone. Labels train it; validation identities are unseen.
+pub fn coord_probe(p: &Params, seed: u64, train: &[Item], val: &[Item]) -> Value {
     fn usable(v: &[Item]) -> Vec<&Item> {
         v.iter().filter(|i| i.lab.real && i.lab.asked.is_some() && tcands(&i.obs).len() >= 2).collect()
     }
     let (tr, va) = (usable(train), usable(val));
-    let sc = |w: &[i128], q: &[i64; D], k: &[i64; D]| -> i128 { (0..D).map(|i| q[i] as i128 * (0..D).map(|j| w[i * D + j] * k[j] as i128).sum::<i128>()).sum() };
-    let pick = |w: &[i128], it: &Item| -> (usize, Vec<usize>, [i64; D], Vec<[i64; D]>) {
+    let phi = |q: &[i64; D], k: &[i64; D]| -> [i64; NF] {
+        std::array::from_fn(|i| { let d = i % D; match i / D { 0 => (q[d] - k[d]).abs(), 1 => (q[d] + k[d]).abs(), _ => k[d].abs() } })
+    };
+    let pick = |w: &[i128; NF], it: &Item| -> (usize, Vec<usize>, Vec<[i64; NF]>) {
         let ts = tcands(&it.obs);
         let q = bfeat(p, &it.obs.frames[it.obs.qm]);
-        let ks: Vec<[i64; D]> = ts.iter().map(|&t| bfeat(p, &it.obs.frames[t])).collect();
-        let (mut b, mut bs) = (0usize, i128::MIN);
-        for (j, k) in ks.iter().enumerate() {
-            let s = sc(w, &q, k);
-            if s > bs {
+        let fs: Vec<[i64; NF]> = ts.iter().map(|&t| phi(&q, &bfeat(p, &it.obs.frames[t]))).collect();
+        let (mut b, mut bs) = (0usize, i128::MAX);
+        for (j, f) in fs.iter().enumerate() {
+            let s: i128 = (0..NF).map(|i| w[i] * f[i] as i128).sum();
+            if s < bs {
                 bs = s;
                 b = j;
             }
         }
-        (b, ts, q, ks)
+        (b, ts, fs)
     };
-    let (mut w, mut ws) = (vec![0i128; D * D], vec![0i128; D * D]);
+    // start from the plain L1 distance (a_d = 1, b_d = e_d = 0); the average is over every draw
+    let mut w: [i128; NF] = std::array::from_fn(|i| (i < D) as i128);
+    let mut ws = [0i128; NF];
     let mut r = Rng(splitmix(seed.wrapping_mul(7919).wrapping_add(504)));
     if !tr.is_empty() {
         for _ in 0..BSTEPS {
             let it = tr[r.below(tr.len())];
-            let (b, ts, q, ks) = pick(&w, it);
+            let (b, ts, fs) = pick(&w, it);
             let g = ts.iter().position(|&t| t == it.lab.name_ends[it.lab.asked.unwrap()]).unwrap();
             if b != g {
-                for i in 0..D {
-                    for j in 0..D {
-                        w[i * D + j] += (q[i] * (ks[g][j] - ks[b][j])) as i128;
-                    }
+                for i in 0..NF {
+                    w[i] += (fs[b][i] - fs[g][i]) as i128;
                 }
-                for (a, x) in ws.iter_mut().zip(&w) {
-                    *a += *x;
-                }
+            }
+            for i in 0..NF {
+                ws[i] += w[i];
             }
         }
     }
-    // the summed weights are taken at update steps only (a cheaper average); if no update ever fired, use w itself
-    let wf = if ws.iter().all(|&x| x == 0) { w } else { ws };
+    let wf = if tr.is_empty() { w } else { ws };
     let eval = |set: &[&Item]| {
         let (mut ok, mut f_ok, mut f_n, mut l_ok, mut l_n, mut ch) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
         for it in set {
-            let (b, ts, _, _) = pick(&wf, it);
+            let (b, ts, _) = pick(&wf, it);
             let a = it.lab.asked.unwrap();
             let hit = ts[b] == it.lab.name_ends[a];
             ok += hit as u64;
@@ -294,7 +307,9 @@ pub fn bilinear_probe(p: &Params, seed: u64, train: &[Item], val: &[Item]) -> Va
         }
         json!({"sentence_right": bin(ok, set.len() as u64), "first_written": bin(f_ok, f_n), "later": bin(l_ok, l_n), "chance_bp": if set.is_empty() { 0 } else { ch / set.len() as u64 }})
     };
-    json!({"seed": seed, "steps": BSTEPS, "shift": BSHIFT, "train": eval(&tr), "val": eval(&va)})
+    let plain: [i128; NF] = std::array::from_fn(|i| (i < D) as i128);
+    let plain_val = va.iter().filter(|it| { let (b, ts, _) = pick(&plain, it); ts[b] == it.lab.name_ends[it.lab.asked.unwrap()] }).count() as u64;
+    json!({"seed": seed, "steps": BSTEPS, "shift": BSHIFT, "weights": NF, "train": eval(&tr), "val": eval(&va), "val_plain_l1_no_fit": bin(plain_val, va.len() as u64)})
 }
 
 #[cfg(test)]
@@ -317,9 +332,9 @@ mod tests {
         assert!(v["rows"]["r3_untrained"]["point_bp"].as_u64().unwrap() < v["rows"]["full"]["point_bp"].as_u64().unwrap());
     }
     #[test]
-    fn bilinear_probe_finds_planted_identity_and_joined_report_counts_unanchored() {
+    fn coord_probe_finds_planted_identity_and_joined_report_counts_unanchored() {
         let (p, tr, mut va) = synth::trained();
-        let b = bilinear_probe(&p, 1, &tr, &va);
+        let b = coord_probe(&p, 1, &tr, &va);
         assert!(b["val"]["sentence_right"]["point_bp"].as_u64().unwrap() >= 9000, "{}", b);
         let n_real = va.iter().filter(|i| i.lab.real).count() as u64;
         let first = va.iter().position(|i| i.lab.real).unwrap();
@@ -328,6 +343,7 @@ mod tests {
         let j = joined(&p, &va, &|_| "all".to_string());
         assert_eq!(j["all"]["asked_fact_has_no_closing_dot"], 1);
         assert_eq!(j["all"]["real"], n_real);
+        assert!(j["all"]["gold_value_inside_anchor_window"]["k"].as_u64().unwrap() <= n_real - 1);
         assert!(j["all"]["slot_correct"]["k"].as_u64().unwrap() < n_real);
     }
     #[test]
