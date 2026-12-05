@@ -458,7 +458,9 @@ fn finite_difference_theta_probe(m: &ButterflyV4Model, c: &Case) {
 }
 fn main() {
     let args = env::args().collect::<Vec<_>>();
-    assert_eq!(args.len(), 3);
+    assert!(args.len()==3 || args.len()==4, "usage: model tokenizer [none|ring1|ring7]");
+    let coupling=if args.len()==4 {args[3].as_str()} else {"none"};
+    assert!(matches!(coupling,"none"|"ring1"|"ring7"));
     let modelbytes = fs::read(&args[1]).unwrap();
     let tokbytes = fs::read(&args[2]).unwrap();
     assert_eq!(sha(&modelbytes), MODEL);
@@ -471,7 +473,7 @@ fn main() {
     assert_eq!(train.len(), 24);
     assert_eq!(strict.len(), 24);
     emit(
-        json!({"stage":"seal","schema":"ar027d/native-upstream-probe/1",
+        json!({"stage":"seal","schema":"ar027d/native-upstream-probe/1","cross_plane_variant":coupling,
     "original_checkpoint_sha256":MODEL,"original_tokenizer_sha256":TOKENIZER,
     "train_articles":[0,2,3],"strict_articles":[1,4,5],
     "train_cases":24,"strict_cases_per_arm":24,"original_AR027_dependency":"a13fb86f6fd084397275d6baf6e1b5c5d2e4cb25","reciprocal_pairs_per_arm":12,
@@ -505,6 +507,12 @@ fn main() {
     correct.enable_research_local_relation_conditioner().unwrap();
     wrong.enable_research_local_relation_conditioner().unwrap();
     let mut global=identity.clone();
+    if coupling != "none" {
+        let stride=if coupling=="ring1" {1} else {7};
+        for m in [&mut identity,&mut fixed,&mut local_control,&mut correct,&mut wrong,&mut global] {
+            m.enable_research_cross_plane_coupling(stride).unwrap();
+        }
+    }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
     // not an unverified source-identity-labelled gradient.
     let baseline_probe = train

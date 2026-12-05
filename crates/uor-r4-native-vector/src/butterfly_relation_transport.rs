@@ -16,6 +16,9 @@ pub struct RelationTransport {
     /// AR027b opt-in per-plane local conditioning over native Q/K coordinates.
     /// No actor IDs, source-address oracle or future-token inputs.
     pub local_conditioner: Option<[[i16; 2]; RELATION_PAIRS]>,
+    /// AR027e bounded fixed-degree pre-rotation neighbor coupling. None preserves legacy.
+    /// Fixed stride is a topology control, never a source-address or actor lookup.
+    pub cross_plane_stride: Option<usize>,
 }
 
 impl Default for RelationTransport {
@@ -23,6 +26,7 @@ impl Default for RelationTransport {
         Self {
             half_angles_q15: [0; RELATION_PAIRS],
             local_conditioner: None,
+            cross_plane_stride: None,
         }
     }
 }
@@ -34,7 +38,7 @@ impl RelationTransport {
                 "AR027 half angle exceeds research bound 8192 Q15".to_string(),
             ));
         }
-        Ok(Self { half_angles_q15, local_conditioner: None })
+        Ok(Self { half_angles_q15, local_conditioner: None, cross_plane_stride: None })
     }
 
     pub fn enable_local_conditioner(&mut self) -> crate::Result<()> {
@@ -43,6 +47,55 @@ impl RelationTransport {
         }
         self.local_conditioner = Some([[0; 2]; RELATION_PAIRS]);
         Ok(())
+    }
+
+    /// Enable fixed-degree ring Laplacian transport. Only experimentally frozen strides.
+    pub fn enable_cross_plane_coupling(&mut self, stride: usize) -> crate::Result<()> {
+        if !matches!(stride, 1 | 7) || self.cross_plane_stride.is_some() {
+            return Err(crate::Error::Invalid(
+                "AR027e requires unused fixed plane stride 1 or 7".into()));
+        }
+        self.cross_plane_stride = Some(stride);
+        Ok(())
+    }
+
+    const COUPLE_SHIFT: u32 = 2;
+
+    /// Integer T_s = I + L_s/4 with output clamp; fixed two neighbors per plane.
+    fn cross_plane_forward(raw: &[i32;64], stride: usize) -> [i32;64] {
+        let limit = i64::from(ACT_CLAMP);
+        std::array::from_fn(|i| {
+            let p = i/2;
+            let j = i%2;
+            let x = i64::from(raw[i]);
+            let prev = i64::from(raw[2*((p+RELATION_PAIRS-stride)%RELATION_PAIRS)+j]);
+            let next = i64::from(raw[2*((p+stride)%RELATION_PAIRS)+j]);
+            let lap = 2*x-prev-next;
+            (x + (lap >> Self::COUPLE_SHIFT)).clamp(-limit,limit) as i32
+        })
+    }
+
+    /// Clipping-aware symmetric straight-through adjoint of I+L_s/4.
+    /// Rounding and hard top-k are explicitly NOT treated as smooth.
+    fn cross_plane_backward(raw: &[i32;64], outgoing: &[i32;64], stride: usize) -> [i32;64] {
+        let limit = i64::from(ACT_CLAMP);
+        let clipped = std::array::from_fn::<i64,64,_>(|i| {
+            let p = i/2;
+            let j = i%2;
+            let x = i64::from(raw[i]);
+            let prev = i64::from(raw[2*((p+RELATION_PAIRS-stride)%RELATION_PAIRS)+j]);
+            let next = i64::from(raw[2*((p+stride)%RELATION_PAIRS)+j]);
+            let projected = x + ((2*x-prev-next)>>Self::COUPLE_SHIFT);
+            if projected.abs() >= limit {0} else {i64::from(outgoing[i])}
+        });
+        std::array::from_fn(|i| {
+            let p = i/2;
+            let j = i%2;
+            let a = clipped[i];
+            let prev = clipped[2*((p+RELATION_PAIRS-stride)%RELATION_PAIRS)+j];
+            let next = clipped[2*((p+stride)%RELATION_PAIRS)+j];
+            (a + ((2*a-prev-next)>>Self::COUPLE_SHIFT)).clamp(-limit,limit) as i32
+        })
     }
 
     /// Current (causal) original projected state supplies each plane's angle.
@@ -78,6 +131,11 @@ impl RelationTransport {
 
     /// No coordinate drops, no softmax, no dense matrix multiplication.
     pub fn apply_head(&self, raw: &[i32; 64], direction: i32) -> [i32; 64] {
+        let coupled;
+        let raw = if let Some(stride) = self.cross_plane_stride {
+            coupled = Self::cross_plane_forward(raw, stride);
+            &coupled
+        } else { raw };
         let mut out = [0i32; 64];
         for p in 0..RELATION_PAIRS {
             let x = i64::from(raw[2 * p]);
@@ -113,6 +171,13 @@ impl RelationTransport {
         direction: i32,
         theta_grad: &mut [i64; RELATION_PAIRS],
     ) -> [i32; 64] {
+        let original_raw = raw;
+        let coupled;
+        let inner_raw = if let Some(stride) = self.cross_plane_stride {
+            coupled = Self::cross_plane_forward(raw,stride);
+            &coupled
+        } else { raw };
+        let raw = inner_raw;
         let mut input_adjoint = [0i32; 64];
         for pair in 0..RELATION_PAIRS {
             let (c, s) = Self::coefficients_for_q15_angle(
@@ -163,7 +228,9 @@ impl RelationTransport {
             }
 
         }
-        input_adjoint
+        if let Some(stride) = self.cross_plane_stride {
+            Self::cross_plane_backward(original_raw, &input_adjoint, stride)
+        } else { input_adjoint }
     }
 
     pub fn backward_heads_conditioned(
@@ -178,10 +245,13 @@ impl RelationTransport {
             adj.copy_from_slice(g);
             let mut local=[0i64; RELATION_PAIRS];
             g.copy_from_slice(&self.backward_head(&source, &adj, direction, &mut local));
+            let conditioned = self.cross_plane_stride
+                .map(|stride|Self::cross_plane_forward(&source,stride))
+                .unwrap_or(source);
             for pair in 0..RELATION_PAIRS {
                 theta_grad[pair] += local[pair];
-                conditioner_grad[pair][0] += (local[pair] * i64::from(source[2*pair])) >> 17;
-                conditioner_grad[pair][1] += (local[pair] * i64::from(source[2*pair+1])) >> 17;
+                conditioner_grad[pair][0] += (local[pair] * i64::from(conditioned[2*pair])) >> 17;
+                conditioner_grad[pair][1] += (local[pair] * i64::from(conditioned[2*pair+1])) >> 17;
             }
         }
     }
@@ -200,6 +270,55 @@ impl RelationTransport {
             adj.copy_from_slice(g);
             g.copy_from_slice(&self.backward_head(&source, &adj, direction, theta_grad));
         }
+    }
+}
+
+#[cfg(test)]
+mod ar027e_tests {
+    use super::*;
+    #[test]
+    fn disabled_transport_exact_legacy() {
+        let raw=std::array::from_fn(|i|(i as i32-31)*103);
+        let plain=RelationTransport::default();
+        assert_eq!(plain.cross_plane_stride,None);
+        assert_eq!(plain.apply_head(&raw,1),raw);
+        assert_eq!(plain.apply_head(&raw,-1),raw);
+    }
+    #[test]
+    fn constant_and_alternating_modes() {
+        let x=[1234i32;64];
+        assert_eq!(RelationTransport::cross_plane_forward(&x,1),x);
+        let v=std::array::from_fn(|i|if i/2%2==0 {1000} else {-1000});
+        assert_eq!(RelationTransport::cross_plane_forward(&v,1),v.map(|x|2*x));
+        assert_eq!(RelationTransport::cross_plane_forward(&v,7),v.map(|x|2*x));
+    }
+    #[test]
+    fn fixed_degree_and_bounds() {
+        let mut t=RelationTransport::default();
+        assert!(t.enable_cross_plane_coupling(0).is_err());
+        t.enable_cross_plane_coupling(1).unwrap();
+        assert!(t.enable_cross_plane_coupling(7).is_err());
+        let raw=std::array::from_fn(|i|if i%2==0 {ACT_CLAMP} else {-ACT_CLAMP});
+        assert!(t.apply_head(&raw,1).iter().all(|v|v.abs()<=ACT_CLAMP));
+    }
+    #[test]
+    fn integer_adjoint_finite_difference_sign_and_clamp() {
+        let mut t=RelationTransport::default();
+        t.enable_cross_plane_coupling(1).unwrap();
+        let mut raw=[0i32;64];
+        raw[0]=4000;raw[2]=-1500;raw[62]=1600;
+        let mut cot=[0i32;64];cot[0]=1000;cot[2]=400;
+        let mut th=[0i64;32];
+        let adj=t.backward_head(&raw,&cot,1,&mut th);
+        let objective=|x:&[i32;64]| {
+            let y=t.apply_head(x,1);
+            y.iter().zip(cot.iter()).map(|(&a,&g)|i64::from(a)*i64::from(g)).sum::<i64>()
+        };
+        let mut plus=raw;plus[0]+=32;
+        let mut minus=raw;minus[0]-=32;
+        assert_eq!((objective(&plus)-objective(&minus)).signum(),
+            i64::from(adj[0]).signum());
+        assert_ne!(adj[2],0);
     }
 }
 
