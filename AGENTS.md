@@ -44,6 +44,7 @@ Only the owner changes it; changes are logged in [docs/rules/changes.md](docs/ru
 | Current plan and approved sequences | [PLAN.md](PLAN.md) |
 | The loop: sessions, orders, reports, review, build plan | [docs/loop/README.md](docs/loop/README.md) (§5.10) |
 | PM rules | [docs/harness/pm-rules.md](docs/harness/pm-rules.md) |
+| Program: bets, roles, cadence, 2-week roadmap | [docs/program/README.md](docs/program/README.md) |
 | Mechanism board (ACTIVE / READY / PARKED) | [docs/mechanisms/README.md](docs/mechanisms/README.md) |
 | Research notebooks, one page per line | [docs/research/notebook/](docs/research/notebook/) |
 | Decision index | [docs/integration/DECISIONS.md](docs/integration/DECISIONS.md) |
