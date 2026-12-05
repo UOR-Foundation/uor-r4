@@ -1,0 +1,23 @@
+start 2026-12-05T21:21:52Z
+gate1 rc=0 givens-table-check: 65536 alphas, beta mismatches=0, dbeta mismatches=0
+negC arm=C gpu=1 batch=64 seed=20261128 rc=1 done_s=  model= tok/s=9324  2026-12-05T21:28:05Z
+p1A arm=A gpu=0 batch=64 seed=20261128 rc=0 done_s=
+623 win_last=1186737 model=79917e2ced73a27f tok/s=5100  2026-12-05T21:33:43Z
+rangeR arm=R gpu=1 batch=64 seed=20261128 rc=0 done_s=
+333 win_last=1186737 model=79917e2ced73a27f tok/s=9524 givens_table_stale=0 2026-12-05T21:34:34Z
+gpu1 done 2026-12-05T21:34:34Z
+p1B arm=B gpu=0 batch=64 seed=20261128 rc=0 done_s=
+342 win_last=1186737 model=79917e2ced73a27f tok/s=9283 givens_table_stale=0 2026-12-05T21:40:21Z
+p2A arm=A gpu=0 batch=64 seed=20261128 rc=0 done_s=
+623 win_last=1186737 model=79917e2ced73a27f tok/s=5101  2026-12-05T21:52:12Z
+p2B arm=B gpu=0 batch=64 seed=20261128 rc=0 done_s=
+342 win_last=1186737 model=79917e2ced73a27f tok/s=9284 givens_table_stale=0 2026-12-05T21:58:50Z
+p3A arm=A gpu=0 batch=64 seed=20261128 rc=0 done_s=
+623 win_last=1186737 model=79917e2ced73a27f tok/s=5101  2026-12-05T22:10:41Z
+p3B arm=B gpu=0 batch=64 seed=20261128 rc=0 done_s=
+342 win_last=1186737 model=79917e2ced73a27f tok/s=9285 givens_table_stale=0 2026-12-05T22:17:19Z
+b128A arm=A gpu=0 batch=128 seed=20261128 rc=0 done_s=
+304 win_last=1408479 model=6d4159672a4be74d tok/s=10103  2026-12-05T22:23:52Z
+b128B arm=B gpu=0 batch=128 seed=20261128 rc=0 done_s=
+167 win_last=1408479 model=6d4159672a4be74d tok/s=18373 givens_table_stale=0 2026-12-05T22:27:36Z
+done 2026-12-05T22:27:36Z

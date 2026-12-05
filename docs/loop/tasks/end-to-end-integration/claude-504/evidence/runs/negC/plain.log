@@ -1,0 +1,8 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4342274 E1_all=6032610 E1_nov=4295892 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 97/97 gstep=97] win_loss_q15=1270929 st_loss_q15=1270929 tok/s=9324 lr_q8=8192
+Error: "Bar A CPU spot-check mismatch: 64 diffs"
+
+real	6m12.759s
+user	6m7.452s
+sys	0m5.428s
