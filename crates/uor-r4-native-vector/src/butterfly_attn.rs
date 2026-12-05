@@ -23,7 +23,9 @@ use crate::butterfly_kvread::{
     kv_combine, kv_floor_div, kv_residual_add, kv_score, kv_sparsemax, kv_top_k, KV_KEY_DIM,
     KV_SCORE_SHIFT,
 };
-use crate::butterfly_rotor::{ButterflyLinear, ButterflyLinearGrad, ACT_CLAMP, Q12_ONE};
+use crate::butterfly_rotor::{
+    ButterflyLinear, ButterflyLinearGrad, PreparedButterflyLinear, ACT_CLAMP, Q12_ONE,
+};
 use crate::butterfly_rotor_v3::{rmsnorm_backward_fast_q15, rmsnorm_forward_fast_q15};
 use crate::Result;
 
@@ -278,16 +280,138 @@ pub fn attn_forward(
 
 /// The serving step (claude-485): the same integer result as [`attn_forward`] with no cache.
 /// It keeps its own top-K selection, so the parity oracle compares two selections, not one.
+/// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
 pub fn attn_step_serve(
     a: &TrunkAttn,
     mem: &mut AttnMemory,
     x: &mut [i32],
     step: usize,
 ) -> Result<()> {
+    attn_step_serve_with(a, mem, x, step)
+}
+
+/// The four projections of one attention sublayer, and its gains. [`TrunkAttn`] runs the
+/// reference `ButterflyLinear::forward`; the prepared serve path (claude-497) runs the same
+/// operator with its Givens coefficients computed once.
+pub(crate) trait AttnProjections {
+    fn attn(&self) -> &TrunkAttn;
+    fn project(&self, which: AttnProj, x: &[i32]) -> Result<Vec<i32>>;
+}
+
+#[derive(Clone, Copy, Debug, PartialEq, Eq)]
+pub(crate) enum AttnProj {
+    Q,
+    K,
+    V,
+    O,
+}
+
+impl AttnProjections for TrunkAttn {
+    fn attn(&self) -> &TrunkAttn {
+        self
+    }
+    fn project(&self, which: AttnProj, x: &[i32]) -> Result<Vec<i32>> {
+        let w = match which {
+            AttnProj::Q => &self.wq,
+            AttnProj::K => &self.wk,
+            AttnProj::V => &self.wv,
+            AttnProj::O => &self.wo,
+        };
+        w.forward(x).map(|(y, _)| y)
+    }
+}
+
+/// One attention sublayer with its four projections prepared for serving (claude-497).
+/// Built from an immutable [`TrunkAttn`]; rebuild it after any change to the weights.
+#[derive(Clone, Debug)]
+pub(crate) struct PreparedAttn {
+    attn: TrunkAttn,
+    q: PreparedButterflyLinear,
+    k: PreparedButterflyLinear,
+    v: PreparedButterflyLinear,
+    o: PreparedButterflyLinear,
+}
+
+impl PreparedAttn {
+    pub(crate) fn new(a: &TrunkAttn) -> Self {
+        Self {
+            attn: a.clone(),
+            q: a.wq.prepare(),
+            k: a.wk.prepare(),
+            v: a.wv.prepare(),
+            o: a.wo.prepare(),
+        }
+    }
+}
+
+impl AttnProjections for PreparedAttn {
+    fn attn(&self) -> &TrunkAttn {
+        &self.attn
+    }
+    #[inline(always)]
+    fn project(&self, which: AttnProj, x: &[i32]) -> Result<Vec<i32>> {
+        match which {
+            AttnProj::Q => self.q.forward(x),
+            AttnProj::K => self.k.forward(x),
+            AttnProj::V => self.v.forward(x),
+            AttnProj::O => self.o.forward(x),
+        }
+    }
+}
+
+/// [`attn_step_serve`] over any [`AttnProjections`]; bit-identical for every implementation
+/// that computes the reference projections.
+pub(crate) fn attn_step_serve_with<P: AttnProjections>(
+    p: &P,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    crate::simd_level::simd_dispatch!(
+        call4;
+        attn_step_serve_body::<P>,
+        attn_step_serve_v3::<P>,
+        attn_step_serve_v4::<P>;
+        p, mem, x, step
+    )
+}
+
+/// [`attn_step_serve`] compiled for x86-64-v3; called only through [`crate::simd_level::call4`].
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe")]
+fn attn_step_serve_v3<P: AttnProjections>(
+    a: &P,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    attn_step_serve_body(a, mem, x, step)
+}
+
+/// [`attn_step_serve`] compiled for x86-64-v4; called only through [`crate::simd_level::call4`].
+#[cfg(target_arch = "x86_64")]
+#[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe,avx512f,avx512bw,avx512cd,avx512dq,avx512vl")]
+fn attn_step_serve_v4<P: AttnProjections>(
+    a: &P,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    attn_step_serve_body(a, mem, x, step)
+}
+
+#[inline(always)]
+fn attn_step_serve_body<P: AttnProjections>(
+    proj: &P,
+    mem: &mut AttnMemory,
+    x: &mut [i32],
+    step: usize,
+) -> Result<()> {
+    let a = proj.attn();
     let (n, _) = rmsnorm_forward_fast_q15(x, &a.norm_q12);
-    let (q_out, _) = a.wq.forward(&n)?;
-    let (k_out, _) = a.wk.forward(&n)?;
-    let (v_out, _) = a.wv.forward(&n)?;
+    let q_out = proj.project(AttnProj::Q, &n)?;
+    let k_out = proj.project(AttnProj::K, &n)?;
+    let v_out = proj.project(AttnProj::V, &n)?;
     let mut entry = AttnEntry {
         step,
         k: [[0i32; KV_KEY_DIM]; ATTN_HEADS],
@@ -337,7 +461,7 @@ pub fn attn_step_serve(
             .collect();
         kv_combine(&p, &vals, &mut o[head_range(h)]);
     }
-    let (r_out, _) = a.wo.forward(&o)?;
+    let r_out = proj.project(AttnProj::O, &o)?;
     kv_residual_add(x, &a.g_q12, &r_out);
     Ok(())
 }
@@ -1005,5 +1129,89 @@ mod tests {
             .iter()
             .any(|s| s.iter().flatten().any(|&v| v != 0)));
         assert_eq!(dxs[4..8], dxs_full[4..8]);
+    }
+
+    /// claude-497 cancel probe: the prepared projection equals `ButterflyLinear::forward(..).0`
+    /// (both butterflies and the Q12 diagonal) on synthetic extreme shear sets, random diagonals
+    /// with their extremes, and 10^5 random plus named edge vectors.
+    #[test]
+    fn prepared_projection_equals_reference() {
+        use crate::butterfly_rotor::ButterflyLinear;
+        let mut next = lcg(0x497);
+        let edge = [
+            ACT_CLAMP - 1,
+            ACT_CLAMP,
+            ACT_CLAMP + 1,
+            1 << 30,
+            i32::MAX,
+            i32::MIN,
+            -ACT_CLAMP,
+            -(1 << 30),
+        ];
+        // The trunk's SAFE_NORM2 bound, for vectors just either side of it.
+        let safe_norm = i64::from(ACT_CLAMP >> 1);
+        let shear_sets: [(&str, fn(usize) -> i16); 6] = [
+            ("seeded", |_| 0),
+            ("max", |_| i16::MAX),
+            ("neg_max", |_| -i16::MAX),
+            ("min", |_| i16::MIN),
+            ("zero", |_| 0),
+            ("alternating", |i| if i % 2 == 0 { i16::MAX } else { i16::MIN }),
+        ];
+        let mut total = 0usize;
+        for dim in [256usize, 512] {
+            let stages = dim.trailing_zeros() as usize;
+            assert!(stages <= 12, "attention dim {dim}");
+            for (name, f) in shear_sets {
+                let mut w = ButterflyLinear::new_seeded(dim, 0x497 ^ dim as u64, ATTN_INIT_SHEAR).unwrap();
+                assert_eq!(w.b_in.stages, stages);
+                if name != "seeded" {
+                    for (i, s) in w.b_in.shears.iter_mut().chain(w.b_out.shears.iter_mut()).enumerate() {
+                        *s = f(i);
+                    }
+                }
+                for g in w.diag_q12.iter_mut() {
+                    *g = match next(3) {
+                        -3 => i16::MIN,
+                        3 => i16::MAX,
+                        _ => next(i64::from(i16::MAX)) as i16,
+                    };
+                }
+                let p = w.prepare();
+                let mut check = |x: &[i32], what: &str| {
+                    assert_eq!(p.forward(x).unwrap(), w.forward(x).unwrap().0, "{name} dim {dim} {what}");
+                    total += 1;
+                };
+                for k in 0..8_400 {
+                    let m = match k % 3 {
+                        0 => 1_000,
+                        1 => i64::from(ACT_CLAMP),
+                        _ => i64::from(i32::MAX),
+                    };
+                    let x: Vec<i32> = (0..dim).map(|_| next(m) as i32).collect();
+                    check(&x, "random");
+                }
+                for k in 0..64 {
+                    let x: Vec<i32> =
+                        (0..dim).map(|_| edge[(next(1_000).unsigned_abs() as usize + k) % edge.len()]).collect();
+                    check(&x, "edge fill");
+                }
+                for &e in &edge {
+                    for pos in [0, 1, dim / 2, dim - 1] {
+                        let mut x = vec![0i32; dim];
+                        x[pos] = e;
+                        check(&x, "spike");
+                    }
+                }
+                // All entries equal: norm2 = dim * v^2 just below and above SAFE_NORM2.
+                let v = (safe_norm * safe_norm / dim as i64).isqrt();
+                for c in [v - 1, v, v + 1, v + 2] {
+                    check(&vec![c as i32; dim], "norm edge");
+                    check(&vec![-c as i32; dim], "norm edge");
+                }
+                assert!(p.forward(&vec![0; dim + 2]).is_err());
+            }
+        }
+        assert!(total >= 100_000, "vectors checked {total}");
     }
 }

@@ -1,0 +1,23 @@
+diff --git a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+index 9f58fcc9f..a22e9b75f 100644
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+@@ -4036,10 +4036,17 @@ impl PreparedButterflyV4 {
+     }
+ 
+     crate::simd_level::simd_level_methods!(
+-        fn forward_inplace_with_norm_v3, forward_inplace_with_norm_v4(
++        fn forward_inplace_with_norm_v3, forward_inplace_with_norm_v4_unused(
+             &self, x: &mut [i32], norm2: u64, max_abs: u32
+         ) => forward_inplace_with_norm_body
+     );
++    // NEGATIVE GATE SABOTAGE (claude-496 gate 5): v4 is off by one in x[0].
++    #[cfg(target_arch = "x86_64")]
++    #[target_feature(enable = "avx2,bmi1,bmi2,fma,lzcnt,movbe,avx512f,avx512bw,avx512cd,avx512dq,avx512vl")]
++    fn forward_inplace_with_norm_v4(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
++        self.forward_inplace_with_norm_body(x, norm2, max_abs);
++        x[0] = x[0].wrapping_add(1);
++    }
+ 
+     #[inline(always)]
+     fn forward_inplace_with_norm_body(&self, x: &mut [i32], norm2: u64, max_abs: u32) {

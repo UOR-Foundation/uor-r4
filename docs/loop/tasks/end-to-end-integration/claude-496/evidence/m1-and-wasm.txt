@@ -1,0 +1,10 @@
+M1 (aarch64) build at ebc94d2a: butterfly-v4 sha 72dbd63e81451f3e5a84b14081169973e59941faa5edc7b7af53827c942e3cf6
+  "digest": "b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286",
+  "schema": "uor-r4.claude-485-replay-digest/1"
+wasm32-wasip1 under Node WASI, main a3d56802:
+[replay-digest cpu] 35968 positions digest="b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286"
+wasm32-wasip1 under Node WASI, E2 ebc94d2a:
+  "digest": "b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286",
+wasm32-unknown-unknown uor-r4-integer --features butterfly-v4-serving (same path, same toolchain):
+  before a3d56802 419e2cadac6d07dd18c0340958e96a35e6004523815447429dce7eb328ea4861 1807854 B
+  after  ebc94d2a e8966b323b2d18ef477198900a914afffca110933fc48bb7389421599791ae3b 1807961 B; rebuild into a fresh dir: e8966b323b2d18ef477198900a914afffca110933fc48bb7389421599791ae3b

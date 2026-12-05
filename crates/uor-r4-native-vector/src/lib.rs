@@ -8,6 +8,7 @@
 //! words; the AOT CUDA module must return the same words.
 
 use std::fmt;
+pub mod simd_level;
 #[cfg(feature = "butterfly-research")]
 pub mod butterfly_lookback;
 #[cfg(feature = "butterfly-research")]

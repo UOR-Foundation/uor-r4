@@ -275,7 +275,21 @@ impl LiftingButterfly {
     }
 
     /// Exact orthogonal forward transform in place (`O(D log D)`, `||B||_2 == 1.0`, zero dense matmul).
+    ///
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     pub fn forward_inplace(&self, x: &mut [i32]) -> Result<()> {
+        crate::simd_level::simd_dispatch!(
+            call2; Self::forward_inplace_body, Self::forward_inplace_v3, Self::forward_inplace_v4; self, x
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        pub(crate) fn forward_inplace_v3, forward_inplace_v4(&self, x: &mut [i32]) -> Result<()>
+            => forward_inplace_body
+    );
+
+    #[inline(always)]
+    pub(crate) fn forward_inplace_body(&self, x: &mut [i32]) -> Result<()> {
         if x.len() != self.dim {
             return Err(invalid("butterfly input length mismatch"));
         }
@@ -459,6 +473,95 @@ impl ButterflyLinear {
         Ok((h, z_mid))
     }
 
+    /// The serve-time form of [`Self::forward`]: Givens coefficients computed once (claude-497).
+    pub(crate) fn prepare(&self) -> PreparedButterflyLinear {
+        PreparedButterflyLinear {
+            b_in: PreparedLifting::new(&self.b_in),
+            diag_q12: self.diag_q12.iter().map(|&g| i64::from(g)).collect(),
+            b_out: PreparedLifting::new(&self.b_out),
+        }
+    }
+}
+
+/// A [`LiftingButterfly`] with each pair's `(alpha, beta)` stored, so the forward pass does not
+/// recompute `givens_beta_q15` (an i64 divide) per pair per call. Same arithmetic, same order.
+#[derive(Clone, Debug)]
+pub(crate) struct PreparedLifting {
+    dim: usize,
+    stages: usize,
+    /// `(alpha, beta)` per pair, in `LiftingButterfly::shears` order.
+    coef: Vec<(i64, i64)>,
+}
+
+impl PreparedLifting {
+    pub(crate) fn new(b: &LiftingButterfly) -> Self {
+        let coef = b
+            .shears
+            .iter()
+            .map(|&a| {
+                let a = i32::from(a);
+                (i64::from(a), i64::from(givens_beta_q15(a)))
+            })
+            .collect();
+        Self { dim: b.dim, stages: b.stages, coef }
+    }
+
+    /// Bit-identical to [`LiftingButterfly::forward_inplace`].
+    #[inline(always)]
+    pub(crate) fn forward_inplace(&self, x: &mut [i32]) -> Result<()> {
+        if x.len() != self.dim {
+            return Err(invalid("butterfly input length mismatch"));
+        }
+        let half_dim = self.dim / 2;
+        for s in 0..self.stages {
+            let stride = 1usize << s;
+            let block = stride << 1;
+            let coef = &self.coef[s * half_dim..(s + 1) * half_dim];
+            let mut pair_idx = 0usize;
+            let mut base = 0usize;
+            while base < self.dim {
+                for off in 0..stride {
+                    let i = base + off;
+                    let j = i + stride;
+                    let (alpha, beta) = coef[pair_idx];
+                    let a = x[i];
+                    let b = x[j];
+                    let a1 = a.wrapping_add(round_shift_q15(alpha * i64::from(b)));
+                    let b1 = b.wrapping_add(round_shift_q15(beta * i64::from(a1)));
+                    let a2 = a1.wrapping_add(round_shift_q15(alpha * i64::from(b1)));
+                    x[i] = a2;
+                    x[j] = b1;
+                    pair_idx += 1;
+                }
+                base += block;
+            }
+        }
+        Ok(())
+    }
+}
+
+/// [`ButterflyLinear`] prepared for serving; [`Self::forward`] equals `ButterflyLinear::forward(..).0`.
+#[derive(Clone, Debug)]
+pub(crate) struct PreparedButterflyLinear {
+    b_in: PreparedLifting,
+    diag_q12: Vec<i64>,
+    b_out: PreparedLifting,
+}
+
+impl PreparedButterflyLinear {
+    #[inline(always)]
+    pub(crate) fn forward(&self, x: &[i32]) -> Result<Vec<i32>> {
+        let mut h = x.to_vec();
+        self.b_in.forward_inplace(&mut h)?;
+        for (val, &g) in h.iter_mut().zip(&self.diag_q12) {
+            *val = round_shift_q12(i64::from(*val) * g);
+        }
+        self.b_out.forward_inplace(&mut h)?;
+        Ok(h)
+    }
+}
+
+impl ButterflyLinear {
     /// Exact integer backward pass.
     pub fn backward(
         &self,

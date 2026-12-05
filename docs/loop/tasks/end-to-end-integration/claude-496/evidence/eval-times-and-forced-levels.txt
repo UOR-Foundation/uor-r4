@@ -1,0 +1,4 @@
+main eval 53.13 s
+dispatch eval 34.38 s
+forced v3: decode(128)=1062 tok/s
+forced baseline: decode(128)=658 tok/s
