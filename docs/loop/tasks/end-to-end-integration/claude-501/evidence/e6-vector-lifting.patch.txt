@@ -1,0 +1,83 @@
+diff --git a/crates/uor-r4-native-vector/src/butterfly_rotor.rs b/crates/uor-r4-native-vector/src/butterfly_rotor.rs
+index be5960ce4..83ffac907 100644
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor.rs
+@@ -483,27 +483,29 @@ impl ButterflyLinear {
+     }
+ }
+ 
+-/// A [`LiftingButterfly`] with each pair's `(alpha, beta)` stored, so the forward pass does not
+-/// recompute `givens_beta_q15` (an i64 divide) per pair per call. Same arithmetic, same order.
++/// A [`LiftingButterfly`] with each pair's `alpha` and `beta` stored, so the forward pass does not
++/// recompute `givens_beta_q15` (an i64 divide) per pair per call. Same arithmetic, same order
++/// within each pair. Each stage walks `chunks_exact_mut(block)` + `split_at_mut(stride)` over
++/// separate `i16` arrays (the trunk's loop shape), which LLVM vectorizes; pairs within a stage
++/// touch disjoint elements, so visiting them in vector order changes no value (claude-501).
+ #[derive(Clone, Debug)]
+ pub(crate) struct PreparedLifting {
+     dim: usize,
+     stages: usize,
+-    /// `(alpha, beta)` per pair, in `LiftingButterfly::shears` order.
+-    coef: Vec<(i64, i64)>,
++    /// `alpha` per pair, in `LiftingButterfly::shears` order.
++    alphas: Vec<i16>,
++    /// `givens_beta_q15(alpha)` per pair; it is clamped to `[-32767, 32767]`, so `i16` is exact.
++    betas: Vec<i16>,
+ }
+ 
+ impl PreparedLifting {
+     pub(crate) fn new(b: &LiftingButterfly) -> Self {
+-        let coef = b
++        let betas = b
+             .shears
+             .iter()
+-            .map(|&a| {
+-                let a = i32::from(a);
+-                (i64::from(a), i64::from(givens_beta_q15(a)))
+-            })
++            .map(|&a| givens_beta_q15(i32::from(a)) as i16)
+             .collect();
+-        Self { dim: b.dim, stages: b.stages, coef }
++        Self { dim: b.dim, stages: b.stages, alphas: b.shears.clone(), betas }
+     }
+ 
+     /// Bit-identical to [`LiftingButterfly::forward_inplace`].
+@@ -516,24 +518,25 @@ impl PreparedLifting {
+         for s in 0..self.stages {
+             let stride = 1usize << s;
+             let block = stride << 1;
+-            let coef = &self.coef[s * half_dim..(s + 1) * half_dim];
+-            let mut pair_idx = 0usize;
+-            let mut base = 0usize;
+-            while base < self.dim {
++            let a_s = &self.alphas[s * half_dim..(s + 1) * half_dim];
++            let b_s = &self.betas[s * half_dim..(s + 1) * half_dim];
++            for ((chunk, ac), bc) in x
++                .chunks_exact_mut(block)
++                .zip(a_s.chunks_exact(stride))
++                .zip(b_s.chunks_exact(stride))
++            {
++                let (lo, hi) = chunk.split_at_mut(stride);
+                 for off in 0..stride {
+-                    let i = base + off;
+-                    let j = i + stride;
+-                    let (alpha, beta) = coef[pair_idx];
+-                    let a = x[i];
+-                    let b = x[j];
++                    let alpha = i64::from(ac[off]);
++                    let beta = i64::from(bc[off]);
++                    let a = lo[off];
++                    let b = hi[off];
+                     let a1 = a.wrapping_add(round_shift_q15(alpha * i64::from(b)));
+                     let b1 = b.wrapping_add(round_shift_q15(beta * i64::from(a1)));
+                     let a2 = a1.wrapping_add(round_shift_q15(alpha * i64::from(b1)));
+-                    x[i] = a2;
+-                    x[j] = b1;
+-                    pair_idx += 1;
++                    lo[off] = a2;
++                    hi[off] = b1;
+                 }
+-                base += block;
+             }
+         }
+         Ok(())
