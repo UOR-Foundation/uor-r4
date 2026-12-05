@@ -40,8 +40,8 @@ use crate::butterfly_kvread::{
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
 use crate::butterfly_attn::{
-    attn_backward_step, attn_forward, attn_step_serve, AttnBackState, AttnGrad, AttnStackMemory, AttnStepCache,
-    TrunkAttn, TrunkAttnStack,
+    attn_backward_step, attn_forward, attn_step_serve_with, AttnBackState, AttnGrad, AttnStackMemory, AttnStepCache,
+    PreparedAttn, TrunkAttn, TrunkAttnStack,
 };
 use crate::{Error, Result};
 
@@ -4396,6 +4396,8 @@ pub struct ButterflyV4Prepared {
     layers: Vec<PreparedLayerV4>,
     kv: Option<KvRead>,
     attn: Option<TrunkAttnStack>,
+    /// `attn.blocks` with their projections prepared (claude-497), one per block.
+    attn_prep: Vec<PreparedAttn>,
 }
 
 #[inline(always)]
@@ -4558,6 +4560,11 @@ impl ButterflyV4Prepared {
             layers,
             kv: m.kv.clone(),
             attn: m.attn.clone(),
+            attn_prep: m
+                .attn
+                .as_ref()
+                .map(|st| st.blocks.iter().map(PreparedAttn::new).collect())
+                .unwrap_or_default(),
         })
     }
 
@@ -4697,8 +4704,8 @@ impl ButterflyV4Prepared {
             }
 
             if let Some(i) = self.attn.as_ref().and_then(|st| st.slot(l_idx)) {
-                let st = self.attn.as_ref().ok_or_else(|| invalid("attention slot without a stack"))?;
-                attn_step_serve(&st.blocks[i], &mut s.attn_mem.mems[i], &mut s.x, s.attn_mem.next_step)?;
+                let pa = self.attn_prep.get(i).ok_or_else(|| invalid("attention slot without a prepared block"))?;
+                attn_step_serve_with(pa, &mut s.attn_mem.mems[i], &mut s.x, s.attn_mem.next_step)?;
             }
             rmsnorm_fast_into_v4(&s.x, &layer.norm2_q12, &mut s.n2);
             s.shared.copy_from_slice(&s.n2);
@@ -6926,6 +6933,73 @@ mod attn_tests {
             assert!(s.attn_mem.mems.iter().all(|m| m.entries.len() == 50), "reset at 550");
             assert!(differs, "attention must change the result");
         }
+    }
+
+    /// claude-497 staleness: the prepared attention projections are built from the model, so
+    /// a changed attention shear is followed by a rebuilt `Prepared` and not by the old one.
+    #[test]
+    fn attn_prepared_projections_follow_a_rebuilt_model() {
+        let m = attn_model(256, 3, vec![1, 2]);
+        let old = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut m2 = m.clone();
+        let w = &mut m2.attn.as_mut().unwrap().blocks[0].wq.b_in.shears[0];
+        *w = if *w > 0 { -12_000 } else { 12_000 };
+        let new = ButterflyV4Prepared::from_model(&m2).unwrap();
+        let (mut s, mut f, mut fo) = (m2.new_session(), new.new_session(), old.new_session());
+        let mut stale_differs = false;
+        for (i, &t) in stream(96, 0x497).iter().enumerate() {
+            let o = m2.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, new.step_greedy(t, &mut f).unwrap(), "step {i}");
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15(), "step {i}");
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15(), "step {i}");
+            old.step_greedy(t, &mut fo).unwrap();
+            stale_differs |= fo.last_hidden_fine_q15() != o.hidden_fine_q15;
+        }
+        assert!(stale_differs, "the shear change must be visible, or this test pins nothing");
+    }
+
+    /// claude-497 on a real checkpoint (`UOR_R4_STAGE4=<path to a UORBFY04 file>`; skipped
+    /// when unset): the prepared projection equals the reference on every attention block's
+    /// four projections, and `step_greedy` equals `step` per token on its hidden states.
+    #[test]
+    fn stage4_prepared_attention_matches_reference() {
+        let Ok(path) = std::env::var("UOR_R4_STAGE4") else {
+            eprintln!("stage4 test skipped: UOR_R4_STAGE4 unset");
+            return;
+        };
+        let m = ButterflyV4Model::from_bytes(&std::fs::read(&path).unwrap()).unwrap();
+        let st = m.attn.as_ref().expect("checkpoint has attention");
+        let mut seed = 0x497u64;
+        let mut probes = 0usize;
+        for b in &st.blocks {
+            for w in [&b.wq, &b.wk, &b.wv, &b.wo] {
+                let p = w.prepare();
+                let dim = w.diag_q12.len();
+                for k in 0..2_500 {
+                    let mag: i64 = [1_000, i64::from(ACT_CLAMP), i64::from(i32::MAX)][k % 3];
+                    let x: Vec<i32> = (0..dim)
+                        .map(|_| {
+                            seed = seed
+                                .wrapping_mul(6_364_136_223_846_793_005)
+                                .wrapping_add(1_442_695_040_888_963_407);
+                            (((seed >> 32) as i64 % (2 * mag + 1)) - mag) as i32
+                        })
+                        .collect();
+                    assert_eq!(p.forward(&x).unwrap(), w.forward(&x).unwrap().0);
+                    probes += 1;
+                }
+            }
+        }
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let toks = stream(600, 0x4970);
+        for (i, t) in toks.iter().map(|&t| (usize::from(t) % m.cfg.vocab) as u16).enumerate() {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap(), "step {i}");
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15(), "step {i}");
+            assert_eq!(o.hidden_coarse_q15, f.last_hidden_coarse_q15(), "step {i}");
+        }
+        eprintln!("stage4: {probes} projection probes, {} tokens step == step_greedy", toks.len());
     }
 
     /// O5: lossless codec, flag bit 5, old files unchanged, and every tamper refused.
