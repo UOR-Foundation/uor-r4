@@ -84,3 +84,45 @@ asked (salience) count, not the C2′ other-fact half; that half is measured sep
 - `docs/loop/tasks/one-model-end-to-end/codex-18/DECISION.md` (approved 2026-11-16).
 - `docs/loop/tasks/one-model-end-to-end/claude-397/REPORT.md` (the instrument fault).
 - `docs/harness/prep/one-model-end-to-end-native-read-train-2026-11-15.md` (the arm structure).
+
+## Sheet shape, recorded after the run
+
+This sheet records a control that was approved and run in one day, so the blocks below were not
+written before the run. They were added on 2026-12-05 so the sheet passes the shape rule. Each one
+restates what the sections above and the decision card already say; none changes the test.
+
+### Base artifact
+
+The real ext-s1 and ext-s2 states and the 397 windows (`claude-397`), with an identity-start native
+read. The rule read is `recall-rule-read` on the same windows.
+
+### Data split
+
+Held and TRAIN splits, seeds 1 and 2. The held dumps were regenerated at the TRAIN `e_x` (24) so the
+trainer's state check accepts the pair.
+
+### Steps
+
+1. Host count: `recall-rule-read` finds the previous slot's asked fact (no GPU).
+2. GPU arm: train the native read on that target, ext-s1 at shift 8 and ext-s2 at shift 4, 512 steps,
+   batch 64.
+3. Served decode with the rule's picks injected (`recall-payload-probe --native-picks`).
+
+### Stop rule
+
+The GPU arm runs only if the host count separates the arms (decision card, "If approved", step 3).
+The GPU arm is fixed at 512 steps; no bar moves before it has run.
+
+### Cost
+
+The host count needs no GPU. The GPU arm is one state per seed. A cost figure was not recorded.
+
+### Minimum test power
+
+The held set has 768 rows with a previous fact; the bar is 0.90 (>= 692/768). The salience baseline
+is 0.004 and the rule read is 768/768, so a read that follows the target and one that does not are
+far apart on that many rows.
+
+## Test fitness
+
+TEST FITNESS: FIT - owner approved the control replacement on 2026-11-16, and a non-author reviewer (claude-398) passed the run as FIT WITH CHANGES, with the changes applied (`docs/loop/tasks/one-model-end-to-end/codex-18/DECISION.md`). This line was added on 2026-12-05 to record that verdict; it adds nothing to the test.
