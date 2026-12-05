@@ -22,7 +22,7 @@
 //! credit is the pick step's sign residual taken between the bound and the best competing
 //! row (or the read's own first pick when the row carries no competing label), and the
 //! candidate read is kept only when the **rank** hinge strictly falls. Weights, gain and
-//! the written row are untouched. Every quantity is integer; no float, softmax or matmul.
+//! the written row are untouched. Every quantity is integer; no float, normalized exponential or matmul.
 
 use crate::read::read_distance;
 use crate::read_train::{add_credit, addresses, apply_credit, q31_read_credit_shift};
