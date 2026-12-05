@@ -251,7 +251,7 @@ fn gen(a: &[String]) {
             && c[0].is_ascii_uppercase()
             && c[1..].iter().all(|x| x.is_ascii_lowercase())
     };
-    let is_val = |w: &str| (3..=10).contains(&w.len()) && w.chars().all(|x| x.is_ascii_lowercase());
+    let is_val = |w: &str| (2..=12).contains(&w.len()) && w.chars().all(|x| x.is_ascii_lowercase());
     let mut name_pool: Vec<String> = lines.iter().filter(|w| is_name(w)).map(|w| w.to_string()).collect();
     name_pool.sort();
     name_pool.dedup();
