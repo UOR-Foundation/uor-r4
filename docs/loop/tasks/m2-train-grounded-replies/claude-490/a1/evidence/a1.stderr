@@ -1,0 +1,24 @@
+[a1] instrument gate: 48 cases match S26 archive byte-for-byte
+	Command being timed: "target/release/claude490-a1-actor-frame-read /home/callard/work/claude/c459/gate0c/run1/kv-ptr.uorbfy04 /home/callard/work/claude/c453/chat/tokenizer.json in/native56.jsonl"
+	User time (seconds): 2.23
+	System time (seconds): 0.02
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:02.26
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 74924
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 18297
+	Voluntary context switches: 144
+	Involuntary context switches: 7
+	Swaps: 0
+	File system inputs: 42816
+	File system outputs: 32
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
