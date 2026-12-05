@@ -31,6 +31,7 @@ Written and pushed before the scorer, the TRAIN generator or any fit exists, and
   - Grouped by final token id; within a group, sorted, shuffled with seed 498, and paired consecutively. Each name is used once.
   - The first 320 pairs in seeded order whose prompts pass every template's span checks are kept.
 - Values: dict words matching `^[a-z]{3,10}$` that encode (leading space) to exactly 1 token. 640 are taken in seeded order, 2 per pair, all distinct and not equal to any name (case-insensitive).
+- Clarification 1 (before any TRAIN file exists; the first generator build stopped at 294 of 320 pairs because, with every dictionary proper noun excluded from the values, only 589 values survived). Names are paired and shuffled first; the first 400 pairs in seeded order are the candidates; values are then drawn, and a value may not equal any candidate name (case-insensitive), so it equals no TRAIN name. Everything else is unchanged.
 - Exclusion (case-insensitive whole words). No name or value may appear in any of:
   - (i) any file under `docs/loop/tasks/m2-train-grounded-replies/` or `docs/labs/m2-fresh-heldout-panel/` in the repo, which covers every roster, panel builder and dialog generator there;
   - (ii) the training dialogs v1–v4 on Wick (`c468/dialogs-v1.json`, `c468/dialogs-v2.json`, `c477/data/dialogs-v2-noack.json`, `c470/data/dialogs-v3.json`, `c471/data/dialogs-v3.json`, `c481/data/dialogs-v4.json`);

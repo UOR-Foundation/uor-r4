@@ -27,7 +27,7 @@ const STAGE3_SHA: &str = "c35f974e302c6fdd48e6b50aa72bb23814a589ae32fb1d11df55b8
 const STAGE5_SHA: &str = "3b69df8221950168ad1823219f19d15d6d6cb0388a3044c47d593627534e397b";
 const SEED: u64 = 498;
 const PAIRS: usize = 320;
-const NVALUES: usize = 640;
+const CAND: usize = 400;
 
 /// TRAIN templates (fact; question). T0 is the S25 form.
 const TPL: [(&str, &str); 4] = [
@@ -255,7 +255,6 @@ fn gen(a: &[String]) {
     let mut name_pool: Vec<String> = lines.iter().filter(|w| is_name(w)).map(|w| w.to_string()).collect();
     name_pool.sort();
     name_pool.dedup();
-    let name_lc: HashSet<String> = name_pool.iter().map(|w| w.to_ascii_lowercase()).collect();
     let names: Vec<String> = name_pool
         .into_iter()
         .filter(|w| {
@@ -263,17 +262,7 @@ fn gen(a: &[String]) {
             !excl.contains(&l) && !tw.contains(&l) && tokenize(&tok, &format!(" {w}")).len() >= 2
         })
         .collect();
-    let mut vals: Vec<String> = lines
-        .iter()
-        .filter(|w| is_val(w))
-        .map(|w| w.to_string())
-        .filter(|w| !excl.contains(w) && !tw.contains(w) && !name_lc.contains(w))
-        .filter(|w| tokenize(&tok, &format!(" {w}")).len() == 1)
-        .collect();
-    vals.sort();
-    vals.dedup();
     let mut st = SEED;
-    shuffle(&mut vals, &mut st);
     // Pair names that share their final token.
     let mut groups: BTreeMap<u16, Vec<String>> = BTreeMap::new();
     for n in names {
@@ -289,6 +278,19 @@ fn gen(a: &[String]) {
         }
     }
     shuffle(&mut pairs, &mut st);
+    // The candidate pairs are the first CAND in seeded order; values may equal none of their names.
+    pairs.truncate(CAND);
+    let name_lc: HashSet<String> = pairs.iter().flatten().map(|w| w.to_ascii_lowercase()).collect();
+    let mut vals: Vec<String> = lines
+        .iter()
+        .filter(|w| is_val(w))
+        .map(|w| w.to_string())
+        .filter(|w| !excl.contains(w) && !tw.contains(w) && !name_lc.contains(w))
+        .filter(|w| tokenize(&tok, &format!(" {w}")).len() == 1)
+        .collect();
+    vals.sort();
+    vals.dedup();
+    shuffle(&mut vals, &mut st);
     // Keep the first PAIRS pairs whose 32 prompts pass every span check.
     let mut kept: Vec<([String; 2], [String; 2])> = Vec::new();
     let mut vi = 0usize;
@@ -297,7 +299,7 @@ fn gen(a: &[String]) {
         if kept.len() == PAIRS {
             break;
         }
-        if vi + 2 > vals.len().min(NVALUES + 2 * rejected + 2 * PAIRS) {
+        if vi + 2 > vals.len() {
             break;
         }
         let v = [vals[vi].clone(), vals[vi + 1].clone()];
@@ -322,7 +324,15 @@ fn gen(a: &[String]) {
             rejected += 1;
         }
     }
-    assert_eq!(kept.len(), PAIRS, "not enough pairs pass the span checks");
+    assert_eq!(
+        kept.len(),
+        PAIRS,
+        "not enough pairs pass the span checks: pairs {} rejected {} values {} used {}",
+        pairs.len(),
+        rejected,
+        vals.len(),
+        vi
+    );
     // Write TRAIN prompts (outside git).
     let mut out = String::new();
     let (mut ntr, mut nva) = (0, 0);
@@ -401,7 +411,7 @@ fn gen(a: &[String]) {
     let j = json!({
         "train_sha256": sha(out.as_bytes()), "train_prompts": ntr, "val_prompts": nva,
         "pairs": PAIRS, "pairs_rejected_by_span_checks": rejected,
-        "name_candidates_after_exclusion": pairs.len() * 2, "value_candidates_after_exclusion": vals.len(),
+        "candidate_pairs": pairs.len(), "value_candidates_after_exclusion": vals.len(),
         "exclusion_repo_files": nfiles, "exclusion_dialogs": dsha,
         "panel_sha256": {"strict": strict_sha, "rephrased": reph_sha},
         "overlap_names_values_with_source": overlap,
