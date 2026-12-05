@@ -141,7 +141,7 @@ pub(crate) use simd_dispatch;
 pub(crate) use simd_level_methods;
 
 macro_rules! define_calls {
-    ($($name:ident($($a:ident: $t:ident),*);)*) => {$(
+    ($($name:ident, $name_at:ident($($a:ident: $t:ident),*);)*) => {$(
         /// Calls `v4`/`v3` when the cached level is V4/V3, else `base`.
         #[cfg(target_arch = "x86_64")]
         #[inline(always)]
@@ -159,11 +159,31 @@ macro_rules! define_calls {
                 SimdLevel::Baseline => base($($a),*),
             }
         }
+
+        /// Test hook: runs one named level; panics if this CPU lacks it.
+        #[cfg(all(test, target_arch = "x86_64"))]
+        #[allow(dead_code)]
+        pub(crate) fn $name_at<$($t,)* R>(
+            level: SimdLevel,
+            $($a: $t,)*
+            base: fn($($t),*) -> R,
+            v3: unsafe fn($($t),*) -> R,
+            v4: unsafe fn($($t),*) -> R,
+        ) -> R {
+            assert!(level.available(), "SIMD level {} not available", level.name());
+            match level {
+                // SAFETY: availability asserted above.
+                SimdLevel::V4 => unsafe { v4($($a),*) },
+                // SAFETY: availability asserted above.
+                SimdLevel::V3 => unsafe { v3($($a),*) },
+                SimdLevel::Baseline => base($($a),*),
+            }
+        }
     )*};
 }
 
 define_calls! {
-    call2(a: A, b: B);
-    call3(a: A, b: B, c: C);
-    call4(a: A, b: B, c: C, d: D);
+    call2, call2_at(a: A, b: B);
+    call3, call3_at(a: A, b: B, c: C);
+    call4, call4_at(a: A, b: B, c: C, d: D);
 }
