@@ -1,0 +1,24 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 18K of event 'cpu/cycles/P'
+# Event count (approx.): 46344810086
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                 
+# ........  .......................................................................................................................................................................................................................................................................................................................
+#
+    45.58%  [.] <uor_r4_native_vector::butterfly_rotor_v4::PreparedButterflyV4>::forward_inplace_with_norm_v4
+    24.35%  [.] uor_r4_native_vector::butterfly_attn::attn_step_serve_v4::<uor_r4_native_vector::butterfly_attn::PreparedAttn>
+    13.65%  [.] <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy_v4
+     7.52%  [.] <uor_r4_native_vector::butterfly_rotor::LiftingButterfly>::forward_inplace_v4
+     2.88%  [.] core::num::imp::int_sqrt::u64
+     1.63%  [.] uor_r4_native_vector::butterfly_rotor_v3::rmsnorm_forward_fast_q15
+     1.42%  [.] uor_r4_native_vector::butterfly_kvread::kv_forward
+     1.33%  [.] <uor_r4_native_vector::butterfly_rotor_v4::PreparedButterflyV4>::forward_inplace
+
+
+#
+# (Cannot load tips.txt file, please install perf!)
+#
