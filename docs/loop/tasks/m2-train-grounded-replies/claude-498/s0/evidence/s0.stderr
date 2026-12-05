@@ -1,0 +1,25 @@
+[s0] gates: shas, fresh words unused, head parity 48/48
+[s0] T (TRAIN control max margin) = 5045
+	Command being timed: "taskset -c 24-27 nice -n 10 target/release/claude498-s0-margin-gate score /home/callard/work/claude/c488/run-A300/snap/stage3.uorbfy04 /home/callard/work/claude/c453/chat/tokenizer.json panel.json 8ce15f33773d620ced7c13bf5443c27f45c52a33552ebc7d89f2991a92c4a39f"
+	User time (seconds): 11.14
+	System time (seconds): 0.05
+	Percent of CPU this job got: 99%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 0:11.19
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 74684
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 0
+	Minor (reclaiming a frame) page faults: 24688
+	Voluntary context switches: 112
+	Involuntary context switches: 15
+	Swaps: 0
+	File system inputs: 33416
+	File system outputs: 40
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
