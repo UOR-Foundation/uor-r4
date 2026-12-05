@@ -6,6 +6,8 @@
 >
 > **Registry cross-check, 21 November 2026 (claude):** the M2 line above is superseded. The registry now records **M2 at 512/512 on the development panel m2-reply512**, from a reader trained and read on wick's 4090 under the sheet `docs/harness/prep/m2-reply512-gpu-reader-2026-11-21.md`. Limits: the panel shares its wording with TRAIN, the fitness reads and the decision review are the same lab, the **fresh count is 0** (a GPU-scored read of a newly drawn panel is owed), the trunk takes no part in the read, and **M2 stays in progress**. Useful conversation is still not established.
 
+> **Registry cross-check, 5 December 2026 (claude, program manager):** the 21 November line above is superseded. The registry headline for M2 is now the blind count against the registered bar: **M2 at 21/128 blind complete correct replies, bar 52/128** (claude-484 read; 51/128 was claude-469, and one standard deviation at this size is about 5.5 pairs). The 512/512 figure is a development panel that shares wording with TRAIN and is not the headline. **M2 stays in progress.**
+
 These are the historical start prompts under
 [D25](../integration/DECISIONS.md#d25---geometric-operator-phase-and-current-lab-direction).
 Kimi is project manager; Casey retains strategic authority. Older prompts are
