@@ -4,7 +4,10 @@ name: adopt fork PR
 # status names cannot create its check runs (docs/contributing/OUTSIDE.md, "What happens to your
 # PR"). A maintainer runs this workflow by hand to copy the fork's commits onto a branch in this
 # repository and open a PR for it, crediting the author. Nothing from the fork is built or run
-# here: the job only fetches commits, merges main, pushes and opens a PR.
+# here: the job only fetches commits, merges main, pushes and opens a PR. Once the branch is
+# pushed, this repository's own pull_request CI runs the fork's code, so review the fork's diff
+# BEFORE dispatching. Needs Settings > Actions > "Allow GitHub Actions to create and approve pull
+# requests" (or the ADOPT_TOKEN secret), otherwise the run leaves only the pushed branch.
 #
 # Run it: Actions > "adopt fork PR" > Run workflow > enter the fork PR number.
 # Optional secret ADOPT_TOKEN (a fine-grained PAT or app token with contents and pull-requests
@@ -53,7 +56,6 @@ jobs:
           set -euo pipefail
           gh api "repos/$REPO/pulls/$PR_NUMBER" > pr.json
           state=$(jq -r .state pr.json)
-          fork=$(jq -r '.head.repo.fork // false' pr.json)
           same=$(jq -r '.head.repo.full_name == .base.repo.full_name' pr.json)
           [ "$state" = open ] || { echo "PR #$PR_NUMBER is not open"; exit 1; }
           if [ "$same" = true ]; then echo "PR #$PR_NUMBER is not from a fork: nothing to adopt"; exit 1; fi
@@ -62,7 +64,7 @@ jobs:
           jq -r .title pr.json > title.txt
           # Owner-only paths and workflow files are never adopted automatically, and the built-in
           # token cannot push workflow changes anyway.
-          gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[].filename' > files.txt
+          gh api "repos/$REPO/pulls/$PR_NUMBER/files" --paginate --jq '.[] | .filename, (.previous_filename // empty)' > files.txt
           bad=$(python3 - <<'PY'
           import json, fnmatch
           owner = [p["path"] for p in json.load(open("docs/harness/owner-paths.json"))["paths"]]

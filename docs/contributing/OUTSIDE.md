@@ -55,7 +55,7 @@ status names cannot create its check runs and every real CI job is skipped behin
 applies your commits to a branch in this repository, runs the full gate set there, and merges that
 PR with yours linked for attribution; your PR is then closed as adopted. That is a GitHub limit on
 fork runs, not a judgement on the work, and it is how outside contributions land here.
-A maintainer runs the `adopt fork PR` workflow (Actions, Run workflow, enter your PR number) to do the copy: it fetches your commits without running any of your code, merges main in, pushes `adopt/pr-N` and opens a draft PR that credits you. PRs that touch owner-only paths (`docs/harness/owner-paths.json`) are refused and adopted by hand.
+A maintainer runs the `adopt fork PR` workflow (Actions, Run workflow, enter your PR number) to do the copy: it fetches your commits without running any of your code, merges main in, pushes `adopt/pr-N` and opens a draft PR that credits you. Review the fork's diff first: once pushed, this repository's CI runs the code. Renames out of an owner-only path count as touching it. PRs that touch owner-only paths (`docs/harness/owner-paths.json`) are refused and adopted by hand.
 
 [#2028]: https://github.com/UOR-Foundation/uor-r4/issues/2028
 [#2029]: https://github.com/UOR-Foundation/uor-r4/issues/2029
