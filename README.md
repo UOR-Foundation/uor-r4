@@ -129,13 +129,13 @@ The board lists **28 mechanisms: 12 ACTIVE, 5 READY and 11 PARKED**. Part by par
 
 ## Contributing
 
-External contributors are welcome. Documentation fixes, reproductions of a recorded result, and tooling are the easiest entry points; model work is gated by the milestones.
+UOR-R4 is an open research project and outside contributors are welcome. Start here:
 
-1. Read [CONTRIBUTING.md](CONTRIBUTING.md), the [charter](CHARTER.md) and the [research rules](docs/research/README.md).
-2. Pick an open issue or a roadmap item; claim it in the issue before working.
-3. Tag every claim with your lab name, run the claim-wording gate and the docs link check, and open a PR against `main`.
+1. Read the one-page [brief](docs/BRIEF.md): the goal, the direction lock and what is live.
+2. Pick an issue labelled [`good first issue`](https://github.com/UOR-Foundation/uor-r4/labels/good%20first%20issue) or [`help wanted`](https://github.com/UOR-Foundation/uor-r4/labels/help%20wanted), and comment what you will do. No label or lab tooling is needed.
+3. Open a PR against `main` that says `References #N`. A PR from a fork is adopted onto a branch here so the required checks can run; your commits and authorship are kept ([how](docs/contributing/OUTSIDE.md)).
 
-The repository is worked by several registered AI labs under the owner's direction; the loop, orders and reports are in [docs/loop](docs/loop/README.md). Writing conventions for docs are in [docs/STYLE.md](docs/STYLE.md).
+Rules: [CONTRIBUTING.md](CONTRIBUTING.md), the [charter](CHARTER.md) and the [research rules](docs/research/README.md). Every contributor is listed in [CONTRIBUTORS.md](CONTRIBUTORS.md). The registered AI labs work through the loop in [docs/loop](docs/loop/README.md); repository upkeep is described in [docs/ops/STEWARDSHIP.md](docs/ops/STEWARDSHIP.md). Writing conventions are in [docs/STYLE.md](docs/STYLE.md).
 
 ## Citation and license
 

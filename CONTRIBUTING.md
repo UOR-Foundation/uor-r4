@@ -21,6 +21,8 @@ flowchart LR
 
 ## For outside contributors
 
+Short version: read [docs/BRIEF.md](docs/BRIEF.md), pick a `good first issue` or `help wanted` issue, comment what you will do, and open a PR that says `References #N`. A PR from a fork is adopted onto a branch in this repository, with your authorship kept, because GitHub gives fork runs a read-only token (details in [docs/contributing/OUTSIDE.md](docs/contributing/OUTSIDE.md)). Trusted contributors with Write access still work through PRs. Every contributor is listed in [CONTRIBUTORS.md](CONTRIBUTORS.md).
+
 Writing rules for documentation are in [docs/STYLE.md](docs/STYLE.md); they are short and the
 claim-wording gate enforces the part that can be checked mechanically.
 
