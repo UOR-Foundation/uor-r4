@@ -4023,8 +4023,26 @@ impl PreparedButterflyV4 {
         self.forward_inplace_with_norm(x, norm2, max_abs);
     }
 
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     #[inline(never)]
     fn forward_inplace_with_norm(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
+        crate::simd_level::simd_dispatch!(
+            call4;
+            Self::forward_inplace_with_norm_body,
+            Self::forward_inplace_with_norm_v3,
+            Self::forward_inplace_with_norm_v4;
+            self, x, norm2, max_abs
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn forward_inplace_with_norm_v3, forward_inplace_with_norm_v4(
+            &self, x: &mut [i32], norm2: u64, max_abs: u32
+        ) => forward_inplace_with_norm_body
+    );
+
+    #[inline(always)]
+    fn forward_inplace_with_norm_body(&self, x: &mut [i32], norm2: u64, max_abs: u32) {
         // Exact orthogonal norm bound: each lifting stage is an SO(2) Givens rotation
         // (`||[a2,b1]||_2 == ||[a,b]||_2` up to `<= 2` LSB/stage). For `S <= 12` stages and
         // `||x||_2 <= ACT_CLAMP / 2 = 2,097,152`, every intermediate stays bounded by about
@@ -4144,8 +4162,25 @@ impl PreparedButterflyV4 {
         }
     }
 
+    /// Runs at the cached x86-64 level ([`crate::simd_level`]); every level is bit-identical.
     #[inline(never)]
     fn forward_inplace_clamped(&self, x: &mut [i32]) {
+        crate::simd_level::simd_dispatch!(
+            call2;
+            Self::forward_inplace_clamped_body,
+            Self::forward_inplace_clamped_v3,
+            Self::forward_inplace_clamped_v4;
+            self, x
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn forward_inplace_clamped_v3, forward_inplace_clamped_v4(&self, x: &mut [i32])
+            => forward_inplace_clamped_body
+    );
+
+    #[inline(always)]
+    fn forward_inplace_clamped_body(&self, x: &mut [i32]) {
         let half_dim = self.dim >> 1;
         let shears = &self.shears;
         let betas = &self.betas;
@@ -4559,8 +4594,20 @@ impl ButterflyV4Prepared {
     }
 
     /// Zero-allocation incremental step returning the greedy output token id.
-    /// Bit-identical to `ButterflyV4Model::step()`.
+    /// Bit-identical to `ButterflyV4Model::step()`, at every x86-64 level ([`crate::simd_level`]).
     pub fn step_greedy(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
+        crate::simd_level::simd_dispatch!(
+            call3; Self::step_greedy_body, Self::step_greedy_v3, Self::step_greedy_v4; self, token, s
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn step_greedy_v3, step_greedy_v4(&self, token: u16, s: &mut ButterflyV4FastSession)
+            -> Result<u16> => step_greedy_body
+    );
+
+    #[inline(always)]
+    fn step_greedy_body(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
@@ -7032,5 +7079,119 @@ mod attn_tests {
         let mut adam = ButterflyV4AdamState::zeros(m.cfg);
         let grad = ButterflyV4Grad::zeros_for(&m);
         m.apply_adamw_step(&grad, &mut adam, 550, 20, 16, false, true, 1);
+    }
+}
+
+/// claude-496 gate 4: every x86-64 level gives the same outputs as the baseline body, on both
+/// branches of the prepared butterfly (unclamped and clamped) and on `LiftingButterfly`.
+/// `UOR_R4_SIMD_REQUIRE=v3,v4` makes the test fail when a named level is missing (set on Wick).
+#[cfg(all(test, target_arch = "x86_64"))]
+mod simd_level_tests {
+    use super::*;
+    use crate::simd_level::{call2_at, call4_at, SimdLevel};
+
+    fn next(s: &mut u64) -> u64 {
+        *s = s.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+        *s >> 11
+    }
+
+    fn levels() -> Vec<SimdLevel> {
+        let all = [SimdLevel::Baseline, SimdLevel::V3, SimdLevel::V4];
+        if let Ok(req) = std::env::var("UOR_R4_SIMD_REQUIRE") {
+            for name in req.split(',') {
+                let lvl = all.iter().copied().find(|l| l.name() == name);
+                let lvl = lvl.unwrap_or_else(|| panic!("UOR_R4_SIMD_REQUIRE: unknown level {name}"));
+                assert!(lvl.available(), "required SIMD level {name} not detected on this CPU");
+            }
+        }
+        let got: Vec<SimdLevel> = all.into_iter().filter(|l| l.available()).collect();
+        eprintln!("simd_level_tests: levels tested {:?}", got.iter().map(|l| l.name()).collect::<Vec<_>>());
+        got
+    }
+
+    #[test]
+    fn every_level_matches_baseline_on_both_branches() {
+        const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
+        let levels = levels();
+        let mut seed = 0x0496_u64;
+        for dim in [64usize, 512] {
+            let lift = LiftingButterfly::new_seeded(dim, 0x496 ^ dim as u64, 32_767).unwrap();
+            let prep = PreparedButterflyV4::from_lifting(&lift);
+            let mut clamped_inputs = 0usize;
+            let mut clamped_runs = [0usize; 3];
+            for case in 0..400 {
+                // Case mix: small (unclamped), large spikes and full-range (clamped branch).
+                let x: Vec<i32> = (0..dim)
+                    .map(|_| {
+                        let r = next(&mut seed);
+                        match case % 4 {
+                            0 => (r % 4001) as i32 - 2000,
+                            1 => (r % 200_001) as i32 - 100_000,
+                            2 => (r as i32).wrapping_mul(97),
+                            _ => [ACT_CLAMP - 1, ACT_CLAMP, ACT_CLAMP + 1, -ACT_CLAMP, i32::MAX, i32::MIN][(r % 6) as usize],
+                        }
+                    })
+                    .collect();
+                let mut norm2 = 0u64;
+                let mut max_abs = 0u32;
+                for &v in &x {
+                    max_abs = max_abs.max(v.unsigned_abs());
+                    let a = i64::from(v);
+                    norm2 = norm2.wrapping_add((a * a) as u64);
+                }
+                if !(max_abs <= ACT_CLAMP as u32 && norm2 <= SAFE_NORM2) {
+                    clamped_inputs += 1;
+                }
+                let mut want = x.clone();
+                prep.forward_inplace_with_norm_body(&mut want, norm2, max_abs);
+                // The clamped leaf dispatches on the cached process level when reached through
+                // `forward_inplace_with_norm`, so it is also called directly at each level here.
+                let mut want_clamped = x.clone();
+                prep.forward_inplace_clamped_body(&mut want_clamped);
+                let mut want_lift = x.clone();
+                lift.forward_inplace_body(&mut want_lift).unwrap();
+                for &lvl in &levels {
+                    let mut got = x.clone();
+                    call4_at(
+                        lvl,
+                        &prep,
+                        got.as_mut_slice(),
+                        norm2,
+                        max_abs,
+                        PreparedButterflyV4::forward_inplace_with_norm_body,
+                        PreparedButterflyV4::forward_inplace_with_norm_v3,
+                        PreparedButterflyV4::forward_inplace_with_norm_v4,
+                    );
+                    assert_eq!(got, want, "prepared dim {dim} case {case} level {}", lvl.name());
+                    let mut got = x.clone();
+                    call2_at(
+                        lvl,
+                        &prep,
+                        got.as_mut_slice(),
+                        PreparedButterflyV4::forward_inplace_clamped_body,
+                        PreparedButterflyV4::forward_inplace_clamped_v3,
+                        PreparedButterflyV4::forward_inplace_clamped_v4,
+                    );
+                    assert_eq!(got, want_clamped, "clamped dim {dim} case {case} level {}", lvl.name());
+                    clamped_runs[lvl as usize] += 1;
+                    let mut got = x.clone();
+                    call2_at(
+                        lvl,
+                        &lift,
+                        got.as_mut_slice(),
+                        LiftingButterfly::forward_inplace_body,
+                        LiftingButterfly::forward_inplace_v3,
+                        LiftingButterfly::forward_inplace_v4,
+                    )
+                    .unwrap();
+                    assert_eq!(got, want_lift, "lifting dim {dim} case {case} level {}", lvl.name());
+                }
+            }
+            assert!(clamped_inputs >= 100, "dim {dim}: clamped branch ran {clamped_inputs} < 100 times");
+            for &lvl in &levels {
+                assert!(clamped_runs[lvl as usize] >= 100, "dim {dim}: clamped body ran {} < 100 times at {}", clamped_runs[lvl as usize], lvl.name());
+            }
+            eprintln!("simd_level_tests: dim {dim} clamped-branch inputs {clamped_inputs}; direct clamped-body runs per level {clamped_runs:?}");
+        }
     }
 }
