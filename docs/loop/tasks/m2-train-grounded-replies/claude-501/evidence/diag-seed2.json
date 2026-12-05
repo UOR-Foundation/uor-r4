@@ -1,0 +1,141 @@
+{
+  "init_val": {
+    "c": 56385,
+    "gate_minus_theta_over_c": {
+      "neg_p10": -2,
+      "neg_p50": 0,
+      "neg_p90": 2,
+      "neg_p99": 3,
+      "pos_p10": -1,
+      "pos_p50": 0,
+      "pos_p90": 2
+    },
+    "hinge": {
+      "a_gate": 33168167683,
+      "b_key": 332064615,
+      "c_key_tau": 134664646,
+      "d_nosrc": 27048203,
+      "e_pointer": 1592921630
+    },
+    "ideal_ternary_gate_gap_over_c_x100": 651,
+    "items": 1350,
+    "key_oracle_slots_and_query": [
+      618,
+      1200
+    ],
+    "name_ends_written": [
+      3012,
+      4676
+    ],
+    "nonzero_mask_entries": [
+      38,
+      45,
+      38,
+      45
+    ],
+    "pointer_at_true_name_ends": [
+      1490,
+      4158
+    ],
+    "query_pos_correct": [
+      446,
+      1200
+    ],
+    "tau_cur": 795200,
+    "theta_over_c": 0,
+    "written_total": 37056
+  },
+  "last_val": {
+    "c": 56385,
+    "gate_minus_theta_over_c": {
+      "neg_p10": -12,
+      "neg_p50": -9,
+      "neg_p90": -7,
+      "neg_p99": -5,
+      "pos_p10": -8,
+      "pos_p50": -7,
+      "pos_p90": -6
+    },
+    "hinge": {
+      "a_gate": 5536061056,
+      "b_key": 185004523,
+      "c_key_tau": 93243363,
+      "d_nosrc": 22672425,
+      "e_pointer": 55411344
+    },
+    "ideal_ternary_gate_gap_over_c_x100": 651,
+    "items": 1350,
+    "key_oracle_slots_and_query": [
+      1163,
+      1200
+    ],
+    "name_ends_written": [
+      0,
+      4676
+    ],
+    "nonzero_mask_entries": [
+      33,
+      16,
+      16,
+      41
+    ],
+    "pointer_at_true_name_ends": [
+      4022,
+      4158
+    ],
+    "query_pos_correct": [
+      635,
+      1200
+    ],
+    "tau_cur": 244392,
+    "theta_over_c": 10,
+    "written_total": 0
+  },
+  "last_val_acc_rejection_off": 0,
+  "selected_val": {
+    "c": 56385,
+    "gate_minus_theta_over_c": {
+      "neg_p10": -3,
+      "neg_p50": 0,
+      "neg_p90": 1,
+      "neg_p99": 2,
+      "pos_p10": -2,
+      "pos_p50": 0,
+      "pos_p90": 1
+    },
+    "hinge": {
+      "a_gate": 29643936494,
+      "b_key": 332064615,
+      "c_key_tau": 134664646,
+      "d_nosrc": 27048203,
+      "e_pointer": 1592921630
+    },
+    "ideal_ternary_gate_gap_over_c_x100": 651,
+    "items": 1350,
+    "key_oracle_slots_and_query": [
+      618,
+      1200
+    ],
+    "name_ends_written": [
+      1822,
+      4676
+    ],
+    "nonzero_mask_entries": [
+      38,
+      45,
+      38,
+      45
+    ],
+    "pointer_at_true_name_ends": [
+      1490,
+      4158
+    ],
+    "query_pos_correct": [
+      446,
+      1200
+    ],
+    "tau_cur": 795200,
+    "theta_over_c": 1,
+    "written_total": 21064
+  }
+}

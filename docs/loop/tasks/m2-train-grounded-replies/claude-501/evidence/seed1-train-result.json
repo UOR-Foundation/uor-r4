@@ -1,0 +1,17 @@
+{
+  "c": 56385,
+  "preread_gate_80": false,
+  "seed": 1,
+  "tau": 583133,
+  "theta": 0,
+  "train_slot_correct_rejection_off": [
+    27,
+    4906
+  ],
+  "train_slot_correct_with_tau": 0,
+  "val_slot_correct_rejection_off": [
+    7,
+    1200
+  ],
+  "val_slot_correct_with_tau": 0
+}

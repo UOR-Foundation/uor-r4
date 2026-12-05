@@ -1,0 +1,29 @@
+claude-501 A2 run notes (Wick, CPU only, nice 10; all runs exit 0)
+
+Inputs: a2-train.jsonl sha256 991df0ba8e1c391b49a24691a810d2fbf4f91b2efe2762505af17fc5141606c2 (5625 items), a2-val.jsonl sha256 3c42e4d222146cfe5ff8f278eaa022b768da2acf3a2d90db5d7bc8840d8131d7 (1350 items), generated at 2de89e87, both equal to a2-SHA256SUMS.
+Model sha256 c35f974e302c6fdd48e6b50aa72bb23814a589ae32fb1d11df55b835a18dba1a; tokenizer sha256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377.
+
+1. Frame extraction (head 2de89e87)
+   extract2 binary sha256 a893ae56d4200c693a203904f05d713158a5f6412b50897a562f3a63d8fb730e
+   cores 28-31, sequential; train-r1 220s, train-r2 227s, val-r1 52s, val-r2 54s (20:44:50Z-20:54:03Z)
+   r1 and r2 byte-equal per set (frames.i32le and rows.jsonl).
+   train: 5519 rows, 106 dropped (94 real = 47 twin pairs, 12 no-source), all "name or value not unique in passage".
+   val: 1350 rows, 0 dropped.
+
+2. Training, recipe default (head eac45e05)
+   slot2 binary sha256 a541b0be251509f61b9ee1e4d778085dee939e5def24fce454be68287503f40; tests 9/9
+   seed1 cores 12-15, 187s; seed2 cores 24-27, 108s (start 20:55:30Z)
+   seed1/params.json sha256 8653f1cb37d14fb8bb560461f6392e97dbb7516a443d112a761de2f5482b8179
+   seed2/params.json sha256 dd28af328ba9a9207788b93436ff2480c28033671678a0e74e3a3285e55f57ed
+   preread_gate_80 false on both seeds.
+
+3. Diagnosis (head 960e4059)
+   slot2 binary sha256 08f687967d04d21eafa24951801a6e538a9f43674c2c7d178bf3d2461ab30cfa
+   seed1 cores 12-15, 179s; seed2 cores 24-27, 98s
+
+4. Gate-only fit (head b20c6578)
+   slot2 binary sha256 5162c6ee249e4cf29b7679a59eab2cea2077dd39b58177398a6c868b515a7c66; tests 9/9
+   cores 4-7 (margin 1/2), 8-11 (1/1), 12-15 (2/1), 24-27 (3/1), four at a time, 21:07:15Z-21:08:48Z
+   walls: s1-1-2 35s, s1-1-1 46s, s1-2-1 40s, s1-3-1 31s, s2-1-2 23s, s2-1-1 35s, s2-2-1 47s, s2-3-1 30s
+
+No frames, rows, params.json or sealed-panel (h2) files are committed.
