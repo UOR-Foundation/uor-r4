@@ -1,0 +1,6 @@
+pair 1 e2 CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=130ms (prep=2ms) prefill(512)=417ms decode(128)=1182 tok/s replay_diffs=0 cuda_replay_diffs=0
+pair 1 e3 CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=109ms (prep=3ms) prefill(512)=378ms decode(128)=1301 tok/s replay_diffs=0 cuda_replay_diffs=0
+pair 2 e2 CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=97ms (prep=2ms) prefill(512)=423ms decode(128)=1172 tok/s replay_diffs=0 cuda_replay_diffs=0
+pair 2 e3 CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=103ms (prep=3ms) prefill(512)=386ms decode(128)=1287 tok/s replay_diffs=0 cuda_replay_diffs=0
+pair 3 e2 CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=108ms (prep=6ms) prefill(512)=419ms decode(128)=1188 tok/s replay_diffs=0 cuda_replay_diffs=0
+pair 3 e3 CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=98ms (prep=3ms) prefill(512)=379ms decode(128)=1298 tok/s replay_diffs=0 cuda_replay_diffs=0

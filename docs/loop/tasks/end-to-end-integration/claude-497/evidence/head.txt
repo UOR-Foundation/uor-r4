@@ -1,0 +1,2 @@
+62d6c4b3 claude-497: prepared attention projections (Givens coefficients computed once) + probe, staleness and stage4 tests
+622a2dee [claude] claude-496: level test calls each level's forward_inplace_clamped directly (review F1)
