@@ -1,0 +1,156 @@
+{
+  "S21_TEST_unopened": true,
+  "actual_unchanged_original_native_generated_strict_correct": 0,
+  "actual_unchanged_original_native_generated_strict_reciprocal": 0,
+  "all_192_original_streams_and_8208_native_steps_crosschecked": true,
+  "all_training_parameter_hashes_losses_updates_rebuilt": true,
+  "all_twelve_strict_horizon_metrics_and_variances_rebuilt": true,
+  "frozen_model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "full_GLM_gate": false,
+  "latent_anti_collapse_gate": false,
+  "latent_feasibility_pass": false,
+  "model_promoted": false,
+  "original_Q64_archive_decompressed_sha256": "b0677ddff9e96f532829b9be6eee9da33f9a3a2993af5686a478217525a1a198",
+  "original_native_forward_independently_reimplemented": false,
+  "original_native_integer_adamW_or_BPTT_executed": false,
+  "original_native_receipt_sha256": "16cc5d9ace4c3b21010ba4f67bf1c455bf438144b52e64a8328f1ab2f0c00bd2",
+  "schema": "ar026/independent-integer-latent-predictor-audit/1",
+  "separate_128_parameter_integer_optimizer_independently_reimplemented": true,
+  "strict": [
+    {
+      "arm": "zero",
+      "constant_dimensions": 64,
+      "horizon": 1,
+      "mean_L1_x_1000": 2726133,
+      "pairs": 4072,
+      "stage": "strict_metric",
+      "total_L1": 11100815,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "zero",
+      "constant_dimensions": 64,
+      "horizon": 2,
+      "mean_L1_x_1000": 2721718,
+      "pairs": 3976,
+      "stage": "strict_metric",
+      "total_L1": 10821551,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "zero",
+      "constant_dimensions": 64,
+      "horizon": 4,
+      "mean_L1_x_1000": 2670532,
+      "pairs": 3784,
+      "stage": "strict_metric",
+      "total_L1": 10105295,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "identity",
+      "constant_dimensions": 0,
+      "horizon": 1,
+      "mean_L1_x_1000": 3974667,
+      "pairs": 4072,
+      "stage": "strict_metric",
+      "total_L1": 16184845,
+      "var_retained_25pct_dimensions": 64
+    },
+    {
+      "arm": "identity",
+      "constant_dimensions": 0,
+      "horizon": 2,
+      "mean_L1_x_1000": 3977871,
+      "pairs": 3976,
+      "stage": "strict_metric",
+      "total_L1": 15816018,
+      "var_retained_25pct_dimensions": 64
+    },
+    {
+      "arm": "identity",
+      "constant_dimensions": 0,
+      "horizon": 4,
+      "mean_L1_x_1000": 3910846,
+      "pairs": 3784,
+      "stage": "strict_metric",
+      "total_L1": 14798644,
+      "var_retained_25pct_dimensions": 64
+    },
+    {
+      "arm": "correct",
+      "constant_dimensions": 4,
+      "horizon": 1,
+      "mean_L1_x_1000": 2417490,
+      "pairs": 4072,
+      "stage": "strict_metric",
+      "total_L1": 9844023,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "correct",
+      "constant_dimensions": 4,
+      "horizon": 2,
+      "mean_L1_x_1000": 2399858,
+      "pairs": 3976,
+      "stage": "strict_metric",
+      "total_L1": 9541836,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "correct",
+      "constant_dimensions": 4,
+      "horizon": 4,
+      "mean_L1_x_1000": 2340148,
+      "pairs": 3784,
+      "stage": "strict_metric",
+      "total_L1": 8855122,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "shuffled_target",
+      "constant_dimensions": 4,
+      "horizon": 1,
+      "mean_L1_x_1000": 2409011,
+      "pairs": 4072,
+      "stage": "strict_metric",
+      "total_L1": 9809494,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "shuffled_target",
+      "constant_dimensions": 4,
+      "horizon": 2,
+      "mean_L1_x_1000": 2398105,
+      "pairs": 3976,
+      "stage": "strict_metric",
+      "total_L1": 9534868,
+      "var_retained_25pct_dimensions": 0
+    },
+    {
+      "arm": "shuffled_target",
+      "constant_dimensions": 4,
+      "horizon": 4,
+      "mean_L1_x_1000": 2348723,
+      "pairs": 3784,
+      "stage": "strict_metric",
+      "total_L1": 8887569,
+      "var_retained_25pct_dimensions": 0
+    }
+  ],
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "training": {
+    "correct": {
+      "loss": 219839309,
+      "pairs": 91584,
+      "updates": 2694810,
+      "weights_sha256": "1c1b02ec449a0aabc55438b0d220bffb227d1a247e4397e50e6c0ac8ac552673"
+    },
+    "shuffled_target": {
+      "loss": 224524967,
+      "pairs": 91584,
+      "updates": 2744707,
+      "weights_sha256": "89af6ae4bb631467cf7cb763a3a90ae040743e9a8cb4154dc2bbdb95869e48a3"
+    }
+  }
+}
