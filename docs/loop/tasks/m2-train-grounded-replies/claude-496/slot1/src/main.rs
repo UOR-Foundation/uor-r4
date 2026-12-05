@@ -64,6 +64,12 @@ fn main() {
             init0.c = fr.params.c;
             let rep = stats::report(&fr.params, &items, &init0, &a[4]);
             println!("{}", serde_json::to_string_pretty(&rep).unwrap());
+            if let Ok(f) = std::env::var("SLOT1_SUBSET_IDS") {
+                let keep: std::collections::HashSet<String> = fs::read_to_string(f).unwrap().lines().map(|l| l.to_string()).collect();
+                let sub: Vec<data::Item> = items.iter().filter(|i| keep.contains(&i.id)).cloned().collect();
+                let rep2 = stats::report(&fr.params, &sub, &init0, &format!("{} (subset disjoint from A1 TRAIN identities)", a[4]));
+                println!("{}", serde_json::to_string_pretty(&rep2).unwrap());
+            }
         }
         _ => eprintln!("usage: slot1 gen-a1 <out> <seed> | train <seed> <train_dir> <val_dir> <out> | score <out> <frames_dir> <label>"),
     }
