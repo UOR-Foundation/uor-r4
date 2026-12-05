@@ -951,6 +951,12 @@ fn kv_backward_step_with_trace(
         e.gate_q15=cache.g;e.cursor_nonempty=!cache.cursor.is_empty();
         e.dx_nonzero=dx.iter().filter(|&&x|x!=0).count();
     }
+    // Read-only research correction: sparsemax derivative is restricted to positive
+    // support. Record it explicitly; no numerical forward/backward change here.
+    #[cfg(feature = "butterfly-research")]
+    if let Some(ref mut e)=trace {
+        e.sparse_support=cache.p.iter().filter(|&&p|p>0).count();
+    }
     if st.dc_x.len() != heads - 1 {
         st.dc_x = vec![vec![[0i64; KV_KEY_DIM]; st.dc.len()]; heads - 1];
     }
