@@ -33,6 +33,8 @@ Sealed 5 Dec 2026 by a fresh-context subagent that had not seen A1 or the ORDER,
 - gen_b1.py `38297244b198a725bb3b711d17e0cff62f390f140d265e33a1a0e8df8ff799ed`, validate_b1.py `25fbd3354fb881877d95b0200332b5634381f848c548b3afe9dc4f7f919ef29c`
 Disclosure: the author could not see A1, so B1 shares common words with A1's pools (35 of 141 names and 68 of 197 objects occur in A1's full lists). Per the ORDER, items using an A1 TRAIN identity are reported as a separate subset. A1: `a1-train.jsonl` `d9c2ea84...5bca`, `a1-val.jsonl` `dc1b2a75...1a30`, identity-list hash `b2a7c006e6ca8d5df486...a8ab` (full lines in `claude-496/evidence/a1-SHA256SUMS`).
 
+Read ledger for B1: block 1 and S25 read once on Wick CPU on 5 Dec 2026, extraction 19:07:31Z to 19:07:53Z, after the seed freeze commit `ad03aa0d8` (19:03:38Z) and after the owner's statement at 19:07:05Z that leads may open any sealed panel once their model is frozen and committed. Frames identical across two extractions; scores identical on both. Result and caveats in `claude-496/REPORT.md` (outcome KILL; only 52 of 450 real items survived the single-BPE filter). Blocks 2 to 4 unopened.
+
 ## Pause status
 
 The 3 Dec 14:37Z owner pause on training and blind panels was lifted by Casey on 5 Dec 15:23Z (verbatim in DECISION-LOG.md). Scheduled reads: Mon 7 Dec (bet 2 native read, fresh strict-heldout panel) and Fri 18 Dec (blind M2 read, fresh 128-pair panel). Each uses a fresh sealed panel created by the measurement owner and recorded in the table above before it is read; the DEV-test panel stays sealed.

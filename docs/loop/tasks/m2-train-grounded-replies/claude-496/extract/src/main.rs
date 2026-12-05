@@ -4,7 +4,7 @@
 //! The user message is `passage + " " + question`, encoded as the assistant-prefix of the
 //! literal_roles_v2 protocol (as claude-492). Items that break the registered assumptions
 //! (value not a single BPE, name or value not unique in the passage, no `?`) are dropped with a
-//! reason, before and independent of any model output. Integer only: no softmax, no matmul.
+//! reason, before and independent of any model output. Integer arithmetic only.
 use serde_json::{json, Value};
 use sha2::{Digest, Sha256};
 use std::{fs, io::Write};
