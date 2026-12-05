@@ -39,15 +39,23 @@ impl Fam {
     }
 }
 
-/// one probed position: passage index, step, label, flags
+/// one probed position: passage index, step, label, flags (all flags are label-given and used only to split and to report)
 #[derive(Clone)]
 pub struct Pos {
     pub pi: usize,
     pub t: usize,
     pub y: bool,
-    pub first: bool, // name-end of the first-written actor
-    pub held: bool,  // its clause signature is held out
     pub tok: u16,
+    pub held: bool,       // its clause signature is held out
+    pub cs: bool,         // first position of its clause
+    pub filler: bool,     // its clause holds no fact
+    pub first_open: bool, // name-end of the first-written actor, in the passage's opening clause
+    pub first_late: bool, // name-end of the first-written actor, after at least one other clause
+    pub later: bool,      // name-end of a later actor
+    pub mid: bool,        // name-end whose name does not open its clause
+    pub multi: bool,      // name-end of a name of two or more BPE
+    pub inname: bool,     // a name BPE that is not the last
+    pub ambig: bool,      // causally undecidable from the name tokens alone (see Ctx); skipped in fits and metrics
 }
 pub struct Passage<'a> {
     pub it: &'a Item,
@@ -57,8 +65,9 @@ pub struct Passage<'a> {
 fn fold(h: u64, x: u64) -> u64 {
     splitmix(h ^ x.wrapping_mul(0x9E3779B97F4A7C15))
 }
-/// clause signature: the clause's token ids with name spans and value tokens removed (label-given, used only to split)
-pub fn clause_sigs(it: &Item) -> Vec<(std::ops::Range<usize>, u64)> {
+/// clause signature: the clause's token ids with name spans and value tokens removed (label-given, used only to split).
+/// Also returns the stratum: 0 = a fact whose name opens the clause, 1 = a fact whose name comes later, 2 = no fact.
+pub fn clause_sigs(it: &Item) -> Vec<(std::ops::Range<usize>, u64, u8)> {
     let (o, l) = (&it.obs, &it.lab);
     let masked = |t: usize| l.value_steps.contains(&t) || (0..l.name_ends.len()).any(|i| t >= l.name_starts[i] && t <= l.name_ends[i]);
     let mut out = Vec::new();
@@ -71,29 +80,73 @@ pub fn clause_sigs(it: &Item) -> Vec<(std::ops::Range<usize>, u64)> {
                     h = fold(h, o.ids[u] as u64);
                 }
             }
-            out.push((s..t + 1, h));
+            let names: Vec<usize> = (0..l.name_ends.len()).filter(|&i| l.name_ends[i] >= s && l.name_ends[i] <= t).collect();
+            let stratum = if names.is_empty() { 2 } else if names.iter().any(|&i| l.name_starts[i] == s) { 0 } else { 1 };
+            out.push((s..t + 1, h, stratum));
             s = t + 1;
         }
     }
     out
 }
-pub fn held_sig(sig: u64) -> bool {
-    splitmix(sig ^ HOLD_SALT) % 3 == 0
+fn unique<'a>(items: &'a [Item]) -> Vec<&'a Item> {
+    let mut seen: BTreeSet<Vec<u16>> = BTreeSet::new();
+    items.iter().filter(|it| !it.lab.name_ends.is_empty() && seen.insert(it.obs.ids[..it.obs.qstart].to_vec())).collect()
+}
+/// split and ambiguity context, from labels and token ids only (no frames)
+pub struct Ctx {
+    pub held: BTreeSet<u64>,
+    pub strata: [(usize, usize); 3], // (signatures, held) per stratum
+    pub full: BTreeSet<Vec<u16>>,    // every name's BPE sequence
+    pub pfx: BTreeSet<Vec<u16>>,     // every proper prefix of a name
+}
+pub fn context(train: &[Item], val: &[Item]) -> Ctx {
+    let mut sig: BTreeMap<u64, u8> = BTreeMap::new();
+    let (mut full, mut pfx) = (BTreeSet::new(), BTreeSet::new());
+    for it in unique(train).into_iter().chain(unique(val)) {
+        for (_, h, st) in clause_sigs(it) {
+            let e = sig.entry(h).or_insert(st);
+            *e = (*e).min(st);
+        }
+        for i in 0..it.lab.name_ends.len() {
+            let q = &it.obs.ids[it.lab.name_starts[i]..=it.lab.name_ends[i]];
+            full.insert(q.to_vec());
+            for k in 1..q.len() {
+                pfx.insert(q[..k].to_vec());
+            }
+        }
+    }
+    let mut held = BTreeSet::new();
+    let mut strata = [(0, 0); 3];
+    for st in 0..3u8 {
+        let mut v: Vec<u64> = sig.iter().filter(|(_, &s)| s == st).map(|(&h, _)| h).collect();
+        v.sort_by_key(|&h| splitmix(h ^ HOLD_SALT));
+        let k = (v.len() + 2) / 3; // a third, rounded up
+        strata[st as usize] = (v.len(), k);
+        held.extend(v.into_iter().take(k));
+    }
+    Ctx { held, strata, full, pfx }
 }
 /// unique passages (by passage token ids) and their positions
-pub fn build(items: &[Item]) -> (Vec<Passage<'_>>, Vec<Pos>) {
-    let mut seen: BTreeSet<Vec<u16>> = BTreeSet::new();
+pub fn build<'a>(items: &'a [Item], cx: &Ctx) -> (Vec<Passage<'a>>, Vec<Pos>) {
     let (mut ps, mut pos) = (Vec::new(), Vec::new());
-    for it in items {
-        if it.lab.name_ends.is_empty() || !seen.insert(it.obs.ids[..it.obs.qstart].to_vec()) {
-            continue;
-        }
+    for it in unique(items) {
+        let l = &it.lab;
         let start = pos.len();
-        for (r, sig) in clause_sigs(it) {
-            let held = held_sig(sig);
-            for t in r {
-                let y = it.lab.name_ends.contains(&t);
-                pos.push(Pos { pi: ps.len(), t, y, first: y && it.lab.name_ends[0] == t, held, tok: it.obs.ids[t] });
+        for (r, sig, st) in clause_sigs(it) {
+            let held = cx.held.contains(&sig);
+            for t in r.clone() {
+                let fi = (0..l.name_ends.len()).find(|&i| t >= l.name_starts[i] && t <= l.name_ends[i]);
+                let y = fi.map_or(false, |i| l.name_ends[i] == t);
+                let seq = fi.map(|i| it.obs.ids[l.name_starts[i]..=t].to_vec());
+                let ambig = match &seq {
+                    Some(q) if y => cx.pfx.contains(q),   // another name continues past this point
+                    Some(q) => cx.full.contains(q),       // another name ends at this point
+                    None => false,
+                };
+                pos.push(Pos { pi: ps.len(), t, y, tok: it.obs.ids[t], held, cs: t == r.start, filler: st == 2,
+                    first_open: y && fi == Some(0) && r.start == PREFIX, first_late: y && fi == Some(0) && r.start != PREFIX, later: y && fi != Some(0),
+                    mid: y && fi.map_or(false, |i| l.name_starts[i] != r.start), multi: y && fi.map_or(false, |i| l.name_starts[i] != t),
+                    inname: fi.is_some() && !y, ambig });
             }
         }
         ps.push(Passage { it, range: start..pos.len() });
@@ -251,29 +304,40 @@ pub fn predict_all(m: &Model, fam: Fam, nm: &Norm, ps: &[Passage], pos: &[Pos], 
     });
     out
 }
-/// position and passage metrics for predictions over `idx`; `train_tok` = name-end token ids seen in training
+/// position and passage metrics for predictions over `idx` (ambiguous positions are never in `idx`)
 pub fn metrics(pos: &[Pos], idx: &[usize], pred: &[bool], train_tok: &BTreeSet<u16>, with_items: bool) -> Value {
-    let (mut tp, mut fp, mut fnn, mut f_ok, mut f_n, mut l_ok, mut l_n, mut fr_ok, mut fr_n) = (0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64, 0u64);
+    let mut c: BTreeMap<&str, [u64; 2]> = BTreeMap::new();
     let mut per: BTreeMap<usize, bool> = BTreeMap::new();
+    let mut add = |k: &'static str, on: bool, ok: bool| {
+        if on {
+            let e = c.entry(k).or_insert([0, 0]);
+            e[1] += 1;
+            e[0] += ok as u64;
+        }
+    };
     for (&i, &p) in idx.iter().zip(pred) {
         let q = &pos[i];
         let e = per.entry(q.pi).or_insert(true);
         if p != q.y {
             *e = false;
         }
-        match (q.y, p) {
-            (true, true) => tp += 1,
-            (false, true) => fp += 1,
-            (true, false) => fnn += 1,
-            _ => {}
-        }
-        if q.y {
-            if q.first { f_n += 1; f_ok += p as u64 } else { l_n += 1; l_ok += p as u64 }
-            if !train_tok.contains(&q.tok) { fr_n += 1; fr_ok += p as u64 }
-        }
+        add("recall", q.y, p);
+        add("precision", p, q.y);
+        add("nonfinal_name_bpe_false_positive", q.inname, p);
+        add("first_written_opening_clause_recall", q.first_open, p);
+        add("first_written_after_another_clause_recall", q.first_late, p);
+        add("later_actor_recall", q.later, p);
+        add("mid_clause_name_recall", q.mid, p);
+        add("clause_opening_name_recall", q.y && !q.mid, p);
+        add("multi_bpe_name_end_recall", q.multi, p);
+        add("unseen_final_token_recall", q.y && !train_tok.contains(&q.tok), p);
     }
-    let mut v = json!({"positions": idx.len(), "recall": bin(tp, tp + fnn), "precision": bin(tp, tp + fp),
-        "first_written_recall": bin(f_ok, f_n), "later_recall": bin(l_ok, l_n), "unseen_final_token_recall": bin(fr_ok, fr_n)});
+    let mut v = json!({"positions": idx.len()});
+    for k in ["recall", "precision", "nonfinal_name_bpe_false_positive", "first_written_opening_clause_recall", "first_written_after_another_clause_recall",
+        "later_actor_recall", "mid_clause_name_recall", "clause_opening_name_recall", "multi_bpe_name_end_recall", "unseen_final_token_recall"] {
+        let e = c.get(k).cloned().unwrap_or([0, 0]);
+        v[k] = bin(e[0], e[1]);
+    }
     if with_items {
         v["passage_exact"] = bin(per.values().filter(|&&x| x).count() as u64, per.len() as u64);
     }
@@ -282,15 +346,19 @@ pub fn metrics(pos: &[Pos], idx: &[usize], pred: &[bool], train_tok: &BTreeSet<u
 fn lo(v: &Value) -> i64 {
     v["lo_bp"].as_i64().unwrap()
 }
+fn nn(v: &Value) -> u64 {
+    v["n"].as_u64().unwrap()
+}
+pub const MIN_N: u64 = 100;
 /// the registered rule for one family on one seed
 pub fn family_pass(std_m: &Value, hold_m: &Value) -> Value {
-    let a = lo(&std_m["passage_exact"]) >= 8000;
-    let b = lo(&hold_m["recall"]) >= 9000 && lo(&hold_m["precision"]) >= 9000;
-    let c = lo(&std_m["first_written_recall"]) >= 9000;
-    let n_fresh = std_m["unseen_final_token_recall"]["n"].as_u64().unwrap();
-    let d = n_fresh >= 100 && lo(&std_m["unseen_final_token_recall"]) >= 8000;
-    json!({"i_passage_exact_lb_80": a, "ii_holdout_recall_precision_lb_90": b, "iii_first_written_recall_lb_90": c,
-           "iv_unseen_final_token_recall_lb_80": d, "iv_underpowered": n_fresh < 100, "all": a && b && c && d})
+    let a = lo(&std_m["recall"]) >= 9500 && lo(&std_m["precision"]) >= 9000 && std_m["nonfinal_name_bpe_false_positive"]["hi_bp"].as_i64().unwrap() <= 1000;
+    let b = nn(&hold_m["mid_clause_name_recall"]) >= MIN_N && lo(&hold_m["mid_clause_name_recall"]) >= 9000 && lo(&hold_m["precision"]) >= 9000;
+    let (f1, f2) = (&std_m["first_written_opening_clause_recall"], &std_m["first_written_after_another_clause_recall"]);
+    let c = nn(f1) >= MIN_N && nn(f2) >= MIN_N && lo(f1) >= 9000 && lo(f2) >= 9000;
+    let d = nn(&std_m["unseen_final_token_recall"]) >= MIN_N && lo(&std_m["unseen_final_token_recall"]) >= 8000;
+    json!({"1_standard_recall_95_precision_90_inside_name_fp_10": a, "2_holdout_mid_clause_recall_90_precision_90": b,
+           "3_first_written_recall_90_both_groups": c, "4_unseen_final_token_recall_80": d, "all": a && b && c && d})
 }
 pub fn shuffled(ps: &[Passage], pos: &[Pos], seed: u64) -> Vec<bool> {
     let mut ys: Vec<bool> = pos.iter().map(|p| p.y).collect();
@@ -304,26 +372,70 @@ pub fn shuffled(ps: &[Passage], pos: &[Pos], seed: u64) -> Vec<bool> {
     }
     ys
 }
-pub fn run_seed(seed: u64, train: &[Item], val: &[Item], threads: usize) -> Value {
-    let nm = norm(train);
-    let (tps, tpos) = build(train);
-    let (vps, vpos) = build(val);
-    let ty: Vec<bool> = tpos.iter().map(|p| p.y).collect();
-    let all_t: Vec<usize> = (0..tpos.len()).collect();
-    let all_v: Vec<usize> = (0..vpos.len()).collect();
+struct Sets<'a> {
+    tps: Vec<Passage<'a>>,
+    tpos: Vec<Pos>,
+    vps: Vec<Passage<'a>>,
+    vpos: Vec<Pos>,
+    all_t: Vec<usize>,
+    all_v: Vec<usize>,
+    keep_t: Vec<usize>,
+    held_v: Vec<usize>,
+    tok_all: BTreeSet<u16>,
+    tok_keep: BTreeSet<u16>,
+}
+fn sets<'a>(train: &'a [Item], val: &'a [Item], cx: &Ctx) -> Sets<'a> {
+    let (tps, tpos) = build(train, cx);
+    let (vps, vpos) = build(val, cx);
+    let all_t: Vec<usize> = (0..tpos.len()).filter(|&i| !tpos[i].ambig).collect();
+    let all_v: Vec<usize> = (0..vpos.len()).filter(|&i| !vpos[i].ambig).collect();
     let keep_t: Vec<usize> = all_t.iter().cloned().filter(|&i| !tpos[i].held).collect();
     let held_v: Vec<usize> = all_v.iter().cloned().filter(|&i| vpos[i].held).collect();
     let toks = |ix: &[usize]| ix.iter().filter(|&&i| tpos[i].y).map(|&i| tpos[i].tok).collect::<BTreeSet<u16>>();
     let (tok_all, tok_keep) = (toks(&all_t), toks(&keep_t));
-    let ysh = shuffled(&tps, &tpos, seed);
+    Sets { tps, tpos, vps, vpos, all_t, all_v, keep_t, held_v, tok_all, tok_keep }
+}
+/// label-only census: sizes of every gated group and the stop-and-ask conditions. Reads no frame.
+pub fn census(train: &[Item], val: &[Item]) -> Value {
+    let cx = context(train, val);
+    let s = sets(train, val, &cx);
+    let cnt = |pos: &[Pos], ix: &[usize], f: &dyn Fn(&Pos) -> bool| ix.iter().filter(|&&i| f(&pos[i])).count();
+    let raw_v: Vec<usize> = (0..s.vpos.len()).collect();
+    let raw_t: Vec<usize> = (0..s.tpos.len()).collect();
+    let g = json!({
+        "holdout_mid_clause_name_ends": cnt(&s.vpos, &s.held_v, &|p| p.mid),
+        "first_written_opening_clause": cnt(&s.vpos, &s.all_v, &|p| p.first_open),
+        "first_written_after_another_clause": cnt(&s.vpos, &s.all_v, &|p| p.first_late),
+        "unseen_final_token_name_ends": cnt(&s.vpos, &s.all_v, &|p| p.y && !s.tok_all.contains(&p.tok))});
+    let small: Vec<String> = g.as_object().unwrap().iter().filter(|(_, v)| v.as_u64().unwrap() < MIN_N).map(|(k, _)| k.clone()).collect();
+    let stop = cx.strata[1].1 < 2 || cx.strata[0].1 + cx.strata[1].1 < 4 || !small.is_empty();
+    json!({"train": {"passages": s.tps.len(), "positions": s.tpos.len(), "name_ends": cnt(&s.tpos, &raw_t, &|p| p.y), "ambiguous_skipped": s.tpos.len() - s.all_t.len(),
+                     "kept_for_holdout_fit": s.keep_t.len(), "name_end_token_ids": s.tok_all.len()},
+           "val": {"passages": s.vps.len(), "positions": s.vpos.len(), "name_ends": cnt(&s.vpos, &raw_v, &|p| p.y),
+                   "ambiguous_skipped": s.vpos.len() - s.all_v.len(), "ambiguous_name_ends": cnt(&s.vpos, &raw_v, &|p| p.ambig && p.y),
+                   "passages_with_an_ambiguous_position": s.vps.iter().filter(|p| p.range.clone().any(|i| s.vpos[i].ambig)).count(),
+                   "multi_bpe_name_ends": cnt(&s.vpos, &s.all_v, &|p| p.multi), "nonfinal_name_bpe": cnt(&s.vpos, &s.all_v, &|p| p.inname),
+                   "positions_in_held_clauses": s.held_v.len()},
+           "clause_signatures": {"name_opens_clause": {"total": cx.strata[0].0, "held": cx.strata[0].1}, "name_mid_clause": {"total": cx.strata[1].0, "held": cx.strata[1].1},
+                                 "no_fact": {"total": cx.strata[2].0, "held": cx.strata[2].1}},
+           "distinct_names": cx.full.len(), "gated_group_sizes_val": g, "groups_under_100": small, "stop_and_ask": stop})
+}
+pub fn run_seed(seed: u64, train: &[Item], val: &[Item], threads: usize) -> Value {
+    let nm = norm(train);
+    let cx = context(train, val);
+    let s = sets(train, val, &cx);
+    assert!(s.keep_t.iter().all(|&i| !s.tpos[i].held) && s.held_v.iter().all(|&i| s.vpos[i].held), "holdout split leaked");
+    let (tps, tpos, vps, vpos) = (&s.tps, &s.tpos, &s.vps, &s.vpos);
+    let ty: Vec<bool> = tpos.iter().map(|p| p.y).collect();
+    let ysh = shuffled(tps, tpos, seed);
     let mut fams = serde_json::Map::new();
     for fam in FAMS {
-        let m = fit(fam, &nm, &tps, &tpos, &all_t, &ty, seed);
-        let std_m = metrics(&vpos, &all_v, &predict_all(&m, fam, &nm, &vps, &vpos, &all_v, threads), &tok_all, true);
-        let mh = fit(fam, &nm, &tps, &tpos, &keep_t, &ty, seed);
-        let hold_m = metrics(&vpos, &held_v, &predict_all(&mh, fam, &nm, &vps, &vpos, &held_v, threads), &tok_keep, false);
-        let ms = fit(fam, &nm, &tps, &tpos, &all_t, &ysh, seed);
-        let sh_m = metrics(&vpos, &all_v, &predict_all(&ms, fam, &nm, &vps, &vpos, &all_v, threads), &tok_all, true);
+        let m = fit(fam, &nm, tps, tpos, &s.all_t, &ty, seed);
+        let std_m = metrics(vpos, &s.all_v, &predict_all(&m, fam, &nm, vps, vpos, &s.all_v, threads), &s.tok_all, true);
+        let mh = fit(fam, &nm, tps, tpos, &s.keep_t, &ty, seed);
+        let hold_m = metrics(vpos, &s.held_v, &predict_all(&mh, fam, &nm, vps, vpos, &s.held_v, threads), &s.tok_keep, false);
+        let ms = fit(fam, &nm, tps, tpos, &s.all_t, &ysh, seed);
+        let sh_m = metrics(vpos, &s.all_v, &predict_all(&ms, fam, &nm, vps, vpos, &s.all_v, threads), &s.tok_all, true);
         // question segment (reported, not gated): real items only, every question position
         let (mut q_ok, mut q_n, mut q_fp, mut q_pos) = (0u64, 0u64, 0u64, 0u64);
         for it in val.iter().filter(|i| i.lab.real) {
@@ -334,64 +446,58 @@ pub fn run_seed(seed: u64, train: &[Item], val: &[Item], threads: usize) -> Valu
             }
         }
         let pass = family_pass(&std_m, &hold_m);
-        fams.insert(fam.name().into(), json!({"causal": fam.causal(), "standard": std_m, "clause_holdout": hold_m, "shuffled_label_control": sh_m,
-            "shuffled_control_ok": sh_m["passage_exact"]["hi_bp"].as_i64().unwrap() < 2000,
+        fams.insert(fam.name().into(), json!({"causal": fam.causal(), "standard": std_m, "clause_holdout": hold_m, "shuffled_label_fit_reported_only": sh_m,
             "question_segment": {"name_end_recall": bin(q_ok, q_n), "false_positives": q_fp, "positions": q_pos}, "pass": pass}));
     }
-    // token-identity baseline: positive iff the token id was a name-end token in training
-    let tok_pred: Vec<bool> = all_v.iter().map(|&i| tok_all.contains(&vpos[i].tok)).collect();
-    let sig_n = |ps: &[Passage], want: bool| ps.iter().flat_map(|p| clause_sigs(p.it)).filter(|(_, s)| held_sig(*s) == want).map(|(_, s)| s).collect::<BTreeSet<u64>>().len();
+    // baselines that use no frame. Token identity: positive iff the token id was a name-end token in TRAIN.
+    let tok_pred: Vec<bool> = s.all_v.iter().map(|&i| s.tok_all.contains(&vpos[i].tok)).collect();
+    // Structure: positive iff the position opens a clause and its token never opened a no-fact clause in TRAIN.
+    let openers: BTreeSet<u16> = s.all_t.iter().filter(|&&i| tpos[i].cs && tpos[i].filler).map(|&i| tpos[i].tok).collect();
+    let st_pred = |ix: &[usize]| ix.iter().map(|&i| vpos[i].cs && !openers.contains(&vpos[i].tok)).collect::<Vec<bool>>();
     json!({"seed": seed, "c": nm.c,
-        "counts": {"train_passages": tps.len(), "val_passages": vps.len(), "train_positions": tpos.len(), "val_positions": vpos.len(),
-                   "train_name_ends": ty.iter().filter(|&&y| y).count(), "val_name_ends": vpos.iter().filter(|p| p.y).count(),
-                   "train_positions_kept_for_holdout": keep_t.len(), "val_positions_in_held_clauses": held_v.len(),
-                   "val_name_ends_in_held_clauses": held_v.iter().filter(|&&i| vpos[i].y).count(),
-                   "clause_signatures_train_kept": sig_n(&tps, false), "clause_signatures_val_held": sig_n(&vps, true),
-                   "name_end_token_ids_train": tok_all.len()},
-        "token_identity_baseline": metrics(&vpos, &all_v, &tok_pred, &tok_all, true),
+        "baselines_no_frame": {"token_identity": metrics(vpos, &s.all_v, &tok_pred, &s.tok_all, true),
+                               "clause_opening_structure": {"standard": metrics(vpos, &s.all_v, &st_pred(&s.all_v), &s.tok_all, true),
+                                                            "clause_holdout": metrics(vpos, &s.held_v, &st_pred(&s.held_v), &s.tok_keep, false)}},
         "families": fams})
 }
-/// SEPARABLE iff one causal family passes every clause on both seeds and its shuffled-label control fails as it should
+/// SEPARABLE iff one causal family passes every clause on both seeds
 pub fn verdict(seeds: &[Value]) -> Value {
-    let mut passing = Vec::new();
-    let mut underpowered = false;
-    for fam in FAMS.iter().filter(|f| f.causal()) {
-        let ok = seeds.iter().all(|s| {
-            let f = &s["families"][fam.name()];
-            f["pass"]["all"] == true && f["shuffled_control_ok"] == true
-        });
-        underpowered |= seeds.iter().any(|s| s["families"][fam.name()]["pass"]["iv_underpowered"] == true);
-        if ok {
-            passing.push(fam.name());
-        }
-    }
-    json!({"separable": !passing.is_empty(), "passing_causal_families": passing, "clause_iv_underpowered_somewhere": underpowered})
+    let passing: Vec<&str> = FAMS.iter().filter(|f| f.causal()).map(|f| f.name()).filter(|n| seeds.iter().all(|s| s["families"][*n]["pass"]["all"] == true)).collect();
+    json!({"separable": !passing.is_empty(), "passing_causal_families": passing})
 }
 
 #[cfg(test)]
 pub mod synth {
     use super::*;
     use crate::data::{Lab, Obs};
-    /// Planted passages: clauses [w, NAME, w, VALUE, DOT] or [NAME, w, w, VALUE, DOT]; a name-end frame carries +A on dims 0..8
-    /// when `signal`; every frame carries token noise. Question = [w, NAME, ?].
+    /// Planted passages. Fact clauses: [w, NAME.., w, VALUE, DOT] (name mid-clause, 6 wordings) or [NAME.., w, w, VALUE, DOT]
+    /// (name opens, 6 wordings); filler clauses [w, w, DOT] (3 wordings). Names are one or two BPE; a name-end frame carries
+    /// +6000 on dims 0..8 when `signal`; every frame carries a token code plus noise. Question = [w, NAME.., ?].
     pub fn set(seed: u64, n: usize, signal: bool) -> Vec<Item> {
         let mut r = Rng(splitmix(seed));
+        let off = if seed % 2 == 0 { 100 } else { 0 };
         let mut out = Vec::new();
         for i in 0..n {
             let actors = 2 + r.below(3);
             let mut ids: Vec<u16> = vec![0, 55, 2728, 28];
             let (mut ne, mut ns, mut vs) = (vec![], vec![], vec![]);
             for a in 0..actors {
-                let name = 1000 + r.below(40) as u16 + if seed % 2 == 0 { 100 } else { 0 };
-                let kind = r.below(6) as u16;
-                if kind < 3 {
+                if r.below(3) == 0 {
+                    let j = r.below(3) as u16;
+                    ids.extend([230 + j, 240 + j, 16]);
+                }
+                let kind = r.below(12) as u16;
+                if kind < 6 {
                     ids.push(200 + kind);
                 }
                 ns.push(ids.len());
+                if r.below(2) == 0 {
+                    ids.push(700 + off + r.below(5) as u16);
+                }
                 ne.push(ids.len());
-                ids.push(name);
-                ids.push(210 + kind);
-                if kind >= 3 {
+                ids.push(1000 + off + r.below(40) as u16);
+                ids.push(250 + kind);
+                if kind >= 6 {
                     ids.push(220 + kind);
                 }
                 vs.push(ids.len());
@@ -399,7 +505,11 @@ pub mod synth {
                 ids.push(16);
             }
             let qstart = ids.len();
-            ids.extend([300, ids[ne[0]], 33, 1]);
+            let q: Vec<u16> = ids[ns[0]..=ne[0]].to_vec();
+            ids.push(300);
+            ids.extend(&q);
+            let qne = ids.len() - 1;
+            ids.extend([33, 1]);
             let qm = ids.len() - 2;
             let frames: Vec<[i32; D]> = (0..ids.len())
                 .map(|t| {
@@ -415,7 +525,7 @@ pub mod synth {
             let dots = ids.iter().map(|&t| t == 16).collect();
             out.push(Item {
                 obs: Obs { id: format!("s{}-{}", seed, i), ids, qm, qstart, frames, dots, native_best: None },
-                lab: Lab { real: true, order: 0, pair: format!("s{}-{}", seed, i), twin: String::new(), name_ends: ne, name_starts: ns, value_steps: vs, asked: Some(0), qname_end: Some(qstart + 1) },
+                lab: Lab { real: true, order: 0, pair: format!("s{}-{}", seed, i), twin: String::new(), name_ends: ne, name_starts: ns, value_steps: vs, asked: Some(0), qname_end: Some(qne) },
             });
         }
         out
@@ -425,16 +535,21 @@ pub mod synth {
 mod tests {
     use super::*;
     #[test]
-    fn planted_signal_is_separable_and_shuffled_control_fails() {
-        let (tr, va) = (synth::set(1, 300, true), synth::set(2, 150, true));
-        let s = run_seed(1, &tr, &va, 4);
-        let f = &s["families"]["p1_single_frame_perceptron"];
-        assert!(f["standard"]["passage_exact"]["point_bp"].as_u64().unwrap() >= 9500, "{}", f);
-        assert!(f["clause_holdout"]["recall"]["point_bp"].as_u64().unwrap() >= 9500);
-        assert_eq!(f["shuffled_control_ok"], true, "{}", f["shuffled_label_control"]);
+    fn planted_signal_is_separable_and_frame_free_baselines_are_not() {
+        let (tr, va) = (synth::set(1, 600, true), synth::set(2, 400, true));
+        let c = census(&tr, &va);
+        assert_eq!(c["stop_and_ask"], false, "{}", c);
+        let seeds = [run_seed(1, &tr, &va, 4), run_seed(2, &tr, &va, 4)];
+        let f = &seeds[0]["families"]["p1_single_frame_perceptron"];
+        assert_eq!(f["pass"]["all"], true, "{}", f);
+        assert!(f["shuffled_label_fit_reported_only"]["recall"]["point_bp"].as_u64().unwrap() < 5000);
+        assert_eq!(verdict(&seeds)["separable"], true);
         // names are disjoint between the two synthetic sets, so the token baseline finds nothing
-        assert_eq!(s["token_identity_baseline"]["recall"]["k"], 0);
-        assert!(s["families"]["p5_l1_5nn"]["standard"]["recall"]["point_bp"].as_u64().unwrap() >= 9000);
+        assert_eq!(seeds[0]["baselines_no_frame"]["token_identity"]["recall"]["k"], 0);
+        // the structure baseline cannot find a mid-clause name or the end of a two-BPE name
+        let st = &seeds[0]["baselines_no_frame"]["clause_opening_structure"]["standard"];
+        assert_eq!(st["mid_clause_name_recall"]["k"], 0);
+        assert_eq!(st["multi_bpe_name_end_recall"]["k"], 0);
     }
     #[test]
     fn no_signal_is_not_separable() {
@@ -443,27 +558,52 @@ mod tests {
         assert_eq!(v["separable"], false, "{}", v);
     }
     #[test]
-    fn clause_signature_ignores_names_and_values_and_splits_both_ways() {
-        let its = synth::set(3, 200, true);
-        let mut sigs = BTreeSet::new();
-        for it in &its {
-            for (_, s) in clause_sigs(it) {
-                sigs.insert(s);
+    fn holdout_is_stratified_disjoint_and_ignores_names_and_values() {
+        let (tr, va) = (synth::set(3, 200, true), synth::set(4, 200, true));
+        let cx = context(&tr, &va);
+        assert_eq!(cx.strata, [(6, 2), (6, 2), (3, 1)], "six, six and three wordings per stratum whatever the names and values");
+        let s = sets(&tr, &va, &cx);
+        let sig_of = |ps: &[Passage], pos: &[Pos], ix: &[usize]| {
+            let mut out = BTreeSet::new();
+            for p in ps {
+                for (r, h, _) in clause_sigs(p.it) {
+                    if ix.iter().any(|&i| pos[i].pi == pos[p.range.start].pi && r.contains(&pos[i].t)) {
+                        out.insert(h);
+                    }
+                }
             }
+            out
+        };
+        let (kept, held) = (sig_of(&s.tps[..40], &s.tpos, &s.keep_t), sig_of(&s.vps[..40], &s.vpos, &s.held_v));
+        assert!(!kept.is_empty() && !held.is_empty() && kept.is_disjoint(&held));
+        assert_eq!(s.tpos.iter().filter(|p| p.y).count(), s.tps.iter().map(|p| p.it.lab.name_ends.len()).sum::<usize>());
+        assert!(s.tpos.iter().all(|p| p.t >= PREFIX && p.t < s.tps[p.pi].it.obs.qstart));
+        assert!(s.tpos.iter().any(|p| p.inname) && s.tpos.iter().any(|p| p.mid) && s.tpos.iter().any(|p| p.first_late) && s.tpos.iter().any(|p| p.filler));
+    }
+    #[test]
+    fn ambiguous_name_prefixes_are_flagged_and_skipped() {
+        let mut its = synth::set(5, 50, true);
+        // make the one-BPE name 1007 also the first BPE of a two-BPE name in the first passage
+        let it = &mut its[0];
+        let (s0, e0) = (it.lab.name_starts[0], it.lab.name_ends[0]);
+        for t in s0..=e0 {
+            it.obs.ids[t] = 1007;
         }
-        assert_eq!(sigs.len(), 6, "six clause kinds, whatever the names and values");
-        let (ps, pos) = build(&its);
-        assert_eq!(pos.iter().filter(|p| p.y).count(), ps.iter().map(|p| p.it.lab.name_ends.len()).sum::<usize>());
-        assert!(pos.iter().all(|p| p.t >= PREFIX && p.t < ps[p.pi].it.obs.qstart));
+        let single = its.iter().position(|i| (0..i.lab.name_ends.len()).any(|k| i.lab.name_starts[k] == i.lab.name_ends[k])).unwrap();
+        let k = (0..its[single].lab.name_ends.len()).find(|&k| its[single].lab.name_starts[k] == its[single].lab.name_ends[k]).unwrap();
+        let t = its[single].lab.name_ends[k];
+        its[single].obs.ids[t] = 1007;
+        let cx = context(&its, &its[..0]);
+        let (_, pos) = build(&its, &cx);
+        if e0 > s0 {
+            assert!(pos.iter().any(|p| p.ambig && p.y) && pos.iter().any(|p| p.ambig && p.inname));
+        }
     }
     #[test]
     fn verdict_needs_the_same_family_on_both_seeds() {
         let mk = |a: bool, b: bool| json!({"families": {
-            "p1_single_frame_perceptron": {"pass": {"all": a, "iv_underpowered": false}, "shuffled_control_ok": true},
-            "p2_prev_and_current_perceptron": {"pass": {"all": b, "iv_underpowered": false}, "shuffled_control_ok": true},
-            "p3_current_and_next_perceptron_lookahead": {"pass": {"all": true, "iv_underpowered": false}, "shuffled_control_ok": true},
-            "p4_l1_nearest_centroid": {"pass": {"all": false, "iv_underpowered": false}, "shuffled_control_ok": true},
-            "p5_l1_5nn": {"pass": {"all": false, "iv_underpowered": false}, "shuffled_control_ok": true}}});
+            "p1_single_frame_perceptron": {"pass": {"all": a}}, "p2_prev_and_current_perceptron": {"pass": {"all": b}},
+            "p3_current_and_next_perceptron_lookahead": {"pass": {"all": true}}, "p4_l1_nearest_centroid": {"pass": {"all": false}}, "p5_l1_5nn": {"pass": {"all": false}}}});
         assert_eq!(verdict(&[mk(true, false), mk(false, true)])["separable"], false);
         assert_eq!(verdict(&[mk(true, false), mk(true, true)])["passing_causal_families"], json!(["p1_single_frame_perceptron"]));
     }

@@ -22,26 +22,29 @@ A3 TRAIN and validation frames exactly as extracted for claude-502 on Wick (`~/w
   - P4 L1 nearest class centroid on `u_t`;
   - P5 L1 5-nearest-neighbour vote against 4096 name-end and 4096 other TRAIN positions drawn by seed.
   Perceptron: 400 000 draws alternating a name-end and another position (with replacement), mistake-driven update `w += ±x`, bias `±64`, prediction by the summed weights, threshold 0. No threshold or family is chosen on validation.
+- **Balanced fits**: name-ends are a minority of positions; the perceptron alternates classes and the neighbour vote uses equal reference counts, which favours recall over precision. Registered as is.
+- **Skipped positions**: a name BPE position is skipped in every fit and metric when the name tokens alone cannot decide it: a name-end whose BPE sequence is a proper prefix of another name, or a non-final position whose sequence so far is another full name (names from TRAIN and validation labels). Counts are in the census.
 - **Standard split**: fit on all TRAIN positions, test on all validation positions.
-- **Clause holdout**: each passage clause gets a signature = its token ids with name spans and value tokens removed; a signature is held out when `splitmix(sig ^ salt) % 3 == 0` (fixed before any data is read). Fit on TRAIN positions in kept clauses only; test on validation positions in held-out clauses only. Counts of kept and held signatures are reported; **fewer than 4 held-out signatures containing a name is stop-and-ask**.
-- **Controls**: (1) shuffled labels: labels permuted within each TRAIN passage, same fit, tested on true validation labels; passage-exact upper bound must be under 20% or that family's pass is void. (2) Token-identity baseline: positive iff the token id was a name-end token in TRAIN; reported with the same metrics.
-- **Reported, not gated**: later-actor recall; question segment (recall of the asked name's end, false positives); every family on both splits.
+- **Clause holdout**: each passage clause gets a signature = its token ids with name spans and value tokens removed, and a stratum: the name opens the clause, the name comes later in the clause, or no fact. In each stratum a third of the signatures (rounded up), those with the lowest `splitmix(sig ^ salt)`, are held out. Fit on TRAIN positions in kept clauses only; test on validation positions in held-out clauses only. Because a frame is causal, a name that opens its clause has not seen the clause's wording, so **only names that come later in a held-out clause test unseen wording**; the gate uses that group.
+- **Census first** (`probe1 census`, labels and token ids only, no frame): sizes of every gated group, signature counts, skipped positions. **Stop-and-ask before any frame is scored** if fewer than 2 mid-clause or fewer than 4 fact signatures are held out, or any gated validation group has under 100 positions.
+- **Inputs**: `probe1 run` refuses to start unless the rows and frames hashes equal the committed claude-502 manifests, and records them.
+- **Baselines that read no frame**, same metrics: token identity (positive iff the token id was a name-end token in TRAIN); clause-opening structure (positive iff the position opens a clause and its token never opened a no-fact clause in TRAIN).
+- **Reported, not gated**: later-actor recall; multi-BPE name-end recall; passages with an exactly right name-end set; question segment (recall of the asked name's end, false positives); a fit to labels shuffled within each passage (it cannot pass by construction; reported as a sanity row only); every family on both splits.
 
 ## Verdict (seeds 1 and 2; integer Wilson 95% bounds)
 **SEPARABLE** iff one causal family (P1, P2, P4 or P5; the same family on both seeds) meets all of:
-1. standard split: passages whose predicted name-end set is exactly right, lower bound at least 80%;
-2. clause holdout: position recall and precision, lower bounds each at least 90%;
-3. standard split: recall on the first-written actor's name-end, lower bound at least 90%;
-4. standard split: recall on validation name-ends whose final token id was never a name-end token in TRAIN, lower bound at least 80%, with at least 100 such positions;
-5. its shuffled-label control fails as it should.
+1. standard split: position recall lower bound at least 95%, precision lower bound at least 90%, and false positives on non-final name BPE with upper bound at most 10%;
+2. clause holdout: recall on mid-clause name-ends in held-out clauses, lower bound at least 90% (at least 100 positions), and precision over all held-out-clause positions, lower bound at least 90%;
+3. standard split: recall on the first-written actor's name-end, lower bound at least 90% in **each** of two groups (the name is in the passage's opening clause; another clause comes first), at least 100 positions each;
+4. standard split: recall on validation name-ends whose final token id was never a name-end token in TRAIN, lower bound at least 80%, at least 100 positions.
 
-**Anything else is NOT SEPARABLE.** One run, no variant, no rerun, no added family. If clause 4 has fewer than 100 positions and everything else passes, the verdict is NOT SEPARABLE as registered and I ask the coordinator whether a token-disjoint re-split is worth one more unit. Four causal families are tried against one bar; I do not correct for that and will say so beside any pass.
+**Anything else is NOT SEPARABLE.** One run, no variant, no rerun, no added family. Passage-exact is reported but not gated: with 30 to 60 positions per passage it measures passage length as much as the state. Four causal families are tried against one bar; I do not correct for that and will say so beside any pass. A pass on clause 4 can still be a proper-noun token property carried into the state rather than a "name has ended" state; the multi-BPE and non-final rows are there to tell those apart, and the REPORT must read them.
 
 ## Compute
 Wick CPU, 4 idle cores (not 28 to 31), nice 10, one process, minutes. No GPU, no pod, no trunk change.
 
 ## Deliverables and conduct
-ORDER, `probe1/` with unit tests (planted signal passes, no signal fails, signature split, verdict rule), one fresh-context red-team pass before the run, `evidence/result.json` from `probe1 run` with the code commit, REPORT negatives first, own fresh-context review, merge queue. Nothing under `crates/`; no binaries or frames in git; banned-term grep over the unit folder empty except this file's rule text. Every deviation disclosed.
+ORDER, `probe1/` with unit tests (planted signal passes while the frame-free baselines do not, no signal fails, stratified disjoint holdout, ambiguity flags, verdict rule), one fresh-context red-team pass before the run (done 5 Dec ~22:00Z: FIX then GO; its four blocking points and the others are applied in this revision: gate 2 moved to mid-clause names, stratified holdout with an enforced stop-and-ask, causal ambiguity skipped and counted by a label-only census, input hashes asserted, the shuffled-label row demoted to a sanity row, structure baseline and multi-BPE rows added, passage-exact no longer gated), `evidence/census.json` and `evidence/result.json` with the code commit, REPORT negatives first, own fresh-context review, merge queue. Nothing under `crates/`; no binaries or frames in git; banned-term grep over the unit folder empty except this file's rule text. Every deviation disclosed.
 
 ## Stop-and-ask (to the coordinator)
-The A3 frames on Wick do not match the claude-502 manifests; fewer than 4 held-out signatures contain a name; a result needs a mechanism this ORDER does not name.
+The A3 frames on Wick do not match the claude-502 manifests; the census says stop; a result needs a mechanism this ORDER does not name.
