@@ -15,6 +15,7 @@ mod audit;
 mod book_check;
 mod book_fresh;
 mod book_stage;
+mod d5b_coaccess;
 mod docs_catalog;
 mod docs_inventory;
 mod docs_links;
@@ -115,6 +116,8 @@ fn main() -> ExitCode {
             archive_verify::run(&root, &std::env::args().skip(2).collect::<Vec<_>>())
                 .map_err(Into::into)
         }
+        "d5b-coaccess" => d5b_coaccess::run(&root, &std::env::args().skip(2).collect::<Vec<_>>())
+            .map_err(Into::into),
         "qubo-codec" => {
             let seed = std::env::args()
                 .nth(2)
@@ -169,6 +172,7 @@ fn main() -> ExitCode {
                  book-check        check that every relative link in the built book resolves [--dir DIR] (default book)\n\
                  book-stage        stage the mdBook source from docs/SUMMARY.md: links out to GitHub, $…$ maths to MathJax, a freshness banner per page [--out DIR] (default target/book-src)\n\
                  book-fresh        advisory (D76): each book page's freshness record against git: stale, unchecked, unrecorded, broken [--json OUT]\n\
+                 d5b-coaccess      #2657 D5-b: export the M1 writer's measured co-access, solve the distance-weighted cell assignment on TRAIN and compare it on DEV (--artifact --dev --train --out)\n\
                  archive-verify    SHA256SUMS manifests vs the tree [--json OUT] [--baseline FILE]; archive/ immutability [--base REV]\n\
                  \n\
                  --write           check-model/gnaf-root/gnaf-manifest/gnaf-conformance/figures: rewrite the generated file instead of checking it"

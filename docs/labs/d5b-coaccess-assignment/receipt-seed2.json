@@ -1,0 +1,151 @@
+{
+  "artifact": {
+    "blocks": 4,
+    "file": "t16-frozen-zero-seed2-trunk.d11",
+    "kept_cells": 8,
+    "sha256": "1b49e8bd823a1021e31de55c767111f9cf43807d3e6d007644e49281935877de"
+  },
+  "board": {
+    "cells": 256,
+    "keys": 4096,
+    "occupancy_max": 22,
+    "occupancy_min": 5,
+    "occupied_cells": 256
+  },
+  "comparison_dev": {
+    "current": {
+      "cells_per_turn_milli": 7692,
+      "objective_j": 956576,
+      "same_cell_mass": 6185,
+      "writer_rows_per_turn_milli": 121723
+    },
+    "shuffled_control": {
+      "cells_per_turn_milli": 10856,
+      "objective_j": 1218932,
+      "same_cell_mass": 319,
+      "writer_rows_per_turn_milli": 174689
+    },
+    "solved": {
+      "cells_per_turn_milli": 5173,
+      "objective_j": 484300,
+      "same_cell_mass": 18021,
+      "writer_rows_per_turn_milli": 84265
+    }
+  },
+  "comparison_dev_novel": {
+    "current": {
+      "cells_per_turn_milli": 11150,
+      "objective_j": 447224,
+      "same_cell_mass": 1928,
+      "writer_rows_per_turn_milli": 174199
+    },
+    "shuffled_control": {
+      "cells_per_turn_milli": 14948,
+      "objective_j": 555444,
+      "same_cell_mass": 126,
+      "writer_rows_per_turn_milli": 239893
+    },
+    "solved": {
+      "cells_per_turn_milli": 7961,
+      "objective_j": 267552,
+      "same_cell_mass": 4932,
+      "writer_rows_per_turn_milli": 131225
+    }
+  },
+  "comparison_train": {
+    "current": {
+      "cells_per_turn_milli": 7636,
+      "objective_j": 159947104,
+      "same_cell_mass": 1037885,
+      "writer_rows_per_turn_milli": 120884
+    },
+    "shuffled_control": {
+      "cells_per_turn_milli": 10724,
+      "objective_j": 202329624,
+      "same_cell_mass": 51929,
+      "writer_rows_per_turn_milli": 172587
+    },
+    "solved": {
+      "cells_per_turn_milli": 5052,
+      "objective_j": 76904084,
+      "same_cell_mass": 3276688,
+      "writer_rows_per_turn_milli": 82449
+    }
+  },
+  "distance_rule": "D[c1,c2] = L1(root[c1>>4], root[c2>>4]) + L1(root[c1&15], root[c2&15]), the M1 reader's cell metric",
+  "exports": {
+    "served_dev_cells": {
+      "bytes": 12952,
+      "file": "coaccess-served-dev-cells.bin",
+      "sha256": "ef89529c2a63882f9529c28e8ba57b2ab34e53e575bc1d9334532a9498d95570"
+    },
+    "solved_assignment": {
+      "bytes": 4096,
+      "file": "assignment-solved.u8",
+      "sha256": "501c15a7bb82a615e4549ef58c42502d7b46ac43ffcbef874c131e726998d94a"
+    },
+    "workload_dev": {
+      "bytes": 157336,
+      "file": "coaccess-workload-dev.bin",
+      "sha256": "851f7a3a6adba229c3efaa2a60352bd029c7198d3321a5ed1f7b9ef9c7d9983d"
+    },
+    "workload_train": {
+      "bytes": 1213064,
+      "file": "coaccess-workload-train.bin",
+      "sha256": "8ddbbbb2331c35a99b90ab9672afb1a175b408208bb1451df204a3b0b83ac6aa"
+    }
+  },
+  "inputs": [
+    {
+      "documents": 60000,
+      "eligible_targets": 2425925,
+      "mask_sha256": "b5e7352d67d6883a833155a5fd397a03f6d4f1b2649e3d4ec3e2ea7d95b949e3",
+      "payload_tokens": 7512797,
+      "split": "train",
+      "tokens_sha256": "3dee858f84b750f507ceb3dc3f393711741950954735efaaf61bf704c017a4c8"
+    },
+    {
+      "documents": 400,
+      "eligible_targets": 14287,
+      "mask_sha256": "a838bb1a67e96572cb10a86b5a3587dda25f0190eaf85133026e04c281afb078",
+      "payload_tokens": 42856,
+      "split": "dev",
+      "tokens_sha256": "0919e90f953e988edf05cbb8a69e24bafda0cb8b8ddbbb5d1e9d808c81a6555b"
+    }
+  ],
+  "issue": 2657,
+  "not_measured": "the solved assignment is never served: its effect on admission, top-1 or replies needs a model change and its own GPU qualification",
+  "novel_rule": "a DEV turn whose reply (its target ids in order) is not the reply of any TRAIN turn",
+  "schema": "uor-r4.d5b-coaccess/1",
+  "served_dev": {
+    "cells_opened_per_turn_milli": 44038,
+    "coopen_pairs": 1616,
+    "rows": 14287,
+    "target_admitted": 9010,
+    "writer_rows_per_step_milli": 126543
+  },
+  "solver": {
+    "accepted": 2668232,
+    "fit_on": "train",
+    "improving": 23537,
+    "iterations": 4000000,
+    "keys_moved": 4050,
+    "rule": "swap two keys in different cells; accept when the change in J is at most a threshold falling linearly to 0",
+    "seed": 2657,
+    "threshold0": 3860,
+    "train_j_best": 76904084,
+    "train_j_start": 159947104
+  },
+  "turn_rule": "a maximal run of consecutive eligible target positions (a <|bos|> is never eligible, so a run stays in one document)",
+  "workload": {
+    "dev_mass": 86727,
+    "dev_novel_mass": 39581,
+    "dev_pairs": 19664,
+    "dev_turns": 1226,
+    "dev_turns_novel": 307,
+    "dev_turns_verbatim_in_train": 919,
+    "train_mass": 14403914,
+    "train_pairs": 151630,
+    "train_turns": 212968
+  }
+}

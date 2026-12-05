@@ -2997,6 +2997,7 @@ dependencies = [
  "sha2",
  "toml",
  "uor-r4-harness",
+ "uor-r4-integer",
 ]
 
 [[package]]
