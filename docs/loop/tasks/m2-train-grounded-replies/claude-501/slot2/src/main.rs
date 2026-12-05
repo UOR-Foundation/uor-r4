@@ -1,5 +1,7 @@
 //! claude-501 slot2. USAGE: slot2 gen <train|val> SEED BASES   (prints items.jsonl to stdout, sha256 to stderr)
+mod data;
 mod gen;
+mod model;
 mod rng;
 mod stats;
 fn main() {

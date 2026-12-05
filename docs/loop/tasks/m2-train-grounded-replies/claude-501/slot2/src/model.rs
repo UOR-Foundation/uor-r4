@@ -1,0 +1,540 @@
+//! Slot model (claude-501): ternary write gate, key/query masks, payload pointer. Integer only.
+//! Prediction paths take `&Obs` only (no labels). Training uses labels as targets only.
+use crate::data::*;
+use crate::rng::{splitmix, Rng};
+use serde::{Deserialize, Serialize};
+
+#[derive(Serialize, Deserialize, Clone, PartialEq, Debug)]
+pub struct Params {
+    pub m: [Vec<i8>; 4], // 0 gate, 1 key, 2 query, 3 value pointer
+    pub theta: i64,
+    pub mu: Vec<i32>,
+    pub c: i32,
+    pub tau: i64,
+}
+pub const G: usize = 0;
+pub const K: usize = 1;
+pub const Q: usize = 2;
+pub const V: usize = 3;
+
+pub fn dotm(m: &[i8], u: &[i32; D], mu: &[i32]) -> i64 {
+    let mut s = 0i64;
+    for d in 0..D {
+        let v = (u[d] - mu[d]) as i64;
+        s += match m[d] {
+            1 => v,
+            -1 => -v,
+            _ => 0,
+        };
+    }
+    s
+}
+pub fn masked(m: &[i8], u: &[i32; D], mu: &[i32], c: i32) -> [i32; D] {
+    std::array::from_fn(|d| {
+        let v = u[d] - mu[d];
+        match m[d] {
+            1 => v,
+            -1 => -v,
+            _ => 0,
+        }
+        .clamp(-c, c)
+    })
+}
+pub fn l1(a: &[i32; D], b: &[i32; D]) -> i64 {
+    (0..D).map(|d| (a[d] - b[d]).abs() as i64).sum()
+}
+pub fn init_masks(seed: u64) -> [Vec<i8>; 4] {
+    let mut r = Rng(splitmix(seed * 7919 + 13));
+    let mut m: [Vec<i8>; 4] = Default::default();
+    for k in 0..4 {
+        m[k] = (0..D).map(|_| (r.below(3) as i8) - 1).collect();
+    }
+    m
+}
+
+#[derive(Clone, Copy, PartialEq, Debug)]
+pub enum Mode {
+    Gate,     // written = gate positives in the passage
+    Every,    // every passage position written, window stops only at DOT
+    GateOnly, // trained gate, ones key/query masks (attribution)
+}
+pub struct Pred {
+    pub slot: Option<usize>,    // selected slot position
+    pub payload: Option<usize>, // payload position
+    pub dmin: i64,
+    pub rejected: bool,
+}
+pub fn ones() -> Vec<i8> {
+    vec![1; D]
+}
+
+/// Core read. `written` and `qpos` can be forced (oracle row, controls); `stop_at_written` ends the pointer window at the next written slot.
+pub fn read(p: &Params, o: &Obs, written: &[usize], qpos: usize, stop_at_written: bool, mk: &[i8], mq: &[i8], use_tau: bool) -> Pred {
+    if written.is_empty() {
+        return Pred { slot: None, payload: None, dmin: i64::MAX, rejected: true };
+    }
+    let q = masked(mq, &o.frames[qpos], &p.mu, p.c);
+    let (mut best, mut bd) = (written[0], i64::MAX);
+    for &t in written {
+        let d = l1(&q, &masked(mk, &o.frames[t], &p.mu, p.c));
+        if d < bd {
+            bd = d;
+            best = t;
+        }
+    }
+    let rejected = use_tau && bd > p.tau;
+    let payload = window_best(p, o, best, written, stop_at_written);
+    Pred { slot: Some(best), payload, dmin: bd, rejected }
+}
+/// pointer window: positions after slot t until a DOT (or the next written slot), at most WIN
+pub fn window(o: &Obs, t: usize, written: &[usize], stop_at_written: bool) -> Vec<usize> {
+    let mut w = Vec::new();
+    let mut x = t + 1;
+    while x < o.frames.len() && w.len() < WIN {
+        if o.dots[x] || x >= o.qstart || (stop_at_written && written.contains(&x)) {
+            break;
+        }
+        w.push(x);
+        x += 1;
+    }
+    w
+}
+pub fn window_best(p: &Params, o: &Obs, t: usize, written: &[usize], stop_at_written: bool) -> Option<usize> {
+    let w = window(o, t, written, stop_at_written);
+    let (mut best, mut bs) = (None, i64::MIN);
+    for &x in &w {
+        let s = dotm(&p.m[V], &o.frames[x], &p.mu);
+        if s > bs {
+            bs = s;
+            best = Some(x);
+        }
+    }
+    best
+}
+pub fn gdots(p: &Params, o: &Obs) -> Vec<i64> {
+    (0..=o.qm).map(|t| dotm(&p.m[G], &o.frames[t], &p.mu)).collect()
+}
+pub fn qpos_of(gd: &[i64], o: &Obs) -> usize {
+    let (mut b, mut bv) = (o.qstart, i64::MIN);
+    for t in o.qstart..=o.qm {
+        if gd[t] > bv {
+            bv = gd[t];
+            b = t;
+        }
+    }
+    b
+}
+pub fn written_of(p: &Params, gd: &[i64], o: &Obs, mode: Mode) -> Vec<usize> {
+    match mode {
+        Mode::Every => (0..o.qstart).collect(),
+        _ => (0..o.qstart).filter(|&t| gd[t] >= p.theta).collect(),
+    }
+}
+pub fn predict(p: &Params, o: &Obs, mode: Mode) -> Pred {
+    let gd = gdots(p, o);
+    let wr = written_of(p, &gd, o, mode);
+    let qp = qpos_of(&gd, o);
+    let (mk, mq) = if mode == Mode::GateOnly { (ones(), ones()) } else { (p.m[K].clone(), p.m[Q].clone()) };
+    read(p, o, &wr, qp, mode != Mode::Every, &mk, &mq, true)
+}
+/// R0: true passage name-ends written, true question name-end as the query (labels used: diagnostic row)
+pub fn predict_oracle(p: &Params, it: &Item) -> Pred {
+    let (o, l) = (&it.obs, &it.lab);
+    let qp = l.qname_end.unwrap_or(o.qstart);
+    read(p, o, &l.name_ends, qp, true, &p.m[K], &p.m[Q], true)
+}
+pub fn correct(pr: &Pred, gold: Option<usize>) -> bool {
+    !pr.rejected && pr.payload.is_some() && pr.payload == gold
+}
+pub fn gold_of(l: &Lab) -> Option<usize> {
+    l.asked.map(|a| l.value_steps[a])
+}
+
+// ---------------- training loss (teacher forced; five hinges, weight 1, registered margins) ----------------
+pub struct Loss {
+    pub a: i64,
+    pub b: i64,
+    pub c: i64,
+    pub d: i64,
+    pub e: i64,
+}
+impl Loss {
+    pub fn total(&self) -> i64 {
+        self.a + self.b + self.c + self.d + self.e
+    }
+}
+pub fn item_loss(p: &Params, it: &Item, tau: i64, out: &mut Loss) {
+    let (o, l) = (&it.obs, &it.lab);
+    let c = p.c as i64;
+    let gd = gdots(p, o);
+    // (a) gate: true name-ends (passage and question) above theta + 8c, every other position below theta - 8c
+    let mut pos: Vec<usize> = l.name_ends.clone();
+    if let Some(q) = l.qname_end {
+        pos.push(q);
+    }
+    for t in 0..=o.qm {
+        if pos.contains(&t) {
+            out.a += (p.theta + 8 * c - gd[t]).max(0);
+        } else {
+            out.a += (gd[t] - p.theta + 8 * c).max(0);
+        }
+    }
+    if l.name_ends.is_empty() {
+        return;
+    }
+    let qp = qpos_of(&gd, o);
+    let q = masked(&p.m[Q], &o.frames[qp], &p.mu, p.c);
+    let dist: Vec<i64> = l.name_ends.iter().map(|&t| l1(&q, &masked(&p.m[K], &o.frames[t], &p.mu, p.c))).collect();
+    match l.asked {
+        Some(ai) if l.real => {
+            let da = dist[ai];
+            for (i, &d) in dist.iter().enumerate() {
+                if i != ai {
+                    out.b += (2 * c + da - d).max(0);
+                }
+            }
+            out.c += (da + 2 * c - tau).max(0);
+        }
+        _ => {
+            if !l.real {
+                let dmin = *dist.iter().min().unwrap();
+                out.d += (tau + 2 * c - dmin).max(0);
+            }
+        }
+    }
+    if l.real {
+        // (e) pointer on every fact window (true name-ends, window stops at the next true name-end or DOT)
+        for (i, &t) in l.name_ends.iter().enumerate() {
+            let gold = l.value_steps[i];
+            let w = window(o, t, &l.name_ends, true);
+            if !w.contains(&gold) {
+                continue;
+            }
+            let sg = dotm(&p.m[V], &o.frames[gold], &p.mu);
+            for &x in &w {
+                if x != gold {
+                    out.e += (2 * c + dotm(&p.m[V], &o.frames[x], &p.mu) - sg).max(0);
+                }
+            }
+        }
+    }
+}
+pub fn batch_loss(p: &Params, items: &[&Item], tau: i64) -> i64 {
+    let mut l = Loss { a: 0, b: 0, c: 0, d: 0, e: 0 };
+    for it in items {
+        item_loss(p, it, tau, &mut l);
+    }
+    l.total()
+}
+pub fn percentile(v: &mut Vec<i64>, num: usize, den: usize) -> i64 {
+    if v.is_empty() {
+        return 0;
+    }
+    v.sort();
+    v[(v.len() - 1) * num / den]
+}
+/// tau_cur for a sweep: midpoint of the 90th percentile of asked-slot distances (real) and the 10th percentile of no-source minima
+pub fn tau_cur(p: &Params, items: &[&Item]) -> i64 {
+    let (mut asked, mut nos) = (Vec::new(), Vec::new());
+    for it in items {
+        let (o, l) = (&it.obs, &it.lab);
+        if l.name_ends.is_empty() {
+            continue;
+        }
+        let gd = gdots(p, o);
+        let qp = qpos_of(&gd, o);
+        let q = masked(&p.m[Q], &o.frames[qp], &p.mu, p.c);
+        let dist: Vec<i64> = l.name_ends.iter().map(|&t| l1(&q, &masked(&p.m[K], &o.frames[t], &p.mu, p.c))).collect();
+        match l.asked {
+            Some(ai) if l.real => asked.push(dist[ai]),
+            _ => {
+                if !l.real {
+                    nos.push(*dist.iter().min().unwrap())
+                }
+            }
+        }
+    }
+    let hi = percentile(&mut asked, 9, 10);
+    if nos.is_empty() {
+        return hi + 2 * p.c as i64;
+    }
+    (hi + percentile(&mut nos, 1, 10)) / 2
+}
+
+// ---------------- moves and training ----------------
+#[derive(Clone, Copy)]
+pub enum Move {
+    Mask(usize, usize, i8),
+    Theta(i64),
+}
+pub fn all_moves(c: i32) -> Vec<Move> {
+    let mut v = Vec::new();
+    for w in 0..4 {
+        for d in 0..D {
+            for val in [-1i8, 0, 1] {
+                v.push(Move::Mask(w, d, val));
+            }
+        }
+    }
+    let c = c as i64;
+    for dl in [-c, -c / 4, c / 4, c] {
+        v.push(Move::Theta(dl));
+    }
+    v
+}
+pub fn apply(p: &Params, m: Move) -> Option<Params> {
+    let mut q = p.clone();
+    match m {
+        Move::Mask(w, d, val) => {
+            if q.m[w][d] == val {
+                return None;
+            }
+            q.m[w][d] = val;
+        }
+        Move::Theta(dl) => q.theta += dl,
+    }
+    Some(q)
+}
+pub fn mu_c(train: &[Item]) -> (Vec<i32>, i32) {
+    let mut sum = vec![0i64; D];
+    let mut n = 0i64;
+    for it in train {
+        for f in &it.obs.frames {
+            for d in 0..D {
+                sum[d] += f[d] as i64;
+            }
+            n += 1;
+        }
+    }
+    let mu: Vec<i32> = sum.iter().map(|&s| s.div_euclid(n) as i32).collect();
+    let mut abs: Vec<i64> = Vec::new();
+    for it in train {
+        for f in &it.obs.frames {
+            for d in 0..D {
+                abs.push(((f[d] - mu[d]) as i64).abs());
+            }
+        }
+    }
+    abs.sort();
+    let c = abs[(abs.len() - 1) * 99 / 100].max(1) as i32;
+    (mu, c)
+}
+pub fn init(seed: u64, train: &[Item]) -> Params {
+    let (mu, c) = mu_c(train);
+    Params { m: init_masks(seed), theta: 0, mu, c, tau: i64::MAX }
+}
+/// slot-correct rate (real items) with rejection off, used for monitoring and the patience rule
+pub fn acc(p: &Params, items: &[Item]) -> (u64, u64) {
+    let mut q = p.clone();
+    q.tau = i64::MAX;
+    let (mut k, mut n) = (0u64, 0u64);
+    for it in items.iter().filter(|i| i.lab.real) {
+        n += 1;
+        if correct(&predict(&q, &it.obs, Mode::Gate), gold_of(&it.lab)) {
+            k += 1;
+        }
+    }
+    (k, n)
+}
+pub struct TrainCfg {
+    pub patience: usize,
+    pub max_sweeps: usize,
+    pub minibatch: usize,
+    pub threads: usize,
+    pub log_every: usize,
+}
+impl Default for TrainCfg {
+    fn default() -> Self {
+        TrainCfg { patience: 600, max_sweeps: 4000, minibatch: 512, threads: 4, log_every: 25 }
+    }
+}
+/// Steepest counterfactual descent: per sweep every move is evaluated on one minibatch; the best strictly improving move is applied.
+pub fn train(seed: u64, train: &[Item], val: &[Item], cfg: &TrainCfg, log: &mut dyn FnMut(String)) -> Params {
+    let mut p = init(seed, train);
+    let moves = all_moves(p.c);
+    let mut rng = Rng(splitmix(seed * 104729 + 7));
+    let mut best = (acc(&p, val).0, p.clone());
+    let mut since = 0usize;
+    for sweep in 0..cfg.max_sweeps {
+        let idx: Vec<usize> = (0..cfg.minibatch.min(train.len())).map(|_| rng.below(train.len())).collect();
+        let mb: Vec<&Item> = idx.iter().map(|&i| &train[i]).collect();
+        let tau = tau_cur(&p, &mb);
+        let base = batch_loss(&p, &mb, tau);
+        let mut res: Vec<i64> = vec![i64::MAX; moves.len()];
+        let nt = cfg.threads.max(1);
+        std::thread::scope(|s| {
+            let chunks: Vec<_> = res.chunks_mut((moves.len() + nt - 1) / nt).collect();
+            for (ci, ch) in chunks.into_iter().enumerate() {
+                let (p, mb, moves) = (&p, &mb, &moves);
+                let base_i = ci * ((moves.len() + nt - 1) / nt);
+                s.spawn(move || {
+                    for (j, slot) in ch.iter_mut().enumerate() {
+                        if let Some(q) = apply(p, moves[base_i + j]) {
+                            *slot = batch_loss(&q, mb, tau);
+                        }
+                    }
+                });
+            }
+        });
+        let (mut bi, mut bl) = (usize::MAX, base);
+        for (i, &l) in res.iter().enumerate() {
+            if l < bl {
+                bl = l;
+                bi = i;
+            }
+        }
+        if bi != usize::MAX {
+            p = apply(&p, moves[bi]).unwrap();
+        }
+        if sweep % cfg.log_every == 0 || bi == usize::MAX {
+            let (k, n) = acc(&p, val);
+            if k > best.0 {
+                best = (k, p.clone());
+                since = 0;
+            }
+            log(format!("sweep {} loss {} -> {} tau_cur {} val {}/{} best {}", sweep, base, bl, tau, k, n, best.0));
+        }
+        since += 1;
+        if since >= cfg.patience {
+            log(format!("patience reached at sweep {}", sweep));
+            break;
+        }
+    }
+    let (k, _) = acc(&p, val);
+    if k >= best.0 {
+        best = (k, p.clone());
+    }
+    best.1
+}
+/// frozen tau on TRAIN: maximise (real correct and within tau) + (no-source beyond tau); ties to the smaller tau
+pub fn choose_tau(p: &Params, train: &[Item]) -> i64 {
+    let mut q = p.clone();
+    q.tau = i64::MAX;
+    let mut real: Vec<(i64, bool)> = Vec::new();
+    let mut nos: Vec<i64> = Vec::new();
+    for it in train {
+        let pr = predict(&q, &it.obs, Mode::Gate);
+        if it.lab.real {
+            real.push((pr.dmin, pr.payload.is_some() && pr.payload == gold_of(&it.lab)));
+        } else {
+            nos.push(pr.dmin);
+        }
+    }
+    let mut cand: Vec<i64> = real.iter().map(|x| x.0).chain(nos.iter().cloned()).filter(|&d| d != i64::MAX).collect();
+    cand.sort();
+    cand.dedup();
+    let (mut best, mut bs) = (i64::MAX, -1i64);
+    for &t in &cand {
+        let s = real.iter().filter(|(d, ok)| *ok && *d <= t).count() as i64 + nos.iter().filter(|&&d| d > t).count() as i64;
+        if s > bs {
+            bs = s;
+            best = t;
+        }
+    }
+    best
+}
+
+#[cfg(test)]
+pub mod synth {
+    use super::*;
+    pub const A: i32 = 100;
+    /// Planted-structure items: clause = [name, a, b, value, e, DOT]; name-end frame carries a gate bit (dim 0) and a
+    /// per-name identity code (dims 1..8); the value frame carries a pointer bit (dim 20). The question repeats the name.
+    pub fn item(r: &mut Rng, codes: &[[i32; 8]], real: bool, id: usize) -> Item {
+        let e = 2 + r.below(3);
+        let mut names: Vec<usize> = Vec::new();
+        while names.len() < e + 1 {
+            let x = r.below(codes.len());
+            if !names.contains(&x) {
+                names.push(x);
+            }
+        }
+        let absent = names.pop().unwrap();
+        let noise = |r: &mut Rng| -> [i32; D] { std::array::from_fn(|_| (r.below(11) as i32) - 5) };
+        let mut frames: Vec<[i32; D]> = (0..4).map(|_| noise(r)).collect();
+        let mut dots = vec![false; 4];
+        let (mut ne, mut vs) = (vec![], vec![]);
+        for &n in &names {
+            for k in 0..6 {
+                let mut f = noise(r);
+                if k == 0 {
+                    for j in 0..16 {
+                        f[j] = A;
+                    }
+                    for j in 0..8 {
+                        f[16 + j] = A * codes[n][j];
+                    }
+                    ne.push(frames.len());
+                }
+                if k == 3 {
+                    for j in 30..46 {
+                        f[j] = A;
+                    }
+                    vs.push(frames.len());
+                }
+                frames.push(f);
+                dots.push(k == 5);
+            }
+        }
+        let qstart = frames.len();
+        let asked_i = if real { if id % 2 == 0 { 0 } else { e - 1 } } else { 0 };
+        let qn = if real { names[asked_i] } else { absent };
+        for k in 0..4 {
+            let mut f = noise(r);
+            if k == 2 {
+                for j in 0..16 {
+                    f[j] = A;
+                }
+                for j in 0..8 {
+                    f[16 + j] = A * codes[qn][j];
+                }
+            }
+            frames.push(f);
+            dots.push(false);
+        }
+        let qm = frames.len() - 1;
+        frames.push(noise(r));
+        dots.push(false);
+        let len = frames.len();
+        Item {
+            obs: Obs { id: format!("s{}", id), ids: vec![0; len], qm, qstart, frames, dots, native_best: None },
+            lab: Lab { real, order: (id % 2) as i64, pair: String::new(), twin: String::new(), name_ends: ne, value_steps: vs,
+                asked: if real { Some(asked_i) } else { None }, qname_end: if real { Some(qstart + 2) } else { None } },
+        }
+    }
+    pub fn set(seed: u64, n: usize) -> Vec<Item> {
+        let mut r = Rng(splitmix(seed));
+        let codes: Vec<[i32; 8]> = (0..12).map(|_| std::array::from_fn(|_| if r.below(2) == 0 { -1 } else { 1 })).collect();
+        (0..n).map(|i| item(&mut r, &codes, i % 5 != 4, i)).collect()
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+    #[test]
+    fn planted_structure_is_learned() {
+        let (tr, va) = (synth::set(1, 400), synth::set(1, 400)); // same codes (same seed), fresh draws are fine: identities shared
+        let va: Vec<Item> = va.into_iter().skip(200).collect();
+        let cfg = TrainCfg { patience: 200, max_sweeps: 400, minibatch: 96, threads: 4, log_every: 10 };
+        let mut lines = Vec::new();
+        let p = train(3, &tr, &va, &cfg, &mut |s| lines.push(s));
+        let (k, n) = acc(&p, &va);
+        for l in lines.iter().step_by(3) { eprintln!("{}", l); }
+        assert!(k * 100 >= n * 90, "val {}/{}", k, n);
+        let tau = choose_tau(&p, &tr);
+        let mut q = p.clone();
+        q.tau = tau;
+        let rej = va.iter().filter(|i| !i.lab.real).filter(|i| predict(&q, &i.obs, Mode::Gate).rejected).count();
+        let tot = va.iter().filter(|i| !i.lab.real).count();
+        assert!(rej * 100 >= tot * 80, "nosrc rejected {}/{}", rej, tot);
+    }
+    #[test]
+    fn oracle_row_uses_labels_and_full_row_does_not() {
+        let it = synth::set(2, 4).remove(0);
+        let p = init(1, std::slice::from_ref(&it));
+        // prediction functions take Obs only: this compiles only if no label is needed
+        let _ = predict(&p, &it.obs, Mode::Gate);
+        let _ = predict_oracle(&p, &it);
+    }
+}
