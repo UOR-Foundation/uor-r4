@@ -1,0 +1,12 @@
+1 main prefill(512)=415ms decode(128)=1243 tok/s replay_diffs=0 load 18.37
+1 e8 prefill(512)=371ms decode(128)=986 tok/s replay_diffs=0 load 20.34
+2 main prefill(512)=502ms decode(128)=901 tok/s replay_diffs=0 load 20.16
+2 e8 prefill(512)=375ms decode(128)=1233 tok/s replay_diffs=0 load 20.16
+3 main prefill(512)=432ms decode(128)=1158 tok/s replay_diffs=0 load 20.46
+3 e8 prefill(512)=364ms decode(128)=1296 tok/s replay_diffs=0 load 19.47
+4 main prefill(512)=453ms decode(128)=1115 tok/s replay_diffs=0 load 19.47
+4 e8 prefill(512)=383ms decode(128)=1221 tok/s replay_diffs=0 load 18.31
+5 main prefill(512)=389ms decode(128)=1193 tok/s replay_diffs=0 load 18.31
+5 e8 prefill(512)=355ms decode(128)=1316 tok/s replay_diffs=0 load 17.40
+M1 replay-digest (E8 build): b29b03cfc285ad2faf2ad61b09e3fadde3498c77ceb92849ca152e76188de286
+M1 suite: 155 passed (without UOR_R4_STAGE4)

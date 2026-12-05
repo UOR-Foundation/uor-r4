@@ -1,0 +1,16 @@
+1 main prefill(512)=387ms decode(128)=1267 tok/s replay_diffs=0
+1 e6 prefill(512)=373ms decode(128)=1307 tok/s replay_diffs=0
+2 main prefill(512)=404ms decode(128)=1235 tok/s replay_diffs=0
+2 e6 prefill(512)=385ms decode(128)=1260 tok/s replay_diffs=0
+3 main prefill(512)=389ms decode(128)=1119 tok/s replay_diffs=0
+3 e6 prefill(512)=501ms decode(128)=1026 tok/s replay_diffs=0
+4 main prefill(512)=404ms decode(128)=1115 tok/s replay_diffs=0 load 22.93
+4 e6 prefill(512)=370ms decode(128)=1334 tok/s replay_diffs=0 load 22.86
+5 main prefill(512)=393ms decode(128)=1219 tok/s replay_diffs=0 load 22.86
+5 e6 prefill(512)=403ms decode(128)=1301 tok/s replay_diffs=0 load 22.23
+6 main prefill(512)=384ms decode(128)=1247 tok/s replay_diffs=0 load 20.85
+6 e6 prefill(512)=428ms decode(128)=1117 tok/s replay_diffs=0 load 20.85
+7 main prefill(512)=419ms decode(128)=1225 tok/s replay_diffs=0 load 21.74
+7 e6 prefill(512)=398ms decode(128)=1072 tok/s replay_diffs=0 load 22.24
+8 main prefill(512)=406ms decode(128)=1121 tok/s replay_diffs=0 load 22.24
+8 e6 prefill(512)=381ms decode(128)=1263 tok/s replay_diffs=0 load 24.06
