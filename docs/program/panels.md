@@ -35,3 +35,9 @@ Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/blind12
 - manifest.json `9da6c4a3eba8b8be6b6ba59c0aee2d289edbad3b5fe6daecefa62a82cea0ff42` (1,504 B)
 - plan.json `62624bd26c86c1d19e868cceea1f9372a6b081db1c0814c60ee5f0332b693395` (121,928 B)
 Reads: none. Scheduled read: one, by the measurement owner, of a saved integrated model.
+
+## strict-fresh-20261205 (sealed 5 Dec 2026 by a fresh-context builder; the bet 3 lead has not read the rows)
+Files in the project folder `panels-sealed/strict-fresh-20261205/` (outside git), with generator (seed 20261205) and validator. Validator: 26 PASS, 0 FAIL, 1 UNVERIFIED. **UNVERIFIED:** each name pair sharing its final BPE, and single-BPE values, because the pinned tokenizer a9fb13f7… was not available to the builder; it must be run on Wick (`python3 -I validate.py --tokenizer <file>`) before any read, and the panel is not usable until it passes. Names have zero whole-word hits in all tracked repo files; 8 of 14 values are common nouns that appear in repo prose (hard gate was zero overlap with roster, m2-fresh-heldout-panel, probe-code and evidence strings).
+- STRICT-FRESH-24 (24 elections, new identities, S25 form): `strict-fresh-24.jsonl` sha256 `3362ab80660fd1c930274349a355f4f9ec713f91f5f5d39da75cfd66dad55d27` (12,408 B)
+- REPHRASED-FRESH-32 (32 elections, new identities and template): `rephrased-fresh-32.jsonl` sha256 `fb43cf7dbf581860293afd97e0376dcfca81f9ecf91cd589641181dc7d82023c` (20,552 B)
+Reads: none.
