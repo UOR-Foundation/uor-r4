@@ -398,6 +398,35 @@ pub fn diag(p: &Params, items: &[Item]) -> serde_json::Value {
         "nonzero_mask_entries": [p.m[0].iter().filter(|&&x| x != 0).count(), p.m[1].iter().filter(|&&x| x != 0).count(), p.m[2].iter().filter(|&&x| x != 0).count()]})
 }
 
+/// A3-only failure breakdown for the REPORT (written after the pre-read gate failed; diagnosis, not a registered row).
+pub fn breakdown(p: &Params, items: &[Item]) -> serde_json::Value {
+    use std::collections::BTreeMap;
+    let mut q = p.clone();
+    q.tau = i64::MAX;
+    let mut out: BTreeMap<String, [u64; 2]> = BTreeMap::new();
+    let mut bump = |k: String, ok: bool| {
+        let e = out.entry(k).or_insert([0, 0]);
+        e[1] += 1;
+        if ok { e[0] += 1 }
+    };
+    for it in items.iter().filter(|i| i.lab.real) {
+        let l = &it.lab;
+        let a = l.asked.unwrap();
+        let (pr, prt) = (predict(&q, &it.obs), predict(p, &it.obs));
+        let ok = correct(&pr, gold_of(l));
+        let shared = l.name_ends.iter().enumerate().any(|(i, &t)| i != a && it.obs.ids[t] == it.obs.ids[l.name_ends[a]]);
+        bump(format!("actors={}", l.name_ends.len()), ok);
+        bump(format!("asked_index={}", a), ok);
+        bump(format!("asked_final_token_shared={}", shared), ok);
+        bump(format!("qpos_is_question_name_end={}", pr.qpos.is_some() && pr.qpos == l.qname_end), ok);
+        let kind = if ok { "correct" } else if pr.slot == Some(l.name_ends[a]) { "asked_slot_wrong_payload" }
+            else if pr.slot.map_or(false, |t| l.name_ends.contains(&t)) { "other_actor_name_end" } else { "not_a_name_end" };
+        bump(format!("outcome_rejection_off={}", kind), true);
+        bump("rejected_with_tau_when_correct".to_string(), ok && prt.rejected);
+    }
+    serde_json::json!(out.into_iter().map(|(k, v)| (k, serde_json::json!(v))).collect::<serde_json::Map<_, _>>())
+}
+
 #[cfg(test)]
 pub mod synth {
     use super::*;

@@ -58,6 +58,10 @@ fn main() {
             let p: model::Params = serde_json::from_str(&std::fs::read_to_string(&a[2]).unwrap()).unwrap();
             println!("{}", serde_json::to_string_pretty(&score::strict(&p, &data::load(&a[3], false))).unwrap());
         }
+        Some("breakdown") => {
+            let p: model::Params = serde_json::from_str(&std::fs::read_to_string(&a[2]).unwrap()).unwrap();
+            println!("{}", serde_json::to_string_pretty(&model::breakdown(&p, &data::load(&a[3], false))).unwrap());
+        }
         _ => eprintln!("usage: slot3 gen|train|score|strict (see the file header)"),
     }
 }
