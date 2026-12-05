@@ -1,0 +1,12 @@
+glog step 1 layer 2 max_abs_dg 1 nonzero_g 121/512
+glog step 1 layer 4 max_abs_dg 1 nonzero_g 130/512
+glog step 1 layer 6 max_abs_dg 1 nonzero_g 124/512
+glog step 1 layer 8 max_abs_dg 1 nonzero_g 135/512
+glog step 2 layer 2 max_abs_dg 1 nonzero_g 228/512
+glog step 2 layer 4 max_abs_dg 1 nonzero_g 235/512
+glog step 2 layer 6 max_abs_dg 1 nonzero_g 243/512
+glog step 2 layer 8 max_abs_dg 1 nonzero_g 266/512
+glog step 10 layer 2 max_abs_dg 1 nonzero_g 445/512
+glog step 10 layer 4 max_abs_dg 1 nonzero_g 467/512
+glog step 10 layer 6 max_abs_dg 1 nonzero_g 480/512
+glog step 10 layer 8 max_abs_dg 1 nonzero_g 490/512
