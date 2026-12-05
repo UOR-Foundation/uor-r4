@@ -12,12 +12,17 @@ Two further negatives bound the design:
 ## Bet
 One gate drives both levels (or a direct copy-token logit), so a correct read can win the token and not only the cell. Confidence comes from the unscaled score margin (best minus second, before sparsemax), not from p1. The advancing-copy cursor is reconciled with the picks. The gate is trained under the model's own integer gradients; no softmax, no matmul, integer sparsemax or bounded dot products only.
 
-## Gates (to be fixed in a new ORDER, red-team reviewed, before any run)
-- Step 0, CPU, no training, frozen checkpoint: the single-gate head with margin confidence, same 21 elections. PASS: (d) >= 12/21 and no-source control firing <= 2/24 and no change on the ordinary-text check. KILL: (d) <= 6/21 or control fires > 8/24. Stop rule: no second variant after a KILL.
-- Only after a PASS: one trained-gate unit on a free Wick GPU, fresh strict-heldout panel, both fact orders, exchanged-answer control.
+## Gates (revised after red team, verdict START WITH CHANGES; to be frozen in a new ORDER before any run)
+Plain statement first: **step 0 is the sixth hand-built read-and-head probe on this checkpoint** (after A1, A1b, 491, 492/493, 494 H0), and it tests the output gate, not the model: the model's own read is still at chance (11/24) and the hand read used here is not available to it. **A KILL ends hand-built reads and heads on this checkpoint**; no second variant, and no next probe until the Stage 2 gate (about 19:00Z 5 Dec) has been read.
 
-## Why not a variant
-It changes the part the evidence points at (the output gate), not the read, which A1 and R1/R3 show is solvable with given positions. Five CPU probes ran on this checkpoint on 5 Dec; this bet is the last one the post-mortem pattern allows without a trained component.
+- **Primary PASS: margin separation.** The gate's confidence is the unscaled score margin (best minus second, integer, before sparsemax). Scored on **all elections including read misses**, not only gold-first. The margin threshold is fixed from TRAIN only and frozen before any scoring. PASS needs a stated separation between real-match elections and no-source controls: min(real margin) > max(control margin), or a rate fixed in the ORDER (proposal: control fires <= 2/24 and real elections fire >= 90%).
+- **Secondary, restored bar: (d) >= 15/21** on gold-first elections, the H0-PROTOCOL bar (the earlier 12/21 loosened it after a 0/21 and is withdrawn). (d) alone cannot pass the bet, since 20 of 21 already put full weight on gold.
+- **Fresh data.** New identities and a new template (longer name-to-value gap, rephrased question) that no earlier probe has opened. S21 TEST and blind M2 panels stay sealed.
+- **KILL:** margin separation fails on fresh data, or (d) <= 6/21, or control fires > 8/24.
+- **Dead zone, decided now:** (d) 7 to 14/21, or control 3 to 8/24, counts as KILL for this configuration. No retuning and no second variant; any follow-up is a new bet through the portfolio.
+- **Ordinary text** (4 sentences) is reported only. At n = 4 it cannot fail the bet.
+- **Direction lock check** for the ORDER: confirm the margin and any direct copy logit use only integer subtraction and addition, with no float scale or exp-style table.
+- Only after a PASS: one trained-gate unit on a free Wick GPU, fresh panel, both fact orders, exchanged-answer control.
 
 ## Open limits
 H0 set is the 21 gold-first elections of one template family; the S25 identities were seen in earlier research. The model's own read is still at chance (11/24), so even a passing head needs the native read from Stage 2 (bet 2) before it moves the blind M2 number. S21 TEST and blind M2 panels stay sealed.
