@@ -13,12 +13,16 @@ const HALF: i64 = 16384;
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct RelationTransport {
     pub half_angles_q15: [i16; RELATION_PAIRS],
+    /// AR027b opt-in per-plane local conditioning over native Q/K coordinates.
+    /// No actor IDs, source-address oracle or future-token inputs.
+    pub local_conditioner: Option<[[i16; 2]; RELATION_PAIRS]>,
 }
 
 impl Default for RelationTransport {
     fn default() -> Self {
         Self {
             half_angles_q15: [0; RELATION_PAIRS],
+            local_conditioner: None,
         }
     }
 }
@@ -30,26 +34,46 @@ impl RelationTransport {
                 "AR027 half angle exceeds research bound 8192 Q15".to_string(),
             ));
         }
-        Ok(Self { half_angles_q15 })
+        Ok(Self { half_angles_q15, local_conditioner: None })
     }
 
-    /// Cayley rational orthogonal rotation in the plane, rounded only on output.
-    /// In the exact real model c²+s² = 1, c=(1-t²)/(1+t²), s=2t/(1+t²).
-    pub fn coefficients_q15(&self, pair: usize, direction: i32) -> (i64, i64) {
-        let t = i64::from(self.half_angles_q15[pair]) * i64::from(direction);
-        if t == 0 {
-            return (ONE, 0);
+    pub fn enable_local_conditioner(&mut self) -> crate::Result<()> {
+        if self.local_conditioner.is_some() {
+            return Err(crate::Error::Invalid("local relation conditioner already enabled".into()));
         }
+        self.local_conditioner = Some([[0; 2]; RELATION_PAIRS]);
+        Ok(())
+    }
+
+    /// Current (causal) original projected state supplies each plane's angle.
+    /// Normalized by two Q15 scales (>>17) so the small integer gradient step
+    /// can be evaluated without dense runtime matmul.
+    pub fn conditioned_angle(&self, pair: usize, x: i32, y: i32) -> i16 {
+        let mut theta = i64::from(self.half_angles_q15[pair]);
+        if let Some(weights) = &self.local_conditioner {
+            theta += (i64::from(weights[pair][0]) * i64::from(x)
+                + i64::from(weights[pair][1]) * i64::from(y)) >> 17;
+        }
+        theta.clamp(-8192, 8192) as i16
+    }
+
+    pub fn coefficients_for_q15_angle(half_angle: i16, direction: i32) -> (i64, i64) {
+        let t = i64::from(half_angle) * i64::from(direction);
+        if t == 0 { return (ONE, 0); }
         let t2 = t * t;
         let denom = ONE * ONE + t2;
         let cos = (ONE * (ONE * ONE - t2) + denom / 2) / denom;
         let sine_num = 2 * ONE * ONE * t;
         let sine = if sine_num >= 0 {
             (sine_num + denom / 2) / denom
-        } else {
-            -((-sine_num + denom / 2) / denom)
-        };
+        } else { -((-sine_num + denom / 2) / denom) };
         (cos, sine)
+    }
+
+    /// Cayley rational orthogonal rotation in the plane, rounded only on output.
+    /// In the exact real model c²+s² = 1, c=(1-t²)/(1+t²), s=2t/(1+t²).
+    pub fn coefficients_q15(&self, pair: usize, direction: i32) -> (i64, i64) {
+        Self::coefficients_for_q15_angle(self.half_angles_q15[pair], direction)
     }
 
     /// No coordinate drops, no softmax, no dense matrix multiplication.
@@ -58,7 +82,8 @@ impl RelationTransport {
         for p in 0..RELATION_PAIRS {
             let x = i64::from(raw[2 * p]);
             let y = i64::from(raw[2 * p + 1]);
-            let (c, s) = self.coefficients_q15(p, direction);
+            let angle = self.conditioned_angle(p, raw[2*p], raw[2*p+1]);
+            let (c, s) = Self::coefficients_for_q15_angle(angle, direction);
             let a =
                 ((c * x - s * y + HALF) >> 15).clamp(-i64::from(ACT_CLAMP), i64::from(ACT_CLAMP));
             let b =
@@ -90,7 +115,8 @@ impl RelationTransport {
     ) -> [i32; 64] {
         let mut input_adjoint = [0i32; 64];
         for pair in 0..RELATION_PAIRS {
-            let (c, s) = self.coefficients_q15(pair, direction);
+            let (c, s) = Self::coefficients_for_q15_angle(
+                self.conditioned_angle(pair, raw[2*pair], raw[2*pair+1]), direction);
             let dx = i64::from(output_adjoint[2 * pair]);
             let dy = i64::from(output_adjoint[2 * pair + 1]);
             input_adjoint[2 * pair] = ((c * dx + s * dy + HALF) >> 15)
@@ -117,9 +143,30 @@ impl RelationTransport {
                 i64::from(result_up[2 * pair + 1]) - i64::from(result_down[2 * pair + 1]);
             let numerator = i64::from(output_adjoint[2 * pair]) * dx_dtheta
                 + i64::from(output_adjoint[2 * pair + 1]) * dy_dtheta;
-            theta_grad[pair] += numerator / i64::from(i32::from(up) - i32::from(down));
+            let local_angle_grad = numerator / i64::from(i32::from(up) - i32::from(down));
+            theta_grad[pair] += local_angle_grad;
         }
         input_adjoint
+    }
+
+    pub fn backward_heads_conditioned(
+        &self, raw: &[i32], grad: &mut [i32], direction: i32,
+        theta_grad: &mut [i64; RELATION_PAIRS],
+        conditioner_grad: &mut [[i64; 2]; RELATION_PAIRS],
+    ) {
+        for (input, g) in raw.chunks_exact(64).zip(grad.chunks_exact_mut(64)) {
+            let mut source = [0i32;64];
+            let mut adj = [0i32;64];
+            source.copy_from_slice(input);
+            adj.copy_from_slice(g);
+            let mut local=[0i64; RELATION_PAIRS];
+            g.copy_from_slice(&self.backward_head(&source, &adj, direction, &mut local));
+            for pair in 0..RELATION_PAIRS {
+                theta_grad[pair] += local[pair];
+                conditioner_grad[pair][0] += (local[pair] * i64::from(source[2*pair])) >> 17;
+                conditioner_grad[pair][1] += (local[pair] * i64::from(source[2*pair+1])) >> 17;
+            }
+        }
     }
 
     pub fn backward_heads(
@@ -142,6 +189,25 @@ impl RelationTransport {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn ar027b_zero_conditioner_identical_and_causal_nonlinearity() {
+        let mut original=RelationTransport::new([0;RELATION_PAIRS]).unwrap();
+        let v=std::array::from_fn(|i|(i as i32-30)*5371);
+        let old=original.apply_head(&v,1);
+        original.enable_local_conditioner().unwrap();
+        assert_eq!(old,original.apply_head(&v,1));
+        let t=original.local_conditioner.as_mut().unwrap();
+        t[0]=[1024,-1024];
+        let changed=original.apply_head(&v,1);
+        assert_ne!(old,changed);
+        let mut alternate=v;
+        alternate[0]=-alternate[0];
+        assert_ne!(original.conditioned_angle(0,v[0],v[1]),
+                   original.conditioned_angle(0,alternate[0],alternate[1]));
+        assert_eq!(original.apply_head(&v,1),changed);
+        assert!(original.enable_local_conditioner().is_err());
+    }
 
     #[test]
     fn exact_identity_over_64_dimensions() {
