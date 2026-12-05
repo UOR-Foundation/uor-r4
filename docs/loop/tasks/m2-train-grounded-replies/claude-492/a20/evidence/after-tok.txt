@@ -1,0 +1,4 @@
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1100/1522 gstep=5666] win_loss_q15=193747 st_loss_q15=196340 tok/s=4871 lr_q8=3493
+2026-12-05T12:14:27Z
+100 %, 186.70 W, 5143 MiB
+gpu apps 12:14:37Z: 1907436 butterfly-v4 4700 MiB; 3097074 ./c7_gpu_e8_master 428 MiB (not this unit)
