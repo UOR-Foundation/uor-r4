@@ -81,6 +81,9 @@ fn main() {
     let prep = ButterflyV4Prepared::from_model(&model).unwrap();
     let tok = ByteBpeTokenizer::from_tokenizer_json_bytes(&tb).unwrap();
     let proto = DialogueProtocol::literal_roles_v2(&tok).unwrap();
+    let dot_ids = tokenize(&tok, ".");
+    assert_eq!(dot_ids.len(), 1, "DOT must be one token");
+    let dot_id = dot_ids[0];
     let enc = proto.bind(&tok).unwrap();
 
     let mut rows = Vec::new();
@@ -169,7 +172,7 @@ fn main() {
     fs::write(format!("{}/dropped.jsonl", a[4]), &drop_b).unwrap();
     let mut f = fs::File::create(format!("{}/frames.i32le", a[4])).unwrap();
     f.write_all(&frames).unwrap();
-    let man = json!({"model_sha256": M_SHA, "tokenizer_sha256": T_SHA, "frame_dim": D, "items_in": items.len(),
+    let man = json!({"model_sha256": M_SHA, "tokenizer_sha256": T_SHA, "frame_dim": D, "dot_id": dot_id, "items_in": items.len(),
         "rows": rows.len(), "dropped": dropped.len(), "frames": nframes,
         "rows_sha256": sha(&rows_b), "frames_sha256": sha(&frames), "dropped_sha256": sha(&drop_b),
         "items_sha256": sha(&fs::read(&a[3]).unwrap())});
