@@ -3,7 +3,7 @@
 **Result: f0 is behind the count reference at this size.** On all DEV-tune records `f0` scores 2.376 micro-BPB against R* 1.432, a ratio of 1.659 (band 1.634–1.682). On novel targets it scores 2.608 against R* 1.747, a ratio of 1.493 (band 1.475–1.509). The decision table's branch is "all ≥ 1.0 × R*: the trained geometric line is behind the count reference at this size. Not a mechanism closure." Q1 is not started.
 
 ## Negatives first
-1. **Both trained V4 models are worse than the KN bigram control T2**, on all targets and on novel targets, with paired bands that exclude 0.
+1. **Both trained V4 models are worse than the two-token (order-2) KN control T2**, on all targets and on novel targets, with paired bands that exclude 0.
    - `f0 − T2`: all +0.355 to +0.387 BPB, novel +0.395 to +0.432.
    - `c0 − T2`: all +0.564 to +0.594, novel +0.594 to +0.629.
    - T2 itself is at 1.400 × R* (all) and 1.256 × R* (novel). T2 counts the reference's full 2.09B-token TRAIN; the models read 735M (`f0`) and 250M (`c0`) tokens. See the confounds.
@@ -106,3 +106,6 @@ The branch is read on `f0`: all = 1.659 × R*, which is ≥ 1.0. **"Behind the c
 - The N = 10 R* reproduction, and R*'s own variance in the ratio band.
 - Any `u0` comparison, because it failed the pre-gate.
 - Error by token class (not run).
+
+## Erratum (5 Dec 23:10Z)
+The first version of this report called T2 "the KN bigram control". In the counter "order N" means N tokens of context (PROTOCOL, Deviation 2: "`N = 2`, two tokens of context"), so T2 is the two-token-context table, a trigram in the usual naming. The one-token table is the KN N=1 row (2,757,974 all, 2,859,024 novel), and both `f0` and `c0` are ahead of it. No number changed. Found by the claude-506 red team and verified by the lead.
