@@ -1,0 +1,48 @@
+# UOR-R4 brief
+
+Every session reads this first, then only the card for its line in [docs/cards/](docs/cards/README.md). It summarizes; CHARTER wins, then AGENTS, PLAN, DECISIONS, milestones.json. Status as of 5 Dec 2026, assembled by hand from PLAN, DECISIONS and the owner's directions. STATE.md and milestones.json stay the authority for numbers; if they disagree with this page, they win and this page is stale. Owner decisions are indexed in [docs/decisions/](docs/decisions/README.md).
+
+## Goal
+A geometric language model that replaces transformers: frontier-quality, integer-served, running in a browser on a laptop. Pre-alpha: 1 of 8 milestones (M1) complete.
+
+## Direction lock (Casey's words win over written acceptance text)
+- "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix comes from the project's geometry.
+- No softmax anywhere, not even for training. No dense MLP (the geometric Hamilton-gate FF is fine). No matmul/GEMM.
+- D94 (30 Nov) amended CHARTER §3.3: bounded integer dot products are allowed in routing, in-context KV reads and hierarchical heads. Tensor-core/MMA stays banned.
+- D85: one native integer state; training and serving use the same operators and replay bit-identically.
+- GPU first; headline metric is tokens per second. CPU numbers never stand in for a GPU milestone.
+- No neural comparators (D28). Do not propose a transformer baseline to "check" the geometry.
+
+## Live numbers
+| Milestone | State | Number |
+|---|---|---|
+| M1 language base | complete 30 Oct (D83) | 6/6 bars; M1 decode about 10.9k tok/s. Not chat: 62.5% of reference replies are verbatim TRAIN |
+| M2 grounded reply | in progress | bar 52/128 on the blind panel. Best blind reads: 51/128 (claude-469), 21/128 (claude-484) |
+| M3 durable memory | in progress | |
+| M4 to M6, M8 | not started | |
+| M7 distribution (Studio, WASM) | in progress | Butterfly V4 c0 runs in the Studio, parity 128/128 with uor-chat; short stock replies, 0/256 told-fact recall |
+
+## One active line per lab
+| Lab | Active line | Open question |
+|---|---|---|
+| claude | Path A: in-trunk integer sparsemax attention on UORBFY04 (Stage 1 merged #4477; Stage 2 pretrain with probe479 gate merged #4486) | does a pretrained attention trunk separate job from home at "Assistant:"? |
+| codex / ncq | NCQ-001S on the frozen UORBFY04 checkpoint, S46 to AR-019a, 33+ stacked PRs, unmerged | why a held fact does not become a generated answer (first-fact bias, sparsemax support barrier, coarse head) |
+| antigravity | M1 close, serving parity | |
+| deepseek | M4 serving | |
+| kimi | (not confirmed in project memory) | |
+
+(Each lab confirms its own row. Blank cells are unconfirmed, not empty.)
+
+## Hard stops in force
+- D94 freeze: no rented pods and no full-corpus run until Gate 0 passes. Gate 0 (claude-457) and 0b (claude-458) failed; freeze pending owner.
+- D92/D93: no lab opens a separate question-reader unit.
+- D87 donor corpus (about 1.01B DeepSeek tokens, not replayable) is never deleted, moved or recompressed.
+- Pods: Vast.ai only, max 4 pods and $8/h across labs, watcher armed. DEV-test panel stays sealed.
+- Nothing is deleted: negatives and other labs' work move byte-identical to `archive/`.
+
+## How to work (five lines)
+1. `uor-harness status`. Read this brief, then your line's card.
+2. Each unit names the milestone headline it moves, today's number and the target, or it does not run. Three merged PRs with no headline change: stop and write the pivot (L-008).
+3. ORDER, then REPORT with negatives first. Record one row in the line's notebook.
+4. PR, your own fresh-context exact-head review, merge queue, verify on fresh main, delete branch.
+5. Before any push, origin must be UOR-Foundation/uor-r4.
