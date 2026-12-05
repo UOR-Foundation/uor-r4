@@ -1,0 +1,26 @@
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+S47: cumulative native optimizer arm joint_full_46_64_1 done
+S47: cumulative native optimizer arm joint_full_46_64_-1 done
+S47: cumulative native optimizer arm joint_full_46_256_1 done
+S47: cumulative native optimizer arm joint_full_46_256_-1 done
+S47: cumulative native optimizer arm joint_full_47_64_1 done
+S47: cumulative native optimizer arm joint_full_47_64_-1 done
+S47: cumulative native optimizer arm joint_full_47_256_1 done
+S47: cumulative native optimizer arm joint_full_47_256_-1 done
+S47: cumulative native optimizer arm joint_b_out_46_64_1 done
+S47: cumulative native optimizer arm joint_b_out_46_64_-1 done
+S47: cumulative native optimizer arm joint_b_out_46_256_1 done
+S47: cumulative native optimizer arm joint_b_out_46_256_-1 done
+S47: cumulative native optimizer arm joint_b_out_47_64_1 done
+S47: cumulative native optimizer arm joint_b_out_47_64_-1 done
+S47: cumulative native optimizer arm joint_b_out_47_256_1 done
+S47: cumulative native optimizer arm joint_b_out_47_256_-1 done
+S47: frozen correct-label read-credit control read_only_descent done
+S47: frozen correct-label read-credit control read_only_reverse done
