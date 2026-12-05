@@ -1,0 +1,52 @@
+{
+  "S21_TEST_unopened": true,
+  "actual_model_optimizer_updates": 0,
+  "all_192_signed_22528D_native_gradients_independently_rehashed": true,
+  "all_48_factorial_query_target_interaction_integer_vectors_reconstructed": true,
+  "all_96_natural_diagonal_gradients_match_original_native_AR024d": true,
+  "ar024d_original_native_receipt_sha256": "cfd253a19f52c463018ecec2e42e678ee985fbcfae880ba47582bc8aee0f2fde",
+  "basic_combined_diagnostic_partial": true,
+  "combined_vs_copy_query_cosines_12": [
+    0.999999899588026,
+    0.999999855487697,
+    0.9999999292408257,
+    0.999999824224269,
+    0.9999999691325463,
+    0.9999995313198312,
+    0.9999999495312373,
+    0.9999999510197157,
+    0.999999946986585,
+    0.9999999181629727,
+    0.999999901562906,
+    0.9999995351376706
+  ],
+  "combined_vs_copy_query_direction_divergence_independently_measured": true,
+  "combined_vs_copy_query_divergent_under_0_95_count": 0,
+  "combined_vs_copy_query_mean_copy_norm_ratio": 0.9999907156442888,
+  "combined_vs_copy_query_mean_cosine": 0.9999998509495236,
+  "no_model_promoted": true,
+  "original_ButterflyV4_BPTT_independently_reimplemented": false,
+  "original_checkpoint_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "original_native_receipt_sha256": "08a3314d7f9b3eecd5d3116740c97602abad62966620492448c3c77f4f7bbcbf",
+  "preregistered_full_diagnostic_pass": false,
+  "preregistered_gates": {
+    "combined_query_direction_differs_from_copy_cosine_under_0_95_eight_or_more": false,
+    "combined_query_dominates_target_eight_or_more": true,
+    "combined_query_effect_nonzero_eight_or_more": true
+  },
+  "query_effect_dominates_target_pairs": {
+    "combined": 12,
+    "copy_only": 12,
+    "original": 5,
+    "read_only": 0
+  },
+  "query_effect_nonzero_pairs": {
+    "combined": 12,
+    "copy_only": 12,
+    "original": 7,
+    "read_only": 12
+  },
+  "schema": "ar024e/independent-factorial-query-target-gradient-audit/1",
+  "semantic_model_qualification": false,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
