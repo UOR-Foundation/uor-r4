@@ -23,3 +23,6 @@ Bet 4 Step 0 fallback (coordinator, relayed 5 Dec 15:41Z): if antigravity or dee
 - block3 `79167b14b1e9c54f3f9259e82044a240f25c92b4f6762c6972bebe48c1c5507c`
 - block4 `e04953f4775c894ea2285168d7e8e78c6a3da437277aed90a83501c0b5922586`
 Scorer parser fixed before any read, from the author's note that side fields use raw ids (value 192..255) while tokens use offset ids; the frozen models are unchanged. Reads: block1 read 5 Dec 17:32Z (scorer = slot0 at `3d225a87b`, sha256 over sorted `git ls-files` sha256sums `7b7e42efe802beb9cb4bdbc012196615b0a3d434406b8776cab4ccc7b409c01c`; the first slot0 hash above predates the parser fix, whose only effect is on answer decode, hash, oracle and exchanged-answer numbers, not on slot selection): seed 1 and seed 2 each 400/400 real, 100/100 and 100/100 no-source (REPORT.md). Blocks 2 to 4 unopened.
+## Pause status
+
+The 3 Dec 14:37Z owner pause on training and blind panels was lifted by Casey on 5 Dec 15:23Z (verbatim in DECISION-LOG.md). Scheduled reads: Mon 7 Dec (bet 2 native read, fresh strict-heldout panel) and Fri 18 Dec (blind M2 read, fresh 128-pair panel). Each uses a fresh sealed panel created by the measurement owner and recorded in the table above before it is read; the DEV-test panel stays sealed.
