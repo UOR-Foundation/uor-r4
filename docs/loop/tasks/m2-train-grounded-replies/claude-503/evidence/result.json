@@ -1,0 +1,3095 @@
+{
+  "census": {
+    "clause_signatures": {
+      "name_mid_clause": {
+        "held": 2,
+        "total": 5
+      },
+      "name_opens_clause": {
+        "held": 7,
+        "total": 19
+      },
+      "no_fact": {
+        "held": 6,
+        "total": 16
+      }
+    },
+    "distinct_names": 122,
+    "gated_group_sizes_val": {
+      "first_written_after_another_clause": 208,
+      "first_written_opening_clause": 392,
+      "holdout_mid_clause_name_ends": 180,
+      "unseen_final_token_name_ends": 845
+    },
+    "groups_under_100": [],
+    "stop_and_ask": false,
+    "train": {
+      "ambiguous_skipped": 0,
+      "kept_for_holdout_fit": 72741,
+      "name_end_token_ids": 63,
+      "name_ends": 8755,
+      "passages": 2500,
+      "positions": 112357
+    },
+    "val": {
+      "ambiguous_name_ends": 0,
+      "ambiguous_skipped": 0,
+      "multi_bpe_name_ends": 2006,
+      "name_ends": 2096,
+      "nonfinal_name_bpe": 4509,
+      "passages": 600,
+      "passages_with_an_ambiguous_position": 0,
+      "positions": 27221,
+      "positions_in_held_clauses": 9543
+    }
+  },
+  "code_commit": "2fdff86be6c75b8dd5a5b59544fbecebc0a26d9b",
+  "inputs_sha256": {
+    "out-a3/train-r1/frames.i32le": "d895ca761da8a429d8ee8c7a15e1a2226d35ec865259942efca7e745d8d924e8",
+    "out-a3/train-r1/rows.jsonl": "529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0",
+    "out-a3/val-r1/frames.i32le": "f8e2c70515bbdb3487e8f59647105c021186ebe53185262b2bce5be425c3c45c",
+    "out-a3/val-r1/rows.jsonl": "22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf"
+  },
+  "recipe": {
+    "bias_unit": 64,
+    "holdout": "a third (rounded up) of the clause signatures in each stratum, lowest splitmix(sig ^ salt)",
+    "knn_k": 5,
+    "knn_refs_per_class": 4096,
+    "min_group_n": 100,
+    "perceptron_steps": 400000,
+    "shift": 8
+  },
+  "seeds": [
+    {
+      "baselines_no_frame": {
+        "clause_opening_structure": {
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 631,
+              "k": 26,
+              "lo_bp": 299,
+              "n": 596,
+              "point_bp": 436
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 717,
+              "k": 1,
+              "lo_bp": 23,
+              "n": 75,
+              "point_bp": 133
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 404,
+              "k": 1,
+              "lo_bp": 12,
+              "n": 136,
+              "point_bp": 73
+            },
+            "later_actor_recall": {
+              "hi_bp": 624,
+              "k": 24,
+              "lo_bp": 287,
+              "n": 565,
+              "point_bp": 424
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 208,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 180,
+              "point_bp": 0
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 51,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 739,
+              "point_bp": 0
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 1625,
+              "k": 239,
+              "lo_bp": 1286,
+              "n": 1651,
+              "point_bp": 1447
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 1040,
+              "k": 26,
+              "lo_bp": 498,
+              "n": 359,
+              "point_bp": 724
+            },
+            "recall": {
+              "hi_bp": 486,
+              "k": 26,
+              "lo_bp": 229,
+              "n": 776,
+              "point_bp": 335
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 1211,
+              "k": 26,
+              "lo_bp": 584,
+              "n": 307,
+              "point_bp": 846
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 546,
+              "k": 73,
+              "lo_bp": 349,
+              "n": 1670,
+              "point_bp": 437
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 550,
+              "k": 5,
+              "lo_bp": 103,
+              "n": 208,
+              "point_bp": 240
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 430,
+              "k": 9,
+              "lo_bp": 121,
+              "n": 392,
+              "point_bp": 229
+            },
+            "later_actor_recall": {
+              "hi_bp": 505,
+              "k": 59,
+              "lo_bp": 306,
+              "n": 1496,
+              "point_bp": 394
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 89,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 426,
+              "point_bp": 0
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 19,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 2006,
+              "point_bp": 0
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 1585,
+              "k": 667,
+              "lo_bp": 1378,
+              "n": 4509,
+              "point_bp": 1479
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 908,
+              "k": 73,
+              "lo_bp": 585,
+              "n": 999,
+              "point_bp": 730
+            },
+            "recall": {
+              "hi_bp": 435,
+              "k": 73,
+              "lo_bp": 277,
+              "n": 2096,
+              "point_bp": 348
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 1072,
+              "k": 73,
+              "lo_bp": 692,
+              "n": 845,
+              "point_bp": 863
+            }
+          }
+        },
+        "token_identity": {
+          "clause_opening_name_recall": {
+            "hi_bp": 6084,
+            "k": 977,
+            "lo_bp": 5612,
+            "n": 1670,
+            "point_bp": 5850
+          },
+          "first_written_after_another_clause_recall": {
+            "hi_bp": 6513,
+            "k": 122,
+            "lo_bp": 5186,
+            "n": 208,
+            "point_bp": 5865
+          },
+          "first_written_opening_clause_recall": {
+            "hi_bp": 6764,
+            "k": 247,
+            "lo_bp": 5812,
+            "n": 392,
+            "point_bp": 6301
+          },
+          "later_actor_recall": {
+            "hi_bp": 6142,
+            "k": 882,
+            "lo_bp": 5644,
+            "n": 1496,
+            "point_bp": 5895
+          },
+          "mid_clause_name_recall": {
+            "hi_bp": 6872,
+            "k": 274,
+            "lo_bp": 5966,
+            "n": 426,
+            "point_bp": 6431
+          },
+          "multi_bpe_name_end_recall": {
+            "hi_bp": 6445,
+            "k": 1251,
+            "lo_bp": 6022,
+            "n": 2006,
+            "point_bp": 6236
+          },
+          "nonfinal_name_bpe_false_positive": {
+            "hi_bp": 1585,
+            "k": 667,
+            "lo_bp": 1378,
+            "n": 4509,
+            "point_bp": 1479
+          },
+          "passage_exact": {
+            "hi_bp": 819,
+            "k": 36,
+            "lo_bp": 436,
+            "n": 600,
+            "point_bp": 600
+          },
+          "positions": 27221,
+          "precision": {
+            "hi_bp": 4633,
+            "k": 1251,
+            "lo_bp": 4265,
+            "n": 2812,
+            "point_bp": 4448
+          },
+          "recall": {
+            "hi_bp": 6176,
+            "k": 1251,
+            "lo_bp": 5756,
+            "n": 2096,
+            "point_bp": 5968
+          },
+          "unseen_final_token_recall": {
+            "hi_bp": 45,
+            "k": 0,
+            "lo_bp": 0,
+            "n": 845,
+            "point_bp": 0
+          }
+        }
+      },
+      "c": 56002,
+      "families": {
+        "p1_single_frame_perceptron": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8938,
+              "k": 518,
+              "lo_bp": 8396,
+              "n": 596,
+              "point_bp": 8691
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9449,
+              "k": 67,
+              "lo_bp": 8033,
+              "n": 75,
+              "point_bp": 8933
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 9027,
+              "k": 116,
+              "lo_bp": 7837,
+              "n": 136,
+              "point_bp": 8529
+            },
+            "later_actor_recall": {
+              "hi_bp": 8991,
+              "k": 494,
+              "lo_bp": 8444,
+              "n": 565,
+              "point_bp": 8743
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9224,
+              "k": 159,
+              "lo_bp": 8282,
+              "n": 180,
+              "point_bp": 8833
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9097,
+              "k": 657,
+              "lo_bp": 8643,
+              "n": 739,
+              "point_bp": 8890
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3740,
+              "k": 579,
+              "lo_bp": 3280,
+              "n": 1651,
+              "point_bp": 3506
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 3836,
+              "k": 677,
+              "lo_bp": 3401,
+              "n": 1872,
+              "point_bp": 3616
+            },
+            "recall": {
+              "hi_bp": 8940,
+              "k": 677,
+              "lo_bp": 8471,
+              "n": 776,
+              "point_bp": 8724
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 8420,
+              "k": 246,
+              "lo_bp": 7530,
+              "n": 307,
+              "point_bp": 8013
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": false,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 1776,
+            "name_end_recall": {
+              "hi_bp": 8430,
+              "k": 987,
+              "lo_bp": 7998,
+              "n": 1200,
+              "point_bp": 8225
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 3254,
+              "k": 506,
+              "lo_bp": 2814,
+              "n": 1670,
+              "point_bp": 3029
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 3833,
+              "k": 66,
+              "lo_bp": 2578,
+              "n": 208,
+              "point_bp": 3173
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 3481,
+              "k": 118,
+              "lo_bp": 2577,
+              "n": 392,
+              "point_bp": 3010
+            },
+            "later_actor_recall": {
+              "hi_bp": 3149,
+              "k": 436,
+              "lo_bp": 2689,
+              "n": 1496,
+              "point_bp": 2914
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 3115,
+              "k": 114,
+              "lo_bp": 2277,
+              "n": 426,
+              "point_bp": 2676
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 3088,
+              "k": 579,
+              "lo_bp": 2692,
+              "n": 2006,
+              "point_bp": 2886
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 5925,
+              "k": 2607,
+              "lo_bp": 5637,
+              "n": 4509,
+              "point_bp": 5781
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 500,
+              "k": 620,
+              "lo_bp": 429,
+              "n": 13378,
+              "point_bp": 463
+            },
+            "recall": {
+              "hi_bp": 3157,
+              "k": 620,
+              "lo_bp": 2766,
+              "n": 2096,
+              "point_bp": 2958
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 2245,
+              "k": 166,
+              "lo_bp": 1710,
+              "n": 845,
+              "point_bp": 1964
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8666,
+              "k": 1420,
+              "lo_bp": 8323,
+              "n": 1670,
+              "point_bp": 8502
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9368,
+              "k": 188,
+              "lo_bp": 8561,
+              "n": 208,
+              "point_bp": 9038
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8281,
+              "k": 310,
+              "lo_bp": 7478,
+              "n": 392,
+              "point_bp": 7908
+            },
+            "later_actor_recall": {
+              "hi_bp": 8857,
+              "k": 1301,
+              "lo_bp": 8516,
+              "n": 1496,
+              "point_bp": 8696
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9160,
+              "k": 379,
+              "lo_bp": 8563,
+              "n": 426,
+              "point_bp": 8896
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8947,
+              "k": 1768,
+              "lo_bp": 8664,
+              "n": 2006,
+              "point_bp": 8813
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3409,
+              "k": 1475,
+              "lo_bp": 3135,
+              "n": 4509,
+              "point_bp": 3271
+            },
+            "passage_exact": {
+              "hi_bp": 145,
+              "k": 3,
+              "lo_bp": 17,
+              "n": 600,
+              "point_bp": 50
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 3873,
+              "k": 1799,
+              "lo_bp": 3599,
+              "n": 4816,
+              "point_bp": 3735
+            },
+            "recall": {
+              "hi_bp": 8725,
+              "k": 1799,
+              "lo_bp": 8427,
+              "n": 2096,
+              "point_bp": 8583
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 7952,
+              "k": 649,
+              "lo_bp": 7384,
+              "n": 845,
+              "point_bp": 7680
+            }
+          }
+        },
+        "p2_prev_and_current_perceptron": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9445,
+              "k": 552,
+              "lo_bp": 9023,
+              "n": 596,
+              "point_bp": 9261
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9863,
+              "k": 72,
+              "lo_bp": 8888,
+              "n": 75,
+              "point_bp": 9600
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 9262,
+              "k": 120,
+              "lo_bp": 8174,
+              "n": 136,
+              "point_bp": 8823
+            },
+            "later_actor_recall": {
+              "hi_bp": 9595,
+              "k": 533,
+              "lo_bp": 9211,
+              "n": 565,
+              "point_bp": 9433
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9810,
+              "k": 173,
+              "lo_bp": 9219,
+              "n": 180,
+              "point_bp": 9611
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9634,
+              "k": 702,
+              "lo_bp": 9317,
+              "n": 739,
+              "point_bp": 9499
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3862,
+              "k": 599,
+              "lo_bp": 3399,
+              "n": 1651,
+              "point_bp": 3628
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 3881,
+              "k": 725,
+              "lo_bp": 3457,
+              "n": 1977,
+              "point_bp": 3667
+            },
+            "recall": {
+              "hi_bp": 9496,
+              "k": 725,
+              "lo_bp": 9146,
+              "n": 776,
+              "point_bp": 9342
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9196,
+              "k": 273,
+              "lo_bp": 8492,
+              "n": 307,
+              "point_bp": 8892
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": false,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 2276,
+            "name_end_recall": {
+              "hi_bp": 9203,
+              "k": 1086,
+              "lo_bp": 8870,
+              "n": 1200,
+              "point_bp": 9050
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 4001,
+              "k": 629,
+              "lo_bp": 3537,
+              "n": 1670,
+              "point_bp": 3766
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 3982,
+              "k": 69,
+              "lo_bp": 2713,
+              "n": 208,
+              "point_bp": 3317
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 5416,
+              "k": 193,
+              "lo_bp": 4431,
+              "n": 392,
+              "point_bp": 4923
+            },
+            "later_actor_recall": {
+              "hi_bp": 3930,
+              "k": 551,
+              "lo_bp": 3442,
+              "n": 1496,
+              "point_bp": 3683
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 4793,
+              "k": 184,
+              "lo_bp": 3857,
+              "n": 426,
+              "point_bp": 4319
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 4018,
+              "k": 763,
+              "lo_bp": 3593,
+              "n": 2006,
+              "point_bp": 3803
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 5514,
+              "k": 2421,
+              "lo_bp": 5223,
+              "n": 4509,
+              "point_bp": 5369
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 634,
+              "k": 813,
+              "lo_bp": 555,
+              "n": 13700,
+              "point_bp": 593
+            },
+            "recall": {
+              "hi_bp": 4089,
+              "k": 813,
+              "lo_bp": 3672,
+              "n": 2096,
+              "point_bp": 3878
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 1418,
+              "k": 100,
+              "lo_bp": 982,
+              "n": 845,
+              "point_bp": 1183
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8994,
+              "k": 1478,
+              "lo_bp": 8688,
+              "n": 1670,
+              "point_bp": 8850
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9520,
+              "k": 192,
+              "lo_bp": 8787,
+              "n": 208,
+              "point_bp": 9230
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8351,
+              "k": 313,
+              "lo_bp": 7559,
+              "n": 392,
+              "point_bp": 7984
+            },
+            "later_actor_recall": {
+              "hi_bp": 9244,
+              "k": 1363,
+              "lo_bp": 8956,
+              "n": 1496,
+              "point_bp": 9110
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9383,
+              "k": 390,
+              "lo_bp": 8852,
+              "n": 426,
+              "point_bp": 9154
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9187,
+              "k": 1819,
+              "lo_bp": 8932,
+              "n": 2006,
+              "point_bp": 9067
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3313,
+              "k": 1432,
+              "lo_bp": 3041,
+              "n": 4509,
+              "point_bp": 3175
+            },
+            "passage_exact": {
+              "hi_bp": 260,
+              "k": 8,
+              "lo_bp": 67,
+              "n": 600,
+              "point_bp": 133
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 4366,
+              "k": 1868,
+              "lo_bp": 4075,
+              "n": 4426,
+              "point_bp": 4220
+            },
+            "recall": {
+              "hi_bp": 9038,
+              "k": 1868,
+              "lo_bp": 8771,
+              "n": 2096,
+              "point_bp": 8912
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 8222,
+              "k": 673,
+              "lo_bp": 7679,
+              "n": 845,
+              "point_bp": 7964
+            }
+          }
+        },
+        "p3_current_and_next_perceptron_lookahead": {
+          "causal": false,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 7044,
+              "k": 398,
+              "lo_bp": 6290,
+              "n": 596,
+              "point_bp": 6677
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 8089,
+              "k": 54,
+              "lo_bp": 6095,
+              "n": 75,
+              "point_bp": 7200
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8598,
+              "k": 109,
+              "lo_bp": 7265,
+              "n": 136,
+              "point_bp": 8014
+            },
+            "later_actor_recall": {
+              "hi_bp": 7236,
+              "k": 388,
+              "lo_bp": 6473,
+              "n": 565,
+              "point_bp": 6867
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8948,
+              "k": 153,
+              "lo_bp": 7905,
+              "n": 180,
+              "point_bp": 8500
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 7653,
+              "k": 543,
+              "lo_bp": 7017,
+              "n": 739,
+              "point_bp": 7347
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 1307,
+              "k": 189,
+              "lo_bp": 1000,
+              "n": 1651,
+              "point_bp": 1144
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 4153,
+              "k": 551,
+              "lo_bp": 3645,
+              "n": 1414,
+              "point_bp": 3896
+            },
+            "recall": {
+              "hi_bp": 7408,
+              "k": 551,
+              "lo_bp": 6771,
+              "n": 776,
+              "point_bp": 7100
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 7334,
+              "k": 210,
+              "lo_bp": 6300,
+              "n": 307,
+              "point_bp": 6840
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": true,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 2893,
+            "name_end_recall": {
+              "hi_bp": 9310,
+              "k": 1100,
+              "lo_bp": 8996,
+              "n": 1200,
+              "point_bp": 9166
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 4496,
+              "k": 711,
+              "lo_bp": 4022,
+              "n": 1670,
+              "point_bp": 4257
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 4716,
+              "k": 84,
+              "lo_bp": 3394,
+              "n": 208,
+              "point_bp": 4038
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 4368,
+              "k": 152,
+              "lo_bp": 3408,
+              "n": 392,
+              "point_bp": 3877
+            },
+            "later_actor_recall": {
+              "hi_bp": 4463,
+              "k": 630,
+              "lo_bp": 3963,
+              "n": 1496,
+              "point_bp": 4211
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 4105,
+              "k": 155,
+              "lo_bp": 3195,
+              "n": 426,
+              "point_bp": 3638
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 4324,
+              "k": 824,
+              "lo_bp": 3894,
+              "n": 2006,
+              "point_bp": 4107
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 6042,
+              "k": 2660,
+              "lo_bp": 5755,
+              "n": 4509,
+              "point_bp": 5899
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 693,
+              "k": 866,
+              "lo_bp": 609,
+              "n": 13319,
+              "point_bp": 650
+            },
+            "recall": {
+              "hi_bp": 4343,
+              "k": 866,
+              "lo_bp": 3922,
+              "n": 2096,
+              "point_bp": 4131
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 3962,
+              "k": 307,
+              "lo_bp": 3315,
+              "n": 845,
+              "point_bp": 3633
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9526,
+              "k": 1574,
+              "lo_bp": 9303,
+              "n": 1670,
+              "point_bp": 9425
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9896,
+              "k": 203,
+              "lo_bp": 9449,
+              "n": 208,
+              "point_bp": 9759
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 9458,
+              "k": 362,
+              "lo_bp": 8928,
+              "n": 392,
+              "point_bp": 9234
+            },
+            "later_actor_recall": {
+              "hi_bp": 9663,
+              "k": 1432,
+              "lo_bp": 9457,
+              "n": 1496,
+              "point_bp": 9572
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9976,
+              "k": 423,
+              "lo_bp": 9795,
+              "n": 426,
+              "point_bp": 9929
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9642,
+              "k": 1918,
+              "lo_bp": 9462,
+              "n": 2006,
+              "point_bp": 9561
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 2158,
+              "k": 919,
+              "lo_bp": 1923,
+              "n": 4509,
+              "point_bp": 2038
+            },
+            "passage_exact": {
+              "hi_bp": 408,
+              "k": 15,
+              "lo_bp": 152,
+              "n": 600,
+              "point_bp": 250
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 4832,
+              "k": 1997,
+              "lo_bp": 4532,
+              "n": 4265,
+              "point_bp": 4682
+            },
+            "recall": {
+              "hi_bp": 9610,
+              "k": 1997,
+              "lo_bp": 9428,
+              "n": 2096,
+              "point_bp": 9527
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9568,
+              "k": 797,
+              "lo_bp": 9254,
+              "n": 845,
+              "point_bp": 9431
+            }
+          }
+        },
+        "p4_l1_nearest_centroid": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9014,
+              "k": 523,
+              "lo_bp": 8487,
+              "n": 596,
+              "point_bp": 8775
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9790,
+              "k": 71,
+              "lo_bp": 8707,
+              "n": 75,
+              "point_bp": 9466
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8472,
+              "k": 107,
+              "lo_bp": 7105,
+              "n": 136,
+              "point_bp": 7867
+            },
+            "later_actor_recall": {
+              "hi_bp": 9353,
+              "k": 517,
+              "lo_bp": 8891,
+              "n": 565,
+              "point_bp": 9150
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9773,
+              "k": 172,
+              "lo_bp": 9147,
+              "n": 180,
+              "point_bp": 9555
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9364,
+              "k": 679,
+              "lo_bp": 8968,
+              "n": 739,
+              "point_bp": 9188
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3285,
+              "k": 505,
+              "lo_bp": 2841,
+              "n": 1651,
+              "point_bp": 3058
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 2058,
+              "k": 695,
+              "lo_bp": 1801,
+              "n": 3607,
+              "point_bp": 1926
+            },
+            "recall": {
+              "hi_bp": 9152,
+              "k": 695,
+              "lo_bp": 8721,
+              "n": 776,
+              "point_bp": 8956
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9196,
+              "k": 273,
+              "lo_bp": 8492,
+              "n": 307,
+              "point_bp": 8892
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": true,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 2512,
+            "name_end_recall": {
+              "hi_bp": 9446,
+              "k": 1118,
+              "lo_bp": 9159,
+              "n": 1200,
+              "point_bp": 9316
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 4025,
+              "k": 633,
+              "lo_bp": 3560,
+              "n": 1670,
+              "point_bp": 3790
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 4424,
+              "k": 78,
+              "lo_bp": 3120,
+              "n": 208,
+              "point_bp": 3750
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 3692,
+              "k": 126,
+              "lo_bp": 2771,
+              "n": 392,
+              "point_bp": 3214
+            },
+            "later_actor_recall": {
+              "hi_bp": 4173,
+              "k": 587,
+              "lo_bp": 3679,
+              "n": 1496,
+              "point_bp": 3923
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 4177,
+              "k": 158,
+              "lo_bp": 3263,
+              "n": 426,
+              "point_bp": 3708
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 3776,
+              "k": 715,
+              "lo_bp": 3357,
+              "n": 2006,
+              "point_bp": 3564
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 2124,
+              "k": 904,
+              "lo_bp": 1890,
+              "n": 4509,
+              "point_bp": 2004
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 728,
+              "k": 791,
+              "lo_bp": 636,
+              "n": 11614,
+              "point_bp": 681
+            },
+            "recall": {
+              "hi_bp": 3983,
+              "k": 791,
+              "lo_bp": 3568,
+              "n": 2096,
+              "point_bp": 3773
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 6290,
+              "k": 504,
+              "lo_bp": 5630,
+              "n": 845,
+              "point_bp": 5964
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8949,
+              "k": 1470,
+              "lo_bp": 8637,
+              "n": 1670,
+              "point_bp": 8802
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9483,
+              "k": 191,
+              "lo_bp": 8730,
+              "n": 208,
+              "point_bp": 9182
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8187,
+              "k": 306,
+              "lo_bp": 7370,
+              "n": 392,
+              "point_bp": 7806
+            },
+            "later_actor_recall": {
+              "hi_bp": 9380,
+              "k": 1385,
+              "lo_bp": 9114,
+              "n": 1496,
+              "point_bp": 9258
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9803,
+              "k": 412,
+              "lo_bp": 9455,
+              "n": 426,
+              "point_bp": 9671
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9359,
+              "k": 1856,
+              "lo_bp": 9128,
+              "n": 2006,
+              "point_bp": 9252
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3189,
+              "k": 1377,
+              "lo_bp": 2921,
+              "n": 4509,
+              "point_bp": 3053
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 2018,
+              "k": 1882,
+              "lo_bp": 1861,
+              "n": 9706,
+              "point_bp": 1939
+            },
+            "recall": {
+              "hi_bp": 9101,
+              "k": 1882,
+              "lo_bp": 8842,
+              "n": 2096,
+              "point_bp": 8979
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9093,
+              "k": 752,
+              "lo_bp": 8670,
+              "n": 845,
+              "point_bp": 8899
+            }
+          }
+        },
+        "p5_l1_5nn": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8538,
+              "k": 492,
+              "lo_bp": 7929,
+              "n": 596,
+              "point_bp": 8255
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 8202,
+              "k": 55,
+              "lo_bp": 6236,
+              "n": 75,
+              "point_bp": 7333
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8598,
+              "k": 109,
+              "lo_bp": 7265,
+              "n": 136,
+              "point_bp": 8014
+            },
+            "later_actor_recall": {
+              "hi_bp": 8653,
+              "k": 473,
+              "lo_bp": 8044,
+              "n": 565,
+              "point_bp": 8371
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8567,
+              "k": 145,
+              "lo_bp": 7416,
+              "n": 180,
+              "point_bp": 8055
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8574,
+              "k": 615,
+              "lo_bp": 8035,
+              "n": 739,
+              "point_bp": 8322
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 4052,
+              "k": 630,
+              "lo_bp": 3584,
+              "n": 1651,
+              "point_bp": 3815
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 3197,
+              "k": 637,
+              "lo_bp": 2807,
+              "n": 2124,
+              "point_bp": 2999
+            },
+            "recall": {
+              "hi_bp": 8462,
+              "k": 637,
+              "lo_bp": 7923,
+              "n": 776,
+              "point_bp": 8208
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 6994,
+              "k": 199,
+              "lo_bp": 5932,
+              "n": 307,
+              "point_bp": 6482
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": false,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 1422,
+            "name_end_recall": {
+              "hi_bp": 8351,
+              "k": 977,
+              "lo_bp": 7911,
+              "n": 1200,
+              "point_bp": 8141
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 5936,
+              "k": 952,
+              "lo_bp": 5461,
+              "n": 1670,
+              "point_bp": 5700
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 6188,
+              "k": 115,
+              "lo_bp": 4849,
+              "n": 208,
+              "point_bp": 5528
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 6984,
+              "k": 256,
+              "lo_bp": 6046,
+              "n": 392,
+              "point_bp": 6530
+            },
+            "later_actor_recall": {
+              "hi_bp": 5917,
+              "k": 848,
+              "lo_bp": 5415,
+              "n": 1496,
+              "point_bp": 5668
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 6713,
+              "k": 267,
+              "lo_bp": 5798,
+              "n": 426,
+              "point_bp": 6267
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 6085,
+              "k": 1178,
+              "lo_bp": 5655,
+              "n": 2006,
+              "point_bp": 5872
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 4763,
+              "k": 2082,
+              "lo_bp": 4472,
+              "n": 4509,
+              "point_bp": 4617
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 924,
+              "k": 1219,
+              "lo_bp": 830,
+              "n": 13907,
+              "point_bp": 876
+            },
+            "recall": {
+              "hi_bp": 6025,
+              "k": 1219,
+              "lo_bp": 5603,
+              "n": 2096,
+              "point_bp": 5815
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 5106,
+              "k": 403,
+              "lo_bp": 4434,
+              "n": 845,
+              "point_bp": 4769
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8311,
+              "k": 1358,
+              "lo_bp": 7937,
+              "n": 1670,
+              "point_bp": 8131
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 8681,
+              "k": 171,
+              "lo_bp": 7644,
+              "n": 208,
+              "point_bp": 8221
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8538,
+              "k": 321,
+              "lo_bp": 7777,
+              "n": 392,
+              "point_bp": 8188
+            },
+            "later_actor_recall": {
+              "hi_bp": 8388,
+              "k": 1227,
+              "lo_bp": 7999,
+              "n": 1496,
+              "point_bp": 8201
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8784,
+              "k": 361,
+              "lo_bp": 8101,
+              "n": 426,
+              "point_bp": 8474
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8477,
+              "k": 1669,
+              "lo_bp": 8150,
+              "n": 2006,
+              "point_bp": 8320
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3613,
+              "k": 1566,
+              "lo_bp": 3335,
+              "n": 4509,
+              "point_bp": 3473
+            },
+            "passage_exact": {
+              "hi_bp": 93,
+              "k": 1,
+              "lo_bp": 2,
+              "n": 600,
+              "point_bp": 16
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 4966,
+              "k": 1719,
+              "lo_bp": 4639,
+              "n": 3579,
+              "point_bp": 4803
+            },
+            "recall": {
+              "hi_bp": 8359,
+              "k": 1719,
+              "lo_bp": 8031,
+              "n": 2096,
+              "point_bp": 8201
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 6499,
+              "k": 522,
+              "lo_bp": 5845,
+              "n": 845,
+              "point_bp": 6177
+            }
+          }
+        }
+      },
+      "seed": 1
+    },
+    {
+      "baselines_no_frame": {
+        "clause_opening_structure": {
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 631,
+              "k": 26,
+              "lo_bp": 299,
+              "n": 596,
+              "point_bp": 436
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 717,
+              "k": 1,
+              "lo_bp": 23,
+              "n": 75,
+              "point_bp": 133
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 404,
+              "k": 1,
+              "lo_bp": 12,
+              "n": 136,
+              "point_bp": 73
+            },
+            "later_actor_recall": {
+              "hi_bp": 624,
+              "k": 24,
+              "lo_bp": 287,
+              "n": 565,
+              "point_bp": 424
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 208,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 180,
+              "point_bp": 0
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 51,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 739,
+              "point_bp": 0
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 1625,
+              "k": 239,
+              "lo_bp": 1286,
+              "n": 1651,
+              "point_bp": 1447
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 1040,
+              "k": 26,
+              "lo_bp": 498,
+              "n": 359,
+              "point_bp": 724
+            },
+            "recall": {
+              "hi_bp": 486,
+              "k": 26,
+              "lo_bp": 229,
+              "n": 776,
+              "point_bp": 335
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 1211,
+              "k": 26,
+              "lo_bp": 584,
+              "n": 307,
+              "point_bp": 846
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 546,
+              "k": 73,
+              "lo_bp": 349,
+              "n": 1670,
+              "point_bp": 437
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 550,
+              "k": 5,
+              "lo_bp": 103,
+              "n": 208,
+              "point_bp": 240
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 430,
+              "k": 9,
+              "lo_bp": 121,
+              "n": 392,
+              "point_bp": 229
+            },
+            "later_actor_recall": {
+              "hi_bp": 505,
+              "k": 59,
+              "lo_bp": 306,
+              "n": 1496,
+              "point_bp": 394
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 89,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 426,
+              "point_bp": 0
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 19,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 2006,
+              "point_bp": 0
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 1585,
+              "k": 667,
+              "lo_bp": 1378,
+              "n": 4509,
+              "point_bp": 1479
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 908,
+              "k": 73,
+              "lo_bp": 585,
+              "n": 999,
+              "point_bp": 730
+            },
+            "recall": {
+              "hi_bp": 435,
+              "k": 73,
+              "lo_bp": 277,
+              "n": 2096,
+              "point_bp": 348
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 1072,
+              "k": 73,
+              "lo_bp": 692,
+              "n": 845,
+              "point_bp": 863
+            }
+          }
+        },
+        "token_identity": {
+          "clause_opening_name_recall": {
+            "hi_bp": 6084,
+            "k": 977,
+            "lo_bp": 5612,
+            "n": 1670,
+            "point_bp": 5850
+          },
+          "first_written_after_another_clause_recall": {
+            "hi_bp": 6513,
+            "k": 122,
+            "lo_bp": 5186,
+            "n": 208,
+            "point_bp": 5865
+          },
+          "first_written_opening_clause_recall": {
+            "hi_bp": 6764,
+            "k": 247,
+            "lo_bp": 5812,
+            "n": 392,
+            "point_bp": 6301
+          },
+          "later_actor_recall": {
+            "hi_bp": 6142,
+            "k": 882,
+            "lo_bp": 5644,
+            "n": 1496,
+            "point_bp": 5895
+          },
+          "mid_clause_name_recall": {
+            "hi_bp": 6872,
+            "k": 274,
+            "lo_bp": 5966,
+            "n": 426,
+            "point_bp": 6431
+          },
+          "multi_bpe_name_end_recall": {
+            "hi_bp": 6445,
+            "k": 1251,
+            "lo_bp": 6022,
+            "n": 2006,
+            "point_bp": 6236
+          },
+          "nonfinal_name_bpe_false_positive": {
+            "hi_bp": 1585,
+            "k": 667,
+            "lo_bp": 1378,
+            "n": 4509,
+            "point_bp": 1479
+          },
+          "passage_exact": {
+            "hi_bp": 819,
+            "k": 36,
+            "lo_bp": 436,
+            "n": 600,
+            "point_bp": 600
+          },
+          "positions": 27221,
+          "precision": {
+            "hi_bp": 4633,
+            "k": 1251,
+            "lo_bp": 4265,
+            "n": 2812,
+            "point_bp": 4448
+          },
+          "recall": {
+            "hi_bp": 6176,
+            "k": 1251,
+            "lo_bp": 5756,
+            "n": 2096,
+            "point_bp": 5968
+          },
+          "unseen_final_token_recall": {
+            "hi_bp": 45,
+            "k": 0,
+            "lo_bp": 0,
+            "n": 845,
+            "point_bp": 0
+          }
+        }
+      },
+      "c": 56002,
+      "families": {
+        "p1_single_frame_perceptron": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8938,
+              "k": 518,
+              "lo_bp": 8396,
+              "n": 596,
+              "point_bp": 8691
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9540,
+              "k": 68,
+              "lo_bp": 8196,
+              "n": 75,
+              "point_bp": 9066
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 9027,
+              "k": 116,
+              "lo_bp": 7837,
+              "n": 136,
+              "point_bp": 8529
+            },
+            "later_actor_recall": {
+              "hi_bp": 8975,
+              "k": 493,
+              "lo_bp": 8425,
+              "n": 565,
+              "point_bp": 8725
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9224,
+              "k": 159,
+              "lo_bp": 8282,
+              "n": 180,
+              "point_bp": 8833
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9121,
+              "k": 659,
+              "lo_bp": 8672,
+              "n": 739,
+              "point_bp": 8917
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3740,
+              "k": 579,
+              "lo_bp": 3280,
+              "n": 1651,
+              "point_bp": 3506
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 3794,
+              "k": 677,
+              "lo_bp": 3363,
+              "n": 1893,
+              "point_bp": 3576
+            },
+            "recall": {
+              "hi_bp": 8940,
+              "k": 677,
+              "lo_bp": 8471,
+              "n": 776,
+              "point_bp": 8724
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 8361,
+              "k": 244,
+              "lo_bp": 7461,
+              "n": 307,
+              "point_bp": 7947
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": false,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 1752,
+            "name_end_recall": {
+              "hi_bp": 8462,
+              "k": 991,
+              "lo_bp": 8033,
+              "n": 1200,
+              "point_bp": 8258
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 6769,
+              "k": 1093,
+              "lo_bp": 6313,
+              "n": 1670,
+              "point_bp": 6544
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 7376,
+              "k": 141,
+              "lo_bp": 6116,
+              "n": 208,
+              "point_bp": 6778
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 7519,
+              "k": 278,
+              "lo_bp": 6623,
+              "n": 392,
+              "point_bp": 7091
+            },
+            "later_actor_recall": {
+              "hi_bp": 7088,
+              "k": 1026,
+              "lo_bp": 6618,
+              "n": 1496,
+              "point_bp": 6858
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8593,
+              "k": 352,
+              "lo_bp": 7874,
+              "n": 426,
+              "point_bp": 8262
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 7337,
+              "k": 1433,
+              "lo_bp": 6941,
+              "n": 2006,
+              "point_bp": 7143
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 5993,
+              "k": 2638,
+              "lo_bp": 5706,
+              "n": 4509,
+              "point_bp": 5850
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 1107,
+              "k": 1445,
+              "lo_bp": 1004,
+              "n": 13702,
+              "point_bp": 1054
+            },
+            "recall": {
+              "hi_bp": 7088,
+              "k": 1445,
+              "lo_bp": 6692,
+              "n": 2096,
+              "point_bp": 6894
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 5483,
+              "k": 435,
+              "lo_bp": 4811,
+              "n": 845,
+              "point_bp": 5147
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8654,
+              "k": 1418,
+              "lo_bp": 8311,
+              "n": 1670,
+              "point_bp": 8491
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9291,
+              "k": 186,
+              "lo_bp": 8450,
+              "n": 208,
+              "point_bp": 8942
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8211,
+              "k": 307,
+              "lo_bp": 7397,
+              "n": 392,
+              "point_bp": 7831
+            },
+            "later_actor_recall": {
+              "hi_bp": 8857,
+              "k": 1301,
+              "lo_bp": 8516,
+              "n": 1496,
+              "point_bp": 8696
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9098,
+              "k": 376,
+              "lo_bp": 8485,
+              "n": 426,
+              "point_bp": 8826
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8919,
+              "k": 1762,
+              "lo_bp": 8633,
+              "n": 2006,
+              "point_bp": 8783
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3400,
+              "k": 1471,
+              "lo_bp": 3127,
+              "n": 4509,
+              "point_bp": 3262
+            },
+            "passage_exact": {
+              "hi_bp": 145,
+              "k": 3,
+              "lo_bp": 17,
+              "n": 600,
+              "point_bp": 50
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 3897,
+              "k": 1794,
+              "lo_bp": 3623,
+              "n": 4772,
+              "point_bp": 3759
+            },
+            "recall": {
+              "hi_bp": 8702,
+              "k": 1794,
+              "lo_bp": 8402,
+              "n": 2096,
+              "point_bp": 8559
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 7907,
+              "k": 645,
+              "lo_bp": 7335,
+              "n": 845,
+              "point_bp": 7633
+            }
+          }
+        },
+        "p2_prev_and_current_perceptron": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9445,
+              "k": 552,
+              "lo_bp": 9023,
+              "n": 596,
+              "point_bp": 9261
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9863,
+              "k": 72,
+              "lo_bp": 8888,
+              "n": 75,
+              "point_bp": 9600
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 9262,
+              "k": 120,
+              "lo_bp": 8174,
+              "n": 136,
+              "point_bp": 8823
+            },
+            "later_actor_recall": {
+              "hi_bp": 9595,
+              "k": 533,
+              "lo_bp": 9211,
+              "n": 565,
+              "point_bp": 9433
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9810,
+              "k": 173,
+              "lo_bp": 9219,
+              "n": 180,
+              "point_bp": 9611
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9646,
+              "k": 703,
+              "lo_bp": 9332,
+              "n": 739,
+              "point_bp": 9512
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3862,
+              "k": 599,
+              "lo_bp": 3399,
+              "n": 1651,
+              "point_bp": 3628
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 3883,
+              "k": 725,
+              "lo_bp": 3459,
+              "n": 1976,
+              "point_bp": 3669
+            },
+            "recall": {
+              "hi_bp": 9496,
+              "k": 725,
+              "lo_bp": 9146,
+              "n": 776,
+              "point_bp": 9342
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9140,
+              "k": 271,
+              "lo_bp": 8419,
+              "n": 307,
+              "point_bp": 8827
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": false,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 2258,
+            "name_end_recall": {
+              "hi_bp": 9294,
+              "k": 1098,
+              "lo_bp": 8978,
+              "n": 1200,
+              "point_bp": 9150
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 4934,
+              "k": 784,
+              "lo_bp": 4456,
+              "n": 1670,
+              "point_bp": 4694
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 6188,
+              "k": 115,
+              "lo_bp": 4849,
+              "n": 208,
+              "point_bp": 5528
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 4908,
+              "k": 173,
+              "lo_bp": 3929,
+              "n": 392,
+              "point_bp": 4413
+            },
+            "later_actor_recall": {
+              "hi_bp": 5226,
+              "k": 744,
+              "lo_bp": 4720,
+              "n": 1496,
+              "point_bp": 4973
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 6280,
+              "k": 248,
+              "lo_bp": 5347,
+              "n": 426,
+              "point_bp": 5821
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 5268,
+              "k": 1013,
+              "lo_bp": 4831,
+              "n": 2006,
+              "point_bp": 5049
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 4900,
+              "k": 2144,
+              "lo_bp": 4609,
+              "n": 4509,
+              "point_bp": 4754
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 859,
+              "k": 1032,
+              "lo_bp": 765,
+              "n": 12722,
+              "point_bp": 811
+            },
+            "recall": {
+              "hi_bp": 5137,
+              "k": 1032,
+              "lo_bp": 4709,
+              "n": 2096,
+              "point_bp": 4923
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 5565,
+              "k": 442,
+              "lo_bp": 4893,
+              "n": 845,
+              "point_bp": 5230
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9090,
+              "k": 1495,
+              "lo_bp": 8796,
+              "n": 1670,
+              "point_bp": 8952
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9558,
+              "k": 193,
+              "lo_bp": 8844,
+              "n": 208,
+              "point_bp": 9278
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8398,
+              "k": 315,
+              "lo_bp": 7613,
+              "n": 392,
+              "point_bp": 8035
+            },
+            "later_actor_recall": {
+              "hi_bp": 9337,
+              "k": 1378,
+              "lo_bp": 9063,
+              "n": 1496,
+              "point_bp": 9211
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9403,
+              "k": 391,
+              "lo_bp": 8878,
+              "n": 426,
+              "point_bp": 9178
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9271,
+              "k": 1837,
+              "lo_bp": 9027,
+              "n": 2006,
+              "point_bp": 9157
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3349,
+              "k": 1448,
+              "lo_bp": 3076,
+              "n": 4509,
+              "point_bp": 3211
+            },
+            "passage_exact": {
+              "hi_bp": 216,
+              "k": 6,
+              "lo_bp": 45,
+              "n": 600,
+              "point_bp": 100
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 4422,
+              "k": 1886,
+              "lo_bp": 4130,
+              "n": 4411,
+              "point_bp": 4275
+            },
+            "recall": {
+              "hi_bp": 9119,
+              "k": 1886,
+              "lo_bp": 8862,
+              "n": 2096,
+              "point_bp": 8998
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 8356,
+              "k": 685,
+              "lo_bp": 7828,
+              "n": 845,
+              "point_bp": 8106
+            }
+          }
+        },
+        "p3_current_and_next_perceptron_lookahead": {
+          "causal": false,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 6800,
+              "k": 383,
+              "lo_bp": 6033,
+              "n": 596,
+              "point_bp": 6426
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 7975,
+              "k": 53,
+              "lo_bp": 5955,
+              "n": 75,
+              "point_bp": 7066
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8535,
+              "k": 108,
+              "lo_bp": 7185,
+              "n": 136,
+              "point_bp": 7941
+            },
+            "later_actor_recall": {
+              "hi_bp": 6997,
+              "k": 374,
+              "lo_bp": 6219,
+              "n": 565,
+              "point_bp": 6619
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8901,
+              "k": 152,
+              "lo_bp": 7843,
+              "n": 180,
+              "point_bp": 8444
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 7445,
+              "k": 527,
+              "lo_bp": 6794,
+              "n": 739,
+              "point_bp": 7131
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 1204,
+              "k": 173,
+              "lo_bp": 909,
+              "n": 1651,
+              "point_bp": 1047
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 4133,
+              "k": 535,
+              "lo_bp": 3620,
+              "n": 1381,
+              "point_bp": 3874
+            },
+            "recall": {
+              "hi_bp": 7209,
+              "k": 535,
+              "lo_bp": 6560,
+              "n": 776,
+              "point_bp": 6894
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 7242,
+              "k": 207,
+              "lo_bp": 6199,
+              "n": 307,
+              "point_bp": 6742
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": true,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 2875,
+            "name_end_recall": {
+              "hi_bp": 9378,
+              "k": 1109,
+              "lo_bp": 9077,
+              "n": 1200,
+              "point_bp": 9241
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 6244,
+              "k": 1004,
+              "lo_bp": 5775,
+              "n": 1670,
+              "point_bp": 6011
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 6879,
+              "k": 130,
+              "lo_bp": 5575,
+              "n": 208,
+              "point_bp": 6250
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 7277,
+              "k": 268,
+              "lo_bp": 6360,
+              "n": 392,
+              "point_bp": 6836
+            },
+            "later_actor_recall": {
+              "hi_bp": 6544,
+              "k": 943,
+              "lo_bp": 6055,
+              "n": 1496,
+              "point_bp": 6303
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8269,
+              "k": 337,
+              "lo_bp": 7499,
+              "n": 426,
+              "point_bp": 7910
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 6804,
+              "k": 1324,
+              "lo_bp": 6390,
+              "n": 2006,
+              "point_bp": 6600
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 5213,
+              "k": 2285,
+              "lo_bp": 4921,
+              "n": 4509,
+              "point_bp": 5067
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 1078,
+              "k": 1341,
+              "lo_bp": 974,
+              "n": 13077,
+              "point_bp": 1025
+            },
+            "recall": {
+              "hi_bp": 6600,
+              "k": 1341,
+              "lo_bp": 6189,
+              "n": 2096,
+              "point_bp": 6397
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 6092,
+              "k": 487,
+              "lo_bp": 5427,
+              "n": 845,
+              "point_bp": 5763
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9526,
+              "k": 1574,
+              "lo_bp": 9303,
+              "n": 1670,
+              "point_bp": 9425
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9896,
+              "k": 203,
+              "lo_bp": 9449,
+              "n": 208,
+              "point_bp": 9759
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 9458,
+              "k": 362,
+              "lo_bp": 8928,
+              "n": 392,
+              "point_bp": 9234
+            },
+            "later_actor_recall": {
+              "hi_bp": 9663,
+              "k": 1432,
+              "lo_bp": 9457,
+              "n": 1496,
+              "point_bp": 9572
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9976,
+              "k": 423,
+              "lo_bp": 9795,
+              "n": 426,
+              "point_bp": 9929
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9638,
+              "k": 1917,
+              "lo_bp": 9457,
+              "n": 2006,
+              "point_bp": 9556
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 2183,
+              "k": 930,
+              "lo_bp": 1946,
+              "n": 4509,
+              "point_bp": 2062
+            },
+            "passage_exact": {
+              "hi_bp": 367,
+              "k": 13,
+              "lo_bp": 127,
+              "n": 600,
+              "point_bp": 216
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 4814,
+              "k": 1997,
+              "lo_bp": 4515,
+              "n": 4281,
+              "point_bp": 4664
+            },
+            "recall": {
+              "hi_bp": 9610,
+              "k": 1997,
+              "lo_bp": 9428,
+              "n": 2096,
+              "point_bp": 9527
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9589,
+              "k": 799,
+              "lo_bp": 9281,
+              "n": 845,
+              "point_bp": 9455
+            }
+          }
+        },
+        "p4_l1_nearest_centroid": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 9014,
+              "k": 523,
+              "lo_bp": 8487,
+              "n": 596,
+              "point_bp": 8775
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9790,
+              "k": 71,
+              "lo_bp": 8707,
+              "n": 75,
+              "point_bp": 9466
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8472,
+              "k": 107,
+              "lo_bp": 7105,
+              "n": 136,
+              "point_bp": 7867
+            },
+            "later_actor_recall": {
+              "hi_bp": 9353,
+              "k": 517,
+              "lo_bp": 8891,
+              "n": 565,
+              "point_bp": 9150
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9773,
+              "k": 172,
+              "lo_bp": 9147,
+              "n": 180,
+              "point_bp": 9555
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9364,
+              "k": 679,
+              "lo_bp": 8968,
+              "n": 739,
+              "point_bp": 9188
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3285,
+              "k": 505,
+              "lo_bp": 2841,
+              "n": 1651,
+              "point_bp": 3058
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 2058,
+              "k": 695,
+              "lo_bp": 1801,
+              "n": 3607,
+              "point_bp": 1926
+            },
+            "recall": {
+              "hi_bp": 9152,
+              "k": 695,
+              "lo_bp": 8721,
+              "n": 776,
+              "point_bp": 8956
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9196,
+              "k": 273,
+              "lo_bp": 8492,
+              "n": 307,
+              "point_bp": 8892
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": true,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 2512,
+            "name_end_recall": {
+              "hi_bp": 9446,
+              "k": 1118,
+              "lo_bp": 9159,
+              "n": 1200,
+              "point_bp": 9316
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 7884,
+              "k": 1284,
+              "lo_bp": 7480,
+              "n": 1670,
+              "point_bp": 7688
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 8169,
+              "k": 159,
+              "lo_bp": 7022,
+              "n": 208,
+              "point_bp": 7644
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8351,
+              "k": 313,
+              "lo_bp": 7559,
+              "n": 392,
+              "point_bp": 7984
+            },
+            "later_actor_recall": {
+              "hi_bp": 8067,
+              "k": 1177,
+              "lo_bp": 7652,
+              "n": 1496,
+              "point_bp": 7867
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8868,
+              "k": 365,
+              "lo_bp": 8203,
+              "n": 426,
+              "point_bp": 8568
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8290,
+              "k": 1630,
+              "lo_bp": 7948,
+              "n": 2006,
+              "point_bp": 8125
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 6905,
+              "k": 3053,
+              "lo_bp": 6632,
+              "n": 4509,
+              "point_bp": 6770
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 1044,
+              "k": 1649,
+              "lo_bp": 952,
+              "n": 16532,
+              "point_bp": 997
+            },
+            "recall": {
+              "hi_bp": 8037,
+              "k": 1649,
+              "lo_bp": 7686,
+              "n": 2096,
+              "point_bp": 7867
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 6394,
+              "k": 513,
+              "lo_bp": 5737,
+              "n": 845,
+              "point_bp": 6071
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8949,
+              "k": 1470,
+              "lo_bp": 8637,
+              "n": 1670,
+              "point_bp": 8802
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 9483,
+              "k": 191,
+              "lo_bp": 8730,
+              "n": 208,
+              "point_bp": 9182
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8187,
+              "k": 306,
+              "lo_bp": 7370,
+              "n": 392,
+              "point_bp": 7806
+            },
+            "later_actor_recall": {
+              "hi_bp": 9380,
+              "k": 1385,
+              "lo_bp": 9114,
+              "n": 1496,
+              "point_bp": 9258
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 9803,
+              "k": 412,
+              "lo_bp": 9455,
+              "n": 426,
+              "point_bp": 9671
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 9359,
+              "k": 1856,
+              "lo_bp": 9128,
+              "n": 2006,
+              "point_bp": 9252
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3189,
+              "k": 1377,
+              "lo_bp": 2921,
+              "n": 4509,
+              "point_bp": 3053
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 2018,
+              "k": 1882,
+              "lo_bp": 1861,
+              "n": 9706,
+              "point_bp": 1939
+            },
+            "recall": {
+              "hi_bp": 9101,
+              "k": 1882,
+              "lo_bp": 8842,
+              "n": 2096,
+              "point_bp": 8979
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 9093,
+              "k": 752,
+              "lo_bp": 8670,
+              "n": 845,
+              "point_bp": 8899
+            }
+          }
+        },
+        "p5_l1_5nn": {
+          "causal": true,
+          "clause_holdout": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8414,
+              "k": 484,
+              "lo_bp": 7787,
+              "n": 596,
+              "point_bp": 8120
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 8748,
+              "k": 60,
+              "lo_bp": 6958,
+              "n": 75,
+              "point_bp": 8000
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8784,
+              "k": 112,
+              "lo_bp": 7508,
+              "n": 136,
+              "point_bp": 8235
+            },
+            "later_actor_recall": {
+              "hi_bp": 8374,
+              "k": 456,
+              "lo_bp": 7725,
+              "n": 565,
+              "point_bp": 8070
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8518,
+              "k": 144,
+              "lo_bp": 7355,
+              "n": 180,
+              "point_bp": 8000
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8574,
+              "k": 615,
+              "lo_bp": 8035,
+              "n": 739,
+              "point_bp": 8322
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3936,
+              "k": 611,
+              "lo_bp": 3471,
+              "n": 1651,
+              "point_bp": 3700
+            },
+            "positions": 9543,
+            "precision": {
+              "hi_bp": 3340,
+              "k": 628,
+              "lo_bp": 2934,
+              "n": 2004,
+              "point_bp": 3133
+            },
+            "recall": {
+              "hi_bp": 8353,
+              "k": 628,
+              "lo_bp": 7801,
+              "n": 776,
+              "point_bp": 8092
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 6620,
+              "k": 187,
+              "lo_bp": 5535,
+              "n": 307,
+              "point_bp": 6091
+            }
+          },
+          "pass": {
+            "1_standard_recall_95_precision_90_inside_name_fp_10": false,
+            "2_holdout_mid_clause_recall_90_precision_90": false,
+            "3_first_written_recall_90_both_groups": false,
+            "4_unseen_final_token_recall_80": false,
+            "all": false
+          },
+          "question_segment": {
+            "false_positives": 1448,
+            "name_end_recall": {
+              "hi_bp": 8628,
+              "k": 1012,
+              "lo_bp": 8216,
+              "n": 1200,
+              "point_bp": 8433
+            },
+            "positions": 11048
+          },
+          "shuffled_label_fit_reported_only": {
+            "clause_opening_name_recall": {
+              "hi_bp": 6167,
+              "k": 991,
+              "lo_bp": 5696,
+              "n": 1670,
+              "point_bp": 5934
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 7151,
+              "k": 136,
+              "lo_bp": 5869,
+              "n": 208,
+              "point_bp": 6538
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 6492,
+              "k": 236,
+              "lo_bp": 5528,
+              "n": 392,
+              "point_bp": 6020
+            },
+            "later_actor_recall": {
+              "hi_bp": 5977,
+              "k": 857,
+              "lo_bp": 5476,
+              "n": 1496,
+              "point_bp": 5728
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 6051,
+              "k": 238,
+              "lo_bp": 5112,
+              "n": 426,
+              "point_bp": 5586
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 6130,
+              "k": 1187,
+              "lo_bp": 5700,
+              "n": 2006,
+              "point_bp": 5917
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 5266,
+              "k": 2309,
+              "lo_bp": 4974,
+              "n": 4509,
+              "point_bp": 5120
+            },
+            "passage_exact": {
+              "hi_bp": 63,
+              "k": 0,
+              "lo_bp": 0,
+              "n": 600,
+              "point_bp": 0
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 948,
+              "k": 1229,
+              "lo_bp": 852,
+              "n": 13671,
+              "point_bp": 898
+            },
+            "recall": {
+              "hi_bp": 6072,
+              "k": 1229,
+              "lo_bp": 5651,
+              "n": 2096,
+              "point_bp": 5863
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 5259,
+              "k": 416,
+              "lo_bp": 4587,
+              "n": 845,
+              "point_bp": 4923
+            }
+          },
+          "standard": {
+            "clause_opening_name_recall": {
+              "hi_bp": 8666,
+              "k": 1420,
+              "lo_bp": 8323,
+              "n": 1670,
+              "point_bp": 8502
+            },
+            "first_written_after_another_clause_recall": {
+              "hi_bp": 8929,
+              "k": 177,
+              "lo_bp": 7962,
+              "n": 208,
+              "point_bp": 8509
+            },
+            "first_written_opening_clause_recall": {
+              "hi_bp": 8561,
+              "k": 322,
+              "lo_bp": 7804,
+              "n": 392,
+              "point_bp": 8214
+            },
+            "later_actor_recall": {
+              "hi_bp": 8750,
+              "k": 1284,
+              "lo_bp": 8396,
+              "n": 1496,
+              "point_bp": 8582
+            },
+            "mid_clause_name_recall": {
+              "hi_bp": 8826,
+              "k": 363,
+              "lo_bp": 8152,
+              "n": 426,
+              "point_bp": 8521
+            },
+            "multi_bpe_name_end_recall": {
+              "hi_bp": 8777,
+              "k": 1732,
+              "lo_bp": 8476,
+              "n": 2006,
+              "point_bp": 8634
+            },
+            "nonfinal_name_bpe_false_positive": {
+              "hi_bp": 3561,
+              "k": 1543,
+              "lo_bp": 3284,
+              "n": 4509,
+              "point_bp": 3422
+            },
+            "passage_exact": {
+              "hi_bp": 193,
+              "k": 5,
+              "lo_bp": 35,
+              "n": 600,
+              "point_bp": 83
+            },
+            "positions": 27221,
+            "precision": {
+              "hi_bp": 5195,
+              "k": 1783,
+              "lo_bp": 4866,
+              "n": 3544,
+              "point_bp": 5031
+            },
+            "recall": {
+              "hi_bp": 8652,
+              "k": 1783,
+              "lo_bp": 8347,
+              "n": 2096,
+              "point_bp": 8506
+            },
+            "unseen_final_token_recall": {
+              "hi_bp": 7110,
+              "k": 575,
+              "lo_bp": 6482,
+              "n": 845,
+              "point_bp": 6804
+            }
+          }
+        }
+      },
+      "seed": 2
+    }
+  ],
+  "unit": "claude-503",
+  "verdict": {
+    "passing_causal_families": [],
+    "separable": false
+  }
+}

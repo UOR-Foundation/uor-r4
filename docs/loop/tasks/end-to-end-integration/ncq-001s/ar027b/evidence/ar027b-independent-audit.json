@@ -1,0 +1,594 @@
+{
+  "S21_TEST_unopened": true,
+  "all_144_original_integer_QK_physical_scores_recomputed": true,
+  "all_144_real_original_BPE_gradient_rows_checked": true,
+  "all_24_original_ordinary_BPE_outputs_and_loss_sums_checked": true,
+  "all_6_original_BPE_base_and_conditioner_gradient_group_sums_and_signed_updates_recomputed": true,
+  "all_72_same-physical-key_actor-pair_elections_recomputed": true,
+  "checkpoint_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "exact_original_noop_identity_agreement": true,
+  "finite_difference_sign_checks": [
+    true,
+    true,
+    true,
+    true
+  ],
+  "historical_source_input_receipt_sha256": "11629229ca4e92d427fdbb270042f3652f2cf2455dd0e780eceb7bd72d2c08b2",
+  "measured_arms": [
+    {
+      "actor_margin_separation_sum": 29719,
+      "actual_generated_reciprocal": 0,
+      "angles": [],
+      "arm": "baseline",
+      "conditioner": null,
+      "ordinary4_actual_correct_BPE": 0,
+      "ordinary4_original_NTP": 5223954,
+      "physical_reciprocal": 0,
+      "positive_actor_margin_separation_pairs": 9,
+      "real_second_presented_BPE_correct": 0,
+      "strict24_original_true_next_BPE_loss": 50590742,
+      "strict_actual_correct_BPE": 0
+    },
+    {
+      "actor_margin_separation_sum": 29719,
+      "actual_generated_reciprocal": 0,
+      "angles": [
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0,
+        0
+      ],
+      "arm": "identity",
+      "conditioner": null,
+      "ordinary4_actual_correct_BPE": 0,
+      "ordinary4_original_NTP": 5223954,
+      "physical_reciprocal": 0,
+      "positive_actor_margin_separation_pairs": 9,
+      "real_second_presented_BPE_correct": 0,
+      "strict24_original_true_next_BPE_loss": 50590742,
+      "strict_actual_correct_BPE": 0
+    },
+    {
+      "actor_margin_separation_sum": 29780,
+      "actual_generated_reciprocal": 0,
+      "angles": [
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512
+      ],
+      "arm": "fixed_angles",
+      "conditioner": null,
+      "ordinary4_actual_correct_BPE": 0,
+      "ordinary4_original_NTP": 5223779,
+      "physical_reciprocal": 0,
+      "positive_actor_margin_separation_pairs": 7,
+      "real_second_presented_BPE_correct": 0,
+      "strict24_original_true_next_BPE_loss": 50547313,
+      "strict_actual_correct_BPE": 0
+    },
+    {
+      "actor_margin_separation_sum": 30050,
+      "actual_generated_reciprocal": 0,
+      "angles": [
+        -512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        -512,
+        512,
+        -512,
+        512,
+        512,
+        -512,
+        512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        512,
+        512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        -512,
+        512,
+        512,
+        512
+      ],
+      "arm": "global_original_BPE_control",
+      "conditioner": null,
+      "ordinary4_actual_correct_BPE": 0,
+      "ordinary4_original_NTP": 5224408,
+      "physical_reciprocal": 0,
+      "positive_actor_margin_separation_pairs": 8,
+      "real_second_presented_BPE_correct": 0,
+      "strict24_original_true_next_BPE_loss": 50250814,
+      "strict_actual_correct_BPE": 0
+    },
+    {
+      "actor_margin_separation_sum": 29739,
+      "actual_generated_reciprocal": 0,
+      "angles": [
+        -512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        -512,
+        512,
+        -512,
+        512,
+        512,
+        -512,
+        512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        512,
+        512,
+        512,
+        -512,
+        512,
+        -512,
+        512,
+        -512,
+        -512,
+        512,
+        512,
+        512
+      ],
+      "arm": "conditioned_original_BPE_train",
+      "conditioner": [
+        [
+          256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          -256
+        ]
+      ],
+      "ordinary4_actual_correct_BPE": 0,
+      "ordinary4_original_NTP": 5224416,
+      "physical_reciprocal": 0,
+      "positive_actor_margin_separation_pairs": 8,
+      "real_second_presented_BPE_correct": 0,
+      "strict24_original_true_next_BPE_loss": 50147865,
+      "strict_actual_correct_BPE": 0
+    },
+    {
+      "actor_margin_separation_sum": 33182,
+      "actual_generated_reciprocal": 0,
+      "angles": [
+        512,
+        0,
+        -512,
+        512,
+        -512,
+        512,
+        512,
+        -512,
+        -512,
+        -512,
+        -512,
+        -512,
+        512,
+        512,
+        512,
+        -512,
+        -512,
+        -512,
+        -512,
+        512,
+        512,
+        512,
+        512,
+        -512,
+        512,
+        512,
+        512,
+        -512,
+        -512,
+        512,
+        -512,
+        512
+      ],
+      "arm": "conditioned_wrong_BPE_control",
+      "conditioner": [
+        [
+          -256,
+          -256
+        ],
+        [
+          0,
+          -256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          -256,
+          -256
+        ],
+        [
+          256,
+          -256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          256
+        ],
+        [
+          256,
+          -256
+        ]
+      ],
+      "ordinary4_actual_correct_BPE": 0,
+      "ordinary4_original_NTP": 5224366,
+      "physical_reciprocal": 0,
+      "positive_actor_margin_separation_pairs": 9,
+      "real_second_presented_BPE_correct": 0,
+      "strict24_original_true_next_BPE_loss": 50557590,
+      "strict_actual_correct_BPE": 0
+    }
+  ],
+  "native_execution_receipt_sha256": "1d422081f76a76338ab35e863550eea92423ce02350fbe8da0ce91c4d17bce1f",
+  "native_full_Butterfly_backprop_independently_implemented": false,
+  "native_reference_prepared_parity_asserted_by_real_runner": true,
+  "no_checkpoint_promoted": true,
+  "original_checkpoint_untouched": true,
+  "original_natively_replayed_BPE_cases": 144,
+  "schema": "ar027b/independent-saved-native-causal-conditioned-transport-audit/1",
+  "semantic_promotion_gate_passed": false,
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "trained_heldout_BPE_loss_improvement": 442877,
+  "trained_ordinary4_NTP_change": 462,
+  "training": [
+    {
+      "arm": "global_original_BPE_control",
+      "changed_angles": 32,
+      "conditioner_gradient_examples": 0,
+      "conditioner_weights_changed": 0,
+      "epoch": 0,
+      "nonzero_gradient_examples": 12,
+      "sum_original_NTP": 49505138
+    },
+    {
+      "arm": "global_original_BPE_control",
+      "changed_angles": 32,
+      "conditioner_gradient_examples": 0,
+      "conditioner_weights_changed": 0,
+      "epoch": 1,
+      "nonzero_gradient_examples": 14,
+      "sum_original_NTP": 49054976
+    },
+    {
+      "arm": "conditioned_original_BPE_train",
+      "changed_angles": 32,
+      "conditioner_gradient_examples": 12,
+      "conditioner_weights_changed": 64,
+      "epoch": 0,
+      "nonzero_gradient_examples": 12,
+      "sum_original_NTP": 49505138
+    },
+    {
+      "arm": "conditioned_original_BPE_train",
+      "changed_angles": 32,
+      "conditioner_gradient_examples": 14,
+      "conditioner_weights_changed": 64,
+      "epoch": 1,
+      "nonzero_gradient_examples": 14,
+      "sum_original_NTP": 48977901
+    },
+    {
+      "arm": "conditioned_wrong_BPE_control",
+      "changed_angles": 32,
+      "conditioner_gradient_examples": 12,
+      "conditioner_weights_changed": 64,
+      "epoch": 0,
+      "nonzero_gradient_examples": 12,
+      "sum_original_NTP": 50109309
+    },
+    {
+      "arm": "conditioned_wrong_BPE_control",
+      "changed_angles": 32,
+      "conditioner_gradient_examples": 15,
+      "conditioner_weights_changed": 64,
+      "epoch": 1,
+      "nonzero_gradient_examples": 15,
+      "sum_original_NTP": 49710661
+    }
+  ],
+  "transport_angle_grad_is_a_straight_through_piecewise_surrogate": true
+}

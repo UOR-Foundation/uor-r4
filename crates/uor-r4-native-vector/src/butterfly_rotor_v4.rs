@@ -1465,6 +1465,40 @@ impl ButterflyV4Model {
         Ok(moved)
     }
 
+    /// Opt-in AR027b: causal projected-Q/K local geometric angle conditioning.
+    pub fn enable_research_local_relation_conditioner(&mut self) -> Result<()> {
+        let kv=self.kv.as_mut().ok_or_else(|| invalid("AR027b requires native KV"))?;
+        let transport=kv.relation_transport.as_mut()
+          .ok_or_else(||invalid("AR027b requires native research transport"))?;
+        transport.enable_local_conditioner()
+    }
+
+    /// Signed original masked next-BPE straight-through training of the
+    /// 64 integer conditioning weights, plus AR027 global base angles.
+    /// This is not AdamW and does not alter other native checkpoint parameters.
+    pub fn apply_research_local_relation_step(
+        &mut self, grad:&ButterflyV4Grad, base_step:i16, local_step:i16,
+    ) -> Result<(usize,usize)> {
+        if local_step<=0 || local_step>1024 {return Err(invalid("AR027b local step bound"));}
+        let base=self.apply_research_relation_gradient_step(grad,base_step)?;
+        let g=grad.g_kv.as_ref().ok_or_else(||invalid("missing KV BPTT"))?;
+        let t=self.kv.as_mut().and_then(|kv|kv.relation_transport.as_mut())
+          .ok_or_else(||invalid("missing relation transport"))?;
+        let weights=t.local_conditioner.as_mut()
+          .ok_or_else(||invalid("missing local conditioner"))?;
+        let mut updates=0;
+        for (pair,derivatives) in weights.iter_mut().zip(&g.relation_conditioner) {
+            for (w,&derivative) in pair.iter_mut().zip(derivatives){
+                if derivative==0{continue;}
+                let next=(i32::from(*w)-i32::from(local_step)*derivative.signum() as i32)
+                    .clamp(-8192,8192);
+                updates+=usize::from(i32::from(*w)!=next);
+                *w=next as i16;
+            }
+        }
+        Ok((base,updates))
+    }
+
     /// Adds the pointer's copy gate to the read (`w = 0`, `g = 8192` on every step). This
     /// changes outputs at once: the head's scores mix with the picks' votes.
     pub fn enable_copy_pointer(&mut self) -> Result<()> {
@@ -6180,6 +6214,43 @@ mod kv_tests {
         assert_eq!(a.carry, b.carry);
         let loaded = ButterflyV4Model::from_bytes(&before).unwrap();
         assert!(loaded.kv.unwrap().relation_transport.is_none());
+    }
+
+    #[test]
+    fn ar027b_causal_conditioned_native_serving_reference_prepared_parity() {
+        let mut identity=live_kv_model();
+        identity.enable_research_relation_transport([0;32]).unwrap();
+        let mut conditioned=identity.clone();
+        conditioned.enable_research_local_relation_conditioner().unwrap();
+        let prep=ButterflyV4Prepared::from_model(&conditioned).unwrap();
+        let (mut rs,mut fs)=(conditioned.new_session(),prep.new_session());
+        let mut prev:Option<[i32;64]>=None;
+        for (i,&token) in TOKENS.iter().enumerate() {
+            let actual=conditioned.step(token,&mut rs).unwrap();
+            let greedy=prep.step_greedy(token,&mut fs).unwrap();
+            assert_eq!(actual.greedy_token,greedy);
+            assert_eq!(actual.hidden_coarse_q15,fs.last_hidden_coarse_q15());
+            assert_eq!(actual.hidden_fine_q15,fs.last_hidden_fine_q15());
+            assert_eq!(rs.kv_mem,fs.kv_mem);
+            assert_eq!(rs.kv_mem.keys.len(),i);
+            if i>0 {assert_eq!(rs.kv_mem.keys[i-1],prev.unwrap());}
+            prev=Some(fs.kv_last.as_ref().unwrap().c_out[..64].try_into().unwrap());
+        }
+        let mut nonzero=identity.clone();
+        nonzero.enable_research_local_relation_conditioner().unwrap();
+        nonzero.kv.as_mut().unwrap().relation_transport.as_mut().unwrap()
+            .local_conditioner.as_mut().unwrap()[0]=[4096,-4096];
+        let p=ButterflyV4Prepared::from_model(&nonzero).unwrap();
+        let (mut a,mut b)=(nonzero.new_session(),p.new_session());
+        let mut changed=false;
+        for &token in &TOKENS {
+            let output=nonzero.step(token,&mut a).unwrap();
+            assert_eq!(output.greedy_token,p.step_greedy(token,&mut b).unwrap());
+            assert_eq!(a.kv_mem,b.kv_mem);
+            let c=b.kv_last.as_ref().unwrap();
+            changed|=c.q_out!=*c.relation_raw_q.as_ref().unwrap();
+        }
+        assert!(changed);
     }
 
     #[test]
