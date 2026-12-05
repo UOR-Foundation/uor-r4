@@ -1,0 +1,22 @@
+{
+  "all_36_panel_aggregates_recomputed": true,
+  "all_576_native_outcomes_checked_against_frozen_input": true,
+  "basic_gate": false,
+  "independent_learning_gradient_replay_completed": false,
+  "independent_native_QK_geometry_replay_completed": false,
+  "learned_weight_digest_verified": true,
+  "missing_independent_geometric_feature_provenance": true,
+  "model_sha256": "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e",
+  "new_receipt_sha256": "f61c6e4f9c2704386bb515e9fa87ef42f6e7405ac1f4b077fc29ed8fe50541b3",
+  "original_QK_token_states_in_original_receipt": false,
+  "original_model_promoted": false,
+  "original_native_receipt_sha256": "dc7a0698bc20c40c627f9937a92ef42204d366cb27b6ff0b65f27b8fb6ad054a",
+  "original_reference_prepared_native_parity_asserted_by_runner": true,
+  "schema": "ar021/partial-saved-native-evidence-audit/1",
+  "strict_correct": {
+    "learned": 38,
+    "swapped_label": 48,
+    "zero": 0
+  },
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377"
+}
