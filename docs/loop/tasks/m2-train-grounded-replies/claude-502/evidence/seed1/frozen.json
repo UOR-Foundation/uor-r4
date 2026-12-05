@@ -1,0 +1,64 @@
+{
+  "c": 56002,
+  "code_commit": "5c1f03ce401cb033a70d87ec217a3dfddc02c9cc",
+  "diag_last_val": {
+    "nonzero_mask_entries": [
+      24,
+      23,
+      48
+    ],
+    "pointer_at_true_name_ends": [
+      3998,
+      4192
+    ],
+    "qpos_is_question_name_end": 907,
+    "r0_oracle_correct": 1115,
+    "real": 1200,
+    "real_without_question_name_end": 0,
+    "slot_is_asked_name_end": 894
+  },
+  "diag_selected_val": {
+    "nonzero_mask_entries": [
+      27,
+      25,
+      51
+    ],
+    "pointer_at_true_name_ends": [
+      3974,
+      4192
+    ],
+    "qpos_is_question_name_end": 976,
+    "r0_oracle_correct": 1110,
+    "real": 1200,
+    "real_without_question_name_end": 0,
+    "slot_is_asked_name_end": 956
+  },
+  "margins": "b,c,d,e = 2c",
+  "mu_sha256": "d1b34fff0a17a956c424cede150499c55303b4e3e6ab308bb5aea88b9310762d",
+  "params_sha256": "2a78eb630e65592e993129ee7780bbb409e65c9dc758c7d89337162307a49bd2",
+  "preread_gate_80": false,
+  "recipe": {
+    "log_every": 25,
+    "max_sweeps": 4000,
+    "minibatch": 512,
+    "patience": 600,
+    "threads": 4
+  },
+  "seed": 1,
+  "selection": "A3 validation slot-correct, rejection off, at sweeps divisible by 25, ties to the earlier state",
+  "tau": 242883,
+  "train_slot_correct_rejection_off": 3747,
+  "train_slot_correct_with_tau": [
+    3600,
+    5000
+  ],
+  "val_nosrc_rejected": [
+    63,
+    150
+  ],
+  "val_slot_correct_rejection_off": 984,
+  "val_slot_correct_with_tau": [
+    967,
+    1200
+  ]
+}
