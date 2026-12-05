@@ -36,7 +36,7 @@ Rules for filling roles: one person or lab holds at most one of {lead, measureme
 ## 4. Cadence
 
 - **Daily (PM, 5 minutes):** read open-PR and Wick state, `docs/program/STATUS.md` (one table) is rewritten only when a bet's state, gate date or blocker changes, never as a receipt log (CHARTER 5.6). No standup meeting.
-- **Weekly program review (Monday):** the PM writes `docs/program/reviews/YYYY-MM-DD.md`, one page: per bet, what was spent, what evidence arrived, kill criterion status, decision (continue, kill, pivot), next seven days. The red team's challenge of any PASS goes in the same page. Casey gets a five-line summary, not the page.
+- **Weekly program review (Monday) is a written checkpoint, not a start gate:** units start as soon as their pre-registration passes red-team review, never waiting for the review or a weekend (owner, 5 Dec 15:24Z). The review page: the PM writes `docs/program/reviews/YYYY-MM-DD.md`, one page: per bet, what was spent, what evidence arrived, kill criterion status, decision (continue, kill, pivot), next seven days. The red team's challenge of any PASS goes in the same page. Casey gets a five-line summary, not the page.
 - **Decision log:** `docs/program/DECISION-LOG.md`, append-only, one line per decision: date, decider, decision, evidence link. Owner decisions stay in `docs/decisions/owner-decisions.json`; the PM log only records program decisions and points at owner ones.
 - **Gate dates, not session timeouts:** each bet card carries a gate date and a CPU or GPU budget. The 2-hour session check-in stays as is.
 

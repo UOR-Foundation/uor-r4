@@ -145,13 +145,14 @@
       "source": "owner message relayed in project thread (not in repository)"
     },
     {
-      "id": "2026-12-05-no-pause-for-money",
-      "time": "2026-12-05T15:24:00Z",
+      "id": "2026-12-05-no-pause-for-monday",
+      "time": "2026-12-05T15:24:17Z",
       "status": "open",
       "owner_words": [
-        "also don't pause for money or whatever - I am working on this project 24/7"
+        "also don't pause for money or whatever - I am working on this project 24/7",
+        "*don't pause for monday is what I meant"
       ],
-      "effect": "no unit waits for spend approval within the existing caps ($8/h, 4 pods). Whether this lifts the D94 no-rented-pod freeze is not decided; the freeze stands until the owner answers (lab's reading)",
+      "effect": "corrected by the owner at 15:24:17Z: the first message said \"money\", the owner meant \"Monday\". Work does not wait for the Monday review or for weekends; the next units start as soon as Stage 2's gate reads out, with red-team pre-registration as usual. The Monday review is a written checkpoint, not a start gate. Spend rules and the D94 rented-pod freeze are unchanged (lab's reading)",
       "source": "owner message relayed in project thread (not in repository)"
     }
   ]
