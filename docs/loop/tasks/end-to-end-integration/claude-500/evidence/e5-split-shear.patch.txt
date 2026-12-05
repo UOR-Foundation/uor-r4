@@ -1,0 +1,192 @@
+diff --git a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+index b6a2e3cb7..03f44baaf 100644
+--- a/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
++++ b/crates/uor-r4-native-vector/src/butterfly_rotor_v4.rs
+@@ -3986,6 +3986,38 @@ fn round_shift_q12_i32_clamp(prod: i64) -> i32 {
+     (((prod + (1i64 << (Q12_SHIFT - 1))) >> Q12_SHIFT) as i32).clamp(-ACT_CLAMP, ACT_CLAMP)
+ }
+ 
++/// `((i64::from(alpha) * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32` for EVERY `alpha: i16`
++/// and `b: i32`, in 32-bit lanes. Split `b = bh * 2^16 + bl` (`bh = b >> 16` arithmetic,
++/// `0 <= bl < 2^16`). Since `alpha * bh * 2^16` is a multiple of `2^15`, the floor of the whole
++/// is `2 * alpha * bh + ((alpha * bl + 2^14) >> 15)`. The low term is exact in `i32`
++/// (`-32768 * 65535 + 16384 > -2^31` and `32767 * 65535 + 16384 < 2^31`), and the reference's
++/// `as i32` keeps the integer mod `2^32`, which is what wrapping `i32` arithmetic computes.
++///
++/// Used on x86-64 only, where AVX2/AVX-512 then hold 2x the lanes. On aarch64 the 64-bit form
++/// already lowers to `smull` + `rshrn` and the split was measured 11% slower on the M1
++/// (claude-500), so other targets keep the 64-bit form. Both forms are the same function.
++#[inline(always)]
++fn shear_q15_i32(alpha: i16, b: i32) -> i32 {
++    #[cfg(target_arch = "x86_64")]
++    {
++        shear_q15_split(alpha, b)
++    }
++    #[cfg(not(target_arch = "x86_64"))]
++    {
++        ((i64::from(alpha) * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32
++    }
++}
++
++/// The 32-bit-lane form of [`shear_q15_i32`]; compiled and tested on every target.
++#[inline(always)]
++fn shear_q15_split(alpha: i16, b: i32) -> i32 {
++    let a = i32::from(alpha);
++    let bh = b >> 16;
++    let bl = b & 0xFFFF;
++    let lo = (a * bl + (1 << (Q15_SHIFT - 1))) >> Q15_SHIFT;
++    a.wrapping_mul(bh).wrapping_mul(2).wrapping_add(lo)
++}
++
+ #[inline(always)]
+ fn reglu_forward_fast_q15(u: i32, g: i32) -> i32 {
+     // Branchless exact equivalent of `reglu_forward_q15` for EVERY `i32` pair:
+@@ -4095,6 +4127,8 @@ impl PreparedButterflyV4 {
+ 
+     #[inline(always)]
+     fn forward_inplace_noclamp(&self, x: &mut [i32]) {
++        // Every shear goes through `shear_q15_i32`, which equals the 64-bit
++        // `((alpha * b + Q15_HALF) >> Q15_SHIFT) as i32` for every input and runs in 32-bit lanes.
+         let half_dim = self.dim >> 1;
+         let shears = &self.shears;
+         let betas = &self.betas;
+@@ -4102,13 +4136,13 @@ impl PreparedButterflyV4 {
+             let a_s = &shears[..half_dim];
+             let b_s = &betas[..half_dim];
+             for (p, chunk) in x.chunks_exact_mut(2).enumerate() {
+-                let alpha = i64::from(a_s[p]);
+-                let beta = i64::from(b_s[p]);
++                let alpha = a_s[p];
++                let beta = b_s[p];
+                 let a = chunk[0];
+                 let b = chunk[1];
+-                let a1 = a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                let b1 = b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                let a2 = a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
++                let a1 = a.wrapping_add(shear_q15_i32(alpha, b));
++                let b1 = b.wrapping_add(shear_q15_i32(beta, a1));
++                let a2 = a1.wrapping_add(shear_q15_i32(alpha, b1));
+                 chunk[0] = a2;
+                 chunk[1] = b1;
+             }
+@@ -4122,16 +4156,13 @@ impl PreparedButterflyV4 {
+                 .zip(b_s.chunks_exact(2))
+             {
+                 for off in 0..2 {
+-                    let alpha = i64::from(ac[off]);
+-                    let beta = i64::from(bc[off]);
++                    let alpha = ac[off];
++                    let beta = bc[off];
+                     let a = chunk[off];
+                     let b = chunk[off + 2];
+-                    let a1 =
+-                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let b1 =
+-                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let a2 =
+-                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
++                    let a1 = a.wrapping_add(shear_q15_i32(alpha, b));
++                    let b1 = b.wrapping_add(shear_q15_i32(beta, a1));
++                    let a2 = a1.wrapping_add(shear_q15_i32(alpha, b1));
+                     chunk[off] = a2;
+                     chunk[off + 2] = b1;
+                 }
+@@ -4148,20 +4179,13 @@ impl PreparedButterflyV4 {
+                 let mut a1 = [0i32; 4];
+                 let mut b1 = [0i32; 4];
+                 for off in 0..4 {
+-                    a1[off] = chunk[off].wrapping_add(
+-                        ((i64::from(ac[off]) * i64::from(chunk[off + 4]) + Q15_HALF) >> Q15_SHIFT)
+-                            as i32,
+-                    );
++                    a1[off] = chunk[off].wrapping_add(shear_q15_i32(ac[off], chunk[off + 4]));
+                 }
+                 for off in 0..4 {
+-                    b1[off] = chunk[off + 4].wrapping_add(
+-                        ((i64::from(bc[off]) * i64::from(a1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+-                    );
++                    b1[off] = chunk[off + 4].wrapping_add(shear_q15_i32(bc[off], a1[off]));
+                 }
+                 for off in 0..4 {
+-                    chunk[off] = a1[off].wrapping_add(
+-                        ((i64::from(ac[off]) * i64::from(b1[off]) + Q15_HALF) >> Q15_SHIFT) as i32,
+-                    );
++                    chunk[off] = a1[off].wrapping_add(shear_q15_i32(ac[off], b1[off]));
+                     chunk[off + 4] = b1[off];
+                 }
+             }
+@@ -4176,16 +4200,13 @@ impl PreparedButterflyV4 {
+                 let a_slice = &shears[stage_base + pair_idx..stage_base + pair_idx + stride];
+                 let b_slice = &betas[stage_base + pair_idx..stage_base + pair_idx + stride];
+                 for off in 0..stride {
+-                    let alpha = i64::from(a_slice[off]);
+-                    let beta = i64::from(b_slice[off]);
++                    let alpha = a_slice[off];
++                    let beta = b_slice[off];
+                     let a = lo[off];
+                     let b = hi[off];
+-                    let a1 =
+-                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let b1 =
+-                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+-                    let a2 =
+-                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
++                    let a1 = a.wrapping_add(shear_q15_i32(alpha, b));
++                    let b1 = b.wrapping_add(shear_q15_i32(beta, a1));
++                    let a2 = a1.wrapping_add(shear_q15_i32(alpha, b1));
+                     lo[off] = a2;
+                     hi[off] = b1;
+                 }
+@@ -7301,3 +7322,52 @@ mod simd_level_tests {
+         }
+     }
+ }
++
++#[cfg(test)]
++mod shear_q15_i32_tests {
++    use super::*;
++
++    fn reference(alpha: i16, b: i32) -> i32 {
++        ((i64::from(alpha) * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32
++    }
++
++    /// claude-500 gate 1: the 32-bit-lane shear (`shear_q15_split`, used on x86-64) equals the 64-bit reference on every `alpha: i16`
++    /// times 64 edge values of `b`, and on 4,000,000 random full-range pairs.
++    #[test]
++    fn shear_q15_i32_equals_i64_reference() {
++        let mut edges: Vec<i32> = vec![0, i32::MIN, i32::MAX, i32::MIN + 1, i32::MAX - 1];
++        for k in [1i64, 1 << 14, (1 << 15) - 1, 1 << 15, (1 << 15) + 1, (1 << 16) - 1, 1 << 16,
++            (1 << 16) + 1, (1 << 22) - 1, 1 << 22, (1 << 22) + 1, 2_969_500, 1 << 30, 3, 0x7FFF_FFFF - 0xFFFF]
++        {
++            for v in [k, -k] {
++                if let Ok(v) = i32::try_from(v) {
++                    edges.push(v);
++                }
++            }
++        }
++        edges.extend([0x0000_FFFF, -0x0000_FFFF, 0x7FFF_0000, -0x7FFF_0000, 0x1_8000, -0x1_8000]);
++        edges.sort_unstable();
++        edges.dedup();
++        assert!(edges.len() >= 30, "edge set {}", edges.len());
++        let mut n = 0u64;
++        for alpha in i16::MIN..=i16::MAX {
++            for &b in &edges {
++                assert_eq!(shear_q15_split(alpha, b), reference(alpha, b), "alpha {alpha} b {b}");
++                n += 1;
++            }
++        }
++        let mut s = 0x9E37_79B9_7F4A_7C15u64;
++        for _ in 0..4_000_000u32 {
++            s = s.wrapping_add(0x9E37_79B9_7F4A_7C15);
++            let mut z = s;
++            z = (z ^ (z >> 30)).wrapping_mul(0xBF58_476D_1CE4_E5B9);
++            z = (z ^ (z >> 27)).wrapping_mul(0x94D0_49BB_1331_11EB);
++            z ^= z >> 31;
++            let alpha = z as i16;
++            let b = (z >> 32) as i32;
++            assert_eq!(shear_q15_split(alpha, b), reference(alpha, b), "alpha {alpha} b {b}");
++            n += 1;
++        }
++        eprintln!("shear_q15_i32: {n} pairs equal ({} edge b values)", edges.len());
++    }
++}
