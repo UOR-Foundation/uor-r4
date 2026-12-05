@@ -1,0 +1,64 @@
+{
+  "c": 56002,
+  "code_commit": "9aebaa76ac85",
+  "diag_last_val": {
+    "nonzero_mask_entries": [
+      15,
+      15,
+      46
+    ],
+    "pointer_at_true_anchors": [
+      3630,
+      4192
+    ],
+    "qpos_is_question_name_end": 1200,
+    "r0_oracle_correct": 345,
+    "real": 1200,
+    "real_unanchored": 0,
+    "slot_is_asked_anchor": 326
+  },
+  "diag_selected_val": {
+    "nonzero_mask_entries": [
+      16,
+      16,
+      51
+    ],
+    "pointer_at_true_anchors": [
+      3696,
+      4192
+    ],
+    "qpos_is_question_name_end": 1200,
+    "r0_oracle_correct": 367,
+    "real": 1200,
+    "real_unanchored": 0,
+    "slot_is_asked_anchor": 328
+  },
+  "margins": "b,c,d,e = 2c",
+  "mu_sha256": "d1b34fff0a17a956c424cede150499c55303b4e3e6ab308bb5aea88b9310762d",
+  "params_sha256": "3ac5f93ae7bff69a96ef317341f689d5df2dbdb0b7204a70b0a118ce3d8b89d6",
+  "preread_gate_80": false,
+  "recipe": {
+    "log_every": 25,
+    "max_sweeps": 4000,
+    "minibatch": 512,
+    "patience": 600,
+    "threads": 4
+  },
+  "seed": 1,
+  "selection": "A3 validation slot-correct, rejection off, at sweeps divisible by 25, ties to the earlier state",
+  "tau": 144377,
+  "train_slot_correct_rejection_off": 1140,
+  "train_slot_correct_with_tau": [
+    1140,
+    5000
+  ],
+  "val_nosrc_rejected": [
+    0,
+    150
+  ],
+  "val_slot_correct_rejection_off": 295,
+  "val_slot_correct_with_tau": [
+    293,
+    1200
+  ]
+}

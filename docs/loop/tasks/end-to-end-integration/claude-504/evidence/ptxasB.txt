@@ -1,0 +1,19 @@
+ptxas info    : Compiling entry function 'bfy_v4_eval_records_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_eval_records_kernel
+    896 bytes stack frame, 92 bytes spill stores, 308 bytes spill loads
+--
+ptxas info    : Compiling entry function 'bfy_v4_adamw_update_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_adamw_update_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+--
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_batch_fwd_bwd_kernel
+    1360 bytes stack frame, 1528 bytes spill stores, 1844 bytes spill loads
+--
+ptxas info    : Compiling entry function 'bfy_v4_givens_table_check_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_givens_table_check_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+--
+ptxas info    : Compiling entry function 'bfy_v4_givens_table_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_givens_table_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads

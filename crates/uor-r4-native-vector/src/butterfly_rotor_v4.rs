@@ -404,7 +404,10 @@ impl ButterflyV4Config {
         if self.dim < 16 || (self.dim & (self.dim - 1)) != 0 || self.dim > 1024 {
             return Err(invalid("dim must be power of two in 16..=1024"));
         }
-        if self.layers == 0 || self.layers > 32 {
+        // `layers = 0` is the claude-506 measurement control (the model's one-token path); it is
+        // refused unless the non-default `butterfly-zero-layer-control` feature is on.
+        let zero_layers_ok = cfg!(feature = "butterfly-zero-layer-control");
+        if (self.layers == 0 && !zero_layers_ok) || self.layers > 32 {
             return Err(invalid("layers must be in 1..=32"));
         }
         if self.reglu_branches == 0 || self.reglu_branches > MAX_REGLU_BRANCHES {
@@ -5331,6 +5334,43 @@ mod tests {
                 "directional descent failed on {name}: desc={l_desc} base={base_i128} asc={l_asc}"
             );
         }
+    }
+
+    #[cfg(not(feature = "butterfly-zero-layer-control"))]
+    #[test]
+    fn v4_zero_layers_refused_without_the_control_feature() {
+        assert!(ButterflyV4Model::new(ButterflyV4Config { layers: 0, ..tiny_cfg() }).is_err());
+    }
+
+    /// claude-506 U3: a zero-layer model round-trips, serves through the prepared path, takes a
+    /// gradient, and its head state depends on the last token only.
+    #[cfg(feature = "butterfly-zero-layer-control")]
+    #[test]
+    fn v4_zero_layer_control_sees_one_token_only() {
+        let cfg = ButterflyV4Config { layers: 0, ..tiny_cfg() };
+        let m = ButterflyV4Model::new(cfg).unwrap();
+        assert_eq!(ButterflyV4Model::from_bytes(&m.to_bytes()).unwrap(), m);
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let run = |ctx: &[u16]| {
+            let (mut s, mut f) = (m.new_session(), prep.new_session());
+            let mut last = None;
+            for &t in ctx {
+                let out = m.step(t, &mut s).unwrap();
+                assert_eq!(prep.step_greedy(t, &mut f).unwrap(), out.greedy_token);
+                assert_eq!(f.last_hidden_coarse_q15(), out.hidden_coarse_q15.as_slice());
+                assert_eq!(f.last_hidden_fine_q15(), out.hidden_fine_q15.as_slice());
+                last = Some((out.greedy_token, out.hidden_coarse_q15.clone(), out.hidden_fine_q15.clone()));
+            }
+            last.unwrap()
+        };
+        let a = run(&[0, 5, 17, 42, 99]);
+        let b = run(&[0, 200, 3, 77, 13, 250, 99]);
+        assert_eq!(a, b, "the head state must not depend on earlier context");
+        assert_ne!(run(&[0, 5, 17, 42, 98]).1, a.1, "it must depend on the last token");
+        let mut s = m.new_session();
+        let mut g = ButterflyV4Grad::zeros(m.cfg);
+        m.accumulate_sequence_grad_with_state(&[0, 10, 20, 30, 40, 50], &[0, 1, 1, 1, 1, 1], &mut s.carry, &mut s.shift_hist, true, 0, &mut g).unwrap();
+        assert!(g.g_layers.is_empty());
     }
 
     #[test]

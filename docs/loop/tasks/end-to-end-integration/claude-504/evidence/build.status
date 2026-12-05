@@ -1,0 +1,12 @@
+start 2026-12-05T21:13:22Z nvcc=Build cuda_12.8.r12.8/compiler.35583870_0
+buildA exit 0 2026-12-05T21:14:03Z
+b83828ca99f35c180a1d01ac05e1e95bb039f2495e3ae9e7df71c60d3e0e0d32  /workspace/c504/binA
+buildB exit 0 2026-12-05T21:14:45Z
+5729b1300b5ab44f20088307f2ce190911e4d0679593bd646ed09f9324f82279  /workspace/c504/binB
+C: refresh lines removed 1 -> 0
+R: #define BFY_GIVENS_TABLE_RANGE_CHECK 1
+buildC exit 0 2026-12-05T21:15:27Z
+b638c88c981d917edf16a59beaef23bee1467ab247cbdedb2d4451d4b577f6a2  /workspace/c504/binC
+buildR exit 0 2026-12-05T21:16:08Z
+65c58de43cc231bc106e80aaa7b55338e6df4d6803a11f406b18953b7b3169a0  /workspace/c504/binR
+done 2026-12-05T21:17:02Z

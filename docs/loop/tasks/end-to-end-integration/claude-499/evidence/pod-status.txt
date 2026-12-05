@@ -1,0 +1,9 @@
+start 2026-12-05T19:56:30Z nsys=/usr/local/bin/nsys sha=c995ad6dd326c0f2
+plain exit 0 2026-12-05T20:08:28Z
+nsys exit 0 2026-12-05T20:20:31Z
+stats exit 0
+done 2026-12-05T20:20:31Z
+start 2026-12-05T20:21:21Z
+b128 exit 0 2026-12-05T20:27:58Z
+b256 exit 0 2026-12-05T20:34:15Z
+done 2026-12-05T20:34:15Z

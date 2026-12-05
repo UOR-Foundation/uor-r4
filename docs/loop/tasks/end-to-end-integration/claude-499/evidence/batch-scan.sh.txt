@@ -1,0 +1,13 @@
+#!/usr/bin/env bash
+# claude-499 follow-up: does throughput scale with blocks? batch 128 and 256, same tokens, plain.
+set -uo pipefail
+I=/workspace/c499/in; G=/workspace/c499/scan; S=$G/status; mkdir -p $G
+B=$I/home/callard/work/claude/c488/target-cuda/release/butterfly-v4
+echo "start $(date -u +%FT%TZ)" > $S
+for BS in 128 256; do
+ O=$G/b$BS; mkdir -p $O/snap
+ ARGS=$(sed -e "s#--batch 64#--batch $BS#" -e "s#/workspace/c499/out#$O#g" /workspace/c499/out/argv.txt)
+ nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader >> $O/gpu.txt
+ ( time $B $ARGS ) > $O/plain.log 2>&1; echo "b$BS exit $? $(date -u +%FT%TZ)" >> $S
+done
+echo "done $(date -u +%FT%TZ)" >> $S
