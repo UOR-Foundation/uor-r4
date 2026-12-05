@@ -6,7 +6,7 @@ A panel that has been read is spent for selection purposes. Record every read he
 |---|---|---|---|
 | m2 blind panel behind claude-469 / 477 / 484 | 128 | 51 (claude-469), 7 (claude-477/478), 21 (claude-484); others unverified | treat as spent |
 | fresh strict-heldout (12 pairs x 2 orders = 24 reads) | 24 | none | to be created and sealed by the measurement owner |
-| fresh blind panel (128 pairs) | 128 | none | to be created and sealed by the measurement owner |
+| fresh blind panel (128 pairs) `blind128-20261205` | 128 | none | **SEALED 5 Dec ~19:10Z**, see below |
 
 ## Bet 4 Step 0 (claude-495)
 | Item | Owner | Hash / status |
@@ -26,3 +26,12 @@ Scorer parser fixed before any read, from the author's note that side fields use
 ## Pause status
 
 The 3 Dec 14:37Z owner pause on training and blind panels was lifted by Casey on 5 Dec 15:23Z (verbatim in DECISION-LOG.md). Scheduled reads: Mon 7 Dec (bet 2 native read, fresh strict-heldout panel) and Fri 18 Dec (blind M2 read, fresh 128-pair panel). Each uses a fresh sealed panel created by the measurement owner and recorded in the table above before it is read; the DEV-test panel stays sealed.
+
+## blind128-20261205 (sealed 5 Dec 2026, by a fresh-context builder on Wick; the bet 3 lead has not seen its rows)
+Files outside git on Wick at `/mnt/plexpool/uor-r4-archive/uor-r4-panels/blind128-20261205/` (read-only). Registered format (literal set has no `queries` key), pinned tokenizer d36d3e87…0f89. 0 exact, 0 content-word and 0 word 2-gram overlap against the 74 historical and 34 FRESH256 literals, the earlier blind draws c469/c473/c476/c478/c484 and the v1 to v4 training dialogs (the checker reports 34/148/114 on c469, so it can fail). Four control graders score 0. Not measured: the instrument's own 0/128 control-pair check is inferred from exit code 0 (UNVERIFIED); the bar `pairs_both_complete_distinct >= 52/128` is recorded, no replies graded. The first draw failed the token budget; the second (single-token words) passed.
+- inputs.json `21b644ddf57b8252fd9d0abe929f417464607bb838ddc36799448d1b3dab3e97` (454,722 B)
+- labels.json `307efb868d5cbcd428950368c61570630b001cdd666556e8aac352f36ca54805` (67,816 B)
+- literals.json `94a3be37d5d72753d4308e8c2764e9bb43d83be49c858566763927b99ae09732` (1,261 B)
+- manifest.json `9da6c4a3eba8b8be6b6ba59c0aee2d289edbad3b5fe6daecefa62a82cea0ff42` (1,504 B)
+- plan.json `62624bd26c86c1d19e868cceea1f9372a6b081db1c0814c60ee5f0332b693395` (121,928 B)
+Reads: none. Scheduled read: one, by the measurement owner, of a saved integrated model.
