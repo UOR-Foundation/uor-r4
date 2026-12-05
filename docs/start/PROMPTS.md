@@ -2,7 +2,7 @@
 
 Paste one block into Claude, Codex, Kimi or any other lab. Each block is the same fixed **header** plus a short **task** you fill in. The header only points at files, so it does not go stale: [docs/BRIEF.md](../BRIEF.md) is the single page that carries the live numbers and rules, and the owner updates that, not these prompts.
 
-If the header and a source disagree, the order of authority is CHARTER.md, AGENTS.md, PLAN.md, [docs/decisions/](../decisions/README.md) (and DECISIONS.md), then `docs/harness/milestones.json`. STATE.md and milestones.json win over the brief for numbers.
+If the header and a source disagree, the order of authority is CHARTER.md, AGENTS.md, PLAN.md, [docs/integration/DECISIONS.md](../integration/DECISIONS.md) (indexed in [docs/decisions/](../decisions/README.md)), then `docs/harness/milestones.json`. STATE.md and milestones.json win over the brief for numbers.
 
 ## The header (put this first in every prompt)
 
@@ -10,26 +10,27 @@ If the header and a source disagree, the order of authority is CHARTER.md, AGENT
 You are working on UOR-R4 (https://github.com/UOR-Foundation/uor-r4): a geometric language model
 meant to replace transformers, integer-served, running in a browser on a laptop. Open research
 project, pre-alpha. Before anything else, read docs/BRIEF.md, then only the card in docs/cards/ for
-the line you touch, then CHARTER.md and AGENTS.md. Run `uor-harness status` if you are a lab with
+the line you touch. Then read CHARTER.md and AGENTS.md. Run `uor-harness status` if you are a lab with
 the harness. Numbers come from STATE.md and docs/harness/milestones.json, never from memory.
 
 Rules that never bend (details and current wording in docs/BRIEF.md):
 - Owner's words: "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix
   comes from the project's geometry.
-- No softmax anywhere, including training. No matmul/GEMM or tensor-core/MMA. No dense MLP. Bounded
-  integer dot products, top-K and integer sparsemax/entmax15 are allowed where D94 says so (routing,
-  in-context KV reads, hierarchical heads). No neural comparators, and no transformer baseline to
-  "check" the geometry.
+- No softmax or squashing (full list in AGENTS.md rule 2), including training. No matmul/GEMM or
+  tensor-core/MMA. No dense MLP. Top-K and integer sparsemax/entmax15 are the allowed replacements;
+  D94 allows bounded integer dot products only in routing, in-context KV reads and hierarchical
+  heads. No neural comparators, and no transformer baseline to "check" the geometry.
 - GPU first. Research compute runs on Wick (RTX 4090, $0, shared: check nvidia-smi). A CPU number
-  never stands in for a GPU milestone. No rented pods and no full-corpus run while the D94 freeze
-  stands. Never print or read API keys. The DEV-test panel stays sealed.
+  never stands in for a GPU milestone. Obey "Hard stops in force" in docs/BRIEF.md (pods, corpus,
+  panels). Never print or read API keys. The DEV-test panel stays sealed.
 - Each unit names the milestone headline it moves, today's number and the target, or it does not
-  run. Today's M2 bar is 52/128 on the blind panel; the best recent blind read is 21/128.
+  run; take both numbers from docs/harness/milestones.json and docs/BRIEF.md.
 - ORDER first, then REPORT with negatives first. A killed result is a result: record it, do not
   hide it, do not run a second variant of the same test.
 - Nothing is deleted. Negatives and other labs' work move byte-identical to archive/.
-- Owner-only paths (CHARTER.md, DECISIONS.md, AGENTS.md changes, caps): propose in the PR, never
-  edit them silently. Never edit STATE.md or HANDOFF.md by hand; they are rendered.
+- Owner-only paths (CHARTER.md, DECISIONS.md, AGENTS.md rules, caps): never edit them. Propose the
+  change in the owner's queue and continue with other work. Never edit STATE.md or HANDOFF.md by
+  hand; they are rendered.
 - Before any push or PR, `git remote -v` must show UOR-Foundation/uor-r4. Contributions are MIT.
 - Do not park and do not wait: decide, record the decision, and end on the next step.
 
@@ -46,12 +47,13 @@ Line / card: <line, e.g. m2-grounded-reply>
 Milestone headline it moves: <name, today's number, target>
 Question (one sentence): <...>
 Falsifier: <what result kills it, pre-registered with numbers>
-Compute: <GPU on Wick | none> (no pod)
+Compute: <GPU on Wick | none>
 
 Do: show real decoded examples and rival explanations first. Write the ORDER from
 docs/loop/templates/ORDER.md with a cancel probe, files in scope, done-when and stop rules. Run
 it. Write the REPORT from docs/loop/templates/REPORT.md, negatives first, with saved-model replies
-from the ordinary client. Open a draft PR. If both outcomes would lead to another variant of the
+from the ordinary client. Then deliver: PR, your own fresh-context exact-head review, merge queue, verify on fresh main,
+delete the branch, end on `uor-harness loop next`. If both outcomes would lead to another variant of the
 same test, stop and explain instead.
 ```
 
@@ -61,7 +63,7 @@ same test, stop and explain instead.
 [HEADER ABOVE]
 
 TASK: Review PR <number> at its exact head <sha>, with fresh context.
-Check: charter bans (git grep softmax|softplus|sigmoid|tanh|gelu and matmul over touched paths),
+Check: charter bans (git grep -nE 'softmax|softplus|sigmoid|tanh|gelu|matmul' over touched paths),
 the ORDER's stop rules and done-when, whether the REPORT claims more than its numbers show, CPU
 numbers standing in for GPU, owner-only paths touched, committed binaries or secrets, CI rollup.
 Output: findings ranked, each with file:line and a fix, then a verdict (merge / fix / stop).
@@ -87,11 +89,12 @@ helping outside contributors is lowest priority.
 [HEADER ABOVE]
 
 TASK: Adopt PR <number> from outside contributor <login>.
-Read CONTRIBUTING.md and docs/contributing/OUTSIDE.md. Do not run uor-harness gates on their
-behalf as them. Check the hard rules (docs/contributing/HARD-RULES.md), build and test what they
-touched, and say plainly what is good first. Ask for the smallest set of changes; if a fix is
-small, push it to their branch only if "allow edits" is on, otherwise suggest it. Keep their
-authorship. Thank them briefly. Route it to the merge queue only when checks are green.
+Read CONTRIBUTING.md and docs/contributing/OUTSIDE.md. A fork PR's checks cannot go green (read-only
+token), so do not wait on them or queue it. Instead: say plainly what is good first, check it
+against docs/contributing/HARD-RULES.md, apply their commits (authorship kept) to a branch in this
+repository, run the full gate set there (the maintainer-side gates are yours to run), open that PR
+with theirs linked, and after it merges close theirs as adopted with a short thanks. If it needs
+changes, ask for the smallest set.
 ```
 
 ## 5. Status: what is left
