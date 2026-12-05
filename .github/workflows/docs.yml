@@ -16,6 +16,12 @@ on:
 permissions:
   contents: read
 
+# A new push to the same PR cancels the earlier run; without this every push queued
+# another full run behind the shared runner slots (5 Dec: ten stale runs on one PR).
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   docs:
     name: docs archive and links
