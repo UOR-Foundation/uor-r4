@@ -11,9 +11,12 @@ changes to the owner, with change records in
 [docs/rules/changes.md](docs/rules/changes.md). The available evidence in
 this file does not establish a verified correspondence between that name,
 a GitHub account, GitHub administration permissions, or a Discord identity.
-There is no `.github/CODEOWNERS` on the inspected default branch.
 
-Formally appointed GitHub maintainers and review authority: **NOT VERIFIED**.
+Casey is the sole owner and maintainer. Rajaykumar12 (R Ajay Kumar) helps maintain the repo and fix
+issues as a trusted outside contributor with Write access, given by the owner on 5 Dec 2026: he can
+add and change files through pull requests but does not remove things, and he holds no owner
+authority. This is not a maintainer appointment. Owner-only paths are listed in
+[docs/harness/owner-paths.json](docs/harness/owner-paths.json) and in [docs/CODEOWNERS](docs/CODEOWNERS).
 
 ## Accepted GitHub contributors
 
