@@ -1,0 +1,3 @@
+100 %, 167.43 W, 5255 MiB
+1907436, /home/callard/work/claude/c488/target-cuda/release/butterfly-v4, 4700 MiB
+3112064, ./c7_gpu_e8_master, 540 MiB
