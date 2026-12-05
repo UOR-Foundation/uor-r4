@@ -428,6 +428,11 @@ pub struct FbsLayerImage<'a> {
 pub struct FbsMapImage<'a> {
     pub atoms: &'a [u16],
     pub codes: &'a [[u8; 8]],
+    /// Signed gathers per output block. This serve path holds one-term maps,
+    /// so it is always 1; the cpu-train port reads it to size and sum terms.
+    pub terms: usize,
+    /// Per-block term counts (empty: every block uses `terms`).
+    pub counts: &'a [u8],
 }
 
 impl FbsImage<'_> {
@@ -450,6 +455,8 @@ impl<'a> FbsMapImage<'a> {
         Self {
             atoms: &map.atoms,
             codes: &map.codes,
+            terms: 1,
+            counts: &[],
         }
     }
 }
