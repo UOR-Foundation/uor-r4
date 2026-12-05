@@ -1,0 +1,5 @@
+{"function":{"DOT":0,"WORKS":1,"AS":2,"LIVES":3,"IN":4,"WHERE":5,"DOES":6,"LIVE":7,"WHAT":8,"DO":9,"WORK":10,"QMARK":11,"FILL0..FILL27":"12..39"},
+ "NAME":{"base":100,"count":2048,"train":"0..1535","fresh":"1536..2047"},
+ "JOB":{"base":3000,"count":256,"train":"0..191","fresh":"192..255"},
+ "HOME":{"base":3500,"count":256,"train":"0..191","fresh":"192..255"},
+ "roles":{"job_write":[1,2],"home_write":[3,4],"home_question":[5,7],"job_question":[8,9,10],"neutral":[6]}}

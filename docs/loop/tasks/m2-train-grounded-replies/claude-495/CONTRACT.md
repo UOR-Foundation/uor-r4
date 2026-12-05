@@ -15,3 +15,7 @@ Clause shapes and order; both fact orders in equal numbers; number of entities (
 - No-source controls: (a) question about a name never written, (b) question about the other role of a name that has only one role written.
 - Gold annotation per election: the index of the clause that holds the answer, the answer id, the asked (name id, role). These fields are used only for scoring and the baselines, never given to the model.
 - Four blocks of 400 real elections (200 per fact order) with the controls, files plus SHA-256 listed in `docs/program/panels.md`, sealed before this unit trains.
+
+## Panel file format (one JSON object per line, `panel-B-blockN.jsonl`)
+`{"id":str,"family":str,"kind":"real"|"nosrc_a"|"nosrc_b","order":0|1,"tokens":[u16...],"clauses":[null|{"name":u16,"role":"job"|"home","value":u16}...],"asked_name":u16,"asked_role":"job"|"home","gold_clause":int|null,"answer":u16|null}`
+`tokens` use the numeric ids of `slot0/vocab.json`: function ids 0..39, NAME = 100 + n, JOB = 3000 + j, HOME = 3500 + h. `clauses` has one entry per DOT clause in order (null for filler-only), excluding the question. `order` is 0 if the asked fact's clause precedes the same name's other-role clause, else 1 (0 for no-source). Roles of function ids, fixed: job-write {WORKS, AS}; home-write {LIVES, IN}; home-question {WHERE, LIVE}; job-question {WHAT, DO, WORK}; neutral {DOES}; every write clause contains at least one role-write id of its role, every question at least one role-question id of its role.
