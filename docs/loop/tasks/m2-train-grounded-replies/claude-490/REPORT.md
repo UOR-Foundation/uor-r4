@@ -1,4 +1,41 @@
-# claude-490 report — A1 and A0 (negatives first) [claude]
+# claude-490 report — A1b, A1 and A0 (negatives first) [claude]
+
+## A1b — frame ring read with no position given (CPU, Wick, 5 Dec 2026): KILL
+
+I pushed the protocol `A1B-PROTOCOL.md` (commit `360b38bf3`) and the scorer `a1b/` (commit `5d5c60244`) before the one run. Binary sha256 `4d91e4b21e86d1d5e9eb4c07c2c71bd54cb955b65972fa73c263fd215427c46c`. Evidence is in `a1b/evidence/`: every election's winning (t, j), the controls, stderr, timing, and the Stage 2 readings.
+
+### Negatives
+1. **KILL on the alignment clause.** The winning alignment is the name end (the last BPE of the name on both sides) in only **4/24** elections; the bar was ≥ 13. Without a position, the max over (t, j) does not find the name-end match A1 was handed.
+2. **19/24 gold elections** would have been unresolved anyway (bar 20). **7/12** order pairs were gold in both fact orders (bar 10).
+3. **All 5 wrong elections have the same cause.** The exchanged entry's best pair is a passage frame inside the 12-frame window (t = `?` − 10 or − 11) matched to the frame one step before its writer (j = 1, " the"). With W = 12, the window reaches back into the end of the passage, and those frames match the other fact's template tokens. In 15 of the 19 gold wins, the exchanged entry's best pair is also a passage frame inside the window (t ≤ `?` − 7). Gold won those on margin.
+4. **A1's 24/24 does not survive removing the supplied positions.** The binding signal is there (controls below), but a parameter-free max over a 12 × 6 grid is not a read that finds it.
+
+### Counts (strict heldout, n = 24)
+| | gold | exchanged | ties |
+|---|---|---|---|
+| **Gate read** (J = 6, W = 12, max over (t, j), self-pairs excluded) | **19** | 5 | 0 |
+| C1 fixed lag 3, last name token (A1 positions) | 24 | 0 | 0 |
+| C2 shuffled name (window from article σ(a)) | 9 | 15 | 0 |
+| D-q, window restricted to question frames (diagnostic; supplies a position) | 24 | 0 | 0 |
+| TRAIN, gate read | 20 | 3 | 0 |
+
+- Winning alignment at the name end: **4/24**. Order pairs gold in both orders: **7/12**. **Verdict: KILL.**
+- C1 reproduces A1 as the protocol expected: in all 94 scored entries, value step − 3 is the actor end. C2 is near chance, as expected. The instrument gate matched Codex's S26 archive byte-for-byte in 48/48 cases: frames at the name ends, the writer step and the final position, the `?` step and the native scores.
+
+### What the winners show (post hoc, not credited)
+In 15 of the 19 gold wins, the winning pair sits at the same offset from the end on both sides: t = `?` − k and key = writer − k, k = 2..5. Of these, k = 2 is the name end (the 4 aligned wins); k = 3..5 pairs the frames 1 to 3 tokens before both name ends (earlier name subtokens, or " did" and the sentence start). I did not decode the token at each offset, so I cannot say how many lie inside the name span. The read tends to line up equal offsets from the end of the two spans, not the name ends. When the window is restricted to the question (D-q) every election is gold with a smallest margin of 703,657,015. So the evidence matches the frames being right and the window being wrong. D-q supplies a position, so it cannot pass the gate, and the restriction was not pre-registered as the read.
+
+### What follows (per WRITE-PATH.md)
+A1b failed, so no A2 on this design, and no second variant of the same test (ORDER stop rule). The finding for Stage 2 / the fresh trunk is this:
+- The identity sits at the name end on both sides (A1, C1: 24/24).
+- The model's own read (12/24) and an unpositioned geometric max (19/24, 4/24 aligned) both miss it.
+- The open problem is finding the question's name position without a rule, not storing the identity.
+
+A KILL closes this configuration, not the mechanism.
+
+### Stage 2 (claude-488) was not slowed
+Stage 2 log tok/s: 4,941 at gstep 5066 before the run (11:11 UTC) and 4,941 at gstep 5166 after it (11:17 UTC). nvidia-smi 100 % / 145 W / 4,710 MiB before, 100 % / 154 W / 4,710 MiB after. The A1b run took 3.4 s wall on 4 pinned cores at nice 10, 74 MB resident; Wick work dir 69 MB.
+
 
 ## A1 — actor-end frame read on the frozen checkpoint (CPU, Wick, 5 Dec 2026)
 
