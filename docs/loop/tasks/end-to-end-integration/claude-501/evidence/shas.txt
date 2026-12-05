@@ -1,0 +1,4 @@
+cab1c5f0c376ccd1a2d609209ba6850001b026ef5d5edc4378d20b288c5329ce  /home/callard/work/claude/e2/target-main0/release/butterfly-v4
+c26b8c0c4e91d485409cdf40725e9eac25db0953b519a073be3142ca6c83de7d  /home/callard/work/claude/e2/target-e6/release/butterfly-v4
+1e4b0e813ecd763382c40d6c47bcf664b0b4a11eb8882c6d30b761a517f14fd2  /home/callard/work/claude/c488/run-A300/snap/stage4.uorbfy04
+c1953f8e0dc088d13d47de314f780681c18d31729a5fbd53209eec4000d7184e  /home/callard/work/claude/c485/o4/prompts.json

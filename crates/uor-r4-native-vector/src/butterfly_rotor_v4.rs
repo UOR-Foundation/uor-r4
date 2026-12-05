@@ -1413,6 +1413,58 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// AR027: explicit research-only geometry on the ACTUAL native KV serving
+    /// path; absent in the existing UORBFY04 file format. No oracle source IDs.
+    pub fn enable_research_relation_transport(&mut self, half_angles_q15: [i16; 32]) -> Result<()> {
+        let kv = self
+            .kv
+            .as_mut()
+            .ok_or_else(|| invalid("AR027 requires the native KV read"))?;
+        if kv.relation_transport.is_some() {
+            return Err(invalid("AR027 relation transport already configured"));
+        }
+        kv.relation_transport = Some(crate::butterfly_relation_transport::RelationTransport::new(
+            half_angles_q15,
+        )?);
+        Ok(())
+    }
+
+    /// Research-only integer angular update from REAL original hierarchical
+    /// masked next-BPE gradient. The Q15 projection uses a straight-through
+    /// angular derivative and cannot imply exact differentiation of top-k.
+    pub fn apply_research_relation_gradient_step(
+        &mut self,
+        grad: &ButterflyV4Grad,
+        step_q15: i16,
+    ) -> Result<usize> {
+        let kv = self
+            .kv
+            .as_mut()
+            .ok_or_else(|| invalid("AR027 requires native KV read"))?;
+        let t = kv
+            .relation_transport
+            .as_mut()
+            .ok_or_else(|| invalid("AR027 relation transport not configured"))?;
+        let g = grad
+            .g_kv
+            .as_ref()
+            .ok_or_else(|| invalid("AR027 original KV gradient missing"))?;
+        if step_q15 <= 0 || step_q15 > 1024 {
+            return Err(invalid("AR027 angular step must be in 1..=1024"));
+        }
+        let mut moved = 0;
+        for (angle, &derivative) in t.half_angles_q15.iter_mut().zip(&g.relation_theta) {
+            if derivative == 0 {
+                continue;
+            }
+            let next = (i32::from(*angle) - i32::from(step_q15) * derivative.signum() as i32)
+                .clamp(-8192, 8192);
+            moved += usize::from(i32::from(*angle) != next);
+            *angle = next as i16;
+        }
+        Ok(moved)
+    }
+
     /// Adds the pointer's copy gate to the read (`w = 0`, `g = 8192` on every step). This
     /// changes outputs at once: the head's scores mix with the picks' votes.
     pub fn enable_copy_pointer(&mut self) -> Result<()> {
@@ -3472,6 +3524,10 @@ impl ButterflyV4Model {
     }
 
     pub fn to_bytes(&self) -> Vec<u8> {
+        assert!(
+            self.kv.as_ref().is_none_or(|kv| kv.relation_transport.is_none()),
+            "AR027 unversioned research transport must not silently disappear from UORBFY04 serialization"
+        );
         let mut out = Vec::with_capacity(128 + self.param_count() * 2 + HIER_VOCAB * 2);
         out.extend_from_slice(UORBFY04_MAGIC);
         out.extend_from_slice(&UORBFY04_VERSION.to_le_bytes());
@@ -3895,6 +3951,7 @@ impl ButterflyV4Model {
                 wv,
                 o_gain_q12,
                 copy,
+                relation_transport: None,
             })
         } else {
             None
@@ -6095,6 +6152,71 @@ mod kv_tests {
             *s = 4096 * 6 + (i as i16) * 8;
         }
         m
+    }
+
+    #[test]
+    fn ar027_native_serving_identity_is_exact_and_artifact_stays_legacy() {
+        let reference = live_kv_model();
+        let before = reference.to_bytes();
+        let mut identity = reference.clone();
+        identity.enable_research_relation_transport([0; 32]).unwrap();
+        assert!(std::panic::catch_unwind(|| identity.to_bytes()).is_err(),
+            "research transport may not silently disappear during serialization");
+        assert_eq!(reference.to_bytes(), before);
+        let (mut a, mut b) = (reference.new_session(), identity.new_session());
+        let (pa, pb) = (ButterflyV4Prepared::from_model(&reference).unwrap(),
+                        ButterflyV4Prepared::from_model(&identity).unwrap());
+        let (mut fa, mut fb) = (pa.new_session(), pb.new_session());
+        for &token in &TOKENS {
+            assert_eq!(reference.step(token, &mut a).unwrap(),
+                       identity.step(token, &mut b).unwrap());
+            assert_eq!(pa.step_greedy(token, &mut fa).unwrap(),
+                       pb.step_greedy(token, &mut fb).unwrap());
+            assert_eq!(a.kv_mem, b.kv_mem);
+            assert_eq!(fa.kv_mem, fb.kv_mem);
+            assert_eq!(fa.last_hidden_coarse_q15(), fb.last_hidden_coarse_q15());
+            assert_eq!(fa.last_hidden_fine_q15(), fb.last_hidden_fine_q15());
+        }
+        assert_eq!(a.carry, b.carry);
+        let loaded = ButterflyV4Model::from_bytes(&before).unwrap();
+        assert!(loaded.kv.unwrap().relation_transport.is_none());
+    }
+
+    #[test]
+    fn ar027_nonzero_transport_is_served_in_reference_and_prepared_with_writer_lag() {
+        let mut rotated = live_kv_model();
+        let mut angles = [0i16; 32];
+        for (i, a) in angles.iter_mut().enumerate() {
+            *a = if i % 2 == 0 { 4096 } else { -2048 };
+        }
+        rotated.enable_research_relation_transport(angles).unwrap();
+        let baseline = live_kv_model();
+        let prep = ButterflyV4Prepared::from_model(&rotated).unwrap();
+        let (mut session, mut fast, mut plain) = (
+            rotated.new_session(),prep.new_session(),baseline.new_session());
+        let mut previous_key: Option<[i32; 64]> = None;
+        let mut some_changed = false;
+        for (i, &tok) in TOKENS.iter().enumerate() {
+            let actual = rotated.step(tok, &mut session).unwrap();
+            let served = prep.step_greedy(tok, &mut fast).unwrap();
+            let _ = baseline.step(tok, &mut plain).unwrap();
+            assert_eq!(actual.greedy_token, served);
+            assert_eq!(actual.hidden_coarse_q15, fast.last_hidden_coarse_q15());
+            assert_eq!(actual.hidden_fine_q15, fast.last_hidden_fine_q15());
+            assert_eq!(session.kv_mem, fast.kv_mem);
+            assert_eq!(session.kv_mem.keys.len(), i);
+            if i > 0 {
+                assert_eq!(session.kv_mem.keys[i - 1], previous_key.unwrap());
+            }
+            let cache = fast.kv_last.as_ref().unwrap();
+            previous_key = Some(cache.c_out[..64].try_into().unwrap());
+            if cache.q_out[..64] != cache.relation_raw_q.as_ref().unwrap()[..64] {
+                some_changed = true;
+            }
+            assert_ne!(cache.c_out, cache.relation_raw_c.as_ref().unwrap().as_slice());
+        }
+        assert!(some_changed,"enabled geometry must change actual scored query");
+        assert_ne!(session.kv_mem,plain.kv_mem);
     }
 
     #[test]

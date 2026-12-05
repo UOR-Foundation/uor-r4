@@ -485,17 +485,25 @@ impl ButterflyLinear {
 
 /// A [`LiftingButterfly`] with each pair's `(alpha, beta)` stored, so the forward pass does not
 /// recompute `givens_beta_q15` (an i64 divide) per pair per call. Same arithmetic, same order.
+///
+/// When the input is small enough that no shear can reach `ACT_CLAMP` and no add can wrap (the
+/// trunk's guard: `max_abs <= ACT_CLAMP`, `norm2 <= (ACT_CLAMP / 2)^2`, at most 12 stages), the
+/// clamp in `round_shift_q15` never fires, and a clamp-free loop in the trunk's vectorizable shape
+/// computes the same values (claude-502). Otherwise the reference loop runs unchanged.
 #[derive(Clone, Debug)]
 pub(crate) struct PreparedLifting {
     dim: usize,
     stages: usize,
     /// `(alpha, beta)` per pair, in `LiftingButterfly::shears` order.
     coef: Vec<(i64, i64)>,
+    /// The same `alpha` and `beta` as `i16` (`givens_beta_q15` is clamped to `[-32767, 32767]`).
+    alphas: Vec<i16>,
+    betas: Vec<i16>,
 }
 
 impl PreparedLifting {
     pub(crate) fn new(b: &LiftingButterfly) -> Self {
-        let coef = b
+        let coef: Vec<(i64, i64)> = b
             .shears
             .iter()
             .map(|&a| {
@@ -503,7 +511,15 @@ impl PreparedLifting {
                 (i64::from(a), i64::from(givens_beta_q15(a)))
             })
             .collect();
-        Self { dim: b.dim, stages: b.stages, coef }
+        let alphas = b.shears.clone();
+        let betas = coef.iter().map(|&(_, bt)| bt as i16).collect();
+        Self {
+            dim: b.dim,
+            stages: b.stages,
+            coef,
+            alphas,
+            betas,
+        }
     }
 
     /// Bit-identical to [`LiftingButterfly::forward_inplace`].
@@ -512,6 +528,66 @@ impl PreparedLifting {
         if x.len() != self.dim {
             return Err(invalid("butterfly input length mismatch"));
         }
+        // Each stage is a Givens rotation (`||[a2, b1]|| == ||[a, b]||` up to <= 2 LSB per stage),
+        // so with `||x|| <= ACT_CLAMP / 2` and `S <= 12` every intermediate stays below
+        // `sqrt(2) * 1.0012 * 2^21 + 75 < 2,969,500 < ACT_CLAMP` (the bound proved for
+        // `PreparedButterflyV4::forward_inplace_with_norm_body`). Then `|alpha * v + 2^14| >> 15`
+        // is below `ACT_CLAMP` (`|alpha| < 2^15`), so the clamp is a no-op, and `|a| + |shear| <
+        // 2^23` cannot wrap. `max_abs <= ACT_CLAMP` and `len <= 2^16` keep `norm2` exact in `u64`.
+        const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
+        let mut norm2 = 0u64;
+        let mut max_abs = 0u32;
+        for &v in x.iter() {
+            max_abs = max_abs.max(v.unsigned_abs());
+            let a = i64::from(v);
+            norm2 = norm2.wrapping_add((a * a) as u64);
+        }
+        if self.stages <= 12
+            && x.len() <= 65_536
+            && max_abs <= ACT_CLAMP as u32
+            && norm2 <= SAFE_NORM2
+        {
+            self.forward_noclamp(x);
+        } else {
+            self.forward_reference(x);
+        }
+        Ok(())
+    }
+
+    #[inline(always)]
+    fn forward_noclamp(&self, x: &mut [i32]) {
+        let half_dim = self.dim / 2;
+        for s in 0..self.stages {
+            let stride = 1usize << s;
+            let block = stride << 1;
+            let a_s = &self.alphas[s * half_dim..(s + 1) * half_dim];
+            let b_s = &self.betas[s * half_dim..(s + 1) * half_dim];
+            for ((chunk, ac), bc) in x
+                .chunks_exact_mut(block)
+                .zip(a_s.chunks_exact(stride))
+                .zip(b_s.chunks_exact(stride))
+            {
+                let (lo, hi) = chunk.split_at_mut(stride);
+                for off in 0..stride {
+                    let alpha = i64::from(ac[off]);
+                    let beta = i64::from(bc[off]);
+                    let a = lo[off];
+                    let b = hi[off];
+                    let a1 =
+                        a.wrapping_add(((alpha * i64::from(b) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    let b1 =
+                        b.wrapping_add(((beta * i64::from(a1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    let a2 =
+                        a1.wrapping_add(((alpha * i64::from(b1) + Q15_HALF) >> Q15_SHIFT) as i32);
+                    lo[off] = a2;
+                    hi[off] = b1;
+                }
+            }
+        }
+    }
+
+    #[inline(always)]
+    fn forward_reference(&self, x: &mut [i32]) {
         let half_dim = self.dim / 2;
         for s in 0..self.stages {
             let stride = 1usize << s;
@@ -536,7 +612,6 @@ impl PreparedLifting {
                 base += block;
             }
         }
-        Ok(())
     }
 }
 

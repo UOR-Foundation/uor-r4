@@ -1,0 +1,5 @@
+M1 (aarch64), this session, before the code was reverted:
+CARGO_TARGET_DIR=local/target-e5 cargo test -q --release -p uor-r4-native-vector --features butterfly-research shear_q15 -- --nocapture
+shear_q15_i32: 6424832 pairs equal (37 edge b values)
+test result: ok. 1 passed; 0 failed; 0 ignored; 0 measured; 155 filtered out
+(run twice: once with the split form on every target, once after the x86-only cfg change, testing shear_q15_split directly)

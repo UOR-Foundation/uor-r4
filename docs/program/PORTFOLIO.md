@@ -2,6 +2,8 @@
 
 Headline all bets serve: **M2 blind complete correct replies, bar 52/128, best recent read 21/128.** All bets obey the direction lock (geometry only, no softmax, no matmul/MMA, no dense MLP; D94 bounded integer dot products and integer sparsemax allowed). Compute: Wick RTX 4090 at $0, one GPU job at a time; no rented pods (D94 freeze). Source of the ranking: the independent skeptic post-mortem ([POSTMORTEM-M2.md](POSTMORTEM-M2.md)) plus the live PR state; the single open scientific question is **credit assignment: can the project's integer optimizer train a native read that binds a name to its fact on unseen identities, with no positions supplied?** Probes with hand-supplied positions (R1/R3) show information exists; the model's own read is still at chance (11/24).
 
+> **State at 5 Dec 2026 21:15Z:** bets 1 to 4 below all closed their first gates negative (see [STATUS.md](STATUS.md)). The cards are kept as the record. Current work is set by [PIVOT-2026-12-05.md](PIVOT-2026-12-05.md) (option 3) and ranked against the gap map in [ARCHITECTURE-GAP-ANALYSIS.md](ARCHITECTURE-GAP-ANALYSIS.md) section 3: G1 (credit to the read and a head that honours it) is served by write-time slots; G2 (language-modelling quality at scale, never measured) by the quality gate [bet Q](bets/bet-q-quality-gate.md); G5 (fast serving) by Workstream E. Pods are allowed with notice (D95), which supersedes the "no rented pods" lines below.
+
 ## Ranked bets
 
 ### 1. Single-gate copy head, confidence from the score margin (revised 5 Dec after H0)
@@ -47,3 +49,11 @@ Headline all bets serve: **M2 blind complete correct replies, bar 52/128, best r
 1. Make the M2 headline the blind complete-reply count with a 95% interval; today milestones.json shows 512/512 dev against a target of 256, which reads as done. This is a harness-file edit, so the measurement owner proposes it by PR.
 2. A panel ledger `docs/program/panels.md`: for every blind panel, how many times it has been read and by whom; a read panel is spent. Create one fresh strict-heldout panel (12 pairs x 2 orders = 24 reads) and one fresh blind panel (128 pairs) that no lead has seen.
 3. Report the noise: at 128 pairs and a rate near 40%, one standard deviation is about 5.5 pairs (95% interval roughly +/-11), so 51 vs 52 is a tie.
+
+## Workstream E: operation efficiency (standing, owner priority 5 Dec 15:27Z)
+Casey: "operation efficiency is what ultimately will get us to the model we want". Training, testing and serving should always be getting faster. Not a bet with a kill date; each unit inside it is a bet card with its own PASS and KILL.
+- **Headline (measured, per release of the trunk):** tokens/s for train, eval and serve on Wick (4090 and CPU) and on M1, same checkpoint, same input, bit-identical output (D85). A speedup that changes outputs is a different model, not an optimisation.
+- **Lead:** one session, not the lead of any M2 bet; measurement owner is another lab; infra owner is deepseek.
+- **Candidate techniques (Casey):** ternary / Z/256Z encodings with XOR and popcount kernels; Cayley-Dickson products (quaternion, octonion) in place of dense matmul. All within the lock: no matmul/MMA, no softmax; bounded integer dot products as D94 admits.
+- **Compute:** Wick first. Pods only when Wick cannot answer the question (D95); inform Casey before hundreds of dollars.
+- First card: bets/bet-e1-xor-popcount-kernel.md.
