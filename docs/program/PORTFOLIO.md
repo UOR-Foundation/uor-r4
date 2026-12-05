@@ -4,10 +4,12 @@ Headline all bets serve: **M2 blind complete correct replies, bar 52/128, best r
 
 ## Ranked bets
 
-### 1. Output head and copy gate (new 5 Dec; candidate, ORDER pending)
+### 1. Single-gate copy head, confidence from the score margin (revised 5 Dec after H0)
 - **Lead:** claude (the M2 line thread drafts the ORDER). **Measurement owner:** as below.
 - **Evidence (claude-490/491/492 line, 5 Dec, PM-relayed; check against the reports):** an averaged-frame query picks the right fact 24/24 strict and 32/32 rephrased, and a one-entry read can put all its weight on gold. Coarse-cell and greedy answers are still 0/21, because the coarse head's prior beats a copy gate of about 13% every time. NCQ AR-013 reached the same place from the other side ("hierarchical coarse selection blocks most answers"). So the binding blocker on this evidence is the output head and gate, not the read.
-- **Hypothesis:** a copy gate trained under the model's own integer gradients can beat the coarse head's prior when the read is correct, so replies become gold-slot copies.
+- **H0 result (claude-494, PR #4503, relayed; check the report):** the hard-rule coarse copy is KILLED. It reached the right coarse cell 20/21 but the right token 0/21, because the copy is gated twice by the same g of about 13%, into the coarse cells and again into the fine slots. It also fired on 24/24 no-source controls, so any next version needs the no-source control as a gate.
+- **Revised hypothesis:** one copy gate, with confidence taken from the read's score margin, applied once, beats the coarse head's prior when the read is correct and stays off on no-source controls.
+- **Old hypothesis (superseded):** a copy gate trained under the model's own integer gradients can beat the coarse head's prior when the read is correct, so replies become gold-slot copies.
 - **Why not a variant:** it is the first bet on the part of the pipeline the data point at; every earlier unit worked on the read or the data.
 - **PASS/KILL:** to be fixed in the ORDER before any run, and reviewed by the red team. Placeholder bar: greedy answers on a fresh strict-heldout panel (12 pairs x 2 orders) >= 12/21 where the read already picks gold; KILL < 5/21 after the gate is trained. Must obey the direction lock (no softmax for the gate; D94 integer sparsemax or bounded dot products only).
 - **Budget:** CPU first; GPU slot only after the Stage 2 gate frees the card. **Gate date:** Mon 7 Dec for the ORDER, Mon 14 Dec for the result.
