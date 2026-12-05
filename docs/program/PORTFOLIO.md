@@ -31,10 +31,10 @@ Headline all bets serve: **M2 blind complete correct replies, bar 52/128, best r
 - **PASS:** native read >= 20/24 on a fresh panel, then a blind complete-reply read; 40/128 is a monitoring threshold that decides nothing (the registered bar stays 52; any bar change is a decision card, CHARTER 5.2). **KILL:** after the A2-0 CPU gate and one GPU slot, native read < 17/24 on a fresh panel. Any version that scores positions outside the model is a reader unit (D92/D93) and does not run.
 - **Budget:** A2-0 CPU gate <= 10 CPU-hours; one Wick GPU slot <= 24 h, only after bet 2 frees the card. **Gate date:** Mon 14 Dec review.
 
-### 4. Hedge: explicit slot addressing written at write time (needs a ruling)
-- **Lead:** claude or antigravity. **Status: proposed, not started.**
+### 4. Explicit slot addressing written at write time (unheld 5 Dec: Casey, "allow it")
+- **Lead:** claude or antigravity. **Status: approved by the owner as allowed (not the dropped D92/D93 line); no lead or card yet. A bet card and red-team review come before any run; fund it from the freed CPU slot.**
 - **Hypothesis:** facts are written to integer address cells with a typed slot key (job, home) taken from the writer event, and the answer position routes to the slot by geometric nearest-address. This sidesteps "find the name in the question without a rule", which every probe so far left open.
-- **Why not a variant:** it removes the read at the answer position as the thing to be learned. It risks being judged a separate question-reader (D92/D93: "reads built inside a model are not covered"), so **Casey rules before any work starts.** A PASS claimed against the registered M2 bar needs a pre-registration sheet and FIT even for CPU-only work (CHARTER 4.5).
+- **Why not a variant:** it removes the read at the answer position as the thing to be learned. It risks being judged a separate question-reader (D92/D93: "reads built inside a model are not covered"), and **Casey ruled on 5 Dec 15:23Z: allowed.** A PASS claimed against the registered M2 bar needs a pre-registration sheet and FIT even for CPU-only work (CHARTER 4.5).
 - **PASS/KILL:** fresh panel, complete correct replies >= 52/128 via the model's own artifact; kill if < 30/128 after the one CPU-scale experiment. **Budget:** CPU only, 5 working days, no GPU. **Gate date:** Mon 14 Dec if approved.
 
 ## Not funded
