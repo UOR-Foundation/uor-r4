@@ -1,0 +1,39 @@
+# claude-501 order — bet 4, step 2: write-time slots keyed from the model's own name-end state, local credit [claude]
+
+M2, #2030. Headline served: blind R1 complete correct replies, today **21/128**, bar **52/128**. **This unit does not move that number**; it tests whether a read that can reach the answer exists. Option 1 of `docs/program/PIVOT-2026-12-05.md` (PR #4539), assigned by the coordinator at 5 Dec 20:19Z (a peer instruction, not an owner ruling; Casey ruled "allow it" for an in-model slot read at 15:23Z, which is not the dropped D92/D93 reader line). Lead: claude-501. Predecessors: claude-495 (Step 0, hand-typed vocab, PASS, solvable by construction) and claude-496 (Step 1a, KILL: ternary masks over 6/12-frame means, 7/52 on sealed B1, 56% in distribution, trainer underfit).
+
+## Plain statement first
+Step 1a keyed a slot on a mean of the six frames *before the value*, and the query on a 12-frame mean. Those frames are not where identity lives. The program's own probes put identity at the **name-end frame and the prompt-averaged state** (850 to 920 per mille at s300; hand read 24/24). This unit keys on exactly those frames, with oracle-free positions found by a trained write gate, and trains with a **local rank-margin objective** that uses generator labels (name end, value step) as local targets, not next-token credit. If it fails the registered gates the slot-addressing line closes for this trunk (the owner decides; CHARTER 4.1).
+
+## Mechanism (integer only; D94 bounded integer dot/distance; no softmax, no matmul/MMA, no dense MLP; no floats anywhere)
+Frames `u_t` in Z^64 from the frozen Stage 2 snapshot `stage3.uorbfy04` (sha256 `c35f974e…dba1a`), by the committed `claude-496/extract` crate. mu = TRAIN mean frame, c = TRAIN 99th percentile of |u - mu| (frozen).
+1. **Write gate** `G(t) = sum m_g . (u_t - mu)`, m_g in {-1,0,1}^64. A position is a **name-end** iff G(t) >= theta_g. Slots are written only at name-ends, FIFO ring of 16 slots, ties to the lowest index.
+2. **Key** `k_t = clamp(M_k (.) (u_t - mu), +-c)` from the name-end frame (the frame itself, no window). Variant row "pm": the key also carries the prefix mean frame (floor mean of frames 0..t, centred and masked by a second ternary mask), kept only if it beats the plain key by a pre-registered margin (below).
+3. **Query**: the position with the highest G in the question segment (after the last clause DOT, before the question mark, the asked name's end); `q = clamp(M_q (.) (u_p - mu), +-c)`. Reject iff min L1 > tau (tau fixed from TRAIN only).
+4. **Payload pointer**: for a written slot at t, a second ternary mask m_v scores positions t+1..t+6 (stopping at the next name-end or DOT); payload is the **argmax position** (ties lowest); the read answer is the token at that position. **Slot-correct** = the payload position is the first BPE of the gold value span (the end-to-end unit, including gate and pointer).
+5. **Training (local, integer)**: counterfactual moves on ternary masks and thresholds (the claude-496 optimizer family, all moves per sweep, minibatch 512, patience 600) under three local hinge losses with margin 2c: (a) gate: name-end positions above theta_g by the margin, all others below it; (b) key: the asked name's slot nearer to the query than every rival slot by the margin, and nearer than tau by the margin; (c) pointer: the gold value position above its window rivals. Labels come from the generator (name span end, value step). The three losses are summed; there is no next-token gradient, no sparsemax and no read-through credit.
+
+## Data (all tokenizer-aware, committed before any sealed panel is requested)
+- **Vetted word lists**: the extractor's `SINGLE_BPE_FILE` mode filters candidate nouns and names; only single-BPE values are used (names may be multi-token). The vetted lists and their hashes are committed first.
+- **TRAIN generator A2** (this unit's): at least 8 clause frames, 3 question frames, 2 to 5 actors, filler, both fact orders, no-source items (asked name unwritten), twins (same passage, first- and last-written actor asked), hundreds of identities. A2 validation uses disjoint identity pools. The drop filter's any-fact rule is replicated in the generator so almost no item is dropped.
+- **Held-out generator H2** (primary gate): different clause and question frames than A2 and identities disjoint from A2, same extractor drop rules, 600 real + 150 no-source items per block, written by this unit but with **frames and identities that A2 never uses**, committed with hashes before any score is read.
+- **Fresh strict panel** (second gate): the 24-prompt fresh strict panel registered in `docs/program/panels.md` by the measurement owner for the 7 Dec read, or a fresh one the coordinator names; requested through the coordinator, scored once after the freeze.
+- Blind M2 and DEV-test panels stay sealed.
+
+## Rows
+Full model; **R0 oracle positions** (true name-end and value positions, trained keys only: the ceiling and the isolation of the key); gate-only attribution (trained gate, ones masks for keys); every-candidate attribution (no gate); R1 parameter-free mean read; R2 native read; R3 untrained masks. Controls: shuffled keys (permuted across the written set), query taken from another passage, named-actor swap on twins (selection must change in at least 90% of both-order pairs), no-source rejection.
+
+## Gates (both seeds 1 and 2; one table)
+- **PASS** needs all of: (1) lower 95% Wilson bound of slot-correct **at least 80%** on H2 real items in **both** seeds; (2) at least 17/24 on the fresh strict panel in both seeds; (3) both-orders-right pairs at least 70% on H2; (4) exact McNemar p < 0.01 gains over R1, R2, gate-only and every-candidate; (5) controls: shuffled-key and other-passage-query upper bound < 25%, named-actor swap at least 90%, no-source rejection lower bound at least 80%; (6) the oracle row R0 is reported and, if below 90%, the PASS cannot stand (the key itself is not the problem then).
+- **KILL** (the coordinator's condition, registered here): lower 95% bound under 80% on H2 in **either** seed, or under 17/24 on the fresh strict panel, or a control fails, or no gain over R1.
+- **Pre-read training gate**: training-set slot-correct on A2 TRAIN must be at least 80% before any held-out or strict panel is scored, else the unit stops as KILL for underfit without opening them.
+- No band: no variant after a KILL inside this unit.
+
+## Compute
+CPU only until the pre-read gate and PASS: Wick CPU (4 pinned cores, nice 10, detached with a watcher writing status, exit code and timestamps), up to 5 working days. About one GPU day of the rented pod only after a PASS, for one trunk fine-tune; Casey is told before spend nears hundreds (D95). The pod lease follows the pod rule of the program. Extraction runs twice with frame-hash comparison; training is deterministic and re-run with a hash check.
+
+## Deliverables and conduct
+ORDER (this), CONTRACT for nothing external (H2 is committed here), `extract2/` (frame extractor reused from claude-496, any change disclosed), `slot2/` (generator, trainer, scorer), `evidence/`, REPORT negatives first, a fresh-context red team of this ORDER **before** any run, own exact-head review, merge queue. Nothing under `crates/`; no committed binaries or frame files; no floats; the banned-term grep over the unit folder must be empty except the ORDER's own rule statement. Disclose every deviation, including any code default that differs from the frozen recipe, any pre-freeze handling of sealed text, and any control built differently from this text.
+
+## Stop-and-ask list (reported to the coordinator, not Casey)
+The snapshot or frame width differs; the fresh strict panel is not available by the freeze; a control needs a change to the direction lock; a result needs a mechanism this ORDER does not name.
