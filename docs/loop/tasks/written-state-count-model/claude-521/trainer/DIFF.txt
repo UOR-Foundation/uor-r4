@@ -1,0 +1,171 @@
+diff -ru -x target -x .gitignore -x DIFF.txt -x Cargo.lock ../claude-508/trainer/Cargo.toml trainer/Cargo.toml
+--- ../claude-508/trainer/Cargo.toml	2026-12-06 02:58:26.930399311 +0000
++++ trainer/Cargo.toml	2026-12-06 12:17:30.227780429 +0000
+@@ -9,6 +9,9 @@
+ [features]
+ default = []
+ cuda = ["dep:cudarc"]
++# claude-521: the context-row table with 2^22 (or 2^21) rows per window length.
++rows-2p22 = ["uor-r4-native-vector/butterfly-context-rows-2p22"]
++rows-2p21 = ["uor-r4-native-vector/butterfly-context-rows-2p21"]
+ 
+ [dependencies]
+ cudarc = { path = "../../../../../../third_party/cudarc-0.19.10", default-features = false, features = ["std", "driver", "cuda-12080", "dynamic-linking"], optional = true }
+@@ -18,7 +21,7 @@
+ sha2 = "0.10"
+ uor-r4-core = { path = "../../../../../../crates/uor-r4-core" }
+ uor-r4-integer = { path = "../../../../../../crates/uor-r4-integer", features = ["p1-count-serving"] }
+-uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector" }
++uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector", features = ["butterfly-zero-layer-control"] }
+ uor-r4-tokenizer = { path = "../../../../../../crates/uor-r4-tokenizer" }
+ 
+ [patch.crates-io]
+diff -ru -x target -x .gitignore -x DIFF.txt -x Cargo.lock ../claude-508/trainer/src/cuda_backend.rs trainer/src/cuda_backend.rs
+--- ../claude-508/trainer/src/cuda_backend.rs	2026-12-06 11:27:44.943212088 +0000
++++ trainer/src/cuda_backend.rs	2026-12-06 12:17:30.224645110 +0000
+@@ -632,10 +632,10 @@
+             let carry_elems = max_batch * model.cfg.layers * model.cfg.dim;
+             let shift_elems = max_batch * model.cfg.layers * (SHIFT_MIX_TAPS_V4 - 1) * model.cfg.dim;
+             let d_act_ws = stream.alloc_zeros::<i32>(act_elems).map_err(|e| e.to_string())?;
+-            let d_carry_state = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
+-            let d_shift_state = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
+-            let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
+-            let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
++            let d_carry_state = stream.alloc_zeros::<i32>(carry_elems.max(1)).map_err(|e| e.to_string())?;
++            let d_shift_state = stream.alloc_zeros::<i32>(shift_elems.max(1)).map_err(|e| e.to_string())?;
++            let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems.max(1)).map_err(|e| e.to_string())?;
++            let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems.max(1)).map_err(|e| e.to_string())?;
+             // 1 = the read (claude-457); 3 = the read with its copy pointer (claude-459);
+             // 7 = with the advancing copy (claude-463, mirrored by claude-464).
+             let kv_on = match model.kv.as_ref() {
+@@ -1122,12 +1122,12 @@
+             let d_lens = self.stream.clone_htod(rec_lens).map_err(|e| e.to_string())?;
+             let mut d_carry = self
+                 .stream
+-                .alloc_zeros::<i32>(n_recs * self.cfg.layers * self.cfg.dim)
++                .alloc_zeros::<i32>((n_recs * self.cfg.layers * self.cfg.dim).max(1))
+                 .map_err(|e| e.to_string())?;
+             let mut d_shift = self
+                 .stream
+                 .alloc_zeros::<i32>(
+-                    n_recs * self.cfg.layers * (SHIFT_MIX_TAPS_V4 - 1) * self.cfg.dim,
++                    (n_recs * self.cfg.layers * (SHIFT_MIX_TAPS_V4 - 1) * self.cfg.dim).max(1),
+                 )
+                 .map_err(|e| e.to_string())?;
+             let mut d_masses = self
+diff -ru -x target -x .gitignore -x DIFF.txt -x Cargo.lock ../claude-508/trainer/src/main.rs trainer/src/main.rs
+--- ../claude-508/trainer/src/main.rs	2026-12-06 11:27:44.983212090 +0000
++++ trainer/src/main.rs	2026-12-06 12:17:30.226952893 +0000
+@@ -43,7 +43,7 @@
+ #[cfg(feature = "cuda")]
+ use uor_r4_core::answer_oracle::FrozenAnswers;
+ #[cfg(feature = "cuda")]
+-use uor_r4_native_vector::butterfly_context_rows::ContextRowHistory;
++use uor_r4_native_vector::butterfly_context_rows::{ContextRowHistory, CONTEXT_ROWS_BLOCK_BITS};
+ #[cfg(any(feature = "cuda", test))]
+ #[cfg(feature = "cuda")]
+ use uor_r4_native_vector::butterfly_kvread::KV_TOP_K;
+@@ -1575,7 +1575,85 @@
+             ctx: true,
+             ctx_state: true,
+         },
++        // claude-521: no layers at all (embedding, rows, final norm, head), without and with
++        // the context-row table, on a small shape with carried chunks and at the run's shape.
++        ParityCase {
++            name: "v4_d32_l0_hb64_carry_bos_eos4x",
++            dim: 32,
++            layers: 0,
++            reglu_branches: 2,
++            pkm_heads: 4,
++            sub_keys: 4,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 2,
++            carry_chunks: 3,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: false,
++            ctx_state: false,
++        },
++        ParityCase {
++            name: "v4_d32_l0_hb64_carry_bos_eos4x_ctxrows",
++            dim: 32,
++            layers: 0,
++            reglu_branches: 2,
++            pkm_heads: 4,
++            sub_keys: 4,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 2,
++            carry_chunks: 3,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: true,
++            ctx_state: false,
++        },
++        ParityCase {
++            name: "v4_d1024_l0_hb64_carry_ctxrows_run_shape",
++            dim: 1024,
++            layers: 0,
++            reglu_branches: 4,
++            pkm_heads: 8,
++            sub_keys: 16,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 2,
++            carry_chunks: 2,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: true,
++            ctx_state: false,
++        },
+     ];
++    // claude-521: `--only <text>` keeps the cases whose name contains the text (the larger-table
++    // build runs the zero-layer cases only). The state-addressed cases exist only for the
++    // ordinary table.
++    let only = opt_flag(args, "--only");
++    let cases: Vec<&ParityCase> = cases
++        .iter()
++        .filter(|c| !(c.ctx_state && CONTEXT_ROWS_BLOCK_BITS != 18))
++        .filter(|c| only.as_ref().map_or(true, |o| c.name.contains(o.as_str())))
++        .collect();
++    if cases.is_empty() {
++        return Err("--only matches no parity case".to_owned());
++    }
++    println!("[finite] {} cases, context-row block bits {CONTEXT_ROWS_BLOCK_BITS}", cases.len());
+     // claude-508 negative gate: the CPU side forgets each stream's last tokens at every chunk
+     // start. The context-row cases must then show diffs, and only they.
+     let ctx_negative = has_flag(args, "--ctx-negative-chunk-reset");
+@@ -2639,6 +2717,9 @@
+     // `--context-rows-state` (side arm S): the same table addressed by the first layer's carry signs.
+     let context_rows_state = has_flag(args, "--context-rows-state");
+     let context_rows = has_flag(args, "--context-rows") || context_rows_state;
++    if context_rows_state && CONTEXT_ROWS_BLOCK_BITS != 18 {
++        return Err("--context-rows-state exists only for the ordinary 2^18 table".to_owned());
++    }
+     if context_rows && (!attn_layers.is_empty() || exit_head.is_some()) {
+         // No parity case covers the table together with trunk attention or the read.
+         return Err("--context-rows cannot be combined with --attn-layers or --exit-head".to_owned());
+@@ -3169,6 +3250,7 @@
+             "context_rows": context_rows,
+             "context_rows_state": context_rows_state,
+             "context_row_table_params": best_model.context_rows.len(),
++            "context_row_block_bits": CONTEXT_ROWS_BLOCK_BITS,
+             "init_sha256_without_context_rows": init_sha_without_context_rows,
+             "carry_band_code": best_model.carry_band_code,
+             "vocab_table": vocab_table,

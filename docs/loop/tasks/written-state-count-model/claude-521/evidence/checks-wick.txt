@@ -1,0 +1,37 @@
+claude-521 Wick pre-spend checks, 2026-12-06T12:28:06Z
+worktree: branch claude/claude-521-zero-layer-rows at b2ec9cb3d8b2125c95b48e1a90f41e1570f5815c
+CPU runs: nice 10, taskset cores 12-15; CARGO_TARGET_DIR outside the repo (c521 archive)
+
+== Check 1a  cargo test -p uor-r4-native-vector --lib   (expect 215 passed; 0 failed)
+test result: ok. 215 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 10.19s
+PASS
+
+== Check 1b  cargo test -p uor-r4-native-vector --lib --features butterfly-zero-layer-control   (expect 216 passed)
+test result: ok. 216 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 7.91s
+PASS
+
+== Check 1c  cargo test --locked in claude-521/trainer vs claude-508/trainer (host tests, no cuda; counts must be equal)
+claude-521: test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+claude-508: test result: ok. 43 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.61s
+PASS (43 = 43)
+
+== Check 2  cargo test --release -p uor-r4-native-vector --lib --features butterfly-zero-layer-control,butterfly-context-rows-2p22 -- --test-threads=1   (expect 0 failed, exactly 5 ignored)
+test result: ok. 211 passed; 0 failed; 5 ignored; 0 measured; 0 filtered out; finished in 37.20s
+test butterfly_context_rows::tests::one_window_per_length_by_hand ... ignored, pins the ordinary 2^18 table
+test butterfly_context_rows::tests::state_rows_read_the_signs_of_the_named_coordinates ... ignored, pins the ordinary 2^18 table
+test butterfly_context_rows::tests::table_shape_matches_the_order ... ignored, pins the ordinary 2^18 table
+test butterfly_rotor_v4::context_row_tests::files_written_by_the_claude_508_runs_are_still_read ... ignored, pins the ordinary 2^18 table
+test butterfly_rotor_v4::context_row_tests::state_addressed_rows_are_the_carry_signs_in_training_serving_and_the_codec ... ignored, pins the ordinary 2^18 table
+PASS (RAM was sufficient: 59 GiB total, ~16 GiB free at start)
+
+== Check 3  GPU parity: SKIPPED, GPU not idle
+nvidia-smi at start: NVIDIA GeForce RTX 4090, 0 %, 4 MiB, 24564 MiB
+compute app at start: 
+A Shannon job (c7_torus_md_gpu) is resident and cycles (the pid changed between two looks); Shannon has priority. Not built, not run: no trainer binaries, no finite JSONs, no liveness lines.
+free GPU memory at second look: 24080 MiB, utilization 0 %
+
+== hashes
+29c1925aa6322f468bac6de88e57bd40364b7a2e8ea15176898cf6f60b3ff816  claude-521 trainer/src/butterfly_kernels_v4.cu
+29c1925aa6322f468bac6de88e57bd40364b7a2e8ea15176898cf6f60b3ff816  claude-508 trainer/src/butterfly_kernels_v4.cu
+kernel files equal: yes
+trainer binaries: none built (check 3 skipped)
