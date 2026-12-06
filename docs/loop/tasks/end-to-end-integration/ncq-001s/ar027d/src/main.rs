@@ -826,6 +826,208 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
 /// AR027v read-only original projected hierarchical coarse/fine and COPY heads.
 /// Actual copied gate weights and scores come from the original model's own
 /// native target-loss probe; this does NOT change inference or gradients.
+/// AR028h: original source-memory VALUE removal and original hierarchical
+/// copy-vote-only score intervention. Both are read-only and never promote.
+fn ar028h_native_value_and_copy_ablation(tok:&ByteBpeTokenizer,
+    model:&ButterflyV4Model,topology:&str) {
+    use uor_r4_native_vector::butterfly_rotor::loss_and_grad_64;
+    use uor_r4_native_vector::butterfly_kvread::kv_mix_heads;
+    let train=cases(tok,&[0,2,3]);
+    assert_eq!(train.len(),24);
+    assert_eq!(model.cfg.dim,1024);
+    let kv=model.kv.as_ref().expect("original physical KV read");
+    let gain_nonzero=kv.o_gain_q12.iter().filter(|&&x|x!=0).count();
+    let gain_l1=kv.o_gain_q12.iter().map(|&x|i64::from(x).abs()).sum::<i64>();
+    emit(json!({"stage":"AR028H_ORIGINAL_NATIVE_KV_VALUE_GAIN",
+        "topology":topology,"original_o_gain_nonzero":gain_nonzero,
+        "original_o_gain_L1":gain_l1,
+        "full_dimension":kv.o_gain_q12.len(),"frozen_native_copy_present":kv.copy.is_some(),
+        "original_source_writer_identity_grade_only":true}));
+    let native_head=|hidden:&[i32],row:&[i16]|->i32{
+        assert_eq!(hidden.len(),1024);assert_eq!(row.len(),1024);
+        let acc=hidden.iter().zip(row).map(|(&a,&b)|i64::from(a)*i64::from(b))
+            .sum::<i64>();
+        let shift=ButterflyV4Model::head_dot_shift(1024);
+        ((acc+(1i64<<(shift-1)))>>shift).clamp(-(1<<22),1<<22) as i32
+    };
+    let score_mix=|raw:&[i32],slots:&Vec<Vec<(usize,i32)>>,
+        gates:&[i32],slot_pred:&dyn Fn(usize)->bool|->Vec<i32>{
+        assert_eq!(slots.len(),gates.len());
+        raw.iter().enumerate().map(|(index,&s)|{
+            let terms=slots.iter().zip(gates).map(|(head,&gate)|{
+                let votes=head.iter().filter(|&&(slot,_)|slot_pred(slot))
+                    .map(|&(_,weight)|i64::from(weight)).sum::<i64>();
+                (votes.clamp(0,i64::from(i32::MAX)) as i32,gate)
+            }).collect::<Vec<_>>();
+            // closure slot predicate captures the current score index.
+            let _=index;
+            if terms.len()==1 {
+                let (v,g)=terms[0];
+                let acc=(32768i64-i64::from(g))*i64::from(s)+i64::from(g)*i64::from(v);
+                ((acc+(1i64<<14))>>15).clamp(i64::from(i32::MIN),i64::from(i32::MAX)) as i32
+            }else{kv_mix_heads(s,&terms)}
+        }).collect()
+    };
+    let _=score_mix;
+    for pair in train.chunks_exact(2){
+      for (ix,c) in pair.iter().enumerate(){
+        let wrong=pair[1-ix].target;
+        let mut original=model.new_session();
+        for &t in &c.ids[..c.ids.len()-1] {
+            model.step(t,&mut original).unwrap();
+        }
+        let mut removed=original.clone();
+        let srcstep=if c.side==0{c.source0_step}else{c.source1_step};
+        let otherstep=if c.side==0{c.source1_step}else{c.source0_step};
+        let source_matches=(removed.kv_mem.start..removed.kv_mem.keys.len())
+            .filter(|&e|removed.kv_mem.entry_step[e]==srcstep).collect::<Vec<_>>();
+        assert_eq!(source_matches.len(),1);
+        let source_entry=source_matches[0];
+        let original_value=removed.kv_mem.values[source_entry].clone();
+        assert_eq!(original_value.len(),1024);
+        assert_eq!(removed.kv_mem.entry_step[source_entry]-1,srcstep-1);
+        removed.kv_mem.values[source_entry].fill(0);
+        let last=*c.ids.last().unwrap();
+        let native_before=model.step(last,&mut original).unwrap();
+        let native_value_removed=model.step(last,&mut removed).unwrap();
+        // Same physical key, source-token and copy-slot identities, no rerouting.
+        assert_eq!(original.kv_mem.keys,removed.kv_mem.keys);
+        assert_eq!(original.kv_mem.tokens,removed.kv_mem.tokens);
+        assert_eq!(original.kv_mem.entry_step,removed.kv_mem.entry_step);
+        let source_value_nonzero=original_value.iter().filter(|&&v|v!=0).count();
+        let source_value_L1=original_value.iter().map(|&x|i64::from(x).abs()).sum::<i64>();
+        let mut true_before=model.new_session();
+        let mut true_removed=model.new_session();
+        for &t in &c.ids[..c.ids.len()-1] {
+            model.step(t,&mut true_before).unwrap();
+            model.step(t,&mut true_removed).unwrap();
+        }
+        true_removed.kv_mem.values[source_entry].fill(0);
+        let true_probe=model.research_native_target_loss_probe(last,c.target,&mut true_before).unwrap();
+        let wrong_probe=model.research_native_target_loss_probe(last,wrong,&mut true_before.clone()).err();
+        let true_no_value=model.research_native_target_loss_probe(last,c.target,&mut true_removed).unwrap();
+        let mut wrong_before=model.new_session();
+        let mut wrong_removed=model.new_session();
+        for &t in &c.ids[..c.ids.len()-1]{
+            model.step(t,&mut wrong_before).unwrap();
+            model.step(t,&mut wrong_removed).unwrap();
+        }
+        wrong_removed.kv_mem.values[source_entry].fill(0);
+        let original_wrong=model.research_native_target_loss_probe(last,wrong,&mut wrong_before).unwrap();
+        let removed_wrong=model.research_native_target_loss_probe(last,wrong,&mut wrong_removed).unwrap();
+        let _=wrong_probe;
+        let slot_true=usize::from(model.vocab_perm[usize::from(c.target)]);
+        let slot_wrong=usize::from(model.vocab_perm[usize::from(wrong)]);
+        let cell_t=slot_true/64;
+        let cell_w=slot_wrong/64;
+        let slot_t=slot_true%64;
+        let slot_w=slot_wrong%64;
+        let rawc=&true_probe.v_original_raw_coarse_scores;
+        assert_eq!(rawc.len(),64);
+        let copy_slots=&true_probe.v_copy_slots_by_head;
+        let gc=&true_probe.v_copy_coarse_gates;
+        let gf=&true_probe.v_copy_fine_gates;
+        assert_eq!(copy_slots.len(),gc.len());
+        assert_eq!(copy_slots.len(),gf.len());
+        let score_mix_with=|raw:&[i32],cell:Option<usize>,
+            remove_actor_votes:bool|->Vec<i32>{
+            raw.iter().enumerate().map(|(index,&s)|{
+                let terms=copy_slots.iter().enumerate().map(|(h,slots)|{
+                    let val=slots.iter().filter(|&&(token_slot,_)|{
+                        let isactor=token_slot==usize::from(model.vocab_perm[
+                            usize::from(original.kv_mem.tokens[source_entry])]);
+                        if remove_actor_votes && isactor{return false;}
+                        cell.map_or(token_slot/64==index,|c|{
+                            token_slot/64==c && token_slot%64==index
+                        })
+                    }).map(|&(_,v)|i64::from(v)).sum::<i64>()
+                        .clamp(0,i64::from(i32::MAX)) as i32;
+                    (val,if cell.is_some(){gf[h]}else{gc[h]})
+                }).collect::<Vec<_>>();
+                if terms.len()==1 {
+                    let (vote,g)=terms[0];
+                    let v=(32768i64-i64::from(g))*i64::from(s)
+                        +i64::from(g)*i64::from(vote);
+                    ((v+(1<<14))>>15).clamp(i64::from(i32::MIN),i64::from(i32::MAX)) as i32
+                }else{kv_mix_heads(s,&terms)}
+            }).collect()
+        };
+        let original_mixed_c=score_mix_with(rawc,None,false);
+        assert_eq!(original_mixed_c,true_probe.v_original_mixed_coarse_scores);
+        let actor_removed_c=score_mix_with(rawc,None,true);
+        let tc_full=&true_probe.v_original_raw_fine_scores_for_target_cell;
+        let wc_full=&original_wrong.v_original_raw_fine_scores_for_target_cell;
+        let actor_removed_t=score_mix_with(tc_full,Some(cell_t),true);
+        let actor_removed_w=score_mix_with(wc_full,Some(cell_w),true);
+        let actual_mixed_t=score_mix_with(tc_full,Some(cell_t),false);
+        let actual_mixed_w=score_mix_with(wc_full,Some(cell_w),false);
+        assert_eq!(actual_mixed_t,true_probe.v_original_mixed_fine_scores_for_target_cell);
+        assert_eq!(actual_mixed_w,original_wrong.v_original_mixed_fine_scores_for_target_cell);
+        let vec64=|v:&Vec<i32>|->[i32;64]{v.clone().try_into().unwrap()};
+        let lc=|scores:&Vec<i32>,target:usize|->u64{
+            loss_and_grad_64(&vec64(scores),target,model.cfg.loss_kind).0
+        };
+        let actual_true_loss=lc(&original_mixed_c,cell_t)+lc(&actual_mixed_t,slot_t);
+        let actual_wrong_loss=lc(&original_mixed_c,cell_w)+lc(&actual_mixed_w,slot_w);
+        assert_eq!(actual_true_loss,true_probe.loss);
+        assert_eq!(actual_wrong_loss,original_wrong.loss);
+        let vote_removed_true_loss=lc(&actor_removed_c,cell_t)+lc(&actor_removed_t,slot_t);
+        let vote_removed_wrong_loss=lc(&actor_removed_c,cell_w)+lc(&actor_removed_w,slot_w);
+        let source_index=usize::from(model.vocab_perm[
+            usize::from(original.kv_mem.tokens[source_entry])]);
+        let actor_slot_vote_total=copy_slots.iter().flat_map(|v|v.iter())
+            .filter(|&&(slot,weight)|slot==source_index&&weight>0)
+            .map(|&(_,weight)|i64::from(weight)).sum::<i64>();
+        let source_q15_selected=original.kv_mem.entry_step.iter().enumerate()
+            .any(|(e,&step)|step==srcstep && e>=original.kv_mem.start);
+        emit(json!({"stage":"AR028H_NATIVE_VALUE_AND_COPY_ABLATION",
+            "topology":topology,"article":c.article,"reverse":c.reverse,
+            "swap":c.swap,"side":c.side,
+            "prefix_sha256":sha(&c.ids.iter().flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>()),
+            "true_target":c.target,"wrong_target":wrong,
+            "source_value_step":srcstep,"other_value_step":otherstep,
+            "source_writer_step":srcstep-1,"source_value_nonzero":source_value_nonzero,
+            "source_value_L1":source_value_L1,
+            "original_value_gain_nonzero":gain_nonzero,
+            "source_entry_present":source_q15_selected,
+            "source_copy_slot":source_index,
+            "source_copy_vote_weight_q15":actor_slot_vote_total,
+            "original_greedy_BPE":native_before.greedy_token,
+            "value_removed_greedy_BPE":native_value_removed.greedy_token,
+            "original_coarse_hidden":native_before.hidden_coarse_q15,
+            "value_removed_coarse_hidden":native_value_removed.hidden_coarse_q15,
+            "original_fine_hidden":native_before.hidden_fine_q15,
+            "value_removed_fine_hidden":native_value_removed.hidden_fine_q15,
+            "original_greedy_coarse":native_before.coarse_scores.to_vec(),
+            "value_removed_greedy_coarse":native_value_removed.coarse_scores.to_vec(),
+            "original_true_coarse_loss":true_probe.coarse_loss,
+            "original_true_fine_loss":true_probe.fine_loss,
+            "original_wrong_coarse_loss":original_wrong.coarse_loss,
+            "original_wrong_fine_loss":original_wrong.fine_loss,
+            "original_true_NTP_loss":actual_true_loss,
+            "original_wrong_NTP_loss":actual_wrong_loss,
+            "value_removed_true_NTP_loss":true_no_value.loss,
+            "value_removed_wrong_NTP_loss":removed_wrong.loss,
+            "source_copy_vote_removed_true_NTP_loss":vote_removed_true_loss,
+            "source_copy_vote_removed_wrong_NTP_loss":vote_removed_wrong_loss,
+            "original_full_coarse_mixed":original_mixed_c,
+            "actor_copy_vote_removed_coarse":actor_removed_c,
+            "original_fine_true_mixed":actual_mixed_t,
+            "actor_copy_vote_removed_fine_true":actor_removed_t,
+            "original_fine_wrong_mixed":actual_mixed_w,
+            "actor_copy_vote_removed_fine_wrong":actor_removed_w,
+            "copy_coarse_gate":gc,"copy_fine_gate":gf,
+            "original_copy_slots_by_head":copy_slots,
+            "source_labels_for_posthoc_ablation_only":true,
+            "original_frozen_weights_and_source_keys":true}));
+      }
+    }
+    emit(json!({"stage":"AR028H_NATIVE_COMPLETE","topology":topology,
+       "train_queries":24,"source_value_memory_ablation":true,
+       "copy_vote_score_only_ablation":true,
+       "no_parameter_update":true,"no_model_promotion":true,
+       "S21_TEST_unopened":true}));
+}
 fn ar027v_projected_head(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
     topology:&str) {
     let train=cases(tok,&[0,2,3]);
@@ -1822,6 +2024,11 @@ fn main() {
     }
     if std::env::var_os("AR027U_EMBEDDING_DUALITY_ONLY").is_some() {
         ar027u_original_output_duality(&tok,&identity,coupling);
+        return;
+    }
+    if std::env::var_os("AR028H_NATIVE_VALUE_ABLATION").is_some() {
+        ar028h_native_value_and_copy_ablation(&tok,&identity,coupling);
+        assert_eq!(sha(&model.to_bytes()),MODEL);
         return;
     }
     if std::env::var_os("AR027V_NATIVE_HEAD_ONLY").is_some() {
