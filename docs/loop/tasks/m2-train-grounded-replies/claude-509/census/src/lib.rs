@@ -139,12 +139,35 @@ fn pack(tokens: &[u16]) -> u128 {
     tokens.iter().fold(0u128, |k, &t| (k << 16) | u128::from(t))
 }
 
+/// First position of the user content (the extractor's content start, as claude-502 `data.rs`).
+pub const CONTENT_START: usize = 4;
+
 /// All repeat events of a stream, in position order. The event at t depends only on `ids[..=t]`.
 pub fn repeat_events(ids: &[u16], table: &[u64]) -> Vec<Event> {
+    repeat_events_seg(ids, table, &vec![Some(0); ids.len()])
+}
+
+/// Events of an item for R1-R3 (Amendment 1): only positions in `[CONTENT_START, qm]`, a run and its
+/// earlier occurrence both lie wholly inside that window.
+pub fn item_events(ids: &[u16], qm: usize, table: &[u64]) -> Vec<Event> {
+    let seg: Vec<Option<usize>> = (0..ids.len()).map(|i| (CONTENT_START..=qm).contains(&i).then_some(0)).collect();
+    repeat_events_seg(ids, table, &seg)
+}
+
+/// Repeat events where a run, and the earlier occurrence it matches, must each lie wholly inside
+/// one segment (`seg[i]` = the segment of position i, `None` = outside every segment).
+pub fn repeat_events_seg(ids: &[u16], table: &[u64], seg: &[Option<usize>]) -> Vec<Event> {
+    assert_eq!(ids.len(), seg.len());
     let mut last_end: Vec<HashMap<u128, usize>> = (0..MAX_RUN).map(|_| HashMap::new()).collect();
     let mut out = Vec::new();
+    let mut cont = 0usize; // positions ending at t inside t's segment
     for t in 0..ids.len() {
-        let maxl = MAX_RUN.min(t + 1);
+        cont = match seg[t] {
+            None => 0,
+            Some(_) if t > 0 && seg[t - 1] == seg[t] => cont + 1,
+            Some(_) => 1,
+        };
+        let maxl = MAX_RUN.min(cont);
         for len in (1..=maxl).rev() {
             if let Some(&p) = last_end[len - 1].get(&pack(&ids[t + 1 - len..=t])) {
                 let surprisal = ids[t + 1 - len..=t].iter().map(|&x| table[usize::from(x)]).sum();
@@ -260,13 +283,19 @@ pub struct Item {
     pub real: bool,
     pub ids: Vec<u16>,
     pub qstart: usize,
+    pub qm: usize,
     pub facts: Vec<Fact>,
     pub asked: Option<usize>,
+    /// The row's `order` (0 = the asked actor is first written), if present.
+    pub order: Option<u64>,
 }
 
 impl Item {
     pub fn t_read(&self) -> usize {
         self.ids.len() - 1
+    }
+    pub fn events(&self, table: &[u64]) -> Vec<Event> {
+        item_events(&self.ids, self.qm, table)
     }
     pub fn name_end(&self, f: usize) -> usize {
         self.facts[f].name_pos + self.facts[f].name_len - 1
@@ -344,7 +373,8 @@ pub fn load_dir(dir: &str) -> R<Loaded> {
         if real && asked.is_none() {
             return Err(format!("row {id}: a real item without `asked_fact`"));
         }
-        items.push(Item { id, real, ids, qstart, facts, asked });
+        let order = r["order"].as_u64();
+        items.push(Item { id, real, ids, qstart, qm, facts, asked, order });
     }
     let hashes = json!({rows_path: sha256_hex(&rows_b), man_path: sha256_hex(&man_b)});
     Ok(Loaded { items, rows_without_ids, hashes })
@@ -385,10 +415,9 @@ pub fn load_table(path: &str) -> R<(Vec<u64>, String)> {
     Ok((surprisal_table(&c)?, sha256_hex(&b)))
 }
 
-fn anchor_hit(it: &Item, ev: &[Event], theta: u64) -> bool {
-    let a = it.asked.expect("real items carry asked_fact");
-    let end = it.name_end(a);
-    anchors(ev, it.t_read(), theta).iter().any(|x| x.p == end)
+fn anchor_hit(it: &Item, an: &[Event]) -> bool {
+    let end = it.name_end(it.asked.expect("real items carry asked_fact"));
+    an.iter().any(|x| x.p == end)
 }
 
 /// `fit-theta`: the largest grid θ with anchor recall >= 98% on the real items of `dir`.
@@ -398,18 +427,25 @@ pub fn fit_theta(dir: &str, unigram: &str, out: &str) -> R<(Value, bool)> {
     }
     let l = load_dir(dir)?;
     let (table, uh) = load_table(unigram)?;
-    let real: Vec<(&Item, Vec<Event>)> = l.items.iter().filter(|i| i.real).map(|i| (i, repeat_events(&i.ids, &table))).collect();
+    let real: Vec<(&Item, Vec<Event>)> = l.items.iter().filter(|i| i.real).map(|i| (i, i.events(&table))).collect();
     let n = real.len() as u64;
     let mut grid = Vec::new();
     let mut best: Option<u64> = None;
     for bits in THETA_GRID_BITS.step_by(2) {
         let theta = bits << SCALE_BITS;
-        let k = real.iter().filter(|(i, ev)| anchor_hit(i, ev, theta)).count() as u64;
+        let (mut k, mut in_passage, mut in_question) = (0u64, 0u64, 0u64);
+        for (i, ev) in &real {
+            let an = anchors(ev, i.t_read(), theta);
+            k += u64::from(anchor_hit(i, &an));
+            in_passage += an.iter().filter(|x| x.t < i.qstart).count() as u64;
+            in_question += an.iter().filter(|x| x.t >= i.qstart).count() as u64;
+        }
         let ok = n > 0 && k * 100 >= THETA_RECALL_PCT * n;
         if ok {
             best = Some(theta);
         }
-        grid.push(json!({"theta_bits": bits, "theta": theta, "recall": stat(k, n), "meets_98pct": ok}));
+        grid.push(json!({"theta_bits": bits, "theta": theta, "recall": stat(k, n), "meets_98pct": ok,
+            "anchors_in_passage_t_lt_qstart": in_passage, "anchors_in_question_t_ge_qstart": in_question}));
     }
     let mut inputs = l.hashes.clone();
     inputs[unigram] = json!(uh);
@@ -445,10 +481,13 @@ pub fn rows(dir: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
     let (mut r1, mut r1_first, mut r1_later, mut r1_shared, mut r1_unshared): (KN, KN, KN, KN, KN) = Default::default();
     let (mut r2, mut r2_first, mut r2_later, mut r2_shared, mut r2_unshared): (KN, KN, KN, KN, KN) = Default::default();
     let (mut lb_src, mut lb_tok, mut r3, mut real_silent) = (KN::default(), KN::default(), KN::default(), KN::default());
-    let (mut sizes, mut other_value_in_set) = (Vec::new(), 0u64);
-    let (mut name_not_once, mut value_mismatch) = (Vec::new(), Vec::new());
+    let (mut sizes, mut other_value_in_set, mut other_value_gold_in_set, mut gold_in_set) = (Vec::new(), 0u64, 0u64, 0u64);
+    let (mut r1_hit_in_question, mut name_not_once, mut name_not_once_q) = (0u64, Vec::new(), Vec::<Value>::new());
     for it in &l.items {
-        let ev = repeat_events(&it.ids, &table);
+        if it.real && it.facts.len() < 2 {
+            return Err(format!("row {}: a real item with fewer than two facts ({}), an asked-only extraction", it.id, it.facts.len()));
+        }
+        let ev = it.events(&table);
         let tr = it.t_read();
         let an = anchors(&ev, tr, theta);
         if !it.real {
@@ -466,20 +505,27 @@ pub fn rows(dir: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
             name_not_once.push(json!({"id": it.id, "passage_hits": hits, "name_pos": f.name_pos}));
         }
         if it.ids[f.value_step] != f.value_tok {
-            value_mismatch.push(json!(it.id));
+            return Err(format!("row {}: value token mismatch (ids[{}] = {}, value_tok {})", it.id, f.value_step, it.ids[f.value_step], f.value_tok));
         }
-        let first = a == 0;
+        let qseg = if it.qstart <= it.qm { &it.ids[it.qstart..=it.qm] } else { &it.ids[..0] };
+        if find_seq(qseg, name).len() != 1 {
+            name_not_once_q.push(json!(it.id));
+        }
+        let first = it.order.map_or(a == 0, |o| o == 0);
         let shared = it.facts.iter().enumerate().any(|(j, _)| j != a && it.ids[it.name_end(j)] == it.ids[end]);
         let c = candidates(&an, tr);
         let h1 = an.iter().any(|x| x.p == end);
         let h2 = c.binary_search(&f.value_step).is_ok();
         r1.add(h1);
         r2.add(h2);
+        r1_hit_in_question += u64::from(an.iter().any(|x| x.p == end && x.t >= it.qstart));
+        gold_in_set += u64::from(h2);
         if first { r1_first.add(h1); r2_first.add(h2); } else { r1_later.add(h1); r2_later.add(h2); }
         if shared { r1_shared.add(h1); r2_shared.add(h2); } else { r1_unshared.add(h1); r2_unshared.add(h2); }
         sizes.push(c.len() as u64);
         if it.facts.iter().enumerate().any(|(j, g)| j != a && c.binary_search(&g.value_step).is_ok()) {
             other_value_in_set += 1;
+            other_value_gold_in_set += u64::from(h2);
         }
         let read = lookback_reads(&it.ids)[tr];
         lb_src.add(read.is_some_and(|r| r.source as usize == f.value_step));
@@ -492,15 +538,17 @@ pub fn rows(dir: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
     inputs[frozen] = json!(fz.hash);
     let v = json!({"tool": "claude509-census", "subcommand": "rows", "inputs": inputs, "constants": constants(Some(theta)),
         "frozen_sha256": fz.hash, "items": {"real": r1.1, "nosrc": r3.1, "rows_without_ids": l.rows_without_ids},
-        "r1_anchor_recall": {"all": r1.v(), "asked_first_written": r1_first.v(), "asked_later": r1_later.v(),
+        "r1_anchor_recall": {"all": r1.v(), "hits_whose_anchor_t_ge_qstart": r1_hit_in_question, "hits": r1.0, "asked_first_written": r1_first.v(), "asked_later": r1_later.v(),
             "final_token_shared_with_other_actor": r1_shared.v(), "final_token_not_shared": r1_unshared.v()},
         "r2_value_coverage": {"all": r2.v(), "asked_first_written": r2_first.v(), "asked_later": r2_later.v(),
             "final_token_shared_with_other_actor": r2_shared.v(), "final_token_not_shared": r2_unshared.v(),
             "set_size_median_lower": median, "set_size_max": sizes.last().copied().unwrap_or(0),
             "items_with_another_actors_value_in_set": other_value_in_set,
+            "items_with_another_actors_value_in_set_and_gold_in_set": other_value_gold_in_set, "items_with_gold_in_set": gold_in_set,
             "beside_lookback_at_T_source_is_value_step": lb_src.v(), "beside_lookback_at_T_token_is_value_tok": lb_tok.v()},
         "r3_silence": {"nosrc_no_anchor_at_T": r3.v(), "real_no_anchor_at_T": real_silent.v()},
-        "check3": {"asked_name_not_found_exactly_once_in_passage_at_facts_span": name_not_once, "value_tok_mismatch": value_mismatch}});
+        "check3": {"asked_name_not_found_exactly_once_in_passage_at_facts_span": name_not_once,
+            "asked_name_not_exactly_once_in_question_segment": {"count": name_not_once_q.len(), "ids": name_not_once_q}}});
     write_json_new(out, &v)?;
     Ok(v)
 }
@@ -544,7 +592,11 @@ pub fn told(conv: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
         let rs = spans(&v, "reply_spans", ids.len(), line)?;
         let us = spans(&v, "user_spans", ids.len(), line)?;
         convs += 1;
-        let ev: Vec<Event> = repeat_events(&ids, &table).into_iter().filter(|e| e.surprisal >= fz.theta).collect();
+        let mut seg: Vec<Option<usize>> = vec![None; ids.len()];
+        for (si, &(a, b)) in us.iter().chain(rs.iter()).enumerate() {
+            seg[a..b].iter_mut().for_each(|x| *x = Some(si));
+        }
+        let ev: Vec<Event> = repeat_events_seg(&ids, &table, &seg).into_iter().filter(|e| e.surprisal >= fz.theta).collect();
         let reads = lookback_reads(&ids);
         for &(s, e) in &rs {
             for r in s..e {

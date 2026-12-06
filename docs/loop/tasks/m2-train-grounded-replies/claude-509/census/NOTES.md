@@ -28,3 +28,14 @@
 11. Every output is written with create-new: no output, frozen.json included, is ever overwritten.
 12. ORDER check 2 holds by construction (the tool reads the extractor's own `ids`); the A3/A3J
     hash checks against the committed SHA256SUMS are the operator's step before running the tool.
+13. **Amendment 1, events**: R1-R3 events (`rows`, `fit-theta`) exist only at t in [4, qm]; a run and its
+    earlier occurrence lie wholly in [4, qm] (`item_events`). R4 (`told`): both lie wholly inside one
+    user or reply span each (`repeat_events_seg`). Read time stays the last position.
+14. **Amendment 1, `rows`**: errors on a real item with fewer than two facts and on a `value_tok`
+    mismatch (no longer listed). First-written = the row's `order` == 0; `asked_fact == 0` is used only
+    if `order` is absent. New fields: `asked_name_not_exactly_once_in_question_segment` (count, ids; the
+    segment is ids[qstart..=qm]), `r1.hits` and `hits_whose_anchor_t_ge_qstart`,
+    `items_with_another_actors_value_in_set` (overall) and `..._and_gold_in_set` (+ `items_with_gold_in_set`).
+15. **Amendment 1, `fit-theta`**: per grid value `anchors_in_passage_t_lt_qstart` and
+    `anchors_in_question_t_ge_qstart`, counted over the anchors at T of the real items.
+16. Test fixtures were shifted by 3 tokens so names start at position 4, as real extractor rows do.

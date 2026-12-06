@@ -88,11 +88,11 @@ fn fixture(tag: &str) -> (String, String, String) {
     let d = tmp(tag);
     // A: real, asked the first-written actor; its passage copy has no leading space (3001), the
     //    question's copy does (3003), so only the final token 3002 repeats.
-    let a = r#"{"id":"A","kind":"real","ids":[1,3001,3002,20,3100,16,3011,3012,20,3101,16,21,20,3003,3002,22,2,3],"len":18,"qm":15,"last":17,"facts":[{"name":"Ab","value":"x","name_pos":1,"name_len":2,"value_step":4,"value_tok":3100},{"name":"Cd","value":"y","name_pos":6,"name_len":2,"value_step":9,"value_tok":3101}],"asked_fact":0,"answer":"x","order":0,"pair":"p1","twin":"A2","frame_offset":0}"#;
+    let a = r#"{"id":"A","kind":"real","ids":[1,7,8,9,3001,3002,20,3100,16,3011,3012,20,3101,16,21,20,3003,3002,22,2,3],"len":21,"qm":18,"last":20,"facts":[{"name":"Ab","value":"x","name_pos":4,"name_len":2,"value_step":7,"value_tok":3100},{"name":"Cd","value":"y","name_pos":9,"name_len":2,"value_step":12,"value_tok":3101}],"asked_fact":0,"answer":"x","order":0,"pair":"p1","twin":"A2","frame_offset":0}"#;
     // B: real, asked the later actor, whose final token 3022 is shared with the other actor
-    let b = r#"{"id":"B","kind":"real","ids":[1,3021,3022,20,3110,16,3031,3022,20,3111,16,21,20,3031,3022,22,2,3],"len":18,"qm":15,"last":17,"facts":[{"name":"Ef","value":"x","name_pos":1,"name_len":2,"value_step":4,"value_tok":3110},{"name":"Gf","value":"y","name_pos":6,"name_len":2,"value_step":9,"value_tok":3111}],"asked_fact":1,"answer":"y","order":1,"pair":"p2","twin":"B2","frame_offset":18}"#;
+    let b = r#"{"id":"B","kind":"real","ids":[1,7,8,9,3021,3022,20,3110,16,3031,3022,20,3111,16,21,20,3031,3022,22,2,3],"len":21,"qm":18,"last":20,"facts":[{"name":"Ef","value":"x","name_pos":4,"name_len":2,"value_step":7,"value_tok":3110},{"name":"Gf","value":"y","name_pos":9,"name_len":2,"value_step":12,"value_tok":3111}],"asked_fact":1,"answer":"y","order":1,"pair":"p2","twin":"B2","frame_offset":18}"#;
     // C: no-source, the asked name is not in the passage
-    let c = r#"{"id":"C","kind":"nosrc","ids":[1,3041,3042,20,3120,16,21,20,3051,3052,22,2,3],"len":13,"qm":10,"last":12,"facts":[{"name":"Hi","value":"z","name_pos":1,"name_len":2,"value_step":4,"value_tok":3120}],"asked_fact":null,"answer":null,"order":0,"pair":"p3","twin":"C2","frame_offset":36}"#;
+    let c = r#"{"id":"C","kind":"nosrc","ids":[1,7,8,9,3041,3042,20,3120,16,21,20,3051,3052,22,2,3],"len":16,"qm":13,"last":15,"facts":[{"name":"Hi","value":"z","name_pos":4,"name_len":2,"value_step":7,"value_tok":3120}],"asked_fact":null,"answer":null,"order":0,"pair":"p3","twin":"C2","frame_offset":36}"#;
     fs::write(format!("{d}/rows.jsonl"), format!("{a}\n{b}\n{c}\n")).unwrap();
     fs::write(format!("{d}/manifest.json"), format!("{{\"dot_id\":{DOT}}}")).unwrap();
     let uni = format!("{d}/uni.u64");
@@ -128,7 +128,10 @@ fn rows_r1_r2_r3_on_hand_fixture() {
     assert_eq!(kn("/r3_silence/nosrc_no_anchor_at_T"), s(1, 1));
     assert_eq!(kn("/r3_silence/real_no_anchor_at_T"), s(0, 2));
     assert_eq!(v["check3"]["asked_name_not_found_exactly_once_in_passage_at_facts_span"], json!([]));
-    assert_eq!(v["check3"]["value_tok_mismatch"], json!([]));
+    assert_eq!(v["check3"]["asked_name_not_exactly_once_in_question_segment"], json!({"count": 1, "ids": ["A"]})); // A asks "Ab" but the question copy has a leading-space token; B asks "Gf", found once
+    assert_eq!(v["r1_anchor_recall"]["hits_whose_anchor_t_ge_qstart"], json!(2));
+    assert_eq!(v["r2_value_coverage"]["items_with_another_actors_value_in_set_and_gold_in_set"], json!(2));
+    assert_eq!(v["r2_value_coverage"]["items_with_gold_in_set"], json!(2));
     assert_eq!(v["inputs"][&fz], json!(sha256_hex(&fs::read(&fz).unwrap())));
     assert_eq!(v["constants"]["theta_bits"], json!(36));
     assert!(rows(&d, &uni, &fz, &out).unwrap_err().contains("never overwritten"));
@@ -145,6 +148,75 @@ fn check3_lists_a_name_written_twice() {
 fn missing_input_is_an_error_not_a_panic() {
     let e = rows("/nonexistent-c509", "/nonexistent-u", "/nonexistent-f", "/tmp/never").unwrap_err();
     assert!(e.contains("cannot read"), "{e}");
+}
+
+// ---- Amendment 1 item 1: events only inside the user content
+#[test]
+fn header_like_run_outside_content_forms_no_event() {
+    // positions 0..=3 are role-protocol tokens, repeated after the question mark (qm = 6)
+    let ids = [5u16, 6, 7, 8, 100, 101, 22, 5, 6, 7, 8];
+    assert!(!repeat_events(&ids, &uniform()).is_empty(), "without the window the header repeats");
+    assert!(item_events(&ids, 6, &uniform()).is_empty());
+    // a repeat whose later copy lies after qm is not an event either
+    let ids = [5u16, 6, 7, 8, 100, 101, 102, 22, 100, 101];
+    assert!(item_events(&ids, 7, &uniform()).is_empty());
+}
+#[test]
+fn run_is_cut_at_position_four() {
+    let ids = [50u16, 51, 52, 53, 54, 55, 99, 50, 51, 52, 53, 54, 55];
+    let e: Vec<_> = item_events(&ids, 12, &uniform()).iter().map(|e| (e.t, e.len, e.p)).collect();
+    assert_eq!(e, vec![(11, 1, 4), (12, 2, 5)], "the run 50..55 matches left of 4 and is cut to 54,55");
+    assert_eq!(ev(&ids, &uniform()).last(), Some(&(12, 6, 5)));
+}
+#[test]
+fn spans_bound_runs_for_r4() {
+    let ids = [100u16, 101, 102, 103, 100, 101, 102, 103];
+    let seg = [Some(0), Some(0), Some(1), Some(1), Some(1), Some(1), Some(1), Some(1)];
+    let e: Vec<_> = repeat_events_seg(&ids, &uniform(), &seg).iter().map(|e| (e.t, e.len, e.p)).collect();
+    assert_eq!(e, vec![(4, 1, 0), (5, 2, 1), (6, 1, 2), (7, 2, 3)]);
+    // a position outside every span ends the run
+    let seg = [Some(0), Some(0), None, Some(1), Some(1), Some(1), Some(1), Some(1)];
+    let e: Vec<_> = repeat_events_seg(&ids, &uniform(), &seg).iter().map(|e| (e.t, e.len, e.p)).collect();
+    assert_eq!(e, vec![(4, 1, 0), (5, 2, 1), (7, 1, 3)]);
+}
+
+// ---- Amendment 1 item 3: refusals
+#[test]
+fn rows_refuses_a_real_item_with_one_fact() {
+    let (d, uni, fz) = fixture("onefact");
+    let one = r#"{"id":"D","kind":"real","ids":[1,7,8,9,3001,3002,20,3100,16,21,20,3003,3002,22,2,3],"qm":13,"facts":[{"name":"Ab","value":"x","name_pos":4,"name_len":2,"value_step":7,"value_tok":3100}],"asked_fact":0,"order":0}"#;
+    fs::write(format!("{d}/rows.jsonl"), format!("{one}\n")).unwrap();
+    let e = rows(&d, &uni, &fz, &format!("{d}/o.json")).unwrap_err();
+    assert!(e.contains("fewer than two facts"), "{e}");
+    fs::remove_dir_all(&d).unwrap();
+}
+#[test]
+fn rows_errors_on_a_value_token_mismatch() {
+    let (d, uni, fz) = fixture("mismatch");
+    let rj = fs::read_to_string(format!("{d}/rows.jsonl")).unwrap().replacen("\"value_tok\":3100", "\"value_tok\":3999", 1);
+    fs::write(format!("{d}/rows.jsonl"), rj).unwrap();
+    let e = rows(&d, &uni, &fz, &format!("{d}/o.json")).unwrap_err();
+    assert!(e.contains("value token mismatch"), "{e}");
+    fs::remove_dir_all(&d).unwrap();
+}
+#[test]
+fn rows_first_written_uses_the_order_field() {
+    let (d, uni, fz) = fixture("order");
+    // B says order 0 although asked_fact is 1: the order field decides
+    let rj = fs::read_to_string(format!("{d}/rows.jsonl")).unwrap().replacen("\"order\":1", "\"order\":0", 1);
+    fs::write(format!("{d}/rows.jsonl"), rj).unwrap();
+    let v = rows(&d, &uni, &fz, &format!("{d}/o.json")).unwrap();
+    assert_eq!(v["r1_anchor_recall"]["asked_first_written"]["n"], json!(2));
+    assert_eq!(v["r1_anchor_recall"]["asked_later"]["n"], json!(0));
+    fs::remove_dir_all(&d).unwrap();
+}
+#[test]
+fn fit_theta_reports_anchor_positions() {
+    let (d, _uni, fz) = fixture("fitpos");
+    let g = &serde_json::from_slice::<Value>(&fs::read(&fz).unwrap()).unwrap()["grid"];
+    let g36 = g.as_array().unwrap().iter().find(|x| x["theta_bits"] == json!(36)).unwrap();
+    assert_eq!((g36["anchors_in_passage_t_lt_qstart"].clone(), g36["anchors_in_question_t_ge_qstart"].clone()), (json!(2), json!(3)));
+    fs::remove_dir_all(&d).unwrap();
 }
 
 // ---- R4 planted conversation
@@ -221,4 +293,55 @@ fn decide_refuses_mixed_frozen() {
     let mut b = set(1185, 1140, 149);
     b["frozen_sha256"] = json!("cd");
     assert!(decide_values(&[("val", &set(1190, 1150, 150)), ("a3j", &b)]).is_err());
+}
+
+// ---- decide thresholds, at and just beside each boundary
+fn setn(r1: (u64, u64), r2: (u64, u64), r3: (u64, u64)) -> Value {
+    json!({"subcommand": "rows", "frozen_sha256": "ab",
+        "r1_anchor_recall": {"all": {"k": r1.0, "n": r1.1}}, "r2_value_coverage": {"all": {"k": r2.0, "n": r2.1}},
+        "r3_silence": {"nosrc_no_anchor_at_T": {"k": r3.0, "n": r3.1}}})
+}
+const GOOD: ((u64, u64), (u64, u64), (u64, u64)) = ((1190, 1200), (1190, 1200), (3000, 3000));
+fn verdict_of(s: Value) -> Verdict {
+    decide_values(&[("val", &s), ("a3j", &setn(GOOD.0, GOOD.1, GOOD.2))]).unwrap().0
+}
+/// Least k with Wilson lower bound >= thr at n (the bound itself is pinned by `wilson_known_values`).
+fn least_k(n: u64, thr: u64) -> u64 {
+    (0..=n).find(|&k| wilson_lb_ppm(k, n) >= thr).unwrap()
+}
+#[test]
+fn decide_r1_clear_boundary_is_95_percent_lower_bound() {
+    let k = least_k(1200, 950_000);
+    assert!(wilson_lb_ppm(k - 1, 1200) >= 940_000 && wilson_lb_ppm(k, 1200) < 951_000);
+    assert_eq!(verdict_of(setn((k, 1200), GOOD.1, GOOD.2)), Verdict::Clears);
+    assert_eq!(verdict_of(setn((k - 1, 1200), GOOD.1, GOOD.2)), Verdict::Partial);
+}
+#[test]
+fn decide_r2_clear_boundary_is_90_percent_lower_bound() {
+    let k = least_k(1200, 900_000);
+    assert_eq!(verdict_of(setn(GOOD.0, (k, 1200), GOOD.2)), Verdict::Clears);
+    assert_eq!(verdict_of(setn(GOOD.0, (k - 1, 1200), GOOD.2)), Verdict::Partial);
+}
+#[test]
+fn decide_r3_clear_boundary_is_95_percent_lower_bound() {
+    let k = least_k(3000, 950_000);
+    assert!(wilson_lb_ppm(k - 1, 3000) >= 940_000 && wilson_lb_ppm(k, 3000) < 951_000);
+    assert_eq!(verdict_of(setn(GOOD.0, GOOD.1, (k, 3000))), Verdict::Clears);
+    assert_eq!(verdict_of(setn(GOOD.0, GOOD.1, (k - 1, 3000))), Verdict::Partial);
+}
+#[test]
+fn decide_r1_fails_only_below_90_percent_point() {
+    assert_eq!(verdict_of(setn((1080, 1200), GOOD.1, GOOD.2)), Verdict::Partial, "exactly 90% is not a FAIL");
+    assert_eq!(verdict_of(setn((1079, 1200), GOOD.1, GOOD.2)), Verdict::Fails);
+}
+#[test]
+fn decide_r2_fails_only_below_70_percent_point() {
+    assert_eq!(verdict_of(setn(GOOD.0, (840, 1200), GOOD.2)), Verdict::Partial, "exactly 70% is not a FAIL");
+    assert_eq!(verdict_of(setn(GOOD.0, (839, 1200), GOOD.2)), Verdict::Fails);
+}
+#[test]
+fn decide_empty_sets() {
+    assert_eq!(verdict_of(setn((0, 0), GOOD.1, GOOD.2)), Verdict::Fails);
+    assert_eq!(verdict_of(setn(GOOD.0, (0, 0), GOOD.2)), Verdict::Fails);
+    assert_eq!(verdict_of(setn(GOOD.0, GOOD.1, (0, 0))), Verdict::Partial, "no no-source items can at best be PARTIAL");
 }
