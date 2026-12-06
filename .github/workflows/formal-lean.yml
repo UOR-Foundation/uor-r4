@@ -1,0 +1,43 @@
+name: formal-lean
+
+# Runs `formal/check.sh`: builds every Lean statement under formal/ and fails on any `sorry` or any
+# axiom beyond Lean's three standard ones. Mathematical claims about read mechanisms are accepted
+# only on this check (docs/program/OPERATING-MODEL.md section 5). Path-filtered and not a required
+# check: a red run is a claim that does not stand, to be fixed or withdrawn.
+on:
+  pull_request:
+    paths:
+      - 'formal/**'
+      - '.github/workflows/formal-lean.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'formal/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formal-lean-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Lean statements build, no sorry, standard axioms only
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install elan (the toolchain itself is pinned by formal/lean-toolchain)
+        run: |
+          set -euo pipefail
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: formal/check.sh
+        run: formal/check.sh

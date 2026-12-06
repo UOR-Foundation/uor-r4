@@ -2,6 +2,17 @@
 
 UOR-R4 builds a fast, non-transformer language model that predicts text with geometry and exact memory, served as an integer artifact on ordinary devices. It is pre-alpha: 1 of 8 milestones (M1–M8, issues #2029–#2036) is complete — M1 closed on 30 October 2026 — and no model holds a useful conversation. This page is onboarding for every agent; it summarizes, and never overrides, the charter.
 
+## The goal and the ladder (owner, 6 Dec 2026)
+
+Casey's goal, verbatim; only Casey sets it: **"a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL / we need a working model first / then we make it frontier"**. A working model answers prompts coherently, runs on a laptop and is built from the project's geometry.
+
+- **Ladder:** (1) synthetic mechanism tests in minutes (copy, induction, multi-query recall, paraphrased-key recall at 64, 512 and 4,096 tokens); (2) beat count tables on text; (3) answer prompts coherently; (4) recall told facts; (5) scale toward frontier. No unit runs above the lowest unpassed rung; today that is rung 1.
+- **Every ORDER names four things or does not run:** its rung; what it closes toward a working model; its published basis with numbers and its derivation (kernel, error and capacity bounds); a pre-registered gate that can fail.
+- **Machine-checked, never trust-me:** a claim stands only on a gate, a test, or a Lean proof for mathematics (`formal/check.sh`). No session's confidence is evidence.
+- **Honest reporting:** numbers against the bar, failures first, no promises. If every design fails a rung, say the approach may not work.
+
+Details and today's ladder state: [docs/program/OPERATING-MODEL.md](docs/program/OPERATING-MODEL.md).
+
 ## Read CHARTER.md first; it is the rules
 
 [CHARTER.md](CHARTER.md) is the single rule book. Where anything else disagrees with it, the charter wins.
@@ -51,7 +62,7 @@ Adapted from `uor/template-contract/2` (the `afflom/verdantUI` standard) on 5 De
 
 ## Where things are, how to work, harness basics
 
-Moved to [docs/start/ONBOARDING.md](docs/start/ONBOARDING.md). Read [docs/BRIEF.md](docs/BRIEF.md) first, then that page, then only your line's card in [docs/cards/](docs/cards/README.md). The one-line version: pick work from `PLAN.md`; run `uor-harness status` first; one unit per session with an ORDER and a REPORT; end every session on `uor-harness loop next`.
+Moved to [docs/start/ONBOARDING.md](docs/start/ONBOARDING.md). Read [docs/BRIEF.md](docs/BRIEF.md) first, then that page, then only your line's card in [docs/cards/](docs/cards/README.md). The one-line version: pick work on the lowest unpassed rung from `PLAN.md`; run `uor-harness status` first; one unit per session with an ORDER and a REPORT; end every session on `uor-harness loop next`.
 
 ## Compute
 
