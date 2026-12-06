@@ -221,13 +221,13 @@ Published softmax-free embeddings trained this way: Collobert and Weston (2008) 
 
 The read's maps act on trunk features `h`. For the allowed read family (per-coordinate masks and weights, butterflies, sign) the following bounds what a read can extract.
 
-**Theorem 6.1 (paraphrase information) [mine, Hoeffding].** Let coordinate i of the query code agree with the gold key's with probability `p₊,i` and with a distractor's with probability `p₋,i`, independently across i; `δ_i = p₊,i − p₋,i`. For the weighted Hamming score with weights `w_i`, top-1 fails with probability at most `(N−1)·exp(−(Σ w_i δ_i)²/(2 Σ w_i²))`, minimised at `w ∝ δ`, where it equals
+**Theorem 6.1 (paraphrase information) [mine, Hoeffding].** Let coordinate i of the query code agree with the gold key's with probability `p₊,i` and with a distractor's with probability `p₋,i`, independently across i; `δ_i = p₊,i − p₋,i`. For the weighted Hamming score with weights `w_i` such that `Σ w_i δ_i > 0`, top-1 fails with probability at most `(N−1)·exp(−(Σ w_i δ_i)²/(2 Σ w_i²))`, minimised at `w ∝ δ`, where it equals
 
 ```
 (N−1)·exp(−J/2),      J = Σ_i δ_i².
 ```
 
-*Machine check.* [`formal/ReadMath/Separation.lean`](../../formal/ReadMath/Separation.lean) proves the weighting step, `(Σ w_i δ_i)² ≤ (Σ w_i²)·J` with equality at `w = δ`, over integers. The tail bound, its value `exp(−J/2)` at `w = δ` and the union form are proved against mathlib in [`formal-mathlib/ReadMathProb/ParaphraseInfo.lean`](../../formal-mathlib/ReadMathProb/ParaphraseInfo.lean).
+*Machine check.* [`formal/ReadMath/Separation.lean`](../../formal/ReadMath/Separation.lean) proves the weighting step, `(Σ w_i δ_i)² ≤ (Σ w_i²)·J` with equality at `w = δ`, over integers. The condition `Σ w_i δ_i > 0` was missing from the first version of this theorem, which was false without it (`w = −δ`, one coordinate, `X ≡ 1`); formalising it exposed that. With the condition, the tail bound, its value `exp(−J/2)` at `w = δ` and the union form are proved against mathlib in [`formal-mathlib/ReadMathProb/ParaphraseInfo.lean`](../../formal-mathlib/ReadMathProb/ParaphraseInfo.lean).
 
 J is the exponent of a bound, not an information measure, and `w ∝ δ` minimises the bound, not the error (the error-optimal weights are log-likelihood ratios). It is still the right summary for a gate: it is additive over independent coordinates, zero for coordinates that do not distinguish paraphrase from non-paraphrase, and no weighting in the family raises it. For many coordinates with small gaps the 4.1 table calibrates what is needed for 95%: J of about 4.3, 5.8 and 7.2 at N = 64, 512 and 4,096.
 

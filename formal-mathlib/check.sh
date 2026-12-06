@@ -19,8 +19,10 @@ lake build --wfail
 
 # Spellings the axiom probe below cannot name, or that switch the kernel check off.
 # Mathlib adds `lemma` as a second keyword for theorems; the probe only lists `theorem`.
-if grep -rnE 'skipKernelTC|^[[:space:]]*(private|protected)[[:space:]]+(theorem|lemma)|^[[:space:]]+theorem|^[[:space:]]*(@\[[^]]*\][[:space:]]*)?lemma[[:space:]]' ReadMathProb; then
-  echo "formal-mathlib check: FAIL, declare statements as plain top-level \`theorem\` in namespace ReadMath; lemma, private, protected and skipKernelTC are refused" >&2
+# A declared `axiom` raises no warning, and `public theorem`, a `theorem` that does not start its
+# line (after a one-line docstring or `omit ... in`) would not be listed by the probe.
+if grep -rnE 'skipKernelTC|^[[:space:]]*(private|protected|public)[[:space:]]+(theorem|lemma)|^[[:space:]]+theorem|^[[:space:]]*(@\[[^]]*\][[:space:]]*)?lemma[[:space:]]|^[[:space:]]*axiom[[:space:]]|[^[:space:]].*[[:space:]]theorem[[:space:]]' ReadMathProb; then
+  echo "formal-mathlib check: FAIL, declare statements as plain top-level \`theorem\` in namespace ReadMath; axiom, lemma, private, protected, public theorem, a theorem not at the start of its line and skipKernelTC are refused" >&2
   exit 1
 fi
 
@@ -30,12 +32,23 @@ trap 'rm -f "$probe"' EXIT
 {
   echo "import ReadMathProb"
   # Every `theorem` declared under ReadMathProb/ is probed; none can be skipped.
-  grep -rhoE '^(@\[[^]]*\][[:space:]]*)?theorem +[A-Za-z0-9_.]+' ReadMathProb | awk '{print "#print axioms ReadMath." $NF}'
+  grep -rhoE "^(@\[[^]]*\][[:space:]]*)?theorem +[A-Za-z0-9_.']+" ReadMathProb | awk '{print "#print axioms ReadMath." $NF}'
 } > "$probe"
 
 count="$(grep -c '^#print axioms' "$probe" || true)"
 if [ "$count" -eq 0 ]; then
   echo "formal-mathlib check: no theorems found; refusing to pass an empty check" >&2
+  exit 1
+fi
+
+# The probed names must be exactly the statements README.md lists. Adding or renaming a theorem
+# means updating this list and the README table in the same change.
+expected="bit_law_pairwise bit_law_union bit_law_union_le_eps paraphrase_info_cauchy_schwarz paraphrase_info_optimal paraphrase_info_union paraphrase_info_weighted weighted_margin_tail"
+probed="$(grep '^#print axioms' "$probe" | sed 's/^#print axioms ReadMath\.//' | sort | tr '\n' ' ' | sed 's/ $//')"
+if [ "$probed" != "$expected" ]; then
+  echo "formal-mathlib check: FAIL, probed theorems differ from the expected list" >&2
+  echo "  probed:   $probed" >&2
+  echo "  expected: $expected" >&2
   exit 1
 fi
 

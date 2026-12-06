@@ -33,8 +33,11 @@ Notes on the statements.
   theorem covers the equality case and more.
 - No "weights not all zero" hypothesis is needed: `Σ w_i δ_i > 0` already forces it.
 - `n = 0` is allowed in `bit_law_pairwise`: the bound is then `1`.
-- Measurability is the only hypothesis added to the paper statement. It is a.e.-measurability,
-  the weakest form mathlib's Hoeffding lemma accepts.
+- Measurability is the only hypothesis added to Thm 4.2. It is a.e.-measurability, the weakest
+  form mathlib's Hoeffding lemma accepts. Thm 6.1 also needs `Σ w_i δ_i > 0`, which READ-MATH's
+  first statement of it omitted and without which it is false (take `w = −δ`, one coordinate,
+  `X ≡ 1`: the failure probability is 1, the claimed bound `exp(−1/2)`). Writing the Lean
+  statement is what exposed this; READ-MATH now states the condition.
 - The proofs use mathlib's `hasSubgaussianMGF_of_mem_Icc` (Hoeffding's lemma) and
   `HasSubgaussianMGF.measure_sum_ge_le_of_iIndepFun` (Hoeffding's inequality) from
   `Mathlib/Probability/Moments/SubGaussian.lean`, applied to `−w_i (X_i − E[X_i])`.
@@ -52,8 +55,9 @@ TMPDIR=~/work/claude/formal-mathlib/tmp formal-mathlib/check.sh
 ```
 
 `check.sh` fetches mathlib's prebuilt cache (`lake exe cache get`), builds with `--wfail`,
-refuses `sorry`, `lemma`, `private`/`protected` statements and `skipKernelTC`, runs
-`#print axioms` on every `theorem`, and fails on any axiom other than `propext`,
+refuses `sorry`, `axiom`, `lemma`, `private`/`protected`/`public theorem` spellings, a
+`theorem` that does not start its line and `skipKernelTC`, requires the probed names to equal
+the eight in the table above, runs `#print axioms` on every `theorem`, and fails on any axiom other than `propext`,
 `Classical.choice`, `Quot.sound`, on a missing axiom report, or on zero theorems. Mathlib is
 never built from source. Wick's `/tmp` has a quota, so point `TMPDIR` at a work folder.
 `elan` is in `~/.elan/bin`; the script adds it to `PATH` if `lake` is not already there.
