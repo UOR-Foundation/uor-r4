@@ -1,0 +1,5 @@
+$ claude509-census decide /home/callard/work/claude/c509/out/a3-val.json /home/callard/work/claude/c509/out/a3j.json
+error: cannot read /home/callard/work/claude/c509/out/a3-val.json: No such file or directory (os error 2)
+exit 2
+
+decide NOT RUN to a verdict: a3-val.json and a3j.json do not exist, because fit-theta found no theta on the grid and rows refuses a null theta. No CLEARS, FAILS or PARTIAL line was printed.

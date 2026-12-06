@@ -24,14 +24,30 @@ host wick, 32 cores, load average ~24 from other sessions at start. cargo 1.97.1
      22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf  c502/out-a3/val-r1/rows.jsonl   (1200 real, 150 nosrc)
      112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1  c504/a3j-r1/rows.jsonl          (1200 real, 0 nosrc)
 
-4  claude509-census unigram /mnt/plexpool/uor-r4-archive/c506/out/S250.tokens.u16 ~/work/claude/c509/out/unigram.u64   (1.2 s)
-     error: token stream: token id 20309 at position 0 is not below 4096      exit 2, nothing written
-   STOPPED: the stream has a 64-byte UORT header. See stream-format-stop.txt.
-     afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264  S250.tokens.u16 (499975842 bytes)
+4  First attempt on the raw file: error "token id 20309 at position 0 is not below 4096", exit 2 (64-byte UORT
+   header; see stream-format-stop.txt and its addendum). Then, on the stripped payload:
+   claude509-census unigram ~/work/claude/c509/scratch/S250.payload.u16 ~/work/claude/c509/out/unigram.u64    (0.39 s)
+     "unigram: 249987889 tokens, sha256 e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1"  (32768 bytes)
+     afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264  S250.tokens.u16 (499975842 bytes, with header)
+     2f95f28ad80ac95d726edf122a09fd4a843e7388acd0f4d4db97feb0d0f0059d  S250.payload.u16 (bytes 64.., 499975778 bytes)
 
-5  fit-theta: NOT RUN (needs unigram.u64). Theta is not frozen.
-6  rows a3-val, rows a3j: NOT RUN.
-7  base: NOT RUN. dev-tune.tokens.u16 has the same 64-byte header and `base` would not reject it.
-     75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a  dev-tune.tokens.u16 (21620238 bytes)
-8  told: see told-not-run.txt.
-9  decide: NOT RUN.
+5  claude509-census fit-theta ~/work/claude/c502/out-a3/train-r1 ~/work/claude/c509/out/unigram.u64 ~/work/claude/c509/out/frozen.json   (0.11 s)
+     "error: no θ on the grid reaches 98% anchor recall; frozen.json records the grid with theta null"   exit 2
+     Best recall on A3 TRAIN real items: 4702/5000 = 94.04% (Wilson lb 93.35%) at 4 to 16 bits; 92.98% at 18; falls to 9.44% at 40.
+     frozen.json sha256 9934bba2eeba4fde6be9838047882290534f608b34f9aa0cf4eac05b4ac79530. Run once; not rerun.
+
+6  claude509-census rows .../c502/out-a3/val-r1 unigram.u64 frozen.json a3-val.json
+   claude509-census rows .../c504/a3j-r1       unigram.u64 frozen.json a3j.json
+     both: "error: frozen.json: `theta` is null or missing (no θ on the grid reached the recall rule); nothing can be counted"  exit 2
+     No a3-val.json, no a3j.json. Neither decision set was read by the tool.
+
+7  claude509-census base ~/work/claude/c509/scratch/dev-tune.payload.u16 ~/work/claude/c509/out/base.json   (0.53 s)
+     75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a  dev-tune.tokens.u16 (21620238 bytes, with header)
+     27099bbe04ef63a216fe7e0200c4c01bbb9b5c8cb2bca42682861c1a1809eddd  dev-tune.payload.u16 (bytes 64.., 21620174 bytes)
+     base.json sha256 fbca367da35d4c01ae648f5b0a24b1502587943d4a68c711573b532aa72e8f6d. DEV-tune only; DEV-test not touched.
+
+8  told: NOT RUN. See told-not-run.txt.
+
+9  claude509-census decide a3-val.json a3j.json: inputs do not exist; no verdict line. See decide.txt.
+
+Raw tool output for steps 4 to 7: run.log.
