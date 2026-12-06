@@ -2,6 +2,8 @@
 
 M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [TRUNK-SPEC.md](TRUNK-SPEC.md) says what it must be and [TRUNK-PLAN.md](TRUNK-PLAN.md) orders the units. Numbers below come from the PRs named, which win over this page.
 
+**6 Dec 2026 18:25Z, owner:** the lab runs on the goal lock and the five-rung ladder in [OPERATING-MODEL.md](OPERATING-MODEL.md). Lowest unpassed rung: **1** (synthetic mechanism tests). No unit runs above it; rows below that sit on rungs 2 to 5 are paused or finishing with no follow-up, as listed in section 7 of that page.
+
 ## Closed (configurations only; closing a mechanism is the owner's, CHARTER 4.1)
 | Line | Result | Where |
 |---|---|---|
