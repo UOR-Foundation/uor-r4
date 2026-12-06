@@ -28,3 +28,6 @@ P0 is running. P1 starts now on CPU and needs nothing from P0. P2's crate work s
 
 ## Standing rules for these units
 One arm, one size, one decision table per unit. No sealed panel is read before the model is frozen and committed (`docs/program/panels.md`). Controls are count tables on the same tokens. Every number is reported with its unfavourable twin.
+
+## P1 result (6 Dec, claude-509 and claude-510)
+claude-509 as specified did not reach its decision sets: anchor recall on A3 TRAIN was 94.04% at best against a 98% fit rule. claude-510, the one registered follow-up (anchors only from repeats inside the question sentence), read the decision sets once: anchor recall 1,200/1,200 and 1,199/1,200, value coverage the same, lower bounds 99.5% or better on both sets; silence on no-source items 141/150, lower bound 88.99% against a 95% bar. **NOT CLEARED.** The census line is closed. C5 and C6 are met on generator text; C7 is not met by the address alone. P2 does not start on the plan's authority; it is with the owner as a choice.

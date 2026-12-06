@@ -24,3 +24,5 @@ Read probes and hand reads on the frozen checkpoint; variants of bets 1 to 3; fu
 
 ## Open for the owner
 None blocking. D95 and D96 numbers await the maintainer's entry in docs/integration/DECISIONS.md.
+
+- 6 Dec, P1 census (claude-509, claude-510): NOT CLEARED. Name found and value covered on 99.9% or more of A3 validation and A3J items with no labels; silence on no-source items 141/150 (lower bound 88.99%, bar 95%). Census line closed; building session rows in the model is an owner choice.
