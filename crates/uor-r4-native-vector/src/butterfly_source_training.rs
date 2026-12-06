@@ -90,11 +90,17 @@ impl ButterflyV4Model {
         } else {
             Vec::new()
         };
+        let ctx = if self.has_context_rows() {
+            crate::butterfly_context_rows::context_rows_for_stream(&tokens)
+        } else {
+            Vec::new()
+        };
         let mut state = self.new_session();
         self.accumulate_sequence_grad_inner(
             &tokens,
             &mask,
             &rows,
+            &ctx,
             &mut state.carry,
             &mut state.shift_hist,
             false,
