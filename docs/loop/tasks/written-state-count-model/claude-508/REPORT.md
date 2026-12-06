@@ -3,6 +3,8 @@
 Run under `ORDER.md` and `PROTOCOL.md` (with amendments 6a, 6b and the S build notes, all pushed before the runs they govern). Three arm-X runs and one side-arm run, each once, no rerun, no flag changed. Integer only. No model, tape or token file is in git. Numbers are micro-BPB on c420 DEV-tune (10,807,417 targets, 2,670 records) from bet 3's `claude500-q0` scorer at k = 0 (picked by `scale` on the last 64 TRAIN records for every model, before any DEV-tune number); bands are the record bootstrap, 1,000 resamples, seed 4390. "Diff" is the model minus the other, so a positive number means the model is worse.
 
 ## Negatives first
+**Erratum (6 Dec 2026, from claude-520):** the collision fractions in negative 4 below (5.6% / 35% / 57%) were counted per probe, although both probes of a length share one block of rows. Counted on the shared rows they are 8.9% / 41.1% / 61.9%. The correction strengthens negative 4 and changes no other number here. See `../claude-520/REPORT.md`.
+
 1. **The arm does not beat the two-token count table. Rule (1) fails on all three seeds, so by the ORDER the arm is closed at this size and budget.** D2 is +0.021 bits per byte with its whole band above zero on every seed.
 2. **It captures none of the third token's value**, the target the coordinator named (6 Dec 02:28Z): c = −0.13 on all targets and −0.41 on novel targets (below zero means the arm is still behind the two-token table). It is 0.19 behind the three-token table.
 3. **It is worse than the two-token table where memorising cannot help.** On novel targets D2 is +0.058. On targets whose two-token context never occurs in the training slice (94,590 targets) the seed-20261128 model is +0.237 behind the table inside that bin,.
