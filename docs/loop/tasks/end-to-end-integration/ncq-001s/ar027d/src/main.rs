@@ -1161,6 +1161,122 @@ fn finite_difference_theta_probe(m: &ButterflyV4Model, c: &Case) {
     "straight_through_derivative_not_exact_discrete_jacobian":true}),
     );
 }
+/// AR027w: entirely frozen saved-original-score ablation using the ORIGINAL
+/// Rust 64-way head loss kernel. It does not perform a second model forward,
+/// change original copy gate, run BPTT, or instantiate a no-copy runtime model.
+fn ar027w_saved_native_head_loss(model:&ButterflyV4Model,input:&str,topology:&str) {
+    use std::io::{BufRead,BufReader};
+    use uor_r4_native_vector::butterfly_rotor::loss_and_grad_64;
+    let bytes=fs::read(input).expect("original AR027v receipt");
+    let receipt_sha=sha(&bytes);
+    let reader=BufReader::new(std::io::Cursor::new(bytes));
+    let vec64=|v:&Value,key:&str|->[i32;64] {
+        let array=v[key].as_array().expect("original recorded score row");
+        assert_eq!(array.len(),64);
+        array.iter().map(|x|i32::try_from(x.as_i64().unwrap()).unwrap())
+            .collect::<Vec<_>>().try_into().unwrap()
+    };
+    let mut cases=0usize;
+    let mut records=0usize;
+    for text in reader.lines() {
+        let line=text.unwrap();
+        let v:Value=serde_json::from_str(&line).unwrap();
+        if v["stage"] != "AR027V_ORIGINAL_PROJECTED" {
+            continue;
+        }
+        records+=1;
+        assert_eq!(v["topology"],topology);
+        assert!([0,2,3].contains(&v["article"].as_u64().unwrap()));
+        assert_eq!(v["source_labels_posthoc_only"],true);
+        assert_eq!(v["original_forward_and_BPTT_unchanged"],true);
+        let tc=v["true_coarse_cell"].as_u64().unwrap() as usize;
+        let wc=v["wrong_coarse_cell"].as_u64().unwrap() as usize;
+        let tf=v["true_fine_slot"].as_u64().unwrap() as usize;
+        let wf=v["wrong_fine_slot"].as_u64().unwrap() as usize;
+        assert_eq!(tc,v["true_slot"].as_u64().unwrap() as usize/64);
+        assert_eq!(wc,v["wrong_slot"].as_u64().unwrap() as usize/64);
+        assert_ne!(tc,wc);
+        let mc=vec64(&v,"native_original_full_coarse_mixed");
+        let rc=vec64(&v,"native_original_full_coarse_raw");
+        let mt=vec64(&v,"native_original_true_cell_fine_mixed");
+        let rt=vec64(&v,"native_original_true_cell_fine_raw");
+        let mw=vec64(&v,"native_original_wrong_cell_fine_mixed");
+        let rw=vec64(&v,"native_original_wrong_cell_fine_raw");
+        let calc=|scores:&[i32;64],target:usize|{
+            loss_and_grad_64(scores,target,model.cfg.loss_kind).0
+        };
+        let mixed_true_coarse=calc(&mc,tc);
+        let mixed_wrong_coarse=calc(&mc,wc);
+        let mixed_true_fine=calc(&mt,tf);
+        let mixed_wrong_fine=calc(&mw,wf);
+        // Hard gate: exact original native mixed-head receipt consistency.
+        assert_eq!(mixed_true_coarse,v["native_true_coarse_loss"].as_u64().unwrap());
+        assert_eq!(mixed_wrong_coarse,v["native_wrong_coarse_loss"].as_u64().unwrap());
+        assert_eq!(mixed_true_fine,v["native_true_fine_loss"].as_u64().unwrap());
+        assert_eq!(mixed_wrong_fine,v["native_wrong_fine_loss"].as_u64().unwrap());
+        let mixed_true=mixed_true_coarse.checked_add(mixed_true_fine).unwrap();
+        let mixed_wrong=mixed_wrong_coarse.checked_add(mixed_wrong_fine).unwrap();
+        assert_eq!(mixed_true,v["native_original_true_NTP_loss"].as_u64().unwrap());
+        assert_eq!(mixed_wrong,v["native_original_wrong_NTP_loss"].as_u64().unwrap());
+        let raw_true_coarse=calc(&rc,tc);
+        let raw_wrong_coarse=calc(&rc,wc);
+        let raw_true_fine=calc(&rt,tf);
+        let raw_wrong_fine=calc(&rw,wf);
+        let raw_true=raw_true_coarse.checked_add(raw_true_fine).unwrap();
+        let raw_wrong=raw_wrong_coarse.checked_add(raw_wrong_fine).unwrap();
+        let advantage_mixed=i128::from(mixed_wrong)-i128::from(mixed_true);
+        let advantage_raw=i128::from(raw_wrong)-i128::from(raw_true);
+        let source_vote=|slot:u64|{
+            v["native_copy_slots_by_head"].as_array().unwrap().iter()
+                .flat_map(|h|h.as_array().unwrap())
+                .any(|entry| {
+                    let pair=entry.as_array().unwrap();
+                    pair[0].as_u64().unwrap()==slot && pair[1].as_i64().unwrap()>0
+                })
+        };
+        cases+=1;
+        emit(json!({"stage":"AR027W_ORIGINAL_RUST_HEAD_LOSS_ABLATION",
+            "topology":topology,
+            "article":v["article"],"reverse":v["reverse"],
+            "swap":v["swap"],"side":v["side"],
+            "true_target":v["true_target"],"wrong_target":v["wrong_target"],
+            "true_coarse_cell":tc,"wrong_coarse_cell":wc,
+            "true_fine_slot":tf,"wrong_fine_slot":wf,
+            "copy_coarse_gates":v["native_copy_coarse_gates_q15"],
+            "copy_fine_gates":v["native_copy_fine_gates_q15"],
+            "copy_votes_true_token":source_vote(v["true_slot"].as_u64().unwrap()),
+            "copy_votes_wrong_token":source_vote(v["wrong_slot"].as_u64().unwrap()),
+            "original_mixed_true_coarse":mixed_true_coarse,
+            "original_mixed_true_fine":mixed_true_fine,
+            "original_mixed_wrong_coarse":mixed_wrong_coarse,
+            "original_mixed_wrong_fine":mixed_wrong_fine,
+            "original_mixed_true_loss":mixed_true,"original_mixed_wrong_loss":mixed_wrong,
+            "counterfactual_raw_true_coarse":raw_true_coarse,
+            "counterfactual_raw_true_fine":raw_true_fine,
+            "counterfactual_raw_wrong_coarse":raw_wrong_coarse,
+            "counterfactual_raw_wrong_fine":raw_wrong_fine,
+            "counterfactual_raw_true_loss":raw_true,
+            "counterfactual_raw_wrong_loss":raw_wrong,
+            "original_wrong_minus_true_advantage":advantage_mixed.to_string(),
+            "no_output_copy_wrong_minus_true_advantage":advantage_raw.to_string(),
+            "copy_effect_on_advantage":(advantage_mixed-advantage_raw).to_string(),
+            "copy_effect_on_true_loss":(i128::from(mixed_true)-i128::from(raw_true)).to_string(),
+            "copy_effect_on_wrong_loss":(i128::from(mixed_wrong)-i128::from(raw_wrong)).to_string(),
+            "original_greedy_true_BPE":v["native_original_greedy_BPE"]==v["true_target"],
+            "source_labels_grade_only":true,"original_native_mixed_loss_exact_parity":true,
+            "counterfactual_score_only_not_no_copy_inference":true
+        }));
+    }
+    assert_eq!(records,24);
+    assert_eq!(cases,24);
+    emit(json!({"stage":"AR027W_ABLATION_COMPLETE",
+       "topology":topology,"original_input_sha256":receipt_sha,
+       "loss_kind":format!("{:?}",model.cfg.loss_kind),
+       "native_original_loss_kernel":"butterfly_rotor::loss_and_grad_64",
+       "original_native_cases":cases,
+       "S21_TEST_unopened":true,"no_model_promotion":true,
+       "no_native_inference_or_BPTT_modification":true}));
+}
 fn main() {
     let args = env::args().collect::<Vec<_>>();
     assert!(args.len()==3 || args.len()==4, "usage: model tokenizer [none|ring1|ring7]");
@@ -1188,6 +1304,12 @@ fn main() {
     "strict_gate":{"physical_reciprocal_at_least":2,"generated_reciprocal_at_least":1,
       "second_presented_BPE_at_least":1,"ordinary4_nondegradation":true}}),
     );
+    if let Ok(saved_path)=env::var("AR027W_SAVED_ORIGINAL_NATIVE_SCORES") {
+        assert!(matches!(coupling,"ring1"|"ring7"));
+        ar027w_saved_native_head_loss(&model,&saved_path,coupling);
+        assert_eq!(sha(&model.to_bytes()),MODEL);
+        return;
+    }
     let mut identity = model.clone();
     identity
         .enable_research_relation_transport([0i16; 32])
