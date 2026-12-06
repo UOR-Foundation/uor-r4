@@ -3008,7 +3008,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             *m = 1;
         }
         let cold_adam =
-            uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros(cold_model.cfg);
+            uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&cold_model);
         let cold_gpu = cuda_backend::gpu::CudaV4ButterflyEngine::new(&cold_model, &cold_adam, 1, 1)?;
         let (gpu_masses, gpu_greedy) =
             cold_gpu.eval_records(&seq, &eval_mask, &[0u64], &[seq.len() as u32], false)?;
