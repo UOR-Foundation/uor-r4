@@ -9,12 +9,12 @@ The obvious idea fails on the count. Replace the last two lifting stages of a bu
 | Per 4 lanes | Lifting, 2 stages | Quaternion product |
 |---|---|---|
 | 64-bit multiplies | 4 pairs × 3 = 12 | 16 (`quat_mul_q15`, line 236) |
-| Free parameters | 12 shear values | 3 (a unit quaternion from a tangent vector, `unit_quat_wide_q15`) or 4 raw |
+| Free parameters | 4 (one learned shear `alpha` per pair; `beta` is a derived table, line 431) | 3 (a unit quaternion from a tangent vector, `unit_quat_wide_q15`) or 4 raw |
 | Synchronisations | 2 | 1 |
 | Shared loads and stores per lane | 2 each | 1 each |
 | Exactly invertible in integers | yes | no |
 
-So at equal lanes a quaternion step has 33% more multiplies and a quarter of the parameters. A gain, if any, is not in the multiply count.
+So at equal lanes a quaternion step has 33% more multiplies and a similar parameter count (3 against 4). A gain, if any, is not in the multiply count.
 
 ## What changed
 
@@ -33,18 +33,18 @@ Candidate places, in order of promise:
 
 1. **Radix-4 mixing stage in place of two radix-2 lifting stages** (the table above). Multiplies rise 12 → 16 per 4 lanes; syncs and shared traffic halve. For d512 a full pass becomes 4 radix-4 stages and one radix-2 stage: 17.5 d = 8,960 multiplies against 6,912 (+30%), but 5 syncs against 9. Whether that wins depends on whether the pass is sync- or multiply-bound; the E15 counters (item 2) decide that, and until they exist this stays a hypothesis. Octonions go further and worsen the count: 64 multiplies per 8 lanes is 2.67 per lane per bit mixed against 1.5 for lifting and 2.0 for a quaternion.
 2. **Quaternion product in place of the ReGLU elementwise product**: u·g per lane (1 multiply) becomes a Hamilton product per 4-lane group (16 multiplies, 4 per lane, +3). This adds cross-lane mixing inside the FF at no sync cost and is bilinear like ReGLU, but it removes the `u ≤ 0` gate, which is the FF's only nonlinearity besides the product itself, so the equal-quality test must include a ReLU-on-u variant. It raises FF multiplies; it can only pay by letting a layer drop lifting passes (a quality question, not a count question).
-3. **Replacing the Hamilton gate with an octonion state**: octonion multiplication is not associative, so the backward pass's reuse of `quat_mul` identities (lines 3235–3276, which use `a·b` and `conj(a)·b` as adjoints) does not carry over: the adjoint of a left octonion product is correct, but a three-factor chain such as `conj(q)·(keep·u·h + g·k·x)` is parenthesisation-dependent and must be written out per term. Cost 64 multiplies per 8 lanes against 3 × 16 per 4 lanes today, so +33% on the gate's share of a tenth of the layer.
+3. **Replacing the Hamilton gate with an octonion state**: octonion multiplication is not associative, so the backward pass's reuse of `quat_mul` identities (lines 3235–3276, which use `a·b` and `conj(a)·b` as adjoints) is not the obstacle: octonions are a composition algebra, so the adjoint identities (⟨xy,z⟩ = ⟨x, z·conj(y)⟩ = ⟨y, conj(x)·z⟩) still hold, and the forward pass is already fully parenthesised, so the chain rule applies step by step. What non-associativity costs is meaning: unit octonions are not a group, so rotor updates across time steps no longer compose as rotations. Cost: one octonion product is 64 multiplies per 8 lanes against 96 for today's three quaternion products per 8 lanes; a gate with three octonion products is 192 per 8 lanes (+100%), on a share that is under a tenth of the layer.
 
 ## Risks that could still kill the unit
 
 - **Exact reversibility.** `block_lifting_backward` rebuilds each stage's input from its output (the `x_out` argument), which is why V4 saves no butterfly activations. Integer lifting is exactly reversible; a rounded quaternion rotation is not (each coordinate is a `round_shift_q15` of a sum of four products). Options: save the radix-4 stage inputs (shared memory or global traffic that the current design avoids), or factor the rotation into six lifting Givens (18 multiplies, worse than the 12 it replaces). This is the likeliest killer of idea 1.
 - **Charter §3.3.** A structured 4×4 product is not a dense matmul, and the existing gate already uses hand-written products of this size; an owner reading is still wanted before any build, since a radix-4 mixing stage is closer to a small dense block than a 2-lane Givens is.
-- **Parameter count.** A unit quaternion carries 3 values for 4 lanes against 12; "equal quality" at equal parameters is not equal capacity. The test below holds layers and dim fixed and lets parameters differ, and reports both.
-- **Pair kernel (claude-514).** Any change to the layer body changes register use; the claude-514 kernel runs at 255 registers, 1 block per SM.
+- **Parameter count.** A unit quaternion carries 3 values for 4 lanes against 4 for two lifting stages, so parity is close; the test below holds layers and dim fixed and reports parameter counts.
+- **Pair kernel (claude-514).** Any change to the layer body changes register use; the claude-514 REPORT records the paired kernel at 255 registers, 1 block per SM.
 
 ## Measurements
 
-None. This note contains no measurement. The counts above are reproducible with `grep -n "quat_mul_q15\|block_lifting_forward\|reglu_forward_q15" butterfly_kernels_v4.cu`.
+None. This note contains no measurement. The counts above are read from the kernel at the named lines (`quat_mul_q15` 236, `block_lifting_forward` 463, `reglu_forward_q15` 205, the layer call sites 2660–2735, the gate 2670–2700).
 
 ## Checks run at the head
 
