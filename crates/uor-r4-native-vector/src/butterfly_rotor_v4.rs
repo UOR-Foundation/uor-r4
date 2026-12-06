@@ -75,6 +75,11 @@ pub const UORBFY04_KV_HEADS4_FLAG: u8 = 16;
 /// section follows every other block: the number of attention layers (u32), their indices
 /// (u32 each), then per block `norm`, `wq`, `wk`, `wv`, `wo`, `gq`, `gk`, `g`.
 pub const UORBFY04_ATTN_FLAG: u8 = 32;
+/// Header block bit 6: the copy read picks only from session rows (claude-511). Needs bit 2.
+/// Its section follows every other block: `theta` (u64), `k`, `w`, `max_run` (u32 each),
+/// `sentence_end`, `bos` (u16 each), the user marker and the assistant marker (u32 length, then
+/// u16 tokens), then the surprisal table (`vocab` u64 values).
+pub const UORBFY04_SESSION_ROWS_FLAG: u8 = 64;
 pub const UORBFY04_VERSION: u32 = 1;
 
 /// Carry band code `0`: no bands. It writes the header byte every earlier artifact has.
@@ -499,7 +504,6 @@ pub struct ButterflyV4Model {
     pub attn: Option<TrunkAttnStack>,
     /// Session rows (claude-511): when set, the copy read picks only from the computed candidate
     /// positions and stays out of the residual. `None` keeps the model exactly as before.
-    // TODO(claude-511): serialize session-row config in the model file
     pub session_rows: Option<SessionRowsConfig>,
 }
 
@@ -1135,9 +1139,30 @@ impl CopyVotes {
 }
 
 /// Half of the gate's range: at or above it the fine vote is let through under session rows.
+/// Longest marker a model file may declare.
+pub const SESSION_ROWS_MARKER_LIMIT: usize = 16;
+/// Half of the gate's range (see [`fine_gate`]).
 pub const SESSION_ROWS_GATE_HALF: i32 = 16384;
 /// Right shift of the gate's local-label term `(g - y * 32768)` (claude-511, fixed before any run).
 pub const SESSION_ROWS_HINGE_SHIFT: u32 = 3;
+
+/// Most anchors, and most candidate positions per anchor, a model may declare.
+pub const SESSION_ROWS_SPAN_LIMIT: usize = 64;
+
+/// A session-row config this model can run: one surprisal per token and bounded spans.
+fn check_session_rows(cfg: &SessionRowsConfig, vocab: usize) -> Result<()> {
+    if cfg.table.len() != vocab {
+        return Err(invalid("session-row surprisal table length differs from the vocabulary"));
+    }
+    if cfg.k == 0 || cfg.k > SESSION_ROWS_SPAN_LIMIT || cfg.w == 0 || cfg.w > SESSION_ROWS_SPAN_LIMIT {
+        return Err(invalid("session-row anchor count or window out of range"));
+    }
+    if cfg.user_marker.len() > SESSION_ROWS_MARKER_LIMIT || cfg.assistant_marker.len() > SESSION_ROWS_MARKER_LIMIT {
+        return Err(invalid("session-row marker length out of range"));
+    }
+    SessionRowsState::new(cfg)?;
+    Ok(())
+}
 
 fn fine_gate(g: i32, once: bool) -> i32 {
     if !once {
@@ -1677,10 +1702,10 @@ impl ButterflyV4Model {
     /// Restrict the copy read to the session-row candidates of `cfg` and keep it out of the
     /// residual. Needs the read; sessions made before this call do not carry the state.
     pub fn enable_session_rows(&mut self, cfg: SessionRowsConfig) -> Result<()> {
-        if self.kv.is_none() {
-            return Err(invalid("session rows need the in-context read"));
+        if self.kv.as_ref().is_none_or(|kv| kv.copy.is_none()) {
+            return Err(invalid("session rows need the in-context read and its copy gate"));
         }
-        SessionRowsState::new(&cfg)?;
+        check_session_rows(&cfg, self.cfg.vocab)?;
         self.session_rows = Some(cfg);
         Ok(())
     }
@@ -3742,6 +3767,10 @@ impl ButterflyV4Model {
         if self.attn.is_some() {
             blocks |= UORBFY04_ATTN_FLAG;
         }
+        // Bit 6: the copy read picks only from session rows (claude-511).
+        if self.session_rows.is_some() {
+            blocks |= UORBFY04_SESSION_ROWS_FLAG;
+        }
         out.push(blocks);
         out.push(0u8);
         out.extend_from_slice(&lp.to_le_bytes());
@@ -3826,6 +3855,20 @@ impl ButterflyV4Model {
                 push_i16(&mut out, &b.gq_q12);
                 push_i16(&mut out, &b.gk_q12);
                 push_i16(&mut out, &b.g_q12);
+            }
+        }
+        if let Some(r) = &self.session_rows {
+            out.extend_from_slice(&r.theta.to_le_bytes());
+            for v in [r.k, r.w, r.max_run] {
+                out.extend_from_slice(&(v as u32).to_le_bytes());
+            }
+            push_u16(&mut out, &[r.sentence_end, r.bos]);
+            for marker in [&r.user_marker, &r.assistant_marker] {
+                out.extend_from_slice(&(marker.len() as u32).to_le_bytes());
+                push_u16(&mut out, marker);
+            }
+            for &v in &r.table {
+                out.extend_from_slice(&v.to_le_bytes());
             }
         }
         let checksum = Self::fnv1a_64(&out);
@@ -3920,8 +3963,10 @@ impl ButterflyV4Model {
                 | UORBFY04_COPY_FLAG
                 | UORBFY04_ADVANCE_FLAG
                 | UORBFY04_KV_HEADS4_FLAG
-                | UORBFY04_ATTN_FLAG)
+                | UORBFY04_ATTN_FLAG
+                | UORBFY04_SESSION_ROWS_FLAG)
             || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
+            || (block_flags & UORBFY04_SESSION_ROWS_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
             || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
             || (block_flags & UORBFY04_KV_HEADS4_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
         {
@@ -4152,6 +4197,47 @@ impl ButterflyV4Model {
         } else {
             None
         };
+        let session_rows = if block_flags & UORBFY04_SESSION_ROWS_FLAG != 0 {
+            let read_u64 = |c: &mut usize| -> Result<u64> {
+                let s = body.get(*c..*c + 8).ok_or_else(|| invalid("truncated u64"))?;
+                *c += 8;
+                Ok(u64::from_le_bytes(s.try_into().map_err(|_| invalid("u64 slice"))?))
+            };
+            let theta = read_u64(&mut cur)?;
+            let k = read_u32(&mut cur)? as usize;
+            let w = read_u32(&mut cur)? as usize;
+            let max_run = read_u32(&mut cur)? as usize;
+            let ends = read_u16_vec(&mut cur, 2)?;
+            let mut markers = Vec::with_capacity(2);
+            for _ in 0..2 {
+                let n = read_u32(&mut cur)? as usize;
+                if n == 0 || n > SESSION_ROWS_MARKER_LIMIT {
+                    return Err(invalid("UORBFY04 session-row marker length out of range"));
+                }
+                markers.push(read_u16_vec(&mut cur, n)?);
+            }
+            let mut table = Vec::with_capacity(vocab);
+            for _ in 0..vocab {
+                table.push(read_u64(&mut cur)?);
+            }
+            let assistant_marker = markers.pop().unwrap_or_default();
+            let user_marker = markers.pop().unwrap_or_default();
+            let rows = SessionRowsConfig {
+                theta,
+                k,
+                w,
+                max_run,
+                table,
+                sentence_end: ends[0],
+                user_marker,
+                assistant_marker,
+                bos: ends[1],
+            };
+            check_session_rows(&rows, vocab)?;
+            Some(rows)
+        } else {
+            None
+        };
         if cur != body.len() {
             return Err(invalid("trailing bytes in UORBFY04 payload"));
         }
@@ -4172,7 +4258,7 @@ impl ButterflyV4Model {
             lookback_emb,
             kv,
             attn,
-            session_rows: None,
+            session_rows,
         })
     }
 }
@@ -7327,6 +7413,46 @@ mod kv_tests {
         let gkv = grad.g_kv.as_ref().unwrap();
         assert!(gkv.o_gain.iter().all(|&g| g == 0));
         assert!(gkv.copy_w.iter().any(|&g| g != 0), "the gate is credited through the vote");
+    }
+
+    #[test]
+    fn session_rows_model_codec_is_lossless_and_needs_the_gate() {
+        let m = rows_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG | UORBFY04_SESSION_ROWS_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back.session_rows, Some(rows_cfg()));
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // Without session rows the file is the copy-pointer file, byte for byte.
+        let mut plain = m.clone();
+        plain.session_rows = None;
+        let pb = plain.to_bytes();
+        assert_eq!(pb, live_copy_model().to_bytes());
+        let section = 8 + 3 * 4 + 2 * 2 + 2 * (4 + 2 * 2) + 256 * 8;
+        assert_eq!(bytes.len(), pb.len() + section);
+        // The flag without its section, and the flag without the gate, are refused.
+        assert!(ButterflyV4Model::from_bytes(&with_block_flags(&pb, bytes[38])).is_err());
+        let mut no_gate = live_kv_model();
+        assert!(no_gate.enable_session_rows(rows_cfg()).is_err());
+        let nb = no_gate.to_bytes();
+        assert!(ButterflyV4Model::from_bytes(&with_block_flags(&nb, UORBFY04_KV_FLAG | UORBFY04_SESSION_ROWS_FLAG)).is_err());
+        // A table of the wrong length, or a zero window, is refused.
+        let mut short = rows_cfg();
+        short.table.pop();
+        assert!(live_copy_model().enable_session_rows(short).is_err());
+        let mut zero_w = rows_cfg();
+        zero_w.w = 0;
+        assert!(live_copy_model().enable_session_rows(zero_w).is_err());
+    }
+
+    fn with_block_flags(bytes: &[u8], flags: u8) -> Vec<u8> {
+        let mut out = bytes.to_vec();
+        out[38] = flags;
+        let n = out.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&out[..n]);
+        out[n..].copy_from_slice(&sum.to_le_bytes());
+        out
     }
 
     /// A rows model whose gate is the constant `2 * b` (no input weights), clamped to 0..=32768.
