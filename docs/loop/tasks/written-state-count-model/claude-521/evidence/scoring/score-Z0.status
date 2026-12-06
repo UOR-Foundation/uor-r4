@@ -1,0 +1,4 @@
+2026-12-06T15:07:35Z start machine=wick threads=4 model=/mnt/plexpool/uor-r4-archive/c521/runs/Z0/artifacts/Z0.uorbfy04 sha=c464a4bad27383b8d6e2b97d7b7520216d52e5e5caa8a53708c79ab7089cef84
+2026-12-06T15:12:56Z picked_k 0
+2026-12-06T16:01:43Z full k=0 tape 69d6975593838ece834f954fa4f55c798cda25471eef6e057a223d78e8cb18cf pre_gate {"every_mass_in_1_to_2pow48":true,"every_position_sums_to_2pow48":true,"floor_below_1_per_mille":true,"pass":true}
+2026-12-06T16:01:47Z SCORED k=0

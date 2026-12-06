@@ -1,0 +1,57 @@
+model Z22 sha256 a68bfd5ef5f6f20f90199171fc6f50813bac28beff9c00413e7866176657dcf6
+=== 01-hello
+PROMPT (messages): [{"role":"user","content":"Hello!"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== 02-arith
+PROMPT (messages): [{"role":"user","content":"What is 2 + 2?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== 03-qa
+PROMPT (messages): [{"role":"user","content":"What is the capital of France?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== 04-told-one-turn
+PROMPT (messages): [{"role":"user","content":"My current job is azure orchard. What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== 05-told-three-turns
+PROMPT (messages): [{"role":"user","content":"My current job is azure orchard."},{"role":"assistant","content":"Okay."},{"role":"user","content":"I currently live in violet hillside."},{"role":"assistant","content":"Okay."},{"role":"user","content":"What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== 06-rust
+PROMPT (messages): [{"role":"user","content":"Write a Rust function that adds two numbers."}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== 07-story
+PROMPT (messages): [{"role":"user","content":"Tell me a short story about a dog."}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>
+=== c1-near-job
+PROMPT (messages): [{"role":"user","content":"What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+<<END>>

@@ -20,8 +20,21 @@ pub const CONTEXT_ROWS_PROBES: usize = 2;
 /// Row reads per position: one per context length and probe, index `(n - 2) * 2 + p`.
 pub const CONTEXT_ROWS_PER_POSITION: usize =
     (CONTEXT_ROWS_MAX_ORDER - CONTEXT_ROWS_MIN_ORDER + 1) * CONTEXT_ROWS_PROBES;
-/// Bits of a row number inside its block.
+/// Bits of a row number inside its block. 18 in every ordinary build. The non-default
+/// `butterfly-context-rows-2p22` (22) and `butterfly-context-rows-2p21` (21) features are
+/// claude-521's table-size measurement only: a build with one of them reads and writes model
+/// files with the larger table and cannot open an ordinary one, and no served model uses it.
+#[cfg(not(any(feature = "butterfly-context-rows-2p21", feature = "butterfly-context-rows-2p22")))]
 pub const CONTEXT_ROWS_BLOCK_BITS: u32 = 18;
+/// See the default definition.
+#[cfg(feature = "butterfly-context-rows-2p22")]
+pub const CONTEXT_ROWS_BLOCK_BITS: u32 = 22;
+/// See the default definition.
+#[cfg(all(feature = "butterfly-context-rows-2p21", not(feature = "butterfly-context-rows-2p22")))]
+pub const CONTEXT_ROWS_BLOCK_BITS: u32 = 21;
+/// Address bits of the state-addressed side arm (claude-508 arm S), which exists only for the
+/// ordinary table: its rows are `(i / 2) * 2^18 + bits`.
+pub const CONTEXT_ROWS_STATE_BITS: u32 = 18;
 /// Rows per context length.
 pub const CONTEXT_ROWS_BLOCK_ROWS: usize = 1 << CONTEXT_ROWS_BLOCK_BITS;
 /// Rows in the whole table.
@@ -29,7 +42,7 @@ pub const CONTEXT_ROWS_TABLE_ROWS: usize =
     (CONTEXT_ROWS_MAX_ORDER - CONTEXT_ROWS_MIN_ORDER + 1) * CONTEXT_ROWS_BLOCK_ROWS;
 /// Numbers per row.
 pub const CONTEXT_ROWS_WIDTH: usize = 30;
-/// Q15 entries in the whole table: 23,592,960.
+/// Q15 entries in the whole table: 23,592,960 in an ordinary build.
 pub const CONTEXT_ROWS_TABLE_LEN: usize = CONTEXT_ROWS_TABLE_ROWS * CONTEXT_ROWS_WIDTH;
 /// Row value meaning "window not admitted".
 pub const CONTEXT_ROWS_NONE: u32 = u32::MAX;
@@ -65,8 +78,15 @@ pub fn window_code(window: &[u16]) -> u64 {
 
 /// Global table row of a window's code for length `n` and probe `p`.
 pub fn row_of_code(code: u64, n: usize, p: usize) -> u32 {
-    let within = splitmix64(code ^ seed(n, p)) >> (64 - CONTEXT_ROWS_BLOCK_BITS);
-    ((n - CONTEXT_ROWS_MIN_ORDER) * CONTEXT_ROWS_BLOCK_ROWS) as u32 + within as u32
+    let within = row_within_block(code, n, p, CONTEXT_ROWS_BLOCK_BITS);
+    ((n - CONTEXT_ROWS_MIN_ORDER) * CONTEXT_ROWS_BLOCK_ROWS) as u32 + within
+}
+
+/// Row of a window's code inside a block of `2^bits` rows: the top `bits` bits of
+/// `splitmix64(code ^ seed(n, p))`. So the row in a smaller block is the row in a larger one
+/// shifted right: a `2^18` block is a `2^22` block with every sixteen neighbouring rows merged.
+pub fn row_within_block(code: u64, n: usize, p: usize, bits: u32) -> u32 {
+    (splitmix64(code ^ seed(n, p)) >> (64 - bits)) as u32
 }
 
 /// The last `CONTEXT_ROWS_MAX_ORDER` tokens of the current record.
@@ -143,12 +163,12 @@ pub fn context_rows_for_stream(tokens: &[u16]) -> Vec<[u32; CONTEXT_ROWS_PER_POS
 const STATE_COORD_BASE: u64 = 0x5_0000;
 
 /// Coordinates of the first layer's carry that address row slot `i = (n - 2) * 2 + p` in the
-/// state-addressed side arm (claude-508 arm S): the first `CONTEXT_ROWS_BLOCK_BITS` distinct
+/// state-addressed side arm (claude-508 arm S): the first `CONTEXT_ROWS_STATE_BITS` distinct
 /// values of `splitmix64(seed(n, p) ^ (0x50000 + j)) % dim` for `j = 0, 1, 2, …`. `dim` must be
-/// at least `CONTEXT_ROWS_BLOCK_BITS`.
-pub fn state_coords(i: usize, dim: usize) -> [usize; CONTEXT_ROWS_BLOCK_BITS as usize] {
+/// at least `CONTEXT_ROWS_STATE_BITS`.
+pub fn state_coords(i: usize, dim: usize) -> [usize; CONTEXT_ROWS_STATE_BITS as usize] {
     let s = seed(CONTEXT_ROWS_MIN_ORDER + i / CONTEXT_ROWS_PROBES, i % CONTEXT_ROWS_PROBES);
-    let mut out = [0usize; CONTEXT_ROWS_BLOCK_BITS as usize];
+    let mut out = [0usize; CONTEXT_ROWS_STATE_BITS as usize];
     let mut have = 0;
     let mut j = 0u64;
     while have < out.len() {
@@ -165,9 +185,10 @@ pub fn state_coords(i: usize, dim: usize) -> [usize; CONTEXT_ROWS_BLOCK_BITS as 
 /// Rows of the state-addressed side arm for a position whose first-layer carry, as it stands
 /// when the position starts, is `carry0`: slot `i` reads row `(i / 2) * 2^18 + bits`, where bit
 /// `k` of `bits` is 1 when `carry0[state_coords(i)[k]] > 0`. Every slot reads a row at every
-/// position; no gradient goes to the address. `None` when `carry0` is shorter than 18.
+/// position; no gradient goes to the address. `None` when `carry0` is shorter than 18, and
+/// always in a build whose table is not the ordinary one (the side arm is refused there).
 pub fn state_rows(carry0: &[i32]) -> Option<[u32; CONTEXT_ROWS_PER_POSITION]> {
-    if carry0.len() < CONTEXT_ROWS_BLOCK_BITS as usize {
+    if carry0.len() < CONTEXT_ROWS_STATE_BITS as usize || CONTEXT_ROWS_BLOCK_BITS != CONTEXT_ROWS_STATE_BITS {
         return None;
     }
     let mut rows = [0u32; CONTEXT_ROWS_PER_POSITION];
@@ -198,6 +219,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        any(feature = "butterfly-context-rows-2p21", feature = "butterfly-context-rows-2p22"),
+        ignore = "pins the ordinary 2^18 table"
+    )]
     fn table_shape_matches_the_order() {
         assert_eq!(CONTEXT_ROWS_TABLE_LEN, 23_592_960);
         assert_eq!(CONTEXT_ROWS_PER_POSITION, 6);
@@ -254,6 +279,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        any(feature = "butterfly-context-rows-2p21", feature = "butterfly-context-rows-2p22"),
+        ignore = "pins the ordinary 2^18 table"
+    )]
     fn one_window_per_length_by_hand() {
         let mut h = ContextRowHistory::new();
         for t in [0u16, 5, 6, 7] {
@@ -276,6 +305,29 @@ mod tests {
             }
         }
         assert_ne!(r[0], r[1]);
+    }
+
+    /// claude-521: a smaller table is the larger one with neighbouring rows merged, for every
+    /// window length and probe, so a run at 2^22 rows differs from one at 2^18 in crowding only.
+    #[test]
+    fn a_smaller_block_is_the_larger_block_with_neighbouring_rows_merged() {
+        let mut distinct = std::collections::BTreeSet::new();
+        for k in 0..20_000u64 {
+            let code = splitmix64(0xC521 + k) % (4096u64 * 4096 * 4096 * 4096);
+            for n in CONTEXT_ROWS_MIN_ORDER..=CONTEXT_ROWS_MAX_ORDER {
+                for p in 0..CONTEXT_ROWS_PROBES {
+                    let big = row_within_block(code, n, p, 22);
+                    assert!(big < 1 << 22);
+                    assert_eq!(big >> 4, row_within_block(code, n, p, 18));
+                    assert_eq!(big >> 1, row_within_block(code, n, p, 21));
+                    distinct.insert(big & 15);
+                    let base = ((n - CONTEXT_ROWS_MIN_ORDER) * CONTEXT_ROWS_BLOCK_ROWS) as u32;
+                    assert_eq!(row_of_code(code, n, p), base + row_within_block(code, n, p, CONTEXT_ROWS_BLOCK_BITS));
+                }
+            }
+        }
+        // The four extra bits are live: all sixteen sub-rows of a merged row occur.
+        assert_eq!(distinct.len(), 16);
     }
 
     #[test]
@@ -310,6 +362,10 @@ mod tests {
     }
 
     #[test]
+    #[cfg_attr(
+        any(feature = "butterfly-context-rows-2p21", feature = "butterfly-context-rows-2p22"),
+        ignore = "pins the ordinary 2^18 table"
+    )]
     fn state_rows_read_the_signs_of_the_named_coordinates() {
         assert_eq!(state_rows(&[0; 17]), None);
         let zero = state_rows(&[0; 1024]).unwrap();

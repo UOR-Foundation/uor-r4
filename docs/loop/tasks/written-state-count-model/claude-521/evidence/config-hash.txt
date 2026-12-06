@@ -1,0 +1,16 @@
+config hash = sha256 of jq -S -c of the report's config block with these fields removed: seed param_count context_rows context_rows_state context_row_block_bits context_row_table_params init_sha256_without_context_rows artifact_bytes artifact_sha256 layers
+(claude-508 removed seed, param_count, context_rows, context_row_table_params, init_sha256_without_context_rows and the artifact fields; here also layers, context_rows_state, context_row_block_bits)
+X seed 20261128 (claude-508 s20261128-ctx): 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+Z0: 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+Z18: 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+Z22: 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+fields that still differ after removal: none if the five hashes above are equal
+values of the removed fields (X / Z0 / Z18 / Z22):
+  seed: 20261128 / 20261128 / 20261128 / 20261128
+  layers: 6 / 0 / 0 / 0
+  param_count: 34456064 / 8477696 / 32070656 / 385965056
+  context_rows: true / false / true / true
+  context_rows_state: null / false / false / false
+  context_row_block_bits: null / 18 / 18 / 22
+  context_row_table_params: 23592960 / 0 / 23592960 / 377487360
+  artifact_bytes: 68920388 / 16963652 / 64149572 / 771938372
