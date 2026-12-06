@@ -9,7 +9,7 @@ This is a records unit. It runs no new measurement and changes no code, bar, sta
 ## What lands
 
 - The text outputs of the 5 Dec `e-profile` session on Wick (`~/work/claude/e-profile/notes`): bench JSON and logs, eval digests, `perf report` call-graph, source-line and symbol tables, the build logs, machine state, and the build script with its source commit.
-- `perf.data` files and binaries stay out. Symbol tables are cut to their first 400 lines, which hold every entry above 0.01%.
+- `perf.data` files and binaries stay out. The call-graph symbol tables are cut to their first 400 lines, so the flat self-time tables (`*.self.txt`, `perf report --no-children -g none --sort symbol --percent-limit 0.1`, made from the same `perf.data` on Wick) carry every symbol share.
 - A REPORT with the hotspot tables, and the serve numbers already on main, gathered in one place for the spec to cite.
 
 ## Check

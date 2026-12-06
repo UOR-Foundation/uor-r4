@@ -8,7 +8,7 @@ This lands evidence that already existed. It runs no new measurement.
   - The ORDER of claude-496 describes the setup: `bench-cpu --context 512 --gen 128` on `stage4.uorbfy04`, Wick core 12, `perf record` with call graphs.
   - The build flags are in [build.sh](evidence/build.sh): line tables and frame pointers.
   - claude-500's [perf-main-self.txt](../claude-500/evidence/perf-main-self.txt) on main is a later profile whose command is recorded.
-- **The GPU was busy during the profile.** [machine-state-end.txt](evidence/notes/machine-state-end.txt) shows Wick's 4090 at 100% under another job. The CPU profile was pinned to one core. Load average was 2.37.
+- **The GPU was busy during the profile.** [machine-state-end.txt](evidence/notes/machine-state-end.txt) shows Wick's 4090 at 100% under another job. The ORDER of claude-496 pins the CPU profile to one core; that pinning is not recorded here. Load average was 2.37.
 - **The "74%" is a sum, not one symbol.** It adds three symbols: `PreparedButterflyV4::forward_inplace_with_norm` at 49.60%, `LiftingButterfly::forward_inplace` at 23.80% and `PreparedButterflyV4::forward_inplace` at 0.49%.
 - **The "4.6%" is one source line, not one function.** It is `butterfly_kvread.rs:39`, the kv_score dot product inlined into `attn_step_serve`, at 4.58% in [perf-serve-ctx512.srcline.txt](evidence/notes/perf-serve-ctx512.srcline.txt). All of `attn_step_serve` is 6.47%.
 
@@ -29,7 +29,7 @@ The snapshot is `stage4.uorbfy04` (sha `1e4b0e81…`, D=512, L=10, ReGLU 4, PKM 
 | 512 | 752 ms | 648 (median of 5) |
 | 1,024 | 1,571 ms | 633 |
 
-**Self time, serve ctx 512** ([perf-serve-ctx512.symbols.txt](evidence/notes/perf-serve-ctx512.symbols.txt), 23,673 samples; the native-build profile and the 64-prompt eval are in the same folder):
+**Self time, serve ctx 512** ([generic](evidence/notes/perf-serve-ctx512.self.txt), [native](evidence/notes/perf-serve-native-ctx512.self.txt), [eval](evidence/notes/perf-eval.self.txt); flat tables above 0.1%. The generic profile has 23,673 samples):
 
 | Symbol | Generic build | Native build (1,056 tok/s) | Eval (64 prompts) |
 |---|---|---|---|
@@ -40,7 +40,8 @@ The snapshot is `stage4.uorbfy04` (sha `1e4b0e81…`, D=512, L=10, ReGLU 4, PKM 
 | `int_sqrt::u64` | 1.17% | 2.29% | 1.16% |
 | `rmsnorm_forward_fast_q15` | 0.80% | 1.30% | 0.72% |
 | `butterfly_kvread::kv_forward` | 0.54% | 0.40% | 0.56% |
-| **lifting butterflies, total** | **73.9%** | **79.5%** | **74.2%** |
+| `PreparedButterflyV4::forward_inplace` | 0.49% | below 0.1% | 0.53% |
+| **lifting butterflies, total (the first two rows plus `forward_inplace`; native leaves out its share below 0.1%)** | **73.9%** | **79.5%** | **74.2%** |
 
 **Top source lines, generic serve** ([srcline](evidence/notes/perf-serve-ctx512.srcline.txt)):
 
@@ -70,7 +71,7 @@ The digest is `b29b03cf…6286` at every step, on Wick and on the M1.
 ## Checks run at the head
 
 - I compared every figure in this REPORT with the file it cites: the symbol shares, the source-line shares, the bench JSON and logs, and the digest JSON.
-- `ls evidence/notes/*.data` finds no files: no perf.data was committed. Symbol tables are cut to 400 lines; call-graph and source-line tables are whole.
+- `ls evidence/notes/*.data` finds no files: no perf.data was committed. Call-graph symbol tables are cut to 400 lines; the flat `*.self.txt` tables carry every symbol share in the table above, and the source-line and caller tables are whole.
 
 ## Compute
 
