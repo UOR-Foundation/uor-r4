@@ -1,0 +1,42 @@
+claude-510 steps 1 and 2 on Wick CPU, operator log (6 Dec 2026 UTC). No GPU, no model. A3 TRAIN (the fit set) only.
+NOT run in this trip: rows, decide. A3 validation and A3J were not read by the tool. No DEV-test or sealed panel path read.
+
+head commit used for the build: 87a0f76a3a157d788156f54d87ea9c12d930d76b (branch claude/project-thread-dxfql4; head at commit time 87a0f76a3a157d788156f54d87ea9c12d930d76b)
+   git fetch origin claude/project-thread-dxfql4 && git checkout --detach FETCH_HEAD            exit 0
+   Read claude-510/ORDER.md. No source file changed (git status clean).
+
+build and test, in claude-509/census, TMPDIR=~/work/claude/c509/tmp CARGO_TARGET_DIR=~/work/claude/c509/target
+   cargo test --release      exit 0, 2 s    "test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+   cargo build --release     exit 0         binary sha256 a4abe867f2ecf1970ebf7e4e31b11f76e2e9fa2e3cdb6659e5569e8936db952e (not committed)
+
+input sha256s (verified before the tool ran)
+   e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1  ~/work/claude/c509/out/unigram.u64 (reused from claude-509; matches)
+   529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0  ~/work/claude/c502/out-a3/train-r1/rows.jsonl (= manifest rows_sha256)
+   2f370edbef289df68574b4ff6fd0356bfd30aabf3825a37539f2247992bceddd  ~/work/claude/c502/out-a3/train-r1/manifest.json
+   a3-train.jsonl: OK against claude-502/evidence/a3-SHA256SUMS (sha256sum -c, exit 0)
+
+claude509-census diag ~/work/claude/c502/out-a3/train-r1 ~/work/claude/c509/out/unigram.u64 ~/work/claude/c510/out/diag.json
+   exit 0, 0.10 s    "written .../diag.json"       diag.json sha256 d07c7282ddbeaf956ef5275ad39d4b87ef81434a0edad983a89b2454a7731683
+
+claude509-census fit-theta-q ~/work/claude/c502/out-a3/train-r1 ~/work/claude/c509/out/unigram.u64 ~/work/claude/c510/out/frozen-q.json
+   exit 0, 0.11 s    "theta = 18874368 (18 bits), anchor_source question; written to .../frozen-q.json"
+   frozen-q.json sha256 7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906.  Run once; not rerun.
+
+Raw tool output: run.log. Outputs kept on Wick in ~/work/claude/c510/out (new directory; nothing overwritten).
+
+---- step 3 (decision sets), 6 Dec 2026 UTC, after the review. Each of rows, rows, decide run once. ----
+head commit used for the build: f86f41d5ece474082209668cae00e41a27cf4d31 (branch head at commit time f86f41d5ece474082209668cae00e41a27cf4d31). No source changed.
+   cargo test --release   exit 0   "test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+   cargo build --release  exit 0   binary sha256 78a1a60676d60647df42c3b0360309eef41378974332d985e64f9a57a1925c4f (not committed)
+inputs verified before the tool ran
+   7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906  ~/work/claude/c510/out/frozen-q.json  (cmp: byte-identical to the committed evidence/frozen-q.json; not refitted)
+   e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1  ~/work/claude/c509/out/unigram.u64
+   22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf  c502/out-a3/val-r1/rows.jsonl (= manifest rows_sha256); a3-val.jsonl: OK
+   112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1  c504/a3j-r1/rows.jsonl       (= manifest rows_sha256); a3j.jsonl: OK
+claude509-census rows ~/work/claude/c502/out-a3/val-r1 unigram.u64 frozen-q.json ~/work/claude/c510/out/a3-val.json   exit 0, 0.03 s
+   a3-val.json sha256 f2bca6c6ee33061cd5ae97c9ef8272b9290099812ccf05696c92c7f6bf9debb8
+claude509-census rows ~/work/claude/c504/a3j-r1 unigram.u64 frozen-q.json ~/work/claude/c510/out/a3j.json             exit 0, 0.03 s
+   a3j.json sha256 1d08a7cd3e3d53c6ab18c8aac5472dc2e8ada9c3d01309e74623efcd4357fe07
+claude509-census decide a3-val.json a3j.json > decide.txt    exit 0, stderr empty, last line PARTIAL
+   decide.txt is the tool's stdout with one line "exit 0" appended by the operator.
+Raw output: run-step3.log.

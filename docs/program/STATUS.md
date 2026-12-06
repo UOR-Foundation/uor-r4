@@ -1,27 +1,28 @@
-# Program status (PM, updated 5 Dec 2026 21:15Z)
+# Program status (updated 6 Dec 2026 03:30Z)
 
-M2 headline: blind 21/128 against a bar of 52. All four M2 bets closed their first gates negative on 5 Dec; the pivot is [PIVOT-2026-12-05.md](PIVOT-2026-12-05.md), coordinator call option 3. Numbers below come from the PRs named, which win over this page.
+M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [TRUNK-SPEC.md](TRUNK-SPEC.md) says what it must be and [TRUNK-PLAN.md](TRUNK-PLAN.md) orders the units. Numbers below come from the PRs named, which win over this page.
 
-## Closed on 5 Dec (configurations only; closing a mechanism is the owner's, CHARTER 4.1)
-| Bet | Result | Where |
+## Closed (configurations only; closing a mechanism is the owner's, CHARTER 4.1)
+| Line | Result | Where |
 |---|---|---|
-| 1 Output head and copy gate | Step 0 KILL. A KILL ends hand-built reads on this checkpoint | #4524 merged |
-| 2 Native read on Stage 2 trunk | Gate not met: probe479 624 per mille at s300 against 800 | #4538 merged |
-| 3 Train the binding inside the model | Butterfly-class read 16/24 on the fresh strict panel, under the 17 KILL line | #4525 merged |
-| 4 Slot addressing, step 1a | Step 0 passed; step 1a KILL with a successor proposal | #4520 open, green |
+| Bet 1, output head and copy gate | Step 0 KILL | #4524 |
+| Bet 2, native read on the Stage 2 trunk | probe479 624 per mille at s300 against 800 | #4538 |
+| Bet 3, trained binding on the frozen state | 16/24 on the fresh strict panel, under the 17 KILL line | #4525 |
+| Bet 4, slot addressing on the frozen snapshot | five units, none localises the name without labels; closed 5 Dec 22:51Z | #4520 #4541 #4546 #4549 #4550 |
+| Q0, V4 against count references | `f0` 2.376, 1.66 x the order-10 reference; ties its own two-token table at equal tokens | #4551, #4556 |
 
 ## Running now
 | Unit | Lead | State | Next gate |
 |---|---|---|---|
-| Write-time slots keyed from name-end state (pivot option 1) | bet 4 lead | Step 2 ORDER in #4541 (open) | CPU gate: lower 95% bound >= 80% slot selection on a held-out generator in both seeds, then >= 17/24 strict-fresh; Wick GPU only after that |
-| Quality gate Q0: V4 against the D87 count reference, then table-size probe (pivot option 2, gap G2) | bet 3 lead | Pre-registration merged (#4536) | Count-model gate readout on Wick's free card; a pod only if Wick cannot hold the 96M rung, Casey told before spend in the hundreds (D95) |
-| Workstream E, serve speed | efficiency lead | #4516 merged (652 to 1,044 tok/s on Wick), #4521 merged (935 to 1,498 tok/s), #4529 open (1.02x, exact, two negatives recorded) | Bet E1 step 0: state the read's share of step time, then >= 1.5x kernel against a tuned int8 SIMD reference |
+| P0 corpus context rows (claude-508) | trunk-rows thread | ORDER red-teamed, crate build under way (#4565 draft) | three seeds at 250M: below the two-token table 2,392,245; share of the third token reported |
+| Q1 table-size scaling (claude-505) | bet 3 lead | nine runs on pods, due about 11:00Z 6 Dec (#4560 draft) | slope per table doubling: SCALES at most -0.125, DOES NOT SCALE above -0.063 |
+| P1 session-row census (claude-509) | chief architect | ORDER written, tool in build | anchor recall 95%, value coverage 90%, silence 95% on two open sets; decides P2 |
+| Workstream E, training speed | efficiency lead | E10 merged (1.82x, bit-identical); batch 256 gives 3.19x, quality unvalidated (#4559) | held-out validation of batch 256 (E13) |
 
 ## Stopped
-No new read probes on the frozen checkpoint, no second variant of bets 1 to 3, no further Stage 2 snapshots.
-
-## Repo health
-`docs` workflow has a concurrency group (#4534). The `uor-r4-training` tests now run in CI as a non-required job (#4543); the oracle receipt pin that was red on main is fixed (#4542).
+Read probes and hand reads on the frozen checkpoint; variants of bets 1 to 3; further Stage 2 snapshots; all-position attention trained by next-token credit.
 
 ## Open for the owner
 None blocking. D95 and D96 numbers await the maintainer's entry in docs/integration/DECISIONS.md.
+
+- 6 Dec, P1 census (claude-509, claude-510): NOT CLEARED. Name found and value covered on 99.9% or more of A3 validation and A3J items with no labels; silence on no-source items 141/150 (lower bound 88.99%, bar 95%). Census line closed; building session rows in the model is an owner choice.

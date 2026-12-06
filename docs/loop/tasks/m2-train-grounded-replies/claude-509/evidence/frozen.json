@@ -1,0 +1,271 @@
+{
+  "constants": {
+    "K": 4,
+    "W": 8,
+    "max_run": 8,
+    "scale_bits": 20,
+    "theta": null,
+    "theta_bits": null,
+    "vocab": 4096
+  },
+  "grid": [
+    {
+      "anchors_in_passage_t_lt_qstart": 6931,
+      "anchors_in_question_t_ge_qstart": 13065,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 4194304,
+      "theta_bits": 4
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 6856,
+      "anchors_in_question_t_ge_qstart": 13065,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 6291456,
+      "theta_bits": 6
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 5315,
+      "anchors_in_question_t_ge_qstart": 12953,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 8388608,
+      "theta_bits": 8
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 4559,
+      "anchors_in_question_t_ge_qstart": 12054,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 10485760,
+      "theta_bits": 10
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 3972,
+      "anchors_in_question_t_ge_qstart": 10395,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 12582912,
+      "theta_bits": 12
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 3880,
+      "anchors_in_question_t_ge_qstart": 10086,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 14680064,
+      "theta_bits": 14
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 3346,
+      "anchors_in_question_t_ge_qstart": 9816,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4702,
+        "n": 5000,
+        "point_ppm": 940400,
+        "wilson_lb_ppm": 933493
+      },
+      "theta": 16777216,
+      "theta_bits": 16
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 3088,
+      "anchors_in_question_t_ge_qstart": 9245,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4649,
+        "n": 5000,
+        "point_ppm": 929800,
+        "wilson_lb_ppm": 922383
+      },
+      "theta": 18874368,
+      "theta_bits": 18
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 3062,
+      "anchors_in_question_t_ge_qstart": 7478,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4430,
+        "n": 5000,
+        "point_ppm": 886000,
+        "wilson_lb_ppm": 876892
+      },
+      "theta": 20971520,
+      "theta_bits": 20
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 2900,
+      "anchors_in_question_t_ge_qstart": 6822,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4306,
+        "n": 5000,
+        "point_ppm": 861200,
+        "wilson_lb_ppm": 851339
+      },
+      "theta": 23068672,
+      "theta_bits": 22
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 2782,
+      "anchors_in_question_t_ge_qstart": 6259,
+      "meets_98pct": false,
+      "recall": {
+        "k": 4152,
+        "n": 5000,
+        "point_ppm": 830400,
+        "wilson_lb_ppm": 819744
+      },
+      "theta": 25165824,
+      "theta_bits": 24
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 2711,
+      "anchors_in_question_t_ge_qstart": 5776,
+      "meets_98pct": false,
+      "recall": {
+        "k": 3999,
+        "n": 5000,
+        "point_ppm": 799800,
+        "wilson_lb_ppm": 788480
+      },
+      "theta": 27262976,
+      "theta_bits": 26
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 2647,
+      "anchors_in_question_t_ge_qstart": 4247,
+      "meets_98pct": false,
+      "recall": {
+        "k": 3367,
+        "n": 5000,
+        "point_ppm": 673400,
+        "wilson_lb_ppm": 660272
+      },
+      "theta": 29360128,
+      "theta_bits": 28
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 2482,
+      "anchors_in_question_t_ge_qstart": 3322,
+      "meets_98pct": false,
+      "recall": {
+        "k": 2703,
+        "n": 5000,
+        "point_ppm": 540600,
+        "wilson_lb_ppm": 526760
+      },
+      "theta": 31457280,
+      "theta_bits": 30
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 2300,
+      "anchors_in_question_t_ge_qstart": 2813,
+      "meets_98pct": false,
+      "recall": {
+        "k": 2349,
+        "n": 5000,
+        "point_ppm": 469800,
+        "wilson_lb_ppm": 455994
+      },
+      "theta": 33554432,
+      "theta_bits": 32
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 1999,
+      "anchors_in_question_t_ge_qstart": 2249,
+      "meets_98pct": false,
+      "recall": {
+        "k": 1893,
+        "n": 5000,
+        "point_ppm": 378600,
+        "wilson_lb_ppm": 365253
+      },
+      "theta": 35651584,
+      "theta_bits": 34
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 1698,
+      "anchors_in_question_t_ge_qstart": 1701,
+      "meets_98pct": false,
+      "recall": {
+        "k": 1500,
+        "n": 5000,
+        "point_ppm": 300000,
+        "wilson_lb_ppm": 287455
+      },
+      "theta": 37748736,
+      "theta_bits": 36
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 1547,
+      "anchors_in_question_t_ge_qstart": 1318,
+      "meets_98pct": false,
+      "recall": {
+        "k": 1128,
+        "n": 5000,
+        "point_ppm": 225600,
+        "wilson_lb_ppm": 214227
+      },
+      "theta": 39845888,
+      "theta_bits": 38
+    },
+    {
+      "anchors_in_passage_t_lt_qstart": 1175,
+      "anchors_in_question_t_ge_qstart": 592,
+      "meets_98pct": false,
+      "recall": {
+        "k": 472,
+        "n": 5000,
+        "point_ppm": 94400,
+        "wilson_lb_ppm": 86604
+      },
+      "theta": 41943040,
+      "theta_bits": 40
+    }
+  ],
+  "inputs": {
+    "/home/callard/work/claude/c502/out-a3/train-r1/manifest.json": "2f370edbef289df68574b4ff6fd0356bfd30aabf3825a37539f2247992bceddd",
+    "/home/callard/work/claude/c502/out-a3/train-r1/rows.jsonl": "529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0",
+    "/home/callard/work/claude/c509/out/unigram.u64": "e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1"
+  },
+  "real_items": 5000,
+  "rows_without_ids": [],
+  "rule": "largest grid value (4,6,..,40 bits x 2^20) with anchor recall on real items >= 98%",
+  "subcommand": "fit-theta",
+  "theta": null,
+  "tool": "claude509-census"
+}

@@ -1,0 +1,15 @@
+[package]
+name = "claude509-census"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[dependencies]
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+# Only `butterfly_lookback::ConversationLookback` is used (behind the crate's default
+# `butterfly-research` feature).
+uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector" }

@@ -1,0 +1,46 @@
+# claude-509 hash check (ORDER Amendment 1 item 2), Wick, 2026-12-06T03:16:06Z
+# repo head ab8a964abed6bd1a4cabbd5683a0aa893596c65c
+
+$ cd /home/callard/work/claude/c502/out-a3 && sha256sum -c <(grep -v '^#' /home/callard/work/claude/c509/repo/docs/loop/tasks/m2-train-grounded-replies/claude-502/evidence/a3-SHA256SUMS)
+a3-train.jsonl: OK
+a3-val.jsonl: OK
+exit 0
+
+$ cd /home/callard/work/claude/c504 && sha256sum -c <(grep -v '^#' /home/callard/work/claude/c509/repo/docs/loop/tasks/m2-train-grounded-replies/claude-504/evidence/a3j-SHA256SUMS)
+a3j.jsonl: OK
+exit 0
+
+# extractor manifests on Wick against the committed manifests (cmp), and rows.jsonl against the manifest rows_sha256
+-- train-r1 (/home/callard/work/claude/c502/out-a3/train-r1)
+$ cmp /home/callard/work/claude/c502/out-a3/train-r1/manifest.json /home/callard/work/claude/c509/repo/docs/loop/tasks/m2-train-grounded-replies/claude-502/evidence/a3-train-manifest.json
+exit 0
+manifest items_sha256 ee6b971f48a2b782992b065e3c8d2c3bd1401bdba4e82ce685f697771124d60d
+sha256(/home/callard/work/claude/c502/out-a3/a3-train.jsonl)  ee6b971f48a2b782992b065e3c8d2c3bd1401bdba4e82ce685f697771124d60d
+items: MATCH
+manifest rows_sha256  529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0
+sha256(/home/callard/work/claude/c502/out-a3/train-r1/rows.jsonl) 529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0
+rows: MATCH
+rows.jsonl lines 5625; kinds:     625 nosrc    5000 real 
+manifest.json sha256 2f370edbef289df68574b4ff6fd0356bfd30aabf3825a37539f2247992bceddd
+-- val-r1 (/home/callard/work/claude/c502/out-a3/val-r1)
+$ cmp /home/callard/work/claude/c502/out-a3/val-r1/manifest.json /home/callard/work/claude/c509/repo/docs/loop/tasks/m2-train-grounded-replies/claude-502/evidence/a3-val-manifest.json
+exit 0
+manifest items_sha256 7aa6c711116c349fbe6f3b7772e93e0c002c6418a3cc417956f76989c7a7d9c3
+sha256(/home/callard/work/claude/c502/out-a3/a3-val.jsonl)  7aa6c711116c349fbe6f3b7772e93e0c002c6418a3cc417956f76989c7a7d9c3
+items: MATCH
+manifest rows_sha256  22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf
+sha256(/home/callard/work/claude/c502/out-a3/val-r1/rows.jsonl) 22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf
+rows: MATCH
+rows.jsonl lines 1350; kinds:     150 nosrc    1200 real 
+manifest.json sha256 c8809a4a7cc5fba9b8f87917270c561474ecf352ee58b7464e476cb2db51f847
+-- a3j-r1 (/home/callard/work/claude/c504/a3j-r1)
+$ cmp /home/callard/work/claude/c504/a3j-r1/manifest.json /home/callard/work/claude/c509/repo/docs/loop/tasks/m2-train-grounded-replies/claude-504/evidence/a3j-manifest.json
+exit 0
+manifest items_sha256 969a1f6dee3a66a7d07e2aab1f116866d0aabbf68c91abaa18d283fc168545a1
+sha256(/home/callard/work/claude/c504/a3j.jsonl)  969a1f6dee3a66a7d07e2aab1f116866d0aabbf68c91abaa18d283fc168545a1
+items: MATCH
+manifest rows_sha256  112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1
+sha256(/home/callard/work/claude/c504/a3j-r1/rows.jsonl) 112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1
+rows: MATCH
+rows.jsonl lines 1200; kinds:    1200 real 
+manifest.json sha256 8511554050cc91c4b53a1829008adf2abfd14b2e4dfcd805081332b08818bd92

@@ -1,0 +1,53 @@
+claude-509 census run on Wick CPU, operator log (6 Dec 2026 UTC). No GPU, no model, no sealed or DEV-test path read.
+host wick, 32 cores, load average ~24 from other sessions at start. cargo 1.97.1. repo head ab8a964abed6bd1a4cabbd5683a0aa893596c65c.
+
+1  git clone --single-branch --branch claude/project-thread-dxfql4 https://github.com/UOR-Foundation/uor-r4 ~/work/claude/c509/repo
+   head ab8a964abed6bd1a4cabbd5683a0aa893596c65c. Read ORDER.md (with Amendment 1), census/NOTES.md, census/src/main.rs.
+
+2  cd docs/loop/tasks/m2-train-grounded-replies/claude-509/census
+   CARGO_TARGET_DIR=~/work/claude/c509/target cargo test --release            (9 s)
+     first run: "test result: FAILED. 24 passed; 8 failed" - every failure was
+     Os { code: 122, kind: QuotaExceeded, "Disk quota exceeded" } writing a fixture under /tmp (Wick /tmp quota).
+   TMPDIR=~/work/claude/c509/tmp CARGO_TARGET_DIR=~/work/claude/c509/target cargo test --release
+     "test result: ok. 32 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+   CARGO_TARGET_DIR=~/work/claude/c509/target cargo build --release
+     binary sha256 c6843c5f28ff36b1acd20e5035478036dc1b00411284a0067d32add984b8fc45 (not committed)
+   No source file changed (git status clean).
+
+3  hash check: see hash-check.txt. a3-train.jsonl OK, a3-val.jsonl OK, a3j.jsonl OK; the three extractor
+   manifests on Wick are byte-equal to the committed ones; rows.jsonl sha256 equals each manifest's rows_sha256.
+   Input sha256s:
+     ee6b971f48a2b782992b065e3c8d2c3bd1401bdba4e82ce685f697771124d60d  c502/out-a3/a3-train.jsonl
+     7aa6c711116c349fbe6f3b7772e93e0c002c6418a3cc417956f76989c7a7d9c3  c502/out-a3/a3-val.jsonl
+     969a1f6dee3a66a7d07e2aab1f116866d0aabbf68c91abaa18d283fc168545a1  c504/a3j.jsonl
+     529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0  c502/out-a3/train-r1/rows.jsonl (5000 real, 625 nosrc)
+     22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf  c502/out-a3/val-r1/rows.jsonl   (1200 real, 150 nosrc)
+     112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1  c504/a3j-r1/rows.jsonl          (1200 real, 0 nosrc)
+
+4  First attempt on the raw file: error "token id 20309 at position 0 is not below 4096", exit 2 (64-byte UORT
+   header; see stream-format-stop.txt and its addendum). Then, on the stripped payload:
+   claude509-census unigram ~/work/claude/c509/scratch/S250.payload.u16 ~/work/claude/c509/out/unigram.u64    (0.39 s)
+     "unigram: 249987889 tokens, sha256 e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1"  (32768 bytes)
+     afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264  S250.tokens.u16 (499975842 bytes, with header)
+     2f95f28ad80ac95d726edf122a09fd4a843e7388acd0f4d4db97feb0d0f0059d  S250.payload.u16 (bytes 64.., 499975778 bytes)
+
+5  claude509-census fit-theta ~/work/claude/c502/out-a3/train-r1 ~/work/claude/c509/out/unigram.u64 ~/work/claude/c509/out/frozen.json   (0.11 s)
+     "error: no θ on the grid reaches 98% anchor recall; frozen.json records the grid with theta null"   exit 2
+     Best recall on A3 TRAIN real items: 4702/5000 = 94.04% (Wilson lb 93.35%) at 4 to 16 bits; 92.98% at 18; falls to 9.44% at 40.
+     frozen.json sha256 9934bba2eeba4fde6be9838047882290534f608b34f9aa0cf4eac05b4ac79530. Run once; not rerun.
+
+6  claude509-census rows .../c502/out-a3/val-r1 unigram.u64 frozen.json a3-val.json
+   claude509-census rows .../c504/a3j-r1       unigram.u64 frozen.json a3j.json
+     both: "error: frozen.json: `theta` is null or missing (no θ on the grid reached the recall rule); nothing can be counted"  exit 2
+     No a3-val.json, no a3j.json. Neither decision set was read by the tool.
+
+7  claude509-census base ~/work/claude/c509/scratch/dev-tune.payload.u16 ~/work/claude/c509/out/base.json   (0.53 s)
+     75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a  dev-tune.tokens.u16 (21620238 bytes, with header)
+     27099bbe04ef63a216fe7e0200c4c01bbb9b5c8cb2bca42682861c1a1809eddd  dev-tune.payload.u16 (bytes 64.., 21620174 bytes)
+     base.json sha256 fbca367da35d4c01ae648f5b0a24b1502587943d4a68c711573b532aa72e8f6d. DEV-tune only; DEV-test not touched.
+
+8  told: NOT RUN. See told-not-run.txt.
+
+9  claude509-census decide a3-val.json a3j.json: inputs do not exist; no verdict line. See decide.txt.
+
+Raw tool output for steps 4 to 7: run.log.

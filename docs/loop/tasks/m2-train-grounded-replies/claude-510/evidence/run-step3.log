@@ -1,0 +1,28 @@
+HEAD f86f41d5ece474082209668cae00e41a27cf4d31
+f86f41d5 ancestor-or-equal
+test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+    Finished `release` profile [optimized] target(s) in 0.19s
+binary 78a1a60676d60647df42c3b0360309eef41378974332d985e64f9a57a1925c4f
+7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906  /home/callard/work/claude/c510/out/frozen-q.json
+7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906  docs/loop/tasks/m2-train-grounded-replies/claude-510/evidence/frozen-q.json
+frozen-q: byte-identical
+unigram e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1
+22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf /home/callard/work/claude/c502/out-a3/val-r1/rows.jsonl
+ = manifest rows_sha256
+112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1 /home/callard/work/claude/c504/a3j-r1/rows.jsonl
+ = manifest rows_sha256
+a3-val.jsonl: OK
+a3j.jsonl: OK
+$ claude509-census rows /home/callard/work/claude/c502/out-a3/val-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c510/out/frozen-q.json /home/callard/work/claude/c510/out/a3-val.json
+written /home/callard/work/claude/c510/out/a3-val.json
+exit 0 wall .034975327s
+$ claude509-census rows /home/callard/work/claude/c504/a3j-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c510/out/frozen-q.json /home/callard/work/claude/c510/out/a3j.json
+written /home/callard/work/claude/c510/out/a3j.json
+exit 0 wall .030078630s
+$ claude509-census decide /home/callard/work/claude/c510/out/a3-val.json /home/callard/work/claude/c510/out/a3j.json > decide.txt
+exit 0
+f2bca6c6ee33061cd5ae97c9ef8272b9290099812ccf05696c92c7f6bf9debb8  /home/callard/work/claude/c510/out/a3-val.json
+1d08a7cd3e3d53c6ab18c8aac5472dc2e8ada9c3d01309e74623efcd4357fe07  /home/callard/work/claude/c510/out/a3j.json
+ee2f32ff7e1e94afce433c8d61608d936da71f811f4e92a5a5d222d00a96d70c  /home/callard/work/claude/c510/out/decide.txt
