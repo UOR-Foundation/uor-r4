@@ -86,3 +86,22 @@ Failures first.
 | stored exchange replayed (diagnostic, exact match) | output masses | not scored | 1 of 8, a replay |
 
 Each fix changes the masses after the model has computed them. None changes what the model computes them from, which is the last four tokens. The scores improve and the replies do not, so the scores are not measuring what is missing. What is missing is a state that carries, in order, what was asked and what has been said so far, and that the prediction is computed from. The model has no such state with zero layers, and six layers as built do not supply one (claude-522). Gap 1 is therefore not closed by any counted side signal tried here, and I do not expect another of that kind to close it.
+
+## Amendment 4 (6 Dec 2026, 23:00Z): the read feeding the state, tested first on the model that already has it
+
+Coordinator ruling 22:21Z: try the read feeding the state; if replies still answer 0 of 8, write up plainly that this trunk cannot chat; no more output-side variants.
+
+Two facts found before building anything.
+
+- In the zero-layer model the head is the only thing after the state, so a read value added to the state just before the head shifts output scores. That is the gate of amendment 2 by another name. A read can change what is computed only if layers sit after it.
+- A model with a read feeding the state through layers already exists and is trained: claude-488 `s300` (ten layers, causal integer sparsemax attention at layers 2, 4, 6 and 8, 512-token context, 300M tokens of the same corpus, sha256 `644652e6…`). Its report: the attention picks stayed where an untrained model's are (900 to 909 per mille at least 8 back), and the last position separates job from home at 624 per mille against a bar of 800. Its eight everyday replies were never decoded.
+
+Test, no training, Wick CPU, minutes: decode the eight prompts of codex-4427 with `s300` through the client built from its pinned tree, greedy, 48 new tokens, verbatim. Beside it, for each prompt, where the attention picks of the last position land (share inside the user turn).
+
+Reading, fixed now.
+
+- **3 of 5 or more ANSWERED (01, 02, 03, 06, 07):** a read feeding the state closes gap 1; the working model is that trunk and the next step is its training, asked of Casey.
+- **1 or 2 ANSWERED, or replies on the prompt's topic that fail:** the state carries the prompt partly. One follow-up is earned: the claude-529 hinge-trained read (61.4% copy rate, selective) as the pick rule in place of the sparsemax picks that never became selective. It needs trunk training, so it goes to Casey as a choice, not a run.
+- **0 of 5, replies not about the prompt:** the kill. The read feeding the state, as built and trained on 300M tokens, does not chat either. I write that this trunk cannot chat as built, and name the one path not tried (the selective read as pick rule, trained) with its cost, for Casey to take or drop.
+
+Prediction: 0 of 5; replies differ by prompt and are fluent for a clause or two (held-out top choice 313 per mille); no reply ends itself.
