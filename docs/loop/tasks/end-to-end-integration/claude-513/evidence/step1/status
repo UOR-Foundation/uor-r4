@@ -1,0 +1,6 @@
+start 2026-12-06T03:42:39Z nvcc=Build cuda_13.1.r13.1/compiler.37061995_0
+build exit 0 2026-12-06T03:43:35Z
+1988f0d353eaf6ab8e43e5902cd3ecd37282a74e22d46d403b80aa4505e4202b  /home/callard/work/claude/c512/binP
+p512 rc=0 tok/s=8961 prof_lines=67 2026-12-06T03:45:31Z
+p1024 rc=0 tok/s=10017 prof_lines=68 2026-12-06T03:46:50Z
+done 2026-12-06T03:46:50Z

@@ -1,0 +1,25 @@
+2310a2311,2312
+> // claude-513 step 1 (side build, never merged): per-stage clock counters. Thread 0 of blocks 0..3 only.
+> #define PMARK(slot) do { if (threadIdx.x == 0U && blockIdx.x < 4U) { long long pr_now = clock64(); if (pr_prev >= 0) { pr_acc[pr_prev] += pr_now - pr_last; } pr_prev = (int)(slot); pr_last = pr_now; } } while (0)
+2352a2355,2356
+>     long long pr_last = 0; int pr_prev = -1; long long pr_acc[32];
+>     for (int pr_i = 0; pr_i < 32; ++pr_i) { pr_acc[pr_i] = 0; }
+2496a2501
+>         PMARK(0U);
+2521a2527
+>             PMARK(1U + l);
+2658a2665
+>         PMARK(layers + 1U);
+2782a2790
+>         PMARK(layers + 2U);
+2839a2848
+>             PMARK(layers + 3U + (uint32_t)li);
+3224a3234
+>         PMARK(2U * layers + 3U);
+3232a3243,3248
+>     }
+>     PMARK(31U);
+>     if (threadIdx.x == 0U && blockIdx.x < 4U) {
+>         printf("PROF b=%u L=%u", blockIdx.x, layers);
+>         for (int pr_i = 0; pr_i < 31; ++pr_i) { printf(" %lld", pr_acc[pr_i]); }
+>         printf("\n");
