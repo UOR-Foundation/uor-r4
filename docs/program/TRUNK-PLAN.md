@@ -1,5 +1,9 @@
 # R4 trunk implementation plan (chief architect, 6 Dec 2026)
 
+> **GOAL LOCK (Casey, 6 Dec 2026, 12:59 PM ET, verbatim):** "when I say a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL. we need a working model first. then we make it frontier."
+>
+> The owner sets the goal and no unit alters it. Order of work: a working geometric language model that chats coherently on a laptop, then frontier quality. Every ORDER states what it closes toward that working model. Rule since 6 Dec 17:55Z: no corpus or model training starts until a long-range read passes the synthetic mechanism harness (claude-524); the design that passes is the read of the working chat model, and training that model is the next unit.
+
 Executes [TRUNK-SPEC.md](TRUNK-SPEC.md). Ordered; a unit starts when its inputs exist, not on a date. Every unit keeps the loop: ORDER, fresh-context red team before any run, REPORT negatives first, own review, merge queue. Headlines are those of `docs/harness/milestones.json`: **M2** blind complete correct replies, 21/128 today, bar 52/128; **M4 secondary** held-out quality, target at most 0.90 BPB at 512 windows, not measured on an accepted model (nearest number: `f0` 2.376 on DEV-tune, a different panel); **lead metric** tokens per second (CHARTER 1). Pod spend follows D95: caps 4 pods and $8/h, notice before hundreds.
 
 ## Units
@@ -108,4 +112,7 @@ What this changes:
 Next (two units, in parallel, each with its own ORDER):
 1. **The one six-layer run at 2^22 that S-yes earned** (same seed, compared with Z22 and X). claude-522, thresholds recorded in its ORDER before the run: the layered model better than Z22 by 20,000 micro-BPB or more with the band below zero, and the layers earn their place; within 5,000, the spec treats layers as optional and the ladder continues on rows alone; in between, a decision review.
 2. **Token ladder of the zero-layer rows model** (735M and the 2.09B reference TRAIN, 2^22 rows, three seeds at 735M), against the count tables at equal tokens (three-token 2,177,452 at 735M; the order-10 reference 1,432,318 at 2.09B). At 473k tok/s the 2.09B pass is about 75 minutes of one card. This is the budget rival and the first look at whether rows keep pace with counting as tokens grow. It replaces P4 as written.
+
+## Synthetic read harness, first race (6 Dec, claude-524)
+Copy, induction, multi-query recall and alias recall at context lengths 64, 512 and 4,096, integer only, three seeds, 32 seconds on a CPU. Session rows with a hierarchical computed address: 100% on every cell. Sign-keyed superposition memory: passes at 2^16 cells (lowest cell 95.6%), fails at 2^12. **A fixed recurrent state read through trained state rows, the form the trunk has had: 0% at every length.** The pass of exact-key memory was expected and is not news; stage 2 (multi-token keys, unseen wordings, multi-token answers, "not told") is the next unit and decides the read of the working chat model. The corpus units still running (claude-522, claude-523) finish; nothing else on the corpus is ordered. P4, P7 and P8 stay parked.
 
