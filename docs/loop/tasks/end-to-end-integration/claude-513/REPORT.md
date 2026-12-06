@@ -38,25 +38,6 @@
 - **Memory-order bugs.** A missing fence gives an identical result on most runs and a wrong one rarely. The planted-defect gates and 20 repeated identity runs are the defence; they are in the ORDER.
 - **The kernel is about 1,000 lines with many shared-memory buffers.** Splitting by role is a mechanical change to the loop bounds, but it touches every layer call site.
 
-## Checks run at the head
-
-- I read the lines cited above on main (the worktree at the head of PR 4559, which does not touch this kernel except the Givens table of E10).
-- I did not run anything on a GPU for this note. No number here is a measurement of the split.
-
-## Skills used
-
-- `native-space-cycle` (read): the design changes only which block runs which layer; every arithmetic step stays integer and bit-identical.
-
-## Still open
-
-- Step 1 of the ORDER, the per-layer clock counters, decides between a 2-, 3- or 4-stage pipeline.
-- Whether to launch cooperatively.
-- The Cayley-Dickson unit (quaternion and octonion products for the FF and projections, TRUNK-SPEC gap F1) is the next candidate behind this one, as a feasibility note only.
-
-## Plain summary
-
-Right now each training sequence is processed by one group of GPU workers, which leaves half the GPU idle at our standard batch of 64. I looked for a way to use the idle half without changing any result. Splitting the work inside one step does not help, because the pieces are too small. But the model's ten layers can be run like an assembly line: one group does the first five layers for word t+1 while another does the last five for word t. The hand-off between them takes microseconds while each word takes milliseconds, so I expect a 1.5 to 1.8 times speedup. This is an estimate from reading the code, not a measurement. The next step is to measure how long each layer takes, and then build it.
-
 ## Measurements: the measured stage balance (step 1, side build with clock counters, not merged)
 
 Wick, RTX 4090, nvcc 13.1, batch 64, 10 steps each, source = PR 4559's kernel plus 16 lines of `clock64()` counters read by thread 0 of blocks 0 to 3 ([diff](evidence/step1/kernel-side-build.diff), [script](evidence/step1/p512.sh), [raw PROF lines](evidence/step1/p512.prof.txt) and [p1024](evidence/step1/p1024.prof.txt)). The profiled build runs at 8,961 tok/s (d512 l10) and 10,017 tok/s (d1024 l6 sk64), about the same speed as the unprofiled kernel, so the counters do not distort the split. Each number is a share of one block's cycles for a whole sequence.
@@ -77,3 +58,23 @@ Wick, RTX 4090, nvcc 13.1, batch 64, 10 steps each, source = PR 4559's kernel pl
 - **Ceiling.** The pipeline runs at the speed of its slower stage: 100 ÷ 52.7 = **1.90× at d512 l10** and 100 ÷ 51.8 = **1.93× at d1024 l6**, before the handoff (about 0.2%) and the pipeline fill (about 0.4%). Both are far above the 1.15× stop line and above the 1.25× bar.
 - **What this does not show.** It is the arithmetic of the measured shares. It assumes the two blocks of a pair run at the same per-block speed as one block alone, which is exactly what E14-S tests. Sharing an SM's memory bandwidth or L2 between the pair could lower it.
 - **Context rows arm (TRUNK-SPEC).** The counters here are for the stock trunk. A context-rows arm adds lazily updated rows to the layer's work, which may shift the shares; step 1 is repeated when claude-508 trains, as the coordinator queued.
+
+## Checks run at the head
+
+- I read the lines cited above on main (the worktree at the head of PR 4559, which does not touch this kernel except the Givens table of E10).
+- I did not run anything on a GPU for this note. No number here is a measurement of the split.
+
+## Skills used
+
+- `native-space-cycle` (read): the design changes only which block runs which layer; every arithmetic step stays integer and bit-identical.
+
+## Still open
+
+- Step 1 of the ORDER, the per-layer clock counters, decides between a 2-, 3- or 4-stage pipeline.
+- Whether to launch cooperatively.
+- The Cayley-Dickson unit (quaternion and octonion products for the FF and projections, TRUNK-SPEC gap F1) is the next candidate behind this one, as a feasibility note only.
+
+## Plain summary
+
+Right now each training sequence is processed by one group of GPU workers, which leaves half the GPU idle at our standard batch of 64. I looked for a way to use the idle half without changing any result. Splitting the work inside one step does not help, because the pieces are too small. But the model's ten layers can be run like an assembly line: one group does the first five layers for word t+1 while another does the last five for word t. The hand-off between them takes microseconds while each word takes milliseconds, so I first estimated a 1.5 to 1.8 times speedup from reading the code. I then measured how long each layer takes (see Measurements): the ceiling is 1.9 times, so the build goes ahead.
+
