@@ -1,0 +1,10 @@
+/home/callard/work/claude/c508/repo/docs/loop/tasks/written-state-count-model/claude-508/collide/target/release/deps/safetensors-99e18533a5ed7d82.d: /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/lib.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/slice.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/tensor.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/../README.md
+
+/home/callard/work/claude/c508/repo/docs/loop/tasks/written-state-count-model/claude-508/collide/target/release/deps/libsafetensors-99e18533a5ed7d82.rlib: /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/lib.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/slice.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/tensor.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/../README.md
+
+/home/callard/work/claude/c508/repo/docs/loop/tasks/written-state-count-model/claude-508/collide/target/release/deps/libsafetensors-99e18533a5ed7d82.rmeta: /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/lib.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/slice.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/tensor.rs /home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/../README.md
+
+/home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/lib.rs:
+/home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/slice.rs:
+/home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/tensor.rs:
+/home/callard/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/safetensors-0.6.2/src/../README.md:

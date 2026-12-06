@@ -1,0 +1,11 @@
+claude-508 step 6: a model without the context-row table must score bit-for-bit as before.
+Checkout: 99c4e655f738120c059f51080d86c314c8b5cb5a
+Scorer: claude-506 u3-scorer (source identical to the one U3 used; diff -r clean) built from this checkout:
+  cd docs/loop/tasks/written-state-count-model/claude-506/u3-scorer && cargo build --release --locked   (nice 10, taskset 12-15)
+  claude500-q0 sha256 78b7f5f7ac71284c94d28899a0a7d20a622e9aaba63f682181e1f85562ccb214
+Model: claude-506 z0 (layers 0), sha256 c464a4bad27383b8d6e2b97d7b7520216d52e5e5caa8a53708c79ab7089cef84
+Command (the U3 full pass, k = 0 as the U3 scale picked):
+  claude500-q0 v4 --model z0.uorbfy04 --k 0 --dev c420/dev-tune.tokens.u16 --threads 4 --out-masses full-z0.u64 --out full-z0.json
+Result: masses tape sha256 69d6975593838ece834f954fa4f55c798cda25471eef6e057a223d78e8cb18cf  (rc 0, 10,807,417 targets, floor 10, unit_bad 0, 4,752 s)
+Stored U3 tape:                69d6975593838ece834f954fa4f55c798cda25471eef6e057a223d78e8cb18cf
+IDENTICAL.

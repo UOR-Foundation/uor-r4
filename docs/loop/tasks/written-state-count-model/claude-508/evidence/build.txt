@@ -1,0 +1,39 @@
+claude-508 build and parity on Wick (RTX 4090, compute_89), checkout 99c4e655f738120c059f51080d86c314c8b5cb5a
+
+## Versions
+Cuda compilation tools, release 13.1, V13.1.115
+Build cuda_13.1.r13.1/compiler.37061995_0
+rustc 1.97.1 (8bab26f4f 2026-07-14)
+cargo 1.97.1 (c980f4866 2026-06-30)
+NVIDIA GeForce RTX 4090, 595.99.02
+
+## Step 1 build
+cd docs/loop/tasks/written-state-count-model/claude-508/trainer && PATH=/usr/local/cuda/bin:$PATH UOR_NVCC_ARCH=compute_89 CUDA_DISABLE_PTX_JIT=1 cargo build --release --locked --features cuda   (nice 10, taskset 12-15, TMPDIR on /mnt/plexpool)
+butterfly-v4 binary sha256 735c49ba7358ee0d22303d63b215ee920d3ce206e63b6a2bd50a236f370f4962
+butterfly_kernels_v4.sm_89.cubin sha256 bf2cf24b9dcf04623557c136eca578f7fa1ed4d5551588a08bc8a35d5e541f69
+(a first build at 33dc3e26 gave binary 760e33be… and the same cubin bf2cf24b…; superseded by 99c4e655 per the coordinator amendment)
+
+## Step 2 tests
+cargo test --release --locked --features cuda
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.40s
+
+## Step 3 finite parity
+./target/release/butterfly-v4 finite --out finite.json
+Gate 2 V4 finite parity PASSED (0 diffs across every config including D=1024, carry streaming and the advancing copy)
+ctxrows case lines: 12; lines with non-zero diffs: 0
+
+## Step 4 negative gate
+./target/release/butterfly-v4 finite --out finite-negative.json --ctx-negative-chunk-reset
+context-row negative gate PASSED: a per-chunk history reset shows as diffs in every context-row case and in no other (36740675 diffs)
+
+## Step 5 PTX/SASS scan
+nvcc -ptx -arch=sm_89 -O3 -x cu src/butterfly_kernels_v4.cu -o kernels.sm_89.ptx   (same flags as build.rs, -ptx in place of -cubin)
+cuobjdump -sass <cubin> > kernels.sm_89.sass; cuobjdump -res-usage <cubin> > kernels.sm_89.res
+./target/release/butterfly-v4 ptx-scan --ptx kernels.sm_89.ptx --sass kernels.sm_89.sass --res kernels.sm_89.res --out ptx-sass-scan.json
+a26cfc55ec337c2c1cbf129067b7270d7f0795c861d54cd5f8b6e3e2db0f2c49  kernels.sm_89.ptx
+6dcda16a2ed45b45ddf126929302461057be4fabd7bca07e0e1174086745160f  kernels.sm_89.res
+67f0b51a3084e83786bc8dbf97175e1dad37992ce03ee07ab23825c696ed238d  kernels.sm_89.sass
+{"missing_ptx_kernels":[],"missing_sass_kernels":[],"pass":true,"ptx_code_lines":70997,"ptx_div_hits":0,"ptx_float_hits":0,"ptx_mma_hits":0,"required_kernels":["bfy_v4_batch_fwd_bwd_kernel","bfy_v4_adamw_update_kernel","bfy_v4_eval_records_kernel"],"sass_float_hits":0,"sass_hfma2_mov_aliases_exempted":0,"sass_lines":230237,"sass_mma_hits":0,"static_smem_bytes":{"bfy_v4_adamw_update_kernel":0,"bfy_v4_batch_fwd_bwd_kernel":46512,"bfy_v4_eval_records_kernel":34356},"static_smem_le_48kb":true}
+
+## Note on the PTX/SASS line counts (claude-485: 89,996 / 296,819; here: 70,997 / 230,237)
+Not explained by this change. claude-485 recorded no nvcc version in its evidence. As a check I compiled claude-485 own butterfly_kernels_v4.cu here with the same command (nvcc 13.1.115, -ptx -arch=sm_89 -O3): 76,208 PTX lines in total, against 77,040 for this trainer source (+832 lines, +1.1%), so the source delta is small beside the 21% gap to the 89,996 figure. The remaining difference therefore lies in the toolchain or the scanner input that produced the claude-485 file, which is not recorded; marked unexplained. The scan passes on its own terms (0 float, 0 divide, 0 MMA).

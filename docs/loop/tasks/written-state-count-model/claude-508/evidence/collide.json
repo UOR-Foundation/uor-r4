@@ -1,0 +1,58 @@
+{
+  "dev": {
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261120-pruned-r-fit-37/tune/c420/dev-tune.tokens.u16",
+    "sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+    "tokens": 10810087
+  },
+  "lengths": [
+    {
+      "both_probes_collided": 602359,
+      "both_probes_collided_and_absent_from_slice": 94412,
+      "both_probes_collided_ppm": 55749,
+      "dev_input_positions_with_window": 10804747,
+      "distinct_slice_windows": 1753997,
+      "n": 2,
+      "probe_collided": [
+        1106285,
+        1145620
+      ],
+      "rows_in_block": 262144,
+      "window_absent_from_slice": 94590
+    },
+    {
+      "both_probes_collided": 3787405,
+      "both_probes_collided_and_absent_from_slice": 1100150,
+      "both_probes_collided_ppm": 350618,
+      "dev_input_positions_with_window": 10802077,
+      "distinct_slice_windows": 15063848,
+      "n": 3,
+      "probe_collided": [
+        4447827,
+        4436262
+      ],
+      "rows_in_block": 262144,
+      "window_absent_from_slice": 1100150
+    },
+    {
+      "both_probes_collided": 6190258,
+      "both_probes_collided_and_absent_from_slice": 3063889,
+      "both_probes_collided_ppm": 573203,
+      "dev_input_positions_with_window": 10799407,
+      "distinct_slice_windows": 39396055,
+      "n": 4,
+      "probe_collided": [
+        6644443,
+        6665937
+      ],
+      "rows_in_block": 262144,
+      "window_absent_from_slice": 3063889
+    }
+  ],
+  "rule": "collided at a probe: another slice window of the same length has the same row and a larger slice count",
+  "slice": {
+    "path": "/mnt/plexpool/uor-r4-archive/c506/out/S250.tokens.u16",
+    "sha256": "afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264",
+    "tokens": 249987889
+  },
+  "tool": "claude508-collide"
+}
