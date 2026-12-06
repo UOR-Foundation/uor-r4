@@ -51,7 +51,7 @@ If any category has under 200 scored questions at a length summed over the test 
 ## Scope and cost
 One Rust program in this folder, no dependencies, CPU, minutes, $0. No corpus, no model file, no sealed panel.
 
-## Amendments recorded before any run on the recorded seeds (6 Dec, about 19:00Z)
+## Amendments recorded before any run on the recorded seeds (6 Dec, about 18:25Z)
 These replace the text above where they differ. Everything here was fixed using a fresh-context red team of this order and runs on **development seed 7 only**. No recorded seed (20261128, 20261205, 20261206) had been run when this section was committed.
 
 Red team (9 findings, verdict "run after fixes") and what was done:
