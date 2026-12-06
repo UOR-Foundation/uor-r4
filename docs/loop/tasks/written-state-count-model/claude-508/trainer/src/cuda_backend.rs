@@ -652,7 +652,7 @@ pub mod gpu {
             // The context-row table (claude-508) is the last block; the read and the attention
             // stack end where it starts.
             let ctx_len = model.context_rows.len();
-            let ctx_on = u32::from(model.has_context_rows());
+            let ctx_on = if model.has_context_rows() && model.context_rows_state { 2 } else { u32::from(model.has_context_rows()) };
             let ctx_off = (model.param_count() - ctx_len) as u64;
             if ctx_on != 0 && adam.m_context_rows.len() != ctx_len {
                 return Err("model has the context-row table but the AdamW state does not".to_string());
@@ -862,7 +862,7 @@ pub mod gpu {
             // (every token but the last, which is a target only) and carries over to the next
             // call, exactly as its carry does. A start token clears it inside `observe`.
             let mut h_ctx = vec![CONTEXT_ROWS_NONE; if self.ctx_on != 0 { batch_size * stride_tok * CONTEXT_ROWS_PER_POSITION } else { 1 }];
-            if self.ctx_on != 0 {
+            if self.ctx_on == 1 {
                 if batch_tokens.len() < batch_size * stride_tok {
                     return Err("batch_tokens shorter than batch_size * stride_tok".to_string());
                 }
@@ -1104,7 +1104,7 @@ pub mod gpu {
             // Context rows (claude-508): every record is read from a fresh history, as a new
             // serving session reads it.
             let mut h_ctx = vec![CONTEXT_ROWS_NONE; if self.ctx_on != 0 { flat_tokens.len() * CONTEXT_ROWS_PER_POSITION } else { 1 }];
-            if self.ctx_on != 0 {
+            if self.ctx_on == 1 {
                 for (&off, &len) in rec_offsets.iter().zip(rec_lens) {
                     let (off, len) = (off as usize, len as usize);
                     let rec = flat_tokens.get(off..off + len).ok_or("record outside flat_tokens")?;

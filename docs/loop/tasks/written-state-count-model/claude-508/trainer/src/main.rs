@@ -1032,6 +1032,8 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         long: bool,
         /// The context-row table (claude-508), filled with live values.
         ctx: bool,
+        /// The table is addressed by the first layer's carry signs (claude-508 side arm S).
+        ctx_state: bool,
     }
     let cases = [
         ParityCase {
@@ -1053,6 +1055,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
@@ -1073,6 +1076,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
@@ -1093,6 +1097,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
@@ -1113,6 +1118,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
@@ -1133,6 +1139,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
@@ -1153,6 +1160,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
@@ -1173,6 +1181,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
         ParityCase {
@@ -1194,6 +1203,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
         ParityCase {
@@ -1215,6 +1225,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
@@ -1235,6 +1246,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // The advancing copy (claude-464): small, then the shape Gate 0e trains.
         ParityCase {
@@ -1256,6 +1268,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape",
@@ -1276,6 +1289,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // The read's gradient into the trunk (claude-467): small, then the shape it trains.
         ParityCase {
@@ -1297,6 +1311,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape",
@@ -1317,6 +1332,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // The four-head read (claude-474): small, then the shape it trains (fa: bands, f0 sizes).
         ParityCase {
@@ -1338,6 +1354,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape",
@@ -1358,6 +1375,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // In-trunk attention (claude-485): two blocks with carry and BOS; the long case wraps the
         // window across three calls; then with the four-head read; then the Stage-1 shape.
@@ -1380,6 +1398,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[1, 2],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu2_h4sk4_attn1_long_wrap",
@@ -1400,6 +1419,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[1],
             long: true,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk",
@@ -1420,6 +1440,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[2],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         ParityCase {
             name: "v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape",
@@ -1440,6 +1461,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[2, 4, 6, 8],
             long: false,
             ctx: false,
+            ctx_state: false,
         },
         // claude-508: the context-row table on the smallest shape, three carried chunks with a
         // start token at a chunk start and inside a chunk, and the 4x end-token weight.
@@ -1462,6 +1484,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: true,
+            ctx_state: false,
         },
         // claude-508: every table entry at a Q15 extreme, so all six rows of a position are
         // +-32767 and the largest possible sum goes through the add, the FWHT and the fold.
@@ -1484,6 +1507,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: true,
+            ctx_state: false,
         },
         // claude-508: the table at the arm's width and table shape (d1024, 8 heads, 16 sub-keys).
         ParityCase {
@@ -1505,6 +1529,51 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             attn: &[],
             long: false,
             ctx: true,
+            ctx_state: false,
+        },
+        // claude-508 side arm S: the same table addressed by the first layer's carry signs, on
+        // the smallest shape with carried chunks and start tokens, and at the arm's shape.
+        ParityCase {
+            name: "v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate",
+            dim: 32,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: false,
+            copy: false,
+            advance: false,
+            trunk: false,
+            heads4: false,
+            attn: &[],
+            long: false,
+            ctx: true,
+            ctx_state: true,
+        },
+        ParityCase {
+            name: "v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape",
+            dim: 1024,
+            layers: 2,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 2,
+            kv: false,
+            copy: false,
+            advance: false,
+            trunk: false,
+            heads4: false,
+            attn: &[],
+            long: false,
+            ctx: true,
+            ctx_state: true,
         },
     ];
     // claude-508 negative gate: the CPU side forgets each stream's last tokens at every chunk
@@ -1606,6 +1675,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             // A live table: every entry nonzero, one in 97 at a Q15 extreme, so each read moves
             // the input and the extremes pass through the add and the fold.
             cpu_model.enable_context_rows();
+            cpu_model.context_rows_state = tc.ctx_state;
             for (i, v) in cpu_model.context_rows.iter_mut().enumerate() {
                 let r = splitmix64(0xC508_7AB1 ^ (cfg.seed << 20) ^ i as u64);
                 *v = if tc.name.ends_with("_allmax") {
@@ -1628,6 +1698,11 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             cuda_backend::gpu::CudaV4ButterflyEngine::new(&cpu_model, &cpu_adam, batch_n, max_seq)?;
         if tc.trunk {
             gpu.set_kv_trunk_grad(true)?;
+        }
+        if ctx_negative && tc.ctx_state {
+            // Arm S negative: the engine addresses the table by the carry, the CPU side by
+            // (forgetful) token windows. The case must then show diffs.
+            cpu_model.context_rows_state = false;
         }
 
         // Persistent CPU lane states matching GPU `carry_state` and `shift_state`.
@@ -2561,7 +2636,9 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     }
     let smoke = has_flag(args, "--smoke");
     // claude-508: the context-row table (3 x 2^18 rows of 30, zero at the start, no random draw).
-    let context_rows = has_flag(args, "--context-rows");
+    // `--context-rows-state` (side arm S): the same table addressed by the first layer's carry signs.
+    let context_rows_state = has_flag(args, "--context-rows-state");
+    let context_rows = has_flag(args, "--context-rows") || context_rows_state;
     if context_rows && (!attn_layers.is_empty() || exit_head.is_some()) {
         // No parity case covers the table together with trunk attention or the read.
         return Err("--context-rows cannot be combined with --attn-layers or --exit-head".to_owned());
@@ -2729,9 +2806,10 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
         if model.context_rows.iter().any(|&v| v != 0) {
             return Err("the context-row table is not zero at the start".to_owned());
         }
+        model.context_rows_state = context_rows_state;
     }
     println!(
-        "[v4 build] context_rows={context_rows} table_params={} init_sha256_without_context_rows={init_sha_without_context_rows}",
+        "[v4 build] context_rows={context_rows} context_rows_state={context_rows_state} table_params={} init_sha256_without_context_rows={init_sha_without_context_rows}",
         model.context_rows.len()
     );
     let mut adam =
@@ -3089,6 +3167,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
             "max_steps": max_steps,
             "smoke": smoke,
             "context_rows": context_rows,
+            "context_rows_state": context_rows_state,
             "context_row_table_params": best_model.context_rows.len(),
             "init_sha256_without_context_rows": init_sha_without_context_rows,
             "carry_band_code": best_model.carry_band_code,

@@ -2341,6 +2341,36 @@ __device__ void block_ctx_rows_forward(int32_t* x, const int16_t* table, const u
     __syncthreads();
 }
 
+// Side arm S (claude-508, `ctx_on == 2`): the six rows of a position come from the signs of the
+// first layer's carry as it stands when the position starts. Slot `i` reads row
+// `(i / 2) * 2^18 + bits`; bit `k` is 1 when the carry at the k-th of the first 18 distinct values
+// of `splitmix64(seed(i) ^ (0x50000 + j)) & (dim - 1)` (`dim` is a power of two) is above zero.
+// Thread 0 writes the rows into `rows`, where the forward add and the backward fold read them.
+__device__ void block_ctx_state_rows(const int32_t* carry0, uint32_t* rows, uint32_t dim) {
+    __syncthreads();
+    if (threadIdx.x == 0U) {
+        for (uint32_t i = 0U; i < CTX_ROWS_PER_POS; ++i) {
+            uint64_t seed = ctx_row_seed(i);
+            uint32_t coords[18];
+            uint32_t have = 0U;
+            uint32_t bits = 0U;
+            for (uint64_t j = 0ULL; have < 18U; ++j) {
+                uint32_t c = (uint32_t)(splitmix64(seed ^ (0x50000ULL + j)) & (uint64_t)(dim - 1U));
+                bool seen = false;
+                for (uint32_t k = 0U; k < have; ++k) {
+                    if (coords[k] == c) seen = true;
+                }
+                if (seen) continue;
+                coords[have] = c;
+                if (carry0[c] > 0) bits |= (1U << have);
+                ++have;
+            }
+            rows[i] = (i >> 1) * (1U << 18) + bits;
+        }
+    }
+    __syncthreads();
+}
+
 // g_row_i[d % 30] += sign(i, d) * dx[d]: the signed fold of the input gradient.
 __device__ void block_ctx_rows_backward(const int32_t* dx, int64_t* g_table, const uint32_t* rows, uint32_t dim) {
     uint32_t tid = threadIdx.x;
@@ -2397,9 +2427,9 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     int32_t* __restrict__ attn_state,            // [batch_size * attn_state_len] (in/out persistent!)
     int32_t* __restrict__ attn_ws32,             // [batch_size * attn_ws32_len]
     int64_t* __restrict__ attn_ws64,             // [batch_size * attn_ws64_len]
-    uint32_t ctx_on,                             // 1 = the context-row table (claude-508)
+    uint32_t ctx_on,                             // 1 = the context-row table (claude-508); 2 = addressed by carry signs (arm S)
     uint64_t ctx_off,                            // offset of the table in `weights` and `grads`
-    const uint32_t* __restrict__ batch_ctx_rows  // [batch_size * stride_tok * 6] row numbers
+    uint32_t* __restrict__ batch_ctx_rows        // [batch_size * stride_tok * 6] row numbers (written when ctx_on == 2)
 ) {
     uint32_t b_idx = blockIdx.x;
     uint32_t tid = threadIdx.x;
@@ -2569,6 +2599,10 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
         }
         __syncthreads();
         if (ctx_on != 0U) {
+            if (ctx_on == 2U) {
+                block_ctx_state_rows(carry_gl,
+                    batch_ctx_rows + ((size_t)b_idx * stride_tok + t) * CTX_ROWS_PER_POS, dim);
+            }
             block_ctx_rows_forward(s_x, weights + ctx_off,
                 batch_ctx_rows + ((size_t)b_idx * stride_tok + t) * CTX_ROWS_PER_POS, dim);
         }
@@ -3437,9 +3471,9 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
     uint32_t attn_ring_bits,                     // log2 of each ring, >= log2(min(ATTN_WINDOW, kv_max_seq))
     int32_t* __restrict__ attn_ws32,             // [num_recs * (attn_scr32_len(dim) + rings)]
     int64_t* __restrict__ attn_ws64,             // [num_recs * ATTN_SCR64]
-    uint32_t ctx_on,                             // 1 = the context-row table (claude-508)
+    uint32_t ctx_on,                             // 1 = the context-row table (claude-508); 2 = addressed by carry signs (arm S)
     uint64_t ctx_off,                            // offset of the table in `weights`
-    const uint32_t* __restrict__ flat_ctx_rows   // [len(flat_tokens) * 6] row numbers
+    uint32_t* __restrict__ flat_ctx_rows         // [len(flat_tokens) * 6] row numbers (written when ctx_on == 2)
 ) {
     uint32_t r_idx = blockIdx.x;
     uint32_t tid = threadIdx.x;
@@ -3540,6 +3574,10 @@ extern "C" __global__ void bfy_v4_eval_records_kernel(
         }
         __syncthreads();
         if (ctx_on != 0U) {
+            if (ctx_on == 2U) {
+                block_ctx_state_rows(carry_gl,
+                    flat_ctx_rows + ((size_t)roff + t) * CTX_ROWS_PER_POS, dim);
+            }
             block_ctx_rows_forward(s_x, weights + ctx_off,
                 flat_ctx_rows + ((size_t)roff + t) * CTX_ROWS_PER_POS, dim);
         }
