@@ -813,8 +813,10 @@ pub fn kv_forward_rows(
     }
     // The advancing copy (claude-463): step the last votes along the passage, then keep this
     // step's votes (the cursor if any survived, else the picks) for the next step. Each head
-    // keeps its own cursor (claude-474).
-    let advance = kv.copy.as_ref().is_some_and(|gate| gate.advance);
+    // keeps its own cursor (claude-474). With a session-row filter the cursor is off (claude-511):
+    // it steps a vote onto the next entry whatever that entry's position, so it could vote
+    // outside the candidate set; the votes are this step's picks only.
+    let advance = rows.is_none() && kv.copy.as_ref().is_some_and(|gate| gate.advance);
     let votes_of = |picked: &[usize], p: &[i32], cursor: &[(usize, i32)]| -> Vec<(usize, i32)> {
         if cursor.is_empty() {
             picked
@@ -1662,6 +1664,40 @@ mod tests {
             xs.push(x);
         }
         (xs, mem, caches)
+    }
+
+    /// With a filter the advancing cursor is off (claude-511 D3). Stream 100..=104 repeated: the
+    /// unfiltered read with `advance` builds a non-empty cursor (asserted, so the setup reaches
+    /// the cursor), while the same read with a filter admitting every position, or only {1, 2},
+    /// keeps every head's cursor and the last votes empty, so no vote can leave the set.
+    #[test]
+    fn kv_session_rows_filter_turns_the_advancing_cursor_off() {
+        let mut p = TrunkProbe::new(128, 10, 13);
+        let mut gate = p.kv.copy.clone().unwrap_or_else(|| KvCopyGate::new(128));
+        gate.advance = true;
+        p.kv.copy = Some(gate);
+        let all: Vec<u32> = (0..10).collect();
+        let run = |rows: Option<&[u32]>| {
+            let mut mem = KvMemory::default();
+            let mut caches = Vec::new();
+            for (t, x0) in p.xs.iter().enumerate() {
+                let mut x = x0.clone();
+                let f = rows.map(|candidates| KvRowFilter { base_step: 0, candidates });
+                let tok = 100 + (t % 5) as u16;
+                caches.push(kv_forward_rows(&p.kv, &mut mem, &mut x, &p.embs[t], tok, f).unwrap());
+            }
+            (mem, caches)
+        };
+        let (_, plain) = run(None);
+        assert!(plain.iter().any(|c| !c.cursor.is_empty()));
+        for rows in [&all[..], &[1u32, 2][..]] {
+            let (mem, caches) = run(Some(rows));
+            assert!(mem.prev_votes.is_empty());
+            for c in &caches {
+                assert!(c.cursor.is_empty(), "step {} kept a cursor", c.step);
+                assert!(c.extra.iter().all(|h| h.cursor.is_empty()));
+            }
+        }
     }
 
     /// Entry `e` is pushed at step `e + 1` (step 0 has no pending key) with that step's token,
