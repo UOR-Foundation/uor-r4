@@ -40,3 +40,29 @@ Those of claude-525 (closed synthetic inventory, value at the sentence tail, giv
 ## Rivals this unit cannot separate
 - Author-built task and reader. Protection: held-out pairs, the oracle, three controls, a fresh-context red team of this order before the recorded run.
 - DIALOG-X is one kind of non-additivity (a shift by the partner). Passing it does not show general composition.
+
+## Amendments recorded before any run on the recorded seeds (6 Dec, about 18:50Z)
+These replace the text above where they differ. Fixed from a second fresh-context red team (8 findings, "run after fixes") and runs on development seed 7 only.
+
+Red team, applied:
+1. DIALOG-X gates only on questions whose question pair was seen in training **and** that have a competitor (the same name has a stored fact with the same topic and another relation): cells `comp_told_seenq` and `comp_nt_seenq`. All other DIALOG-X cells are reported and gate nothing. The same two cells are reported on DIALOG.
+2. DIALOG-X counts as a non-additive probe only if H-dot is under 80% on `comp_told_seenq` on every seed and length. A second reference, **H-oracle on DIALOG-X**, has pair rows set by hand (the row of a topic word and a relation word holds the codes of their slot's statement words); under 95% anywhere on told or not told means no verdict on DIALOG-X.
+3. During training the threshold is a trained bias moved by the margin steps (as in claude-525). It is discarded. The final threshold is the calibrated one.
+4. Calibration reads a fresh draw from the training distribution that is never trained on (2,000 / 200 / 20 episodes, own seed), one threshold for all lengths, every question weighted equally; a told question with no later sentence contributes no under-threshold score. H-shuf calibrates with its own shuffled labels.
+5. K2 is predicted to fail by construction (question and statement words share no neighbours but names, values and function words). It is run and reported; no conclusion about counting in general is drawn from it.
+6. Verdicts, replacing the list above. A reader's pass counts only if the instrument check for that task and both controls hold.
+   - H2 passes DIALOG and DIALOG-X: H2 is the read candidate; it handles interactions only for word pairs seen in training, composition for unseen pairs is not shown and is the next gap.
+   - H-dot or H2 passes DIALOG, H2 fails DIALOG-X: single-word association only.
+   - H2 passes DIALOG-X but fails DIALOG: reported as an inconsistency, no candidate.
+   - H-dot at 80% or more on the DIALOG-X competitor cells: the probe is void.
+   - Instrument check fails again on DIALOG: the line closes without a verdict and the next unit is the feature-separation test of docs/program/READ-MATH.md.
+   - Neither H-dot nor H2 passes DIALOG: the line closes.
+7. "Not derivable" is withdrawn: a held-out pair's meaning could be derived from its synonyms' classes; a reader with one row per pair cannot do that. A DIALOG-X pass shows seen pairs are learned, not composition.
+8. Pair rows are tagged (pair id stored, 16 probes, 2^14 rows), so pairs never share a row. Pairs are formed only among question tokens seen in at least 64 training questions that the frame counter does not call frame (counter above -4).
+
+Found on seed 7 and recorded as negatives of the design as first built:
+- **The trained read was memorising.** Every pass replayed the same training episodes and every token had a row, so rows of names learned the episodes. Told accuracy stalled at 93 to 96% (claude-525's result). Now every pass draws fresh episodes and a token seen in fewer than 64 training questions has no row. Seed 7 after the change: told 98.0 to 99.4%, not told 97.7 to 100%.
+- Pair rows trained together with token rows broke held-out wordings on DIALOG (4 to 7%). Pair rows are now a second stage: token rows frozen, pair rows start at zero and take margin steps only (16 passes, the last two at quarter step). Seed 7: DIALOG unchanged from H-dot; DIALOG-X competitor cells 91 to 95% told, 84 to 93% not told, so H2 is expected to be at or under the bar on DIALOG-X.
+- A single stray count made the frame counter call a question word "frame"; the counter now needs -4.
+
+Constants: code 4,096 signs; own-code weight 4; margin 4,096; count smoothing 64; gain 16; token-row passes 6 (1 count, 3 margin, 2 at quarter step); pair passes 16; 8 highest violators per question; K2 window 8, rare cut 64; pair rows 2^14 tagged; percentiles 1 and 99.
