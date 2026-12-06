@@ -1,0 +1,301 @@
+{
+  "runs": {
+    "ring1": {
+      "arms": {
+        "shift0_correct_BPE": {
+          "after": {
+            "actual_actor_source_positive": 6,
+            "actual_original_BPE_loss_sum": 45114098,
+            "correct_greedy_BPE": 2,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5223884,
+            "positive_support_singleton": 12,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "before": {
+            "actual_actor_source_positive": 2,
+            "actual_original_BPE_loss_sum": 49551202,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5223808,
+            "positive_support_singleton": 19,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "native_WK_changed": 10383,
+          "native_WQ_changed": 10374,
+          "native_final_score_gradient_nonzero": 5,
+          "native_train_singletons": 19,
+          "original_greedy_gain": 2,
+          "original_reciprocal_source_gain": 0,
+          "original_true_BPE_eval_loss_change": -4437104,
+          "training_native_NTP_loss": 49551202
+        },
+        "shift0_wrong_BPE": {
+          "after": {
+            "actual_actor_source_positive": 6,
+            "actual_original_BPE_loss_sum": 45151476,
+            "correct_greedy_BPE": 2,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5224016,
+            "positive_support_singleton": 12,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "before": {
+            "actual_actor_source_positive": 2,
+            "actual_original_BPE_loss_sum": 49551202,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5223808,
+            "positive_support_singleton": 19,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "native_WK_changed": 10382,
+          "native_WQ_changed": 10372,
+          "native_final_score_gradient_nonzero": 5,
+          "native_train_singletons": 19,
+          "original_greedy_gain": 2,
+          "original_reciprocal_source_gain": 0,
+          "original_true_BPE_eval_loss_change": -4399726,
+          "training_native_NTP_loss": 50332931
+        },
+        "shift8_correct_BPE": {
+          "after": {
+            "actual_actor_source_positive": 21,
+            "actual_original_BPE_loss_sum": 43723455,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6643443,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 9
+          },
+          "before": {
+            "actual_actor_source_positive": 17,
+            "actual_original_BPE_loss_sum": 45110765,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6643031,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 5
+          },
+          "native_WK_changed": 10363,
+          "native_WQ_changed": 10364,
+          "native_final_score_gradient_nonzero": 24,
+          "native_train_singletons": 0,
+          "original_greedy_gain": 0,
+          "original_reciprocal_source_gain": 4,
+          "original_true_BPE_eval_loss_change": -1387310,
+          "training_native_NTP_loss": 45110765
+        },
+        "shift8_wrong_BPE": {
+          "after": {
+            "actual_actor_source_positive": 21,
+            "actual_original_BPE_loss_sum": 43725758,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6643347,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 9
+          },
+          "before": {
+            "actual_actor_source_positive": 17,
+            "actual_original_BPE_loss_sum": 45110765,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6643031,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 5
+          },
+          "native_WK_changed": 10346,
+          "native_WQ_changed": 10357,
+          "native_final_score_gradient_nonzero": 24,
+          "native_train_singletons": 0,
+          "original_greedy_gain": 0,
+          "original_reciprocal_source_gain": 4,
+          "original_true_BPE_eval_loss_change": -1385007,
+          "training_native_NTP_loss": 45463049
+        }
+      },
+      "disposition": "RETAIN_ONLY_NO_PROMOTION",
+      "frozen_research_promotion_gates": {
+        "actor_source_support_at_least_two": true,
+        "correct_better_than_wrong_control": true,
+        "correct_learning_improves_over_shift8_pretrain": true,
+        "full_reciprocal_greedy_pair_at_least_one": false,
+        "later_actor_true_greedy_BPE_at_least_one": false,
+        "ordinary4_loss_nondegradation_vs_original": false,
+        "reciprocal_physical_sources_at_least_two": true
+      },
+      "native_raw_sha256": "3c2ae672c2078413b56dce7796f87f4f8739463b1275fc4c213167c773f16d01",
+      "original_native_train_BPTT_calls": 96,
+      "records": 239,
+      "source_labels_posthoc_only": true,
+      "topology": "ring1"
+    },
+    "ring7": {
+      "arms": {
+        "shift0_correct_BPE": {
+          "after": {
+            "actual_actor_source_positive": 0,
+            "actual_original_BPE_loss_sum": 50434738,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5226209,
+            "positive_support_singleton": 24,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "before": {
+            "actual_actor_source_positive": 0,
+            "actual_original_BPE_loss_sum": 50434738,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5226209,
+            "positive_support_singleton": 24,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "native_WK_changed": 1907,
+          "native_WQ_changed": 1903,
+          "native_final_score_gradient_nonzero": 0,
+          "native_train_singletons": 24,
+          "original_greedy_gain": 0,
+          "original_reciprocal_source_gain": 0,
+          "original_true_BPE_eval_loss_change": 0,
+          "training_native_NTP_loss": 50434738
+        },
+        "shift0_wrong_BPE": {
+          "after": {
+            "actual_actor_source_positive": 0,
+            "actual_original_BPE_loss_sum": 50434738,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5226209,
+            "positive_support_singleton": 24,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "before": {
+            "actual_actor_source_positive": 0,
+            "actual_original_BPE_loss_sum": 50434738,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 5226209,
+            "positive_support_singleton": 24,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 0
+          },
+          "native_WK_changed": 1907,
+          "native_WQ_changed": 1903,
+          "native_final_score_gradient_nonzero": 0,
+          "native_train_singletons": 24,
+          "original_greedy_gain": 0,
+          "original_reciprocal_source_gain": 0,
+          "original_true_BPE_eval_loss_change": 0,
+          "training_native_NTP_loss": 50492243
+        },
+        "shift8_correct_BPE": {
+          "after": {
+            "actual_actor_source_positive": 19,
+            "actual_original_BPE_loss_sum": 44406965,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6532968,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 7
+          },
+          "before": {
+            "actual_actor_source_positive": 14,
+            "actual_original_BPE_loss_sum": 46063347,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6532708,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 2
+          },
+          "native_WK_changed": 10345,
+          "native_WQ_changed": 10354,
+          "native_final_score_gradient_nonzero": 24,
+          "native_train_singletons": 0,
+          "original_greedy_gain": 0,
+          "original_reciprocal_source_gain": 5,
+          "original_true_BPE_eval_loss_change": -1656382,
+          "training_native_NTP_loss": 46063347
+        },
+        "shift8_wrong_BPE": {
+          "after": {
+            "actual_actor_source_positive": 19,
+            "actual_original_BPE_loss_sum": 44408719,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6533061,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 7
+          },
+          "before": {
+            "actual_actor_source_positive": 14,
+            "actual_original_BPE_loss_sum": 46063347,
+            "correct_greedy_BPE": 0,
+            "later_presented_correct_greedy_BPE": 0,
+            "ordinary4_correct_BPE": 0,
+            "ordinary4_masked_BPE_loss_sum": 6532708,
+            "positive_support_singleton": 0,
+            "reciprocal_full_greedy_BPE_pairs": 0,
+            "reciprocal_physical_actor_source_positive": 2
+          },
+          "native_WK_changed": 10360,
+          "native_WQ_changed": 10354,
+          "native_final_score_gradient_nonzero": 24,
+          "native_train_singletons": 0,
+          "original_greedy_gain": 0,
+          "original_reciprocal_source_gain": 5,
+          "original_true_BPE_eval_loss_change": -1654628,
+          "training_native_NTP_loss": 46137677
+        }
+      },
+      "disposition": "RETAIN_ONLY_NO_PROMOTION",
+      "frozen_research_promotion_gates": {
+        "actor_source_support_at_least_two": true,
+        "correct_better_than_wrong_control": true,
+        "correct_learning_improves_over_shift8_pretrain": true,
+        "full_reciprocal_greedy_pair_at_least_one": false,
+        "later_actor_true_greedy_BPE_at_least_one": false,
+        "ordinary4_loss_nondegradation_vs_original": false,
+        "reciprocal_physical_sources_at_least_two": true
+      },
+      "native_raw_sha256": "c77f8c33188bd6573108ba317dde4d6805baa5ad893e1a4ad716c904ea123c84",
+      "original_native_train_BPTT_calls": 96,
+      "records": 239,
+      "source_labels_posthoc_only": true,
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar028b/original-native-NTP-only-WQ-WK-score-competition-training/1",
+  "scope": "independent full native original TRAIN eval/control receipt and promotion-gate audit; no optimizer/BPTT recreation or sealed test",
+  "status": "PASS"
+}
