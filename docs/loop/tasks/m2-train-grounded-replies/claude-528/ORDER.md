@@ -31,7 +31,7 @@ Inputs and outputs pinned by sha256. Lock-free threads: not bit-reproducible; th
 M at k = 8: C2 50 to 70%, C3 30 to 50%; at k = 36: C2 30 to 50%, C3 15 to 35%. Not admitted.  G above M on C2 (60 to 85% at k = 8).
 
 ## Limits
-48 templated attributes. Words, not the model's 4,096 sub-word tokens: a pass still leaves composing word codes from pieces untested. An instrument outside a model.
+48 templated attributes. Words, not the model's 4,096 sub-word tokens: a pass still leaves composing word codes from pieces untested. Outside a model.
 
 ## Cost
 $0, Wick CPU. Cap $20. No sealed panel is read.
