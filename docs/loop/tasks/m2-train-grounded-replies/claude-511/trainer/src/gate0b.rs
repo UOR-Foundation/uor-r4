@@ -16,6 +16,7 @@ use std::fs;
 use std::path::{Path, PathBuf};
 use std::time::Instant;
 use uor_r4_native_vector::butterfly_rotor_v4::{ButterflyV4Model, ButterflyV4Prepared};
+use uor_r4_native_vector::butterfly_session_rows::{surprisal_table, SessionRowsConfig};
 use uor_r4_tokenizer::ByteBpeTokenizer;
 
 #[derive(serde::Deserialize)]
@@ -727,6 +728,86 @@ pub(crate) fn prepare_train_base(
     Ok(model)
 }
 
+/// The session-row config of this tokenizer (claude-511): the census constants (`theta` 18
+/// bits, 4 anchors, 8 positions each, runs up to 8), the surprisal table of the census unigram
+/// file (4,096 LE u64 counts), the full stop as the only sentence end, and the role markers of
+/// the literal-role dialogue format, which the encoder writes as their own token runs.
+#[cfg_attr(not(feature = "cuda"), allow(dead_code))]
+pub(crate) fn session_rows_config(tok: &ByteBpeTokenizer, unigram: &[u8]) -> Res<SessionRowsConfig> {
+    if unigram.len() % 8 != 0 {
+        return Err(format!("the unigram file has {} bytes, not a whole number of LE u64 counts", unigram.len()));
+    }
+    let counts: Vec<u64> =
+        unigram.chunks_exact(8).map(|c| u64::from_le_bytes(c.try_into().unwrap_or([0; 8]))).collect();
+    let table = surprisal_table(&counts).map_err(|e| format!("unigram counts: {e:?}"))?;
+    let ids = |text: &str| -> Res<Vec<u16>> {
+        tok.encode(text)
+            .into_iter()
+            .map(|id| u16::try_from(id).map_err(|_| format!("token id {id} of {text:?} does not fit u16")))
+            .collect()
+    };
+    let dot = ids(".")?;
+    if dot.len() != 1 {
+        return Err(format!("the full stop is {} tokens in this tokenizer, not one", dot.len()));
+    }
+    Ok(SessionRowsConfig::new(table, dot[0], ids("User:")?, ids("Assistant:")?))
+}
+
+/// [`prepare_train_base`] with the `kv-ptr-rows` arm (claude-511): the read and its copy pointer,
+/// no advancing copy, one head, and the copy read picking only from session rows `rows`. With
+/// `resume_kv` the base must already be exactly that, with the same config, and is returned
+/// unchanged. Every other arm takes no `rows` and goes through [`prepare_train_base`] as before.
+#[cfg_attr(not(feature = "cuda"), allow(dead_code))]
+pub(crate) fn prepare_train_base_rows(
+    base_bytes: &[u8],
+    arm: &str,
+    resume_kv: bool,
+    kv_seed: u64,
+    o_gain_init: i16,
+    kv_heads: usize,
+    rows: Option<SessionRowsConfig>,
+) -> Res<ButterflyV4Model> {
+    if arm != "kv-ptr-rows" {
+        if rows.is_some() {
+            return Err("--rows-unigram needs --arm kv-ptr-rows".to_owned());
+        }
+        return prepare_train_base(base_bytes, arm, resume_kv, kv_seed, o_gain_init, kv_heads);
+    }
+    let rows = rows.ok_or("--arm kv-ptr-rows needs --rows-unigram")?;
+    if kv_heads != 1 {
+        return Err("--arm kv-ptr-rows has one read head".to_owned());
+    }
+    let mut model = ButterflyV4Model::from_bytes(base_bytes).map_err(|e| e.to_string())?;
+    if resume_kv {
+        let gate = model
+            .kv
+            .as_ref()
+            .and_then(|kv| kv.copy.as_ref())
+            .ok_or("--resume-kv: the base carries no read with a copy pointer")?;
+        if gate.advance || !gate.extra.is_empty() {
+            return Err("--resume-kv: the base's read is not a one-head kv-ptr-rows".to_owned());
+        }
+        if model.session_rows.as_ref() != Some(&rows) {
+            return Err("--resume-kv: the base's session rows are absent or differ from this run's".to_owned());
+        }
+        if model.to_bytes() != base_bytes {
+            return Err("--resume-kv: the base does not re-serialize to its own bytes".to_owned());
+        }
+        return Ok(model);
+    }
+    if model.kv.is_some() || model.session_rows.is_some() {
+        return Err("the base already carries a read".to_owned());
+    }
+    model.enable_kv_read(kv_seed).map_err(|e| e.to_string())?;
+    // Under session rows the read stays out of the residual, so the output gain is never used;
+    // it is written as given so the file says what the run was started with.
+    let kv = model.kv.as_mut().ok_or("enable_kv_read left no read")?;
+    kv.o_gain_q12.iter_mut().for_each(|g| *g = o_gain_init);
+    model.enable_copy_pointer().map_err(|e| e.to_string())?;
+    model.enable_session_rows(rows).map_err(|e| e.to_string())?;
+    Ok(model)
+}
+
 #[cfg(feature = "cuda")]
 pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     use crate::gate0::KV_SEED_SALT;
@@ -760,9 +841,24 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     }
     // `kv-ptr` (claude-459): the read plus the integer copy pointer, its gate bias at the default.
     // `kv-ptr-adv` (claude-464): the same with the advancing copy (claude-463).
-    if !matches!(arm.as_str(), "kv" | "kv-ptr" | "kv-ptr-adv" | "nokv") {
-        return Err(format!("--arm: expected kv, kv-ptr, kv-ptr-adv or nokv, got {arm}"));
+    // `kv-ptr-rows` (claude-511): `kv-ptr` whose copy read picks only from session rows; it needs
+    // the census unigram file, pinned.
+    if !matches!(arm.as_str(), "kv" | "kv-ptr" | "kv-ptr-adv" | "kv-ptr-rows" | "nokv") {
+        return Err(format!("--arm: expected kv, kv-ptr, kv-ptr-adv, kv-ptr-rows or nokv, got {arm}"));
     }
+    let rows_cfg = match opt_flag(args, "--rows-unigram") {
+        None => None,
+        Some(p) => {
+            let pin = flag_val(args, "--rows-unigram-sha256")?;
+            let bytes = read_and_pin(&PathBuf::from(p), Some(pin.as_str()), "unigram counts")?;
+            Some(session_rows_config(&tok, &bytes)?)
+        }
+    };
+    let rows_report = rows_cfg.as_ref().map(|r| {
+        json!({"theta": r.theta, "k": r.k, "w": r.w, "max_run": r.max_run, "sentence_end": r.sentence_end,
+               "user_marker": r.user_marker, "assistant_marker": r.assistant_marker, "bos": r.bos,
+               "unigram_sha256": opt_flag(args, "--rows-unigram-sha256")})
+    });
     for p in [&out_ckpt, &out_report] {
         if p.exists() {
             return Err(format!("refusing to overwrite {}", p.display()));
@@ -780,7 +876,8 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
     if resume_kv && opt_flag(args, "--o-gain-init").is_some() {
         return Err("--resume-kv keeps the base's output gain; drop --o-gain-init".to_owned());
     }
-    let mut model = prepare_train_base(&base_bytes, &arm, resume_kv, seed ^ KV_SEED_SALT, o_gain_init, kv_heads)?;
+    let mut model =
+        prepare_train_base_rows(&base_bytes, &arm, resume_kv, seed ^ KV_SEED_SALT, o_gain_init, kv_heads, rows_cfg)?;
     let has_read = arm != "nokv";
     println!("[gate0b-train] kv_heads={kv_heads} resume_kv={resume_kv}");
     let mut adam = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
@@ -1008,6 +1105,9 @@ pub fn cmd_gate0b_train(args: &[String]) -> Res<()> {
         "curve": curve, "o_gain": o_gain, "snapshots": snapshots, "copy_pointer": copy, "kv_trunk_grad": kv_trunk_grad, "kv_heads": kv_heads,
         "freeze_below": freeze_below, "frozen_slices": frozen_slices, "frozen_params": frozen_params,
     });
+    if let Some(r) = rows_report {
+        report["session_rows"] = r;
+    }
     if resume_kv {
         report["resume_kv"] = json!({"base_sha256": base_pin, "gpu_parity_0_diff": resume_parity, "adam_moments": "zero at step 1"});
     }
@@ -1141,6 +1241,41 @@ mod tests {
         assert_eq!(
             prepare_train_base(&base, "kv-ptr-adv", false, 7, 256, 1).unwrap_err(),
             "the base already carries a read"
+        );
+    }
+
+    fn tiny_rows() -> SessionRowsConfig {
+        SessionRowsConfig::new(vec![20 << 20; 256], 16, vec![200, 201], vec![202, 203])
+    }
+
+    #[test]
+    fn rows_arm_builds_a_copy_read_with_session_rows_and_resumes_it() {
+        let bare = tiny_base().to_bytes();
+        let m = prepare_train_base_rows(&bare, "kv-ptr-rows", false, 7, 256, 1, Some(tiny_rows())).unwrap();
+        let gate = m.kv.as_ref().unwrap().copy.as_ref().unwrap();
+        assert!(!gate.advance && gate.extra.is_empty());
+        assert_eq!(m.session_rows, Some(tiny_rows()));
+        // Without its session rows the file is the plain kv-ptr file.
+        let mut plain = m.clone();
+        plain.session_rows = None;
+        assert_eq!(plain.to_bytes(), prepare_train_base(&bare, "kv-ptr", false, 7, 256, 1).unwrap().to_bytes());
+        // Resume keeps it byte for byte, and refuses another config or a base without rows.
+        let bytes = m.to_bytes();
+        let again = prepare_train_base_rows(&bytes, "kv-ptr-rows", true, 99, 256, 1, Some(tiny_rows())).unwrap();
+        assert_eq!(again.to_bytes(), bytes);
+        let mut other = tiny_rows();
+        other.theta += 1;
+        assert!(prepare_train_base_rows(&bytes, "kv-ptr-rows", true, 99, 256, 1, Some(other)).is_err());
+        assert!(prepare_train_base_rows(&plain.to_bytes(), "kv-ptr-rows", true, 99, 256, 1, Some(tiny_rows())).is_err());
+        // The arm needs its config, one head and a base without a read; other arms take no config.
+        assert!(prepare_train_base_rows(&bare, "kv-ptr-rows", false, 7, 256, 1, None).is_err());
+        assert!(prepare_train_base_rows(&bare, "kv-ptr-rows", false, 7, 256, 4, Some(tiny_rows())).is_err());
+        assert!(prepare_train_base_rows(&bytes, "kv-ptr-rows", false, 7, 256, 1, Some(tiny_rows())).is_err());
+        assert!(prepare_train_base_rows(&bare, "kv-ptr", false, 7, 256, 1, Some(tiny_rows())).is_err());
+        // Every earlier arm goes through the earlier function unchanged.
+        assert_eq!(
+            prepare_train_base_rows(&bare, "kv-ptr-adv", false, 7, 256, 1, None).unwrap().to_bytes(),
+            prepare_train_base(&bare, "kv-ptr-adv", false, 7, 256, 1).unwrap().to_bytes()
         );
     }
 

@@ -379,6 +379,11 @@ impl FlatV4AdamWBuffers {
 pub mod gpu {
     use super::*;
     use uor_r4_native_vector::butterfly_kvread::{KV_KEY_DIM, KV_TOP_K};
+    use uor_r4_native_vector::butterfly_rotor_v4::session_row_steps;
+    use uor_r4_native_vector::butterfly_session_rows::SessionRowsConfig;
+
+    /// Most admitted read steps per step: the kernel's `KV_ROWS_MAX`.
+    const KV_ROWS_MAX: usize = 32;
     use cudarc::driver::{
         CudaContext, CudaFunction, CudaSlice, CudaStream, LaunchConfig, Ptx, PushKernelArg,
     };
@@ -517,6 +522,9 @@ pub mod gpu {
         /// 1 when the model carries the in-context read; bits 2, 4, 8, 16 are the copy pointer,
         /// the advancing copy, the trunk route and the four-head read (claude-474).
         pub kv_on: u32,
+        /// Session rows (claude-511, `kv_on & 32`): the model's config, from which the admitted
+        /// read steps of every sequence are computed on the host. `None` without them.
+        pub session_rows: Option<SessionRowsConfig>,
         /// Read heads, 1 or 4.
         pub kv_heads: usize,
         /// Offset of the read in the flat weights and grads.
@@ -609,6 +617,17 @@ pub mod gpu {
             };
             let kv_heads = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map_or(1, |g| g.heads());
             let kv_on = if kv_heads == 4 { kv_on | 16 } else { kv_on };
+            // 32 = the copy read picks only from session rows (claude-511).
+            let session_rows = model.session_rows.clone();
+            if let Some(r) = &session_rows {
+                if kv_on & 2 == 0 {
+                    return Err("session rows need the read's copy gate".to_string());
+                }
+                if r.k * r.w > KV_ROWS_MAX {
+                    return Err(format!("session rows admit up to {} steps; the kernel holds {KV_ROWS_MAX}", r.k * r.w));
+                }
+            }
+            let kv_on = if session_rows.is_some() { kv_on | 32 } else { kv_on };
             let attn_params = model.attn.as_ref().map_or(0, |a| a.param_count());
             let kv_off = (model.param_count() - attn_params - model.kv.as_ref().map_or(0, |k| k.param_count())) as u64;
             let attn_off = (model.param_count() - attn_params) as u64;
@@ -688,6 +707,7 @@ pub mod gpu {
                 d_dh_carry_ws,
                 d_dshift_ws,
                 kv_on,
+                session_rows,
                 kv_heads,
                 kv_off,
                 d_kv_ws32,
@@ -773,6 +793,35 @@ pub mod gpu {
             Ok(())
         }
 
+        /// The kernel's `kv_cand` for a set of sequences: for sequence `i` (its tokens are
+        /// `seq(i)`) and step `t`, the read steps session rows admit, ascending, padded with -1,
+        /// at `[(i * stride + t) * KV_ROWS_MAX ..]`. One unused element without session rows.
+        fn session_row_cand<'a>(
+            &self,
+            n: usize,
+            stride: usize,
+            seq: impl Fn(usize) -> &'a [u16],
+        ) -> Result<Vec<i32>, String> {
+            let Some(cfg) = &self.session_rows else {
+                return Ok(vec![-1]);
+            };
+            let mut cand = vec![-1i32; n * stride * KV_ROWS_MAX];
+            for i in 0..n {
+                let toks = seq(i);
+                let steps = session_row_steps(cfg, &toks[..toks.len().min(stride)]).map_err(|e| e.to_string())?;
+                for (t, admitted) in steps.iter().enumerate() {
+                    if admitted.len() > KV_ROWS_MAX {
+                        return Err(format!("session rows admit {} steps at one position", admitted.len()));
+                    }
+                    let at = (i * stride + t) * KV_ROWS_MAX;
+                    for (j, &s) in admitted.iter().enumerate() {
+                        cand[at + j] = i32::try_from(s).map_err(|_| "session-row step out of range".to_string())?;
+                    }
+                }
+            }
+            Ok(cand)
+        }
+
         pub fn zero_grads(&mut self) -> Result<(), String> {
             self.stream.memset_zeros(&mut self.d_grads).map_err(|e| e.to_string())
         }
@@ -803,6 +852,11 @@ pub mod gpu {
             let d_toks = self.stream.clone_htod(batch_tokens).map_err(|e| e.to_string())?;
             let d_mask = self.stream.clone_htod(batch_mask).map_err(|e| e.to_string())?;
             let d_lens = self.stream.clone_htod(batch_lens).map_err(|e| e.to_string())?;
+            let cand = self.session_row_cand(batch_size, stride_tok, |i| {
+                &batch_tokens[i * stride_tok..i * stride_tok + (batch_lens[i] as usize).min(stride_tok)]
+            })?;
+            let d_cand = self.stream.clone_htod(&cand).map_err(|e| e.to_string())?;
+            let cand_stride = stride_tok as u32;
             let mut d_loss = self.stream.alloc_zeros::<u64>(batch_size).map_err(|e| e.to_string())?;
             let mut d_sup = self.stream.alloc_zeros::<u64>(batch_size).map_err(|e| e.to_string())?;
 
@@ -865,6 +919,8 @@ pub mod gpu {
             b.arg(&mut self.d_attn_state);
             b.arg(&mut self.d_attn_ws32);
             b.arg(&mut self.d_attn_ws64);
+            b.arg(&d_cand);
+            b.arg(&cand_stride);
             #[allow(unsafe_code)]
             unsafe {
                 b.launch(cfg).map_err(|e| format!("launch bfy_v4_batch_fwd_bwd: {e}"))?;
@@ -1025,6 +1081,11 @@ pub mod gpu {
             let d_mask = self.stream.clone_htod(flat_mask).map_err(|e| e.to_string())?;
             let d_offs = self.stream.clone_htod(rec_offsets).map_err(|e| e.to_string())?;
             let d_lens = self.stream.clone_htod(rec_lens).map_err(|e| e.to_string())?;
+            let cand = self.session_row_cand(n_recs, kv_max_seq, |r| {
+                let o = rec_offsets[r] as usize;
+                &flat_tokens[o..o + rec_lens[r] as usize]
+            })?;
+            let d_cand = self.stream.clone_htod(&cand).map_err(|e| e.to_string())?;
             let mut d_carry = self
                 .stream
                 .alloc_zeros::<i32>(n_recs * self.cfg.layers * self.cfg.dim)
@@ -1098,6 +1159,8 @@ pub mod gpu {
             b.arg(&eval_ring_bits);
             b.arg(&mut d_attn32);
             b.arg(&mut d_attn64);
+            b.arg(&d_cand);
+            b.arg(&kv_max_u32);
             #[allow(unsafe_code)]
             unsafe {
                 b.launch(cfg).map_err(|e| format!("launch bfy_v4_eval_records: {e}"))?;

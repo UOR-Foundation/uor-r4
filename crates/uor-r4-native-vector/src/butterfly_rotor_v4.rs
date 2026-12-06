@@ -1146,6 +1146,21 @@ pub const SESSION_ROWS_GATE_HALF: i32 = 16384;
 /// Right shift of the gate's local-label term `(g - y * 32768)` (claude-511, fixed before any run).
 pub const SESSION_ROWS_HINGE_SHIFT: u32 = 3;
 
+/// For every token of one training sequence, the read steps whose entries session rows admit
+/// when that token is read: what the training forward computes, for a caller that runs the
+/// read elsewhere (the CUDA trainer). Step `t` is the read step of `tokens[t]`; each list is
+/// ascending.
+pub fn session_row_steps(cfg: &SessionRowsConfig, tokens: &[u16]) -> Result<Vec<Vec<u32>>> {
+    let mut st = SessionRowsState::new(cfg)?;
+    let mut out = Vec::with_capacity(tokens.len());
+    for (t, &tok) in tokens.iter().enumerate() {
+        let f = st.observe(tok, t, SESSION_ROWS_BOS)?;
+        let base = u32::try_from(f.base_step).map_err(|_| invalid("session rows: step out of range"))?;
+        out.push(f.candidates.iter().map(|&c| base + c).collect());
+    }
+    Ok(out)
+}
+
 /// Most anchors, and most candidate positions per anchor, a model may declare.
 pub const SESSION_ROWS_SPAN_LIMIT: usize = 64;
 
@@ -1711,20 +1726,9 @@ impl ButterflyV4Model {
     }
 
     /// For every token of one training sequence, the read steps whose entries session rows
-    /// admit when that token is read: what the training forward computes, for a caller that
-    /// runs the read elsewhere (the CUDA trainer). Step `t` is the read step of `tokens[t]`.
-    /// `None` without session rows.
+    /// admit when that token is read ([`session_row_steps`]). `None` without session rows.
     pub fn session_row_steps(&self, tokens: &[u16]) -> Result<Option<Vec<Vec<u32>>>> {
-        let Some(mut st) = self.new_rows_state() else {
-            return Ok(None);
-        };
-        let mut out = Vec::with_capacity(tokens.len());
-        for (t, &tok) in tokens.iter().enumerate() {
-            let f = st.observe(tok, t, SESSION_ROWS_BOS)?;
-            let base = u32::try_from(f.base_step).map_err(|_| invalid("session rows: step out of range"))?;
-            out.push(f.candidates.iter().map(|&c| base + c).collect());
-        }
-        Ok(Some(out))
+        self.session_rows.as_ref().map(|cfg| session_row_steps(cfg, tokens)).transpose()
     }
 
     fn new_rows_state(&self) -> Option<SessionRowsState> {

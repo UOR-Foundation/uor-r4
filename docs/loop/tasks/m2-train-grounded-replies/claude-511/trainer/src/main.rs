@@ -49,6 +49,8 @@ use uor_r4_native_vector::butterfly_rotor::build_frequency_balanced_vocab_perm;
 use uor_r4_native_vector::butterfly_rotor::{isqrt_u128, splitmix64, LossKind, HIER_VOCAB};
 #[cfg(any(feature = "cuda", test))]
 use uor_r4_native_vector::butterfly_rotor_v3::build_frequency_sorted_vocab_perm;
+#[cfg(feature = "cuda")]
+use uor_r4_native_vector::butterfly_session_rows::SessionRowsConfig;
 use uor_r4_native_vector::butterfly_rotor_v4::{
     ButterflyV4Config, ButterflyV4Model, ButterflyV4Prepared, CARRY_BAND_NONE,
 };
@@ -1028,6 +1030,11 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         /// 300-token chunks (claude-485), so the 512-entry window wraps and picks reach back
         /// into the previous call's entries.
         long: bool,
+        /// Session rows (claude-511, `kv_on & 32`); needs `copy`, no `advance`, one head. Its
+        /// token stream is a user message that repeats two tokens after a full stop, then an
+        /// assistant marker, so rows are admitted, votes come true and false, and the gate's
+        /// label fires both ways.
+        rows: bool,
     }
     let cases = [
         ParityCase {
@@ -1048,6 +1055,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
@@ -1067,6 +1075,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
@@ -1086,6 +1095,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
@@ -1105,6 +1115,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
@@ -1124,6 +1135,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
@@ -1143,6 +1155,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
@@ -1162,6 +1175,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
         ParityCase {
@@ -1182,6 +1196,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
         ParityCase {
@@ -1202,6 +1217,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
@@ -1221,6 +1237,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         // The advancing copy (claude-464): small, then the shape Gate 0e trains.
         ParityCase {
@@ -1241,6 +1258,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape",
@@ -1260,6 +1278,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         // The read's gradient into the trunk (claude-467): small, then the shape it trains.
         ParityCase {
@@ -1280,6 +1299,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape",
@@ -1299,6 +1319,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[],
             long: false,
+            rows: false,
         },
         // The four-head read (claude-474): small, then the shape it trains (fa: bands, f0 sizes).
         ParityCase {
@@ -1319,6 +1340,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: true,
             attn: &[],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape",
@@ -1338,6 +1360,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: true,
             attn: &[],
             long: false,
+            rows: false,
         },
         // In-trunk attention (claude-485): two blocks with carry and BOS; the long case wraps the
         // window across three calls; then with the four-head read; then the Stage-1 shape.
@@ -1359,6 +1382,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[1, 2],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d256_l2_reglu2_h4sk4_attn1_long_wrap",
@@ -1378,6 +1402,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: false,
             attn: &[1],
             long: true,
+            rows: false,
         },
         ParityCase {
             name: "v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk",
@@ -1397,6 +1422,7 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: true,
             attn: &[2],
             long: false,
+            rows: false,
         },
         ParityCase {
             name: "v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape",
@@ -1416,6 +1442,67 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             heads4: true,
             attn: &[2, 4, 6, 8],
             long: false,
+            rows: false,
+        },
+        ParityCase {
+            name: "v4_d64_l2_reglu2_h4sk4_kv_copy_rows_carry_bos_eos4x",
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: true,
+            copy: true,
+            advance: false,
+            trunk: false,
+            heads4: false,
+            attn: &[],
+            long: false,
+            rows: true,
+        },
+        ParityCase {
+            name: "v4_d64_l2_reglu2_h4sk4_kv_copy_rows_trunk_carry_bos_eos4x",
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 3,
+            kv: true,
+            copy: true,
+            advance: false,
+            trunk: true,
+            heads4: false,
+            attn: &[],
+            long: false,
+            rows: true,
+        },
+        ParityCase {
+            name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_rows_trunk_f0_shape",
+            dim: 1024,
+            layers: 6,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 16,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 2,
+            carry_chunks: 2,
+            kv: true,
+            copy: true,
+            advance: false,
+            trunk: true,
+            heads4: false,
+            attn: &[],
+            long: false,
+            rows: true,
         },
     ];
 
@@ -1480,6 +1567,13 @@ fn cmd_finite(args: &[String]) -> Res<()> {
         }
         if tc.advance {
             cpu_model.enable_advancing_copy().map_err(|e| e.to_string())?;
+        }
+        if tc.rows {
+            // Every token is worth 20 bits, so any repeat clears the 18-bit threshold. Token 5
+            // is the full stop, 6 the user marker, 7 the assistant marker.
+            cpu_model
+                .enable_session_rows(SessionRowsConfig::new(vec![20 << 20; HIER_VOCAB], 5, vec![6], vec![7]))
+                .map_err(|e| e.to_string())?;
         }
         if tc.heads4 {
             // Four live gates inside their clamp's linear range (0..=8192), each with its own
@@ -1555,6 +1649,20 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                     } else if t == stride - 1 && s == 0 {
                         // Exercise `tgt == 1` (EOS) boost when `sft_eos_shift > 0`!
                         1
+                    } else if tc.rows && (1..=7).contains(&t) {
+                        // user marker, a, b, full stop, a, b, assistant marker: the second "a"
+                        // and "a b" repeat inside the last sentence of the user message.
+                        let ab = |k: u64| {
+                            let r = splitmix64(0x5E55 + (ci as u64) * 131 + (ch as u64) * 53 + (s as u64) * 19 + k);
+                            (8 + (r % (HIER_VOCAB as u64 - 8))) as u16
+                        };
+                        match t {
+                            1 => 6,
+                            2 | 5 => ab(0),
+                            3 | 6 => ab(1),
+                            4 => 5,
+                            _ => 7,
+                        }
                     } else if tc.advance {
                         // A repeated 5-token span, so votes come true and the cursor steps.
                         let k = ((t + s) % 5) as u64;
@@ -1680,6 +1788,46 @@ fn cmd_finite(args: &[String]) -> Res<()> {
                 println!("  [{}] attention liveness: chunk-0 CPU loss {cpu_loss} with the gains, {off_loss} at 0", tc.name);
                 if off_loss == cpu_loss {
                     return Err(format!("{}: the attention never changed the loss; the case is vacuous", tc.name));
+                }
+            }
+            if tc.rows && ch == 0 {
+                // Liveness (claude-511): the same chunk with no copy gate must score differently
+                // (or no row was ever admitted and voted), and so must the same chunk with the
+                // plain copy read (or the filter changed nothing).
+                let mut voteless = cpu_model.clone();
+                voteless.kv.as_mut().expect("read enabled").copy = None;
+                let mut plain = cpu_model.clone();
+                plain.session_rows = None;
+                let mut losses = [0u128; 2];
+                for (off, loss) in [&voteless, &plain].into_iter().zip(&mut losses) {
+                    let mut off_grad = uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Grad::zeros_for(off);
+                    for (t, m) in &last_seqs {
+                        let mut sess = off.new_session();
+                        let (l, _) = off
+                            .accumulate_sequence_grad_with_state(
+                                t,
+                                m,
+                                &mut sess.carry,
+                                &mut sess.shift_hist,
+                                tc.reset_on_bos,
+                                tc.sft_eos_shift,
+                                &mut off_grad,
+                            )
+                            .map_err(|e| e.to_string())?;
+                        *loss += u128::from(l);
+                    }
+                }
+                let admitted: usize = last_seqs
+                    .iter()
+                    .map(|(t, _)| cpu_model.session_row_steps(t).map(|s| s.map_or(0, |s| s.iter().filter(|c| !c.is_empty()).count())))
+                    .sum::<Result<usize, _>>()
+                    .map_err(|e| e.to_string())?;
+                println!(
+                    "  [{}] rows liveness: chunk-0 CPU loss {cpu_loss} with session rows, {} with no vote, {} with the plain copy read; {admitted} steps admit rows",
+                    tc.name, losses[0], losses[1]
+                );
+                if losses[0] == cpu_loss || losses[1] == cpu_loss || admitted == 0 {
+                    return Err(format!("{}: session rows never changed the loss; the case is vacuous", tc.name));
                 }
             }
             if tc.advance && ch == 0 {
