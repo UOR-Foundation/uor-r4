@@ -1,0 +1,19 @@
+test result: ok. 35 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+test wall 2s
+    Finished `release` profile [optimized] target(s) in 0.24s
+binary a4abe867f2ecf1970ebf7e4e31b11f76e2e9fa2e3cdb6659e5569e8936db952e
+unigram e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1  /home/callard/work/claude/c509/out/unigram.u64
+rows 529f9d58bc1dbdbdf0c049b0fc64a41f38fe6dfd067308703aa57102ecc607c0  /home/callard/work/claude/c502/out-a3/train-r1/rows.jsonl
+manifest 2f370edbef289df68574b4ff6fd0356bfd30aabf3825a37539f2247992bceddd  /home/callard/work/claude/c502/out-a3/train-r1/manifest.json
+a3-train.jsonl: OK
+rows = manifest rows_sha256: MATCH
+$ claude509-census diag /home/callard/work/claude/c502/out-a3/train-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c510/out/diag.json
+written /home/callard/work/claude/c510/out/diag.json
+exit 0 wall .101102402s
+$ claude509-census fit-theta-q /home/callard/work/claude/c502/out-a3/train-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c510/out/frozen-q.json
+theta = 18874368 (18 bits), anchor_source question; written to /home/callard/work/claude/c510/out/frozen-q.json
+exit 0 wall .110954777s
+d07c7282ddbeaf956ef5275ad39d4b87ef81434a0edad983a89b2454a7731683  /home/callard/work/claude/c510/out/diag.json
+7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906  /home/callard/work/claude/c510/out/frozen-q.json
