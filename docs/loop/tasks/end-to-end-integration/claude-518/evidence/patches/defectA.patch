@@ -1,0 +1,16 @@
+--- a/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
++++ b/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
+@@ -3122,11 +3122,11 @@
+                             int64_t d_sc = s_pkm_dsc[idx];
+                             if (r < pkm_key_dim) {
+                                 size_t ka_base = lo.pkm_key_a + k_base + (size_t)s_pkm_sub_a[idx] * pkm_key_dim;
+-                                atomic_add_i64(&grads[ka_base + r], (d_sc * (int64_t)s_buf1[h_off + r] + Q15_HALF) >> Q15_SHIFT);
++                                atomic_add_i64(&grads[ka_base + (r + 1U) % pkm_key_dim], (d_sc * (int64_t)s_buf1[h_off + r] + Q15_HALF) >> Q15_SHIFT);
+                             } else {
+                                 uint32_t j = r - pkm_key_dim;
+                                 size_t kb_base = lo.pkm_key_b + k_base + (size_t)s_pkm_sub_b[idx] * pkm_key_dim;
+-                                atomic_add_i64(&grads[kb_base + j], (d_sc * (int64_t)s_buf1[h_off + pkm_key_dim + j] + Q15_HALF) >> Q15_SHIFT);
++                                atomic_add_i64(&grads[kb_base + (j + 1U) % pkm_key_dim], (d_sc * (int64_t)s_buf1[h_off + pkm_key_dim + j] + Q15_HALF) >> Q15_SHIFT);
+                             }
+                         }
+                         // Step 3: `s_buf2` is a clamped chain per element, so each element is owned by one thread that
