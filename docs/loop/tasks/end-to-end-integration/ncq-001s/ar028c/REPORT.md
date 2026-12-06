@@ -1,0 +1,34 @@
+# AR-028c: Widened memory support did not learn question-conditioned actor-key TOP1 ranking
+
+**Disposition: independently audited original native TRAIN evidence, KILL/RETAIN RESEARCH ONLY, no checkpoint promotion.** The actual native AR028b WQ/WK optimizer experiment already ran on Wick with original masked next-BPE supervision and matched wrong-BPE controls. AR028c performs a preregistered, saved-only independent actor source-selection audit of those unchanged 239-row ring1/ring7 native receipts and original AR028a frozen real native 64D query-gradient records. The new audit does not rerun a training cycle and makes no model or inference changes. Original UORBFY04 checkpoint SHA256 672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e; tokenizer SHA256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377. Only original TRAIN article0/2/3 native BPE objective; original strict article1/4/5 training labels and S21 TEST sealed. Source addresses grade results after original inference and are not learning targets.
+
+## Source support != correct source election
+
+AR028b's native top8+Q15 sparsemax often selects BOTH actor-value keys under shift8. AR028c independently recomputed (a) whether the asked actor physical writer source appears in positive support, (b) whether BOTH actor keys appear, (c) whether the asked actor is the literal original native FIRST selected writer (TOP1), (d) whether the OTHER actor is TOP1, and (e) whether BOTH questions in a passage elect the respective asked actor as TOP1. These are separate metrics. All physical writer lag and actual original writer membership are verified against the immutable raw native selected writer arrays; no source label entered the original optimizer or Q/K scorer.
+
+| Actual original native TRAIN measure after one WQ/WK update | Ring1 shift0 correct | Ring1 shift8 correct | Ring1 shift8 WRONG control | Ring7 shift0 correct | Ring7 shift8 correct | Ring7 shift8 WRONG control |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Asked actor in positive support | 6/24 | **21/24** | **21/24** | 0/24 | **19/24** | **19/24** |
+| BOTH actor keys in positive support | 0/24 | **18/24** | **18/24** | 0/24 | **14/24** | **14/24** |
+| Asked actor is original TOP1 physical selected writer | **2/24** | **2/24** | **2/24** | **0/24** | **0/24** | **0/24** |
+| OTHER actor is original TOP1 | 2/24 | 2/24 | 2/24 | 0/24 | 0/24 | 0/24 |
+| NEITHER actor source wins original TOP1 | 20/24 | **20/24** | **20/24** | **24/24** | **24/24** | **24/24** |
+| Reciprocal asked actor positive support (two-question passage) | 0/12 | **9/12** | **9/12** | 0/12 | **7/12** | **7/12** |
+| Reciprocal actor TOP1 actual election | **0/12** | **0/12** | **0/12** | **0/12** | **0/12** | **0/12** |
+| Correct actual greedy BPE | 2/24 | **0/24** | **0/24** | **0/24** | **0/24** | **0/24** |
+
+The comparison makes the missing semantic capability explicit. Under shift8 correct-BPE-trained ring1, both actor keys have positive support in **18/24** queries, but the native TOP1 writer is NEITHER actor in **20/24** queries. Only TWO physically asked actor keys win TOP1, and TWO WRONG actor keys also win TOP1. The wrong-BPE-trained control obtains EXACTLY the same top1, other-actor and support counts. Under ring7, no actor key wins TOP1 at all. Thus broad source participation is not correct actor-conditioned routing; it mostly dilutes selection without fixing the first-ranked key.
+
+## Native next-BPE gradient target control
+
+AR028a's separate original frozen shift0 actual BPTT trace establishes that the final local 64D original query-score adjoint is nonzero in 5/24 original ring1 cases and 0/24 ring7 cases. Recomputed posthoc downhill actor key gap has ZERO sign reversals between true and deliberately wrong BPE supervision in all 24 same-prefix controls for each topology. This is original shift0 evidence only. The AR028b native shift8 training receipts record **aggregate score-gradient support counters**, not full source per-coordinate score adjoints, so the AR028a vector evidence MUST NOT be misrepresented as a gradient-causality analysis of trained shift8. No learned label-free actor ranking signal is established by available evidence.
+
+## Acceptance gate and reproducibility
+
+The frozen AR028c preregistered acceptance criteria required >=2/12 learned reciprocal actor TOP1 elections, at least one later-presented correct generated BPE and one complete reciprocal generated pair, correct-target learning outperforming deliberately wrong-target learning on true source TOP1/greedy, and original ordinary4 next-token nondegradation. **All five gates FAIL in both ring1 and ring7.** Original shift8 ordinary4 bounded last-BPE loss has already degraded in AR028b (ring1 6,643,443 versus original 5,223,808; ring7 6,532,968 versus original 5,226,209). This warrants KILL of the source-broadening proposal as a candidate for semantic promotion, despite improving actual gradient transmission.
+
+Original exact AR028b and AR028a native JSONL/stderr SHA256 receipts revalidated and byte-identical Plexpool mirrors confirmed. Independent saved-only audit.py checks original model/tokenizer and TRAIN split seals, full equal-budget four-arm/2-phase/24 input training evidence, 24-case physical writer positive support and top1 exact membership, 12 paired reciprocal original query checks, true versus wrong pretrain prefix and native greedy parity, original optimizer budget and parameter change receipts, ordinary4 native metrics and frozen actual original loss baseline checksum. The separate genuine AR028a native source-credit trace's true/wrong actor gradient sign control is independently recalculated from actual saved 64D vectors. All case-level evidence PASS; auditor replay byte-identical. Full immutable native evidence and audit mirrored on Plexpool, with compact full 384-case source/top1 CSV and summary under evidence/ in GitHub. No new native forward, BPTT, gradient update or checkpoint written by this phase.
+
+## Next falsifier
+
+**AR028d should interrogate the actual native Q/K ranking mechanism and language-supervision sensitivity, with genuine local score-gradient vectors for shift8 correct and wrong training rather than only support counts.** If the native original correct-vs-wrong next-BPE loss derivatives do not change the relative actor-key gradient direction, further scale changes and broadened sparsemax remain unjustified. A minimal read-only BPTT trace under shift8 for the original 24 TRAIN questions and wrong-target controls should capture complete native 64D score-space adjoints and source writer credit, then independently compare their signed actor-relative downhill direction. No source-address teacher and no architectural promotion. A subsequent actual training arm should be proposed ONLY after demonstrating the required actor-specific signal, generated reciprocal output and ordinary-text nondegradation.
