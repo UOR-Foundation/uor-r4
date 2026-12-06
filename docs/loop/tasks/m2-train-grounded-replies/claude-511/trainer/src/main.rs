@@ -22,6 +22,7 @@ mod gate0f_data;
 mod fresh256;
 mod ptx_scan;
 mod replay485;
+mod rows_coverage;
 mod rows_parity;
 #[cfg(feature = "cuda")]
 mod gate0c;
@@ -3317,6 +3318,7 @@ fn main() -> Res<()> {
         "gate0b-data" => gate0b::cmd_gate0b_data(&args[2..]),
         "gate0b-replay" => gate0b::cmd_gate0b_replay(&args[2..]),
         "gate0b-ablate" => gate0b::cmd_gate0b_ablate(&args[2..]),
+        "rows-coverage" => rows_coverage::cmd_rows_coverage(&args[2..]),
         "rows-parity" => rows_parity::cmd_rows_parity(&args[2..]),
         "gate0b-freeze-check" => gate0b::cmd_gate0b_freeze_check(&args[2..]),
         "gate0c-data" => gate0c_data::cmd_gate0c_data(&args[2..]),
