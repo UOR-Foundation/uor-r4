@@ -1,0 +1,47 @@
+{
+  "runs": {
+    "ring1": {
+      "copy_loss_recalculation_from_native_direct_not_independent_indices": true,
+      "counterfactual_original_native_forward_only_for_value_ablation": true,
+      "original_o_gain_L1": 303369,
+      "original_o_gain_nonzero": 1024,
+      "original_sha256": "c3bfeadc735e2cb5808382caae8861f42030397c89017ba880b1ab939f7c70f6",
+      "records": 28,
+      "summary": {
+        "copy_actor_source_vote_positive": 2,
+        "copy_actor_vote_removal_changes_true_loss": 2,
+        "native_original_greedy_true_count": 0,
+        "original_actor_training_queries": 24,
+        "sum_loss_effect_copy_removed": 878016,
+        "sum_loss_effect_value_removed": -66,
+        "value_ablation_changes_greedy_BPE": 0,
+        "value_ablation_changes_hidden": 2,
+        "value_ablation_changes_true_loss": 2
+      },
+      "topology": "ring1"
+    },
+    "ring7": {
+      "copy_loss_recalculation_from_native_direct_not_independent_indices": true,
+      "counterfactual_original_native_forward_only_for_value_ablation": true,
+      "original_o_gain_L1": 303369,
+      "original_o_gain_nonzero": 1024,
+      "original_sha256": "7c7c44bce3db4265b77b52af7e24cfdf30fbebf1900348edfa24999feedd3ffc",
+      "records": 28,
+      "summary": {
+        "copy_actor_source_vote_positive": 0,
+        "copy_actor_vote_removal_changes_true_loss": 0,
+        "native_original_greedy_true_count": 0,
+        "original_actor_training_queries": 24,
+        "sum_loss_effect_copy_removed": 0,
+        "sum_loss_effect_value_removed": 0,
+        "value_ablation_changes_greedy_BPE": 0,
+        "value_ablation_changes_hidden": 0,
+        "value_ablation_changes_true_loss": 0
+      },
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar028h/original-native-physical-value-vs-slot-vote-causal-output/1",
+  "scope": "saved-only exact physical source identity/hidden/value and coarse/fine raw source vote changes, original native losses and actual greedy BPE; not independent full forward replay",
+  "status": "PASS"
+}
