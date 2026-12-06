@@ -1,0 +1,29 @@
+start 2026-12-05T22:48:34Z nvcc=Build cuda_13.1.r13.1/compiler.37061995_0
+B attr lines: 1
+buildA exit 0 2026-12-05T22:48:54Z
+382f9f55b5b7304d26c7529a37be48797bd9ed9510f08e1add59c3dc951a03a0  /home/callard/work/claude/c506/binA
+buildB exit 0 2026-12-05T22:49:13Z
+0d070184666678aa8f8e29057a868913b087a91c44baf2a73bf136ad887da95c  /home/callard/work/claude/c506/binB
+idA256 arm=A batch=256 lr=8192 tok=3276800 wu=- seed=20261128 rc=0 done_s=
+159 win_last=1644082 tok/s=18117 lr_q8=8192  model=c9723d10f90277e0 2026-12-05T22:52:48Z
+idB256 arm=B batch=256 lr=8192 tok=3276800 wu=- seed=20261128 rc=0 done_s=
+100 win_last=1644082 tok/s=28830 lr_q8=8192  model=c9723d10f90277e0 2026-12-05T22:55:20Z
+LA64s1 arm=A batch=64 lr=8192 tok=13107200 wu=6553600 seed=20261128 rc=0 done_s=
+1435 win_last=448389 tok/s=9060 lr_q8=4294 lr_q8=4352 lr_q8=512 lr_q8=8192  model=607e0eb83b9341ce 2026-12-05T23:20:07Z
+LB256lr8192s1 arm=B batch=256 lr=8192 tok=13107200 wu=6553600 seed=20261128 rc=0 done_s=
+435 win_last=996168 tok/s=28924 lr_q8=512  model=37c5db6500e16147 2026-12-05T23:28:13Z
+LB256lr16384s1 arm=B batch=256 lr=16384 tok=13107200 wu=6553600 seed=20261128 rc=0 done_s=
+435 win_last=870311 tok/s=28885 lr_q8=512  model=d621da4f98357409 2026-12-05T23:36:20Z
+LB256lr32768s1 arm=B batch=256 lr=32768 tok=13107200 wu=6553600 seed=20261128 rc=0 done_s=
+435 win_last=749445 tok/s=28908 lr_q8=512  model=4e41ec517d9fc3e1 2026-12-05T23:44:27Z
+LA64s2 arm=A batch=64 lr=8192 tok=13107200 wu=6553600 seed=20261129 rc=0 done_s=
+1429 win_last=433483 tok/s=9099 lr_q8=4294 lr_q8=4352 lr_q8=512 lr_q8=8192  model=f189407ff0e3d70f 2026-12-06T00:09:08Z
+seed1 done 2026-12-06T00:09:08Z
+binPRE c995ad6dd326c0f2
+LB256lr32768s2 arm=B batch=256 lr=32768 tok=13107200 wu=6553600 seed=20261129 shape=std rc=0 stage_1_DONE_in_435s win_last=746709 tok/s=28918 model=4637775250792ab0 steps=2992d73334c01fbd 2026-12-06T00:17:27Z
+seed2 done 2026-12-06T00:17:27Z
+bigPRE64 arm=PRE batch=64 lr=8192 tok=1310720 wu=- seed=20261128 shape=big rc=0 stage_1_DONE_in_246s win_last=1395055 tok/s=5058 model=9d57ddbb0ee366e5 steps=2750513652ced5e1 2026-12-06T00:22:32Z
+bigA64 arm=A batch=64 lr=8192 tok=1310720 wu=- seed=20261128 shape=big rc=0 stage_1_DONE_in_123s win_last=1395055 tok/s=10122 model=9d57ddbb0ee366e5 steps=2750513652ced5e1 2026-12-06T00:24:57Z
+bigA256 arm=A batch=256 lr=8192 tok=1310720 wu=- seed=20261128 shape=big rc=0 stage_1_DONE_in_45s win_last=1948693 tok/s=20207 model=ec4e9714b0a09ccb steps=c725f288d2b4d12c 2026-12-06T00:26:05Z
+bigB256 arm=B batch=256 lr=8192 tok=1310720 wu=- seed=20261128 shape=big rc=0 stage_1_DONE_in_32s win_last=1948693 tok/s=28359 model=ec4e9714b0a09ccb steps=c725f288d2b4d12c 2026-12-06T00:27:00Z
+big done 2026-12-06T00:27:00Z
