@@ -1,0 +1,6 @@
+start 2026-12-06T00:35:46Z nvcc=Build cuda_13.1.r13.1/compiler.37061995_0 src=2ff60d02d4fc9194
+B attr lines: 1
+buildA exit 0 2026-12-06T00:36:13Z
+f038838bd767452dc164436f88ac62a2bfd6af4efe0c71fbadce6968a22e4fbd  /home/callard/work/claude/c508/binA
+buildB exit 0 2026-12-06T00:36:39Z
+27f7dbdedd14520e3933bae7dd76d083c68108810463afa94731054cb9911e88  /home/callard/work/claude/c508/binB
