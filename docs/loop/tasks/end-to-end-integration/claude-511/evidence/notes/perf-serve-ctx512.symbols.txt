@@ -1,0 +1,400 @@
+# To display the perf.data header info, please use --header/--header-only options.
+#
+#
+# Total Lost Samples: 0
+#
+# Samples: 23K of event 'cpu/cycles/P'
+# Event count (approx.): 23780948032
+#
+# Overhead  Symbol                                                                                                                                                                                                                                                                                                                   IPC   [IPC Coverage]
+# ........  .......................................................................................................................................................................................................................................................................................................................  ....................
+#
+    49.60%  [.] <uor_r4_native_vector::butterfly_rotor_v4::PreparedButterflyV4>::forward_inplace_with_norm                                                                                                                                                                                                                           -      -            
+            |          
+            |--30.07%--forward_inplace_noclamp (inlined)
+            |          <uor_r4_native_vector::butterfly_rotor_v4::PreparedButterflyV4>::forward_inplace_with_norm
+            |          |          
+            |          |--20.45%--forward_into (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |          |          
+            |          |          |--16.31%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |          |          butterfly_v4::cmd_bench_cpu
+            |          |          |          butterfly_v4::main
+            |          |          |          std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |          |          report<(), alloc::string::String> (inlined)
+            |          |          |          std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |          |          std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |          |          std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |          |          std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::rt::lang_start_internal
+            |          |          |          main
+            |          |          |          __libc_start_call_main
+            |          |          |          call_init (inlined)
+            |          |          |          __libc_start_main@@GLIBC_2.34
+            |          |          |          _start
+            |          |          |          
+            |          |           --4.05%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#19}> (inlined)
+            |          |                     butterfly_v4::cmd_bench_cpu
+            |          |                     butterfly_v4::main
+            |          |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                     report<(), alloc::string::String> (inlined)
+            |          |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::rt::lang_start_internal
+            |          |                     main
+            |          |                     __libc_start_call_main
+            |          |                     call_init (inlined)
+            |          |                     __libc_start_main@@GLIBC_2.34
+            |          |                     _start
+            |          |          
+            |          |--6.55%--as_slice<i32, alloc::alloc::Global> (inlined)
+            |          |          deref<i32, alloc::alloc::Global> (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |          |          
+            |          |          |--5.28%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |          |          butterfly_v4::cmd_bench_cpu
+            |          |          |          butterfly_v4::main
+            |          |          |          std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |          |          report<(), alloc::string::String> (inlined)
+            |          |          |          std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |          |          std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |          |          std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |          |          std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::rt::lang_start_internal
+            |          |          |          main
+            |          |          |          __libc_start_call_main
+            |          |          |          call_init (inlined)
+            |          |          |          __libc_start_main@@GLIBC_2.34
+            |          |          |          _start
+            |          |          |          
+            |          |           --1.22%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#19}> (inlined)
+            |          |                     butterfly_v4::cmd_bench_cpu
+            |          |                     butterfly_v4::main
+            |          |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                     report<(), alloc::string::String> (inlined)
+            |          |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::rt::lang_start_internal
+            |          |                     main
+            |          |                     __libc_start_call_main
+            |          |                     call_init (inlined)
+            |          |                     __libc_start_main@@GLIBC_2.34
+            |          |                     _start
+            |          |          
+            |          |--1.55%--non_null<alloc::alloc::Global, i32> (inlined)
+            |          |          ptr<alloc::alloc::Global, i32> (inlined)
+            |          |          ptr<i32, alloc::alloc::Global> (inlined)
+            |          |          as_mut_ptr<i32, alloc::alloc::Global> (inlined)
+            |          |          as_mut_slice<i32, alloc::alloc::Global> (inlined)
+            |          |          deref_mut<i32, alloc::alloc::Global> (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |          |          
+            |          |           --1.25%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |                     butterfly_v4::cmd_bench_cpu
+            |          |                     butterfly_v4::main
+            |          |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                     report<(), alloc::string::String> (inlined)
+            |          |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::rt::lang_start_internal
+            |          |                     main
+            |          |                     __libc_start_call_main
+            |          |                     call_init (inlined)
+            |          |                     __libc_start_main@@GLIBC_2.34
+            |          |                     _start
+            |          |          
+            |           --1.52%--as_mut_slice<alloc::vec::Vec<i32, alloc::alloc::Global>, alloc::alloc::Global> (inlined)
+            |                     deref_mut<alloc::vec::Vec<i32, alloc::alloc::Global>, alloc::alloc::Global> (inlined)
+            |                     index_mut<alloc::vec::Vec<i32, alloc::alloc::Global>, usize, alloc::alloc::Global> (inlined)
+            |                     <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |                     |          
+            |                      --1.18%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |                                butterfly_v4::cmd_bench_cpu
+            |                                butterfly_v4::main
+            |                                std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |                                report<(), alloc::string::String> (inlined)
+            |                                std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |                                std::rt::lang_start_internal::{closure#0} (inlined)
+            |                                std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |                                std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |                                std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |                                std::rt::lang_start_internal
+            |                                main
+            |                                __libc_start_call_main
+            |                                call_init (inlined)
+            |                                __libc_start_main@@GLIBC_2.34
+            |                                _start
+            |          
+            |--13.69%--from (inlined)
+            |          forward_inplace_noclamp (inlined)
+            |          <uor_r4_native_vector::butterfly_rotor_v4::PreparedButterflyV4>::forward_inplace_with_norm
+            |          |          
+            |          |--9.17%--forward_into (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |          |          
+            |          |          |--7.34%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |          |          butterfly_v4::cmd_bench_cpu
+            |          |          |          butterfly_v4::main
+            |          |          |          std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |          |          report<(), alloc::string::String> (inlined)
+            |          |          |          std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |          |          std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |          |          std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |          |          std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::rt::lang_start_internal
+            |          |          |          main
+            |          |          |          __libc_start_call_main
+            |          |          |          call_init (inlined)
+            |          |          |          __libc_start_main@@GLIBC_2.34
+            |          |          |          _start
+            |          |          |          
+            |          |           --1.79%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#19}> (inlined)
+            |          |                     butterfly_v4::cmd_bench_cpu
+            |          |                     butterfly_v4::main
+            |          |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                     report<(), alloc::string::String> (inlined)
+            |          |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::rt::lang_start_internal
+            |          |                     main
+            |          |                     __libc_start_call_main
+            |          |                     call_init (inlined)
+            |          |                     __libc_start_main@@GLIBC_2.34
+            |          |                     _start
+            |          |          
+            |          |--3.09%--as_slice<i32, alloc::alloc::Global> (inlined)
+            |          |          deref<i32, alloc::alloc::Global> (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |          |          
+            |          |          |--2.53%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |          |          butterfly_v4::cmd_bench_cpu
+            |          |          |          butterfly_v4::main
+            |          |          |          std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |          |          report<(), alloc::string::String> (inlined)
+            |          |          |          std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |          |          std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |          |          std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |          |          std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |          |          std::rt::lang_start_internal
+            |          |          |          main
+            |          |          |          __libc_start_call_main
+            |          |          |          call_init (inlined)
+            |          |          |          __libc_start_main@@GLIBC_2.34
+            |          |          |          _start
+            |          |          |          
+            |          |           --0.53%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#19}> (inlined)
+            |          |                     butterfly_v4::cmd_bench_cpu
+            |          |                     butterfly_v4::main
+            |          |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                     report<(), alloc::string::String> (inlined)
+            |          |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::rt::lang_start_internal
+            |          |                     main
+            |          |                     __libc_start_call_main
+            |          |                     call_init (inlined)
+            |          |                     __libc_start_main@@GLIBC_2.34
+            |          |                     _start
+            |          |          
+            |          |--0.78%--as_mut_slice<alloc::vec::Vec<i32, alloc::alloc::Global>, alloc::alloc::Global> (inlined)
+            |          |          deref_mut<alloc::vec::Vec<i32, alloc::alloc::Global>, alloc::alloc::Global> (inlined)
+            |          |          index_mut<alloc::vec::Vec<i32, alloc::alloc::Global>, usize, alloc::alloc::Global> (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |          |          
+            |          |           --0.63%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |                     butterfly_v4::cmd_bench_cpu
+            |          |                     butterfly_v4::main
+            |          |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                     report<(), alloc::string::String> (inlined)
+            |          |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                     std::rt::lang_start_internal
+            |          |                     main
+            |          |                     __libc_start_call_main
+            |          |                     call_init (inlined)
+            |          |                     __libc_start_main@@GLIBC_2.34
+            |          |                     _start
+            |          |          
+            |           --0.65%--non_null<alloc::alloc::Global, i32> (inlined)
+            |                     ptr<alloc::alloc::Global, i32> (inlined)
+            |                     ptr<i32, alloc::alloc::Global> (inlined)
+            |                     as_mut_ptr<i32, alloc::alloc::Global> (inlined)
+            |                     as_mut_slice<i32, alloc::alloc::Global> (inlined)
+            |                     deref_mut<i32, alloc::alloc::Global> (inlined)
+            |                     <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |                     |          
+            |                      --0.51%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |                                butterfly_v4::cmd_bench_cpu
+            |                                butterfly_v4::main
+            |                                std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |                                report<(), alloc::string::String> (inlined)
+            |                                std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |                                std::rt::lang_start_internal::{closure#0} (inlined)
+            |                                std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |                                std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |                                std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |                                std::rt::lang_start_internal
+            |                                main
+            |                                __libc_start_call_main
+            |                                call_init (inlined)
+            |                                __libc_start_main@@GLIBC_2.34
+            |                                _start
+            |          
+             --4.90%--wrapping_add (inlined)
+                       |          
+                        --4.80%--forward_inplace_noclamp (inlined)
+                                  <uor_r4_native_vector::butterfly_rotor_v4::PreparedButterflyV4>::forward_inplace_with_norm
+                                  |          
+                                  |--3.21%--forward_into (inlined)
+                                  |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+                                  |          |          
+                                  |          |--2.50%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+                                  |          |          butterfly_v4::cmd_bench_cpu
+                                  |          |          butterfly_v4::main
+                                  |          |          std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+                                  |          |          report<(), alloc::string::String> (inlined)
+                                  |          |          std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+                                  |          |          std::rt::lang_start_internal::{closure#0} (inlined)
+                                  |          |          std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+                                  |          |          std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+                                  |          |          std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+                                  |          |          std::rt::lang_start_internal
+                                  |          |          main
+                                  |          |          __libc_start_call_main
+                                  |          |          call_init (inlined)
+                                  |          |          __libc_start_main@@GLIBC_2.34
+                                  |          |          _start
+                                  |          |          
+                                  |           --0.69%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#19}> (inlined)
+                                  |                     butterfly_v4::cmd_bench_cpu
+                                  |                     butterfly_v4::main
+                                  |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+                                  |                     report<(), alloc::string::String> (inlined)
+                                  |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+                                  |                     std::rt::lang_start_internal::{closure#0} (inlined)
+                                  |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+                                  |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+                                  |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+                                  |                     std::rt::lang_start_internal
+                                  |                     main
+                                  |                     __libc_start_call_main
+                                  |                     call_init (inlined)
+                                  |                     __libc_start_main@@GLIBC_2.34
+                                  |                     _start
+                                  |          
+                                   --1.07%--as_slice<i32, alloc::alloc::Global> (inlined)
+                                             deref<i32, alloc::alloc::Global> (inlined)
+                                             <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+                                             |          
+                                              --0.83%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+                                                        butterfly_v4::cmd_bench_cpu
+                                                        butterfly_v4::main
+                                                        std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+                                                        report<(), alloc::string::String> (inlined)
+                                                        std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+                                                        std::rt::lang_start_internal::{closure#0} (inlined)
+                                                        std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+                                                        std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+                                                        std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+                                                        std::rt::lang_start_internal
+                                                        main
+                                                        __libc_start_call_main
+                                                        call_init (inlined)
+                                                        __libc_start_main@@GLIBC_2.34
+                                                        _start
+
+    23.80%  [.] <uor_r4_native_vector::butterfly_rotor::LiftingButterfly>::forward_inplace                                                                                                                                                                                                                                           -      -            
+            |          
+            |--9.34%--clamp (inlined)
+            |          |          
+            |          |--6.91%--round_shift_q15 (inlined)
+            |          |          <uor_r4_native_vector::butterfly_rotor::LiftingButterfly>::forward_inplace
+            |          |          |          
+            |          |           --6.90%--branch<(), uor_r4_native_vector::Error> (inlined)
+            |          |                     |          
+            |          |                      --6.75%--<uor_r4_native_vector::butterfly_rotor::ButterflyLinear>::forward
+            |          |                                |          
+            |          |                                 --6.40%--branch<(alloc::vec::Vec<i32, alloc::alloc::Global>, alloc::vec::Vec<i32, alloc::alloc::Global>), uor_r4_native_vector::Error> (inlined)
+            |          |                                           |          
+            |          |                                           |--5.57%--uor_r4_native_vector::butterfly_attn::attn_step_serve
+            |          |                                           |          branch<(), uor_r4_native_vector::Error> (inlined)
+            |          |                                           |          <uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |                                           |          |          
+            |          |                                           |          |--4.46%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |                                           |          |          butterfly_v4::cmd_bench_cpu
+            |          |                                           |          |          butterfly_v4::main
+            |          |                                           |          |          std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                                           |          |          report<(), alloc::string::String> (inlined)
+            |          |                                           |          |          std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                                           |          |          std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                                           |          |          std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                                           |          |          std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                                           |          |          std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                                           |          |          std::rt::lang_start_internal
+            |          |                                           |          |          main
+            |          |                                           |          |          __libc_start_call_main
+            |          |                                           |          |          call_init (inlined)
+            |          |                                           |          |          __libc_start_main@@GLIBC_2.34
+            |          |                                           |          |          _start
+            |          |                                           |          |          
+            |          |                                           |           --1.08%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#19}> (inlined)
+            |          |                                           |                     butterfly_v4::cmd_bench_cpu
+            |          |                                           |                     butterfly_v4::main
+            |          |                                           |                     std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                                           |                     report<(), alloc::string::String> (inlined)
+            |          |                                           |                     std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                                           |                     std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                                           |                     std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                                           |                     std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                                           |                     std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                                           |                     std::rt::lang_start_internal
+            |          |                                           |                     main
+            |          |                                           |                     __libc_start_call_main
+            |          |                                           |                     call_init (inlined)
+            |          |                                           |                     __libc_start_main@@GLIBC_2.34
+            |          |                                           |                     _start
+            |          |                                           |          
+            |          |                                            --0.78%--uor_r4_native_vector::butterfly_kvread::kv_forward
+            |          |                                                      |          
+            |          |                                                       --0.78%--<uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Prepared>::step_greedy
+            |          |                                                                 |          
+            |          |                                                                  --0.62%--map_err<u16, uor_r4_native_vector::Error, alloc::string::String, butterfly_v4::cmd_bench_cpu::{closure_env#17}> (inlined)
+            |          |                                                                            butterfly_v4::cmd_bench_cpu
+            |          |                                                                            butterfly_v4::main
+            |          |                                                                            std::sys::backtrace::__rust_begin_short_backtrace::<fn() -> core::result::Result<(), alloc::string::String>, core::result::Result<(), alloc::string::String>>
+            |          |                                                                            report<(), alloc::string::String> (inlined)
+            |          |                                                                            std::rt::lang_start::<core::result::Result<(), alloc::string::String>>::{closure#0}
+            |          |                                                                            std::rt::lang_start_internal::{closure#0} (inlined)
+            |          |                                                                            std::panicking::catch_unwind::do_call::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                                                                            std::panicking::catch_unwind::<isize, std::rt::lang_start_internal::{closure#0}> (inlined)
+            |          |                                                                            std::panic::catch_unwind::<std::rt::lang_start_internal::{closure#0}, isize> (inlined)
+            |          |                                                                            std::rt::lang_start_internal
+            |          |                                                                            main
+            |          |                                                                            __libc_start_call_main
+            |          |                                                                            call_init (inlined)
+            |          |                                                                            __libc_start_main@@GLIBC_2.34
+            |          |                                                                            _start
+            |          |          
+            |           --2.41%--givens_beta_q15 (inlined)
