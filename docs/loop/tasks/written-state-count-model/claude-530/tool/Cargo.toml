@@ -1,0 +1,33 @@
+[package]
+name = "claude530-decoder"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone (claude-530): claude-529's copy read inside the integer V4 decoder. The model masses
+# come from the served head (as bet 3's claude-500 scorer reads them); the read's votes are mixed
+# into the full next-token distribution and the decoder emits from the mix.
+# Served path integer only: no float, softmax, exponential or matrix product. Floats appear in
+# two labelled places: the census-parity reference keys and the offline choice of the constants.
+[workspace]
+
+[features]
+default = ["rows-2p22"]
+rows-2p22 = ["uor-r4-native-vector/butterfly-context-rows-2p22"]
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10.8"
+uor-r4-integer = { path = "../../../../../../crates/uor-r4-integer" }
+uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector", features = ["butterfly-zero-layer-control"] }
+uor-r4-tokenizer = { path = "../../../../../../crates/uor-r4-tokenizer" }
+
+[patch.crates-io]
+cudarc = { path = "../../../../../../third_party/cudarc-0.19.10" }
+arrayref = { path = "../../../../../../third_party/arrayref" }
+
+[profile.release]
+opt-level = 3
+
+[profile.test]
+opt-level = 3
