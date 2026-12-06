@@ -133,7 +133,7 @@ pub(crate) fn cmd_recall(a: &Args) -> R<()> {
          Stream tokens [{first}, {count}): {} records, {} open with a user turn (the store), {} of those end with the end token.\n\
          k={k}, {rec_cap} tokens kept per stored record, {cap}-token cap, greedy. One {d}-wide 8-bit integer dot per stored record.\n\
          Arms: turn+D and turn+ED = the claude-530 decoder with the k nearest stored records placed before the prompt;\n\
-         far+D = the same with the k records at fixed far positions of the store (control); none+D = claude-530 as recorded.\n\
+         far+D = the same with the k records at fixed far positions of the store (control); none+D = no stored records, same constants.\n\
          [..] marks tokens the decoder took from the copy read.\n",
         sha256_hex(&tok_bytes),
         recs.len(),
