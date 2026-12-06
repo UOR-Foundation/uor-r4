@@ -44,6 +44,7 @@ checksum = "87a0cf66fd1eb2fb7b822cb78370d82303750809bc6ba855f3f58e517d3238db"
 name = "butterfly-v4"
 version = "0.1.0"
 dependencies = [
+ "claude509-census",
  "cudarc",
  "hex",
  "serde",
@@ -70,6 +71,16 @@ name = "cfg-if"
 version = "1.0.5"
 source = "registry+https://github.com/rust-lang/crates.io-index"
 checksum = "4e7648175b45a9a48536d676f68d918270699102aa8dab5496df06904c914600"
+
+[[package]]
+name = "claude509-census"
+version = "0.1.0"
+dependencies = [
+ "serde",
+ "serde_json",
+ "sha2",
+ "uor-r4-native-vector",
+]
 
 [[package]]
 name = "constant_time_eq"
