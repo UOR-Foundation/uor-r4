@@ -5,12 +5,12 @@ Run under `ORDER.md` and `PROTOCOL.md` (with amendments 6a, 6b and the S build n
 ## Negatives first
 1. **The arm does not beat the two-token count table. Rule (1) fails on all three seeds, so by the ORDER the arm is closed at this size and budget.** D2 is +0.021 bits per byte with its whole band above zero on every seed.
 2. **It captures none of the third token's value**, the target the coordinator named (6 Dec 02:28Z): c = −0.13 on all targets and −0.41 on novel targets (below zero means the arm is still behind the two-token table). It is 0.19 behind the three-token table.
-3. **It is worse than the two-token table where memorising cannot help.** On novel targets D2 is +0.058. On targets whose two-token context never occurs in the training slice (94,590 targets) the seed-20261128 model is +0.237 behind the table inside that bin, and that is worse than claude-506's `c0` in the same bin (+0.186; `c0` read partly different data, so this is a note, not a paired result).
+3. **It is worse than the two-token table where memorising cannot help.** On novel targets D2 is +0.058. On targets whose two-token context never occurs in the training slice (94,590 targets) the seed-20261128 model is +0.237 behind the table inside that bin,.
 4. **The table is heavily over-subscribed, as the ORDER's last rival feared.** 35% of DEV-tune three-token windows and 57% of four-token windows have both of their rows also held by a more frequent training window (5.6% for two-token windows). Every one of the 786,432 rows is non-zero in every final model, and every row changed between stage 1 and the final, so the "share of non-zero rows" the PROTOCOL promised says nothing about use.
 5. **Side arm S (rows addressed by 18 carry signs) is worse than X by 0.115** at the same seed (band +0.111 .. +0.120).
-6. **No model answers a prompt.** Eight everyday dev prompts through the ordinary client: neither the X models nor the plain `sk16` control answers any of them; the three told-value prompts get the same `\boxed{100}` from X. M2 unwrapped strict is 0 of 256 and the trainer's checkable-answer count is 0 of 100 in every run of both arms.
+6. **No model answers a prompt.** Eight everyday dev prompts through the ordinary client: neither X model tried (seeds 20261128 and 20261205) nor the plain `sk16` control (seed 20261205; no `sk16` file of seed 20261128 existed) answers any of them. All 24 replies are printed below. The trainer's report fields say the same in every run of both arms: `m2_active_complete` 0 of `m2_rows` 256, `e4_strict_total` 0, `e4_compat_total` 0.
 7. **A bug of mine reached the pod.** The first throwaway trained and saved, then crashed in the post-run replay step: one engine was built with moments not shaped for the table. Neither the 185 crate tests, the parity gate nor the code review exercised that path. One line fixed it (`92e7c8ee9`, amendment 6b); the cubin and so every trained bit are unchanged, and the identity run was repeated on the fixed binary. It cost one 9-minute throwaway.
-8. **Rule (2) is read from an interim note, not from tapes I hashed.** Bet 3's lead sent the three `sk64` values at 10:59Z (below); their REPORT with tape hashes is not out. The `sk16` tape for seed 20261128 did not exist when X was read, so that seed has no paired `sk16` difference.
+8. **Rule (2) is pending: there is no `sk64` tape I could hash.** Bet 3's lead sent three interim `sk64` values at 10:59Z (kept in `evidence/closing/c505-controls/bet3-interim-note-20261206T1059Z.txt`); their REPORT with tape hashes is not out. The `sk16` tape for seed 20261128 did not exist when X was read, so that seed has no paired `sk16` difference.
 
 ## Result
 | model | seed | all | all band | novel | novel band |
@@ -35,12 +35,12 @@ Paired differences, all targets (novel in brackets):
 | 20261206 | +21,409 (+58,513) | +15,735 .. +26,783 (+53,602 .. +63,729) | +191,647 (+199,230) | +184,295 .. +199,336 (+191,668 .. +207,219) | −147,652 .. −138,569 (−117,338 .. −110,545) |
 
 - **Rule (1):** fails on all three seeds. **Branch: "(1) fails": the arm is closed at this size and budget. No second size, no second address.**
-- **Rule (2), reported only:** max X = 2,414,484 is below min `sk64` = 2,545,565 (interim values). At equal parameters the computed-address table is 0.131 better than the larger learned-key table at this budget. This funds nothing, since (1) failed.
+- **Rule (2): pending**, as the ORDER says when the `sk64` tapes are missing. The interim values from bet 3's lead put max X = 2,414,484 below min `sk64` = 2,545,565, a gap of 0.131, with X at 34,456,064 parameters against `sk64`'s 34,750,976. It funds nothing either way, since (1) failed.
 - **Share of the third token's value:** c = (2,392,245 − X) / 170,238 = −0.131, −0.122, −0.126; mean **−0.126**. Novel (denominator 140,717): −0.409, −0.413, −0.416; mean **−0.413**.
 - Seed spread of X: 1,431 micro-BPB.
-- Clean records (1,545 records without a found training window): X all 2,797,619 / 2,800,074 / 2,800,836; S 2,888,985. The tally does not pair on the mask, so no paired clean numbers.
+- Clean records (1,545 records without a found training window): X all 2,797,619 / 2,800,074 / 2,800,836; S 2,888,985; `sk16` 2,912,311 (seed 20261205) and 2,912,989 (seed 20261206). The tally does not pair on the mask, so no paired clean numbers; in point values X is about 0.113 better than `sk16` on clean records, against 0.144 on all.
 - Stage 1 to final at seed 20261128: 2,511,613 to 2,414,484. The model was still improving by about 0.1 over the last 150M tokens. `sk16` moved 2,644,232 to 2,557,737 (seed 20261205) over the same span.
-- Two-token-context bins (claude-506's U2 tool, seed 20261128 against the two-token table): context present in S250 (10,710,157 targets) X is +21,755 in bin; context absent (94,590 targets) X 2,924,629 against 2,687,670, +236,959 in bin; record-start positions (2,670 targets) X is far better (11.25M against 25.80M), the only bin where X wins.
+- Two-token-context bins (claude-506's U2 tool, seed 20261128 against the two-token table): context present in S250 (10,710,157 targets) X is +21,755 in bin; context absent (94,590 targets) X 2,924,629 against 2,687,670, +236,959 in bin; record-start positions (2,670 targets) X is far better (11.25M against 25.80M), the only one of these three bins where X wins. In the tool's other binnings X is also ahead of the two-token table on positions 1 to 8 of a record (2,530,011 against 2,837,533), where the previous-token and target pair never occurs in the slice (3,207,677 against 3,830,329), on one-byte targets (3,592,455 against 3,778,382), and on targets under 1 per million (3,375,490 against 3,786,149) and at 1,000 per million and over (2,591,114 against 2,642,805); it is behind in every other bin (`evidence/closing/u2/`).
 - S against X, same seed, paired: +110,716 .. +119,642 all, +89,785 .. +95,878 novel. S has no same-seed `sk16`; against the other seeds' `sk16` point values it is about 0.027 better.
 
 ## What the numbers support, and what they do not
@@ -48,7 +48,68 @@ Paired differences, all targets (novel in brackets):
 - Not supported: that the trunk uses more than two tokens of context. The arm lands next to the two-token table and nowhere near the three-token one.
 - Three explanations remain and this unit cannot separate them: (a) **table size**, since the three- and four-token blocks hold 15.1M and 39.4M distinct training windows in 262,144 rows each; (b) **row capacity**, since a row is 30 numbers fanned out by fixed signs and read through the same head, where a count table stores a whole next-token distribution per context; (c) **budget**, since the score was still falling. The ORDER forbids a second size or address inside this unit, and I have not run one.
 - State addresses (S) carry about a fifth of what token addresses carry (0.027 against 0.143 over `sk16`). Read plainly: at this budget the first layer's carry signs are a much weaker context key than the tokens themselves.
-- The reply-form check the chief architect's red team asked for shows no loss of the answer sentence relative to the control, because the control has no answer sentence either. Free-run counts are in the table below.
+- The reply-form check the chief architect's red team asked for shows no loss of the answer sentence relative to the control, because the control has no answer sentence either. Free-run counts are in the Runs list below.
+
+## The eight replies, in full (greedy, cap 48 tokens, `uor-chat --butterfly-v4`)
+Newlines inside a reply are shown as `⏎`. Files: `evidence/closing/replies/`.
+
+**01-hello** — Hello!
+~~~~text
+X 20261128    | The main trade-offs. ⏎  ⏎ ### 1. The Sync (revealDevices)
+X 20261205    | **Selection** (the `close()` | `config.py` ⏎  ⏎ ```python ⏎ from dat
+sk16 20261205 | **Create a Telected **10–2000 **1120 | 1700 | 1000 | 1
+~~~~
+
+**02-arith** — What is 2 + 2?
+~~~~text
+X 20261128    | The main \(x\) is a subset of \(\triangle ABC\), ⏎ \[ ⏎ \frac{1}{2}\right).
+X 20261205    | \boxed{\text{(A) } \frac{1}{2}\right). ⏎ \] ⏎  ⏎ Since \(\sqrt{1
+sk16 20261205 | \[ ⏎ \boxed{ ⏎ \text{The paragraph }(1,0), ⏎ \] ⏎ so ⏎ \[ ⏎ \boxed{\frac{1}{2
+~~~~
+
+**03-qa** — What is the capital of France?
+~~~~text
+X 20261128    | The main trade-offs. ⏎  ⏎ ### 1. The Sync (revealDataService.csv`, `float`
+X 20261205    | \[ ⏎ \boxed{ ⏎ \begin{gathered} ⏎ \text{Let }A=(0,0),\quad B=(1,0),\quad
+sk16 20261205 | The complexity.
+~~~~
+
+**04-told-one-turn** — My current job is azure orchard. What is my current job?
+~~~~text
+X 20261128    | \boxed{100}
+X 20261205    | \boxed{ ⏎ \begin{gathered} ⏎ \text{Let }A=(0,0),\quad B=(1,0),\quad ⏎ \f
+sk16 20261205 | ```python ⏎ from </li>
+~~~~
+
+**05-told-three-turns** — (three turns) job azure orchard; lives in violet hillside; What is my current job?
+~~~~text
+X 20261128    | \boxed{100}
+X 20261205    | \boxed{ ⏎ \begin{gathered} ⏎ \text{Let }A=(0,0),\quad B=(1,0),\quad ⏎ \f
+sk16 20261205 | ```python ⏎ from </li>
+~~~~
+
+**06-rust** — Write a Rust function that adds two numbers.
+~~~~text
+X 20261128    | \[ ⏎ \boxed{ ⏎ \begin{gathered} ⏎ \text{Let }A\text{ is the midpoint of \(AB\), and
+X 20261205    | \[ ⏎ \boxed{ ⏎ \begin{gathered} ⏎ \text{Let }A=(0,0),\quad B=(1,0),\quad
+sk16 20261205 | \[ ⏎ \frac{\sqrt3}{2}\right). ⏎ \] ⏎  ⏎ \[ ⏎ \boxed{\text{(a_i\), so
+~~~~
+
+**07-story** — Tell me a short story about a dog.
+~~~~text
+X 20261128    | The main trade-offs. ⏎  ⏎ ### 1. The Sync () => {
+X 20261205    | **Selection** (the `close()` | `config.py` ⏎  ⏎ ```python ⏎ from dat
+sk16 20261205 | **Settings** — **“I’m a “transforms. ⏎ - **Prammatically:** “I’d
+~~~~
+
+**c1-near-job** — What is my current job? (nothing told)
+~~~~text
+X 20261128    | \boxed{100}
+X 20261205    | \[ ⏎ \boxed{ ⏎ \begin{gathered} ⏎ \text{Let }A=(0,0),\quad B=(1,0),\quad
+sk16 20261205 | ```python ⏎ from ====================================
+~~~~
+
+The seed-20261128 X model gives `\boxed{100}` to all three job prompts, including the one where nothing was told; the seed-20261205 X model and the control give unrelated text. Runs of spaces are shortened to two here.
 
 ## Cost of the rows
 | | X | `sk16` |
@@ -65,6 +126,7 @@ Training is 2.5 to 3% slower and decode 1 to 3% slower. The decode figures were 
 
 ## Runs
 - Pod `vast-64344753`, 2 x RTX 5090, $1.775/h, 04:36Z to 11:23Z, **about $12.0** (ORDER expected $15 to $40; stop line $50). Destroyed and confirmed gone. Binary `543cfdfd…` (6b), cubin `06d1bb3d…`; S binary built from `1c23ccc82`.
+- **Config hash (PROTOCOL §3):** `97a72108…` for all four claude-508 reports and for bet 3's `sk16` reports of seeds 20261205 and 20261206, so nothing but the seed and the rows differs (`evidence/closing/config-hash.txt`). It was computed after the runs, not before the scoring, and with `context_rows_state` also removed, which the PROTOCOL's list predates.
 - Stage plan identical in X, S and `sk16` of the same seed: 70,333 / 71,328 / 35,008 dialogues; tokens seen 99,660,800 / 99,660,800 / 49,699,840 (49,612,800 at seed 20261205); supervised targets about 99.59M / 99.59M / 32.19M to 32.27M. Seeds 20261205 and 20261206 equal bet 3's `sk16` reports stage by stage; seed 20261128 has no `sk16` report yet.
 - Final model sha256: 20261128 `3de23c4dc4be4d5e8078c60e42b36f561ee18785e1e55b4406f72723b9dbad64`; 20261205 `2eb3bc5dc69d473489f7d48188c6bb2b60b10c75c4884a5707da0f9973c89ee5`; 20261206 `e59dc8cf85699825c229ae76854e713172a73662909688fbfb23415dab054e4f`; S `9d1ef1f8f39186ad77402f8677afd3e58c0c2792adaff838c9e21d2f3d83f0fd`. All four, with stage snapshots, reports, logs and five tapes, are kept on Wick under `/mnt/plexpool/uor-r4-archive/c508/` (1.5 G).
 - Wall 6,571 / 6,506 / 6,596 s for X, 6,600 s for S. All rc 0.
@@ -83,7 +145,7 @@ Training is 2.5 to 3% slower and decode 1 to 3% slower. The decode figures were 
 - Collision tool: 2 unit tests; it asserts at run time that its window rule gives the model's rows.
 
 ## Deviations, disclosed
-- **Scoring ran on the pod's CPU, not on Wick** as the PROTOCOL said, to save about ten hours. The scorer is the same source built from the same commit. The seed-20261128 tape was re-scored on Wick afterwards: sha256 `7591f798…`, identical.
+- **Scoring ran on the pod's CPU, not on Wick** as the PROTOCOL said, to save about ten hours. The scorer is the same source, built on the pod from the PR branch; the status files do not record its commit, so the check is the re-score: the seed-20261128 tape was scored again on Wick with the Wick-built scorer, sha256 `7591f798…`, identical.
 - The 6b one-line fix after the PROTOCOL was frozen (above).
 - PROTOCOL §8, written before training: the table is 48 optimiser slices on one cursor, the summed input is not clamped at the add, one test path was repointed.
 - The S coordinate is taken modulo the width so the small parity shapes can run; at width 1024 it is the PROTOCOL's table (a crate test pins it).
@@ -91,6 +153,8 @@ Training is 2.5 to 3% slower and decode 1 to 3% slower. The decode figures were 
 - The Wick build's PTX line count differs from claude-485's recorded one; claude-485 recorded no nvcc version, so it is unexplained. The scan passes on both builds.
 - **File flag moved at merge time.** The runs wrote the table's flag as block bit 6 (bit 7 for S). While they trained, main gave block bit 6 to claude-511's session rows. At the merge the two flags moved to the header's second flag byte (until now a reserved zero). The four trained files are still read as they are (a file with block bit 6 and no copy read cannot be a session-rows file); a crate test rebuilds that header and reads it. New files are written in the new form, so a re-saved model has a different sha256 from the ones listed above.
 - `c505` controls: two `sk16` tapes read by me with `tally`; `sk64` from bet 3's interim note.
+- The reply check's control is `sk16` of seed 20261205, not the same seed as the first X model, and only two of the three X models were run through it.
+- The collision tool counts 1,753,997 distinct two-token windows in S250; the ORDER said 1,753,287 (claude-506's count of two-token contexts). I have not traced the 710 difference; the tool's windows include record-start positions, which may be it.
 
 ## What I recommend (for the coordinator and the trunk plan; nothing here is started)
 The arm is closed by its own rule and I am not proposing a variant of it. The follow-up the plan named for a pass (P4, the 735M rung) is not earned.
