@@ -1,0 +1,65 @@
+{
+  "status": "PASS",
+  "topologies": {
+    "ring1": {
+      "frozen_greedy_0_of_24": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "original_native_source_sha256": "bd76905b4fde9f1b934aa2b75ca68582643bff4b841b8066bcd66c9e6f094844",
+      "summary": {
+        "Q64_question_differences_nonzero": 12,
+        "actor_key_differences_nonzero": 12,
+        "actual_original_TRAIN_reciprocal_pairs": 12,
+        "both_reciprocal_actor_vs_other_raw_dot_favorable": 0,
+        "original_model_not_updated": true,
+        "reciprocal_contrast_cosine_max": 0.21728174865773422,
+        "reciprocal_contrast_cosine_median": 0.04737242402462698,
+        "reciprocal_contrast_cosine_min": -0.21375033229874005,
+        "reciprocal_contrast_i64_max": 6602161545,
+        "reciprocal_contrast_i64_min": -4341252595,
+        "reciprocal_contrast_negative": 5,
+        "reciprocal_contrast_positive": 7,
+        "reciprocal_contrast_zero": 0,
+        "signed_cyclic_shift_cosine_median": {
+          "1": 0.03609593782951692,
+          "3": 0.028256650746287748,
+          "6": 0.049696257614305475
+        },
+        "source_role_labels_only_posthoc": true
+      }
+    },
+    "ring7": {
+      "frozen_greedy_0_of_24": {
+        "0": 0,
+        "1": 0,
+        "2": 0,
+        "3": 0
+      },
+      "original_native_source_sha256": "7d119f756e0bb195ca0b481a8ecee1c84306c8e4c772c24e7188c40e905a3002",
+      "summary": {
+        "Q64_question_differences_nonzero": 12,
+        "actor_key_differences_nonzero": 12,
+        "actual_original_TRAIN_reciprocal_pairs": 12,
+        "both_reciprocal_actor_vs_other_raw_dot_favorable": 0,
+        "original_model_not_updated": true,
+        "reciprocal_contrast_cosine_max": 0.2525004983208932,
+        "reciprocal_contrast_cosine_median": 0.08138778984795783,
+        "reciprocal_contrast_cosine_min": -0.17170640907280774,
+        "reciprocal_contrast_i64_max": 12663895014,
+        "reciprocal_contrast_i64_min": -3258823068,
+        "reciprocal_contrast_negative": 3,
+        "reciprocal_contrast_positive": 9,
+        "reciprocal_contrast_zero": 0,
+        "signed_cyclic_shift_cosine_median": {
+          "1": 0.12843199129992627,
+          "3": 0.11306449216069767,
+          "6": 0.05618317822571754
+        },
+        "source_role_labels_only_posthoc": true
+      }
+    }
+  }
+}

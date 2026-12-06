@@ -1,0 +1,17 @@
+claude-522 costs
+model | parameters | file bytes | PEAK_GPU_MIB | train tok/s stage1/2/3 | stage wall s | run wall s
+X22 | 388350464 | 776709188 | 28527 | 39221/39379/39744 | 2548/2535/1260 | 6659
+Z22 (claude-521) | 385965056 | 771938372
+pod vast-64432001, 1 x RTX 5090, 1.056 USD/h, destroyed 20:08:17Z, about 3.12 USD.
+bench-cpu (rows-2p22 CPU build, taskset core 16, nice 10, X22 then Z22 back to back, twice). NOT an idle-core measurement: cores 12-19 were running claude-523 scoring and another lab's decoder was running on the host, so the decode figures below are noisy (Z22 34,334 vs 18,588 tok/s between two runs).
+X22 | cold open ms 2202 | decode(128)=2186 tok/s | replay diffs 0
+Z22 | cold open ms 1467 | decode(128)=34334 tok/s | replay diffs 0
+X22b | cold open ms 1544 | decode(128)=2214 tok/s | replay diffs 0
+Z22b | cold open ms 1808 | decode(128)=18588 tok/s | replay diffs 0
+
+bench-cpu rerun 6 Dec 2026 22:34Z, same builds, taskset core 18, nice 10, X22 then Z22 back to back, twice (bench-pinned/). Cores 12-15 and 16-17 were running claude-523 scoring and splits, so core 18 shared the host with them (load average about 46); the two runs of each model agree within about 3 percent (X22 2,125 and 2,153, Z22 27,892 and 28,854 tok/s), which the first set did not.
+X22 | cold open ms 2891 | decode(128)=2125 tok/s | replay diffs 0
+Z22 | cold open ms 2670 | decode(128)=27892 tok/s | replay diffs 0
+X22b | cold open ms 2086 | decode(128)=2153 tok/s | replay diffs 0
+Z22b | cold open ms 1950 | decode(128)=28854 tok/s | replay diffs 0
+replies (22:34Z): target-chat22b, the scratch build of the reply client with the 1 GiB artifact cap (c521/replies/chat-cap-1GiB.patch), core 19, eight everyday prompts, 48 new tokens, rc=0 and stop=cap for all eight. Full text in replies/X22/*.reply; the first attempt with the 128 MiB build is in replies/status.txt history of the first run (rc=1) and is superseded.

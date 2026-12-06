@@ -1,0 +1,1 @@
+CPU bench V4 (Prepared D=1024 L=0 ReGLU=4 H=8 sk=16, 771938372 B): open=2670ms (prep=332ms) prefill(2048)=70ms decode(128)=27892 tok/s replay_diffs=0 cuda_replay_diffs=0

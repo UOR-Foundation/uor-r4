@@ -1,0 +1,15 @@
+[package]
+name = "claude529-copy"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone census instrument (claude-529): a copy read on text, mixed with a count table's
+# masses by counted weights. No dependencies. Detached from the repository workspace.
+[workspace]
+
+[profile.release]
+opt-level = 3
+
+[profile.test]
+opt-level = 3

@@ -1,0 +1,43 @@
+[finite] 5 cases, context-row block bits 22
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 90656363 with the table, 90191350 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=0 table=sorted] diffs=519067 (loss=2 grad=119273 state=22 w=118523 m=140067 v=141140 eval=40 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 91302822 with the table, 90809073 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=0 table=balanced] diffs=528923 (loss=2 grad=123339 state=22 w=120587 m=141895 v=143038 eval=40 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 90690370 with the table, 90066081 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=1 table=sorted] diffs=509743 (loss=2 grad=119095 state=22 w=112384 m=138165 v=140036 eval=39 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 91330287 with the table, 92363778 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=1 table=balanced] diffs=522318 (loss=2 grad=123186 state=22 w=115673 m=140793 v=142602 eval=40 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 87029259 with the table, 83404842 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=0 table=sorted] diffs=1652746 (loss=1 grad=454430 state=6 w=324035 m=429517 v=444719 eval=38 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 85269687 with the table, 84798114 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=0 table=balanced] diffs=1663592 (loss=1 grad=454411 state=6 w=333555 m=431158 v=444422 eval=39 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 86990682 with the table, 84401272 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=1 table=sorted] diffs=1557189 (loss=1 grad=448760 state=6 w=271806 m=400695 v=435883 eval=38 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 85849849 with the table, 85342079 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=1 table=balanced] diffs=1577630 (loss=1 grad=450243 state=6 w=284908 m=406240 v=436195 eval=37 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 90216519 with the table, 94670903 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=0 table=sorted] diffs=7316863 (loss=1 grad=1938342 state=6 w=1617811 m=1865606 v=1895058 eval=39 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 90134404 with the table, 91105496 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=0 table=balanced] diffs=7755124 (loss=1 grad=2065102 state=6 w=1716583 m=1971039 v=2002354 eval=39 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 87954931 with the table, 93049242 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=1 table=sorted] diffs=7099924 (loss=1 grad=1917295 state=6 w=1523219 m=1809188 v=1850176 eval=39 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 91053459 with the table, 89731741 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=1 table=balanced] diffs=7538823 (loss=1 grad=2050505 state=6 w=1615240 m=1912301 v=1960731 eval=39 read=0 reads=0/0)
+  [v4_d32_l0_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 88271927 with the table, 89807439 at 0; 5760 table entries take gradient
+  [finite v4_d32_l0_hb64_carry_bos_eos4x_ctxrows band=0 table=sorted] diffs=265239 (loss=2 grad=64657 state=0 w=52371 m=71786 v=76383 eval=40 read=0 reads=0/0)
+  [v4_d32_l0_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 90923829 with the table, 89919462 at 0; 5760 table entries take gradient
+  [finite v4_d32_l0_hb64_carry_bos_eos4x_ctxrows band=0 table=balanced] diffs=256066 (loss=2 grad=61500 state=0 w=50615 m=69730 v=74181 eval=38 read=0 reads=0/0)
+  [v4_d32_l0_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 88271927 with the table, 89807439 at 0; 5760 table entries take gradient
+  [finite v4_d32_l0_hb64_carry_bos_eos4x_ctxrows band=1 table=sorted] diffs=265239 (loss=2 grad=64657 state=0 w=52371 m=71786 v=76383 eval=40 read=0 reads=0/0)
+  [v4_d32_l0_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 90923829 with the table, 89919462 at 0; 5760 table entries take gradient
+  [finite v4_d32_l0_hb64_carry_bos_eos4x_ctxrows band=1 table=balanced] diffs=256066 (loss=2 grad=61500 state=0 w=50615 m=69730 v=74181 eval=38 read=0 reads=0/0)
+  [v4_d1024_l0_hb64_carry_ctxrows_run_shape] context-row liveness: chunk-0 CPU loss 89904211 with the table, 89391223 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l0_hb64_carry_ctxrows_run_shape band=0 table=sorted] diffs=2263475 (loss=1 grad=619458 state=0 w=463281 m=581166 v=599534 eval=35 read=0 reads=0/0)
+  [v4_d1024_l0_hb64_carry_ctxrows_run_shape] context-row liveness: chunk-0 CPU loss 91454423 with the table, 91626927 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l0_hb64_carry_ctxrows_run_shape band=0 table=balanced] diffs=2261724 (loss=1 grad=618768 state=0 w=463746 m=579891 v=599283 eval=35 read=0 reads=0/0)
+  [v4_d1024_l0_hb64_carry_ctxrows_run_shape] context-row liveness: chunk-0 CPU loss 89904211 with the table, 89391223 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l0_hb64_carry_ctxrows_run_shape band=1 table=sorted] diffs=2263475 (loss=1 grad=619458 state=0 w=463281 m=581166 v=599534 eval=35 read=0 reads=0/0)
+  [v4_d1024_l0_hb64_carry_ctxrows_run_shape] context-row liveness: chunk-0 CPU loss 91454423 with the table, 91626927 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l0_hb64_carry_ctxrows_run_shape band=1 table=balanced] diffs=2261724 (loss=1 grad=618768 state=0 w=463746 m=579891 v=599283 eval=35 read=0 reads=0/0)
+context-row negative gate PASSED: a per-chunk history reset shows as diffs in every context-row case and in no other (48334950 diffs)
+rc=0

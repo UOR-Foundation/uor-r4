@@ -1,0 +1,77 @@
+{
+  "all": {
+    "bits_q12": "212697117344",
+    "bpb_micro": "2368062",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "all_band_micro_bpb": [
+    "2330898",
+    "2402074"
+  ],
+  "bootstrap": {
+    "kept": "25th and 975th sorted",
+    "records": 2670,
+    "resamples": 1000,
+    "rng": "splitmix64",
+    "seed": 4390,
+    "unit": "complete record"
+  },
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "21a53c8b0634c174121f9f657168c942f2a0079b45ae6efc41f3a585bf01da04",
+  "name": "X22-vs-Z22",
+  "novel": {
+    "bits_q12": "171875831482",
+    "bpb_micro": "2623302",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "novel_band_micro_bpb": [
+    "2590411",
+    "2652200"
+  ],
+  "paired": [
+    {
+      "diff_all_micro_bpb_band": [
+        "66358",
+        "73230"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "71019",
+        "78340"
+      ],
+      "other": "Z22",
+      "other_all": {
+        "bits_q12": "206427277139",
+        "bpb_micro": "2298257",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "1ee35c7c1b0fc9f306f3ce509c20f3218fa0dc478bec233706e84aab3fe29588",
+      "other_novel": {
+        "bits_q12": "166982532876",
+        "bpb_micro": "2548616",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "ratio_to_rstar_ppm": {
+    "all": "1653307",
+    "all_band": [
+      "1627360",
+      "1677053"
+    ],
+    "novel": "1501474",
+    "novel_band": [
+      "1482649",
+      "1518015"
+    ],
+    "rstar_all_bpb_micro": "1432318",
+    "rstar_novel_bpb_micro": "1747150"
+  },
+  "records_without_found_windows": null,
+  "unit": "claude-500"
+}
