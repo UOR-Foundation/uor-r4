@@ -8618,6 +8618,56 @@ mod context_row_tests {
         }
     }
 
+    /// claude-521: with no layers the rows still reach the head. The prepared and reference
+    /// steps agree, a live table changes the head state, the head state now depends on the
+    /// tokens before the last one, and the table takes gradient.
+    #[cfg(feature = "butterfly-zero-layer-control")]
+    #[test]
+    fn zero_layer_model_reads_its_context_rows() {
+        let mut m = ButterflyV4Model::new(ButterflyV4Config { layers: 0, ..cfg() }).unwrap();
+        m.enable_context_rows();
+        let mut state = 0x0c52_1c52_1c52_1c51u64;
+        for rows in context_rows_for_stream(&SEQ) {
+            for r in rows.into_iter().filter(|&r| r != CONTEXT_ROWS_NONE) {
+                let base = r as usize * CONTEXT_ROWS_WIDTH;
+                for v in &mut m.context_rows[base..base + CONTEXT_ROWS_WIDTH] {
+                    state = state.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+                    *v = ((state >> 33) % 2000) as i16 - 1000;
+                }
+            }
+        }
+        assert_eq!(ButterflyV4Model::from_bytes(&m.to_bytes()).unwrap(), m);
+        let mut without = m.clone();
+        without.context_rows.fill(0);
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s_ref, mut s_fast, mut s_without) = (m.new_session(), prep.new_session(), without.new_session());
+        let mut hidden = Vec::new();
+        let mut differed = false;
+        for &tok in &SEQ {
+            let out = m.step(tok, &mut s_ref).unwrap();
+            assert_eq!(prep.step_greedy(tok, &mut s_fast).unwrap(), out.greedy_token);
+            assert_eq!(s_fast.last_hidden_coarse_q15(), out.hidden_coarse_q15.as_slice());
+            assert_eq!(s_fast.last_hidden_fine_q15(), out.hidden_fine_q15.as_slice());
+            differed |= without.step(tok, &mut s_without).unwrap().hidden_coarse_q15 != out.hidden_coarse_q15;
+            hidden.push(out.hidden_coarse_q15);
+        }
+        assert!(differed, "a live table changed nothing in a zero-layer model");
+        // SEQ[3] and SEQ[11] are both token 30 after `10 20`, but position 3 follows `0 10 20`
+        // and position 11 follows `12 10 20`: the two- and three-token rows agree and the
+        // four-token rows do not, so the head states differ.
+        assert_eq!(SEQ[3], SEQ[11]);
+        assert_ne!(hidden[3], hidden[11], "the head state must depend on more than the last token");
+        let rows = context_rows_for_stream(&SEQ);
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mut s = m.new_session();
+        m.accumulate_sequence_grad_with_state_context(
+            &SEQ, &[1u8; 15], &[], &rows, &mut s.carry, &mut s.shift_hist, true, 0, &mut grad,
+        )
+        .unwrap();
+        assert!(grad.g_layers.is_empty());
+        assert!(grad.g_context_rows.iter().any(|&g| g != 0), "the table takes no gradient");
+    }
+
     #[test]
     fn training_refuses_a_table_without_rows_and_rows_without_a_table() {
         let m = live_model(&SEQ);
