@@ -1,0 +1,5 @@
+04424e562279469e5800ba1e3432af661394b9ca82d9619ecae13c4bb04c0427  /mnt/nvme2tb/r4-research/cargo-target/release/ncq-ar027d-upstream
+f02b19f63a65d1b159aa9cf53549e455ff2705c79db669143d8db9d0b31fac84  /mnt/plexpool/uor-r4-corpus/ncq-ar-scratch/ar027d-native-20261205/crates/uor-r4-native-vector/src/butterfly_kvread.rs
+2c3eb7841b2abb1e12560de13998222589643edf830ec6646edb45e914787335  /mnt/plexpool/uor-r4-corpus/ncq-ar-scratch/ar027d-native-20261205/docs/loop/tasks/end-to-end-integration/ncq-001s/ar027d/src/main.rs
+672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e  /mnt/nvme2tb/r4-research/checkpoints/frozen/kv-ptr.uorbfy04
+a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377  /mnt/nvme2tb/r4-research/datasets/ar027d/tokenizer.json

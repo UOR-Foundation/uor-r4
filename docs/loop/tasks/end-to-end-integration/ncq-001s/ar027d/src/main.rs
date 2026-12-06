@@ -826,6 +826,208 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
 /// AR027v read-only original projected hierarchical coarse/fine and COPY heads.
 /// Actual copied gate weights and scores come from the original model's own
 /// native target-loss probe; this does NOT change inference or gradients.
+/// AR028h: original source-memory VALUE removal and original hierarchical
+/// copy-vote-only score intervention. Both are read-only and never promote.
+fn ar028h_native_value_and_copy_ablation(tok:&ByteBpeTokenizer,
+    model:&ButterflyV4Model,topology:&str) {
+    use uor_r4_native_vector::butterfly_rotor::loss_and_grad_64;
+    use uor_r4_native_vector::butterfly_kvread::kv_mix_heads;
+    let train=cases(tok,&[0,2,3]);
+    assert_eq!(train.len(),24);
+    assert_eq!(model.cfg.dim,1024);
+    let kv=model.kv.as_ref().expect("original physical KV read");
+    let gain_nonzero=kv.o_gain_q12.iter().filter(|&&x|x!=0).count();
+    let gain_l1=kv.o_gain_q12.iter().map(|&x|i64::from(x).abs()).sum::<i64>();
+    emit(json!({"stage":"AR028H_ORIGINAL_NATIVE_KV_VALUE_GAIN",
+        "topology":topology,"original_o_gain_nonzero":gain_nonzero,
+        "original_o_gain_L1":gain_l1,
+        "full_dimension":kv.o_gain_q12.len(),"frozen_native_copy_present":kv.copy.is_some(),
+        "original_source_writer_identity_grade_only":true}));
+    let native_head=|hidden:&[i32],row:&[i16]|->i32{
+        assert_eq!(hidden.len(),1024);assert_eq!(row.len(),1024);
+        let acc=hidden.iter().zip(row).map(|(&a,&b)|i64::from(a)*i64::from(b))
+            .sum::<i64>();
+        let shift=ButterflyV4Model::head_dot_shift(1024);
+        ((acc+(1i64<<(shift-1)))>>shift).clamp(-(1<<22),1<<22) as i32
+    };
+    let score_mix=|raw:&[i32],slots:&Vec<Vec<(usize,i32)>>,
+        gates:&[i32],slot_pred:&dyn Fn(usize)->bool|->Vec<i32>{
+        assert_eq!(slots.len(),gates.len());
+        raw.iter().enumerate().map(|(index,&s)|{
+            let terms=slots.iter().zip(gates).map(|(head,&gate)|{
+                let votes=head.iter().filter(|&&(slot,_)|slot_pred(slot))
+                    .map(|&(_,weight)|i64::from(weight)).sum::<i64>();
+                (votes.clamp(0,i64::from(i32::MAX)) as i32,gate)
+            }).collect::<Vec<_>>();
+            // closure slot predicate captures the current score index.
+            let _=index;
+            if terms.len()==1 {
+                let (v,g)=terms[0];
+                let acc=(32768i64-i64::from(g))*i64::from(s)+i64::from(g)*i64::from(v);
+                ((acc+(1i64<<14))>>15).clamp(i64::from(i32::MIN),i64::from(i32::MAX)) as i32
+            }else{kv_mix_heads(s,&terms)}
+        }).collect()
+    };
+    let _=score_mix;
+    for pair in train.chunks_exact(2){
+      for (ix,c) in pair.iter().enumerate(){
+        let wrong=pair[1-ix].target;
+        let mut original=model.new_session();
+        for &t in &c.ids[..c.ids.len()-1] {
+            model.step(t,&mut original).unwrap();
+        }
+        let mut removed=original.clone();
+        let srcstep=if c.side==0{c.source0_step}else{c.source1_step};
+        let otherstep=if c.side==0{c.source1_step}else{c.source0_step};
+        let source_matches=(removed.kv_mem.start..removed.kv_mem.keys.len())
+            .filter(|&e|removed.kv_mem.entry_step[e]==srcstep).collect::<Vec<_>>();
+        assert_eq!(source_matches.len(),1);
+        let source_entry=source_matches[0];
+        let original_value=removed.kv_mem.values[source_entry].clone();
+        assert_eq!(original_value.len(),1024);
+        assert_eq!(removed.kv_mem.entry_step[source_entry]-1,srcstep-1);
+        removed.kv_mem.values[source_entry].fill(0);
+        let last=*c.ids.last().unwrap();
+        let native_before=model.step(last,&mut original).unwrap();
+        let native_value_removed=model.step(last,&mut removed).unwrap();
+        // Same physical key, source-token and copy-slot identities, no rerouting.
+        assert_eq!(original.kv_mem.keys,removed.kv_mem.keys);
+        assert_eq!(original.kv_mem.tokens,removed.kv_mem.tokens);
+        assert_eq!(original.kv_mem.entry_step,removed.kv_mem.entry_step);
+        let source_value_nonzero=original_value.iter().filter(|&&v|v!=0).count();
+        let source_value_L1=original_value.iter().map(|&x|i64::from(x).abs()).sum::<i64>();
+        let mut true_before=model.new_session();
+        let mut true_removed=model.new_session();
+        for &t in &c.ids[..c.ids.len()-1] {
+            model.step(t,&mut true_before).unwrap();
+            model.step(t,&mut true_removed).unwrap();
+        }
+        true_removed.kv_mem.values[source_entry].fill(0);
+        let true_probe=model.research_native_target_loss_probe(last,c.target,&mut true_before).unwrap();
+        let wrong_probe=model.research_native_target_loss_probe(last,wrong,&mut true_before.clone()).err();
+        let true_no_value=model.research_native_target_loss_probe(last,c.target,&mut true_removed).unwrap();
+        let mut wrong_before=model.new_session();
+        let mut wrong_removed=model.new_session();
+        for &t in &c.ids[..c.ids.len()-1]{
+            model.step(t,&mut wrong_before).unwrap();
+            model.step(t,&mut wrong_removed).unwrap();
+        }
+        wrong_removed.kv_mem.values[source_entry].fill(0);
+        let original_wrong=model.research_native_target_loss_probe(last,wrong,&mut wrong_before).unwrap();
+        let removed_wrong=model.research_native_target_loss_probe(last,wrong,&mut wrong_removed).unwrap();
+        let _=wrong_probe;
+        let slot_true=usize::from(model.vocab_perm[usize::from(c.target)]);
+        let slot_wrong=usize::from(model.vocab_perm[usize::from(wrong)]);
+        let cell_t=slot_true/64;
+        let cell_w=slot_wrong/64;
+        let slot_t=slot_true%64;
+        let slot_w=slot_wrong%64;
+        let rawc=&true_probe.v_original_raw_coarse_scores;
+        assert_eq!(rawc.len(),64);
+        let copy_slots=&true_probe.v_copy_slots_by_head;
+        let gc=&true_probe.v_copy_coarse_gates;
+        let gf=&true_probe.v_copy_fine_gates;
+        assert_eq!(copy_slots.len(),gc.len());
+        assert_eq!(copy_slots.len(),gf.len());
+        let score_mix_with=|raw:&[i32],cell:Option<usize>,
+            remove_actor_votes:bool|->Vec<i32>{
+            raw.iter().enumerate().map(|(index,&s)|{
+                let terms=copy_slots.iter().enumerate().map(|(h,slots)|{
+                    let val=slots.iter().filter(|&&(token_slot,_)|{
+                        let isactor=token_slot==usize::from(model.vocab_perm[
+                            usize::from(original.kv_mem.tokens[source_entry])]);
+                        if remove_actor_votes && isactor{return false;}
+                        cell.map_or(token_slot/64==index,|c|{
+                            token_slot/64==c && token_slot%64==index
+                        })
+                    }).map(|&(_,v)|i64::from(v)).sum::<i64>()
+                        .clamp(0,i64::from(i32::MAX)) as i32;
+                    (val,if cell.is_some(){gf[h]}else{gc[h]})
+                }).collect::<Vec<_>>();
+                if terms.len()==1 {
+                    let (vote,g)=terms[0];
+                    let v=(32768i64-i64::from(g))*i64::from(s)
+                        +i64::from(g)*i64::from(vote);
+                    ((v+(1<<14))>>15).clamp(i64::from(i32::MIN),i64::from(i32::MAX)) as i32
+                }else{kv_mix_heads(s,&terms)}
+            }).collect()
+        };
+        let original_mixed_c=score_mix_with(rawc,None,false);
+        assert_eq!(original_mixed_c,true_probe.v_original_mixed_coarse_scores);
+        let actor_removed_c=score_mix_with(rawc,None,true);
+        let tc_full=&true_probe.v_original_raw_fine_scores_for_target_cell;
+        let wc_full=&original_wrong.v_original_raw_fine_scores_for_target_cell;
+        let actor_removed_t=score_mix_with(tc_full,Some(cell_t),true);
+        let actor_removed_w=score_mix_with(wc_full,Some(cell_w),true);
+        let actual_mixed_t=score_mix_with(tc_full,Some(cell_t),false);
+        let actual_mixed_w=score_mix_with(wc_full,Some(cell_w),false);
+        assert_eq!(actual_mixed_t,true_probe.v_original_mixed_fine_scores_for_target_cell);
+        assert_eq!(actual_mixed_w,original_wrong.v_original_mixed_fine_scores_for_target_cell);
+        let vec64=|v:&Vec<i32>|->[i32;64]{v.clone().try_into().unwrap()};
+        let lc=|scores:&Vec<i32>,target:usize|->u64{
+            loss_and_grad_64(&vec64(scores),target,model.cfg.loss_kind).0
+        };
+        let actual_true_loss=lc(&original_mixed_c,cell_t)+lc(&actual_mixed_t,slot_t);
+        let actual_wrong_loss=lc(&original_mixed_c,cell_w)+lc(&actual_mixed_w,slot_w);
+        assert_eq!(actual_true_loss,true_probe.loss);
+        assert_eq!(actual_wrong_loss,original_wrong.loss);
+        let vote_removed_true_loss=lc(&actor_removed_c,cell_t)+lc(&actor_removed_t,slot_t);
+        let vote_removed_wrong_loss=lc(&actor_removed_c,cell_w)+lc(&actor_removed_w,slot_w);
+        let source_index=usize::from(model.vocab_perm[
+            usize::from(original.kv_mem.tokens[source_entry])]);
+        let actor_slot_vote_total=copy_slots.iter().flat_map(|v|v.iter())
+            .filter(|&&(slot,weight)|slot==source_index&&weight>0)
+            .map(|&(_,weight)|i64::from(weight)).sum::<i64>();
+        let source_q15_selected=original.kv_mem.entry_step.iter().enumerate()
+            .any(|(e,&step)|step==srcstep && e>=original.kv_mem.start);
+        emit(json!({"stage":"AR028H_NATIVE_VALUE_AND_COPY_ABLATION",
+            "topology":topology,"article":c.article,"reverse":c.reverse,
+            "swap":c.swap,"side":c.side,
+            "prefix_sha256":sha(&c.ids.iter().flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>()),
+            "true_target":c.target,"wrong_target":wrong,
+            "source_value_step":srcstep,"other_value_step":otherstep,
+            "source_writer_step":srcstep-1,"source_value_nonzero":source_value_nonzero,
+            "source_value_L1":source_value_L1,
+            "original_value_gain_nonzero":gain_nonzero,
+            "source_entry_present":source_q15_selected,
+            "source_copy_slot":source_index,
+            "source_copy_vote_weight_q15":actor_slot_vote_total,
+            "original_greedy_BPE":native_before.greedy_token,
+            "value_removed_greedy_BPE":native_value_removed.greedy_token,
+            "original_coarse_hidden":native_before.hidden_coarse_q15,
+            "value_removed_coarse_hidden":native_value_removed.hidden_coarse_q15,
+            "original_fine_hidden":native_before.hidden_fine_q15,
+            "value_removed_fine_hidden":native_value_removed.hidden_fine_q15,
+            "original_greedy_coarse":native_before.coarse_scores.to_vec(),
+            "value_removed_greedy_coarse":native_value_removed.coarse_scores.to_vec(),
+            "original_true_coarse_loss":true_probe.coarse_loss,
+            "original_true_fine_loss":true_probe.fine_loss,
+            "original_wrong_coarse_loss":original_wrong.coarse_loss,
+            "original_wrong_fine_loss":original_wrong.fine_loss,
+            "original_true_NTP_loss":actual_true_loss,
+            "original_wrong_NTP_loss":actual_wrong_loss,
+            "value_removed_true_NTP_loss":true_no_value.loss,
+            "value_removed_wrong_NTP_loss":removed_wrong.loss,
+            "source_copy_vote_removed_true_NTP_loss":vote_removed_true_loss,
+            "source_copy_vote_removed_wrong_NTP_loss":vote_removed_wrong_loss,
+            "original_full_coarse_mixed":original_mixed_c,
+            "actor_copy_vote_removed_coarse":actor_removed_c,
+            "original_fine_true_mixed":actual_mixed_t,
+            "actor_copy_vote_removed_fine_true":actor_removed_t,
+            "original_fine_wrong_mixed":actual_mixed_w,
+            "actor_copy_vote_removed_fine_wrong":actor_removed_w,
+            "copy_coarse_gate":gc,"copy_fine_gate":gf,
+            "original_copy_slots_by_head":copy_slots,
+            "source_labels_for_posthoc_ablation_only":true,
+            "original_frozen_weights_and_source_keys":true}));
+      }
+    }
+    emit(json!({"stage":"AR028H_NATIVE_COMPLETE","topology":topology,
+       "train_queries":24,"source_value_memory_ablation":true,
+       "copy_vote_score_only_ablation":true,
+       "no_parameter_update":true,"no_model_promotion":true,
+       "S21_TEST_unopened":true}));
+}
 fn ar027v_projected_head(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
     topology:&str) {
     let train=cases(tok,&[0,2,3]);
@@ -1348,6 +1550,344 @@ fn ar028e_lr_sweep(model:&ButterflyV4Model,training:&[Case],
         "original_heldout_S21_TEST_unopened":true,
         "no_model_promotion":true}));
 }
+/// AR028g native original WQ/WK AdamW grouping with frozen authentic BPE
+/// gradients. No source-writer address is an optimizer input.
+fn ar028g_frozen_gradient_native_pairing(model:&ButterflyV4Model,
+    training:&[Case],tok:&ByteBpeTokenizer,topology:&str,receipt:&str) {
+    use uor_r4_native_vector::butterfly_kvread::research_set_native_score_shift;
+    use uor_r4_native_vector::butterfly_rotor::ButterflyLinearGrad;
+    let original_bytes=fs::read(receipt).expect("frozen original AR028f native BPE gradients");
+    let original_sha=sha(&original_bytes);
+    let native=String::from_utf8(original_bytes).unwrap();
+    let mut original=std::collections::BTreeMap::<(usize,bool,bool,usize,bool),(Vec<i64>,Vec<i64>)>::new();
+    let mut full=std::collections::BTreeMap::<bool,(Vec<i64>,Vec<i64>)>::new();
+    let mut stage_count=0usize;
+    for line in native.lines() {
+        let record:Value=serde_json::from_str(line).unwrap();
+        if record["stage"]=="AR028F_PER_CASE_REAL_NATIVE_PARAM_GRAD" {
+            stage_count+=1;
+            assert_eq!(record["topology"],topology);
+            assert_eq!(record["native_real_BPE_only"],true);
+            assert_eq!(record["physical_writer_label_NOT_used_in_gradient"],true);
+            let wrong=record["arm"].as_str().unwrap().ends_with("wrong_BPE");
+            let key=(record["article"].as_u64().unwrap() as usize,
+                record["reverse"].as_bool().unwrap(),
+                record["swap"].as_bool().unwrap(),
+                record["side"].as_u64().unwrap() as usize,wrong);
+            let vector=|name:&str|->Vec<i64> {
+                record[name].as_array().unwrap().iter().map(|v|v.as_i64().unwrap()).collect()
+            };
+            let q=vector("WQ_param_gradient_i64");
+            let k=vector("WK_param_gradient_i64");
+            assert_eq!(q.len(),11264);
+            assert_eq!(k.len(),11264);
+            assert!(original.insert(key,(q,k)).is_none());
+        }
+        if record["stage"]=="AR028F_REAL_NATIVE_PARAM_UPDATE_VECTORS"{
+            assert_eq!(record["topology"],topology);
+            let wrong=record["arm"].as_str().unwrap().ends_with("wrong_BPE");
+            let vector=|name:&str|->Vec<i64> {
+                record[name].as_array().unwrap().iter().map(|v|v.as_i64().unwrap()).collect()
+            };
+            assert!(full.insert(wrong,(vector("WQ_batch_grad_i64"),
+                vector("WK_batch_grad_i64"))).is_none());
+        }
+    }
+    assert_eq!(stage_count,48);
+    assert_eq!(original.len(),48);
+    assert_eq!(full.len(),2);
+    assert_eq!(training.len(),24);
+    let add=|dst:&mut ButterflyLinearGrad, src:&[i64]| {
+        assert_eq!(dst.b_in.len()+dst.diag_q12.len()+dst.b_out.len(),src.len());
+        let mut offset=0usize;
+        for segment in [&mut dst.b_in[..],&mut dst.diag_q12[..],&mut dst.b_out[..]] {
+            let size=segment.len();
+            for (o,&g) in segment.iter_mut().zip(&src[offset..offset+size]) {
+                *o=o.checked_add(g).unwrap();
+            }
+            offset+=size;
+        }
+    };
+    let vec_from=|g:&ButterflyLinearGrad|->Vec<i64>{
+        [&g.b_in[..],&g.diag_q12[..],&g.b_out[..]].concat()
+    };
+    let original_pair_keys=(0..training.len()).step_by(2).map(|i|{
+        let a=&training[i];let b=&training[i+1];
+        assert_eq!(a.side,0);assert_eq!(b.side,1);
+        assert_eq!((a.article,a.reverse,a.swap),(b.article,b.reverse,b.swap));
+        (a.article,a.reverse,a.swap)
+    }).collect::<Vec<_>>();
+    assert_eq!(original_pair_keys.len(),12);
+    assert!(matches!(topology,"ring1"|"ring7"));
+    let uniform_only=std::env::var_os("AR028G_UNIFORM_12_NATIVE").is_some();
+    research_set_native_score_shift(8);
+    let measure=|m:&ButterflyV4Model,arm:&str,phase:&str,shift:u32| {
+        let prepared=ButterflyV4Prepared::from_model(m).unwrap();
+        let mut loss_total=0u64;
+        let mut correct=0usize;
+        let mut source_margin_sum=0i64;
+        let mut target_source_positive=0usize;
+        let mut support_singleton=0usize;
+        let mut later_presented_correct=0usize;
+        let mut actual_actor_top1=0usize;
+        let mut wrong_actor_top1=0usize;
+        let mut actor_top1_pairs=std::collections::BTreeMap::<(usize,bool,bool),[bool;2]>::new();
+        let mut source_pairs=std::collections::BTreeMap::<(usize,bool,bool),[bool;2]>::new();
+        let mut generated_pairs=std::collections::BTreeMap::<(usize,bool,bool),[bool;2]>::new();
+        for c in training {
+            let mut slow=m.new_session();
+            let mut fast=prepared.new_session();
+            let mut prediction=0u16;
+            let mut actual_loss=0u64;
+            for (step,&t) in c.ids.iter().enumerate() {
+                if step+1==c.ids.len() {
+                    let mut cloned=slow.clone();
+                    let probe=m.research_native_target_loss_probe(t,c.target,&mut cloned).unwrap();
+                    assert_eq!(probe.loss,probe.coarse_loss+probe.fine_loss);
+                    actual_loss=probe.loss;
+                }
+                let out=m.step(t,&mut slow).unwrap();
+                prediction=prepared.step_greedy(t,&mut fast).unwrap();
+                assert_eq!(prediction,out.greedy_token);
+            }
+            let mem=&fast.kv_mem;
+            let last=fast.kv_last.as_ref().unwrap();
+            let source_step=if c.side==0 {c.source0_step} else {c.source1_step};
+            let writer=source_step-1;
+            let source_present=last.picked.iter().zip(&last.p)
+                .any(|(&e,&weight)|weight>0 && mem.entry_step[e]==source_step);
+            let positive_support=last.p.iter().filter(|&&x|x>0).count();
+            assert!(positive_support>=1 && positive_support<=8);
+            let actual_first_writer=mem.entry_step[last.picked[0]]-1;
+            let q:[i32;KV_KEY_DIM]=last.q_out[..KV_KEY_DIM].try_into().unwrap();
+            let source_entry=(mem.start..mem.keys.len())
+                .find(|&e|mem.entry_step[e]==source_step).unwrap();
+            let other_step=if c.side==0 {c.source1_step} else {c.source0_step};
+            let other_entry=(mem.start..mem.keys.len())
+                .find(|&e|mem.entry_step[e]==other_step).unwrap();
+            let protocol_entry=(mem.start..mem.keys.len())
+                .find(|&e|mem.entry_step[e]==4).unwrap();
+            let asked_raw_score=kv_score(&q,mem.key(0,source_entry));
+            let other_raw_score=kv_score(&q,mem.key(0,other_entry));
+            let protocol_raw_score=kv_score(&q,mem.key(0,protocol_entry));
+            let score_at_shift8=|v:i32|->i32 {
+                let out=(i64::from(v)+(1i64<<7))>>8;
+                i32::try_from(out).unwrap()
+            };
+            let requested_competition_score=score_at_shift8(asked_raw_score);
+            let alternative_competition_score=score_at_shift8(other_raw_score);
+            let protocol_competition_score=score_at_shift8(protocol_raw_score);
+            let top1_requested=actual_first_writer==writer;
+            let top1_other=actual_first_writer==other_step-1;
+            let key=(c.article,c.reverse,c.swap);
+            let matched=prediction==c.target;
+            source_margin_sum+=i64::from(requested_competition_score)
+                -i64::from(alternative_competition_score);
+            let later=source_step==c.source0_step.max(c.source1_step);
+            source_pairs.entry(key).or_insert([false;2])[c.side]=source_present;
+            generated_pairs.entry(key).or_insert([false;2])[c.side]=matched;
+            loss_total=loss_total.checked_add(actual_loss).unwrap();
+            correct+=usize::from(matched);
+            target_source_positive+=usize::from(source_present);
+            actual_actor_top1+=usize::from(top1_requested);
+            wrong_actor_top1+=usize::from(top1_other);
+            actor_top1_pairs.entry(key).or_insert([false;2])[c.side]=top1_requested;
+            support_singleton+=usize::from(positive_support==1);
+            later_presented_correct+=usize::from(later && matched);
+            emit(json!({"stage":"AR028G_ORIGINAL_NATIVE_EVAL_CASE",
+              "topology":topology,"arm":arm,"phase":phase,
+              "score_shift":shift,"article":c.article,"reverse":c.reverse,
+              "swap":c.swap,"side":c.side,
+              "prefix_sha256":sha(&c.ids.iter().flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+              "original_correct_BPE":c.target,"original_actual_greedy":prediction,
+              "actual_masked_original_BPE_loss":actual_loss,
+              "source_writer_step":writer,"other_writer_step":
+                 if c.side==0 {c.source1_step-1} else {c.source0_step-1},
+              "native_first_selected_writer_step":actual_first_writer,
+              "native_requested_actor_top1":top1_requested,
+              "native_other_actor_top1":top1_other,
+              "original_actor_minus_other_raw_Q18_score_margin":
+                  i64::from(asked_raw_score)-i64::from(other_raw_score),
+              "original_actor_minus_protocol_raw_Q18_score_margin":
+                  i64::from(asked_raw_score)-i64::from(protocol_raw_score),
+              "actual_actor_minus_other_shift8_competition_margin":
+                  i64::from(requested_competition_score)-i64::from(alternative_competition_score),
+              "actual_actor_minus_protocol_shift8_competition_margin":
+                  i64::from(requested_competition_score)-i64::from(protocol_competition_score),
+              "native_selected_writer_steps":last.picked.iter()
+                  .map(|&e|mem.entry_step[e]-1).collect::<Vec<_>>(),
+              "native_selected_weights_q15":last.p.clone(),
+              "native_positive_support":positive_support,
+              "asked_actor_source_positive":source_present,
+              "later_presented_source":later,
+              "source_grading_only":true,
+              "actual_original_native_output":true}));
+        }
+        let reciprocal_source=source_pairs.values()
+            .filter(|b|b[0] && b[1]).count();
+        let reciprocal_greedy=generated_pairs.values()
+            .filter(|b|b[0] && b[1]).count();
+        assert_eq!(source_pairs.len(),12);
+        assert_eq!(actor_top1_pairs.len(),12);
+        let reciprocal_actor_top1=actor_top1_pairs.values()
+            .filter(|p|p[0] && p[1]).count();
+        let mut ordinary_sum=0u64;
+        let mut ordinary_correct=0usize;
+        for (ix,text) in ORDINARY16[..4].iter().enumerate() {
+            let ids=seq(tok,text);
+            assert!(ids.len()>2);
+            let target=*ids.last().unwrap();
+            let (greedy,loss,_,_,_)=eval(m,&prepared,&ids[..ids.len()-1],target);
+            ordinary_sum=ordinary_sum.checked_add(loss).unwrap();
+            ordinary_correct+=usize::from(greedy==target);
+            emit(json!({"stage":"AR028G_ORIGINAL_NATIVE_ORDINARY4",
+              "topology":topology,"arm":arm,"phase":phase,
+              "score_shift":shift,"ordinary_index":ix,
+              "original_BPE_target":target,"actual_native_greedy":greedy,
+              "original_masked_BPE_loss":loss,
+              "control_is_not_sealed_S21":true}));
+        }
+        emit(json!({"stage":"AR028G_ORIGINAL_NATIVE_EVAL_SUMMARY",
+            "topology":topology,"arm":arm,"phase":phase,"score_shift":shift,
+            "actor_cases":24,"actual_original_BPE_loss_sum":loss_total,
+            "correct_greedy_BPE":correct,
+            "later_presented_correct_greedy_BPE":later_presented_correct,
+            "actual_actor_source_positive":target_source_positive,
+            "actual_actor_top1":actual_actor_top1,
+            "source_asked_vs_other_shift8_margin_sum":source_margin_sum,
+            "actual_other_actor_top1":wrong_actor_top1,
+            "reciprocal_actual_actor_top1":reciprocal_actor_top1,
+            "positive_support_singleton":support_singleton,
+            "reciprocal_physical_actor_source_positive":reciprocal_source,
+            "reciprocal_full_greedy_BPE_pairs":reciprocal_greedy,
+            "ordinary4_masked_BPE_loss_sum":ordinary_sum,
+            "ordinary4_correct_BPE":ordinary_correct,
+            "original_NTP_and_source_labels_posthoc_only":true}));
+    };
+    for wrong in [false,true] {
+        let target=if wrong {"wrong_BPE"} else {"correct_BPE"};
+        let mut groups=Vec::<ButterflyV4Grad>::new();
+        let mut all=ButterflyV4Grad::zeros_for(model);
+        for (article,rev,swap) in &original_pair_keys {
+            let mut g=ButterflyV4Grad::zeros_for(model);
+            for side in [0usize,1usize] {
+                let (q,k)=original.get(&(*article,*rev,*swap,side,wrong)).unwrap();
+                let reader=g.g_kv.as_mut().unwrap();
+                add(&mut reader.wq,q);add(&mut reader.wk,k);
+            }
+            {
+                let src=g.g_kv.as_ref().unwrap();
+                let dst=all.g_kv.as_mut().unwrap();
+                add(&mut dst.wq,&vec_from(&src.wq));
+                add(&mut dst.wk,&vec_from(&src.wk));
+            }
+            groups.push(g);
+        }
+        assert_eq!(groups.len(),12);
+        let saved=full.get(&wrong).unwrap();
+        assert_eq!(vec_from(&all.g_kv.as_ref().unwrap().wq),saved.0);
+        assert_eq!(vec_from(&all.g_kv.as_ref().unwrap().wk),saved.1);
+        emit(json!({"stage":"AR028G_FULL_BATCH_EXACT_ORIGINAL_PARITY",
+             "topology":topology,"original_BPE_training_target":target,
+             "original_grad_receipt_sha256":original_sha,
+             "real_frozen_BPTT_gradient_cases":24,
+             "native_WQ_full_gradient_sha256":sha(&saved.0.iter().flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>()),
+             "native_WK_full_gradient_sha256":sha(&saved.1.iter().flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>()),
+             "twelve_pair_sums_equal_original_full_batch":true,
+             "source_writer_identity_not_used_in_training":true}));
+        let schedules:&[&str]=if uniform_only {
+            &["uniform_12_native_steps"]
+        } else {
+            &["full_1_native_step","paired_12_native_steps"]
+        };
+        let split_signed=|value:i64,index:usize|->i64 {
+            let baseline=value/12;
+            let rem=value%12;
+            baseline+if (index as i64)<rem.abs() {rem.signum()} else {0}
+        };
+        let mut uniform_groups=Vec::<ButterflyV4Grad>::new();
+        if uniform_only {
+            for group_index in 0..12usize {
+                let mut g=ButterflyV4Grad::zeros_for(model);
+                let q=saved.0.iter().map(|&x|split_signed(x,group_index)).collect::<Vec<_>>();
+                let k=saved.1.iter().map(|&x|split_signed(x,group_index)).collect::<Vec<_>>();
+                let dst=g.g_kv.as_mut().unwrap();
+                add(&mut dst.wq,&q);add(&mut dst.wk,&k);
+                uniform_groups.push(g);
+            }
+            let total_q=uniform_groups.iter().map(|g|vec_from(&g.g_kv.as_ref().unwrap().wq))
+                .collect::<Vec<_>>();
+            let total_k=uniform_groups.iter().map(|g|vec_from(&g.g_kv.as_ref().unwrap().wk))
+                .collect::<Vec<_>>();
+            for i in 0..saved.0.len() {
+                assert_eq!(total_q.iter().map(|v|v[i]).sum::<i64>(),saved.0[i]);
+                assert_eq!(total_k.iter().map(|v|v[i]).sum::<i64>(),saved.1[i]);
+            }
+            emit(json!({"stage":"AR028G_UNIFORM_FULL_GRADIENT_EXACT_PARITY",
+                "topology":topology,"original_BPE_training_target":target,
+                "native_complete_WQWK_gradient_sums_equal_frozen_original":true,
+                "twelve_uniform_steps":12,
+                "native_original_gradient_receipt_sha256":original_sha,
+                "physical_source_labels_used_in_optimizer":false}));
+        }
+        for &schedule in schedules {
+            let sequential=schedule!="full_1_native_step";
+            let uniform=schedule=="uniform_12_native_steps";
+            let arm=format!("{}_{}",schedule,target);
+            let mut candidate=model.clone();
+            measure(&candidate,&arm,"before",8);
+            let mut moments=KvAdamStateV4::zeros(candidate.cfg.dim);
+            let before_q=candidate.kv.as_ref().unwrap().wq.clone();
+            let before_k=candidate.kv.as_ref().unwrap().wk.clone();
+            if sequential {
+                let actual_groups=if uniform {&uniform_groups} else {&groups};
+                assert_eq!(actual_groups.len(),12);
+                for (pair_index,g) in actual_groups.iter().enumerate() {
+                    candidate.apply_research_source_wq_wk_step(
+                        g.g_kv.as_ref().unwrap(),&mut moments,8192,20,16,pair_index as u64).unwrap();
+                }
+            } else {
+                candidate.apply_research_source_wq_wk_step(
+                    all.g_kv.as_ref().unwrap(),&mut moments,8192,20,16,0).unwrap();
+            }
+            let after=candidate.kv.as_ref().unwrap();
+            let count_change=|a:&[i16],b:&[i16]|->usize {
+                a.iter().zip(b).filter(|(x,y)|x!=y).count()
+            };
+            let count_linear=|a:&uor_r4_native_vector::butterfly_rotor::ButterflyLinear,
+                              b:&uor_r4_native_vector::butterfly_rotor::ButterflyLinear|->usize{
+                count_change(&a.b_in.shears,&b.b_in.shears)+
+                count_change(&a.diag_q12,&b.diag_q12)+
+                count_change(&a.b_out.shears,&b.b_out.shears)
+            };
+            let updated_q=count_linear(&before_q,&after.wq);
+            let updated_k=count_linear(&before_k,&after.wk);
+            emit(json!({"stage":"AR028G_ACTUAL_NATIVE_ORIGINAL_ADAMW",
+                "topology":topology,"arm":arm,
+                "original_native_BPE_gradient_cases_reused":24,
+                "actual_native_WQ_WK_optimizer_steps":if sequential{12}else{1},
+                "native_original_WQ_changed_coordinates":updated_q,
+                "native_original_WK_changed_coordinates":updated_k,
+                "native_optimizer_lr_q8":8192,"wd_shift":20,"eps":16,
+                "step_seeds":if sequential{(0u64..12).collect::<Vec<_>>()}else{vec![0u64]},
+                "optimizer_native":"apply_research_source_wq_wk_step",
+                "stale_frozen_gradients_not_fresh_BPTT":true,
+                "source_writer_not_supervised":true}));
+            measure(&candidate,&arm,"after",8);
+        }
+    }
+    research_set_native_score_shift(0);
+    emit(json!({"stage":if uniform_only {"AR028G_UNIFORM_NATIVE_COMPLETE"}
+            else {"AR028G_FROZEN_NATIVE_COMPLETE"},
+        "topology":topology,
+        "real_original_BPTT_cases_reused_from_AR028f":48,
+        "native_optimizer_steps_correct_wrong":if uniform_only {
+            vec![12,12]
+        }else{vec![1,12,1,12]},
+        "score_shift_research_reset":true,
+        "original_checkpoint_unchanged":true,
+        "S21_TEST_unopened":true,"no_model_promotion":true}));
+}
 fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
     assert_eq!(training.len(), 24);
     if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
@@ -1824,12 +2364,22 @@ fn main() {
         ar027u_original_output_duality(&tok,&identity,coupling);
         return;
     }
+    if std::env::var_os("AR028H_NATIVE_VALUE_ABLATION").is_some() {
+        ar028h_native_value_and_copy_ablation(&tok,&identity,coupling);
+        assert_eq!(sha(&model.to_bytes()),MODEL);
+        return;
+    }
     if std::env::var_os("AR027V_NATIVE_HEAD_ONLY").is_some() {
         ar027v_projected_head(&tok,&identity,coupling);
         return;
     }
     if std::env::var_os("AR028A_QUERY_CREDIT_ONLY").is_some() {
         ar028a_query_score_adjoint(&identity,&train,coupling);
+        return;
+    }
+    if let Ok(saved)=std::env::var("AR028G_FROZEN_GRADIENT_NATIVE_PAIRING") {
+        ar028g_frozen_gradient_native_pairing(&identity,&train,&tok,coupling,&saved);
+        assert_eq!(sha(&model.to_bytes()),MODEL);
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
