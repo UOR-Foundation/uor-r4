@@ -1,0 +1,1349 @@
+{
+  "runs": {
+    "ring1": {
+      "counts": {
+        "coarse_copy_delta_helps_true_relative_margin": 11,
+        "coarse_copy_delta_hurts_true_relative_margin": 13,
+        "coarse_fine_gate_differ": 0,
+        "copy_votes_on_true_slot": 2,
+        "copy_votes_on_wrong_slot": 1,
+        "fine_copy_delta_helps_true_relative_margin": 13,
+        "fine_copy_delta_hurts_true_relative_margin": 11,
+        "native_train_cases": 24,
+        "original_greedy_true_BPE": 0,
+        "same_coarse_cell": 0,
+        "true_loss_better": 13,
+        "true_native_coarse_score_better": 14,
+        "true_native_target_conditioned_fine_score_better": 13
+      },
+      "details": [
+        {
+          "actual_minus_raw_coarse_margin": 1766,
+          "actual_minus_raw_fine_margin": -6039,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20240
+          ],
+          "original_native_copy_fine_gates": [
+            20240
+          ],
+          "original_true_NTP_loss": 2128841,
+          "original_true_coarse_mixed_margin": -1093,
+          "original_true_coarse_raw_margin": -2859,
+          "original_true_fine_mixed_margin_across_two_cells": 3738,
+          "original_true_fine_raw_margin_across_two_cells": 9777,
+          "original_wrong_NTP_loss": 2302026,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": -209,
+          "actual_minus_raw_fine_margin": 6933,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20215
+          ],
+          "original_native_copy_fine_gates": [
+            20215
+          ],
+          "original_true_NTP_loss": 2314868,
+          "original_true_coarse_mixed_margin": 130,
+          "original_true_coarse_raw_margin": 339,
+          "original_true_fine_mixed_margin_across_two_cells": -4305,
+          "original_true_fine_raw_margin_across_two_cells": -11238,
+          "original_wrong_NTP_loss": 2042168,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1360,
+          "actual_minus_raw_fine_margin": 6567,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20200
+          ],
+          "original_native_copy_fine_gates": [
+            20200
+          ],
+          "original_true_NTP_loss": 2317172,
+          "original_true_coarse_mixed_margin": 846,
+          "original_true_coarse_raw_margin": 2206,
+          "original_true_fine_mixed_margin_across_two_cells": -4085,
+          "original_true_fine_raw_margin_across_two_cells": -10652,
+          "original_wrong_NTP_loss": 2104769,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": 60,
+          "actual_minus_raw_fine_margin": -7120,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20142
+          ],
+          "original_native_copy_fine_gates": [
+            20142
+          ],
+          "original_true_NTP_loss": 2046614,
+          "original_true_coarse_mixed_margin": -37,
+          "original_true_coarse_raw_margin": -97,
+          "original_true_fine_mixed_margin_across_two_cells": 4463,
+          "original_true_fine_raw_margin_across_two_cells": 11583,
+          "original_wrong_NTP_loss": 2335697,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1522,
+          "actual_minus_raw_fine_margin": -4745,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20201
+          ],
+          "original_native_copy_fine_gates": [
+            20201
+          ],
+          "original_true_NTP_loss": 2155600,
+          "original_true_coarse_mixed_margin": -947,
+          "original_true_coarse_raw_margin": -2469,
+          "original_true_fine_mixed_margin_across_two_cells": 2952,
+          "original_true_fine_raw_margin_across_two_cells": 7697,
+          "original_wrong_NTP_loss": 2288362,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": -154,
+          "actual_minus_raw_fine_margin": 7924,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20153
+          ],
+          "original_native_copy_fine_gates": [
+            20153
+          ],
+          "original_true_NTP_loss": 2382086,
+          "original_true_coarse_mixed_margin": 97,
+          "original_true_coarse_raw_margin": 251,
+          "original_true_fine_mixed_margin_across_two_cells": -4960,
+          "original_true_fine_raw_margin_across_two_cells": -12884,
+          "original_wrong_NTP_loss": 2059386,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1291,
+          "actual_minus_raw_fine_margin": 4049,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20187
+          ],
+          "original_native_copy_fine_gates": [
+            20187
+          ],
+          "original_true_NTP_loss": 2287074,
+          "original_true_coarse_mixed_margin": 804,
+          "original_true_coarse_raw_margin": 2095,
+          "original_true_fine_mixed_margin_across_two_cells": -2524,
+          "original_true_fine_raw_margin_across_two_cells": -6573,
+          "original_wrong_NTP_loss": 2172460,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": -316,
+          "actual_minus_raw_fine_margin": -8586,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20191
+          ],
+          "original_native_copy_fine_gates": [
+            20191
+          ],
+          "original_true_NTP_loss": 2009262,
+          "original_true_coarse_mixed_margin": 197,
+          "original_true_coarse_raw_margin": 513,
+          "original_true_fine_mixed_margin_across_two_cells": 5348,
+          "original_true_fine_raw_margin_across_two_cells": 13934,
+          "original_wrong_NTP_loss": 2374303,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": -880,
+          "actual_minus_raw_fine_margin": -1759,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20146
+          ],
+          "original_native_copy_fine_gates": [
+            20146
+          ],
+          "original_true_NTP_loss": 1977934,
+          "original_true_coarse_mixed_margin": 552,
+          "original_true_coarse_raw_margin": 1432,
+          "original_true_fine_mixed_margin_across_two_cells": 1102,
+          "original_true_fine_raw_margin_across_two_cells": 2861,
+          "original_wrong_NTP_loss": 2079167,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1259,
+          "actual_minus_raw_fine_margin": 651,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20172
+          ],
+          "original_native_copy_fine_gates": [
+            20172
+          ],
+          "original_true_NTP_loss": 2047383,
+          "original_true_coarse_mixed_margin": -785,
+          "original_true_coarse_raw_margin": -2044,
+          "original_true_fine_mixed_margin_across_two_cells": -408,
+          "original_true_fine_raw_margin_across_two_cells": -1059,
+          "original_wrong_NTP_loss": 1973303,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": 538,
+          "actual_minus_raw_fine_margin": 2318,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20158
+          ],
+          "original_native_copy_fine_gates": [
+            20158
+          ],
+          "original_true_NTP_loss": 2092734,
+          "original_true_coarse_mixed_margin": -336,
+          "original_true_coarse_raw_margin": -874,
+          "original_true_fine_mixed_margin_across_two_cells": -1449,
+          "original_true_fine_raw_margin_across_two_cells": -3767,
+          "original_wrong_NTP_loss": 1983954,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1013,
+          "actual_minus_raw_fine_margin": -1764,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20173
+          ],
+          "original_native_copy_fine_gates": [
+            20173
+          ],
+          "original_true_NTP_loss": 1947629,
+          "original_true_coarse_mixed_margin": 633,
+          "original_true_coarse_raw_margin": 1646,
+          "original_true_fine_mixed_margin_across_two_cells": 1100,
+          "original_true_fine_raw_margin_across_two_cells": 2864,
+          "original_wrong_NTP_loss": 2053773,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": -578,
+          "actual_minus_raw_fine_margin": -1993,
+          "article": 2,
+          "original_greedy_BPE": 1240,
+          "original_native_copy_coarse_gates": [
+            20149
+          ],
+          "original_native_copy_fine_gates": [
+            20149
+          ],
+          "original_true_NTP_loss": 1984535,
+          "original_true_coarse_mixed_margin": 363,
+          "original_true_coarse_raw_margin": 941,
+          "original_true_fine_mixed_margin_across_two_cells": 1248,
+          "original_true_fine_raw_margin_across_two_cells": 3241,
+          "original_wrong_NTP_loss": 2082229,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": 3869,
+          "actual_minus_raw_fine_margin": 4913,
+          "article": 2,
+          "original_greedy_BPE": 287,
+          "original_native_copy_coarse_gates": [
+            20198
+          ],
+          "original_native_copy_fine_gates": [
+            20198
+          ],
+          "original_true_NTP_loss": 1729916,
+          "original_true_coarse_mixed_margin": 2096,
+          "original_true_coarse_raw_margin": -1773,
+          "original_true_fine_mixed_margin_across_two_cells": 1447,
+          "original_true_fine_raw_margin_across_two_cells": -3466,
+          "original_wrong_NTP_loss": 1942382,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": -413,
+          "actual_minus_raw_fine_margin": 1298,
+          "article": 2,
+          "original_greedy_BPE": 1240,
+          "original_native_copy_coarse_gates": [
+            20139
+          ],
+          "original_native_copy_fine_gates": [
+            20139
+          ],
+          "original_true_NTP_loss": 2120637,
+          "original_true_coarse_mixed_margin": -1806,
+          "original_true_coarse_raw_margin": -1393,
+          "original_true_fine_mixed_margin_across_two_cells": -2878,
+          "original_true_fine_raw_margin_across_two_cells": -4176,
+          "original_wrong_NTP_loss": 1834265,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": 3551,
+          "actual_minus_raw_fine_margin": 2315,
+          "article": 2,
+          "original_greedy_BPE": 287,
+          "original_native_copy_coarse_gates": [
+            20147
+          ],
+          "original_native_copy_fine_gates": [
+            20147
+          ],
+          "original_true_NTP_loss": 1401131,
+          "original_true_coarse_mixed_margin": 5562,
+          "original_true_coarse_raw_margin": 2011,
+          "original_true_fine_mixed_margin_across_two_cells": 6336,
+          "original_true_fine_raw_margin_across_two_cells": 4021,
+          "original_wrong_NTP_loss": 2086664,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1387,
+          "actual_minus_raw_fine_margin": -792,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20157
+          ],
+          "original_native_copy_fine_gates": [
+            20157
+          ],
+          "original_true_NTP_loss": 2078692,
+          "original_true_coarse_mixed_margin": -868,
+          "original_true_coarse_raw_margin": -2255,
+          "original_true_fine_mixed_margin_across_two_cells": 496,
+          "original_true_fine_raw_margin_across_two_cells": 1288,
+          "original_wrong_NTP_loss": 2049958,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1460,
+          "actual_minus_raw_fine_margin": 959,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20103
+          ],
+          "original_native_copy_fine_gates": [
+            20103
+          ],
+          "original_true_NTP_loss": 2088933,
+          "original_true_coarse_mixed_margin": 920,
+          "original_true_coarse_raw_margin": 2380,
+          "original_true_fine_mixed_margin_across_two_cells": -604,
+          "original_true_fine_raw_margin_across_two_cells": -1563,
+          "original_wrong_NTP_loss": 2113543,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1731,
+          "actual_minus_raw_fine_margin": 986,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20135
+          ],
+          "original_native_copy_fine_gates": [
+            20135
+          ],
+          "original_true_NTP_loss": 2050847,
+          "original_true_coarse_mixed_margin": 1087,
+          "original_true_coarse_raw_margin": 2818,
+          "original_true_fine_mixed_margin_across_two_cells": -620,
+          "original_true_fine_raw_margin_across_two_cells": -1606,
+          "original_wrong_NTP_loss": 2086810,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1375,
+          "actual_minus_raw_fine_margin": -1217,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20142
+          ],
+          "original_native_copy_fine_gates": [
+            20142
+          ],
+          "original_true_NTP_loss": 2109952,
+          "original_true_coarse_mixed_margin": -863,
+          "original_true_coarse_raw_margin": -2238,
+          "original_true_fine_mixed_margin_across_two_cells": 763,
+          "original_true_fine_raw_margin_across_two_cells": 1980,
+          "original_wrong_NTP_loss": 2099262,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        },
+        {
+          "actual_minus_raw_coarse_margin": 774,
+          "actual_minus_raw_fine_margin": -1224,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20155
+          ],
+          "original_native_copy_fine_gates": [
+            20155
+          ],
+          "original_true_NTP_loss": 2046915,
+          "original_true_coarse_mixed_margin": -484,
+          "original_true_coarse_raw_margin": -1258,
+          "original_true_fine_mixed_margin_across_two_cells": 767,
+          "original_true_fine_raw_margin_across_two_cells": 1991,
+          "original_wrong_NTP_loss": 2060964,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1559,
+          "actual_minus_raw_fine_margin": 456,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20270
+          ],
+          "original_native_copy_fine_gates": [
+            20270
+          ],
+          "original_true_NTP_loss": 2047043,
+          "original_true_coarse_mixed_margin": 962,
+          "original_true_coarse_raw_margin": 2521,
+          "original_true_fine_mixed_margin_across_two_cells": -281,
+          "original_true_fine_raw_margin_across_two_cells": -737,
+          "original_wrong_NTP_loss": 2094084,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": -744,
+          "actual_minus_raw_fine_margin": 1565,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20131
+          ],
+          "original_native_copy_fine_gates": [
+            20131
+          ],
+          "original_true_NTP_loss": 2082792,
+          "original_true_coarse_mixed_margin": 467,
+          "original_true_coarse_raw_margin": 1211,
+          "original_true_fine_mixed_margin_across_two_cells": -981,
+          "original_true_fine_raw_margin_across_two_cells": -2546,
+          "original_wrong_NTP_loss": 2054519,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1446,
+          "actual_minus_raw_fine_margin": -423,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20206
+          ],
+          "original_native_copy_fine_gates": [
+            20206
+          ],
+          "original_true_NTP_loss": 2102612,
+          "original_true_coarse_mixed_margin": -899,
+          "original_true_coarse_raw_margin": -2345,
+          "original_true_fine_mixed_margin_across_two_cells": 264,
+          "original_true_fine_raw_margin_across_two_cells": 687,
+          "original_wrong_NTP_loss": 2058883,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        }
+      ],
+      "limitations": "Different coarse cells: fine score comparison is descriptive across separately conditioned original fine distributions; NOT a direct global logit margin. No reproduction of hidden projection from pre-projection trunk or loss kernel.",
+      "original_native_records": 27,
+      "raw_sha256": "edda03db5944cfe8f9b90f17be385fa7407013f43b1034b0609de613e9804981",
+      "topology": "ring1"
+    },
+    "ring7": {
+      "counts": {
+        "coarse_copy_delta_helps_true_relative_margin": 11,
+        "coarse_copy_delta_hurts_true_relative_margin": 13,
+        "coarse_fine_gate_differ": 0,
+        "copy_votes_on_true_slot": 0,
+        "copy_votes_on_wrong_slot": 0,
+        "fine_copy_delta_helps_true_relative_margin": 12,
+        "fine_copy_delta_hurts_true_relative_margin": 12,
+        "native_train_cases": 24,
+        "original_greedy_true_BPE": 0,
+        "same_coarse_cell": 0,
+        "true_loss_better": 12,
+        "true_native_coarse_score_better": 13,
+        "true_native_target_conditioned_fine_score_better": 12
+      },
+      "details": [
+        {
+          "actual_minus_raw_coarse_margin": 1766,
+          "actual_minus_raw_fine_margin": -6039,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20240
+          ],
+          "original_native_copy_fine_gates": [
+            20240
+          ],
+          "original_true_NTP_loss": 2128841,
+          "original_true_coarse_mixed_margin": -1093,
+          "original_true_coarse_raw_margin": -2859,
+          "original_true_fine_mixed_margin_across_two_cells": 3738,
+          "original_true_fine_raw_margin_across_two_cells": 9777,
+          "original_wrong_NTP_loss": 2302026,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": -209,
+          "actual_minus_raw_fine_margin": 6933,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20215
+          ],
+          "original_native_copy_fine_gates": [
+            20215
+          ],
+          "original_true_NTP_loss": 2314868,
+          "original_true_coarse_mixed_margin": 130,
+          "original_true_coarse_raw_margin": 339,
+          "original_true_fine_mixed_margin_across_two_cells": -4305,
+          "original_true_fine_raw_margin_across_two_cells": -11238,
+          "original_wrong_NTP_loss": 2042168,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1360,
+          "actual_minus_raw_fine_margin": 6567,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20200
+          ],
+          "original_native_copy_fine_gates": [
+            20200
+          ],
+          "original_true_NTP_loss": 2317172,
+          "original_true_coarse_mixed_margin": 846,
+          "original_true_coarse_raw_margin": 2206,
+          "original_true_fine_mixed_margin_across_two_cells": -4085,
+          "original_true_fine_raw_margin_across_two_cells": -10652,
+          "original_wrong_NTP_loss": 2104769,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": 60,
+          "actual_minus_raw_fine_margin": -7120,
+          "article": 0,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20142
+          ],
+          "original_native_copy_fine_gates": [
+            20142
+          ],
+          "original_true_NTP_loss": 2046614,
+          "original_true_coarse_mixed_margin": -37,
+          "original_true_coarse_raw_margin": -97,
+          "original_true_fine_mixed_margin_across_two_cells": 4463,
+          "original_true_fine_raw_margin_across_two_cells": 11583,
+          "original_wrong_NTP_loss": 2335697,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1522,
+          "actual_minus_raw_fine_margin": -4745,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20201
+          ],
+          "original_native_copy_fine_gates": [
+            20201
+          ],
+          "original_true_NTP_loss": 2155600,
+          "original_true_coarse_mixed_margin": -947,
+          "original_true_coarse_raw_margin": -2469,
+          "original_true_fine_mixed_margin_across_two_cells": 2952,
+          "original_true_fine_raw_margin_across_two_cells": 7697,
+          "original_wrong_NTP_loss": 2288362,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": -154,
+          "actual_minus_raw_fine_margin": 7924,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20153
+          ],
+          "original_native_copy_fine_gates": [
+            20153
+          ],
+          "original_true_NTP_loss": 2382086,
+          "original_true_coarse_mixed_margin": 97,
+          "original_true_coarse_raw_margin": 251,
+          "original_true_fine_mixed_margin_across_two_cells": -4960,
+          "original_true_fine_raw_margin_across_two_cells": -12884,
+          "original_wrong_NTP_loss": 2059386,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1291,
+          "actual_minus_raw_fine_margin": 4049,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20187
+          ],
+          "original_native_copy_fine_gates": [
+            20187
+          ],
+          "original_true_NTP_loss": 2287074,
+          "original_true_coarse_mixed_margin": 804,
+          "original_true_coarse_raw_margin": 2095,
+          "original_true_fine_mixed_margin_across_two_cells": -2524,
+          "original_true_fine_raw_margin_across_two_cells": -6573,
+          "original_wrong_NTP_loss": 2172460,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3249,
+          "true_target": 1463,
+          "wrong_slot": 2859,
+          "wrong_target": 3159
+        },
+        {
+          "actual_minus_raw_coarse_margin": -316,
+          "actual_minus_raw_fine_margin": -8586,
+          "article": 0,
+          "original_greedy_BPE": 2241,
+          "original_native_copy_coarse_gates": [
+            20191
+          ],
+          "original_native_copy_fine_gates": [
+            20191
+          ],
+          "original_true_NTP_loss": 2009262,
+          "original_true_coarse_mixed_margin": 197,
+          "original_true_coarse_raw_margin": 513,
+          "original_true_fine_mixed_margin_across_two_cells": 5348,
+          "original_true_fine_raw_margin_across_two_cells": 13934,
+          "original_wrong_NTP_loss": 2374303,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2859,
+          "true_target": 3159,
+          "wrong_slot": 3249,
+          "wrong_target": 1463
+        },
+        {
+          "actual_minus_raw_coarse_margin": -880,
+          "actual_minus_raw_fine_margin": -1759,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20146
+          ],
+          "original_native_copy_fine_gates": [
+            20146
+          ],
+          "original_true_NTP_loss": 1977934,
+          "original_true_coarse_mixed_margin": 552,
+          "original_true_coarse_raw_margin": 1432,
+          "original_true_fine_mixed_margin_across_two_cells": 1102,
+          "original_true_fine_raw_margin_across_two_cells": 2861,
+          "original_wrong_NTP_loss": 2079167,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1259,
+          "actual_minus_raw_fine_margin": 651,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20172
+          ],
+          "original_native_copy_fine_gates": [
+            20172
+          ],
+          "original_true_NTP_loss": 2047383,
+          "original_true_coarse_mixed_margin": -785,
+          "original_true_coarse_raw_margin": -2044,
+          "original_true_fine_mixed_margin_across_two_cells": -408,
+          "original_true_fine_raw_margin_across_two_cells": -1059,
+          "original_wrong_NTP_loss": 1973303,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": 538,
+          "actual_minus_raw_fine_margin": 2318,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20158
+          ],
+          "original_native_copy_fine_gates": [
+            20158
+          ],
+          "original_true_NTP_loss": 2092734,
+          "original_true_coarse_mixed_margin": -336,
+          "original_true_coarse_raw_margin": -874,
+          "original_true_fine_mixed_margin_across_two_cells": -1449,
+          "original_true_fine_raw_margin_across_two_cells": -3767,
+          "original_wrong_NTP_loss": 1983954,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1013,
+          "actual_minus_raw_fine_margin": -1764,
+          "article": 2,
+          "original_greedy_BPE": 772,
+          "original_native_copy_coarse_gates": [
+            20173
+          ],
+          "original_native_copy_fine_gates": [
+            20173
+          ],
+          "original_true_NTP_loss": 1947629,
+          "original_true_coarse_mixed_margin": 633,
+          "original_true_coarse_raw_margin": 1646,
+          "original_true_fine_mixed_margin_across_two_cells": 1100,
+          "original_true_fine_raw_margin_across_two_cells": 2864,
+          "original_wrong_NTP_loss": 2053773,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": -578,
+          "actual_minus_raw_fine_margin": -1993,
+          "article": 2,
+          "original_greedy_BPE": 1240,
+          "original_native_copy_coarse_gates": [
+            20149
+          ],
+          "original_native_copy_fine_gates": [
+            20149
+          ],
+          "original_true_NTP_loss": 1984535,
+          "original_true_coarse_mixed_margin": 363,
+          "original_true_coarse_raw_margin": 941,
+          "original_true_fine_mixed_margin_across_two_cells": 1248,
+          "original_true_fine_raw_margin_across_two_cells": 3241,
+          "original_wrong_NTP_loss": 2082229,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1093,
+          "actual_minus_raw_fine_margin": 2136,
+          "article": 2,
+          "original_greedy_BPE": 1240,
+          "original_native_copy_coarse_gates": [
+            20198
+          ],
+          "original_native_copy_fine_gates": [
+            20198
+          ],
+          "original_true_NTP_loss": 2067579,
+          "original_true_coarse_mixed_margin": -681,
+          "original_true_coarse_raw_margin": -1774,
+          "original_true_fine_mixed_margin_across_two_cells": -1329,
+          "original_true_fine_raw_margin_across_two_cells": -3465,
+          "original_wrong_NTP_loss": 1943910,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": 856,
+          "actual_minus_raw_fine_margin": 2569,
+          "article": 2,
+          "original_greedy_BPE": 1240,
+          "original_native_copy_coarse_gates": [
+            20139
+          ],
+          "original_native_copy_fine_gates": [
+            20139
+          ],
+          "original_true_NTP_loss": 2121420,
+          "original_true_coarse_mixed_margin": -537,
+          "original_true_coarse_raw_margin": -1393,
+          "original_true_fine_mixed_margin_across_two_cells": -1611,
+          "original_true_fine_raw_margin_across_two_cells": -4180,
+          "original_wrong_NTP_loss": 1989116,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 3230,
+          "true_target": 3541,
+          "wrong_slot": 2439,
+          "wrong_target": 1699
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1236,
+          "actual_minus_raw_fine_margin": -2480,
+          "article": 2,
+          "original_greedy_BPE": 1240,
+          "original_native_copy_coarse_gates": [
+            20147
+          ],
+          "original_native_copy_fine_gates": [
+            20147
+          ],
+          "original_true_NTP_loss": 1945622,
+          "original_true_coarse_mixed_margin": 775,
+          "original_true_coarse_raw_margin": 2011,
+          "original_true_fine_mixed_margin_across_two_cells": 1553,
+          "original_true_fine_raw_margin_across_two_cells": 4033,
+          "original_wrong_NTP_loss": 2089059,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2439,
+          "true_target": 1699,
+          "wrong_slot": 3230,
+          "wrong_target": 3541
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1387,
+          "actual_minus_raw_fine_margin": -792,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20157
+          ],
+          "original_native_copy_fine_gates": [
+            20157
+          ],
+          "original_true_NTP_loss": 2078692,
+          "original_true_coarse_mixed_margin": -868,
+          "original_true_coarse_raw_margin": -2255,
+          "original_true_fine_mixed_margin_across_two_cells": 496,
+          "original_true_fine_raw_margin_across_two_cells": 1288,
+          "original_wrong_NTP_loss": 2049958,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": false,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1460,
+          "actual_minus_raw_fine_margin": 959,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20103
+          ],
+          "original_native_copy_fine_gates": [
+            20103
+          ],
+          "original_true_NTP_loss": 2088933,
+          "original_true_coarse_mixed_margin": 920,
+          "original_true_coarse_raw_margin": 2380,
+          "original_true_fine_mixed_margin_across_two_cells": -604,
+          "original_true_fine_raw_margin_across_two_cells": -1563,
+          "original_wrong_NTP_loss": 2113543,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1731,
+          "actual_minus_raw_fine_margin": 986,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20135
+          ],
+          "original_native_copy_fine_gates": [
+            20135
+          ],
+          "original_true_NTP_loss": 2050847,
+          "original_true_coarse_mixed_margin": 1087,
+          "original_true_coarse_raw_margin": 2818,
+          "original_true_fine_mixed_margin_across_two_cells": -620,
+          "original_true_fine_raw_margin_across_two_cells": -1606,
+          "original_wrong_NTP_loss": 2086810,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": true,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1375,
+          "actual_minus_raw_fine_margin": -1217,
+          "article": 3,
+          "original_greedy_BPE": 439,
+          "original_native_copy_coarse_gates": [
+            20142
+          ],
+          "original_native_copy_fine_gates": [
+            20142
+          ],
+          "original_true_NTP_loss": 2109952,
+          "original_true_coarse_mixed_margin": -863,
+          "original_true_coarse_raw_margin": -2238,
+          "original_true_fine_mixed_margin_across_two_cells": 763,
+          "original_true_fine_raw_margin_across_two_cells": 1980,
+          "original_wrong_NTP_loss": 2099262,
+          "reverse": false,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        },
+        {
+          "actual_minus_raw_coarse_margin": 774,
+          "actual_minus_raw_fine_margin": -1224,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20155
+          ],
+          "original_native_copy_fine_gates": [
+            20155
+          ],
+          "original_true_NTP_loss": 2046915,
+          "original_true_coarse_mixed_margin": -484,
+          "original_true_coarse_raw_margin": -1258,
+          "original_true_fine_mixed_margin_across_two_cells": 767,
+          "original_true_fine_raw_margin_across_two_cells": 1991,
+          "original_wrong_NTP_loss": 2060964,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        },
+        {
+          "actual_minus_raw_coarse_margin": -1559,
+          "actual_minus_raw_fine_margin": 455,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20270
+          ],
+          "original_native_copy_fine_gates": [
+            20270
+          ],
+          "original_true_NTP_loss": 2047157,
+          "original_true_coarse_mixed_margin": 961,
+          "original_true_coarse_raw_margin": 2520,
+          "original_true_fine_mixed_margin_across_two_cells": -281,
+          "original_true_fine_raw_margin_across_two_cells": -736,
+          "original_wrong_NTP_loss": 2094134,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": false,
+          "true_loss_better": true,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": -744,
+          "actual_minus_raw_fine_margin": 1565,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20131
+          ],
+          "original_native_copy_fine_gates": [
+            20131
+          ],
+          "original_true_NTP_loss": 2082792,
+          "original_true_coarse_mixed_margin": 467,
+          "original_true_coarse_raw_margin": 1211,
+          "original_true_fine_mixed_margin_across_two_cells": -981,
+          "original_true_fine_raw_margin_across_two_cells": -2546,
+          "original_wrong_NTP_loss": 2054519,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 0,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 2309,
+          "true_target": 1734,
+          "wrong_slot": 1233,
+          "wrong_target": 4078
+        },
+        {
+          "actual_minus_raw_coarse_margin": 1446,
+          "actual_minus_raw_fine_margin": -424,
+          "article": 3,
+          "original_greedy_BPE": 310,
+          "original_native_copy_coarse_gates": [
+            20206
+          ],
+          "original_native_copy_fine_gates": [
+            20206
+          ],
+          "original_true_NTP_loss": 2103097,
+          "original_true_coarse_mixed_margin": -899,
+          "original_true_coarse_raw_margin": -2345,
+          "original_true_fine_mixed_margin_across_two_cells": 264,
+          "original_true_fine_raw_margin_across_two_cells": 688,
+          "original_wrong_NTP_loss": 2059371,
+          "reverse": true,
+          "same_coarse_cell": false,
+          "side": 1,
+          "swap": true,
+          "true_loss_better": false,
+          "true_slot": 1233,
+          "true_target": 4078,
+          "wrong_slot": 2309,
+          "wrong_target": 1734
+        }
+      ],
+      "limitations": "Different coarse cells: fine score comparison is descriptive across separately conditioned original fine distributions; NOT a direct global logit margin. No reproduction of hidden projection from pre-projection trunk or loss kernel.",
+      "original_native_records": 27,
+      "raw_sha256": "d45399559f4852c07694ffd9f3eeee85ea628ea7b88dd1ef89df4b6c26b0f123",
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar027v/native-hierarchical-head-copy/1",
+  "scope": "Independent native raw copy slots -> coarse/fine votes and exact Q15 mix from saved actual original projected head scores; no full original hidden projection/BPTT or hierarchical loss-kernel replay",
+  "status": "PASS"
+}
