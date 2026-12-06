@@ -1,9 +1,9 @@
-X22 01-hello rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 02-arith rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 03-qa rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 04-told-one-turn rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 05-told-three-turns rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 06-rust rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 07-story rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
-X22 c1-near-job rc=1 Butterfly V4: checkpoint exceeds 134217728 bytes
+X22 01-hello rc=0 stop=cap
+X22 02-arith rc=0 stop=cap
+X22 03-qa rc=0 stop=cap
+X22 04-told-one-turn rc=0 stop=cap
+X22 05-told-three-turns rc=0 stop=cap
+X22 06-rust rc=0 stop=cap
+X22 07-story rc=0 stop=cap
+X22 c1-near-job rc=0 stop=cap
 ALL_DONE

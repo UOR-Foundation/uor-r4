@@ -8,4 +8,10 @@ X22 | cold open ms 2202 | decode(128)=2186 tok/s | replay diffs 0
 Z22 | cold open ms 1467 | decode(128)=34334 tok/s | replay diffs 0
 X22b | cold open ms 1544 | decode(128)=2214 tok/s | replay diffs 0
 Z22b | cold open ms 1808 | decode(128)=18588 tok/s | replay diffs 0
-replies: NOT produced. The chat binary used (target-chat22) has the 128 MiB checkpoint cap, so every X22 prompt exited rc=1 'checkpoint exceeds 134217728 bytes' (replies/status.txt); claude-521's Z22 replies failed the same way. The owner's 21:36Z stop order came before a rerun with the 1 GiB build (target-chat22b).
+
+bench-cpu rerun 6 Dec 2026 22:34Z, same builds, taskset core 18, nice 10, X22 then Z22 back to back, twice (bench-pinned/). Cores 12-15 and 16-17 were running claude-523 scoring and splits, so core 18 shared the host with them (load average about 46); the two runs of each model agree within about 3 percent (X22 2,125 and 2,153, Z22 27,892 and 28,854 tok/s), which the first set did not.
+X22 | cold open ms 2891 | decode(128)=2125 tok/s | replay diffs 0
+Z22 | cold open ms 2670 | decode(128)=27892 tok/s | replay diffs 0
+X22b | cold open ms 2086 | decode(128)=2153 tok/s | replay diffs 0
+Z22b | cold open ms 1950 | decode(128)=28854 tok/s | replay diffs 0
+replies (22:34Z): target-chat22b, the scratch build of the reply client with the 1 GiB artifact cap (c521/replies/chat-cap-1GiB.patch), core 19, eight everyday prompts, 48 new tokens, rc=0 and stop=cap for all eight. Full text in replies/X22/*.reply; the first attempt with the 128 MiB build is in replies/status.txt history of the first run (rc=1) and is superseded.
