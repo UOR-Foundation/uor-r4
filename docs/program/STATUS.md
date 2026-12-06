@@ -1,4 +1,4 @@
-# Program status (updated 6 Dec 2026 06:30Z)
+# Program status (updated 6 Dec 2026 12:25Z)
 
 M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [TRUNK-SPEC.md](TRUNK-SPEC.md) says what it must be and [TRUNK-PLAN.md](TRUNK-PLAN.md) orders the units. Numbers below come from the PRs named, which win over this page.
 
@@ -16,7 +16,7 @@ M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [T
 | Unit | Lead | State | Next gate |
 |---|---|---|---|
 | P0 corpus context rows (claude-508) | trunk-rows thread | ORDER red-teamed, crate build under way (#4565 draft) | three seeds at 250M: below the two-token table 2,392,245; share of the third token reported |
-| Q1 table-size scaling (claude-505) | bet 3 lead | nine runs on pods, due about 11:00Z 6 Dec (#4560 draft) | slope per table doubling: SCALES at most -0.125, DOES NOT SCALE above -0.063 |
+| Q1 table-size scaling (claude-505) | bet 3 lead | nine models scored: DOES NOT SCALE, -0.0027 BPB per table doubling (line -0.063); REPORT with the under-training check pending (#4560) | product-key memory stays at `sk16`; capacity goes into rows |
 | P1 session-row census (claude-509, claude-510) | chief architect | done, NOT CLEARED; P2 then closed (see Closed) | decided P2 |
 | Workstream E, training speed | efficiency lead | E10 merged (1.82x, bit-identical); batch 256 gives 3.19x, quality unvalidated (#4559) | held-out validation of batch 256 (E13) |
 
@@ -29,3 +29,5 @@ None blocking. D95 and D96 numbers await the maintainer's entry in docs/integrat
 - 6 Dec, P1 census (claude-509, claude-510): NOT CLEARED. Name found and value covered on 99.9% or more of A3 validation and A3J items with no labels; silence on no-source items 141/150 (lower bound 88.99%, bar 95%). Census line closed; building session rows in the model is an owner choice.
 - 6 Dec, P2 (claude-511, 512, 513): closed as an M2 lever at $0. Both computed addresses for told facts fail on the conversational TRAIN dialogs: the question and the fact share no rare token in first-person wordings, and invented values tokenize into pieces no rarer than the words around them. C3 (compute every address) holds for corpus rows and does not extend to told facts in a session. The next M2 unit is a trained in-context read (chief architect, after P3), carrying a no-source dialog kind and the claude-511 local gate label, keys trained with no softmax, trunk frozen.
 - 6 Dec, claude-514 (ceiling probe of a sentence-pooled trained read on frozen frames): KILL by its recorded rule at $0. 90.6% on held-out question wordings, but the swapped-question control stays 31 points above chance (allowance 5). The existing trained read of claude-468 already wins the same elections at 91 to 92%, so the M2 blind gap is transfer, not election on seen wordings. No claude-515. The M2 read line is paused and waits on trunk quality (P0, P4, the claude-508 arms); this is sequencing by the program, not an owner ruling. The transfer question (does the read hold on unseen wordings) is first in line once a context-row trunk is frozen.
+- 6 Dec, P0 context rows (claude-508, PR #4565): CLOSED at this size and budget. 2,413,053 to 2,414,484 micro-BPB on three seeds against the two-token count table's 2,392,245 (+0.021, bands above zero); 0.143 better than `sk16`. P4 is not earned. Next: a $0 collided/uncollided split, then the zero-layer-with-rows run the plan recorded for this outcome ([TRUNK-PLAN.md](TRUNK-PLAN.md) "P0 result"). Q1 (claude-505) interim points to DOES NOT SCALE.
+- 6 Dec, claude-520 (split of the P0 tapes by row ownership, $0, #4604): where a three-token window holds both rows the arm ties the three-token table; where it owns 90% or more it is 0.114 to 0.119 better on all seeds. Row capacity is not the limit; the miss is in rare, crowded windows. Next is claude-521 (#4606): zero-layer model at two table sizes, about $5.
