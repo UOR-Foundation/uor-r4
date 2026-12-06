@@ -1,0 +1,2021 @@
+{
+  "runs": {
+    "ring1": {
+      "by_article": {
+        "0": {
+          "gate_effect_total": -51090,
+          "n": 8,
+          "source_vote_nonzero": 3,
+          "source_votes_effect_total": 1
+        },
+        "2": {
+          "gate_effect_total": -3568,
+          "n": 8,
+          "source_vote_nonzero": 4,
+          "source_votes_effect_total": 724416
+        },
+        "3": {
+          "gate_effect_total": -25005,
+          "n": 8,
+          "source_vote_nonzero": 3,
+          "source_votes_effect_total": 1
+        }
+      },
+      "cases": [
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -296290,
+          "gate_only_advantage": 173186,
+          "gate_only_component_losses": [
+            1147644,
+            972992,
+            1075771,
+            1218051
+          ],
+          "native_copy_coarse_gates": [
+            20240
+          ],
+          "native_copy_fine_gates": [
+            20240
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 173185,
+          "original_mixed_component_losses": [
+            1155849,
+            972992,
+            1083975,
+            1218051
+          ],
+          "raw_advantage": 469476,
+          "raw_component_losses": [
+            1333555,
+            880329,
+            1137570,
+            1545790
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -296291,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 462154,
+          "gate_only_advantage": -272701,
+          "gate_only_component_losses": [
+            1074512,
+            1232947,
+            1082926,
+            951832
+          ],
+          "native_copy_coarse_gates": [
+            20215
+          ],
+          "native_copy_fine_gates": [
+            20215
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -272700,
+          "original_mixed_component_losses": [
+            1081921,
+            1232947,
+            1090336,
+            951832
+          ],
+          "raw_advantage": -734855,
+          "raw_component_losses": [
+            1137808,
+            1590171,
+            1160165,
+            832959
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 462155,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 362686,
+          "gate_only_advantage": -212403,
+          "gate_only_component_losses": [
+            1077633,
+            1231316,
+            1133100,
+            963446
+          ],
+          "native_copy_coarse_gates": [
+            20200
+          ],
+          "native_copy_fine_gates": [
+            20200
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -212403,
+          "original_mixed_component_losses": [
+            1085856,
+            1231316,
+            1141323,
+            963446
+          ],
+          "raw_advantage": -575089,
+          "raw_component_losses": [
+            1142282,
+            1583738,
+            1292444,
+            858487
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 362686,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -485159,
+          "gate_only_advantage": 289083,
+          "gate_only_component_losses": [
+            1091205,
+            947903,
+            1088806,
+            1239385
+          ],
+          "native_copy_coarse_gates": [
+            20142
+          ],
+          "native_copy_fine_gates": [
+            20142
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 289083,
+          "original_mixed_component_losses": [
+            1098711,
+            947903,
+            1096312,
+            1239385
+          ],
+          "raw_advantage": 774242,
+          "raw_component_losses": [
+            1180854,
+            824530,
+            1174363,
+            1605263
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -485159,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -232048,
+          "gate_only_advantage": 132762,
+          "gate_only_component_losses": [
+            1138590,
+            1010884,
+            1076438,
+            1205798
+          ],
+          "native_copy_coarse_gates": [
+            20201
+          ],
+          "native_copy_fine_gates": [
+            20201
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 132762,
+          "original_mixed_component_losses": [
+            1144716,
+            1010884,
+            1082564,
+            1205798
+          ],
+          "raw_advantage": 364810,
+          "raw_component_losses": [
+            1306910,
+            977099,
+            1138405,
+            1510414
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -232048,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 563239,
+          "gate_only_advantage": -322701,
+          "gate_only_component_losses": [
+            1087164,
+            1288973,
+            1093466,
+            959970
+          ],
+          "native_copy_coarse_gates": [
+            20153
+          ],
+          "native_copy_fine_gates": [
+            20153
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -322700,
+          "original_mixed_component_losses": [
+            1093113,
+            1288973,
+            1099416,
+            959970
+          ],
+          "raw_advantage": -885940,
+          "raw_component_losses": [
+            1169379,
+            1753861,
+            1186167,
+            851133
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 563240,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 202849,
+          "gate_only_advantage": -114614,
+          "gate_only_component_losses": [
+            1082846,
+            1198116,
+            1135657,
+            1030691
+          ],
+          "native_copy_coarse_gates": [
+            20187
+          ],
+          "native_copy_fine_gates": [
+            20187
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -114614,
+          "original_mixed_component_losses": [
+            1088958,
+            1198116,
+            1141769,
+            1030691
+          ],
+          "raw_advantage": -317463,
+          "raw_component_losses": [
+            1156827,
+            1487506,
+            1300010,
+            1026860
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 202849,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -628521,
+          "gate_only_advantage": 365041,
+          "gate_only_component_losses": [
+            1068609,
+            934526,
+            1081343,
+            1286833
+          ],
+          "native_copy_coarse_gates": [
+            20191
+          ],
+          "native_copy_fine_gates": [
+            20191
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 365041,
+          "original_mixed_component_losses": [
+            1074736,
+            934526,
+            1087470,
+            1286833
+          ],
+          "raw_advantage": 993562,
+          "raw_component_losses": [
+            1121076,
+            790370,
+            1154790,
+            1750218
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -628521,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -142342,
+          "gate_only_advantage": 101233,
+          "gate_only_component_losses": [
+            1047992,
+            922986,
+            1083509,
+            988702
+          ],
+          "native_copy_coarse_gates": [
+            20146
+          ],
+          "native_copy_fine_gates": [
+            20146
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 101233,
+          "original_mixed_component_losses": [
+            1054948,
+            922986,
+            1090465,
+            988702
+          ],
+          "raw_advantage": 243575,
+          "raw_component_losses": [
+            1070485,
+            779426,
+            1163424,
+            930062
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -142342,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 109014,
+          "gate_only_advantage": -74080,
+          "gate_only_component_losses": [
+            1070328,
+            970233,
+            1020308,
+            946173
+          ],
+          "native_copy_coarse_gates": [
+            20172
+          ],
+          "native_copy_fine_gates": [
+            20172
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -74080,
+          "original_mixed_component_losses": [
+            1077150,
+            970233,
+            1027130,
+            946173
+          ],
+          "raw_advantage": -183094,
+          "raw_component_losses": [
+            1130753,
+            887234,
+            1001449,
+            833444
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 109014,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 151557,
+          "gate_only_advantage": -108780,
+          "gate_only_component_losses": [
+            1079134,
+            1006765,
+            1057504,
+            919615
+          ],
+          "native_copy_coarse_gates": [
+            20158
+          ],
+          "native_copy_fine_gates": [
+            20158
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -108780,
+          "original_mixed_component_losses": [
+            1085969,
+            1006765,
+            1064339,
+            919615
+          ],
+          "raw_advantage": -260337,
+          "raw_component_losses": [
+            1151731,
+            975804,
+            1094818,
+            772380
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 151557,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -150189,
+          "gate_only_advantage": 106145,
+          "gate_only_component_losses": [
+            1031385,
+            909754,
+            1071866,
+            975418
+          ],
+          "native_copy_coarse_gates": [
+            20173
+          ],
+          "native_copy_fine_gates": [
+            20173
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 106144,
+          "original_mixed_component_losses": [
+            1037875,
+            909754,
+            1078355,
+            975418
+          ],
+          "raw_advantage": 256334,
+          "raw_component_losses": [
+            1028530,
+            749859,
+            1133528,
+            901195
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -150190,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -133339,
+          "gate_only_advantage": 97694,
+          "gate_only_component_losses": [
+            1069614,
+            909090,
+            1093161,
+            983237
+          ],
+          "native_copy_coarse_gates": [
+            20149
+          ],
+          "native_copy_fine_gates": [
+            20149
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 97694,
+          "original_mixed_component_losses": [
+            1075445,
+            909090,
+            1098992,
+            983237
+          ],
+          "raw_advantage": 231033,
+          "raw_component_losses": [
+            1125495,
+            748598,
+            1187735,
+            917391
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -133339,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 336197,
+          "article": 2,
+          "correct_token_source_copy_vote": true,
+          "gate_effect_on_advantage": 177592,
+          "gate_only_advantage": -123731,
+          "gate_only_component_losses": [
+            1066813,
+            994343,
+            1023418,
+            914007
+          ],
+          "native_copy_coarse_gates": [
+            20198
+          ],
+          "native_copy_fine_gates": [
+            20198
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 212466,
+          "original_mixed_component_losses": [
+            900405,
+            829511,
+            1028375,
+            914007
+          ],
+          "raw_advantage": -301323,
+          "raw_component_losses": [
+            1120789,
+            946562,
+            1008640,
+            757388
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 513789,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": -154134,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 189638,
+          "gate_only_advantage": -132238,
+          "gate_only_component_losses": [
+            1093651,
+            1021755,
+            1058937,
+            924231
+          ],
+          "native_copy_coarse_gates": [
+            20139
+          ],
+          "native_copy_fine_gates": [
+            20139
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -286372,
+          "original_mixed_component_losses": [
+            1098882,
+            1021755,
+            984306,
+            849959
+          ],
+          "raw_advantage": -321876,
+          "raw_component_losses": [
+            1188815,
+            1011466,
+            1097237,
+            781168
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 35504,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": 542354,
+          "article": 2,
+          "correct_token_source_copy_vote": true,
+          "gate_effect_on_advantage": -205499,
+          "gate_only_advantage": 143179,
+          "gate_only_component_losses": [
+            1018195,
+            921110,
+            1067511,
+            1014973
+          ],
+          "native_copy_coarse_gates": [
+            20147
+          ],
+          "native_copy_fine_gates": [
+            20147
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 685533,
+          "original_mixed_component_losses": [
+            743349,
+            657782,
+            1071691,
+            1014973
+          ],
+          "raw_advantage": 348678,
+          "raw_component_losses": [
+            996947,
+            775884,
+            1123761,
+            997748
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": 336855,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 66456,
+          "gate_only_advantage": -28734,
+          "gate_only_component_losses": [
+            1138112,
+            934076,
+            1081111,
+            962343
+          ],
+          "native_copy_coarse_gates": [
+            20157
+          ],
+          "native_copy_fine_gates": [
+            20157
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -28734,
+          "original_mixed_component_losses": [
+            1144616,
+            934076,
+            1087615,
+            962343
+          ],
+          "raw_advantage": -95190,
+          "raw_component_losses": [
+            1307181,
+            799961,
+            1153065,
+            858887
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": 66456,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        },
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -57052,
+          "gate_only_advantage": 24611,
+          "gate_only_component_losses": [
+            1077701,
+            1005418,
+            1138062,
+            969668
+          ],
+          "native_copy_coarse_gates": [
+            20103
+          ],
+          "native_copy_fine_gates": [
+            20103
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 24610,
+          "original_mixed_component_losses": [
+            1083515,
+            1005418,
+            1143875,
+            969668
+          ],
+          "raw_advantage": 81663,
+          "raw_component_losses": [
+            1143816,
+            964625,
+            1306090,
+            884014
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": -57053,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -82243,
+          "gate_only_advantage": 35963,
+          "gate_only_component_losses": [
+            1083015,
+            961035,
+            1154694,
+            925319
+          ],
+          "native_copy_coarse_gates": [
+            20135
+          ],
+          "native_copy_fine_gates": [
+            20135
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 35963,
+          "original_mixed_component_losses": [
+            1089812,
+            961035,
+            1161491,
+            925319
+          ],
+          "raw_advantage": 118206,
+          "raw_component_losses": [
+            1158496,
+            856640,
+            1352960,
+            780382
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": -82243,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 34650,
+          "gate_only_advantage": -10690,
+          "gate_only_component_losses": [
+            1131370,
+            972637,
+            1074878,
+            1018439
+          ],
+          "native_copy_coarse_gates": [
+            20142
+          ],
+          "native_copy_fine_gates": [
+            20142
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -10690,
+          "original_mixed_component_losses": [
+            1137315,
+            972637,
+            1080823,
+            1018439
+          ],
+          "raw_advantage": -45340,
+          "raw_component_losses": [
+            1288952,
+            890979,
+            1137183,
+            997408
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": 34650,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -5527,
+          "gate_only_advantage": 14048,
+          "gate_only_component_losses": [
+            1104582,
+            935761,
+            1073070,
+            981321
+          ],
+          "native_copy_coarse_gates": [
+            20155
+          ],
+          "native_copy_fine_gates": [
+            20155
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 14049,
+          "original_mixed_component_losses": [
+            1111154,
+            935761,
+            1079643,
+            981321
+          ],
+          "raw_advantage": 19575,
+          "raw_component_losses": [
+            1214926,
+            799885,
+            1130949,
+            903437
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -5526,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -90759,
+          "gate_only_advantage": 47040,
+          "gate_only_component_losses": [
+            1060390,
+            980279,
+            1123060,
+            964649
+          ],
+          "native_copy_coarse_gates": [
+            20270
+          ],
+          "native_copy_fine_gates": [
+            20270
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 47041,
+          "original_mixed_component_losses": [
+            1066764,
+            980279,
+            1129435,
+            964649
+          ],
+          "raw_advantage": 137799,
+          "raw_component_losses": [
+            1099218,
+            900415,
+            1268122,
+            869310
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": -90758,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 26216,
+          "gate_only_advantage": -28273,
+          "gate_only_component_losses": [
+            1081315,
+            994780,
+            1111833,
+            935989
+          ],
+          "native_copy_coarse_gates": [
+            20131
+          ],
+          "native_copy_fine_gates": [
+            20131
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -28273,
+          "original_mixed_component_losses": [
+            1088012,
+            994780,
+            1118530,
+            935989
+          ],
+          "raw_advantage": -54489,
+          "raw_component_losses": [
+            1152702,
+            937143,
+            1234269,
+            801087
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 26216,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 83254,
+          "gate_only_advantage": -43729,
+          "gate_only_component_losses": [
+            1122217,
+            974280,
+            1063610,
+            989158
+          ],
+          "native_copy_coarse_gates": [
+            20206
+          ],
+          "native_copy_fine_gates": [
+            20206
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -43729,
+          "original_mixed_component_losses": [
+            1128332,
+            974280,
+            1069725,
+            989158
+          ],
+          "raw_advantage": -126983,
+          "raw_component_losses": [
+            1265606,
+            893882,
+            1108376,
+            924129
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": 83254,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        }
+      ],
+      "counterfactual_not_full_no_copy_inference": true,
+      "counts": {
+        "gate_effect_sum": -79663,
+        "gate_hurts_advantage": 12,
+        "gate_improves_advantage": 12,
+        "gate_neutral_advantage": 0,
+        "gate_only_true_better": 12,
+        "native_cases": 24,
+        "native_greedy_true_BPE": 0,
+        "original_true_better": 13,
+        "raw_true_better": 12,
+        "source_vote_true": 2,
+        "source_vote_wrong": 1,
+        "total_copy_effect_sum": 644755,
+        "vote_effect_sum": 724418,
+        "votes_hurt_advantage": 4,
+        "votes_improve_advantage": 6,
+        "votes_neutral_advantage": 14
+      },
+      "native_AR027x_sha256": "0343d48dc8e34fc702b042dfdeba94e63a5c155ea3d8970d37ae34cd29dc53db",
+      "original_AR027v_sha256": "edda03db5944cfe8f9b90f17be385fa7407013f43b1034b0609de613e9804981",
+      "original_AR027w_sha256": "5db7701707c620d4faece1b20e292577d1ceedacde5f5f166462578db4de2296",
+      "topology": "ring1"
+    },
+    "ring7": {
+      "by_article": {
+        "0": {
+          "gate_effect_total": -51090,
+          "n": 8,
+          "source_vote_nonzero": 3,
+          "source_votes_effect_total": 1
+        },
+        "2": {
+          "gate_effect_total": -3783,
+          "n": 8,
+          "source_vote_nonzero": 3,
+          "source_votes_effect_total": -1
+        },
+        "3": {
+          "gate_effect_total": -25125,
+          "n": 8,
+          "source_vote_nonzero": 2,
+          "source_votes_effect_total": 0
+        }
+      },
+      "cases": [
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -296290,
+          "gate_only_advantage": 173186,
+          "gate_only_component_losses": [
+            1147644,
+            972992,
+            1075771,
+            1218051
+          ],
+          "native_copy_coarse_gates": [
+            20240
+          ],
+          "native_copy_fine_gates": [
+            20240
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 173185,
+          "original_mixed_component_losses": [
+            1155849,
+            972992,
+            1083975,
+            1218051
+          ],
+          "raw_advantage": 469476,
+          "raw_component_losses": [
+            1333555,
+            880329,
+            1137570,
+            1545790
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -296291,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 462154,
+          "gate_only_advantage": -272701,
+          "gate_only_component_losses": [
+            1074512,
+            1232947,
+            1082926,
+            951832
+          ],
+          "native_copy_coarse_gates": [
+            20215
+          ],
+          "native_copy_fine_gates": [
+            20215
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -272700,
+          "original_mixed_component_losses": [
+            1081921,
+            1232947,
+            1090336,
+            951832
+          ],
+          "raw_advantage": -734855,
+          "raw_component_losses": [
+            1137808,
+            1590171,
+            1160165,
+            832959
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 462155,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 362686,
+          "gate_only_advantage": -212403,
+          "gate_only_component_losses": [
+            1077633,
+            1231316,
+            1133100,
+            963446
+          ],
+          "native_copy_coarse_gates": [
+            20200
+          ],
+          "native_copy_fine_gates": [
+            20200
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -212403,
+          "original_mixed_component_losses": [
+            1085856,
+            1231316,
+            1141323,
+            963446
+          ],
+          "raw_advantage": -575089,
+          "raw_component_losses": [
+            1142282,
+            1583738,
+            1292444,
+            858487
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 362686,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -485159,
+          "gate_only_advantage": 289083,
+          "gate_only_component_losses": [
+            1091205,
+            947903,
+            1088806,
+            1239385
+          ],
+          "native_copy_coarse_gates": [
+            20142
+          ],
+          "native_copy_fine_gates": [
+            20142
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 289083,
+          "original_mixed_component_losses": [
+            1098711,
+            947903,
+            1096312,
+            1239385
+          ],
+          "raw_advantage": 774242,
+          "raw_component_losses": [
+            1180854,
+            824530,
+            1174363,
+            1605263
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -485159,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -232048,
+          "gate_only_advantage": 132762,
+          "gate_only_component_losses": [
+            1138590,
+            1010884,
+            1076438,
+            1205798
+          ],
+          "native_copy_coarse_gates": [
+            20201
+          ],
+          "native_copy_fine_gates": [
+            20201
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 132762,
+          "original_mixed_component_losses": [
+            1144716,
+            1010884,
+            1082564,
+            1205798
+          ],
+          "raw_advantage": 364810,
+          "raw_component_losses": [
+            1306910,
+            977099,
+            1138405,
+            1510414
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -232048,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 563239,
+          "gate_only_advantage": -322701,
+          "gate_only_component_losses": [
+            1087164,
+            1288973,
+            1093466,
+            959970
+          ],
+          "native_copy_coarse_gates": [
+            20153
+          ],
+          "native_copy_fine_gates": [
+            20153
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -322700,
+          "original_mixed_component_losses": [
+            1093113,
+            1288973,
+            1099416,
+            959970
+          ],
+          "raw_advantage": -885940,
+          "raw_component_losses": [
+            1169379,
+            1753861,
+            1186167,
+            851133
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 563240,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 202849,
+          "gate_only_advantage": -114614,
+          "gate_only_component_losses": [
+            1082846,
+            1198116,
+            1135657,
+            1030691
+          ],
+          "native_copy_coarse_gates": [
+            20187
+          ],
+          "native_copy_fine_gates": [
+            20187
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -114614,
+          "original_mixed_component_losses": [
+            1088958,
+            1198116,
+            1141769,
+            1030691
+          ],
+          "raw_advantage": -317463,
+          "raw_component_losses": [
+            1156827,
+            1487506,
+            1300010,
+            1026860
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 202849,
+          "true_BPE": 1463,
+          "wrong_BPE": 3159
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 0,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -628521,
+          "gate_only_advantage": 365041,
+          "gate_only_component_losses": [
+            1068609,
+            934526,
+            1081343,
+            1286833
+          ],
+          "native_copy_coarse_gates": [
+            20191
+          ],
+          "native_copy_fine_gates": [
+            20191
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 365041,
+          "original_mixed_component_losses": [
+            1074736,
+            934526,
+            1087470,
+            1286833
+          ],
+          "raw_advantage": 993562,
+          "raw_component_losses": [
+            1121076,
+            790370,
+            1154790,
+            1750218
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -628521,
+          "true_BPE": 3159,
+          "wrong_BPE": 1463
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -142342,
+          "gate_only_advantage": 101233,
+          "gate_only_component_losses": [
+            1047992,
+            922986,
+            1083509,
+            988702
+          ],
+          "native_copy_coarse_gates": [
+            20146
+          ],
+          "native_copy_fine_gates": [
+            20146
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 101233,
+          "original_mixed_component_losses": [
+            1054948,
+            922986,
+            1090465,
+            988702
+          ],
+          "raw_advantage": 243575,
+          "raw_component_losses": [
+            1070485,
+            779426,
+            1163424,
+            930062
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -142342,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 109014,
+          "gate_only_advantage": -74080,
+          "gate_only_component_losses": [
+            1070328,
+            970233,
+            1020308,
+            946173
+          ],
+          "native_copy_coarse_gates": [
+            20172
+          ],
+          "native_copy_fine_gates": [
+            20172
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -74080,
+          "original_mixed_component_losses": [
+            1077150,
+            970233,
+            1027130,
+            946173
+          ],
+          "raw_advantage": -183094,
+          "raw_component_losses": [
+            1130753,
+            887234,
+            1001449,
+            833444
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 109014,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 151557,
+          "gate_only_advantage": -108780,
+          "gate_only_component_losses": [
+            1079134,
+            1006765,
+            1057504,
+            919615
+          ],
+          "native_copy_coarse_gates": [
+            20158
+          ],
+          "native_copy_fine_gates": [
+            20158
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -108780,
+          "original_mixed_component_losses": [
+            1085969,
+            1006765,
+            1064339,
+            919615
+          ],
+          "raw_advantage": -260337,
+          "raw_component_losses": [
+            1151731,
+            975804,
+            1094818,
+            772380
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 151557,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -150189,
+          "gate_only_advantage": 106145,
+          "gate_only_component_losses": [
+            1031385,
+            909754,
+            1071866,
+            975418
+          ],
+          "native_copy_coarse_gates": [
+            20173
+          ],
+          "native_copy_fine_gates": [
+            20173
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 106144,
+          "original_mixed_component_losses": [
+            1037875,
+            909754,
+            1078355,
+            975418
+          ],
+          "raw_advantage": 256334,
+          "raw_component_losses": [
+            1028530,
+            749859,
+            1133528,
+            901195
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -150190,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -133339,
+          "gate_only_advantage": 97694,
+          "gate_only_component_losses": [
+            1069614,
+            909090,
+            1093161,
+            983237
+          ],
+          "native_copy_coarse_gates": [
+            20149
+          ],
+          "native_copy_fine_gates": [
+            20149
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 97694,
+          "original_mixed_component_losses": [
+            1075445,
+            909090,
+            1098992,
+            983237
+          ],
+          "raw_advantage": 231033,
+          "raw_component_losses": [
+            1125495,
+            748598,
+            1187735,
+            917391
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -133339,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 177660,
+          "gate_only_advantage": -123669,
+          "gate_only_component_losses": [
+            1066813,
+            994279,
+            1023418,
+            914005
+          ],
+          "native_copy_coarse_gates": [
+            20198
+          ],
+          "native_copy_fine_gates": [
+            20198
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -123669,
+          "original_mixed_component_losses": [
+            1073300,
+            994279,
+            1029905,
+            914005
+          ],
+          "raw_advantage": -301329,
+          "raw_component_losses": [
+            1120859,
+            946498,
+            1008646,
+            757382
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": 177660,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 189796,
+          "gate_only_advantage": -132305,
+          "gate_only_component_losses": [
+            1093651,
+            1021820,
+            1058936,
+            924230
+          ],
+          "native_copy_coarse_gates": [
+            20139
+          ],
+          "native_copy_fine_gates": [
+            20139
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -132304,
+          "original_mixed_component_losses": [
+            1099600,
+            1021820,
+            1064886,
+            924230
+          ],
+          "raw_advantage": -322101,
+          "raw_component_losses": [
+            1188813,
+            1011625,
+            1097236,
+            781101
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 189797,
+          "true_BPE": 3541,
+          "wrong_BPE": 1699
+        },
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 2,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -205940,
+          "gate_only_advantage": 143438,
+          "gate_only_component_losses": [
+            1018194,
+            921043,
+            1067511,
+            1015164
+          ],
+          "native_copy_coarse_gates": [
+            20147
+          ],
+          "native_copy_fine_gates": [
+            20147
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 143437,
+          "original_mixed_component_losses": [
+            1024579,
+            921043,
+            1073895,
+            1015164
+          ],
+          "raw_advantage": 349378,
+          "raw_component_losses": [
+            997014,
+            775722,
+            1123828,
+            998286
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": -205941,
+          "true_BPE": 1699,
+          "wrong_BPE": 3541
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 66456,
+          "gate_only_advantage": -28734,
+          "gate_only_component_losses": [
+            1138112,
+            934076,
+            1081111,
+            962343
+          ],
+          "native_copy_coarse_gates": [
+            20157
+          ],
+          "native_copy_fine_gates": [
+            20157
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -28734,
+          "original_mixed_component_losses": [
+            1144616,
+            934076,
+            1087615,
+            962343
+          ],
+          "raw_advantage": -95190,
+          "raw_component_losses": [
+            1307181,
+            799961,
+            1153065,
+            858887
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": 66456,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        },
+        {
+          "actual_votes_effect_on_advantage": -1,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -57052,
+          "gate_only_advantage": 24611,
+          "gate_only_component_losses": [
+            1077701,
+            1005418,
+            1138062,
+            969668
+          ],
+          "native_copy_coarse_gates": [
+            20103
+          ],
+          "native_copy_fine_gates": [
+            20103
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 24610,
+          "original_mixed_component_losses": [
+            1083515,
+            1005418,
+            1143875,
+            969668
+          ],
+          "raw_advantage": 81663,
+          "raw_component_losses": [
+            1143816,
+            964625,
+            1306090,
+            884014
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": -57053,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -82243,
+          "gate_only_advantage": 35963,
+          "gate_only_component_losses": [
+            1083015,
+            961035,
+            1154694,
+            925319
+          ],
+          "native_copy_coarse_gates": [
+            20135
+          ],
+          "native_copy_fine_gates": [
+            20135
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 35963,
+          "original_mixed_component_losses": [
+            1089812,
+            961035,
+            1161491,
+            925319
+          ],
+          "raw_advantage": 118206,
+          "raw_component_losses": [
+            1158496,
+            856640,
+            1352960,
+            780382
+          ],
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": -82243,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 34650,
+          "gate_only_advantage": -10690,
+          "gate_only_component_losses": [
+            1131370,
+            972637,
+            1074878,
+            1018439
+          ],
+          "native_copy_coarse_gates": [
+            20142
+          ],
+          "native_copy_fine_gates": [
+            20142
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -10690,
+          "original_mixed_component_losses": [
+            1137315,
+            972637,
+            1080823,
+            1018439
+          ],
+          "raw_advantage": -45340,
+          "raw_component_losses": [
+            1288952,
+            890979,
+            1137183,
+            997408
+          ],
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": 34650,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        },
+        {
+          "actual_votes_effect_on_advantage": 1,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -5527,
+          "gate_only_advantage": 14048,
+          "gate_only_component_losses": [
+            1104582,
+            935761,
+            1073070,
+            981321
+          ],
+          "native_copy_coarse_gates": [
+            20155
+          ],
+          "native_copy_fine_gates": [
+            20155
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 14049,
+          "original_mixed_component_losses": [
+            1111154,
+            935761,
+            1079643,
+            981321
+          ],
+          "raw_advantage": 19575,
+          "raw_component_losses": [
+            1214926,
+            799885,
+            1130949,
+            903437
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "total_copy_effect": -5526,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": -90821,
+          "gate_only_advantage": 46977,
+          "gate_only_component_losses": [
+            1060453,
+            980279,
+            1123060,
+            964649
+          ],
+          "native_copy_coarse_gates": [
+            20270
+          ],
+          "native_copy_fine_gates": [
+            20270
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": 46977,
+          "original_mixed_component_losses": [
+            1066878,
+            980279,
+            1129485,
+            964649
+          ],
+          "raw_advantage": 137798,
+          "raw_component_losses": [
+            1099281,
+            900351,
+            1268121,
+            869309
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "total_copy_effect": -90821,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 26216,
+          "gate_only_advantage": -28273,
+          "gate_only_component_losses": [
+            1081315,
+            994780,
+            1111833,
+            935989
+          ],
+          "native_copy_coarse_gates": [
+            20131
+          ],
+          "native_copy_fine_gates": [
+            20131
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -28273,
+          "original_mixed_component_losses": [
+            1088012,
+            994780,
+            1118530,
+            935989
+          ],
+          "raw_advantage": -54489,
+          "raw_component_losses": [
+            1152702,
+            937143,
+            1234269,
+            801087
+          ],
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "total_copy_effect": 26216,
+          "true_BPE": 1734,
+          "wrong_BPE": 4078
+        },
+        {
+          "actual_votes_effect_on_advantage": 0,
+          "article": 3,
+          "correct_token_source_copy_vote": false,
+          "gate_effect_on_advantage": 83196,
+          "gate_only_advantage": -43726,
+          "gate_only_component_losses": [
+            1122217,
+            974278,
+            1063610,
+            989159
+          ],
+          "native_copy_coarse_gates": [
+            20206
+          ],
+          "native_copy_fine_gates": [
+            20206
+          ],
+          "original_greedy_true_BPE": false,
+          "original_mixed_advantage": -43726,
+          "original_mixed_component_losses": [
+            1128819,
+            974278,
+            1070212,
+            989159
+          ],
+          "raw_advantage": -126922,
+          "raw_component_losses": [
+            1265606,
+            893880,
+            1108375,
+            924189
+          ],
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "total_copy_effect": 83196,
+          "true_BPE": 4078,
+          "wrong_BPE": 1734
+        }
+      ],
+      "counterfactual_not_full_no_copy_inference": true,
+      "counts": {
+        "gate_effect_sum": -79998,
+        "gate_hurts_advantage": 12,
+        "gate_improves_advantage": 12,
+        "gate_neutral_advantage": 0,
+        "gate_only_true_better": 12,
+        "native_cases": 24,
+        "native_greedy_true_BPE": 0,
+        "original_true_better": 12,
+        "raw_true_better": 12,
+        "source_vote_true": 0,
+        "source_vote_wrong": 0,
+        "total_copy_effect_sum": -79998,
+        "vote_effect_sum": 0,
+        "votes_hurt_advantage": 4,
+        "votes_improve_advantage": 4,
+        "votes_neutral_advantage": 16
+      },
+      "native_AR027x_sha256": "5774017237205d417cd65d46b0cdc98980a4757340cb3125df3a6f21b231a296",
+      "original_AR027v_sha256": "d45399559f4852c07694ffd9f3eeee85ea628ea7b88dd1ef89df4b6c26b0f123",
+      "original_AR027w_sha256": "707046650cff69d27a90227afa08211e4549ba7e3cd3b301ca76d4d7dd4985c4",
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar027x/original-native-copy-gate-vs-vote-ablation/1",
+  "scope": "independent saved-only original complete coarse+fine copy slots, exact Q15 gate mix and HuiBelkinRescaledSquare k64 loss, same raw scores and original projected hidden; not full model forward/BPTT or counterfactual greedy",
+  "status": "PASS"
+}

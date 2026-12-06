@@ -1161,6 +1161,149 @@ fn finite_difference_theta_probe(m: &ButterflyV4Model, c: &Case) {
     "straight_through_derivative_not_exact_discrete_jacobian":true}),
     );
 }
+/// AR027x original R4 64-way loss kernel on immutable projected output
+/// score arrays in three score-only conditions. No change to model forward.
+fn ar027x_saved_gate_vs_vote(model:&ButterflyV4Model,original:&str,
+    earlier:&str,topology:&str) {
+    use std::io::{BufRead,BufReader};
+    use uor_r4_native_vector::butterfly_rotor::loss_and_grad_64;
+    let bytes=fs::read(original).expect("original AR027v frozen receipts");
+    let input_sha=sha(&bytes);
+    let oldbytes=fs::read(earlier).expect("original AR027w native Rust receipt");
+    let old_sha=sha(&oldbytes);
+    let old:std::collections::BTreeMap<(usize,bool,bool,usize),Value>=
+        BufReader::new(std::io::Cursor::new(oldbytes)).lines()
+        .map(|line|serde_json::from_str::<Value>(&line.unwrap()).unwrap())
+        .filter(|v|v["stage"]=="AR027W_ORIGINAL_RUST_HEAD_LOSS_ABLATION")
+        .map(|v|{
+            let key=(v["article"].as_u64().unwrap() as usize,
+                v["reverse"].as_bool().unwrap(),
+                v["swap"].as_bool().unwrap(),
+                v["side"].as_u64().unwrap() as usize);
+            (key,v)
+        }).collect();
+    assert_eq!(old.len(),24);
+    let vec64=|v:&Value,k:&str|->[i32;64] {
+        let array=v[k].as_array().unwrap();
+        assert_eq!(array.len(),64);
+        array.iter().map(|x|i32::try_from(x.as_i64().unwrap()).unwrap())
+            .collect::<Vec<_>>().try_into().unwrap()
+    };
+    let loss=|arr:&[i32;64],target:usize|
+        loss_and_grad_64(arr,target,model.cfg.loss_kind).0;
+    let mut cases=0usize;
+    for line in BufReader::new(std::io::Cursor::new(bytes)).lines() {
+        let v:Value=serde_json::from_str(&line.unwrap()).unwrap();
+        if v["stage"]!="AR027V_ORIGINAL_PROJECTED" {continue;}
+        assert_eq!(v["topology"],topology);
+        let key=(v["article"].as_u64().unwrap() as usize,
+            v["reverse"].as_bool().unwrap(),
+            v["swap"].as_bool().unwrap(),
+            v["side"].as_u64().unwrap() as usize);
+        assert!([0,2,3].contains(&key.0));
+        let oldcase=&old[&key];
+        let tc=v["true_coarse_cell"].as_u64().unwrap() as usize;
+        let wc=v["wrong_coarse_cell"].as_u64().unwrap() as usize;
+        let tf=v["true_fine_slot"].as_u64().unwrap() as usize;
+        let wf=v["wrong_fine_slot"].as_u64().unwrap() as usize;
+        assert_ne!(tc,wc);
+        let raw_c=vec64(&v,"native_original_full_coarse_raw");
+        let raw_t=vec64(&v,"native_original_true_cell_fine_raw");
+        let raw_w=vec64(&v,"native_original_wrong_cell_fine_raw");
+        let orig_c=vec64(&v,"native_original_full_coarse_mixed");
+        let orig_t=vec64(&v,"native_original_true_cell_fine_mixed");
+        let orig_w=vec64(&v,"native_original_wrong_cell_fine_mixed");
+        let gates=|field:&str|->Vec<i64>{
+            v[field].as_array().unwrap().iter()
+            .map(|q|q.as_i64().unwrap()).collect()
+        };
+        let cg=gates("native_copy_coarse_gates_q15");
+        let fg=gates("native_copy_fine_gates_q15");
+        assert!(!cg.is_empty() && cg.len()==fg.len());
+        assert!(cg.iter().chain(&fg).all(|&g|(0..=32768).contains(&g)));
+        let gate_only=|scores:&[i32;64],gs:&[i64]|->[i32;64] {
+            std::array::from_fn(|i| {
+                let acc=(32768-gs.iter().sum::<i64>())*i64::from(scores[i]);
+                ((acc+(1<<14))>>15).clamp(i64::from(i32::MIN),
+                    i64::from(i32::MAX)) as i32
+            })
+        };
+        let gc=gate_only(&raw_c,&cg);
+        let gt=gate_only(&raw_t,&fg);
+        let gw=gate_only(&raw_w,&fg);
+        let component=|c:&[i32;64],t:&[i32;64],w:&[i32;64]|
+            [loss(c,tc),loss(t,tf),loss(c,wc),loss(w,wf)];
+        let raw=component(&raw_c,&raw_t,&raw_w);
+        let gate=component(&gc,&gt,&gw);
+        let original=component(&orig_c,&orig_t,&orig_w);
+        for (i,field) in [
+            "native_true_coarse_loss","native_true_fine_loss",
+            "native_wrong_coarse_loss","native_wrong_fine_loss"
+        ].iter().enumerate(){
+            assert_eq!(original[i],v[*field].as_u64().unwrap(),
+                "original AR027v native actual loss parity");
+        }
+        for (i,field) in [
+            "counterfactual_raw_true_coarse","counterfactual_raw_true_fine",
+            "counterfactual_raw_wrong_coarse","counterfactual_raw_wrong_fine"
+        ].iter().enumerate(){
+            assert_eq!(raw[i],oldcase[*field].as_u64().unwrap(),
+                "original AR027w native no-output-copy exact parity");
+        }
+        let advantage=|a:&[u64;4]|
+            i128::from(a[2])+i128::from(a[3])-
+            i128::from(a[0])-i128::from(a[1]);
+        assert_eq!(advantage(&raw).to_string(),
+            oldcase["no_output_copy_wrong_minus_true_advantage"].as_str().unwrap());
+        assert_eq!(advantage(&original).to_string(),
+            oldcase["original_wrong_minus_true_advantage"].as_str().unwrap());
+        let signed_gate=advantage(&gate)-advantage(&raw);
+        let signed_votes=advantage(&original)-advantage(&gate);
+        let signed_total=advantage(&original)-advantage(&raw);
+        assert_eq!(signed_gate+signed_votes,signed_total);
+        cases+=1;
+        emit(json!({"stage":"AR027X_THREE_WAY_NATIVE_SCORE_ABLATION",
+            "topology":topology,"article":key.0,
+            "reverse":key.1,"swap":key.2,"side":key.3,
+            "original_true_target":v["true_target"],
+            "original_wrong_target":v["wrong_target"],
+            "original_true_coarse_cell":tc,"original_wrong_coarse_cell":wc,
+            "original_true_fine_slot":tf,"original_wrong_fine_slot":wf,
+            "copy_coarse_gates":cg,"copy_fine_gates":fg,
+            "copy_source_slots":v["native_copy_slots_by_head"],
+            "raw_original_projected_coarse_scores":raw_c.to_vec(),
+            "raw_original_projected_true_fine_scores":raw_t.to_vec(),
+            "raw_original_projected_wrong_fine_scores":raw_w.to_vec(),
+            "gate_only_attenuated_coarse_scores":gc.to_vec(),
+            "gate_only_attenuated_true_fine_scores":gt.to_vec(),
+            "gate_only_attenuated_wrong_fine_scores":gw.to_vec(),
+            "original_mixed_coarse_scores":orig_c.to_vec(),
+            "original_mixed_true_fine_scores":orig_t.to_vec(),
+            "original_mixed_wrong_fine_scores":orig_w.to_vec(),
+            "raw_component_losses":raw.to_vec(),
+            "gate_only_component_losses":gate.to_vec(),
+            "original_mixed_component_losses":original.to_vec(),
+            "raw_wrong_minus_true_advantage":advantage(&raw).to_string(),
+            "gate_only_wrong_minus_true_advantage":advantage(&gate).to_string(),
+            "original_wrong_minus_true_advantage":advantage(&original).to_string(),
+            "gate_attenuation_effect_on_advantage":signed_gate.to_string(),
+            "actual_source_votes_effect_on_advantage":signed_votes.to_string(),
+            "total_copy_effect_on_advantage":signed_total.to_string(),
+            "original_greedy_true_BPE":v["native_original_greedy_BPE"]==v["true_target"],
+            "original_v_w_source_loss_parity":true,
+            "score_ablation_only_not_new_inference":true,
+            "source_labels_posthoc_grading_only":true}));
+    }
+    assert_eq!(cases,24);
+    emit(json!({"stage":"AR027X_THREE_WAY_COMPLETE",
+        "topology":topology,"original_AR027v_sha256":input_sha,
+        "original_AR027w_sha256":old_sha,
+        "actual_original_loss_kind":format!("{:?}",model.cfg.loss_kind),
+        "native_original_64way_loss_kernel":"butterfly_rotor::loss_and_grad_64",
+        "original_TRAIN_cases":cases,
+        "S21_TEST_unopened":true,"no_model_promotion":true,
+        "frozen_model_unchanged":true}));
+}
 fn main() {
     let args = env::args().collect::<Vec<_>>();
     assert!(args.len()==3 || args.len()==4, "usage: model tokenizer [none|ring1|ring7]");
@@ -1188,6 +1331,13 @@ fn main() {
     "strict_gate":{"physical_reciprocal_at_least":2,"generated_reciprocal_at_least":1,
       "second_presented_BPE_at_least":1,"ordinary4_nondegradation":true}}),
     );
+    if let Ok(old_v)=env::var("AR027X_ORIGINAL_V") {
+        let old_w=env::var("AR027X_ORIGINAL_W").unwrap();
+        assert!(matches!(coupling,"ring1"|"ring7"));
+        ar027x_saved_gate_vs_vote(&model,&old_v,&old_w,coupling);
+        assert_eq!(sha(&model.to_bytes()),MODEL);
+        return;
+    }
     let mut identity = model.clone();
     identity
         .enable_research_relation_transport([0i16; 32])
