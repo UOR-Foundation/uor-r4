@@ -15,3 +15,4 @@ How UOR-R4 is run as a research lab: roles, portfolio, cadence. Written 5 Dec 20
 | [STATUS.md](STATUS.md) | One-table live status, updated by the PM |
 | [DECISION-LOG.md](DECISION-LOG.md) | Append-only program decisions |
 | [panels.md](panels.md) | Ledger of blind panels and how often each was read |
+| [READ-MATH.md](READ-MATH.md) | The read as a kernel smoother: what softmax-free operations reproduce, with bounds, what no read can supply, and three harness cells with predictions (6 Dec) |
