@@ -1,0 +1,45 @@
+name: formal-mathlib
+
+# Runs `formal-mathlib/check.sh`: fetches mathlib's prebuilt cache, builds the probability
+# statements under formal-mathlib/ and fails on any `sorry` or any axiom beyond Lean's three
+# standard ones. Path-filtered and not a required check: a red run is a claim that does not
+# stand, to be fixed or withdrawn. Measured on Wick: 88 s from an empty cache, 7.4 GB unpacked.
+on:
+  pull_request:
+    paths:
+      - 'formal-mathlib/**'
+      - '.github/workflows/formal-mathlib.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'formal-mathlib/**'
+      - '.github/workflows/formal-mathlib.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: formal-mathlib-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  lean:
+    name: Mathlib statements build, no sorry, standard axioms only
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683 # v4.2.2
+        with:
+          persist-credentials: false
+
+      - name: Install elan (the toolchain itself is pinned by formal-mathlib/lean-toolchain)
+        run: |
+          set -euo pipefail
+          # elan v4.5.0, pinned by commit.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh -o elan-init.sh
+          sh elan-init.sh -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: formal-mathlib/check.sh
+        run: formal-mathlib/check.sh
