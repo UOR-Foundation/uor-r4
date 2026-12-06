@@ -1,0 +1,13 @@
+config hash = sha256 of jq -S -c of the report config block with these fields removed: seed param_count context_rows context_rows_state context_row_block_bits context_row_table_params init_sha256_without_context_rows artifact_bytes artifact_sha256 layers
+X seed 20261128 (claude-508): 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+Z22 (claude-521): 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+X22 (claude-522): 96c1ea8081967789e685453fe2053d8bf611fdf75ce4a1f38fe99f4584ff3643
+values of removed fields (X / Z22 / X22):
+  seed: 20261128 / 20261128 / 20261128
+  layers: 6 / 0 / 6
+  param_count: 34456064 / 385965056 / 388350464
+  context_rows: true / true / true
+  context_rows_state: null / false / false
+  context_row_block_bits: null / 22 / 22
+  context_row_table_params: 23592960 / 377487360 / 377487360
+  artifact_bytes: 68920388 / 771938372 / 776709188

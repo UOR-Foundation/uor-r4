@@ -1,0 +1,9 @@
+claude-522 pod (6 Dec 2026): vast-64432001, 1 x RTX 5090, 1.056 USD/h.
+ finite parity (ctxrows) 0 diffs; negative gate PASSED (runs/finite-2p22-ctxrows*.json and .stdout.txt).
+ full run X22: six layers, 2^22 rows, seed 20261128, podrun.sh X22 20261128 200000000 2 50000000. Stage wall s: 2548 / 2535 / 1260 (SFT). tok/s about 39.7k in SFT. RUN_DONE rc=0. PEAK_GPU_MIB 28527 of 32607.
+ stage plan (dialogues): 70333 / 71328 / 35008; tokens seen 99,660,800 / 99,660,800 / 49,699,840 (equal to X, claude-508, seed 20261128).
+ final window loss (win_last, q15): stage1 204,394; stage2 185,513; stage3 221,042.
+ model sha256 (Wick) edf3a624feb8fa5b82d69a0442bf06f791bddd09e52250ed9d4f0b0927c0bffc
+ destroyed 20:08:17Z (uor-pod down, confirmed 0 pods). Watcher at 20:07:57Z: 312 cents (about 3.12 USD) against the 20 USD stop line.
+ stage checkpoints were not copied off the pod (lost with it); final artifact, train.log, gpumem.log, evidence were copied with sha256 equal both sides.
+ m2 dev-panel inputs.json (1de2fc28...) and labels.json (3b5c5477...) were missing on the pod; found by sha on Wick and staged with sha verified (dev-panel files, not sealed).

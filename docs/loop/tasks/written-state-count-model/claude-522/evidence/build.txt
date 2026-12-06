@@ -1,0 +1,6 @@
+claude-522 build (6 Dec 2026). Trainer: claude-521 trainer at f4a05e2ec, feature rows-2p22, built on the pod.
+ kernel source sha256 29c1925aa6322f468bac6de88e57bd40364b7a2e8ea15176898cf6f60b3ff816 (equal to claude-521's)
+ cubin sha256 a73ce813e28958d648e710349de218577afc4a71c030057a6fec370753f8c669 (equal to claude-521's)
+ pod trainer exe sha256 4a39ddfcff4c7ec3b79bd8ddcd5fad4e50d5179c94962facb1bb47aeafae971d
+ claude-521's pod exe was 237ac27dc7ee2cb8b29b60bf816e6b84fdb4a49defbe7c5e98d9c7d680d6bbb1: the exe hash differs because the build is path-dependent (a different build directory), not because the source differs; kernel and cubin hashes above are equal.
+ ORDER Amendment 2 (binary-hash fallback) applies: the kernel source, cubin and finite parity (0 diffs, below) stand in for an equal exe hash.
