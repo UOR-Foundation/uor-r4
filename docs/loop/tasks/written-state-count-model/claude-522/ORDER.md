@@ -40,3 +40,6 @@ Reported beside, not ruled on: X22 minus Z22 in bin on three-token windows ownin
 
 ## Stop and ask
 A check fails; the pod passes $20; neither 2^22 nor 2^21 fits; a result needs a measurement this ORDER does not name; anything touches a sealed panel.
+
+## Amendment 1 (6 Dec 2026, 17:06Z, before any run)
+The chief architect approved the thresholds as written (17:04Z) and asked for one addition, made here: the by-class line is part of the report of the rule, not an aside. Beside the all-target reading, the REPORT states X22 minus Z22 in bin on three-token windows owning 90% or more of their 2^22 rows, next to the same quantity at 2^18 from claude-521 (X minus Z18 on windows owning 90% or more of their 2^18 rows: -64,960). The branch is still decided by the all-target difference alone.
