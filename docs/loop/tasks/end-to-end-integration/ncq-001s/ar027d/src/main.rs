@@ -719,6 +719,118 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
 /// AR027u read-only original frozen input E, physical memory U and untied
 /// original output head R and C. These are different learned spaces and their
 /// cosine is NOT an original inference operator or evidence of source binding.
+/// AR027v read-only original projected hierarchical coarse/fine and COPY heads.
+/// Actual copied gate weights and scores come from the original model's own
+/// native target-loss probe; this does NOT change inference or gradients.
+fn ar027v_projected_head(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
+    topology:&str) {
+    let train=cases(tok,&[0,2,3]);
+    assert_eq!(train.len(),24);
+    let dim=model.cfg.dim;
+    assert_eq!(dim,1024);
+    let mut count=0usize;
+    for pair in train.chunks_exact(2) {
+      assert_eq!(pair[0].side,0);
+      assert_eq!(pair[1].side,1);
+      for (index,c) in pair.iter().enumerate() {
+        let wrong=pair[1-index].target;
+        assert_ne!(c.target,wrong);
+        let mut sess=model.new_session();
+        let mut final_output=None;
+        let mut final_probe=None;
+        for (step,&token) in c.ids.iter().enumerate() {
+            if step+1==c.ids.len() {
+                let true_probe=model.research_native_target_loss_probe(token,c.target,
+                    &mut sess.clone()).unwrap();
+                let wrong_probe=model.research_native_target_loss_probe(token,wrong,
+                    &mut sess.clone()).unwrap();
+                final_probe=Some((true_probe,wrong_probe));
+            }
+            let out=model.step(token,&mut sess).unwrap();
+            if step+1==c.ids.len(){final_output=Some(out);}
+        }
+        let out=final_output.unwrap();
+        let (true_probe,wrong_probe)=final_probe.unwrap();
+        assert_eq!(true_probe.loss,true_probe.coarse_loss+true_probe.fine_loss);
+        assert_eq!(wrong_probe.loss,wrong_probe.coarse_loss+wrong_probe.fine_loss);
+        assert_eq!(true_probe.v_original_projected_h_coarse,out.hidden_coarse_q15);
+        assert_eq!(true_probe.v_original_projected_h_fine,out.hidden_fine_q15);
+        assert_eq!(true_probe.v_original_projected_h_coarse,
+            wrong_probe.v_original_projected_h_coarse);
+        assert_eq!(true_probe.v_original_projected_h_fine,
+            wrong_probe.v_original_projected_h_fine);
+        assert_eq!(true_probe.v_original_mixed_coarse_scores,
+            wrong_probe.v_original_mixed_coarse_scores);
+        assert_eq!(true_probe.v_copy_coarse_gates,wrong_probe.v_copy_coarse_gates);
+        assert_eq!(true_probe.v_copy_fine_gates,wrong_probe.v_copy_fine_gates);
+        assert_eq!(true_probe.v_copy_slots_by_head,wrong_probe.v_copy_slots_by_head);
+        assert_eq!(true_probe.v_original_mixed_coarse_scores,
+            out.coarse_scores.to_vec());
+        let st=usize::from(model.vocab_perm[usize::from(c.target)]);
+        let sw=usize::from(model.vocab_perm[usize::from(wrong)]);
+        assert_eq!(model.vocab_inv[st],c.target);
+        assert_eq!(model.vocab_inv[sw],wrong);
+        let tc=st/64;
+        let wc=sw/64;
+        let tfi=st%64;
+        let wfi=sw%64;
+        assert_eq!(true_probe.v_original_loss_target_slot,st);
+        assert_eq!(wrong_probe.v_original_loss_target_slot,sw);
+        if tc==wc {
+            assert_eq!(true_probe.v_original_mixed_fine_scores_for_target_cell,
+                wrong_probe.v_original_mixed_fine_scores_for_target_cell);
+        }
+        // Original R4 full native target probe performs the actual original
+        // projected 1024D coarse/fine score, copy mix and loss computation.
+        // Both original coarse and target-specific original fine score vectors
+        // are emitted for independent integer reconstruction.
+        count+=1;
+        emit(json!({"stage":"AR027V_ORIGINAL_PROJECTED",
+            "topology":topology,"article":c.article,"reverse":c.reverse,
+            "swap":c.swap,"side":c.side,
+            "prefix_sha256":sha(&c.ids.iter()
+                .flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>()),
+            "source_value_steps":[c.source0_step,c.source1_step],
+            "source_writer_steps":[c.source0_step-1,c.source1_step-1],
+            "true_target":c.target,"wrong_target":wrong,
+            "true_slot":st,"wrong_slot":sw,
+            "true_coarse_cell":tc,"wrong_coarse_cell":wc,
+            "true_fine_slot":tfi,"wrong_fine_slot":wfi,
+            "same_coarse_cell":tc==wc,
+            "original_hidden_coarse":out.hidden_coarse_q15,
+            "original_hidden_fine":out.hidden_fine_q15,
+            "native_original_full_coarse_raw":true_probe.v_original_raw_coarse_scores,
+            "native_original_full_coarse_mixed":true_probe.v_original_mixed_coarse_scores,
+            "native_copy_present":true_probe.v_original_copy_present,
+            "native_copy_coarse_gates_q15":true_probe.v_copy_coarse_gates,
+            "native_copy_fine_gates_q15":true_probe.v_copy_fine_gates,
+            "native_copy_slots_by_head":true_probe.v_copy_slots_by_head,
+            "native_copy_coarse_by_head":true_probe.v_copy_coarse_by_head,
+            "native_copy_true_cell_fine_by_head":true_probe.v_copy_fine_by_head,
+            "native_copy_wrong_cell_fine_by_head":wrong_probe.v_copy_fine_by_head,
+            "native_original_true_cell_fine_raw":true_probe.v_original_raw_fine_scores_for_target_cell,
+            "native_original_wrong_cell_fine_raw":wrong_probe.v_original_raw_fine_scores_for_target_cell,
+            "native_original_true_cell_fine_mixed":true_probe.v_original_mixed_fine_scores_for_target_cell,
+            "native_original_wrong_cell_fine_mixed":wrong_probe.v_original_mixed_fine_scores_for_target_cell,
+            "native_true_coarse_loss":true_probe.coarse_loss,
+            "native_true_fine_loss":true_probe.fine_loss,
+            "native_wrong_coarse_loss":wrong_probe.coarse_loss,
+            "native_wrong_fine_loss":wrong_probe.fine_loss,
+            "native_original_true_NTP_loss":true_probe.loss,
+            "native_original_wrong_NTP_loss":wrong_probe.loss,
+            "native_original_greedy_BPE":out.greedy_token,
+            "native_original_greedy_coarse_cell":out.selected_coarse,
+            "native_original_greedy_fine_scores":out.fine_scores.to_vec(),
+            "source_labels_posthoc_only":true,
+            "original_forward_and_BPTT_unchanged":true}));
+      }
+    }
+    assert_eq!(count,24);
+    emit(json!({"stage":"AR027V_COMPLETE","topology":topology,
+        "real_original_24_TRAIN_cases":count,
+        "frozen_checkpoint_unchanged":true,
+        "no_model_promotion":true,"S21_TEST_unopened":true}));
+}
 fn ar027u_original_output_duality(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
     topology:&str) {
     let prepared=ButterflyV4Prepared::from_model(model).unwrap();
@@ -1241,6 +1353,10 @@ fn main() {
     }
     if std::env::var_os("AR027U_EMBEDDING_DUALITY_ONLY").is_some() {
         ar027u_original_output_duality(&tok,&identity,coupling);
+        return;
+    }
+    if std::env::var_os("AR027V_NATIVE_HEAD_ONLY").is_some() {
+        ar027v_projected_head(&tok,&identity,coupling);
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,

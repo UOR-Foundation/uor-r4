@@ -584,6 +584,20 @@ pub struct V4ResearchNativeProbe {
     pub head0_scores: Vec<(usize, i32)>,
     pub head0_picked: Vec<usize>,
     pub head0_positive: Vec<usize>,
+    /// AR027v frozen original projected head and COPY gate research-only trace.
+    pub v_original_projected_h_coarse: Vec<i32>,
+    pub v_original_projected_h_fine: Vec<i32>,
+    pub v_copy_coarse_gates: Vec<i32>,
+    pub v_copy_fine_gates: Vec<i32>,
+    pub v_copy_slots_by_head: Vec<Vec<(usize,i32)>>,
+    pub v_copy_coarse_by_head: Vec<Vec<i32>>,
+    pub v_copy_fine_by_head: Vec<Vec<i32>>,
+    pub v_original_raw_coarse_scores: Vec<i32>,
+    pub v_original_mixed_coarse_scores: Vec<i32>,
+    pub v_original_raw_fine_scores_for_target_cell: Vec<i32>,
+    pub v_original_mixed_fine_scores_for_target_cell: Vec<i32>,
+    pub v_original_copy_present: bool,
+    pub v_original_loss_target_slot: usize,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -2098,7 +2112,35 @@ impl ButterflyV4Model {
             .filter(|&(_, &weight)| weight > 0)
             .map(|(&e, _)| e)
             .collect::<Vec<_>>();
+        let raw_coarse_full=(0..HIER_COARSE).map(|c|
+            Self::head_dot_q15(&cache.h_coarse,
+               &self.coarse_centroids[c*dim..(c+1)*dim])
+        ).collect::<Vec<_>>();
+        let raw_fine_target=(0..HIER_FINE).map(|f|{
+            let slot=tc*HIER_FINE+f;
+            Self::head_dot_q15(&cache.h_fine,
+                &self.readout_emb[slot*dim..(slot+1)*dim])
+        }).collect::<Vec<_>>();
+        let coarse_copy=copy.as_ref().map(|v|
+            v.coarse_all().into_iter().map(|row|row.to_vec()).collect::<Vec<_>>()
+        ).unwrap_or_default();
+        let fine_copy=copy.as_ref().map(|v|
+            v.fine(tc).into_iter().map(|row|row.to_vec()).collect::<Vec<_>>()
+        ).unwrap_or_default();
         Ok(V4ResearchNativeProbe {
+            v_original_projected_h_coarse:cache.h_coarse.clone(),
+            v_original_projected_h_fine:cache.h_fine.clone(),
+            v_copy_coarse_gates:copy.as_ref().map_or(Vec::new(),|v|v.gates()),
+            v_copy_fine_gates:copy.as_ref().map_or(Vec::new(),|v|v.gates_fine()),
+            v_copy_slots_by_head:copy.as_ref().map_or(Vec::new(),|v|v.all_slots()),
+            v_copy_coarse_by_head:coarse_copy,
+            v_copy_fine_by_head:fine_copy,
+            v_original_raw_coarse_scores:raw_coarse_full,
+            v_original_mixed_coarse_scores:coarse.to_vec(),
+            v_original_raw_fine_scores_for_target_cell:raw_fine_target,
+            v_original_mixed_fine_scores_for_target_cell:fine.to_vec(),
+            v_original_copy_present:copy.is_some(),
+            v_original_loss_target_slot:slot,
             loss: lc.saturating_add(lf),
             coarse_loss: lc,
             fine_loss: lf,
