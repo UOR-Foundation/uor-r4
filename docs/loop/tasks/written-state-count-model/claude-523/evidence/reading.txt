@@ -1,0 +1,19 @@
+claude-523 reading (Amendment 1), k=0, all targets, micro-BPB from the tally JSONs
+three-token table: S250 2222007, S735 2177452
+Z22 at 735M: s20261128 2253544, s20261205 2256006, s20261206 2254954
+Z22 at 250M: s20261128 2298257 (claude-521), s20261205 2301894, s20261206 2299327
+gap 735M: 76092 / 78554 / 77502 ; gap 250M: 76250 / 79887 / 77320
+D_i (gap735 - gap250): s20261128 -158, s20261205 -1333, s20261206 182
+G-change (mean D_i) = -436.3
+s = larger seed range of Z22 = 3637 (250M range 3637, 735M range 2462)
+m = max(15000, 2s) = 15000
+branch: holds, under f0 plan against the 250M plan
+Paired Z22-735 s20261128 vs f0 (2,375,664): {"d_all_band":["-128776","-115280"]}
+Z22-735 s20261128 vs claude-521 Z22-250 s20261128: {"d_all_band":["-47031","-42562"]}
+paired vs three-token table (band of Z22 minus table, all targets):
+  Z735-s20261128 vs S250o3 ["28324","34580"] ; vs S735o3 ["71904","80179"]
+  Z735-s20261205 vs S250o3 ["30752","37058"] ; vs S735o3 ["74448","82494"]
+  Z735-s20261206 vs S250o3 ["29846","36055"] ; vs S735o3 ["73523","81524"]
+  Z250-s20261205 vs S250o3 ["75376","84421"] ; vs S735o3 ["118971","130262"]
+  Z250-s20261206 vs S250o3 ["72847","81845"] ; vs S735o3 ["116298","127958"]
+scale would pick: see scoring/scale-*.json (k fixed at 0)

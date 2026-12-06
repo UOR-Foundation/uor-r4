@@ -1,0 +1,4 @@
+2026-12-06T20:46:41Z start threads=4 model=/mnt/plexpool/uor-r4-archive/c523/runs/Z735-s20261205/artifacts/Z735-s20261205.uorbfy04 sha=50be5a60484288ae7bf6d7d0146df6fe7a395a473bbdce22b3cf2f44c15a0744
+2026-12-06T20:51:47Z scale would pick k=0 (recorded; k fixed at 0)
+2026-12-06T21:39:35Z full k=0 tape b971155d91ce9e94e67e5e400ad3e01130d235818b52a9345ecf5196cb78e58b pre_gate {"every_mass_in_1_to_2pow48":true,"every_position_sums_to_2pow48":true,"floor_below_1_per_mille":true,"pass":true}
+2026-12-06T21:39:41Z SCORED

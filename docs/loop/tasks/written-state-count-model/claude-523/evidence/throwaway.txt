@@ -1,0 +1,1 @@
+claude-523 throwaway (tZ22, 20-minute wall): rc=0. loss 1,208,908 (step 100) -> 345,272 (200) -> 267,823 (227). tok/s about 480.6k. PEAK_GPU_MIB 22226. model sha256 (Wick) fd48f5ab6adac07309f84815d2b134a47a792b97f456d438be68a1204fd4efef (throwaway; not scored).

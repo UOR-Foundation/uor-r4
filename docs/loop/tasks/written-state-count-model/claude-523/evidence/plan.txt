@@ -1,0 +1,15 @@
+claude-523 check D: stage plans. f0 is the claude-506 f0 report as quoted in claude-506/PROTOCOL.md line 35 and S735.slice.json (stages list below).
+f0 / S735.slice.json stages (dialogues, steps, tokens_seen):
+  pretrain_stage_1: dialogues 96578 steps 1570 tokens_seen 136652800
+  pretrain_stage_2: dialogues 96975 steps 1570 tokens_seen 136652800
+  pretrain_stage_3: dialogues 96128 steps 1570 tokens_seen 136652800
+  pretrain_stage_4: dialogues 96041 steps 1570 tokens_seen 136652800
+  pretrain_stage_5: dialogues 94452 steps 1571 tokens_seen 136739840
+  sft: dialogues 35150 steps 571 tokens_seen 49699840
+Z735-s20261128 printed plan: dialogues [96578,96975,96128,96041,94452,35150] tokens_seen [136652800,136652800,136652800,136652800,136739840,49699840] steps [0,1570,3140,4710,6280,7851,8422]
+Z735-s20261205 printed plan: dialogues [96578,96975,96128,96041,94452,35150] tokens_seen [136739840,136652800,136652800,136739840,136739840,49612800] steps [0,1571,3141,4711,6282,7853,8423]
+Z735-s20261206 printed plan: dialogues [96578,96975,96128,96041,94452,35150] tokens_seen [136739840,136652800,136652800,136739840,136652800,49612800] steps [0,1571,3141,4711,6282,7852,8422]
+Z250-s20261205 printed plan: dialogues [70333,71328,35008] tokens_seen [99660800,99660800,49612800] steps [0,1145,2290,2860]
+Z250-s20261206 printed plan: dialogues [70333,71328,35008] tokens_seen [99660800,99660800,49699840] steps [0,1145,2290,2861]
+claude-521 Z22 (250M, seed 20261128): dialogues [70333,71328,35008] tokens_seen [99660800,99660800,49699840]
+Z735-s20261128 equals f0 in every stage. Seeds 20261205 and 20261206 have the same dialogue counts but tokens_seen differs by stage with the seed (listed above). Z250 seed 20261205 tokens_seen [99660800,99660800,49612800]; seed 20261206 [99660800,99660800,49699840].
