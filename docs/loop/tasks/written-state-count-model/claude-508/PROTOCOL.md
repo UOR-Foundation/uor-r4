@@ -79,6 +79,13 @@ Built on its own branch after arm X's pod build is frozen; nothing of S is in th
 
 In S the three "lengths" are only three blocks with different coordinates; all six rows are read at every position. No gradient goes to the address. S passes the same parity gate (its own cases) before it trains, or it is recorded as "not run". It enters no decision.
 
+Build notes for S (6 Dec 04:50Z, before any S run), code at `edd634682` on branch `claude/context-rows-state-arm`:
+- The coordinate is taken `mod dim` (the kernel uses `& (dim - 1)`, `dim` a power of two), which is the table above at `dim` 1024 and lets the small parity shapes run. A crate test pins the first and last rows of the table.
+- The model carries the choice in block flag bit 7 (needs bit 6); the table, its slice in the optimizer and its place in the file are unchanged.
+- In the kernels the rows of a position are computed by one thread from the first layer's carry before the add and written to the row buffer; the backward fold reads them from there.
+- Parity cases `v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate` and `v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape`, each with the liveness check. Negative gate for S: the CPU side addresses the table by token windows while the engine uses the carry; both cases must then show diffs.
+- S is built into a second binary on the pod (`$W/bin-s`); arm X's binary is not rebuilt. S's parity, negative gate and scan run on the pod's card.
+
 ## 8. Deviations from the ORDER, disclosed
 - **Optimizer slices.** The ORDER says "one optimiser slice". On the GPU the table is cut into 48 consecutive slices of 2^14 rows so the update kernel gives it 48 blocks instead of one. The rounding key of entry i is `step_seed XOR (cursor + i)` and the slices' cursors are consecutive, so this is the same update as one slice; the CPU reference uses one slice, and the parity gate compares weights and moments after every step.
 - **Clamp.** The ORDER says the summed input "is clamped exactly as that sum is today". Today that sum is not clamped (a plain 32-bit add before the transform), and the rows are added the same way.
