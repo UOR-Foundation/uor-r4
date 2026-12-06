@@ -20,7 +20,7 @@ If that section drops by 85% (an even split of its 4 × 2 × key_dim independent
 
 ## Risks that could still kill the unit
 
-None for the measurement. The counters themselves add syncs, but the counter build trains at the same speed as main (9,139 / 9,140 vs 9,144 tok/s at d512; 10,292 vs 10,287 at d1024), so the total overhead is about 0.1%. That does not bound how the time is spread across sections: the extra `__syncthreads()` at each mark removes some overlap between neighbouring sections, so individual shares carry an unmeasured error.
+The counters themselves add syncs, but the counter build trains at the same speed as main (9,139 / 9,140 vs 9,144 tok/s at d512; 10,292 vs 10,287 at d1024), so the total overhead is about 0.1%. That does not bound how the time is spread across sections: the extra `__syncthreads()` at each mark removes some overlap between neighbouring sections, so individual shares carry an unmeasured error.
 
 ## Measurements
 
