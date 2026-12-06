@@ -2272,6 +2272,17 @@ fn compute_train_token_counts(toks: &[u16]) -> [u64; HIER_VOCAB] {
     counts
 }
 
+/// claude-506: `--warmup-tokens N` -> N / (batch x seq_len) pretrain warmup steps, at least 1; absent -> 200.
+fn warmup_steps_from_tokens(flag: Option<&str>, batch_size: usize, seq_len: usize) -> Res<u64> {
+    match flag {
+        Some(s) => {
+            let t: u64 = s.parse().map_err(|_| format!("--warmup-tokens: not a count: {s}"))?;
+            Ok((t / (batch_size as u64 * seq_len as u64).max(1)).max(1))
+        }
+        None => Ok(200),
+    }
+}
+
 fn schedule_lr_q8_v4(
     is_sft: bool,
     phase_step: u64,
@@ -2339,13 +2350,7 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     let lr_q8_init: i32 = opt_flag(args, "--lr-q8").and_then(|s| s.parse().ok()).unwrap_or(8_192);
     // claude-506: `--warmup-tokens N` sets the pretrain warmup to N / (batch × seq_len) steps, so
     // runs at different batch sizes warm up over the same tokens. Absent: 200 steps, as before.
-    let warmup_steps: u64 = match opt_flag(args, "--warmup-tokens") {
-        Some(s) => {
-            let t: u64 = s.parse().map_err(|_| format!("--warmup-tokens: not a count: {s}"))?;
-            (t / (batch_size as u64 * seq_len as u64).max(1)).max(1)
-        }
-        None => 200,
-    };
+    let warmup_steps = warmup_steps_from_tokens(opt_flag(args, "--warmup-tokens").as_deref(), batch_size, seq_len)?;
     let wd_shift: u32 = opt_flag(args, "--wd-shift").and_then(|s| s.parse().ok()).unwrap_or(20);
     let eps: u64 = opt_flag(args, "--eps").and_then(|s| s.parse().ok()).unwrap_or(16);
     let seed: u64 = opt_flag(args, "--seed").and_then(|s| s.parse().ok()).unwrap_or(20261128);
@@ -3441,6 +3446,11 @@ mod tests {
         assert_eq!(schedule_lr_q8_v4(false, 50, 100, 16384, 50), 16384);
         assert_eq!(schedule_lr_q8_v4(false, 25, 100, 16384, 50), 512 + (16384 - 512) / 2);
         assert_eq!(schedule_lr_q8_v4(false, 100, 100, 16384, 50), 512);
+        assert_eq!(warmup_steps_from_tokens(Some("6553600"), 64, 512).unwrap(), 200);
+        assert_eq!(warmup_steps_from_tokens(Some("6553600"), 256, 512).unwrap(), 50);
+        assert_eq!(warmup_steps_from_tokens(Some("0"), 256, 512).unwrap(), 1);
+        assert_eq!(warmup_steps_from_tokens(None, 256, 512).unwrap(), 200);
+        assert!(warmup_steps_from_tokens(Some("x"), 64, 512).is_err());
     }
 
     #[test]

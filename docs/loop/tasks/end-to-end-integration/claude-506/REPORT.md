@@ -1,6 +1,6 @@
 # REPORT: end-to-end-integration, claude-506 (workstream E, unit E11: two-block residency at batch 256 on top of E10, with a learning-rate check)
 
-**PASS on all three pre-registered bars, on short runs only.**
+**PASS on all three pre-registered bars, inside seed noise and on short runs only.**
 
 - Batch 256 with `__launch_bounds__(256, 2)` trains at **3.19× the tok/s** of the batch-64 baseline. It is bit-identical to the same code without the attribute.
 - At lr_q8 32,768 it reaches the same loss per token within the 2% bar (ratio 1.0146 over two seeds).
