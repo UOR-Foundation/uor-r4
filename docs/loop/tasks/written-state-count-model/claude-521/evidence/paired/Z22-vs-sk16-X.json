@@ -1,0 +1,101 @@
+{
+  "all": {
+    "bits_q12": "206427277139",
+    "bpb_micro": "2298257",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "all_band_micro_bpb": [
+    "2261240",
+    "2333453"
+  ],
+  "bootstrap": {
+    "kept": "25th and 975th sorted",
+    "records": 2670,
+    "resamples": 1000,
+    "rng": "splitmix64",
+    "seed": 4390,
+    "unit": "complete record"
+  },
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "1ee35c7c1b0fc9f306f3ce509c20f3218fa0dc478bec233706e84aab3fe29588",
+  "name": "Z22-vs-sk16",
+  "novel": {
+    "bits_q12": "166982532876",
+    "bpb_micro": "2548616",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "novel_band_micro_bpb": [
+    "2513486",
+    "2580368"
+  ],
+  "paired": [
+    {
+      "diff_all_micro_bpb_band": [
+        "-266622",
+        "-252014"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "-236776",
+        "-223098"
+      ],
+      "other": "sk16s20261128",
+      "other_all": {
+        "bits_q12": "229715740008",
+        "bpb_micro": "2557539",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "cfc8f2aa8243cfa554b7156dfba94594fb0a9c126b4688ccfb8e9f90b19c8f2f",
+      "other_novel": {
+        "bits_q12": "182016870125",
+        "bpb_micro": "2778082",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    },
+    {
+      "diff_all_micro_bpb_band": [
+        "-120332",
+        "-112243"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "-119252",
+        "-110529"
+      ],
+      "other": "X20261128",
+      "other_all": {
+        "bits_q12": "216866628407",
+        "bpb_micro": "2414484",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "7591f79843168cd8933f6b94f872c80350f75c454080c44a095df5a449ce7cda",
+      "other_novel": {
+        "bits_q12": "174513831774",
+        "bpb_micro": "2663565",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "ratio_to_rstar_ppm": {
+    "all": "1604571",
+    "all_band": [
+      "1578727",
+      "1629144"
+    ],
+    "novel": "1458727",
+    "novel_band": [
+      "1438620",
+      "1476901"
+    ],
+    "rstar_all_bpb_micro": "1432318",
+    "rstar_novel_bpb_micro": "1747150"
+  },
+  "records_without_found_windows": null,
+  "unit": "claude-500"
+}
