@@ -922,6 +922,15 @@ pub struct KvOriginalCreditStep {
     pub score_groups_nonzero_dp_zero_dz: usize,
     pub score_groups_nonuniform_dp_zero_dz: usize,
     pub score_groups_positive_sparse: usize,
+    pub h_active_groups: usize,
+    pub h_active_support_singleton: usize,
+    pub h_active_pairs: usize,
+    pub h_active_distinct_pairs: usize,
+    pub h_active_overlap_pairs: usize,
+    pub h_active_nonzero_dot_pairs: usize,
+    pub h_active_cancelled_pairs: usize,
+    pub h_active_copy_difference_pairs: usize,
+
     /// Observational decomposition of selected-entry score gradient sources.
     pub score_groups_nonzero_read_dp: usize,
     pub score_groups_nonzero_copy_dp: usize,
@@ -1075,6 +1084,33 @@ fn kv_backward_step_with_trace(
                 ev.score_groups_copy_cursor_suppressed+=usize::from(!cursor.is_empty() && copy_h.is_some());
                 let nonuniform_values=picked[1..].iter().any(|&e|mem.values[e]!=mem.values[picked[0]]);
                 ev.score_groups_nonuniform_value_vectors+=usize::from(nonuniform_values);
+                if dr.iter().any(|&v|v!=0) {
+                    ev.h_active_groups+=1;
+                    ev.h_active_support_singleton+=usize::from(k==1);
+                    for i in 0..k {
+                        for j in i+1..k {
+                            ev.h_active_pairs+=1;
+                            let a=&mem.values[picked[i]];
+                            let b=&mem.values[picked[j]];
+                            let mut distinct=false;
+                            let mut overlap=false;
+                            let mut dot=0i128;
+                            for d in 0..dim {
+                                let delta=i128::from(a[d])-i128::from(b[d]);
+                                distinct |= delta!=0;
+                                overlap |= delta!=0 && dr[d]!=0;
+                                dot+=delta*i128::from(dr[d]);
+                            }
+                            ev.h_active_distinct_pairs+=usize::from(distinct);
+                            ev.h_active_overlap_pairs+=usize::from(overlap);
+                            ev.h_active_nonzero_dot_pairs+=usize::from(dot!=0);
+                            ev.h_active_cancelled_pairs+=usize::from(overlap && dot==0);
+                            ev.h_active_copy_difference_pairs+=usize::from(copy_dp_values[i]!=copy_dp_values[j]);
+                            debug_assert_eq!(dot,i128::from(read_dp_before_rounding[i])-i128::from(read_dp_before_rounding[j]));
+                        }
+                    }
+                }
+
             }
             let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
             for i in 0..k {
