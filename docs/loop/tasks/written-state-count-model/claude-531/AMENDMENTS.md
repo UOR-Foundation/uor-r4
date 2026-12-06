@@ -105,3 +105,26 @@ Reading, fixed now.
 - **0 of 5, replies not about the prompt:** the kill. The read feeding the state, as built and trained on 300M tokens, does not chat either. I write that this trunk cannot chat as built, and name the one path not tried (the selective read as pick rule, trained) with its cost, for Casey to take or drop.
 
 Prediction: 0 of 5; replies differ by prompt and are fluent for a clause or two (held-out top choice 313 per mille); no reply ends itself.
+
+## Amendment 5 (6 Dec 2026, 23:20Z): the `s300` decode read against amendment 4. The kill applies.
+
+Run 22:27Z, 13 s on Wick CPU, no training. Replies verbatim with token ids: [evidence/s300-replies.md](evidence/s300-replies.md).
+
+- **0 of 5 ANSWERED, 0 of 8 with the told prompts.** No reply contains `Paris`, `4` as the answer, or `azure orchard`. No reply is about its prompt.
+- **7 of 8 replies loop inside 48 tokens** (`**Definition**` four times for the France question; `— 1` nine times for the sum). All eight stop at the cap; none ends itself.
+- The replies differ by prompt (my prediction held) and are not fluent even for a clause (my prediction of a fluent clause or two was wrong).
+- Not measured: where the last position's picks land per prompt. No existing subcommand reports it and I wrote none.
+
+By the reading fixed in amendment 4 this is the third branch. A read that feeds the state through layers, as built in claude-485 and trained on 300M tokens in claude-488, does not chat either.
+
+### What this does and does not show
+
+It shows that no model this project has built answers an everyday prompt, on either line: rows with zero layers (Z22), rows with six layers (X22), rows with any output-side read or gate (claude-530, this unit), and the ten-layer attention trunk (`s300`).
+
+It does not separate three causes for `s300`, and I name them so the kill is not read as more than it is:
+
+1. The attention never became selective (claude-488: picks as far back as an untrained model's). The read in the state was present but not working.
+2. Size and budget: `s300` is a 20.6 MB model trained on 300M tokens. Its held-out top choice is right 313 per mille of the time.
+3. Decoding: greedy with no repetition control loops on any weak model.
+
+The one path not tried is cause 1: the hinge-trained read of claude-529 (selective, 61.4% copy rate, trained in minutes on CPU) as the pick rule inside the trunk, with the layers trained to use what it fetches. It cannot be tested without training a trunk, which the standing rule forbids until a mechanism is shown working in the model. That is a circle only Casey can break, so it goes to Casey as a choice.
