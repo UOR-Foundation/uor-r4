@@ -431,7 +431,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/gate0b.rs trai
      let (mut frozen_moved, mut free_moved) = (0usize, 0usize);
 diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs trainer/src/main.rs
 --- ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs	2026-12-06 02:44:29.863097890 +0000
-+++ trainer/src/main.rs	2026-12-06 03:05:09.271890424 +0000
++++ trainer/src/main.rs	2026-12-06 03:07:27.981485021 +0000
 @@ -42,6 +42,8 @@
  use std::time::Instant;
  #[cfg(feature = "cuda")]
@@ -799,16 +799,20 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
      if total_diffs != 0 {
          return Err(format!("Gate 2 V4 finite parity FAILED with {total_diffs} diffs"));
      }
-@@ -2386,6 +2560,8 @@
+@@ -2386,6 +2560,12 @@
          );
      }
      let smoke = has_flag(args, "--smoke");
 +    // claude-508: the context-row table (3 x 2^18 rows of 30, zero at the start, no random draw).
 +    let context_rows = has_flag(args, "--context-rows");
++    if context_rows && (!attn_layers.is_empty() || exit_head.is_some()) {
++        // No parity case covers the table together with trunk attention or the read.
++        return Err("--context-rows cannot be combined with --attn-layers or --exit-head".to_owned());
++    }
  
      if pretrain_stages == 0 {
          return Err("pretrain_stages must be >= 1".to_owned());
-@@ -2536,6 +2712,24 @@
+@@ -2536,6 +2716,24 @@
      if !attn_layers.is_empty() {
          model.enable_trunk_attn(attn_layers.clone()).map_err(|e| e.to_string())?;
      }
@@ -833,7 +837,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
      let mut adam =
          uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
      let mut gpu = cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch_size, seq_len)?;
-@@ -2890,6 +3084,9 @@
+@@ -2890,6 +3088,9 @@
              "kv_trunk_grad": kv_trunk_grad,
              "max_steps": max_steps,
              "smoke": smoke,

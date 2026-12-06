@@ -2562,6 +2562,10 @@ fn cmd_train_int(args: &[String]) -> Res<()> {
     let smoke = has_flag(args, "--smoke");
     // claude-508: the context-row table (3 x 2^18 rows of 30, zero at the start, no random draw).
     let context_rows = has_flag(args, "--context-rows");
+    if context_rows && (!attn_layers.is_empty() || exit_head.is_some()) {
+        // No parity case covers the table together with trunk attention or the read.
+        return Err("--context-rows cannot be combined with --attn-layers or --exit-head".to_owned());
+    }
 
     if pretrain_stages == 0 {
         return Err("pretrain_stages must be >= 1".to_owned());
