@@ -1,0 +1,5 @@
+claude-523 build (6 Dec 2026). Trainer: claude-521 trainer at f4a05e2ec, feature rows-2p22, built on the pod.
+ kernel source sha256 29c1925aa6322f468bac6de88e57bd40364b7a2e8ea15176898cf6f60b3ff816 (equal to claude-521's and claude-522's)
+ cubin sha256 a73ce813e28958d648e710349de218577afc4a71c030057a6fec370753f8c669 (equal)
+ pod trainer exe sha256 70d012fbc661d42832c4efc26b9f473254f11b3e477f9e383ef1817d3a7e441c
+ differs from claude-521's 237ac27d... and claude-522's 4a39ddfc...: the build is path-dependent. Amendment fallback (kernel, cubin, finite parity 0 diffs) applies.

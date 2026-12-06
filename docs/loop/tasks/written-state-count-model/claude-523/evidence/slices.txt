@@ -1,0 +1,9 @@
+claude-523 check B (slices), 6 Dec 2026, Wick; tools: c523/subset/set.rs and subset.rs (plain rustc -O, not committed)
+slice files: /mnt/plexpool/uor-r4-archive/c506/out/S250.tokens.u16 sha256 afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264 ; S735.tokens.u16 sha256 6e23ac9d5cfaf87a05381473de8adb9a62df3106314da6890c74037ddb08bdb1
+B2: S735 holds 734,971,210 tokens (file 1,469,942,484 B = 64 B header + 2 B per token), 515,324 records. S250 holds 249,987,889 tokens, 176,669 records. Both equal their slice.json headers.
+B1 literal byte-prefix test (cmp after the 64 B header): S250 is NOT a byte prefix of S735; first difference at file byte 199,993,971 (about 99,996,953 tokens into the body).
+Record-by-record proof (records split at BOS=0; each S250 record looked up in S735 by 64-bit hash plus length, then byte-compared):
+S250 records 176,669; found in S735 176,668 (byte-verified 176,668); MISSING 1 (6,088 tokens); multiplicity overruns 0.
+S735 records not in S250: 338,656 holding 484,989,409 tokens (S250 249,987,889 tokens; S735 734,971,210).
+In-order subsequence test: 96,577 of 176,669 in order; order is not preserved because lane packing differs between the 2-stage and 5-stage plans.
+The one missing record: 6,088 tokens = 137,004,671 - 136,998,583, the gap between S735 stage 1 last_record_end and stage 2 first_record_start in S735.slice.json (the record straddling the S735 stage cut at token 137,000,000: dropped by the 735M plan, read by the 250M plan inside its stage 2). Not re-located in the raw train file; it matches to the token. Recorded in the ORDER, Amendment 3.

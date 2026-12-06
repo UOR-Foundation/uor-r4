@@ -1,0 +1,9 @@
+#!/bin/bash
+cd /workspace/c523
+run() { ./podrun.sh "$@" || { echo "CHAIN STOP $1 rc=$?" >> chain.status; exit 1; }; echo "CHAIN DONE $1 $(date -u +%H:%M:%SZ)" >> chain.status; }
+run Z735-s20261128 20261128 685000000 5 50000000
+run Z735-s20261205 20261205 685000000 5 50000000
+run Z735-s20261206 20261206 685000000 5 50000000
+run Z250-s20261205 20261205 200000000 2 50000000
+run Z250-s20261206 20261206 200000000 2 50000000
+echo CHAIN ALL DONE >> chain.status
