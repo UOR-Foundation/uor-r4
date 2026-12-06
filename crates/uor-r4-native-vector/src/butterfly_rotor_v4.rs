@@ -1175,6 +1175,11 @@ fn check_session_rows(cfg: &SessionRowsConfig, vocab: usize) -> Result<()> {
     if cfg.user_marker.len() > SESSION_ROWS_MARKER_LIMIT || cfg.assistant_marker.len() > SESSION_ROWS_MARKER_LIMIT {
         return Err(invalid("session-row marker length out of range"));
     }
+    // The session memory and the training loop reset on token 0 only; another value would let
+    // candidate positions and read steps drift apart.
+    if cfg.bos != SESSION_ROWS_BOS {
+        return Err(invalid("session-row start-of-conversation token must be 0"));
+    }
     SessionRowsState::new(cfg)?;
     Ok(())
 }
@@ -7509,6 +7514,15 @@ mod kv_tests {
         gate.w.iter_mut().for_each(|w| *w = 0);
         gate.b_q14[0] = b;
         m
+    }
+
+    #[test]
+    fn session_rows_refuse_a_start_token_other_than_zero() {
+        let m = rows_model();
+        let mut cfg = m.session_rows.clone().unwrap();
+        assert!(check_session_rows(&cfg, m.cfg.vocab).is_ok());
+        cfg.bos = 1;
+        assert!(check_session_rows(&cfg, m.cfg.vocab).is_err());
     }
 
     fn last_votes(m: &ButterflyV4Model, stream: &[u16]) -> CopyVotes {
