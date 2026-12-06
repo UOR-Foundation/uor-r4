@@ -4,6 +4,8 @@ Headline all bets serve: **M2 blind complete correct replies, bar 52/128, best r
 
 > **State at 5 Dec 2026 21:15Z:** bets 1 to 4 below all closed their first gates negative (see [STATUS.md](STATUS.md)). The cards are kept as the record. Current work is set by [PIVOT-2026-12-05.md](PIVOT-2026-12-05.md) (option 3) and ranked against the gap map in [ARCHITECTURE-GAP-ANALYSIS.md](ARCHITECTURE-GAP-ANALYSIS.md) section 3: G1 (credit to the read and a head that honours it) is served by write-time slots; G2 (language-modelling quality at scale, never measured) by the quality gate [bet Q](bets/bet-q-quality-gate.md); G5 (fast serving) by Workstream E. Pods are allowed with notice (D95), which supersedes the "no rented pods" lines below.
 > **6 Dec 2026 05:40Z:** P2 of the trunk plan (session rows, a computed address for told facts) is closed as an M2 lever: claude-511 stopped, claude-512 stopped at its coverage gate, claude-513 census FAIL, all at $0 (PR #4579, [TRUNK-PLAN.md](TRUNK-PLAN.md) "P2 result"). The next M2 unit is a trained in-context read with a frozen trunk, owned by the chief architect, pre-registered and red-teamed before any run.
+>
+> **6 Dec 2026 06:30Z:** That unit's ceiling probe (claude-514) is a KILL by its recorded rule at $0 (PR #4584): the swapped-question control stays 31 points above chance. The trained read of claude-468 already wins the same sentence elections at 91 to 92% on seen wordings, so the M2 blind gap is transfer to unseen wordings, not election. **The M2 read line is paused and waits on trunk quality** (P0, P4, the claude-508 arms); the transfer question is first in line once a context-row trunk is frozen.
 
 ## Ranked bets
 
