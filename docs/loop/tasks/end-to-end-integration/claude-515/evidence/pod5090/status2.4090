@@ -1,0 +1,8 @@
+start 4090 2026-12-06T08:57:34Z NVIDIA GeForce RTX 5090, 3105 MHz
+R128-off-1 rc=0 sha=53e40cc4b5220fb8 steplog=ecab75ff20f7f025 tok/s=21587 2026-12-06T08:58:52Z
+R128-pair-1 rc=0 sha=53e40cc4b5220fb8 steplog=ecab75ff20f7f025 tok/s=21595 2026-12-06T09:00:09Z
+R128-off-2 rc=0 sha=53e40cc4b5220fb8 steplog=ecab75ff20f7f025 tok/s=21572 2026-12-06T09:01:26Z
+R128-pair-2 rc=0 sha=53e40cc4b5220fb8 steplog=ecab75ff20f7f025 tok/s=21615 2026-12-06T09:02:43Z
+R128-off-3 rc=0 sha=53e40cc4b5220fb8 steplog=ecab75ff20f7f025 tok/s=21635 2026-12-06T09:04:00Z
+R128-pair-3 rc=0 sha=53e40cc4b5220fb8 steplog=ecab75ff20f7f025 tok/s=21618 2026-12-06T09:05:18Z
+scan-done 2026-12-06T09:05:18Z
