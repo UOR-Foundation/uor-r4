@@ -24,3 +24,23 @@ Change, within the cap of 4 trainings: the three remaining development trainings
 The margin 0.2 variant is dropped. Choice among dev1 to dev4 by the mean of C2 and C3 at k = 8 on attributes 0 to 11, as ordered. The census itself (`--top 256` for counted codes) is unchanged.
 
 The train record prints `min_gap` 16; the gap in force is 17 (never less than twice the window plus one).
+
+## Amendment 2 (6 Dec 2026, 20:30Z, after development trainings 2 to 4, before any recorded run)
+
+Development results, attributes 0 to 11, core-word score (`dev2.census.jsonl` sha256 6b0fd5e6…, `devG.census.jsonl` 679278cc…). Trainings ran 37 to 86 s each on Wick under shared load.
+
+| code | settings | held-out pairs first | k = 8: C2 | k = 8: C3 | mean | k = 12: C2 | k = 12: C3 | J over overdispersion |
+|---|---|---|---|---|---|---|---|---|
+| K0 | | | 12.5% | 13.1% | | 9.0% | 10.2% | -0.51 |
+| K2 | counted, this stream | | 60.8% | 49.4% | 55.1% | 54.0% | 41.9% | 1.59 |
+| M1 | defaults | 83.4% | 43.7% | 51.5% | 47.6% | 39.9% | 45.5% | 0.94 |
+| M2 | top 32 | 85.6% | 43.0% | 49.2% | 46.1% | 39.2% | 44.1% | 0.84 |
+| M3 | top 32, 3 epochs | 87.8% | 54.4% | 53.5% | 54.0% | 50.4% | 46.4% | 1.17 |
+| M4 | top 32, 3 epochs, window 16 | 94.0% | 58.6% | 52.6% | 55.6% | 53.7% | 48.0% | 1.16 |
+| G | GloVe 6B 300d, reference | | 86.1% | 72.2% | 79.2% | 84.0% | 64.7% | 1.64 |
+
+Readers that never see the question: 11.8 to 12.6% at k = 8 for every M and G.
+
+Negatives on the development set: no trained code beats counting on the same stream by more than a point (M4 55.6% against K2 55.1%), and the frequent-word fix alone (M2) changed nothing. The reference from a corpus about 80 times larger (GloVe, 6B words, counting with a least-squares fit, no softmax) is 24 points above both.
+
+Frozen for the recorded run: **M = M4** (`--top 32 --epochs 3 --window 16`, vector file `dev4.vec` sha256 4297c581…, trained before any recorded attribute was scored; the trainer does not read the tables). S: the same settings with `--loss softmax`. Planted defect: the same settings on the shuffled stream (`--shuffle-stream 99`). G: `glove.6B.300d.txt` sha256 a12599d4…. All four development trainings are used; no further training is allowed.
