@@ -93,7 +93,9 @@ fn read_uort(path: &str) -> Vec<u16> {
 fn read_masses(path: &str) -> Vec<u64> {
     let bytes = std::fs::read(path).unwrap_or_else(|e| panic!("{path}: {e}"));
     assert_eq!(bytes.len() % 8, 0, "{path}: not a u64 tape");
-    bytes.chunks_exact(8).map(|p| u64::from_le_bytes(p.try_into().unwrap())).collect()
+    let v: Vec<u64> = bytes.chunks_exact(8).map(|p| u64::from_le_bytes(p.try_into().unwrap())).collect();
+    assert!(v.iter().all(|&m| (1..=Q48).contains(&m)), "{path}: a mass outside 1..=2^48");
+    v
 }
 
 fn write_masses(path: &str, masses: &[u64]) {
@@ -178,12 +180,18 @@ impl Raw {
     fn qrow(&self, o: usize, tok: u16) -> &mut [f32] {
         unsafe { std::slice::from_raw_parts_mut((self.q as *mut f32).add(((o - 1) * VOCAB + tok as usize) * self.d), self.d) }
     }
+    fn kr(&self, o: usize, tok: u16) -> &[f32] {
+        unsafe { std::slice::from_raw_parts((self.k as *const f32).add((o * VOCAB + tok as usize) * self.d), self.d) }
+    }
+    fn qr(&self, o: usize, tok: u16) -> &[f32] {
+        unsafe { std::slice::from_raw_parts((self.q as *const f32).add(((o - 1) * VOCAB + tok as usize) * self.d), self.d) }
+    }
     /// Unit key of candidate `j` (`rec[j]` is the token it proposes). Returns the norm before
     /// normalising.
     fn key(&self, rec: &[u16], j: usize, out: &mut [f32]) -> f32 {
-        out.copy_from_slice(self.krow(0, rec[j]));
+        out.copy_from_slice(self.kr(0, rec[j]));
         for o in 1..=self.w.min(j) {
-            for (a, b) in out.iter_mut().zip(self.krow(o, rec[j - o]).iter()) {
+            for (a, b) in out.iter_mut().zip(self.kr(o, rec[j - o]).iter()) {
                 *a += *b;
             }
         }
@@ -193,7 +201,7 @@ impl Raw {
     fn query(&self, rec: &[u16], t: usize, out: &mut [f32]) -> f32 {
         out.fill(0.0);
         for o in 1..=self.w.min(t) {
-            for (a, b) in out.iter_mut().zip(self.qrow(o, rec[t - o]).iter()) {
+            for (a, b) in out.iter_mut().zip(self.qr(o, rec[t - o]).iter()) {
                 *a += *b;
             }
         }
@@ -371,6 +379,7 @@ struct Feats {
     rec: Vec<u32>,
     nd: Vec<u16>,
     el: [Vec<u8>; 3],
+    eb: [Vec<u8>; 3],
     ec: [Vec<u16>; 3],
     dc: [Vec<u16>; 3],
     ds: [Vec<i32>; 3],
@@ -384,6 +393,7 @@ impl Feats {
         self.nd.append(&mut o.nd);
         for w in 0..3 {
             self.el[w].append(&mut o.el[w]);
+            self.eb[w].append(&mut o.eb[w]);
             self.ec[w].append(&mut o.ec[w]);
             self.dc[w].append(&mut o.dc[w]);
             self.ds[w].append(&mut o.ds[w]);
@@ -419,10 +429,10 @@ fn record_feats(raw: Option<&Raw>, ri: usize, own: &[u16], ctx: &[u16], foreign:
             r.query(own, t, &mut qf);
             quantise(&qf, &mut qi);
         }
-        let (mut bl, mut bc) = (0usize, NOVOTE);
+        let (mut bl, mut bc, mut bd) = (0usize, NOVOTE, 0usize);
         let mut snap = 0;
         let maxd = WINS[2].min(tc.saturating_sub(1));
-        let take = |snap: usize, bl: usize, bc: u16, best: &[i32], touched: &[u16], f: &mut Feats| {
+        let take = |snap: usize, bl: usize, bc: u16, bd: usize, best: &[i32], touched: &[u16], f: &mut Feats| {
             let (mut s1, mut c1, mut s2) = (i32::MIN, NOVOTE, i32::MIN);
             for &c in touched {
                 let s = best[c as usize];
@@ -433,6 +443,7 @@ fn record_feats(raw: Option<&Raw>, ri: usize, own: &[u16], ctx: &[u16], foreign:
                 }
             }
             f.el[snap].push(bl as u8);
+            f.eb[snap].push(if bd <= WINS[0] { 0 } else if bd <= WINS[1] { 1 } else { 2 });
             f.ec[snap].push(bc);
             f.dc[snap].push(c1);
             f.ds[snap].push(s1);
@@ -443,7 +454,7 @@ fn record_feats(raw: Option<&Raw>, ri: usize, own: &[u16], ctx: &[u16], foreign:
             let c = ctx[j];
             let l = suffix_len(own, t, ctx, j);
             if l > bl {
-                (bl, bc) = (l, c);
+                (bl, bc, bd) = (l, c, dist);
             }
             if raw.is_some() {
                 let s = dot_i8(&qi, &keys[j * d..(j + 1) * d]);
@@ -455,12 +466,12 @@ fn record_feats(raw: Option<&Raw>, ri: usize, own: &[u16], ctx: &[u16], foreign:
                 }
             }
             if dist == WINS[0] || dist == WINS[1] {
-                take(snap, bl, bc, &best, &touched, &mut f);
+                take(snap, bl, bc, bd, &best, &touched, &mut f);
                 snap += 1;
             }
         }
         while snap < 3 {
-            take(snap, bl, bc, &best, &touched, &mut f);
+            take(snap, bl, bc, bd, &best, &touched, &mut f);
             snap += 1;
         }
         for &c in &touched {
@@ -563,7 +574,7 @@ impl Bucketer {
     }
     fn count(&self) -> usize {
         match self.arm {
-            Arm::E => 10,
+            Arm::E => 30,
             Arm::D => 65,
             Arm::ED => 10 * 4 * 4 * 2,
         }
@@ -572,7 +583,7 @@ impl Bucketer {
         let has_d = f.dc[w][i] != NOVOTE;
         let (sb, mb) = if has_d { (bin_of(&self.se, f.ds[w][i]), bin_of(&self.me, f.dm[w][i])) } else { (0, 0) };
         match self.arm {
-            Arm::E => lbin(f.el[w][i]),
+            Arm::E => lbin(f.el[w][i]) * 3 + f.eb[w][i] as usize,
             Arm::D => {
                 if has_d {
                     sb * 8 + mb
@@ -735,7 +746,7 @@ fn cmd_train(a: &Args) {
     assert!(recs.len() > hold * 2, "stream too short for the held-out records");
     let (tr, ho) = recs.split_at(recs.len() - hold);
     let cfg = TrainCfg {
-        ctx: a.num("ctx", 512),
+        ctx: a.num("ctx", 4096),
         batch: a.num("batch", 32),
         examples: a.num("examples", 30_000_000),
         margin: a.num("margin", 0.2),
@@ -932,6 +943,7 @@ fn cmd_selftest() {
     let (ge, gd) = (o.base - o.e, o.base - o.d);
     assert!(ge > 1.0, "E gains nothing on the planted stream");
     assert!(gd > 0.8 * ge, "trained D is far behind E on the planted stream");
+    assert!(o.d < o.d_untrained - 0.5, "training did not improve D");
     assert!(o.base - o.ed >= ge.max(gd) - 0.05, "ED is behind its better part");
     assert!(o.base - o.e_foreign < 0.1 * ge && o.base - o.d_foreign < 0.1 * gd, "foreign context still gains");
     println!("selftest ok");
@@ -977,6 +989,31 @@ mod tests {
     }
 
     #[test]
+    fn true_token_never_reaches_a_vote() {
+        // Changing the token at position t must leave every feature of targets up to t alone.
+        let tokens = planted_stream(2, 9);
+        let recs = records(&tokens);
+        let rec = &tokens[recs[0].0..recs[0].1];
+        let model = Model::new(16, 4, 3);
+        let raw = model.raw();
+        let t = 300;
+        let mut other = rec.to_vec();
+        other[t] = other[t].wrapping_add(1) % 4096;
+        let a = record_feats(Some(&raw), 0, rec, rec, false);
+        let b = record_feats(Some(&raw), 0, &other, &other, false);
+        for w in 0..3 {
+            // Target at position p has index p - 1.
+            assert_eq!(a.el[w][..t], b.el[w][..t]);
+            assert_eq!(a.eb[w][..t], b.eb[w][..t]);
+            assert_eq!(a.ec[w][..t], b.ec[w][..t]);
+            assert_eq!(a.dc[w][..t], b.dc[w][..t]);
+            assert_eq!(a.ds[w][..t], b.ds[w][..t]);
+            assert_eq!(a.dm[w][..t], b.dm[w][..t]);
+        }
+        assert_ne!(a.y[t - 1], b.y[t - 1]);
+    }
+
+    #[test]
     fn mass_formula() {
         assert_eq!(mix_mass(Q48 / 4, 0, true), Q48 / 4);
         assert_eq!(mix_mass(Q48 / 4, 256, false), Q48 / 8);
@@ -994,6 +1031,7 @@ mod tests {
             f.nd.push(1);
             for w in 0..3 {
                 f.el[w].push(1);
+                f.eb[w].push(0);
                 f.ec[w].push(7);
                 f.dc[w].push(NOVOTE);
                 f.ds[w].push(0);
@@ -1002,7 +1040,7 @@ mod tests {
         }
         let masses = vec![Q48 / 4096; 4000];
         let m = mix(Arm::E, &f, &masses, 2);
-        let g = m.tables[0][1].g;
+        let g = m.tables[0][3].g;
         assert!((368..=400).contains(&g), "weight {g}/512 for a 75% vote");
         assert!(total_bits(&m.masses) < total_bits(&masses));
     }
