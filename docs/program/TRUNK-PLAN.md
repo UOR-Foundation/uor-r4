@@ -102,10 +102,10 @@ One seed (20261128), 250M tokens, DEV-tune micro-BPB, all targets.
 
 What this changes:
 - **Table size was a cause of the P0 miss**; row capacity was not (claude-520). Budget is still untested.
-- **The zero-layer rows model is the cheapest known point of the line by a wide margin**: it trains about 30 times faster than the layered trunk on the same card and decodes about 24 times faster than the native M1 figure (1,498 tok/s), at the same quality as the layered model at 2^18. Under the standing priority on operation efficiency that makes it the base for the ladder until the layers show a gain.
+- **The zero-layer rows model is the cheapest known point of the line by a wide margin**: it trains at 473k tok/s against 14k to 39k tok/s for the layered trunk (4090 and 5090 figures of claude-505), roughly twelve times or more, and decodes at 36k tok/s on one core against the native M1 figure of 1,498 tok/s, at the same quality as the layered model at 2^18. Under the standing priority on operation efficiency that makes it the base for the ladder until the layers show a gain.
 - C13 is still not met: a hashed table of rows read through a head is a count-like device. The claim it supports is "fixed bytes per token, no softmax, no matmul, count-table quality", not "beats counting".
 
 Next (two units, in parallel, each with its own ORDER):
-1. **The one six-layer run at 2^22 that S-yes earned** (same seed, compared with Z22 and X). Layers add at least the 90%-owned-class gain overall: the layers are worth keeping at the larger table. Within the seed spread of Z22: the layered trunk is parked and the ladder continues on rows alone.
+1. **The one six-layer run at 2^22 that S-yes earned** (same seed, compared with Z22 and X). claude-522, thresholds recorded in its ORDER before the run: the layered model better than Z22 by 20,000 micro-BPB or more with the band below zero, and the layers earn their place; within 5,000, the spec treats layers as optional and the ladder continues on rows alone; in between, a decision review.
 2. **Token ladder of the zero-layer rows model** (735M and the 2.09B reference TRAIN, 2^22 rows, three seeds at 735M), against the count tables at equal tokens (three-token 2,177,452 at 735M; the order-10 reference 1,432,318 at 2.09B). At 473k tok/s the 2.09B pass is about 75 minutes of one card. This is the budget rival and the first look at whether rows keep pace with counting as tokens grow. It replaces P4 as written.
 
