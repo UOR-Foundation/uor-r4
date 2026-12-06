@@ -12,7 +12,7 @@
 - **Superseded by Step 1 below: the per-stage shares are now measured (1.90× and 1.93× ceilings).** The first draft of this report inferred them from loop structure and one throughput figure; the inferred figures in the feasibility arithmetic are kept as written and marked "inferred".
 - **A subagent's first estimate said `(a) 0.9 to 1.05×` and treated the handoff as costly.** That assumed a fine-grained split. At the layer granularity it is about 0.2% of the work, as computed below (inferred, about 0.2%).
 
-## What the code does (read from main, `butterfly_kernels_v4.cu`)
+## What changed: nothing in code yet; what the code does today (read from main, `butterfly_kernels_v4.cu`)
 
 - One block of `min(dim, 256)` threads per sequence: `grid_dim = batch_size` (`cuda_backend.rs:824`). Batch 64 puts 64 blocks on 128 SMs.
 - Forward: `for t in 0..seq_len` (about line 2495), then inside it the layer loop and the head, the kv read and the loss. Backward: `for ti = seq_len − 1 down to 0` (line 2782).
@@ -38,10 +38,14 @@
 - **Memory-order bugs.** A missing fence gives an identical result on most runs and a wrong one rarely. The planted-defect gates and 20 repeated identity runs are the defence; they are in the ORDER.
 - **The kernel is about 1,000 lines with many shared-memory buffers.** Splitting by role is a mechanical change to the loop bounds, but it touches every layer call site.
 
-## Checks run
+## Checks run at the head
 
 - I read the lines cited above on main (the worktree at the head of PR 4559, which does not touch this kernel except the Givens table of E10).
 - I did not run anything on a GPU for this note. No number here is a measurement of the split.
+
+## Skills used
+
+- `native-space-cycle` (read): the design changes only which block runs which layer; every arithmetic step stays integer and bit-identical.
 
 ## Still open
 
@@ -53,7 +57,7 @@
 
 Right now each training sequence is processed by one group of GPU workers, which leaves half the GPU idle at our standard batch of 64. I looked for a way to use the idle half without changing any result. Splitting the work inside one step does not help, because the pieces are too small. But the model's ten layers can be run like an assembly line: one group does the first five layers for word t+1 while another does the last five for word t. The hand-off between them takes microseconds while each word takes milliseconds, so I expect a 1.5 to 1.8 times speedup. This is an estimate from reading the code, not a measurement. The next step is to measure how long each layer takes, and then build it.
 
-## Step 1 result: the measured stage balance (side build with clock counters, not merged)
+## Measurements: the measured stage balance (step 1, side build with clock counters, not merged)
 
 Wick, RTX 4090, nvcc 13.1, batch 64, 10 steps each, source = PR 4559's kernel plus 16 lines of `clock64()` counters read by thread 0 of blocks 0 to 3 ([diff](evidence/step1/kernel-side-build.diff), [script](evidence/step1/p512.sh), [raw PROF lines](evidence/step1/p512.prof.txt) and [p1024](evidence/step1/p1024.prof.txt)). The profiled build runs at 8,961 tok/s (d512 l10) and 10,017 tok/s (d1024 l6 sk64), about the same speed as the unprofiled kernel, so the counters do not distort the split. Each number is a share of one block's cycles for a whole sequence.
 
