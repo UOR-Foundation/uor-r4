@@ -811,6 +811,16 @@ pub fn kv_forward_rows(
             (hc.g, hc.g_pre) = gate.gate_of(h + 1, &n);
         }
     }
+    // Session rows (claude-511): a head with no picks has nothing to mix. Its gate is shut for
+    // the step and takes no gradient (`pre < 0` is outside the clamp's linear range).
+    let (g, g_pre) = if rows.is_some() && picked.is_empty() { (0, -1) } else { (g, g_pre) };
+    if rows.is_some() {
+        for hc in extra.iter_mut() {
+            if hc.picked.is_empty() {
+                (hc.g, hc.g_pre) = (0, -1);
+            }
+        }
+    }
     // The advancing copy (claude-463): step the last votes along the passage, then keep this
     // step's votes (the cursor if any survived, else the picks) for the next step. Each head
     // keeps its own cursor (claude-474). With a session-row filter the cursor is off (claude-511):

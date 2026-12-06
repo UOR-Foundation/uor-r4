@@ -35,7 +35,7 @@ use crate::butterfly_rotor_v3::{
     TANGENT_CLAMP_V3,
 };
 use crate::butterfly_kvread::{
-    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward, kv_head_slots,
+    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward_rows, kv_head_slots, KvRowFilter,
     kv_mix, kv_mix_heads, KvGateHead, KV_GATE_BIAS_INIT_MULTI_Q14, KV_MAX_HEADS,
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
@@ -45,7 +45,11 @@ use crate::butterfly_attn::{
 };
 #[cfg(feature = "butterfly-research")]
 use crate::butterfly_kvread::{kv_backward_step_research_trace,KvOriginalCreditStep};
+use crate::butterfly_session_rows::{SessionRows, SessionRowsConfig};
 use crate::{Error, Result};
+
+/// Session rows reset on token 0, the stream's BOS, as the read's memory does in training.
+const SESSION_ROWS_BOS: u16 = 0;
 
 #[path = "butterfly_source_training.rs"]
 mod source_training;
@@ -493,6 +497,41 @@ pub struct ButterflyV4Model {
     /// In-trunk causal integer sparsemax attention (claude-485). `None` keeps the model and its
     /// artifact bytes as before.
     pub attn: Option<TrunkAttnStack>,
+    /// Session rows (claude-511): when set, the copy read picks only from the computed candidate
+    /// positions and stays out of the residual. `None` keeps the model exactly as before.
+    // TODO(claude-511): serialize session-row config in the model file
+    pub session_rows: Option<SessionRowsConfig>,
+}
+
+/// The session-row state of one conversation stream beside the read's memory.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SessionRowsState {
+    pub rows: SessionRows,
+    /// The read step at which `rows` took position 0.
+    pub base_step: usize,
+    /// No token observed since the last reset.
+    pub fresh: bool,
+}
+
+impl SessionRowsState {
+    pub fn new(cfg: &SessionRowsConfig) -> Result<Self> {
+        let rows = SessionRows::new(cfg.clone()).map_err(|e| invalid(format!("session rows: {e:?}")))?;
+        Ok(Self { rows, base_step: 0, fresh: true })
+    }
+    pub fn reset(&mut self) {
+        self.rows.reset();
+        self.fresh = true;
+    }
+    /// Observe `token` at read step `step`; the candidates for predicting the next token.
+    fn observe(&mut self, token: u16, step: usize, bos: u16) -> Result<KvRowFilter<'_>> {
+        if self.fresh || token == bos {
+            self.base_step = step;
+            self.fresh = false;
+        }
+        let base_step = self.base_step;
+        let candidates = self.rows.observe(token).map_err(|e| invalid(format!("session rows: {e:?}")))?;
+        Ok(KvRowFilter { base_step, candidates })
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -507,6 +546,8 @@ pub struct ButterflyV4Session {
     pub kv_mem: KvMemory,
     /// The trunk attention's memories (empty when the model has none).
     pub attn_mem: AttnStackMemory,
+    /// Session-row state (`None` for a model without session rows).
+    pub rows: Option<SessionRowsState>,
 }
 
 impl ButterflyV4Session {
@@ -522,6 +563,9 @@ impl ButterflyV4Session {
         self.kv_mem.clear();
         self.attn_mem.reset();
         self.attn_mem.next_step = 0;
+        if let Some(r) = &mut self.rows {
+            r.reset();
+        }
     }
 }
 
@@ -1389,6 +1433,7 @@ impl ButterflyV4Model {
             lookback_emb: Vec::new(),
             kv: None,
             attn: None,
+            session_rows: None,
         })
     }
 
@@ -1593,6 +1638,26 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// Whether the copy read is restricted to session-row candidates (claude-511).
+    pub fn has_session_rows(&self) -> bool {
+        self.session_rows.is_some()
+    }
+
+    /// Restrict the copy read to the session-row candidates of `cfg` and keep it out of the
+    /// residual. Needs the read; sessions made before this call do not carry the state.
+    pub fn enable_session_rows(&mut self, cfg: SessionRowsConfig) -> Result<()> {
+        if self.kv.is_none() {
+            return Err(invalid("session rows need the in-context read"));
+        }
+        SessionRowsState::new(&cfg)?;
+        self.session_rows = Some(cfg);
+        Ok(())
+    }
+
+    fn new_rows_state(&self) -> Option<SessionRowsState> {
+        self.session_rows.as_ref().and_then(|c| SessionRowsState::new(c).ok())
+    }
+
     /// Whether this model has the conversation look-back read.
     pub fn has_lookback(&self) -> bool {
         !self.lookback_emb.is_empty()
@@ -1664,6 +1729,7 @@ impl ButterflyV4Model {
             lookback: ConversationLookback::new(),
             kv_mem: KvMemory::default(),
             attn_mem: AttnStackMemory::for_stack(self.attn.as_ref()),
+            rows: self.new_rows_state(),
         }
     }
 
@@ -1696,6 +1762,7 @@ impl ButterflyV4Model {
         shift_hist: &mut [Vec<i32>],
         kv_mem: &mut KvMemory,
         attn_mem: &mut AttnStackMemory,
+        rows: Option<&mut SessionRowsState>,
     ) -> Result<TokenV4StepCache> {
         if attn_mem.mems.len() != self.attn.as_ref().map_or(0, |s| s.blocks.len()) {
             return Err(invalid("trunk attention memory does not match the model"));
@@ -1855,7 +1922,13 @@ impl ButterflyV4Model {
 
         let mut x_pre_final = x;
         let kv = match &self.kv {
-            Some(kv) => Some(kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?),
+            Some(kv) => {
+                let filter = match rows {
+                    Some(st) => Some(st.observe(token, kv_mem.steps, SESSION_ROWS_BOS)?),
+                    None => None,
+                };
+                Some(kv_forward_rows(kv, kv_mem, &mut x_pre_final, emb_row, token, filter)?)
+            }
             None => None,
         };
         let (h_norm, rms_final) = rmsnorm_forward_fast_q15(&x_pre_final, &self.final_norm_q12);
@@ -1896,7 +1969,7 @@ impl ButterflyV4Model {
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
         let cache = self.forward_token_internal(
             token, lb_row, &mut session.carry, &mut session.shift_hist,
-            &mut session.kv_mem, &mut session.attn_mem,
+            &mut session.kv_mem, &mut session.attn_mem, session.rows.as_mut(),
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -1974,6 +2047,7 @@ impl ButterflyV4Model {
             &mut session.shift_hist,
             &mut session.kv_mem,
             &mut session.attn_mem,
+            session.rows.as_mut(),
         )?;
         session.tokens_seen += 1;
         Ok(cache
@@ -2008,6 +2082,7 @@ impl ButterflyV4Model {
             &mut session.shift_hist,
             &mut session.kv_mem,
             &mut session.attn_mem,
+            session.rows.as_mut(),
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -2305,6 +2380,8 @@ impl ButterflyV4Model {
         }
         // The read's memory spans this call only: it starts empty and a BOS hides it.
         let mut kv_mem = KvMemory::default();
+        // Session rows follow the same stream as the read's memory (claude-511).
+        let mut rows_state = self.new_rows_state();
         // The trunk attention's memories carry over from the caller when it gives them.
         let mut attn_local = AttnStackMemory::for_stack(self.attn.as_ref());
         let attn_mem: &mut AttnStackMemory = match attn_mem_in {
@@ -2338,7 +2415,7 @@ impl ButterflyV4Model {
             let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
             let cache =
                 self.forward_token_internal(
-                    tokens[t], lb_row, carry, shift_hist, &mut kv_mem, attn_mem,
+                    tokens[t], lb_row, carry, shift_hist, &mut kv_mem, attn_mem, rows_state.as_mut(),
                 )?;
             let tgt = tokens[t + 1];
             if usize::from(tgt) >= self.cfg.vocab {
@@ -4052,6 +4129,7 @@ impl ButterflyV4Model {
             lookback_emb,
             kv,
             attn,
+            session_rows: None,
         })
     }
 }
@@ -4484,6 +4562,8 @@ pub struct ButterflyV4FastSession {
     pub kv_last: Option<KvStepCache>,
     /// The trunk attention's memories (empty when the model has none).
     pub attn_mem: AttnStackMemory,
+    /// Session-row state (`None` for a model without session rows).
+    pub rows: Option<SessionRowsState>,
 }
 
 impl ButterflyV4FastSession {
@@ -4500,6 +4580,9 @@ impl ButterflyV4FastSession {
         self.kv_last = None;
         self.attn_mem.reset();
         self.attn_mem.next_step = 0;
+        if let Some(r) = &mut self.rows {
+            r.reset();
+        }
     }
 
     pub fn last_hidden_coarse_q15(&self) -> &[i32] {
@@ -4530,6 +4613,7 @@ pub struct ButterflyV4Prepared {
     head_proj_fine: PreparedLinearV4,
     layers: Vec<PreparedLayerV4>,
     kv: Option<KvRead>,
+    session_rows: Option<SessionRowsConfig>,
     attn: Option<TrunkAttnStack>,
     /// `attn.blocks` with their projections prepared (claude-497), one per block.
     attn_prep: Vec<PreparedAttn>,
@@ -4694,6 +4778,7 @@ impl ButterflyV4Prepared {
             head_proj_fine: PreparedLinearV4::from_lin(&m.head_proj_fine),
             layers,
             kv: m.kv.clone(),
+            session_rows: m.session_rows.clone(),
             attn: m.attn.clone(),
             attn_prep: m
                 .attn
@@ -4732,6 +4817,7 @@ impl ButterflyV4Prepared {
             kv_mem: KvMemory::default(),
             kv_last: None,
             attn_mem: AttnStackMemory::for_stack(self.attn.as_ref()),
+            rows: self.session_rows.as_ref().and_then(|c| SessionRowsState::new(c).ok()),
         }
     }
 
@@ -4928,7 +5014,11 @@ impl ButterflyV4Prepared {
         s.attn_mem.next_step += 1;
         if let Some(kv) = &self.kv {
             // The read allocates its cache; the trunk above stays allocation-free.
-            s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb, token)?);
+            let filter = match &mut s.rows {
+                Some(st) => Some(st.observe(token, s.kv_mem.steps, SESSION_ROWS_BOS)?),
+                None => None,
+            };
+            s.kv_last = Some(kv_forward_rows(kv, &mut s.kv_mem, &mut s.x, emb, token, filter)?);
         }
         rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
         self.head_proj_coarse.forward_into(&s.h_norm, &mut s.h_coarse);
@@ -7075,6 +7165,127 @@ mod kv_tests {
         check("kv.wk.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
         check("kv.wq.b_in", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
     }
+
+    // ---- session rows (claude-511): the copy read picks only from computed candidates
+
+    /// Every token is worth 20 bits, so any repeat clears the 18-bit threshold.
+    fn rows_cfg() -> SessionRowsConfig {
+        SessionRowsConfig::new(vec![20 << 20; 256], 16, vec![200, 201], vec![202, 203])
+    }
+
+    /// bos, user marker, "30 31" (name) 40 (value) 16 (full stop) 50 51 "30 31" 60, assistant
+    /// marker. Positions: name ends at 4, value at 5, the question's copy ends at 10.
+    const ROWS_STREAM: [u16; 14] = [0, 200, 201, 30, 31, 40, 16, 50, 51, 30, 31, 60, 202, 203];
+    /// The same shape with no repeated content token.
+    const ROWS_NO_REPEAT: [u16; 14] = [0, 200, 201, 30, 31, 40, 16, 50, 51, 52, 53, 60, 202, 203];
+
+    fn rows_model() -> ButterflyV4Model {
+        let mut m = live_copy_model();
+        m.enable_session_rows(rows_cfg()).unwrap();
+        m
+    }
+
+    #[test]
+    fn session_rows_model_picks_only_candidates_and_can_reach_the_value() {
+        let m = rows_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        for &t in &ROWS_STREAM {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+        }
+        assert_eq!(s.rows, f.rows, "reference and prepared sessions hold the same row state");
+        assert_eq!(s.kv_mem, f.kv_mem);
+        let base = f.rows.as_ref().unwrap().base_step;
+        let last = f.kv_last.as_ref().unwrap();
+        // Anchors: "30 31" ending at 10 (p = 4) and "30" at 9 (p = 3); candidates 4..=12.
+        assert!(!last.picked.is_empty());
+        assert!(!last.residual);
+        for &e in &last.picked {
+            let pos = f.kv_mem.entry_step[e] - base;
+            assert!((4..=12).contains(&pos), "pick at position {pos} is outside the candidate set");
+            assert_eq!(f.kv_mem.tokens[e], ROWS_STREAM[pos], "an entry stores the token of its own position");
+        }
+        // The value's entry (position 5, token 40) is one the read may pick.
+        let e5 = f.kv_mem.entry_step.iter().position(|&st| st - base == 5).unwrap();
+        assert_eq!(f.kv_mem.tokens[e5], 40);
+        // During the user message, before any repeat, there is nothing to pick.
+        let (mut s2, mut picks_before_repeat) = (p.new_session(), 0);
+        for &t in &ROWS_STREAM[..9] {
+            p.step_greedy(t, &mut s2).unwrap();
+            picks_before_repeat += s2.kv_last.as_ref().unwrap().picked.len();
+        }
+        assert_eq!(picks_before_repeat, 0);
+    }
+
+    #[test]
+    fn session_rows_model_no_repeat_gives_no_picks_and_no_vote() {
+        let m = rows_model();
+        let mut voteless = m.clone();
+        voteless.kv.as_mut().unwrap().copy = None;
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut sv, mut f) = (m.new_session(), voteless.new_session(), p.new_session());
+        for &t in &ROWS_NO_REPEAT {
+            let o = m.step(t, &mut s).unwrap();
+            let ov = voteless.step(t, &mut sv).unwrap();
+            p.step_greedy(t, &mut f).unwrap();
+            assert!(f.kv_last.as_ref().unwrap().picked.is_empty());
+            // No picks: the gate has nothing to mix, so the head says what it says without it.
+            assert_eq!(o.coarse_scores, ov.coarse_scores);
+            assert_eq!(o.fine_scores, ov.fine_scores);
+        }
+    }
+
+    #[test]
+    fn session_rows_model_read_stays_out_of_the_trunk() {
+        // live_kv_model has a non-zero output gain; under session rows it must not reach x.
+        let m = rows_model();
+        assert!(m.kv.as_ref().unwrap().o_gain_q12.iter().any(|&g| g != 0));
+        let plain = ButterflyV4Model::new(kv_cfg()).unwrap();
+        let with_residual = live_copy_model();
+        let (mut s, mut sp, mut sr) = (m.new_session(), plain.new_session(), with_residual.new_session());
+        let mut residual_moved = false;
+        for &t in &ROWS_STREAM {
+            let o = m.step(t, &mut s).unwrap();
+            let op = plain.step(t, &mut sp).unwrap();
+            let or = with_residual.step(t, &mut sr).unwrap();
+            assert_eq!(o.hidden_fine_q15, op.hidden_fine_q15, "the trunk equals a model with no read");
+            assert_eq!(o.hidden_coarse_q15, op.hidden_coarse_q15);
+            residual_moved |= or.hidden_fine_q15 != op.hidden_fine_q15;
+        }
+        assert!(residual_moved, "without session rows this model's read does enter the residual");
+    }
+
+    #[test]
+    fn session_rows_model_resets_on_bos_and_training_runs() {
+        let m = rows_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let two: Vec<u16> = ROWS_NO_REPEAT.iter().chain(&ROWS_STREAM).copied().collect();
+        for &t in &two {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+        }
+        // Position 0 is the second bos: the picks of the last step lie in its conversation.
+        let st = f.rows.as_ref().unwrap();
+        assert_eq!(st.base_step, ROWS_NO_REPEAT.len());
+        let last = f.kv_last.as_ref().unwrap();
+        assert!(!last.picked.is_empty());
+        for &e in &last.picked {
+            assert!((4..=12).contains(&(f.kv_mem.entry_step[e] - st.base_step)));
+        }
+        // The training forward takes the same path and gives the read's output gain no gradient.
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mask = vec![1u8; two.len()];
+        let mut st = m.new_session();
+        m.accumulate_sequence_grad_with_state(&two, &mask, &mut st.carry, &mut st.shift_hist, true, 0, &mut grad)
+            .unwrap();
+        let gkv = grad.g_kv.as_ref().unwrap();
+        assert!(gkv.o_gain.iter().all(|&g| g == 0));
+        assert!(gkv.copy_w.iter().any(|&g| g != 0), "the gate is credited through the vote");
+    }
+
 }
 
 #[cfg(test)]

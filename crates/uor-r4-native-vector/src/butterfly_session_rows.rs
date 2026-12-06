@@ -173,7 +173,7 @@ enum Marker {
 }
 
 /// Streaming candidate-set state for one conversation at a time.
-#[derive(Clone, Debug)]
+#[derive(Clone, Debug, PartialEq, Eq)]
 pub struct SessionRows {
     cfg: SessionRowsConfig,
     /// Position the next observed token takes.
