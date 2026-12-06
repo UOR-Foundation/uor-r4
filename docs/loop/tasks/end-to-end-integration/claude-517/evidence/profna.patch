@@ -1,5 +1,5 @@
---- docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu	2026-12-06 03:15:24
-+++ /private/tmp/claude-501/s/266031032781/scratchpad/e15/profna.cu	2026-12-06 03:28:31
+--- a/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
++++ b/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
 @@ -1,3 +1,9 @@
 +#define BFY_PROF_NOATOMIC 1
 +#define BFY_PROF 1

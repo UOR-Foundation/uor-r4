@@ -16,11 +16,11 @@ Shares are of the summed counters of block 0 across the run (the sections of one
 
 The key-gradient section (`PROF_MARK(12)` in `evidence/prof2-split.patch`) is one `if (tid == 0)` block per PKM head: for each of the 4 top-k entries it divides, then loops over `pkm_key_dim` (32 at d512, 64 at d1024) doing two `atomic_add_i64` and two clamped shared-memory updates per step. 8 heads × 4 entries × 32 × 4 operations = 4,096 serial operations per layer at d512, with 255 threads idle behind a barrier.
 
-If that section drops by 85% (an even split of its 4 × 2 × key_dim independent element updates over 256 threads, with the 4-entry chain kept in order per element), the layer-loop backward loses 32% (d512) or 35% (d1024). With the backward at 68–79% of the step that is a 22–28% shorter step, a **1.28–1.39×** speed-up, before any new barrier cost. The bar in `NEXT-ORDER-claude-518.md` is set well below that (1.15×) because the barriers added per head are not measured.
+If that section drops by 85% (an even split of its 4 × 2 × key_dim independent element updates over 256 threads, with the 4-entry chain kept in order per element), the layer-loop backward loses 32% (d512) or 35% (d1024). With the backward at 68–79% of the step that is a 22–28% shorter step, a **1.28–1.39×** speed-up. This is an upper bound: it multiplies a share of the layer-loop backward by the coordinator's share of the whole backward, and the layer loop is only part of that backward; the 85% removal is assumed, not derived; and the new barriers are not counted. The bar in `NEXT-ORDER-claude-518.md` is set well below that (1.15×) because the barriers added per head are not measured.
 
 ## Risks that could still kill the unit
 
-None for the measurement. The counters themselves add syncs, but the counter build trains at the same speed as main (9,139 / 9,140 vs 9,144 tok/s at d512; 10,292 vs 10,287 at d1024), so the shares are the real shares to within about 0.1%.
+None for the measurement. The counters themselves add syncs, but the counter build trains at the same speed as main (9,139 / 9,140 vs 9,144 tok/s at d512; 10,292 vs 10,287 at d1024), so the total overhead is about 0.1%. That does not bound how the time is spread across sections: the extra `__syncthreads()` at each mark removes some overlap between neighbouring sections, so individual shares carry an unmeasured error.
 
 ## Measurements
 
@@ -52,7 +52,7 @@ Whole PKM (1, 10, 11, 12): 48.7% at d512, 51.5% at d1024. Both recompute slots (
 
 ## Checks run at the head
 
-Status lines above read from `evidence/`; the three patches apply to the kernel as it is on main (they are diffs against it). Counter builds are not trained for quality: the numbers they print are timings.
+Status lines above read from `evidence/`; `git apply --check` passes for all three patches against the kernel on this branch (main at 2772a2f69). Counter builds are not trained for quality: the numbers they print are timings.
 
 ## Compute
 
