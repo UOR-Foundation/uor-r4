@@ -1,0 +1,18 @@
+claude-521 costs (all integers or measured values as printed)
+model | parameters | file bytes | PEAK_GPU_MIB | train tok/s stage1/2/3 (last printed) | stage wall s (1/2/3) | run wall s
+Z0 | 8477696 | 16963652 | 2064 | 502094/503202/506505 | 198/198/98 | 507
+Z18 | 32070656 | 64149572 | 3312 | 481413/484156/486847 | 208/206/102 | 532
+Z22 | 385965056 | 771938372 | 22224 | 472863/475106/475496 | 217/214/109 | 580
+
+pod: vast-64399076, 2 x RTX 5090, 1.775 USD/h, lease start 12:30:03Z, destroyed 13:28:29Z (uor-pod down, 'Deleted vast-64399076'); about 0.974 h = about 1.73 USD compute; the three full runs ran 13:10:04Z to 13:27:39Z (Z0 and Z22 in parallel on GPUs 0/1, Z18 after Z0 on GPU 0).
+Wick scoring was CPU only (4 pinned cores 12-15, nice 10), 0 USD.
+
+bench-cpu (claude-521 trainer built without CUDA on Wick, butterfly-v4 bench-cpu --ckpt MODEL --out JSON, taskset core 16, nice 10, 2 runs each; Z22 with the --features rows-2p22 build):
+model | cold open ms (run1/run2) | prepared-open breakdown | decode(128) tok/s (run1/run2) | replay diffs
+Z0 | 30 / 28 | run1: open=30ms (prep=2ms) | 46460 / 46276 | determinism 0, cuda_vs_cpu checked=false
+Z18 | 116 / 111 | run1: open=116ms (prep=11ms) | 36560 / 36178 | determinism 0, cuda_vs_cpu checked=false
+Z22 | 1411 / 1415 | run1: open=1411ms (prep=138ms) | 36240 / 35944 | determinism 0, cuda_vs_cpu checked=false
+(load on Wick during the bench: the scorer of Z22 was running on cores 12-15; the bench used core 16.)
+
+table size: Z18 3 blocks x 262144 rows x 30 i16 = 47,185,920 bytes; Z22 3 blocks x 4,194,304 rows x 30 i16 = 754,974,720 bytes (file tail).
+non-zero rows after training: see nonzero-rows.txt (saturated; not a usage measure).
