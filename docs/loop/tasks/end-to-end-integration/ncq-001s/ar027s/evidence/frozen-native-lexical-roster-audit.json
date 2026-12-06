@@ -1,0 +1,27 @@
+{
+  "result": {
+    "actor_value_pair_grid": {
+      "(0, 0)": 32,
+      "(0, 2)": 32,
+      "(0, 3)": 32,
+      "(2, 0)": 32,
+      "(2, 2)": 32,
+      "(2, 3)": 32,
+      "(3, 0)": 32,
+      "(3, 2)": 32,
+      "(3, 3)": 32
+    },
+    "complete_full_factorial": true,
+    "distinct_value_targets": 6,
+    "input_token_length_max": 35,
+    "input_token_length_min": 32,
+    "inputs": 288,
+    "raw_sha256": "4b32d4ec890599c5f7fd87a46a275fa19645f31372f519a6592dd4eb36a58b67",
+    "records": 291,
+    "roster_sha256": "c9e1909b1865877c0c3c535334fefa2e6f0343861e8ef5d71247fb77725155cc",
+    "source_writer_lag_verified": true
+  },
+  "schema": "ar027s/native-lexical-permutation-feasibility/1",
+  "scope": "saved original native 288 input rows; independent source/pair/factor census only",
+  "status": "PASS"
+}

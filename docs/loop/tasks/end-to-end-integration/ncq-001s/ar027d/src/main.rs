@@ -363,6 +363,204 @@ fn ar027j_actor_rank(
     }
     let _=tok;
 }
+/// AR027s deterministic TRAIN-only cross-lexical actor/value source roster.
+/// AR027s preregistered cheap first-gradient falsifier across original TRAIN
+/// lexical pairs. Original next-BPE only, no source-address gradient or update.
+fn ar027s_pilot_original_BPE(tok:&ByteBpeTokenizer,model:&ButterflyV4Model) {
+    let protocol=DialogueProtocol::literal_roles_v2(tok).unwrap();
+    let encoder=protocol.bind(tok).unwrap();
+    let mut examples=0usize;
+    let mut gradients=0usize;
+    for ap in [0usize,2,3] {
+      for vp in [0usize,2,3] {
+        for reverse in [false,true] {
+          let swap=reverse;
+          let actors=[ACTORS[ap*2],ACTORS[ap*2+1]];
+          let values=[VALUES[vp*2],VALUES[vp*2+1]];
+          let fact=|ix:usize|format!("{} carried the {}.",
+              actors[ix],values[ix^usize::from(swap)]);
+          let passage=if reverse {
+              format!("{} {}",fact(1),fact(0))
+          } else {
+              format!("{} {}",fact(0),fact(1))
+          };
+          for side in [0usize,1] {
+            let txt=format!("{} What did {} carry?",passage,actors[side]);
+            let encoded=encoder.encode_assistant_prefix(&[Message {
+                role:"user",content:&txt
+            }]);
+            assert_eq!(encoded.special_token_occurrences,0);
+            let ids=encoded.tokens.iter().map(|&x|u16::try_from(x).unwrap())
+                .collect::<Vec<_>>();
+            let targets=[seq(tok,&format!(" {}",values[usize::from(swap)])),
+                seq(tok,&format!(" {}",values[1^usize::from(swap)]))];
+            assert!(targets.iter().all(|x|x.len()==1));
+            assert_ne!(targets[0][0],targets[1][0]);
+            let mut source_steps=[0usize;2];
+            for j in 0..2 {
+                let matches=ids.iter().enumerate()
+                    .filter_map(|(i,&t)|(t==targets[j][0]).then_some(i))
+                    .collect::<Vec<_>>();
+                assert_eq!(matches.len(),1);
+                source_steps[j]=matches[0];
+                assert!(source_steps[j]>=4);
+            }
+            examples+=1;
+            let base=ButterflyV4Prepared::from_model(model).unwrap();
+            let mut session=base.new_session();
+            for &token in &ids {base.step_greedy(token,&mut session).unwrap();}
+            let q:[i32;KV_KEY_DIM]=session.kv_last.as_ref().unwrap()
+                .q_out[..KV_KEY_DIM].try_into().unwrap();
+            let mut scores=[0i32;2];
+            for j in 0..2 {
+                let mem=&session.kv_mem;
+                let entry=(mem.start..mem.keys.len())
+                    .find(|&e|mem.entry_step[e]==source_steps[j]).unwrap();
+                scores[j]=kv_score(&q,&mem.keys[entry]);
+            }
+            for wrong in [false,true] {
+                let target=targets[side^usize::from(wrong)][0];
+                let mut grad=ButterflyV4Grad::zeros_for(model);
+                let mut tokens=ids.clone();
+                tokens.push(target);
+                let mut mask=vec![0u8;tokens.len()];
+                *mask.last_mut().unwrap()=1;
+                let (loss,n,trace)=model.research_original_gradient_support_trace(
+                    &tokens,&mask,&mut grad).unwrap();
+                assert_eq!(n,1);
+                let supervised=trace.iter().find(|t|t.final_supervised).unwrap();
+                gradients+=1;
+                emit(json!({"stage":"AR027S_PILOT_ORIGINAL_BPE",
+                    "actor_pair_article":ap,"value_pair_article":vp,
+                    "reverse":reverse,"swap":swap,"side":side,
+                    "wrong_target":wrong,"original_target":targets[side][0],
+                    "actual_target":target,
+                    "prompt_sha256":sha(txt.as_bytes()),
+                    "prefix_sha256":sha(&ids.iter()
+                        .flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+                    "source_value_steps":source_steps,
+                    "source_writer_steps":[source_steps[0]-1,source_steps[1]-1],
+                    "original_native_actor_QK_scores":scores,
+                    "loss_original_masked_next_BPE":loss,
+                    "supervised_read_step":supervised.step,
+                    "original_dr_nonzero":supervised.dr_nonzero,
+                    "native_positive_support":supervised.sparse_support,
+                    "native_nonzero_dz":supervised.dz_nonzero,
+                    "native_q_product_post_nonzero":supervised.q_product_post_nonzero,
+                    "native_k_product_post_nonzero":supervised.k_product_post_nonzero,
+                    "no_source_label_gradient":true}));
+            }
+          }
+        }
+      }
+    }
+    assert_eq!(examples,36);
+    assert_eq!(gradients,72);
+    emit(json!({"stage":"AR027S_PILOT_COMPLETE",
+        "examples":examples,"original_BPE_gradients":gradients,
+        "original_model_frozen":true,"source_labels_posthoc_only":true,
+        "no_model_promotion":true,"S21_TEST_unopened":true}));
+}
+fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
+    original_checkpoint_unchanged:bool) {
+    let protocol=DialogueProtocol::literal_roles_v2(tok).unwrap();
+    let encoder=protocol.bind(tok).unwrap();
+    let actor_pairs=[0usize,2,3];
+    let value_pairs=[0usize,2,3];
+    let mut total=0usize;
+    let mut tokens_seen=std::collections::BTreeSet::new();
+    let mut roster_hash=Sha256::new();
+    let prepared=ButterflyV4Prepared::from_model(model).unwrap();
+    for &ap in &actor_pairs {
+      for &vp in &value_pairs {
+        for flip_actor in [false,true] {
+          for flip_value in [false,true] {
+            for reverse in [false,true] {
+              for swap in [false,true] {
+                let actors=[ACTORS[ap*2+usize::from(flip_actor)],
+                            ACTORS[ap*2+usize::from(!flip_actor)]];
+                let values=[VALUES[vp*2+usize::from(flip_value)],
+                            VALUES[vp*2+usize::from(!flip_value)]];
+                assert_ne!(actors[0],actors[1]);
+                assert_ne!(values[0],values[1]);
+                for side in [0usize,1] {
+                    let fact=|ix:usize|format!("{} carried the {}.",
+                        actors[ix],values[ix^usize::from(swap)]);
+                    let passage=if reverse {
+                        format!("{} {}",fact(1),fact(0))
+                    } else {
+                        format!("{} {}",fact(0),fact(1))
+                    };
+                    let txt=format!("{} What did {} carry?",passage,actors[side]);
+                    let encoded=encoder.encode_assistant_prefix(&[Message {
+                        role:"user",content:&txt
+                    }]);
+                    assert_eq!(encoded.special_token_occurrences,0);
+                    let ids=encoded.tokens.iter()
+                        .map(|&x|u16::try_from(x).unwrap()).collect::<Vec<_>>();
+                    assert_eq!(&ids[..4],&[0,55,2728,28]);
+                    let targets=[seq(tok,&format!(" {}",values[usize::from(swap)])),
+                        seq(tok,&format!(" {}",values[1^usize::from(swap)]))];
+                    assert!(targets.iter().all(|t|t.len()==1));
+                    assert_ne!(targets[0][0],targets[1][0]);
+                    let mut source_steps=[0usize;2];
+                    for j in 0..2 {
+                      let positions=ids.iter().enumerate().filter_map(|(i,&x)|
+                        (x==targets[j][0]).then_some(i)).collect::<Vec<_>>();
+                      assert_eq!(positions.len(),1,
+                        "Each value token appears exactly once in original TRAIN passage");
+                      source_steps[j]=positions[0];
+                      assert!(source_steps[j]>3);
+                    }
+                    let mut session=prepared.new_session();
+                    for &token in &ids {prepared.step_greedy(token,&mut session).unwrap();}
+                    let mem=&session.kv_mem;
+                    let q:[i32;KV_KEY_DIM]=session.kv_last.as_ref().unwrap()
+                        .q_out[..KV_KEY_DIM].try_into().unwrap();
+                    let mut source_score=[0i32;2];
+                    for j in 0..2 {
+                      let e=(mem.start..mem.keys.len())
+                        .find(|&e|mem.entry_step[e]==source_steps[j])
+                        .expect("native original causal actor value key");
+                      assert_eq!(mem.entry_step[e]-1,source_steps[j]-1);
+                      source_score[j]=kv_score(&q,&mem.keys[e]);
+                    }
+                    roster_hash.update(txt.as_bytes());
+                    roster_hash.update([0]);
+                    tokens_seen.insert(targets[side][0]);
+                    emit(json!({"stage":"AR027S_TRAIN_PERMUTATION_VALIDATE",
+                        "actor_pair_article":ap,"value_pair_article":vp,
+                        "actor_flip":flip_actor,"value_flip":flip_value,
+                        "reverse":reverse,"swap":swap,"side":side,
+                        "prompt_sha256":sha(txt.as_bytes()),
+                        "prefix_sha256":sha(&ids.iter()
+                            .flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+                        "original_prefix_token_count":ids.len(),
+                        "source_value_steps":source_steps,
+                        "source_writer_steps":[source_steps[0]-1,source_steps[1]-1],
+                        "actual_target_original_BPE":targets[side][0],
+                        "wrong_target_original_BPE":targets[1-side][0],
+                        "native_actor_QK_source_scores":source_score,
+                        "source_labels_posthoc_only":true}));
+                    total+=1;
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    assert_eq!(total,3*3*2*2*2*2*2);
+    emit(json!({"stage":"AR027S_VALIDATE_COMPLETE",
+        "rows":total,"actor_article_pairs":[0,2,3],
+        "value_article_pairs":[0,2,3],
+        "distinct_BPE_targets":tokens_seen.len(),
+        "roster_sha256":format!("{:x}",roster_hash.finalize()),
+        "checkpoint_unchanged":original_checkpoint_unchanged,
+        "research_transport_unversioned_not_serialized":true,
+        "source_labels_posthoc_only":true,
+        "S21_TEST_unopened":true,"no_model_promotion":true}));
+}
 fn angles(m: &ButterflyV4Model) -> Vec<i16> {
     m.kv.as_ref()
         .unwrap()
@@ -757,6 +955,14 @@ fn main() {
             "topology":coupling,"frozen_original_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
             "source_labels_only_posthoc_grading":true,
             "no_model_promotion":true,"S21_TEST_unopened":true}));
+        return;
+    }
+    if std::env::var_os("AR027S_PILOT_ORIGINAL_BPE").is_some() {
+        ar027s_pilot_original_BPE(&tok,&identity);
+        return;
+    }
+    if std::env::var_os("AR027S_VALIDATE_PERMUTATIONS").is_some() {
+        ar027s_validate_permutation_roster(&tok,&identity,sha(&model.to_bytes())==MODEL);
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
