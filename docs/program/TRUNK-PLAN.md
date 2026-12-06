@@ -84,3 +84,28 @@ Decision by this plan's rule for "Q1 DOES NOT SCALE": **the product-key memory s
 - Open, in order: table size against budget (claude-521); whether the layers add anything past the rows (claude-521); then, and only if a size gain is shown, one six-layer run at the larger table.
 - Parked: P4, P7, P8, and the M2 read line.
 
+## Zero-layer model at two table sizes (6 Dec, claude-521, PR #4606; numbers from the unit's evidence note, REPORT to follow)
+One seed (20261128), 250M tokens, DEV-tune micro-BPB, all targets.
+
+| model | score | against two-token table (2,392,245) | against three-token table (2,222,007) |
+|---|---|---|---|
+| Z0, no layers, no rows | 3,028,415 | +0.636 | +0.806 |
+| `sk16`, six layers, no rows | 2,557,539 | +0.165 | +0.336 |
+| X, six layers, 2^18 rows per length | 2,414,484 | +0.022 | +0.192 |
+| Z18, no layers, 2^18 rows | 2,413,474 | +0.021 | +0.191 |
+| **Z22, no layers, 2^22 rows** | **2,298,257** | **-0.094** (band -0.098 to -0.090) | +0.076 (band +0.072 to +0.081) |
+
+- **Layers: L-none.** Z18 minus X is -1,010 micro-BPB (paired band -3,632 to +1,714). At 2^18 rows the six layers add nothing net over the rows alone. The zero hides structure: on three-token windows owning 90% or more of their rows the layered model is 0.065 better; on windows holding no row and on absent windows the zero-layer model is 0.010 and 0.021 better.
+- **Size: S-yes on all three recorded conditions.** Sixteen times the rows buys 0.115 overall, 0.182 on low-share windows, 0.148 on windows seen 1 to 15 times. Every share class gains. This is the first model of the line below the two-token count table at equal tokens. It is one seed.
+- Still behind the three-token table by 0.076, and the table is still crowded at 2^22 (7.61M of 10.81M three-token targets hold both rows).
+- Costs: 386M parameters, 772 MB file, 22.2 GB peak GPU memory in training, 473k tok/s training, 36.1k tok/s decode on one Wick core, 1.4 s cold open, 360 bytes of rows read per token at either size.
+
+What this changes:
+- **Table size was a cause of the P0 miss**; row capacity was not (claude-520). Budget is still untested.
+- **The zero-layer rows model is the cheapest known point of the line by a wide margin**: it trains at 473k tok/s against 14k to 39k tok/s for the layered trunk (4090 and 5090 figures of claude-505), roughly twelve times or more, and decodes at 36k tok/s on one core against the native M1 figure of 1,498 tok/s, at the same quality as the layered model at 2^18. Under the standing priority on operation efficiency that makes it the base for the ladder until the layers show a gain.
+- C13 is still not met: a hashed table of rows read through a head is a count-like device. The claim it supports is "fixed bytes per token, no softmax, no matmul, count-table quality", not "beats counting".
+
+Next (two units, in parallel, each with its own ORDER):
+1. **The one six-layer run at 2^22 that S-yes earned** (same seed, compared with Z22 and X). claude-522, thresholds recorded in its ORDER before the run: the layered model better than Z22 by 20,000 micro-BPB or more with the band below zero, and the layers earn their place; within 5,000, the spec treats layers as optional and the ladder continues on rows alone; in between, a decision review.
+2. **Token ladder of the zero-layer rows model** (735M and the 2.09B reference TRAIN, 2^22 rows, three seeds at 735M), against the count tables at equal tokens (three-token 2,177,452 at 735M; the order-10 reference 1,432,318 at 2.09B). At 473k tok/s the 2.09B pass is about 75 minutes of one card. This is the budget rival and the first look at whether rows keep pace with counting as tokens grow. It replaces P4 as written.
+
