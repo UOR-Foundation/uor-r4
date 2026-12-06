@@ -1,0 +1,40 @@
+{
+  "runs": [
+    {
+      "counters": {
+        "combined_dp_nonzero": 29,
+        "dz_nonzero": 10,
+        "score_groups_nonuniform_dp_zero_dz": 0,
+        "score_groups_nonzero_dp": 24,
+        "score_groups_nonzero_dp_zero_dz": 19,
+        "score_groups_positive_sparse": 780,
+        "score_groups_processed": 780,
+        "score_groups_singleton": 403,
+        "score_groups_uniform_dp": 775
+      },
+      "records": 100,
+      "sha256": "36cb2f136457b41a187f38774b56276d89f5bab1f93f8b9f5641c93acfed9a2b",
+      "topology": "ring1",
+      "training_cases": 24
+    },
+    {
+      "counters": {
+        "combined_dp_nonzero": 24,
+        "dz_nonzero": 0,
+        "score_groups_nonuniform_dp_zero_dz": 0,
+        "score_groups_nonzero_dp": 24,
+        "score_groups_nonzero_dp_zero_dz": 24,
+        "score_groups_positive_sparse": 780,
+        "score_groups_processed": 780,
+        "score_groups_singleton": 338,
+        "score_groups_uniform_dp": 780
+      },
+      "records": 100,
+      "sha256": "605376e97355e42d7f0e40026c32fc2cee6377b42d83efa007df8d50ebd05cd8",
+      "topology": "ring7",
+      "training_cases": 24
+    }
+  ],
+  "schema": "ar027f/centering-mechanism-receipt/1",
+  "status": "PASS"
+}

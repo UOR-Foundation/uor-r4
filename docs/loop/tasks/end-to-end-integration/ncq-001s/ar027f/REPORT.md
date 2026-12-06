@@ -26,3 +26,21 @@ The wq_param_nonzero_after totals in the native per-step trace are cumulative gr
 **Integrity:** each of the two native runs emitted exactly 100 records (96 original gradient case records across 4 arms, seal, identity check, finite-difference probe, completion seal), exited 0, and passed their own SHA256 verification; copies were byte-compared against mirrored Plexpool. audit.py independently verifies census, pinned source hashes, frozen TRAIN split, all 24 true-target cases, native stage monotonicity, final no-promotion seals and observed first dead edge. The compact saved-only JSON is in evidence/fulltrain-gradient-audit.json; raw native JSONL and checksums are on fast NVMe and mirrored Plexpool. The audit does not recompute native BPTT or optimizer mathematical derivatives.
 
 **Next native falsifier:** add read-only counters for picked k, positive support, dp values, centered deltas and shifts on the original 24 TRAIN cases. Test whether a single selected source, equal read/copy gradients or hard-integer floor projection leads to zero dz. Do not change score-gradient mathematics until verified with original exact-kernel parity and negative controls. Do not promote model or claim learned relationship binding.
+
+## AR027f.1 exact native centering counterfactual (same frozen cases)
+
+A subsequent read-only native trace counted the selected read groups, singleton groups, uniformity of all selected dp values, and cases with nonzero dp but zero centered dz. It retained the exact model, tokenizer, original 24 TRAIN cases and unchanged native backward computation. Both runs exited 0, produced 100 JSONL receipts and passed SHA256 and mirrored-copy verification.
+
+| Actual native per-step selected-score group counts | ring1 | ring7 |
+| --- | ---: | ---: |
+| Groups evaluated | 780 | 780 |
+| Singleton selected groups | 403 | 338 |
+| Groups with any nonzero dp | 24 | 24 |
+| Groups with uniform dp | 775 | **780** |
+| Groups with nonzero dp and zero dz | 19 | **24** |
+| Groups with nonuniform dp yet zero dz | 0 | 0 |
+| Nonzero centered dz entries | **10** | **0** |
+
+**Resolved root mechanism within the observed gradient calculation:** All 780 ring7 selected-entry dp groups have uniform values, so their mean-subtracted dz is identically zero. Ring1 has five nonuniform groups producing ten nonzero dz entries. The earlier possibility that singleton top-k was uniquely responsible is refuted by this particular 24-case sample: ring7 has fewer singleton groups than ring1 (338 vs 403), yet every group has uniform dp. This is the exact observed mechanism, not an explanation of why the upstream readout produces uniform dp under ring7. The latter remains a separate causal research question. Do not change the sparsemax derivative or introduce fake gradients to force this branch to learn.
+
+Saved-only counter audit: evidence/centering-mechanism.json. Raw native receipts live on fast NVMe and mirrored Plexpool under ar027f1-centering-ring1 / ring7. No inference change, source oracle or promoted model.
