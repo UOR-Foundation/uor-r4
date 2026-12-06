@@ -47,7 +47,7 @@ claude-509 as specified did not reach its decision sets: anchor recall on A3 TRA
 - What it did buy: 0.143 to 0.145 over `sk16` at equal tokens, the largest single gain of the V4 line at this budget, at a parameter count under `sk64`.
 - What it did not show: any use of more than two tokens of context. On targets whose two-token context is absent from the training slice the arm is 0.237 behind the table.
 - Side arm S (rows addressed by 18 layer-0 carry signs, one seed): 0.115 worse than X. State addresses carry about a fifth of what token addresses carry at this budget.
-- Crowding: 35% of three-token and 57% of four-token DEV-tune windows share both rows with a more frequent training window (5.6% for two-token).
+- Crowding: 35% of three-token and 57% of four-token DEV-tune windows share both rows with a more frequent training window (5.6% for two-token). **These fractions are understated and under correction**: the collision tool counted the two probes of a length as separate tables although they share one block of rows (found by the claude-520 review, 6 Dec 12:00Z). Corrected numbers come with claude-520.
 - No model answers an everyday prompt (eight prompts, both arms and the control).
 
 Consequences for this plan:
