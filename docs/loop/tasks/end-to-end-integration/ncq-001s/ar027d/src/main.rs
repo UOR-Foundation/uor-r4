@@ -299,6 +299,62 @@ fn conditioners(m:&ButterflyV4Model)->Vec<[i16;2]> {
     m.kv.as_ref().unwrap().relation_transport.as_ref().unwrap()
       .local_conditioner.as_ref().map(|v|v.to_vec()).unwrap_or_default()
 }
+/// AR027p: paired original NTP gradients, true and swapped original BPE,
+/// on the SAME frozen causal native model and unmodified input. The actor source
+/// positions below are posthoc grading metadata, NEVER gradient targets.
+fn ar027p_paired_original_credit(model:&ButterflyV4Model,training:&[Case],topology:&str) {
+    assert_eq!(training.len(),24);
+    for pair in training.chunks_exact(2) {
+        assert_eq!(pair[0].side,0);
+        assert_eq!(pair[1].side,1);
+        for (index,c) in pair.iter().enumerate() {
+            for wrong in [false,true] {
+                let target=if wrong {pair[1-index].target} else {c.target};
+                let mut grad=ButterflyV4Grad::zeros_for(model);
+                let mut ids=c.ids.clone();
+                ids.push(target);
+                let mut mask=vec![0u8;ids.len()];
+                *mask.last_mut().unwrap()=1;
+                let (loss,n,trace)=model.research_original_gradient_support_trace(
+                    &ids,&mask,&mut grad).unwrap();
+                assert_eq!(n,1);
+                let by_step=trace.iter().map(|t|json!({
+                    "read_step":t.step,
+                    "final_supervised":t.final_supervised,
+                    "original_dr_nonzero":t.dr_nonzero,
+                    "original_read_copy_heads":t.o_copy_read_timing.iter().map(|h|json!({
+                        "head":h.head,"read_step":h.read_step,
+                        "selected_count":h.selected_count,
+                        "positive_support":h.positive_support,
+                        "writer_steps":h.writer_steps,
+                        "selected_weights_q15":h.selected_weights_q15,
+                        "copy_gate_q15":h.copy_gate_q15,
+                        "copy_grad_present":h.copy_grad_present,
+                        "copy_cursor_nonempty":h.copy_cursor_nonempty,
+                        "dr_nonzero":h.dr_nonzero,
+                        "read_dp":h.read_dp,"copy_dp":h.copy_dp,
+                        "combined_dp":h.combined_dp,"centered_dz":h.centered_dz
+                    })).collect::<Vec<_>>()
+                })).collect::<Vec<_>>();
+                emit(json!({"stage":"AR027P_PAIRED_ORIGINAL_BPE_CREDIT",
+                    "topology":topology,"article":c.article,
+                    "reverse":c.reverse,"swap":c.swap,"side":c.side,
+                    "wrong_target_control":wrong,"target_original_BPE":target,
+                    "correct_original_BPE":c.target,
+                    "other_actor_original_BPE":pair[1-index].target,
+                    "original_input_prefix_sha256":sha(&c.ids.iter().flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+                    "source_actor0_value_step":c.source0_step,
+                    "source_actor1_value_step":c.source1_step,
+                    "source_actor0_writer_step":c.source0_step-1,
+                    "source_actor1_writer_step":c.source1_step-1,
+                    "original_BPE_NTP_loss":loss,
+                    "native_original_BPTT_only":true,
+                    "physical_source_addresses_posthoc_grade_only":true,
+                    "steps":by_step}));
+            }
+        }
+    }
+}
 fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
     assert_eq!(training.len(), 24);
     if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
@@ -596,6 +652,15 @@ fn main() {
         for m in [&mut identity,&mut fixed,&mut local_control,&mut correct,&mut wrong,&mut global] {
             m.enable_research_cross_plane_coupling(stride).unwrap();
         }
+    }
+    if std::env::var_os("AR027P_PAIRED_CREDIT_ONLY").is_some() {
+        ar027p_paired_original_credit(&identity,&train,coupling);
+        emit(json!({"stage":"AR027P_PAIRED_CREDIT_COMPLETE",
+            "topology":coupling,"correct_and_wrong_each":24,
+            "frozen_original_model_unchanged":sha(&model.to_bytes())==MODEL,
+            "source_addresses_grading_only":true,
+            "no_model_promotion":true,"S21_TEST_unopened":true}));
+        return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
     // not an unverified source-identity-labelled gradient.
