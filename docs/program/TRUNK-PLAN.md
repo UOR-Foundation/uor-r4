@@ -41,3 +41,25 @@ claude-509 as specified did not reach its decision sets: anchor recall on A3 TRA
 
 ## Trained read ceiling probe (6 Dec, claude-514)
 **KILL by its recorded rule, $0.** A sentence-pooled read (question mean against one key per stated sentence, butterfly-class map fit offline on frozen f0 frames) elects the gold sentence on 93.7% of new-dialog and 90.6% of new-wording elections, but with the question swapped for another it still picks the original gold on 72.2% (chance 41%, allowance 5 points), so the control fails. Two defects of the ORDER are recorded in its REPORT: the control had no key-only baseline, and the gate did not include the existing trained read, which already wins the same elections at 91 to 92% on the claude-468 model. The blind gap of that family is a transfer gap, not an election failure on seen wordings. claude-515 is not ordered; no further read on frozen frames; the M2 read line is paused and waits on trunk quality (P0, P4, the claude-508 arms). The transfer question is first in line once a context-row trunk is frozen.
+
+## P0 result (6 Dec, claude-508, PR #4565)
+**CLOSED at this size and budget by its own rule (1).** Context rows (exact last 2, 3 and 4 tokens as the address, 262,144 rows per block) at 250M tokens read 2,414,484 / 2,413,053 / 2,413,654 micro-BPB on DEV-tune on three seeds, against the two-token count table's 2,392,245: +0.021 BPB behind, band above zero on every seed, 0.19 behind the three-token table. Share of the third token's value c = -0.13.
+- What it did buy: 0.143 to 0.145 over `sk16` at equal tokens, the largest single gain of the V4 line at this budget, at a parameter count under `sk64`.
+- What it did not show: any use of more than two tokens of context. On targets whose two-token context is absent from the training slice the arm is 0.237 behind the table.
+- Side arm S (rows addressed by 18 layer-0 carry signs, one seed): 0.115 worse than X. State addresses carry about a fifth of what token addresses carry at this budget.
+- Crowding: 35% of three-token and 57% of four-token DEV-tune windows share both rows with a more frequent training window (5.6% for two-token).
+- No model answers an everyday prompt (eight prompts, both arms and the control).
+
+Consequences for this plan:
+- **P4 (735M rung) is not earned and does not run.** P8 (1B run sheet) is not written. P6 may still measure serve speed on a rows model, since speed does not depend on the quality gate.
+- **P7 (state rows) loses its premise as written**: its one number (side arm S) is below exact rows, not above. It does not start without a new argument.
+- Q1 (claude-505) is interim: about -0.003 BPB per table doubling against a DOES NOT SCALE line of -0.063. If the final agrees, neither table family is the limiter at 250M tokens and the stock recipe.
+- Three rivals for the P0 miss are open and the unit could not separate them: table size, row capacity (30 numbers through the same head against a whole next-token distribution per context), and budget (still falling at the end).
+
+Next, in this order, each one decision:
+1. **Collided against uncollided split of the P0 tapes ($0, trunk-rows thread, already requested).** If the arm matches or beats the three-token table on uncollided windows, the miss is table size and a larger table is the next rung; if it is still at the two-token level there, size is not the cause.
+2. **Zero-layer model with rows (one run of about $2), the step this plan recorded for "P0 fails".** Rows help as much without layers: the layers add nothing past the rows and the trunk question is the value path, not depth. Rows help much less without layers: the layers are doing the work and the limit is elsewhere.
+3. Only after 1 and 2: one unit on row capacity or on budget, whichever they leave standing. No second address inside P0.
+
+The M2 read line stays paused. Its condition was a better trunk; this result means that condition is not met by context rows at 250M tokens, and the transfer question waits with it.
+
