@@ -6,7 +6,8 @@
 //! negative keys are the same windows around random stream positions. One vector per word, a
 //! window is the sum of its word vectors, the score is the cosine. Loss (default):
 //! `max(0, margin - cos(q, k+) + max_i cos(q, k-_i))`, the triplet hinge of Wieting et al. 2016.
-//! `--loss softmax` is the off-path reference: `-log softmax(cos / tau)` over the same keys.
+//! The only loss is the hinge (CHARTER 3.2: a normalised-exponential reference loss that an
+//! earlier commit carried was removed before it was ever run on the stream).
 //! The M2 wording tables are never read by the trainer.
 
 use super::*;
@@ -26,14 +27,12 @@ pub struct Params {
     pub max_gap: usize,
     pub negs: usize,
     pub margin: f32,
-    pub tau: f32,
     pub lr: f32,
-    pub softmax: bool,
 }
 
 impl Params {
     pub fn defaults() -> Self {
-        Self { dim: 256, epochs: 1, seed: 528, threads: 8, min_count: 16, top: 256, content: 2048, window: 8, min_gap: 16, max_gap: 512, negs: 8, margin: 0.4, tau: 0.1, lr: 0.05, softmax: false }
+        Self { dim: 256, epochs: 1, seed: 528, threads: 8, min_count: 16, top: 256, content: 2048, window: 8, min_gap: 16, max_gap: 512, negs: 8, margin: 0.4, lr: 0.05 }
     }
 }
 
@@ -167,15 +166,7 @@ fn step(table: &Table, ids: &[u32], pair: (u32, u32), p: &Params, rng: &mut Rng,
     let hard = (1..=p.negs).max_by(|&a, &b| s.cos[a].total_cmp(&s.cos[b])).unwrap_or(1);
     let first = s.cos[0] > s.cos[hard];
     s.g.fill(0.0);
-    let loss = if p.softmax {
-        let m = s.cos.iter().copied().fold(f32::MIN, f32::max);
-        let e: Vec<f32> = s.cos.iter().map(|c| ((c - m) / p.tau).exp()).collect();
-        let z: f32 = e.iter().sum();
-        for i in 0..=p.negs {
-            s.g[i] = (e[i] / z - if i == 0 { 1.0 } else { 0.0 }) / p.tau;
-        }
-        -(e[0] / z).max(1e-30).ln()
-    } else {
+    let loss = {
         let l = p.margin - s.cos[0] + s.cos[hard];
         if l > 0.0 {
             s.g[0] = -1.0;
@@ -319,18 +310,15 @@ fn params(args: &Args) -> Res<Params> {
         max_gap: args.num("max-gap", d.max_gap)?,
         negs: args.num("negs", d.negs)?,
         margin: f("margin", d.margin)?,
-        tau: f("tau", d.tau)?,
         lr: f("lr", d.lr)?,
-        softmax: match args.get("loss").unwrap_or("hinge") {
-            "hinge" => false,
-            "softmax" => true,
-            other => return Err(format!("--loss {other}: hinge or softmax")),
-        },
     })
 }
 
 pub fn cmd_train(args: &Args) -> Res<()> {
     let p = params(args)?;
+    if args.get("loss").is_some_and(|l| l != "hinge") {
+        return Err("--loss: only hinge exists".into());
+    }
     if p.negs == 0 || p.dim == 0 || p.window == 0 {
         return Err("--negs, --dim and --window must be positive".into());
     }
@@ -377,10 +365,10 @@ pub fn cmd_train(args: &Args) -> Res<()> {
         eprintln!("probe {probe} (rank {id}): {}", names.join(", "));
     }
     println!(
-        "{{\"kind\":\"train\",{head},\"shuffled\":{},\"loss\":\"{}\",\"dim\":{},\"epochs\":{},\"seed\":{},\"threads\":{},\"min_count\":{},\"top\":{},\"content\":{},\"window\":{},\"min_gap\":{},\"max_gap\":{},\"negs\":{},\"margin\":{},\"tau\":{},\"lr\":{},\"vocab\":{},\"pairs\":{},\"held_pairs\":{},\"held_first_before\":{:.4},\"held_first_after\":{:.4},\"epoch_loss\":{:?},\"target_words\":{},\"target_words_with_vector\":{},\"target_words_too_frequent\":{frequent},\"vectors_sha256\":\"{}\",\"seconds\":{:.1}}}",
+        "{{\"kind\":\"train\",{head},\"shuffled\":{},\"loss\":\"{}\",\"dim\":{},\"epochs\":{},\"seed\":{},\"threads\":{},\"min_count\":{},\"top\":{},\"content\":{},\"window\":{},\"min_gap\":{},\"max_gap\":{},\"negs\":{},\"margin\":{},\"lr\":{},\"vocab\":{},\"pairs\":{},\"held_pairs\":{},\"held_first_before\":{:.4},\"held_first_after\":{:.4},\"epoch_loss\":{:?},\"target_words\":{},\"target_words_with_vector\":{},\"target_words_too_frequent\":{frequent},\"vectors_sha256\":\"{}\",\"seconds\":{:.1}}}",
         shuffled.map_or("null".to_owned(), |s| s.to_string()),
-        if p.softmax { "softmax" } else { "hinge" },
-        p.dim, p.epochs, p.seed, p.threads, p.min_count, p.top, p.content, p.window, p.min_gap, p.max_gap, p.negs, p.margin, p.tau, p.lr,
+        "hinge",
+        p.dim, p.epochs, p.seed, p.threads, p.min_count, p.top, p.content, p.window, p.min_gap, p.max_gap, p.negs, p.margin, p.lr,
         tr.vocab.hash_of.len(), tr.pairs, tr.held, tr.held_before, tr.held_after, tr.loss,
         setup.words.len(), vectors.len(), sha256_hex(text.as_bytes()), started.elapsed().as_secs_f64()
     );
@@ -514,6 +502,48 @@ pub fn leak_report(stream: &[u64], head: &str) -> String {
     out
 }
 
+/// Bootstrap over attributes of a census file's per-attribute lines: for every reader, k and
+/// gated cell, the pooled rate, the 2.5 and 97.5 percentiles over 2,000 resamples of the
+/// attributes, and how many attributes are at 80% or more and at 20% or less.
+pub fn cmd_boot(args: &Args) -> Res<()> {
+    let path = args.need("in")?;
+    let text = std::fs::read_to_string(path).map_err(|e| format!("{path}: {e}"))?;
+    println!("{}", boot_report(&text, args.num("seed", 528)? as u64)?);
+    Ok(())
+}
+
+fn field<'a>(line: &'a str, key: &str) -> Option<&'a str> {
+    let at = line.find(&format!("\"{key}\":"))? + key.len() + 3;
+    let rest = &line[at..];
+    let rest = rest.strip_prefix('"').unwrap_or(rest);
+    Some(&rest[..rest.find(['"', ',', '}'])?])
+}
+
+pub fn boot_report(text: &str, seed: u64) -> Res<String> {
+    let mut rows: BTreeMap<(String, usize, String), BTreeMap<usize, (u64, u64)>> = BTreeMap::new();
+    for line in text.lines().filter(|l| l.contains("\"kind\":\"attr\"")) {
+        let get = |k: &str| field(line, k).ok_or(format!("attr line without {k}: {line}"));
+        let num = |k: &str| -> Res<u64> { get(k)?.parse().map_err(|_| format!("attr line: bad {k}: {line}")) };
+        let cell = get("cell")?;
+        if cell != "C2" && cell != "C3" {
+            continue;
+        }
+        rows.entry((get("reader")?.to_owned(), num("k")? as usize, cell.to_owned())).or_default().insert(num("attr")? as usize, (num("correct")?, num("n")?));
+    }
+    let mut out = String::new();
+    for ((reader, k, cell), d) in &rows {
+        let v: Vec<(u64, u64)> = d.values().copied().collect();
+        let pooled = |pick: &[(u64, u64)]| pick.iter().map(|x| x.0).sum::<u64>() as f64 / pick.iter().map(|x| x.1).sum::<u64>().max(1) as f64;
+        let mut rng = Rng(mix(seed, word_hash(format!("{reader} {k} {cell}").as_bytes())));
+        let mut bs: Vec<f64> = (0..2000).map(|_| pooled(&(0..v.len()).map(|_| v[rng.below(v.len())]).collect::<Vec<_>>())).collect();
+        bs.sort_unstable_by(f64::total_cmp);
+        let hi = v.iter().filter(|x| x.0 * 5 >= x.1 * 4).count();
+        let lo = v.iter().filter(|x| x.0 * 5 <= x.1).count();
+        let _ = writeln!(out, "{reader:12} k={k:2} {cell}: pooled {:.3} boot95 {:.3} {:.3} attrs {} at>=0.8 {hi} at<=0.2 {lo}", pooled(&v), bs[49], bs[1949], v.len());
+    }
+    Ok(out)
+}
+
 // ---------------------------------------------------------------- self-test
 
 /// Episodes `[statement core word of a] filler VALUE [filler x16..40] [ask core word of a]
@@ -561,29 +591,25 @@ pub fn selftest() -> Res<()> {
     let setup = build_setup();
     let cfg = Config { window: 1, top: 256, words: 16, min_cell: 300, ks: vec![8], seeds: vec![7], pool: (0..12).collect() };
     let mut results = Vec::new();
-    for (shuffled, softmax) in [(false, false), (true, false), (false, true)] {
+    for shuffled in [false, true] {
         let mut stream = paired_stream(11, 3_000_000);
         if shuffled {
             shuffle(&mut stream, 99);
         }
         // The 256 fillers are the most frequent words; the 64 values come next.
-        let p = Params { dim: 64, epochs: 3, threads: 2, min_count: 8, content: 256, softmax, ..Params::defaults() };
+        let p = Params { dim: 64, epochs: 3, threads: 2, min_count: 8, content: 256, ..Params::defaults() };
         let tr = train(&stream, &p);
         let external: External = vec![("M".to_owned(), tr.vectors(&setup.words, p.dim, p.top))];
         results.push((census(&stream, &cfg, "\"selftest\":true", &external, &mut std::io::sink())?, tr.held_before, tr.held_after));
     }
     let (planted, before, after) = &results[0];
     let (shuf, _, shuf_after) = &results[1];
-    let reference = &results[2].0;
     println!("pairing: held-out first {before:.3} -> {after:.3}; shuffled stream {shuf_after:.3}");
     for cell in ["C2", "C3"] {
-        let (k0, k2, m, ms, sm) = (rate(planted, "K0", cell), rate(planted, "K2", cell), rate(planted, "M", cell), rate(shuf, "M", cell), rate(reference, "M", cell));
-        println!("{cell}: K0 {k0:.3}  K2 {k2:.3}  M {m:.3}  M shuffled {ms:.3}  softmax reference {sm:.3}");
+        let (k0, k2, m, ms) = (rate(planted, "K0", cell), rate(planted, "K2", cell), rate(planted, "M", cell), rate(shuf, "M", cell));
+        println!("{cell}: K0 {k0:.3}  K2 {k2:.3}  M {m:.3}  M shuffled {ms:.3}");
         if m < 0.9 {
             return Err(format!("pairing not learned on {cell}: M {m:.3}"));
-        }
-        if sm < 0.9 {
-            return Err(format!("the softmax reference does not learn the pairing on {cell}: {sm:.3}"));
         }
         if k2 > k0 + 0.1 {
             return Err(format!("counting sees the planted pairing on {cell}: K2 {k2:.3} against K0 {k0:.3}"));
@@ -607,6 +633,21 @@ mod tests {
         let ids = [5, 0, 5, 1, 1, 5, 9, 0, 0, 9];
         // 5@2: gap 2 from 0 (pair). 5@5: gap 3 from 2 (pair). 9@9: gap 3 (pair). 1 and 0 are not content.
         assert_eq!(pointer_pairs(&ids, 10, &p), vec![(2, 0), (5, 2), (9, 6)]);
+    }
+
+    #[test]
+    fn boot_report_pools_and_brackets() {
+        let mut text = String::from("{\"kind\":\"setup\"}\n");
+        for a in 0..10 {
+            text.push_str(&format!("{{\"kind\":\"attr\",\"reader\":\"M\",\"k\":8,\"cell\":\"C2\",\"attr\":{a},\"correct\":{},\"n\":100}}\n", if a < 5 { 100 } else { 0 }));
+            text.push_str(&format!("{{\"kind\":\"attr\",\"reader\":\"M\",\"k\":8,\"cell\":\"C1\",\"attr\":{a},\"correct\":1,\"n\":100}}\n"));
+        }
+        let r = boot_report(&text, 1).unwrap();
+        assert_eq!(r.lines().count(), 1, "{r}");
+        assert!(r.contains("C2: pooled 0.500") && r.contains("attrs 10 at>=0.8 5 at<=0.2 5"), "{r}");
+        let lo: f64 = r.split_whitespace().nth(7).unwrap().parse().unwrap();
+        let hi: f64 = r.split_whitespace().nth(8).unwrap().parse().unwrap();
+        assert!(lo < 0.35 && hi > 0.65 && lo >= 0.0 && hi <= 1.0, "{r}");
     }
 
     #[test]

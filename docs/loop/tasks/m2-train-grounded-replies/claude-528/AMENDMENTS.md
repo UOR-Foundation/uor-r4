@@ -44,3 +44,10 @@ Readers that never see the question: 11.8 to 12.6% at k = 8 for every M and G.
 Negatives on the development set: no trained code beats counting on the same stream by more than a point (M4 55.6% against K2 55.1%), and the frequent-word fix alone (M2) changed nothing. The reference from a corpus about 80 times larger (GloVe, 6B words, counting with a least-squares fit, no softmax) is 24 points above both.
 
 Frozen for the recorded run: **M = M4** (`--top 32 --epochs 3 --window 16`, vector file `dev4.vec` sha256 4297c581…, trained before any recorded attribute was scored; the trainer does not read the tables). S: the same settings with `--loss softmax`. Planted defect: the same settings on the shuffled stream (`--shuffle-stream 99`). G: `glove.6B.300d.txt` sha256 a12599d4…. All four development trainings are used; no further training is allowed.
+
+## Amendment 3 (6 Dec 2026, about 20:25Z by the commit clock, before the recorded census)
+
+- **The softmax reference S is dropped and its code removed.** CHARTER 3.2 bars softmax "anywhere", losses included, and the owner's direction lock says "not even for training". The ORDER carried S as an off-path reference on the coordinator's bound; that was my error to write into an ORDER. It was never run on the stream (the session on the owner's machine declined it, correctly). Before removal it ran only inside this tool's self-test on a planted stream. The trainer now has the hinge only. The recorded census has no S row.
+- **Bootstrap over attributes** is computed by a new `boot` subcommand (reads the census file's per-attribute lines; 2,000 resamples). It was added after the recorded census started; the census itself ran on the binary frozen before (sha256 fb3e7079…), which this commit does not change in what it measures.
+- Clock: the times in the headings of amendments 1 and 2 run a few minutes ahead; the commit times are the record.
+- Planted defect, training side: the frozen settings on the shuffled stream found 162,538 pairs (against 4,069,549) and held-out pairs first 12.1% before, 10.9% after (chance 11.1%).

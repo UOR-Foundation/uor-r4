@@ -6,9 +6,10 @@
 //! lowercased).
 //!
 //! ```text
-//! claude528-codes train --tokenizer T.json --tokens S.tokens.u16 --out-vectors V.txt --loss hinge|softmax
+//! claude528-codes train --tokenizer T.json --tokens S.tokens.u16 --out-vectors V.txt
 //!     [--dim 256] [--epochs 1] [--seed 528] [--threads 8] [--min-count 16] [--content 2048]
 //! claude528-codes leak --tokenizer T.json --tokens S.tokens.u16
+//! claude528-codes boot --in run.jsonl [--seed 528]
 //! claude528-codes run --tokenizer T.json --tokens S.tokens.u16 [--header 64] --attrs 12..48 \
 //!     --seeds 20261128,20261205,20261206 --out run.jsonl [--shuffle-stream SEED] [--window 4]
 //!     [--top 256] [--n 4096] [--min-cell 2000] [--ks 8,36]
@@ -1028,7 +1029,8 @@ fn main() {
         Some("selftest") => cmd_selftest().and_then(|()| train::selftest()),
         Some("train") => Args::parse(&a[1..]).and_then(|x| train::cmd_train(&x)),
         Some("leak") => Args::parse(&a[1..]).and_then(|x| train::cmd_leak(&x)),
-        _ => Err("usage: claude528-codes run|train|leak|selftest (see the head of src/main.rs)".into()),
+        Some("boot") => Args::parse(&a[1..]).and_then(|x| train::cmd_boot(&x)),
+        _ => Err("usage: claude528-codes run|train|leak|boot|selftest (see the head of src/main.rs)".into()),
     };
     if let Err(e) = r {
         eprintln!("error: {e}");
