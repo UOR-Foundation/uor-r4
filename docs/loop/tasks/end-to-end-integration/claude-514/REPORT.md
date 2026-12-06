@@ -3,7 +3,7 @@
 - The trainer kernel can now run each sequence on a pair of blocks: one runs the embedding and the first half of the layers, the other the second half, the heads and the loss. The pair works as a wavefront over positions.
 - At batch 64 on d512 l10 it trains at **1.835×** the tok/s of main's kernel (three interleaved pairs: 1.835, 1.832, 1.839), on a clean rented 4090.
 - Every identity check gives the same model and step log as main's kernel: four configs on Wick, and 26 more runs on the pod.
-- Above the residency limit (batch 256 on a 4090) the launch falls back to main's kernel, bit-identical and not slower.
+- Above the residency limit (batch 65 and up on a 4090, measured in [claude-515](../claude-515/REPORT.md); the first version said 256 here and 128 below) the launch falls back to main's kernel, bit-identical and not slower.
 - Stage 1 (the feasibility note and the measured ceilings of 1.90× and 1.93×) is kept below.
 
 ## What did not work, first
@@ -57,7 +57,7 @@
 
 ## Risks that could still kill the unit
 
-- **Co-residency.** A spin-wait deadlocks if a partner block is never scheduled. 128 blocks fit on the GPU with room to spare (two blocks per SM), so on an unshared GPU both blocks are resident. With another process on the GPU, time-slicing preempts whole contexts, not single blocks, so the pair stays together. The unit adds a watchdog and E14-R tests runs next to a second GPU process. Launching cooperatively (`cuLaunchCooperativeKernel`) would make residency a checked guarantee; whether the current `cudarc` launch path exposes it is open.
+- **Co-residency.** A spin-wait deadlocks if a partner block is never scheduled. 128 blocks fill the 128 SMs exactly (the kernel uses 255 registers, one block per SM), so on an unshared GPU both blocks are resident up to batch 64 on a 4090 and the launch falls back to main's kernel for larger batches (corrected in claude-515). With another process on the GPU, time-slicing preempts whole contexts, not single blocks, so the pair stays together. The unit adds a watchdog and E14-R tests runs next to a second GPU process. Launching cooperatively (`cuLaunchCooperativeKernel`) would make residency a checked guarantee; whether the current `cudarc` launch path exposes it is open.
 - **Unequal stages.** If the per-layer time is not uniform, the pipeline runs at the speed of the slower stage. Step 1 measures it.
 - **BOS resets, start-up and end-of-kernel state cross the layer split** (found in the red-team, now in the ORDER with one writer and a pair barrier each).
 - **Memory-order bugs.** A missing fence gives an identical result on most runs and a wrong one rarely. The planted-defect gates and 20 repeated identity runs are the defence; they are in the ORDER.
@@ -155,7 +155,7 @@ Wick, RTX 4090, nvcc 13.1, batch 64, 10 steps each, source = PR 4559's kernel pl
 
 ## Still open
 
-- **Adopting the pair for training in other shapes.** At batch 128 and above on a 4090 the pair does not fit, so the launch falls back to main's kernel. The pair helps exactly where the GPU is half empty. A three- or four-stage pipeline would help at 256, and was not tried.
+- **Adopting the pair for training in other shapes.** Above batch 64 on a 4090 (85 on a 5090) the pair does not fit, so the launch falls back to main's kernel. The pair helps exactly where the GPU is half empty. A three- or four-stage pipeline would help at 256, and was not tried.
 - **The context-rows arm.** It adds work to each layer and may change the stage shares from the 48 / 52 split measured here. Step 1 needs repeating when claude-508's arm trains.
 - **A defect switch for the planted-defect runs.** The three defects are applied by `sed` and are not in the merged code. A later unit could add a build-time switch if the runs need to be repeated from main.
 - **The Cayley-Dickson feasibility note** (quaternion and octonion products for the feed-forward and projections) is queued behind this unit.
