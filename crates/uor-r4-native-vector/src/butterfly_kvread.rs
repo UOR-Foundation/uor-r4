@@ -408,6 +408,9 @@ pub fn kv_copy_fine(slots: &[(usize, i32)], cell: usize) -> [i32; KV_HEAD_CELLS]
 pub struct KvCopyGrad {
     pub dp: Vec<i64>,
     pub dg: i64,
+    /// Session rows (claude-511): the gate's own local-label term, added to the gate's
+    /// pre-clamp gradient whether or not the clamp is in its linear range. Zero elsewhere.
+    pub hinge: i64,
     /// Read heads `1 .. H` (claude-474), each with its own picks and gate; empty for one head.
     pub extra: Vec<KvCopyGrad>,
 }
@@ -420,12 +423,14 @@ impl KvCopyGrad {
             extra.push(Self {
                 dp: vec![0; s.len()],
                 dg: 0,
+                hinge: 0,
                 extra: Vec::new(),
             });
         }
         Self {
             dp: vec![0; slots[0].len()],
             dg: 0,
+            hinge: 0,
             extra,
         }
     }
@@ -1355,8 +1360,9 @@ fn kv_backward_step_with_trace(
         let max = gate.gate_max();
         for h in 0..heads {
             let (_, _, _, _, g_pre, _) = cache.head(h);
-            let dg = c.head(h).dg;
-            if (0..=max).contains(&g_pre) && dg != 0 {
+            let through = if (0..=max).contains(&g_pre) { c.head(h).dg } else { 0 };
+            let dg = through + c.head(h).hinge;
+            if dg != 0 {
                 let (gw, gb) = if h == 0 {
                     (&mut grad.copy_w, &mut grad.copy_b)
                 } else {

@@ -1054,6 +1054,11 @@ impl ButterflyV4AdamState {
 #[derive(Clone, Debug)]
 pub struct CopyVotes {
     pub g: i32,
+    /// The gate of the fine level. Equal to `g`, except under session rows (claude-511), where
+    /// the vote enters the head once: full (32768) if `g` is at least half, else none.
+    pub g_fine: i32,
+    /// Session rows: the fine level gives the gate no gradient and the gate has a local label.
+    pub once: bool,
     pub slots: Vec<(usize, i32)>,
     pub coarse: [i32; HIER_COARSE],
     /// Read heads `1 .. H` (claude-474); empty for one head.
@@ -1064,6 +1069,7 @@ pub struct CopyVotes {
 #[derive(Clone, Debug)]
 pub struct HeadVotes {
     pub g: i32,
+    pub g_fine: i32,
     pub slots: Vec<(usize, i32)>,
     pub coarse: [i32; HIER_COARSE],
 }
@@ -1072,6 +1078,11 @@ impl CopyVotes {
     /// The gate of every head, head 0 first.
     pub fn gates(&self) -> Vec<i32> {
         std::iter::once(self.g).chain(self.extra.iter().map(|h| h.g)).collect()
+    }
+
+    /// The fine-level gate of every head, head 0 first.
+    pub fn gates_fine(&self) -> Vec<i32> {
+        std::iter::once(self.g_fine).chain(self.extra.iter().map(|h| h.g_fine)).collect()
     }
 
     /// The sum of every head's gate (the one gate for one head).
@@ -1114,12 +1125,27 @@ impl CopyVotes {
     /// Mixed fine score of slot `f`, given `fine` from [`Self::fine`].
     pub fn mix_fine(&self, s: i32, fine: &[[i32; HIER_FINE]], f: usize) -> i32 {
         if self.extra.is_empty() {
-            return kv_mix(s, fine[0][f], self.g);
+            return kv_mix(s, fine[0][f], self.g_fine);
         }
-        let terms: Vec<(i32, i32)> = std::iter::once((fine[0][f], self.g))
-            .chain(self.extra.iter().zip(&fine[1..]).map(|(h, fc)| (fc[f], h.g)))
+        let terms: Vec<(i32, i32)> = std::iter::once((fine[0][f], self.g_fine))
+            .chain(self.extra.iter().zip(&fine[1..]).map(|(h, fc)| (fc[f], h.g_fine)))
             .collect();
         kv_mix_heads(s, &terms)
+    }
+}
+
+/// Half of the gate's range: at or above it the fine vote is let through under session rows.
+pub const SESSION_ROWS_GATE_HALF: i32 = 16384;
+/// Right shift of the gate's local-label term `(g - y * 32768)` (claude-511, fixed before any run).
+pub const SESSION_ROWS_HINGE_SHIFT: u32 = 3;
+
+fn fine_gate(g: i32, once: bool) -> i32 {
+    if !once {
+        g
+    } else if g >= SESSION_ROWS_GATE_HALF {
+        32768
+    } else {
+        0
     }
 }
 
@@ -1131,6 +1157,8 @@ pub fn copy_votes(
     vocab_perm: &[u16],
 ) -> Option<CopyVotes> {
     let (_, kvc) = (kv.and_then(|k| k.copy.as_ref())?, cache?);
+    // A read under a session-row filter is the one that stays out of the residual.
+    let once = !kvc.residual;
     let slots = kv_copy_slots(kvc, mem, vocab_perm);
     let coarse = kv_copy_coarse(&slots);
     let extra = kvc
@@ -1140,6 +1168,7 @@ pub fn copy_votes(
             let slots = kv_head_slots(&h.picked, &h.p, &h.cursor, mem, vocab_perm);
             HeadVotes {
                 g: h.g,
+                g_fine: fine_gate(h.g, once),
                 coarse: kv_copy_coarse(&slots),
                 slots,
             }
@@ -1147,6 +1176,8 @@ pub fn copy_votes(
         .collect();
     Some(CopyVotes {
         g: kvc.g,
+        g_fine: fine_gate(kvc.g, once),
+        once,
         slots,
         coarse,
         extra,
@@ -2496,9 +2527,21 @@ impl ButterflyV4Model {
                     dc = cg.mix_backward_heads(&dc, &c_raw, &v.coarse_all(), &gs, &slots, |slot| {
                         Some(slot / HIER_FINE)
                     });
-                    df = cg.mix_backward_heads(&df, &f_raw, fc, &gs, &slots, |slot| {
+                    let dg_coarse: Vec<i64> = (0..gs.len()).map(|h| cg.head(h).dg).collect();
+                    df = cg.mix_backward_heads(&df, &f_raw, fc, &v.gates_fine(), &slots, |slot| {
                         (slot / HIER_FINE == tgt_c).then_some(slot % HIER_FINE)
                     });
+                    if v.once {
+                        // The vote enters once: the gate learns from the coarse level and from
+                        // its own label, "a picked token is the next token".
+                        for (h, &dgc) in dg_coarse.iter().enumerate() {
+                            let y = slots[h].iter().any(|&(slot, w)| slot == tgt_slot && w > 0);
+                            let hinge = (i64::from(gs[h]) - if y { 32768 } else { 0 }) >> SESSION_ROWS_HINGE_SHIFT;
+                            let gr = if h == 0 { &mut cg } else { &mut cg.extra[h - 1] };
+                            gr.dg = dgc;
+                            gr.hinge = hinge;
+                        }
+                    }
                     copy_grads[t] = Some(cg);
                 }
 
@@ -7284,6 +7327,71 @@ mod kv_tests {
         let gkv = grad.g_kv.as_ref().unwrap();
         assert!(gkv.o_gain.iter().all(|&g| g == 0));
         assert!(gkv.copy_w.iter().any(|&g| g != 0), "the gate is credited through the vote");
+    }
+
+    /// A rows model whose gate is the constant `2 * b` (no input weights), clamped to 0..=32768.
+    fn rows_model_with_gate(b: i16) -> ButterflyV4Model {
+        let mut m = rows_model();
+        let gate = m.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        gate.w.iter_mut().for_each(|w| *w = 0);
+        gate.b_q14[0] = b;
+        m
+    }
+
+    fn last_votes(m: &ButterflyV4Model, stream: &[u16]) -> CopyVotes {
+        let p = ButterflyV4Prepared::from_model(m).unwrap();
+        let mut f = p.new_session();
+        for &t in stream {
+            p.step_greedy(t, &mut f).unwrap();
+        }
+        p.last_copy_votes(&f).unwrap()
+    }
+
+    #[test]
+    fn session_rows_model_vote_enters_the_fine_level_once() {
+        // Just under half: the coarse level still mixes with g, the fine level takes no vote.
+        let low = last_votes(&rows_model_with_gate(8191), &ROWS_STREAM);
+        assert!(low.once && !low.slots.is_empty());
+        assert_eq!((low.g, low.g_fine), (16382, 0));
+        // At half: the fine level takes the whole vote, not a second multiple of g.
+        let high = last_votes(&rows_model_with_gate(8192), &ROWS_STREAM);
+        assert_eq!((high.g, high.g_fine), (16384, 32768));
+        let fine = [[7i32; HIER_FINE]];
+        assert_eq!(low.mix_fine(1000, &fine, 0), 1000);
+        assert_eq!(high.mix_fine(1000, &fine, 0), 7);
+        // Without session rows the fine level mixes with the gate itself, as before.
+        let mut plain = live_copy_model();
+        let gate = plain.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        gate.w.iter_mut().for_each(|w| *w = 0);
+        gate.b_q14[0] = 8191;
+        let v = last_votes(&plain, &ROWS_STREAM);
+        assert!(!v.once);
+        assert_eq!((v.g, v.g_fine), (16382, 16382));
+    }
+
+    #[test]
+    fn session_rows_model_gate_label_reaches_a_clamped_gate() {
+        let grad_b = |b: i16, stream: &[u16]| {
+            let m = rows_model_with_gate(b);
+            let mut grad = ButterflyV4Grad::zeros_for(&m);
+            let mut st = m.new_session();
+            let mask = vec![1u8; stream.len()];
+            m.accumulate_sequence_grad_with_state(stream, &mask, &mut st.carry, &mut st.shift_hist, true, 0, &mut grad)
+                .unwrap();
+            grad.g_kv.as_ref().unwrap().copy_b[0]
+        };
+        // Gate shut below its linear range: the head gives it nothing, the label does. After the
+        // repeated "30" this model's read puts its weight on the entries of 51 and 50; here the
+        // next token is 51, so the vote is right: push g up. (A picked entry with zero weight is
+        // not in the vote and does not count: on ROWS_STREAM the same shut gate gets nothing.)
+        let hit: [u16; 14] = [0, 200, 201, 30, 31, 40, 16, 50, 51, 30, 51, 60, 202, 203];
+        assert!(grad_b(-1, &hit) < 0, "a right vote opens a shut gate");
+        assert_eq!(grad_b(-1, &ROWS_STREAM), 0);
+        // Gate saturated above its range: steps whose picks miss the next token push g down.
+        assert!(grad_b(20000, &ROWS_STREAM) > 0, "wrong picks close a saturated gate");
+        // No picks at all: the gate is held shut and has no label.
+        assert_eq!(grad_b(-1, &ROWS_NO_REPEAT), 0);
+        assert_eq!(grad_b(20000, &ROWS_NO_REPEAT), 0);
     }
 
 }
