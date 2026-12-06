@@ -74,6 +74,62 @@ fn native_competition_score(q: &[i32; KV_KEY_DIM], k: &[i32; KV_KEY_DIM]) -> i32
     else {round_shift_i64(i64::from(score),shift) as i32}
 }
 
+/// AR028k frozen RESEARCH-only key competition: original, original
+/// shift8, integer key-angle balance, or causal key displacement.
+#[cfg(feature="butterfly-research")]
+thread_local! {
+    static AR028K_KEY_GEOMETRY_MODE: std::cell::Cell<u32> =
+        const { std::cell::Cell::new(0) };
+}
+
+#[cfg(feature="butterfly-research")]
+pub fn research_set_native_key_geometry_mode(mode:u32) {
+    assert!(mode<=3,"AR028k frozen modes 0..3");
+    AR028K_KEY_GEOMETRY_MODE.with(|s|s.set(mode));
+}
+
+#[inline(always)]
+fn native_key_geometry_mode()->u32 {
+    #[cfg(feature="butterfly-research")]
+    {return AR028K_KEY_GEOMETRY_MODE.with(|s|s.get());}
+    #[cfg(not(feature="butterfly-research"))]
+    {0}
+}
+
+/// No actor/protocol source identity, output target, or causal writer label
+/// enters the research-only scorer. Only Q, K and previous physical K from
+/// the same causal head are available.
+#[inline]
+pub fn research_native_candidate_geometry_score(
+    q:&[i32;KV_KEY_DIM],k:&[i32;KV_KEY_DIM],
+    previous:Option<&[i32;KV_KEY_DIM]>
+)->i32{
+    match native_key_geometry_mode() {
+        0=>native_competition_score(q,k),
+        1=>round_shift_i64(i64::from(kv_score(q,k)),8) as i32,
+        2=>{
+            let sq=k.iter().map(|&v|{
+                let x=i64::from(v);
+                (x*x) as u64
+            }).sum::<u64>();
+            let norm=sq.isqrt().max(1);
+            let balanced=(i128::from(kv_score(q,k))*32768i128)/i128::from(norm);
+            let limited=balanced.clamp(i128::from(i32::MIN),i128::from(i32::MAX)) as i64;
+            round_shift_i64(limited,8) as i32
+        }
+        3=>{
+            let total=q.iter().enumerate().map(|(d,&v)|{
+                let prev=previous.map_or(0i64,|p|i64::from(p[d]));
+                i64::from(v)*(i64::from(k[d])-prev)
+            }).sum::<i64>();
+            let raw=round_shift_i64(total,KV_SCORE_SHIFT)
+                .clamp(i64::from(i32::MIN),i64::from(i32::MAX));
+            round_shift_i64(raw,8) as i32
+        }
+        _=>unreachable!("frozen research-only key geometry mode")
+    }
+}
+
 /// The top `min(K, scores.len())` entries by score, descending; ties go to the lower index.
 /// Returns `(index, score)` pairs in that order.
 pub fn kv_top_k(scores: &[i32]) -> Vec<(usize, i32)> {
@@ -788,7 +844,11 @@ pub fn kv_forward_rows(
             None => (mem.start..keys.len()).collect(),
             Some(f) => (mem.start..keys.len()).filter(|&e| f.admits(mem, e)).collect(),
         };
-        let scores: Vec<i32> = cand.iter().map(|&e| native_competition_score(&q, &keys[e])).collect();
+        let scores: Vec<i32> = cand.iter().map(|&e|
+            research_native_candidate_geometry_score(
+                &q,&keys[e],if e>mem.start{Some(&keys[e-1])}else{None}
+            )
+        ).collect();
         let top = kv_top_k(&scores);
         let picked: Vec<usize> = top.iter().map(|&(i, _)| cand[i]).collect();
         let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();

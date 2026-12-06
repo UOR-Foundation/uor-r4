@@ -832,6 +832,187 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
 /// The same physically selected K64, causal writer steps and copied token IDs
 /// remain unchanged. Original and explicitly copy-disabled model branches
 /// are separated, and all original true/wrong hierarchical losses are native.
+/// Original frozen native UORBFY04 source key geometry, source identity is
+/// used ONLY after the original model has selected its memory entries.
+fn ar028k_native_key_geometry(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,topology:&str){
+    use uor_r4_native_vector::butterfly_kvread::{
+        research_set_native_key_geometry_mode,research_set_native_score_shift,
+        research_native_candidate_geometry_score,kv_score,kv_top_k,kv_sparsemax
+    };
+    let train=cases(tok,&[0,2,3]);
+    assert_eq!(train.len(),24);
+    assert!(matches!(topology,"ring1"|"ring7"));
+    for mode in [0u32,1,2,3] {
+        research_set_native_score_shift(0);
+        research_set_native_key_geometry_mode(mode);
+        let prepared=ButterflyV4Prepared::from_model(model).unwrap();
+        let mut paired=std::collections::BTreeMap::<(usize,bool,bool),[bool;2]>::new();
+        let mut generated=std::collections::BTreeMap::<(usize,bool,bool),[bool;2]>::new();
+        let mut tp=0usize;
+        let mut win=0usize;
+        let mut protocol_win=0usize;
+        let mut greedy_good=0usize;
+        let mut mass=[0i64;4];
+        let mut losses=[0u64;2];
+        for pair in train.chunks_exact(2) {
+          assert_eq!(pair[0].side,0);assert_eq!(pair[1].side,1);
+          for (ix,c) in pair.iter().enumerate() {
+            let wrong=pair[1-ix].target;
+            assert_ne!(wrong,c.target);
+            let mut fast=prepared.new_session();
+            let mut predicted=0u16;
+            for &token in &c.ids {predicted=prepared.step_greedy(token,&mut fast).unwrap();}
+            let mut slow=model.new_session();
+            for &token in &c.ids[..c.ids.len()-1]{model.step(token,&mut slow).unwrap();}
+            let last=*c.ids.last().unwrap();
+            let true_probe=model.research_native_target_loss_probe(last,c.target,&mut slow.clone()).unwrap();
+            let wrong_probe=model.research_native_target_loss_probe(last,wrong,&mut slow.clone()).unwrap();
+            let original_step=model.step(last,&mut slow).unwrap();
+            assert_eq!(predicted,original_step.greedy_token);
+            assert_eq!(true_probe.loss,true_probe.coarse_loss+true_probe.fine_loss);
+            assert_eq!(wrong_probe.loss,wrong_probe.coarse_loss+wrong_probe.fine_loss);
+            let cache=fast.kv_last.as_ref().unwrap();
+            let mem=&fast.kv_mem;
+            let asked=if c.side==0{c.source0_step}else{c.source1_step};
+            let other=if c.side==0{c.source1_step}else{c.source0_step};
+            let protocol_step=4usize;
+            let mut head_data=Vec::new();
+            for head in 0..(1+cache.extra.len()) {
+                let (pick,z,p)=if head==0 {
+                    (&cache.picked,&cache.z,&cache.p)
+                }else{
+                    let c=&cache.extra[head-1];
+                    (&c.picked,&c.z,&c.p)
+                };
+                let q:[i32;64]=cache.q_out[head*64..(head+1)*64].try_into().unwrap();
+                let keys=if head==0{&mem.keys}else{&mem.keys_x[head-1]};
+                let candidates=(mem.start..keys.len()).collect::<Vec<_>>();
+                let source_steps=candidates.iter().map(|&e|mem.entry_step[e]).collect::<Vec<_>>();
+                let source_keys=candidates.iter().map(|&e|keys[e].to_vec()).collect::<Vec<_>>();
+                let raw=candidates.iter().map(|&e|kv_score(&q,&keys[e])).collect::<Vec<_>>();
+                let scores=candidates.iter().map(|&e|research_native_candidate_geometry_score(
+                    &q,&keys[e],if e>mem.start{Some(&keys[e-1])}else{None}
+                )).collect::<Vec<_>>();
+                let top=kv_top_k(&scores);
+                let actual_picked=top.iter().map(|&(i,_)|candidates[i]).collect::<Vec<_>>();
+                let actual_z=top.iter().map(|&(_,s)|s).collect::<Vec<_>>();
+                let (actual_p,_)=kv_sparsemax(&actual_z);
+                assert_eq!(&actual_picked,pick);
+                assert_eq!(&actual_z,z);
+                assert_eq!(&actual_p,p);
+                let picked_steps=pick.iter().map(|&e|mem.entry_step[e]).collect::<Vec<_>>();
+                let mut categories=[0i64;4];
+                for (&e,&weight) in pick.iter().zip(p) {
+                    if weight<=0{continue;}
+                    let step=mem.entry_step[e];
+                    let index=if step==asked{0}else if step==other{1}
+                        else if step==protocol_step{2}else{3};
+                    categories[index]+=i64::from(weight);
+                }
+                if head==0 {
+                    for j in 0..4{mass[j]+=categories[j];}
+                }
+                head_data.push(json!({
+                    "head":head,"query64":q.to_vec(),
+                    "candidate_entry_indices":candidates,
+                    "candidate_entry_steps":source_steps,
+                    "candidate_key64":source_keys,
+                    "candidate_raw_q18_score":raw,
+                    "candidate_competition_score":scores,
+                    "selected_entry_indices":actual_picked,
+                    "selected_entry_steps":picked_steps,
+                    "selected_competition_scores":actual_z,
+                    "selected_Q15_weight":actual_p,
+                    "posthoc_category_mass_Q15":{
+                        "asked":categories[0],"other_actor":categories[1],
+                        "protocol":categories[2],"other_prefix":categories[3]
+                    }
+                }));
+            }
+            let asked_win=cache.picked.first().map_or(false,|&e|mem.entry_step[e]==asked);
+            let protocol_first=cache.picked.first().map_or(false,|&e|mem.entry_step[e]==protocol_step);
+            let positive=cache.picked.iter().zip(&cache.p)
+                .any(|(&e,&w)|w>0 && mem.entry_step[e]==asked);
+            tp+=usize::from(positive);
+            win+=usize::from(asked_win);
+            protocol_win+=usize::from(protocol_first);
+            greedy_good+=usize::from(predicted==c.target);
+            losses[0]+=true_probe.loss;
+            losses[1]+=wrong_probe.loss;
+            let key=(c.article,c.reverse,c.swap);
+            paired.entry(key).or_insert([false;2])[c.side]=asked_win;
+            generated.entry(key).or_insert([false;2])[c.side]=predicted==c.target;
+            assert_eq!(true_probe.v_original_mixed_coarse_scores,
+                wrong_probe.v_original_mixed_coarse_scores);
+            let true_slot=usize::from(model.vocab_perm[usize::from(c.target)]);
+            let wrong_slot=usize::from(model.vocab_perm[usize::from(wrong)]);
+            emit(json!({"stage":"AR028K_NATIVE_SOURCE_CASE",
+                "topology":topology,"mode":mode,"article":c.article,
+                "reverse":c.reverse,"swap":c.swap,"side":c.side,
+                "prefix_sha256":sha(&c.ids.iter().flat_map(|&v|v.to_le_bytes()).collect::<Vec<_>>()),
+                "true_BPE":c.target,"wrong_BPE":wrong,
+                "asked_source_entry_step":asked,"other_actor_entry_step":other,
+                "protocol_entry_step":protocol_step,
+                "native_greedy_BPE":predicted,
+                "true_original_NTP_loss":true_probe.loss,
+                "wrong_original_NTP_loss":wrong_probe.loss,
+                "true_original_coarse_loss":true_probe.coarse_loss,
+                "true_original_fine_loss":true_probe.fine_loss,
+                "wrong_original_coarse_loss":wrong_probe.coarse_loss,
+                "wrong_original_fine_loss":wrong_probe.fine_loss,
+                "true_target_slot":true_slot,
+                "wrong_target_slot":wrong_slot,
+                "mixed_coarse_scores":true_probe.v_original_mixed_coarse_scores,
+                "mixed_true_fine_scores":true_probe.v_original_mixed_fine_scores_for_target_cell,
+                "mixed_wrong_fine_scores":wrong_probe.v_original_mixed_fine_scores_for_target_cell,
+                "requested_actor_positive_Q15":positive,
+                "requested_actor_TOP1":asked_win,
+                "protocol_TOP1":protocol_first,
+                "native_heads":head_data,
+                "source_labels_posthoc_only":true
+            }));
+          }
+        }
+        let reciprocal=paired.values().filter(|b|b[0]&&b[1]).count();
+        let reciprocal_gen=generated.values().filter(|b|b[0]&&b[1]).count();
+        assert_eq!(paired.len(),12);
+        let mut ordinary4=0u64;
+        let mut ordinary_correct=0usize;
+        for (i,text) in ORDINARY16[..4].iter().enumerate(){
+            let ids=seq(tok,text);
+            let target=*ids.last().unwrap();
+            let (pred,loss,_,_,_)=eval(model,&prepared,&ids[..ids.len()-1],target);
+            ordinary4+=loss;
+            ordinary_correct+=usize::from(pred==target);
+            emit(json!({"stage":"AR028K_NATIVE_ORDINARY4",
+                "topology":topology,"mode":mode,"index":i,
+                "target":target,"actual_greedy":pred,
+                "native_true_BPE_loss":loss,"not_S21_TEST":true}));
+        }
+        emit(json!({"stage":"AR028K_NATIVE_MODE_SUMMARY",
+            "topology":topology,"mode":mode,"cases":24,"reciprocal_pairs":12,
+            "asked_positive":tp,"asked_TOP1":win,"protocol_TOP1":protocol_win,
+            "Q15_mass_asked":mass[0],"Q15_mass_other_actor":mass[1],
+            "Q15_mass_protocol":mass[2],"Q15_mass_other_prefix":mass[3],
+            "reciprocal_asked_TOP1":reciprocal,
+            "native_correct_greedy_BPE":greedy_good,
+            "reciprocal_correct_greedy_BPE":reciprocal_gen,
+            "native_true_NTP_sum":losses[0],
+            "native_wrong_NTP_sum":losses[1],
+            "ordinary4_loss":ordinary4,
+            "ordinary4_correct":ordinary_correct,
+            "zero_training_original_model":true}));
+    }
+    research_set_native_key_geometry_mode(0);
+    research_set_native_score_shift(0);
+    emit(json!({"stage":"AR028K_NATIVE_COMPLETE",
+        "topology":topology,"mode_count":4,
+        "native_actor_queries_per_mode":24,
+        "research_modes_reset":true,
+        "original_checkpoint_untouched":true,
+        "S21_TEST_unopened":true,
+        "no_training_or_promotion":true}));
+}
 fn ar028i_original_physical_value_swap(
     tok:&ByteBpeTokenizer, model:&ButterflyV4Model,topology:&str) {
     assert!(matches!(topology,"ring1"|"ring7"));
@@ -2550,6 +2731,10 @@ fn main() {
     }
     if std::env::var_os("AR027U_EMBEDDING_DUALITY_ONLY").is_some() {
         ar027u_original_output_duality(&tok,&identity,coupling);
+        return;
+    }
+    if std::env::var_os("AR028K_NATIVE_SOURCE_COMPETITION").is_some() {
+        ar028k_native_key_geometry(&tok,&identity,coupling);
         return;
     }
     if std::env::var_os("AR028I_NATIVE_ACTOR_VALUE_SWAP").is_some() {
