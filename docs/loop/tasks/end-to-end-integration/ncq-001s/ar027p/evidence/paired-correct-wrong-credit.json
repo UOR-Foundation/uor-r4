@@ -1,0 +1,2693 @@
+{
+  "runs": [
+    {
+      "paired_cases": 24,
+      "paired_details": [
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            14914
+          ],
+          "correct_copy_dp": [
+            14455
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            459
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2128841,
+          "original_wrong_NTP_loss": 2302026,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            29,
+            27,
+            30,
+            2,
+            19,
+            9,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14804
+          ],
+          "wrong_copy_dp": [
+            14455
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            349
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13965
+          ],
+          "correct_copy_dp": [
+            13645
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            320
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2314868,
+          "original_wrong_NTP_loss": 2042168,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            26,
+            19,
+            2,
+            9,
+            7,
+            28,
+            29
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14055
+          ],
+          "wrong_copy_dp": [
+            13645
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            410
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            14804
+          ],
+          "correct_copy_dp": [
+            14449
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            355
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2317172,
+          "original_wrong_NTP_loss": 2104769,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            29,
+            27,
+            30,
+            9,
+            2,
+            19,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14910
+          ],
+          "wrong_copy_dp": [
+            14449
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            461
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            14101
+          ],
+          "correct_copy_dp": [
+            13696
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            405
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2046614,
+          "original_wrong_NTP_loss": 2335697,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            26,
+            7,
+            2,
+            19,
+            28,
+            29,
+            9
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14016
+          ],
+          "wrong_copy_dp": [
+            13696
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            320
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12214
+          ],
+          "correct_copy_dp": [
+            12353
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            -139
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2155600,
+          "original_wrong_NTP_loss": 2288362,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            29,
+            27,
+            30,
+            2,
+            19,
+            8,
+            26
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            11945
+          ],
+          "wrong_copy_dp": [
+            12353
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            -408
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            11758
+          ],
+          "correct_copy_dp": [
+            12147
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            -389
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2382086,
+          "original_wrong_NTP_loss": 2059386,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            26,
+            28,
+            8,
+            2,
+            6,
+            29,
+            5
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12025
+          ],
+          "wrong_copy_dp": [
+            12147
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            -122
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            11917
+          ],
+          "correct_copy_dp": [
+            12330
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            -413
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2287074,
+          "original_wrong_NTP_loss": 2172460,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            29,
+            27,
+            30,
+            19,
+            2,
+            8,
+            4
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12188
+          ],
+          "wrong_copy_dp": [
+            12330
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            -142
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12225
+          ],
+          "correct_copy_dp": [
+            12347
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            -122
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2009262,
+          "original_wrong_NTP_loss": 2374303,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            26,
+            6,
+            8,
+            2,
+            28,
+            19,
+            5
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            11956
+          ],
+          "wrong_copy_dp": [
+            12347
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            -391
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13310
+          ],
+          "correct_copy_dp": [
+            13149
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            161
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1977934,
+          "original_wrong_NTP_loss": 2079167,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 10,
+          "physical_writer_steps": [
+            3,
+            31,
+            10,
+            29,
+            32,
+            17,
+            20,
+            13
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12826
+          ],
+          "wrong_copy_dp": [
+            13149
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            -323
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12698
+          ],
+          "correct_copy_dp": [
+            13031
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            -333
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2047383,
+          "original_wrong_NTP_loss": 1973303,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 10,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            29,
+            27,
+            10,
+            20,
+            17,
+            30,
+            22
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13199
+          ],
+          "wrong_copy_dp": [
+            13031
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            168
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12705
+          ],
+          "correct_copy_dp": [
+            13035
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            -330
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2092734,
+          "original_wrong_NTP_loss": 1983954,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 10,
+          "physical_writer_steps": [
+            3,
+            31,
+            10,
+            29,
+            32,
+            17,
+            2,
+            20
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13200
+          ],
+          "wrong_copy_dp": [
+            13035
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            165
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12859
+          ],
+          "correct_copy_dp": [
+            12699
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            160
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1947629,
+          "original_wrong_NTP_loss": 2053773,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 10,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            29,
+            27,
+            10,
+            20,
+            17,
+            30,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12369
+          ],
+          "wrong_copy_dp": [
+            12699
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            -330
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12129
+          ],
+          "correct_copy_dp": [
+            12026
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            103
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1984535,
+          "original_wrong_NTP_loss": 2082229,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            8,
+            31,
+            6,
+            4,
+            29,
+            32,
+            5
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12218
+          ],
+          "wrong_copy_dp": [
+            12026
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            192
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": true,
+          "copy_dp_changes_under_target": true,
+          "correct_centered_dz": [
+            1172765,
+            -1172765
+          ],
+          "correct_combined_dp": [
+            11170,
+            -2334360
+          ],
+          "correct_copy_dp": [
+            11000,
+            -2334644
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            170,
+            284
+          ],
+          "native_positive_support": 2,
+          "original_correct_NTP_loss": 1729916,
+          "original_wrong_NTP_loss": 1942382,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            8,
+            6,
+            29,
+            27,
+            5,
+            4,
+            30
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": true,
+          "wrong_centered_dz": [
+            4557,
+            -4557
+          ],
+          "wrong_combined_dp": [
+            11097,
+            1983
+          ],
+          "wrong_copy_dp": [
+            11000,
+            1593
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            97,
+            390
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": true,
+          "copy_dp_changes_under_target": true,
+          "correct_centered_dz": [
+            5797,
+            -5797
+          ],
+          "correct_combined_dp": [
+            11554,
+            -40
+          ],
+          "correct_copy_dp": [
+            11358,
+            731
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            196,
+            -771
+          ],
+          "native_positive_support": 2,
+          "original_correct_NTP_loss": 2120637,
+          "original_wrong_NTP_loss": 1834265,
+          "other_actor_source_in_positive_support": true,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            8,
+            6,
+            31,
+            29,
+            32,
+            5,
+            4
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            1203858,
+            -1203857
+          ],
+          "wrong_combined_dp": [
+            11455,
+            -2396260
+          ],
+          "wrong_copy_dp": [
+            11358,
+            -2396541
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            97,
+            281
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": true,
+          "copy_dp_changes_under_target": true,
+          "correct_centered_dz": [
+            1050923,
+            -1050923
+          ],
+          "correct_combined_dp": [
+            9717,
+            -2092129
+          ],
+          "correct_copy_dp": [
+            9635,
+            -2092376
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            82,
+            247
+          ],
+          "native_positive_support": 2,
+          "original_correct_NTP_loss": 1401131,
+          "original_wrong_NTP_loss": 2086664,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            8,
+            6,
+            29,
+            27,
+            20,
+            4,
+            5
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": true,
+          "wrong_centered_dz": [
+            3648,
+            -3648
+          ],
+          "wrong_combined_dp": [
+            9825,
+            2529
+          ],
+          "wrong_copy_dp": [
+            9635,
+            3298
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            190,
+            -769
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12977
+          ],
+          "correct_copy_dp": [
+            12704
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            273
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2078692,
+          "original_wrong_NTP_loss": 2049958,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            9,
+            30,
+            28,
+            20,
+            31,
+            6,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12705
+          ],
+          "wrong_copy_dp": [
+            12704
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            1
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            11977
+          ],
+          "correct_copy_dp": [
+            11980
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            -3
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2088933,
+          "original_wrong_NTP_loss": 2113543,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            30,
+            9,
+            28,
+            31,
+            20,
+            6,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12248
+          ],
+          "wrong_copy_dp": [
+            11980
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            268
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12985
+          ],
+          "correct_copy_dp": [
+            12983
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            2
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2050847,
+          "original_wrong_NTP_loss": 2086810,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            9,
+            30,
+            28,
+            31,
+            20,
+            2,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13261
+          ],
+          "wrong_copy_dp": [
+            12983
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            278
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12403
+          ],
+          "correct_copy_dp": [
+            12135
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            268
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2109952,
+          "original_wrong_NTP_loss": 2099262,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            9,
+            28,
+            31,
+            30,
+            20,
+            7,
+            17
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12129
+          ],
+          "wrong_copy_dp": [
+            12135
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            -6
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12417
+          ],
+          "correct_copy_dp": [
+            12771
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            -354
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2046915,
+          "original_wrong_NTP_loss": 2060964,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            30,
+            9,
+            28,
+            17,
+            7,
+            20,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13270
+          ],
+          "wrong_copy_dp": [
+            12771
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            499
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": true,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            6501,
+            -6500
+          ],
+          "correct_combined_dp": [
+            13124,
+            123
+          ],
+          "correct_copy_dp": [
+            12642,
+            501
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            482,
+            -378
+          ],
+          "native_positive_support": 2,
+          "original_correct_NTP_loss": 2047043,
+          "original_wrong_NTP_loss": 2094084,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            30,
+            31,
+            9,
+            17,
+            28,
+            20,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            5954,
+            -5953
+          ],
+          "wrong_combined_dp": [
+            12298,
+            391
+          ],
+          "wrong_copy_dp": [
+            12642,
+            501
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            -344,
+            -110
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13378
+          ],
+          "correct_copy_dp": [
+            12880
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            498
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2082792,
+          "original_wrong_NTP_loss": 2054519,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            30,
+            9,
+            28,
+            17,
+            7,
+            20,
+            5
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12528
+          ],
+          "wrong_copy_dp": [
+            12880
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            -352
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": true,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            5810,
+            -5810
+          ],
+          "correct_combined_dp": [
+            12002,
+            382
+          ],
+          "correct_copy_dp": [
+            12341,
+            492
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            -339,
+            -110
+          ],
+          "native_positive_support": 2,
+          "original_correct_NTP_loss": 2102612,
+          "original_wrong_NTP_loss": 2058883,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            30,
+            9,
+            31,
+            17,
+            28,
+            20,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            6347,
+            -6347
+          ],
+          "wrong_combined_dp": [
+            12813,
+            119
+          ],
+          "wrong_copy_dp": [
+            12341,
+            492
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            472,
+            -373
+          ]
+        }
+      ],
+      "paired_target_diff_counts": {
+        "copy_dp_changed": 3,
+        "dz_changed": 5,
+        "other_actor_positive": 1,
+        "positive_support_k1": 19,
+        "protocol_prefix_positive": 24,
+        "read_dp_changed": 24,
+        "target_actor_positive": 2
+      },
+      "records": 51,
+      "sha256": "53cc8d0645fe223b8fa9390bdb8765aabd66b562d43feeb68456fd5716d469f9",
+      "target_condition_counts": {
+        "active_original_dr": 48,
+        "nonzero_centered_dz": 10,
+        "nonzero_combined_dp": 48,
+        "nonzero_copy_dp": 48,
+        "nonzero_read_dp": 48,
+        "single_support": 38
+      },
+      "topology": "ring1",
+      "true_original_next_BPE_loss_correct": 49551202,
+      "true_original_next_BPE_loss_wrong": 50332931
+    },
+    {
+      "paired_cases": 24,
+      "paired_details": [
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            14914
+          ],
+          "correct_copy_dp": [
+            14455
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            459
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2128841,
+          "original_wrong_NTP_loss": 2302026,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            30,
+            27,
+            9,
+            19,
+            29,
+            24,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14804
+          ],
+          "wrong_copy_dp": [
+            14455
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            349
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13965
+          ],
+          "correct_copy_dp": [
+            13645
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            320
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2314868,
+          "original_wrong_NTP_loss": 2042168,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            29,
+            19,
+            26,
+            7,
+            9,
+            2,
+            28
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14055
+          ],
+          "wrong_copy_dp": [
+            13645
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            410
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            14804
+          ],
+          "correct_copy_dp": [
+            14449
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            355
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2317172,
+          "original_wrong_NTP_loss": 2104769,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            30,
+            19,
+            29,
+            9,
+            27,
+            24,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14910
+          ],
+          "wrong_copy_dp": [
+            14449
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            461
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            14101
+          ],
+          "correct_copy_dp": [
+            13696
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            405
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2046614,
+          "original_wrong_NTP_loss": 2335697,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            29,
+            19,
+            7,
+            26,
+            9,
+            28,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            14016
+          ],
+          "wrong_copy_dp": [
+            13696
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            320
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12214
+          ],
+          "correct_copy_dp": [
+            12353
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            -139
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2155600,
+          "original_wrong_NTP_loss": 2288362,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            30,
+            19,
+            29,
+            27,
+            8,
+            24,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            11945
+          ],
+          "wrong_copy_dp": [
+            12353
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            -408
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            11758
+          ],
+          "correct_copy_dp": [
+            12147
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            -389
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2382086,
+          "original_wrong_NTP_loss": 2059386,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            29,
+            8,
+            19,
+            26,
+            28,
+            2,
+            6
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12025
+          ],
+          "wrong_copy_dp": [
+            12147
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            -122
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            11917
+          ],
+          "correct_copy_dp": [
+            12330
+          ],
+          "correct_original_BPE": 1463,
+          "correct_read_dp": [
+            -413
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2287074,
+          "original_wrong_NTP_loss": 2172460,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 16,
+          "physical_writer_steps": [
+            3,
+            30,
+            19,
+            24,
+            8,
+            27,
+            29,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12188
+          ],
+          "wrong_copy_dp": [
+            12330
+          ],
+          "wrong_original_BPE": 3159,
+          "wrong_read_dp": [
+            -142
+          ]
+        },
+        {
+          "active_read_step": 31,
+          "article": 0,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12225
+          ],
+          "correct_copy_dp": [
+            12347
+          ],
+          "correct_original_BPE": 3159,
+          "correct_read_dp": [
+            -122
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2009262,
+          "original_wrong_NTP_loss": 2374303,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 16,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            8,
+            26,
+            29,
+            19,
+            6,
+            2,
+            14
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            11956
+          ],
+          "wrong_copy_dp": [
+            12347
+          ],
+          "wrong_original_BPE": 1463,
+          "wrong_read_dp": [
+            -391
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13310
+          ],
+          "correct_copy_dp": [
+            13149
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            161
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1977934,
+          "original_wrong_NTP_loss": 2079167,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 10,
+          "physical_writer_steps": [
+            3,
+            32,
+            20,
+            29,
+            31,
+            10,
+            2,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12826
+          ],
+          "wrong_copy_dp": [
+            13149
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            -323
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12698
+          ],
+          "correct_copy_dp": [
+            13031
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            -333
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2047383,
+          "original_wrong_NTP_loss": 1973303,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 10,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            20,
+            30,
+            27,
+            29,
+            10,
+            22,
+            2
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13199
+          ],
+          "wrong_copy_dp": [
+            13031
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            168
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12705
+          ],
+          "correct_copy_dp": [
+            13035
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            -330
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2092734,
+          "original_wrong_NTP_loss": 1983954,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 10,
+          "physical_writer_steps": [
+            3,
+            32,
+            29,
+            20,
+            31,
+            10,
+            2,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13200
+          ],
+          "wrong_copy_dp": [
+            13035
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            165
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12859
+          ],
+          "correct_copy_dp": [
+            12699
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            160
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1947629,
+          "original_wrong_NTP_loss": 2053773,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 10,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            30,
+            20,
+            27,
+            29,
+            10,
+            2,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12369
+          ],
+          "wrong_copy_dp": [
+            12699
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            -330
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12129
+          ],
+          "correct_copy_dp": [
+            12026
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            103
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1984535,
+          "original_wrong_NTP_loss": 2082229,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            32,
+            8,
+            5,
+            31,
+            20,
+            29,
+            4
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12218
+          ],
+          "wrong_copy_dp": [
+            12026
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            192
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12899
+          ],
+          "correct_copy_dp": [
+            12712
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            187
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2067579,
+          "original_wrong_NTP_loss": 1943910,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            8,
+            5,
+            30,
+            20,
+            27,
+            29,
+            6
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12811
+          ],
+          "wrong_copy_dp": [
+            12712
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            99
+          ]
+        },
+        {
+          "active_read_step": 34,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12334
+          ],
+          "correct_copy_dp": [
+            12138
+          ],
+          "correct_original_BPE": 3541,
+          "correct_read_dp": [
+            196
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2121420,
+          "original_wrong_NTP_loss": 1989116,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 8,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            8,
+            32,
+            5,
+            20,
+            29,
+            31,
+            6
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12241
+          ],
+          "wrong_copy_dp": [
+            12138
+          ],
+          "wrong_original_BPE": 1699,
+          "wrong_read_dp": [
+            103
+          ]
+        },
+        {
+          "active_read_step": 32,
+          "article": 2,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12677
+          ],
+          "correct_copy_dp": [
+            12578
+          ],
+          "correct_original_BPE": 1699,
+          "correct_read_dp": [
+            99
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 1945622,
+          "original_wrong_NTP_loss": 2089059,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 8,
+          "physical_writer_steps": [
+            3,
+            8,
+            5,
+            30,
+            20,
+            27,
+            29,
+            6
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12767
+          ],
+          "wrong_copy_dp": [
+            12578
+          ],
+          "wrong_original_BPE": 3541,
+          "wrong_read_dp": [
+            189
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12977
+          ],
+          "correct_copy_dp": [
+            12704
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            273
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2078692,
+          "original_wrong_NTP_loss": 2049958,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            31,
+            20,
+            28,
+            30,
+            6,
+            9,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12705
+          ],
+          "wrong_copy_dp": [
+            12704
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            1
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            11977
+          ],
+          "correct_copy_dp": [
+            11980
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            -3
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2088933,
+          "original_wrong_NTP_loss": 2113543,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            31,
+            20,
+            28,
+            6,
+            30,
+            7,
+            9
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12248
+          ],
+          "wrong_copy_dp": [
+            11980
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            268
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12985
+          ],
+          "correct_copy_dp": [
+            12983
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            2
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2050847,
+          "original_wrong_NTP_loss": 2086810,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            31,
+            6,
+            28,
+            30,
+            20,
+            9,
+            7
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13261
+          ],
+          "wrong_copy_dp": [
+            12983
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            278
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12403
+          ],
+          "correct_copy_dp": [
+            12135
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            268
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2109952,
+          "original_wrong_NTP_loss": 2099262,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            31,
+            28,
+            6,
+            20,
+            7,
+            9,
+            30
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12129
+          ],
+          "wrong_copy_dp": [
+            12135
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            -6
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12417
+          ],
+          "correct_copy_dp": [
+            12771
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            -354
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2046915,
+          "original_wrong_NTP_loss": 2060964,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            31,
+            30,
+            20,
+            28,
+            7,
+            17,
+            9
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13270
+          ],
+          "wrong_copy_dp": [
+            12771
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            499
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13176
+          ],
+          "correct_copy_dp": [
+            12694
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            482
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2047157,
+          "original_wrong_NTP_loss": 2094134,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            31,
+            30,
+            28,
+            20,
+            7,
+            17,
+            9
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": false,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12349
+          ],
+          "wrong_copy_dp": [
+            12694
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            -345
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            13378
+          ],
+          "correct_copy_dp": [
+            12880
+          ],
+          "correct_original_BPE": 1734,
+          "correct_read_dp": [
+            498
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2082792,
+          "original_wrong_NTP_loss": 2054519,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 9,
+          "physical_target_source_writer_step": 17,
+          "physical_writer_steps": [
+            3,
+            20,
+            30,
+            31,
+            28,
+            7,
+            17,
+            9
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            12528
+          ],
+          "wrong_copy_dp": [
+            12880
+          ],
+          "wrong_original_BPE": 4078,
+          "wrong_read_dp": [
+            -352
+          ]
+        },
+        {
+          "active_read_step": 33,
+          "article": 3,
+          "centered_dz_changes_under_target": false,
+          "copy_dp_changes_under_target": false,
+          "correct_centered_dz": [
+            0
+          ],
+          "correct_combined_dp": [
+            12493
+          ],
+          "correct_copy_dp": [
+            12832
+          ],
+          "correct_original_BPE": 4078,
+          "correct_read_dp": [
+            -339
+          ],
+          "native_positive_support": 1,
+          "original_correct_NTP_loss": 2103097,
+          "original_wrong_NTP_loss": 2059371,
+          "other_actor_source_in_positive_support": false,
+          "physical_other_source_writer_step": 17,
+          "physical_target_source_writer_step": 9,
+          "physical_writer_steps": [
+            3,
+            31,
+            20,
+            30,
+            28,
+            7,
+            17,
+            9
+          ],
+          "protocol_prefix_in_positive_support": true,
+          "read_dp_changes_under_target": true,
+          "reverse": true,
+          "side": 1,
+          "swap": true,
+          "target_source_in_positive_support": false,
+          "wrong_centered_dz": [
+            0
+          ],
+          "wrong_combined_dp": [
+            13305
+          ],
+          "wrong_copy_dp": [
+            12832
+          ],
+          "wrong_original_BPE": 1734,
+          "wrong_read_dp": [
+            473
+          ]
+        }
+      ],
+      "paired_target_diff_counts": {
+        "copy_dp_changed": 0,
+        "dz_changed": 0,
+        "other_actor_positive": 0,
+        "positive_support_k1": 24,
+        "protocol_prefix_positive": 24,
+        "read_dp_changed": 24,
+        "target_actor_positive": 0
+      },
+      "records": 51,
+      "sha256": "521a662c9fe06a5f6a294f7a83d84ec795c6b75e3344ed3bca75cea45fc04cbc",
+      "target_condition_counts": {
+        "active_original_dr": 48,
+        "nonzero_centered_dz": 0,
+        "nonzero_combined_dp": 48,
+        "nonzero_copy_dp": 48,
+        "nonzero_read_dp": 48,
+        "single_support": 48
+      },
+      "topology": "ring7",
+      "true_original_next_BPE_loss_correct": 50434738,
+      "true_original_next_BPE_loss_wrong": 50492243
+    }
+  ],
+  "schema": "ar027p/paired-correct-wrong-original-NTP-credit/1",
+  "scope": "saved-only independently reconstructed original integer read/copy dp and centered dz, causal writer binding and target invariance; not model BPTT replay",
+  "status": "PASS"
+}
