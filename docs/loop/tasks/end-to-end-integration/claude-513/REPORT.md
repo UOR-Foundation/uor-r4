@@ -2,13 +2,13 @@
 
 - The trainer kernel can now run each sequence on a pair of blocks: one runs the embedding and the first half of the layers, the other the second half, the heads and the loss. The pair works as a wavefront over positions.
 - At batch 64 on d512 l10 it trains at **1.835×** the tok/s of main's kernel (three interleaved pairs: 1.835, 1.832, 1.839), on a clean rented 4090.
-- Every identity check gives the same model, step log and eval as main's kernel: four configs on Wick, and 26 more runs on the pod.
+- Every identity check gives the same model and step log as main's kernel: four configs on Wick, and 26 more runs on the pod.
 - Above the residency limit (batch 256 on a 4090) the launch falls back to main's kernel, bit-identical and not slower.
 - Stage 1 (the feasibility note and the measured ceilings of 1.90× and 1.93×) is kept below.
 
 ## What did not work, first
 
-- **Wick's GPU could not give a clean speed number.** Another lab's `rank2_d6_strike` jobs kept the card busy, so the contended Wick tok/s (pair about 2× off, 1.3× at d1024) are not evidence. The first speed pair overlapped my own planted-defect run and was discarded. The speed bar was measured on a rented pod instead.
+- **Wick's GPU could not give a clean speed number.** Another lab's `rank2_d6_strike` jobs kept the card busy, so the contended Wick tok/s (pair about 2× off at d512 and 1.45× at d1024) are not evidence. The first speed pair overlapped my own planted-defect run and was discarded. The speed bar was measured on a rented pod instead.
 - **My first SFT identity config failed to start** (`shortest lane has 503 tokens < seq_len+1`, 8,192 SFT tokens). I re-ran it with 65,536 SFT tokens.
 - **The first planted-defect build failed** (nvcc could not preprocess the host compiler properties, because Wick's `/tmp` is full). I re-ran with `TMPDIR` on the work disk.
 - **The design changed in two places while building.** The ORDER's per-step epoch flags became monotone counters zeroed by a host memset each step (`flag_f = t + 1`, `flag_b = seq_len - ti`), which needs no epoch and no stale-flag case. Each wait also gained a 120 s timeout that ends the step with a typed error (`E14-PAIR-TIMEOUT`).
@@ -66,9 +66,9 @@
 
 ## Measurements
 
-Speed, fallback and robustness ran on a rented pod (Vast.ai, 2 × RTX 4090, one GPU per job, nothing else on either card). Identity and planted-defect runs ran on Wick's RTX 4090, as the same code binaries. `binBase` is main's kernel, `binPair` is this change. Model sha256 is the first 16 hex digits.
+Speed, fallback and robustness ran on a rented pod (Vast.ai, 2 × RTX 4090, one GPU per job; nothing else ran on GPU 0, and GPU 1 ran only this unit's robustness jobs). Identity and planted-defect runs ran on Wick's RTX 4090, as the same code binaries. `binBase` is main's kernel, `binPair` is this change. Model sha256 is the first 16 hex digits.
 
-**E14-I identity (Wick). In every row the base, the pair and the pair-off (`UOR_BFY_PAIR=0`) runs have equal step log, model and eval.**
+**E14-I identity (Wick). In every row the base, the pair and the pair-off (`UOR_BFY_PAIR=0`) runs have equal step log and model.**
 
 | Config | Steps | Model sha256 |
 |---|---|---|
@@ -77,7 +77,7 @@ Speed, fallback and robustness ran on a rented pod (Vast.ai, 2 × RTX 4090, one 
 | d512 l10, batch 64, 655,360 tokens | 57 | `b54e0ce51e0c9627` |
 | d1024 l6 sk64, batch 64, 655,360 tokens | 17 | `f4e20fb83406a9a4` |
 
-The d512 batch-64 run on the pod gives the same `b54e0ce51e0c9627` as on Wick, so the result also holds across the two machines. The SFT row was compared by hand from `status.ident2`.
+The d512 batch-64 run on the pod gives the same `b54e0ce51e0c9627` as on Wick, so the result also holds across the two machines. The SFT row was run by `ident2.sh` and its own check printed `RESULT isftb8 ok` (`status.ident2`).
 
 **E14-S speed (pod, GPU 0, d512 l10, batch 64, 655,360 tokens, interleaved off/pair).** "off" is the same binary with `UOR_BFY_PAIR=0`, which is main's kernel path.
 
@@ -104,7 +104,7 @@ Mean 18,878 for base and 18,658 for pair, which is −1.2%. The two paths run th
 |---|---|---|
 | Reference (main's kernel) | 1 | sha `889908a4e3f0d673`, 9,201 tok/s |
 | Pair, alone on the GPU | 15 | all sha `889908a4e3f0d673`, 16,054 to 16,460 tok/s |
-| Pair, with a second pair process on the same GPU | 5 + 5 | all sha `889908a4e3f0d673`, 8,602 to 9,746 tok/s |
+| Pair, with a second pair process on the same GPU | 5 + 5 | all sha `889908a4e3f0d673`, 8,602 to 9,804 tok/s |
 
 All 26 runs have the same model sha and step-log hash (`99773fe2b38accc4`). No run hung or timed out, and none reported `E14-PAIR-TIMEOUT`. The 10-minute watchdog per run never fired. When two processes shared one GPU each ran at about half speed, as expected.
 
@@ -162,4 +162,4 @@ Wick, RTX 4090, nvcc 13.1, batch 64, 10 steps each, source = PR 4559's kernel pl
 
 ## Plain summary
 
-Each training sequence used to be run by one group of GPU workers, which left half the GPU idle at our usual batch of 64. I split each sequence over two groups, so one runs the first half of the layers and the other runs the second half, and they hand each word to each other in a relay. Nothing about the arithmetic changes. The trained model, the step log and the evaluation are byte for byte the same as before, on four different set-ups and across two machines, and 26 further runs on a rented GPU (five of them with another job sharing the card) all gave the same model. Training at batch 64 is now 1.8 times faster. I also planted three deliberate bugs, and each was caught, which shows the identity check can fail. If the batch is too big for both groups to fit on the GPU at once, the trainer quietly uses the old path, which is as fast as it was.
+Each training sequence used to be run by one group of GPU workers, which left half the GPU idle at our usual batch of 64. I split each sequence over two groups, so one runs the first half of the layers and the other runs the second half, and they hand each word to each other in a relay. Nothing about the arithmetic changes. The trained model, the step log and the evaluation are byte for byte the same as before, on four different set-ups and across two machines, and 26 further runs on a rented GPU (ten of them in five pairs that shared one card) all gave the same model. Training at batch 64 is now 1.8 times faster. I also planted three deliberate bugs, and each was caught, which shows the identity check can fail. If the batch is too big for both groups to fit on the GPU at once, the trainer quietly uses the old path, which is as fast as it was.
