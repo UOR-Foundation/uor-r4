@@ -1,0 +1,2498 @@
+{
+  "runs": [
+    {
+      "ar027m_original_BPE_only_training_steps": [
+        {
+          "arm": "ar027m_correct_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              -128
+            ]
+          ],
+          "conditioner_changed_weights": 64,
+          "conditioner_grad_32x2": [
+            [
+              3754,
+              504896
+            ],
+            [
+              488400,
+              2185703
+            ],
+            [
+              -11912,
+              -3549
+            ],
+            [
+              -191152,
+              143885
+            ],
+            [
+              -17144,
+              -110073
+            ],
+            [
+              -38246,
+              363796
+            ],
+            [
+              -42804,
+              59249
+            ],
+            [
+              69921,
+              -301253
+            ],
+            [
+              -3676675,
+              -626656
+            ],
+            [
+              240470,
+              -160178
+            ],
+            [
+              632000,
+              5959
+            ],
+            [
+              282065,
+              6243011
+            ],
+            [
+              -30197,
+              151946
+            ],
+            [
+              -2582805,
+              -2495067
+            ],
+            [
+              -25586,
+              -89183
+            ],
+            [
+              4701,
+              42661
+            ],
+            [
+              -337601,
+              207238
+            ],
+            [
+              -21789,
+              75471
+            ],
+            [
+              1766178,
+              1856780
+            ],
+            [
+              279522,
+              1030741
+            ],
+            [
+              943118,
+              -1827022
+            ],
+            [
+              -53343,
+              -877868
+            ],
+            [
+              243894,
+              -5855651
+            ],
+            [
+              290583,
+              519575
+            ],
+            [
+              423232,
+              -1381535
+            ],
+            [
+              191218,
+              36225
+            ],
+            [
+              17018,
+              284021
+            ],
+            [
+              311639,
+              272343
+            ],
+            [
+              -4550,
+              50706
+            ],
+            [
+              -1295777,
+              -750973
+            ],
+            [
+              -27095,
+              -16778
+            ],
+            [
+              -305137,
+              142646
+            ]
+          ],
+          "conditioner_nonzero_examples": 5,
+          "epoch": 0,
+          "intentionally_wrong_original_BPE_target": false,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 49551202,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 160
+        },
+        {
+          "arm": "ar027m_correct_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              -256
+            ]
+          ],
+          "conditioner_changed_weights": 64,
+          "conditioner_grad_32x2": [
+            [
+              4081,
+              494951
+            ],
+            [
+              472311,
+              2117791
+            ],
+            [
+              -11683,
+              -3370
+            ],
+            [
+              -186203,
+              140107
+            ],
+            [
+              -17382,
+              -111597
+            ],
+            [
+              -36249,
+              351683
+            ],
+            [
+              -41374,
+              56868
+            ],
+            [
+              68139,
+              -293138
+            ],
+            [
+              -3626179,
+              -619420
+            ],
+            [
+              233882,
+              -155611
+            ],
+            [
+              609488,
+              9805
+            ],
+            [
+              269896,
+              6094660
+            ],
+            [
+              -29710,
+              162038
+            ],
+            [
+              -2510747,
+              -2396520
+            ],
+            [
+              -23524,
+              -83600
+            ],
+            [
+              4541,
+              41269
+            ],
+            [
+              -327743,
+              201206
+            ],
+            [
+              -8987,
+              63310
+            ],
+            [
+              1698428,
+              1813847
+            ],
+            [
+              270605,
+              994470
+            ],
+            [
+              915571,
+              -1783255
+            ],
+            [
+              -51999,
+              -858930
+            ],
+            [
+              236633,
+              -5690161
+            ],
+            [
+              286959,
+              500468
+            ],
+            [
+              404420,
+              -1325626
+            ],
+            [
+              185656,
+              35196
+            ],
+            [
+              16327,
+              277090
+            ],
+            [
+              303981,
+              265965
+            ],
+            [
+              -6438,
+              49554
+            ],
+            [
+              -1266974,
+              -731767
+            ],
+            [
+              -25701,
+              -16712
+            ],
+            [
+              -296568,
+              140619
+            ]
+          ],
+          "conditioner_nonzero_examples": 5,
+          "epoch": 1,
+          "intentionally_wrong_original_BPE_target": false,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 49383696,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 160
+        },
+        {
+          "arm": "ar027m_wrong_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              -128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              128
+            ],
+            [
+              128,
+              -128
+            ],
+            [
+              128,
+              -128
+            ]
+          ],
+          "conditioner_changed_weights": 64,
+          "conditioner_grad_32x2": [
+            [
+              -8472,
+              195626
+            ],
+            [
+              83521,
+              555594
+            ],
+            [
+              65057,
+              -75388
+            ],
+            [
+              382922,
+              -369442
+            ],
+            [
+              -18186,
+              -91705
+            ],
+            [
+              -50132,
+              116385
+            ],
+            [
+              -17307,
+              26402
+            ],
+            [
+              24649,
+              -133070
+            ],
+            [
+              -2354997,
+              -295133
+            ],
+            [
+              288490,
+              -368410
+            ],
+            [
+              383371,
+              -7369
+            ],
+            [
+              106472,
+              4686726
+            ],
+            [
+              -15698,
+              72844
+            ],
+            [
+              -1853404,
+              -1905588
+            ],
+            [
+              47353,
+              25545
+            ],
+            [
+              2122,
+              11217
+            ],
+            [
+              -100323,
+              77674
+            ],
+            [
+              -91107,
+              111444
+            ],
+            [
+              977922,
+              1009006
+            ],
+            [
+              241801,
+              699718
+            ],
+            [
+              649562,
+              -1173295
+            ],
+            [
+              -17849,
+              -187173
+            ],
+            [
+              405278,
+              -3135018
+            ],
+            [
+              128850,
+              234782
+            ],
+            [
+              178220,
+              -837194
+            ],
+            [
+              125213,
+              15315
+            ],
+            [
+              41826,
+              205553
+            ],
+            [
+              277465,
+              74216
+            ],
+            [
+              -61087,
+              44903
+            ],
+            [
+              -499979,
+              -292035
+            ],
+            [
+              -95204,
+              8634
+            ],
+            [
+              -297370,
+              270076
+            ]
+          ],
+          "conditioner_nonzero_examples": 5,
+          "epoch": 0,
+          "intentionally_wrong_original_BPE_target": true,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 50332931,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 160
+        },
+        {
+          "arm": "ar027m_wrong_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              -256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              256
+            ],
+            [
+              256,
+              -256
+            ],
+            [
+              256,
+              -256
+            ]
+          ],
+          "conditioner_changed_weights": 64,
+          "conditioner_grad_32x2": [
+            [
+              -7546,
+              192910
+            ],
+            [
+              75767,
+              527889
+            ],
+            [
+              63614,
+              -73601
+            ],
+            [
+              372321,
+              -359363
+            ],
+            [
+              -18094,
+              -91184
+            ],
+            [
+              -48540,
+              112068
+            ],
+            [
+              -16724,
+              25423
+            ],
+            [
+              23988,
+              -129281
+            ],
+            [
+              -2314758,
+              -291213
+            ],
+            [
+              284089,
+              -360398
+            ],
+            [
+              364193,
+              -4182
+            ],
+            [
+              98233,
+              4567917
+            ],
+            [
+              -15348,
+              77809
+            ],
+            [
+              -1799452,
+              -1831322
+            ],
+            [
+              45795,
+              24580
+            ],
+            [
+              2047,
+              10833
+            ],
+            [
+              -96954,
+              75084
+            ],
+            [
+              -83957,
+              103924
+            ],
+            [
+              939610,
+              984204
+            ],
+            [
+              232507,
+              668448
+            ],
+            [
+              629288,
+              -1142551
+            ],
+            [
+              -17641,
+              -183314
+            ],
+            [
+              391688,
+              -3028584
+            ],
+            [
+              126691,
+              226156
+            ],
+            [
+              170811,
+              -806668
+            ],
+            [
+              121278,
+              14844
+            ],
+            [
+              40495,
+              199930
+            ],
+            [
+              269586,
+              72156
+            ],
+            [
+              -60724,
+              43778
+            ],
+            [
+              -486753,
+              -283517
+            ],
+            [
+              -89560,
+              7133
+            ],
+            [
+              -287768,
+              263557
+            ]
+          ],
+          "conditioner_nonzero_examples": 5,
+          "epoch": 1,
+          "intentionally_wrong_original_BPE_target": true,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 50228201,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 160
+        }
+      ],
+      "audit_scope": "saved-only; does not reconstruct BPTT, AdamW or original model inference",
+      "metrics": {
+        "ar027m_correct_original_BPE_conditioner_only": {
+          "actor_margin_separation_sum": 65939,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223787,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50595587,
+          "strict_actual_correct_BPE": 0
+        },
+        "ar027m_wrong_original_BPE_conditioner_only": {
+          "actor_margin_separation_sum": 65958,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223873,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50595482,
+          "strict_actual_correct_BPE": 0
+        },
+        "baseline": {
+          "actor_margin_separation_sum": 29719,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223954,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590742,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_transport_only_original_BPE": {
+          "actor_margin_separation_sum": 67797,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223841,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50587933,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_original_BPE_train": {
+          "actor_margin_separation_sum": 69780,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224437,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 37807579,
+          "strict_actual_correct_BPE": 5
+        },
+        "conditioned_upstream_wrong_BPE_control": {
+          "actor_margin_separation_sum": 70729,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224163,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 38030313,
+          "strict_actual_correct_BPE": 4
+        },
+        "fixed_angles": {
+          "actor_margin_separation_sum": 67534,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223643,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 8,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50595992,
+          "strict_actual_correct_BPE": 0
+        },
+        "global_original_BPE_control": {
+          "actor_margin_separation_sum": 69444,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223740,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590436,
+          "strict_actual_correct_BPE": 0
+        },
+        "identity": {
+          "actor_margin_separation_sum": 67427,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223808,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50596560,
+          "strict_actual_correct_BPE": 0
+        }
+      },
+      "records": 582,
+      "scientific_disposition": "NO_PROMOTION; native semantic generation and source binding are separately audited from saved physical Q/K receipts",
+      "sha256": "652e78222b07dbb5def958881970e716efd43aef2230a7666cf027e566e663fb",
+      "stage_counts": {
+        "AR027M_CONDITIONER_STEP": 4,
+        "angular_finite_difference_probe": 1,
+        "arm_summary": 9,
+        "identity_parity": 1,
+        "ordinary": 36,
+        "readout": 216,
+        "seal": 1,
+        "strict_pair": 108,
+        "summary": 1,
+        "train_original_BPE_gradient": 192,
+        "train_transport_step": 8,
+        "trained_before_strict": 1,
+        "upstream_gradient_support": 4
+      },
+      "upstream_gradient_support": [
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10175,
+          "wq_nonzero": 10175
+        },
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10176
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10175,
+          "wq_nonzero": 10175
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10176
+        }
+      ]
+    },
+    {
+      "ar027m_original_BPE_only_training_steps": [
+        {
+          "arm": "ar027m_correct_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_changed_weights": 0,
+          "conditioner_grad_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_nonzero_examples": 0,
+          "epoch": 0,
+          "intentionally_wrong_original_BPE_target": false,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 50434738,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 0
+        },
+        {
+          "arm": "ar027m_correct_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_changed_weights": 0,
+          "conditioner_grad_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_nonzero_examples": 0,
+          "epoch": 1,
+          "intentionally_wrong_original_BPE_target": false,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 50434738,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 0
+        },
+        {
+          "arm": "ar027m_wrong_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_changed_weights": 0,
+          "conditioner_grad_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_nonzero_examples": 0,
+          "epoch": 0,
+          "intentionally_wrong_original_BPE_target": true,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 50492243,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 0
+        },
+        {
+          "arm": "ar027m_wrong_original_BPE_conditioner_only",
+          "conditioner_after_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_changed_weights": 0,
+          "conditioner_grad_32x2": [
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ],
+            [
+              0,
+              0
+            ]
+          ],
+          "conditioner_nonzero_examples": 0,
+          "epoch": 1,
+          "intentionally_wrong_original_BPE_target": true,
+          "original_BPE_only_no_source_oracle": true,
+          "original_WQ_WK_frozen": true,
+          "original_base_angles_frozen": true,
+          "original_next_BPE_loss": 50492243,
+          "stage": "AR027M_CONDITIONER_STEP",
+          "theta_nonzero_original_BPTT": 0
+        }
+      ],
+      "audit_scope": "saved-only; does not reconstruct BPTT, AdamW or original model inference",
+      "metrics": {
+        "ar027m_correct_original_BPE_conditioner_only": {
+          "actor_margin_separation_sum": 92495,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "ar027m_wrong_original_BPE_conditioner_only": {
+          "actor_margin_separation_sum": 92495,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "baseline": {
+          "actor_margin_separation_sum": 29719,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223954,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590742,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_transport_only_original_BPE": {
+          "actor_margin_separation_sum": 92495,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_original_BPE_train": {
+          "actor_margin_separation_sum": 92516,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_wrong_BPE_control": {
+          "actor_margin_separation_sum": 92516,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "fixed_angles": {
+          "actor_margin_separation_sum": 92535,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "global_original_BPE_control": {
+          "actor_margin_separation_sum": 92495,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        },
+        "identity": {
+          "actor_margin_separation_sum": 92495,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5226209,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 10,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50598299,
+          "strict_actual_correct_BPE": 0
+        }
+      },
+      "records": 582,
+      "scientific_disposition": "NO_PROMOTION; native semantic generation and source binding are separately audited from saved physical Q/K receipts",
+      "sha256": "c3d4dd9e690b12a6939442412b940859dcebfb601d6f2328a58baa4e0dfe96cf",
+      "stage_counts": {
+        "AR027M_CONDITIONER_STEP": 4,
+        "angular_finite_difference_probe": 1,
+        "arm_summary": 9,
+        "identity_parity": 1,
+        "ordinary": 36,
+        "readout": 216,
+        "seal": 1,
+        "strict_pair": 108,
+        "summary": 1,
+        "train_original_BPE_gradient": 192,
+        "train_transport_step": 8,
+        "trained_before_strict": 1,
+        "upstream_gradient_support": 4
+      },
+      "upstream_gradient_support": [
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 0,
+          "wq_nonzero": 0
+        },
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 0,
+          "wq_nonzero": 0
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 0,
+          "wq_nonzero": 0
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 0,
+          "wq_nonzero": 0
+        }
+      ]
+    }
+  ],
+  "schema": "ar027m/saved-only-independent-nine-arm-audit/1",
+  "status": "PASS"
+}

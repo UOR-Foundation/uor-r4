@@ -1,0 +1,12 @@
+LA64s1: [v4 stage 1 DONE in 1435s] chat-v0-p2=3102834 top1=72‰ E1_all=3676474 E1_nov=3379163 shuf_delta=71966 gold_eos=0/82 win_mid=610375 win_last=448389
+LA64s2: [v4 stage 1 DONE in 1429s] chat-v0-p2=3103431 top1=73‰ E1_all=3640873 E1_nov=3382159 shuf_delta=77895 gold_eos=0/82 win_mid=605890 win_last=433483
+LB256lr8192s1: [v4 stage 1 DONE in 435s] chat-v0-p2=3396662 top1=37‰ E1_all=4387316 E1_nov=3664618 shuf_delta=60040 gold_eos=0/82 win_mid=996168 win_last=996168
+LB256lr16384s1: [v4 stage 1 DONE in 435s] chat-v0-p2=3323104 top1=49‰ E1_all=4138458 E1_nov=3587660 shuf_delta=77258 gold_eos=0/82 win_mid=870311 win_last=870311
+LB256lr32768s1: [v4 stage 1 DONE in 435s] chat-v0-p2=3047212 top1=83‰ E1_all=3594022 E1_nov=3357776 shuf_delta=97481 gold_eos=0/82 win_mid=749445 win_last=749445
+LB256lr32768s2: [v4 stage 1 DONE in 435s] chat-v0-p2=3074269 top1=78‰ E1_all=3637060 E1_nov=3376971 shuf_delta=96449 gold_eos=0/82 win_mid=746709 win_last=746709
+idA256: [v4 stage 1 DONE in 159s] chat-v0-p2=3646060 top1=29‰ E1_all=4912878 E1_nov=3753442 shuf_delta=28375 gold_eos=0/82 win_mid=1644082 win_last=1644082
+idB256: [v4 stage 1 DONE in 100s] chat-v0-p2=3646060 top1=29‰ E1_all=4912878 E1_nov=3753442 shuf_delta=28375 gold_eos=0/82 win_mid=1644082 win_last=1644082
+bigPRE64: [v4 stage 1 DONE in 246s] chat-v0-p2=3484622 top1=27‰ E1_all=4536962 E1_nov=3753318 shuf_delta=1270 gold_eos=0/82 win_mid=1395055 win_last=1395055
+bigA64: [v4 stage 1 DONE in 123s] chat-v0-p2=3484622 top1=27‰ E1_all=4536962 E1_nov=3753318 shuf_delta=1270 gold_eos=0/82 win_mid=1395055 win_last=1395055
+bigA256: [v4 stage 1 DONE in 45s] chat-v0-p2=4181302 top1=18‰ E1_all=5717868 E1_nov=4219376 shuf_delta=3207 gold_eos=0/82 win_mid=1948693 win_last=1948693
+bigB256: [v4 stage 1 DONE in 32s] chat-v0-p2=4181302 top1=18‰ E1_all=5717868 E1_nov=4219376 shuf_delta=3207 gold_eos=0/82 win_mid=1948693 win_last=1948693

@@ -556,7 +556,7 @@ pub fn cmd_gate0_train(args: &[String]) -> Res<()> {
         gpu.zero_grads()?;
         gpu.reset_stream_states()?;
         let (loss, sup) = gpu.accumulate_batch(&toks, &mask, &lens, stride, true, eos_shift)?;
-        let lr = crate::schedule_lr_q8_v4(true, step, steps, lr_q8);
+        let lr = crate::schedule_lr_q8_v4(true, step, steps, lr_q8, 200);
         let step_seed = seed ^ step.wrapping_mul(0x9E37_79B9_7F4A_7C15);
         gpu.apply_adamw_step(step_seed, lr, wd_shift, eps, true, true)?;
         let mean = (loss / u128::from(sup.max(1))) as u64;

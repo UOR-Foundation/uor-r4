@@ -1,0 +1,3 @@
+CPU bench V4 (Prepared D=512 L=10 ReGLU=4 H=8 sk=32, 20605530 B): open=39ms (prep=4ms) prefill(512)=756ms decode(128)=643 tok/s replay_diffs=0 cuda_replay_diffs=0
+[ perf record: Woken up 15 times to write data ]
+[ perf record: Captured and wrote 3.355 MB notes/perf-serve-ctx512.data (23673 samples) ]

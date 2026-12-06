@@ -287,6 +287,82 @@ fn original_case_eval(
         ordinary_probe_valid: true,
     }
 }
+/// AR027j: read-only original forward source ranking and score-rescale
+/// counterfactual. Strict actor addresses are used *only for auditing*.
+fn ar027j_actor_rank(
+    model: &ButterflyV4Model,
+    tok: &ByteBpeTokenizer,
+    cases: &[Case],
+    topology: &str,
+) {
+    use uor_r4_native_vector::butterfly_kvread::{kv_sparsemax, kv_top_k};
+    assert_eq!(cases.len(),24);
+    for c in cases {
+        let prepared=ButterflyV4Prepared::from_model(model).unwrap();
+        let mut session=prepared.new_session();
+        for &id in &c.ids {
+            prepared.step_greedy(id,&mut session).unwrap();
+        }
+        let memory=&session.kv_mem;
+        let last=session.kv_last.as_ref().unwrap();
+        let q:[i32;KV_KEY_DIM]=last.q_out[..KV_KEY_DIM].try_into().unwrap();
+        let rows=(memory.start..memory.keys.len()).map(|e|{
+            (e,memory.entry_step[e],kv_score(&q,&memory.keys[e]))
+        }).collect::<Vec<_>>();
+        assert_eq!(rows.len(),c.ids.len()-1);
+        let mut ranked=rows.clone();
+        ranked.sort_by(|a,b|b.2.cmp(&a.2).then(a.0.cmp(&b.0)));
+        let source_grades=[c.source0_step,c.source1_step];
+        let actual_target_source=source_grades[c.side];
+        let raw_ranks=source_grades.map(|step|
+            ranked.iter().position(|x|x.1==step).unwrap()+1);
+        let top_writer_step=ranked[0].1.checked_sub(1).unwrap();
+        let mut variations=Vec::new();
+        for shift in [0u32,1,2] {
+            let scaled=rows.iter().map(|x|x.2>>shift).collect::<Vec<_>>();
+            let picked=kv_top_k(&scaled);
+            let top_scores=picked.iter().map(|x|x.1).collect::<Vec<_>>();
+            let (weights,k)=kv_sparsemax(&top_scores);
+            let entries=picked.iter().map(|(idx,score)|json!({
+                "writer_step":rows[*idx].1-1,
+                "value_step":rows[*idx].1,
+                "scaled_score":score,
+                "weight_q15":weights[picked.iter().position(|x|x.0==*idx).unwrap()]
+            })).collect::<Vec<_>>();
+            let grad_pos=source_grades.map(|step|
+                picked.iter().position(|x|rows[x.0].1==step));
+            let actor_support=source_grades.map(|step|
+                picked.iter().enumerate().any(|(i,x)|rows[x.0].1==step && weights[i]>0));
+            variations.push(json!({
+                "shift":shift,"positive_support":k,
+                "winner_writer_step":rows[picked[0].0].1-1,
+                "top8_writer_steps":entries,
+                "actor_source_top8_zero_based":grad_pos,
+                "actor_source_positive_support":actor_support,
+                "target_source_in_positive_support":actor_support[c.side],
+                "non_target_source_in_positive_support":actor_support[1-c.side],
+                "original_scale_source_ranks":raw_ranks
+            }));
+        }
+        emit(json!({"stage":"AR027J_FROZEN_ACTOR_RANK",
+            "topology":topology,"article":c.article,"reverse":c.reverse,
+            "swap":c.swap,"side":c.side,"prefix_sha256":sha(&c.ids.iter().flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+            "actor_source_steps":source_grades,"actor_source_raw_rank":raw_ranks,
+            "native_original_top_writer_step":top_writer_step,
+            "target_source_step":actual_target_source,
+            "visible_count":rows.len(),
+            "physical_all_visible_scores":rows.iter().map(|(absolute_index,value_step,score)|json!({
+                "absolute_index":absolute_index,
+                "value_step":value_step,
+                "writer_step":value_step-1,
+                "score":score
+            })).collect::<Vec<_>>(),
+            "score_variants":variations,
+            "source_addresses_posthoc_grading_only":true,
+            "native_model_forward_unchanged":true}));
+    }
+    let _=tok;
+}
 fn angles(m: &ButterflyV4Model) -> Vec<i16> {
     m.kv.as_ref()
         .unwrap()
@@ -298,6 +374,59 @@ fn angles(m: &ButterflyV4Model) -> Vec<i16> {
 fn conditioners(m:&ButterflyV4Model)->Vec<[i16;2]> {
     m.kv.as_ref().unwrap().relation_transport.as_ref().unwrap()
       .local_conditioner.as_ref().map(|v|v.to_vec()).unwrap_or_default()
+}
+/// AR027m existing native original next-BPE objective, but no upstream WQ/WK,
+/// and strictly bounded LOCAL conditioner-only Q15 updates. This is a genuine
+/// opt-in experimental optimizer, not a source-address or actor-identity teacher.
+fn train_ar027m_conditioner_only(
+    m:&mut ButterflyV4Model, training:&[Case],arm:&str, wrong:bool,
+) {
+    assert_eq!(training.len(),24);
+    for epoch in 0..2 {
+        let mut original_BPE_loss=0u64;
+        let mut theta_nonzero=0usize;
+        let mut nonzero_examples=0usize;
+        let mut condition_grad=[[0i64;2];32];
+        for pair in training.chunks_exact(2) {
+            assert_eq!(pair[0].side,0);
+            assert_eq!(pair[1].side,1);
+            for (index,c) in pair.iter().enumerate() {
+                let target=if wrong {pair[1-index].target} else {c.target};
+                let mut grad=ButterflyV4Grad::zeros_for(m);
+                original_BPE_loss+=native_target_grad(m,&c.ids,target,&mut grad);
+                let g=grad.g_kv.as_ref().unwrap();
+                theta_nonzero+=g.relation_theta.iter().filter(|&&x|x!=0).count();
+                nonzero_examples+=usize::from(g.relation_conditioner.iter().flatten().any(|&x|x!=0));
+                for (dst,src) in condition_grad.iter_mut().zip(g.relation_conditioner) {
+                    for j in 0..2 {dst[j]=dst[j].checked_add(src[j]).unwrap();}
+                }
+            }
+        }
+        let mut changed=0usize;
+        let t=m.kv.as_mut().unwrap().relation_transport.as_mut().unwrap();
+        let original_angles=t.half_angles_q15;
+        let weights=t.local_conditioner.as_mut().unwrap();
+        for (w,g) in weights.iter_mut().zip(condition_grad) {
+            for j in 0..2 {
+                let old=i32::from(w[j]);
+                let v=(old-128*(g[j].signum() as i32)).clamp(-8192,8192);
+                changed+=usize::from(v!=old);
+                w[j]=v as i16;
+            }
+        }
+        assert_eq!(t.half_angles_q15,original_angles,
+            "AR027m conditioner-only arm must not update global angles");
+        emit(json!({"stage":"AR027M_CONDITIONER_STEP","arm":arm,
+            "epoch":epoch,"intentionally_wrong_original_BPE_target":wrong,
+            "original_next_BPE_loss":original_BPE_loss,
+            "theta_nonzero_original_BPTT":theta_nonzero,
+            "conditioner_nonzero_examples":nonzero_examples,
+            "conditioner_changed_weights":changed,
+            "conditioner_grad_32x2":condition_grad.to_vec(),
+            "conditioner_after_32x2":weights.to_vec(),
+            "original_WQ_WK_frozen":true,"original_base_angles_frozen":true,
+            "original_BPE_only_no_source_oracle":true}));
+    }
 }
 fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
     assert_eq!(training.len(), 24);
@@ -321,6 +450,25 @@ fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: b
                     "dx_nonzero":x.dx_nonzero,"dr_nonzero":x.dr_nonzero,
                     "read_dp_nonzero":x.read_dp_nonzero,"combined_dp_nonzero":x.combined_dp_nonzero,
                     "dz_nonzero":x.dz_nonzero,
+                    "n_nonzero_writer_score_credit":x.n_nonzero_writer_score_credit.iter()
+                        .map(|r|json!({
+                            "read_step":r.read_step,"head":r.head,
+                            "source_entry":r.source_entry,
+                            "source_value_step":r.source_value_step,
+                            "writer_key_step":r.writer_key_step,
+                            "positive_weight_q15":r.positive_weight_q15,
+                            "centered_dz":r.centered_dz,
+                            "key64":r.key64.to_vec(),
+                            "query64":r.query64.to_vec(),
+                            "raw_dz_times_key_nonzero":r.raw_dz_times_key_nonzero,
+                            "raw_dz_times_query_nonzero":r.raw_dz_times_query_nonzero,
+                            "shifted_query_adjoint_nonzero":r.shifted_query_adjoint_nonzero,
+                            "shifted_writer_adjoint_nonzero":r.shifted_writer_adjoint_nonzero,
+                            "raw_query_adjoint_L1":r.raw_query_adjoint_L1.to_string(),
+                            "raw_writer_adjoint_L1":r.raw_writer_adjoint_L1.to_string(),
+                            "shifted_query_adjoint_L1":r.shifted_query_adjoint_L1,
+                            "shifted_writer_adjoint_L1":r.shifted_writer_adjoint_L1
+                        })).collect::<Vec<_>>(),
                     "score_groups_processed":x.score_groups_processed,
                     "score_groups_singleton":x.score_groups_singleton,
                     "score_groups_nonzero_dp":x.score_groups_nonzero_dp,
@@ -373,6 +521,11 @@ fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: b
             emit(json!({"stage":"AR027F_ORIGINAL_NATIVE_CREDIT_TRACE","arm":arm,
                 "article":c.article,"side":c.side,"reverse":c.reverse,"swap":c.swap,
                 "actual_original_BPE_loss":loss,
+                "source_actor0_value_step":c.source0_step,
+                "source_actor1_value_step":c.source1_step,
+                "source_actor0_writer_step":c.source0_step-1,
+                "source_actor1_writer_step":c.source1_step-1,
+                "source_addresses_posthoc_grading_only":true,
                 "trace_rows":support,
                 "wq_group_nonzero":grad.g_kv.as_ref().unwrap().wq.b_in.iter()
                     .chain(&grad.g_kv.as_ref().unwrap().wq.diag_q12)
@@ -597,6 +750,15 @@ fn main() {
             m.enable_research_cross_plane_coupling(stride).unwrap();
         }
     }
+    if std::env::var_os("AR027J_RANK_ONLY").is_some() {
+        let candidate=&identity;
+        ar027j_actor_rank(candidate,&tok,&train,coupling);
+        emit(json!({"stage":"AR027J_RANK_COMPLETE",
+            "topology":coupling,"frozen_original_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
+            "source_labels_only_posthoc_grading":true,
+            "no_model_promotion":true,"S21_TEST_unopened":true}));
+        return;
+    }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
     // not an unverified source-identity-labelled gradient.
     let baseline_probe = train
@@ -617,6 +779,22 @@ fn main() {
     train_angles(&mut local_control, &train, "conditioned_transport_only_original_BPE", false);
     train_angles(&mut correct, &train, "conditioned_upstream_original_BPE_train", false);
     train_angles(&mut wrong, &train, "conditioned_upstream_wrong_BPE_control", true);
+    let mut ar027m_correct=identity.clone();
+    let mut ar027m_wrong=identity.clone();
+    ar027m_correct.enable_research_local_relation_conditioner().unwrap();
+    ar027m_wrong.enable_research_local_relation_conditioner().unwrap();
+    // Both arms inherit EXACTLY the already-configured causal geometry from
+    // identity.clone(); do not re-enable the same cross-plane sidecar.
+    assert_eq!(
+        ar027m_correct.kv.as_ref().unwrap().relation_transport.as_ref().unwrap().cross_plane_stride,
+        identity.kv.as_ref().unwrap().relation_transport.as_ref().unwrap().cross_plane_stride
+    );
+    if std::env::var_os("AR027M_MATCHED_TRAIN").is_some() {
+        train_ar027m_conditioner_only(&mut ar027m_correct,&train,
+            "ar027m_correct_original_BPE_conditioner_only",false);
+        train_ar027m_conditioner_only(&mut ar027m_wrong,&train,
+            "ar027m_wrong_original_BPE_conditioner_only",true);
+    }
     if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
         emit(json!({"stage":"AR027F_TRACE_COMPLETE",
             "trace_source":"native KvOriginalCreditStep original masked BPE",
@@ -633,6 +811,8 @@ fn main() {
         ("conditioned_transport_only_original_BPE",&local_control),
         ("conditioned_upstream_original_BPE_train",&correct),
         ("conditioned_upstream_wrong_BPE_control",&wrong),
+        ("ar027m_correct_original_BPE_conditioner_only",&ar027m_correct),
+        ("ar027m_wrong_original_BPE_conditioner_only",&ar027m_wrong),
     ];
     emit(
         json!({"stage":"trained_before_strict","arms":arms.iter().map(|(a,m)|json!({
