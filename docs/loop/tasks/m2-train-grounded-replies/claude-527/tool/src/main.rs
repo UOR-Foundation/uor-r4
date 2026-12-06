@@ -1,5 +1,7 @@
-//! claude-527: READ-MATH test T1 on the M2 v4 wording tables with counted token codes.
-//! An instrument outside any model. Integer counts, sign codes, bit agreement. No softmax.
+//! claude-527: READ-MATH test T1 on the M2 v4 wording tables with counted word codes.
+//! An instrument outside any model. Counts, sign codes, bit agreement. No softmax.
+//! The unit is the word (a run of letters, digits and apostrophes in the decoded stream,
+//! lowercased), not the token: the project tokenizer has 4,096 sub-word tokens (amendment 1).
 //!
 //! ```text
 //! claude527-census run --tokenizer T.json --tokens S.tokens.u16 [--header 64] --attrs 12..48 \
@@ -48,7 +50,7 @@ fn agree(a: &Code, b: &Code) -> u32 {
     a.iter().zip(b).map(|(x, y)| (!(x ^ y)).count_ones()).sum()
 }
 
-fn add_code(acc: &mut [i64], code: &Code, w: i64) {
+fn add_code(acc: &mut [f64], code: &Code, w: f64) {
     for (wi, &bits) in code.iter().enumerate() {
         let base = wi * 64;
         for b in 0..64 {
@@ -57,14 +59,14 @@ fn add_code(acc: &mut [i64], code: &Code, w: i64) {
     }
 }
 
-fn sign_code(acc: &[i64], tie_seed: u64) -> Code {
+fn sign_code(acc: &[f64], tie_seed: u64) -> Code {
     let tie = random_code(tie_seed, acc.len() / 64);
     (0..acc.len() / 64)
         .map(|wi| {
             let mut bits = 0u64;
             for b in 0..64 {
                 let v = acc[wi * 64 + b];
-                let one = if v == 0 { (tie[wi] >> b) & 1 == 1 } else { v > 0 };
+                let one = if v == 0.0 { (tie[wi] >> b) & 1 == 1 } else { v > 0.0 };
                 if one {
                     bits |= 1 << b;
                 }
@@ -74,22 +76,46 @@ fn sign_code(acc: &[i64], tie_seed: u64) -> Code {
         .collect()
 }
 
-fn isqrt(v: u64) -> u64 {
-    let mut x = (v as f64).sqrt() as u64;
-    while x * x > v {
-        x -= 1;
+fn is_word_byte(b: u8) -> bool {
+    b.is_ascii_alphanumeric() || b == b'\'' || b >= 0x80
+}
+
+fn word_hash(w: &[u8]) -> u64 {
+    let mut h = 0xCBF2_9CE4_8422_2325u64;
+    for &b in w {
+        h = (h ^ b.to_ascii_lowercase() as u64).wrapping_mul(0x0000_0100_0000_01B3);
     }
-    while (x + 1) * (x + 1) <= v {
-        x += 1;
+    mix(h, 0x527)
+}
+
+/// The words of a text: runs of letters, digits and apostrophes, lowercased.
+fn split_words(t: &str) -> Vec<String> {
+    t.as_bytes().split(|b| !is_word_byte(*b)).filter(|w| !w.is_empty()).map(|w| String::from_utf8_lossy(w).to_lowercase()).collect()
+}
+
+/// The word-hash stream of a byte stream.
+fn hash_words(bytes: impl Iterator<Item = u8>) -> Vec<u64> {
+    let mut out = Vec::new();
+    let mut cur: Vec<u8> = Vec::new();
+    for b in bytes {
+        if is_word_byte(b) {
+            cur.push(b);
+        } else if !cur.is_empty() {
+            out.push(word_hash(&cur));
+            cur.clear();
+        }
     }
-    x
+    if !cur.is_empty() {
+        out.push(word_hash(&cur));
+    }
+    out
 }
 
 // ---------------------------------------------------------------- wordings
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
 enum Form {
-    Noun(usize),
+    Noun,
     Verb,
 }
 
@@ -98,9 +124,13 @@ struct Wording {
     form: Form,
     /// Ask group 0..4 (noun question, verb question, noun request, verb request); 0 for statements.
     group: usize,
+    /// Position inside the attribute's list: the same frame has the same position everywhere.
+    pos: usize,
     text: String,
-    /// Counted tokens (not among the most frequent), as indices into the target list.
-    toks: Vec<usize>,
+    /// Words that occur in the wordings of fewer than half the attributes (target indices, sorted).
+    all: Vec<usize>,
+    /// Words that occur in the wordings of fewer than four attributes.
+    core: Vec<usize>,
 }
 
 fn please_forms(core: &str) -> [String; 3] {
@@ -119,8 +149,8 @@ fn statements(a: usize) -> Vec<(Form, String)> {
     let at = &ATTRS_V4[a];
     let mut out = Vec::new();
     for f in FACT_FRAMES_V4.iter().chain(UPDATE_FRAMES_V4) {
-        for (j, n) in at.nouns.iter().enumerate() {
-            out.push((Form::Noun(j), strip_value(&f.replace("{N}", n))));
+        for n in at.nouns {
+            out.push((Form::Noun, strip_value(&f.replace("{N}", n))));
         }
     }
     for f in at.facts.iter().chain(std::iter::once(&at.update)) {
@@ -133,17 +163,17 @@ fn asks(a: usize) -> Vec<(usize, Form, String)> {
     let at = &ATTRS_V4[a];
     let mut out = Vec::new();
     for f in QUESTION_FRAMES_V4 {
-        for (j, n) in at.nouns.iter().enumerate() {
-            out.push((0, Form::Noun(j), f.replace("{N}", n)));
+        for n in at.nouns {
+            out.push((0, Form::Noun, f.replace("{N}", n)));
         }
     }
     for q in at.questions {
         out.push((1, Form::Verb, q.to_owned()));
     }
     for f in REQUEST_FRAMES_V4 {
-        for (j, n) in at.nouns.iter().enumerate() {
+        for n in at.nouns {
             for p in please_forms(&f.replace("{N}", n)) {
-                out.push((2, Form::Noun(j), p));
+                out.push((2, Form::Noun, p));
             }
         }
     }
@@ -153,92 +183,78 @@ fn asks(a: usize) -> Vec<(usize, Form, String)> {
     out
 }
 
-// ---------------------------------------------------------------- the census
-
 struct Setup {
-    /// Target token ids (every token of every wording), sorted.
-    targets: Vec<u32>,
-    /// `targets[i]` is among the `top` most frequent tokens of the stream.
-    frequent: Vec<bool>,
+    /// Every word of every wording, sorted.
+    words: Vec<String>,
     stmts: Vec<Wording>,
     asks: Vec<Wording>,
 }
 
-fn build_setup(enc: &dyn Fn(&str) -> Vec<u32>, top: &BTreeSet<u32>) -> Setup {
+fn build_setup() -> Setup {
     let mut raw_s = Vec::new();
     let mut raw_a = Vec::new();
-    let mut ids = BTreeSet::new();
     for a in 0..ATTRS_V4.len() {
-        for (form, text) in statements(a) {
-            let t = enc(&text);
-            ids.extend(t.iter().copied());
-            raw_s.push((a, form, 0usize, text, t));
+        for (pos, (form, text)) in statements(a).into_iter().enumerate() {
+            raw_s.push((a, form, 0usize, pos, text));
         }
-        for (group, form, text) in asks(a) {
-            let t = enc(&text);
-            ids.extend(t.iter().copied());
-            raw_a.push((a, form, group, text, t));
+        for (pos, (group, form, text)) in asks(a).into_iter().enumerate() {
+            raw_a.push((a, form, group, pos, text));
         }
     }
-    let targets: Vec<u32> = ids.into_iter().collect();
-    let index: HashMap<u32, usize> = targets.iter().enumerate().map(|(i, &t)| (t, i)).collect();
-    let frequent: Vec<bool> = targets.iter().map(|t| top.contains(t)).collect();
-    let conv = |v: Vec<(usize, Form, usize, String, Vec<u32>)>| -> Vec<Wording> {
+    let mut attrs_of: BTreeMap<String, BTreeSet<usize>> = BTreeMap::new();
+    for (a, _, _, _, text) in raw_s.iter().chain(&raw_a) {
+        for w in split_words(text) {
+            attrs_of.entry(w).or_default().insert(*a);
+        }
+    }
+    let words: Vec<String> = attrs_of.keys().cloned().collect();
+    let index: HashMap<&str, usize> = words.iter().enumerate().map(|(i, w)| (w.as_str(), i)).collect();
+    let conv = |v: Vec<(usize, Form, usize, usize, String)>| -> Vec<Wording> {
         v.into_iter()
-            .map(|(attr, form, group, text, t)| {
-                let mut toks: Vec<usize> = t.iter().map(|x| index[x]).filter(|&i| !frequent[i]).collect();
-                toks.sort_unstable();
-                toks.dedup();
-                Wording { attr, form, group, text, toks }
+            .map(|(attr, form, group, pos, text)| {
+                let mut all: Vec<usize> =
+                    split_words(&text).iter().filter(|w| attrs_of[*w].len() * 2 < ATTRS_V4.len()).map(|w| index[w.as_str()]).collect();
+                all.sort_unstable();
+                all.dedup();
+                let core = all.iter().copied().filter(|&i| attrs_of[&words[i]].len() < 4).collect();
+                Wording { attr, form, group, pos, text, all, core }
             })
             .collect()
     };
-    Setup { stmts: conv(raw_s), asks: conv(raw_a), targets, frequent }
+    Setup { stmts: conv(raw_s), asks: conv(raw_a), words }
 }
+
+// ---------------------------------------------------------------- counts and codes
 
 struct Counts {
-    vocab: usize,
-    unigram: Vec<u64>,
-    /// `[target][side][ctx]`, side 0 = left neighbours, 1 = right.
-    table: Vec<u32>,
+    unigram: HashMap<u64, u64>,
+    /// `[target][side]`: neighbour word hash -> count; side 0 = left, 1 = right.
+    table: Vec<[HashMap<u64, u32>; 2]>,
+    top: BTreeSet<u64>,
 }
 
-fn count_stream(stream: &[u16], vocab: usize, targets: &[u32], window: usize) -> Counts {
-    let mut unigram = vec![0u64; vocab];
-    for &t in stream {
-        unigram[t as usize] += 1;
+fn count_stream(stream: &[u64], targets: &[String], window: usize, top: usize) -> Counts {
+    let mut unigram: HashMap<u64, u64> = HashMap::new();
+    for &h in stream {
+        *unigram.entry(h).or_default() += 1;
     }
-    let mut slot = vec![u32::MAX; vocab];
-    for (i, &t) in targets.iter().enumerate() {
-        if (t as usize) < vocab {
-            slot[t as usize] = i as u32;
-        }
-    }
-    let mut table = vec![0u32; targets.len() * 2 * vocab];
-    for (p, &t) in stream.iter().enumerate() {
-        let s = slot[t as usize];
-        if s == u32::MAX {
-            continue;
-        }
-        let base = s as usize * 2 * vocab;
+    let slot: HashMap<u64, usize> = targets.iter().enumerate().map(|(i, w)| (word_hash(w.as_bytes()), i)).collect();
+    let mut table: Vec<[HashMap<u64, u32>; 2]> = (0..targets.len()).map(|_| [HashMap::new(), HashMap::new()]).collect();
+    for (p, h) in stream.iter().enumerate() {
+        let Some(&s) = slot.get(h) else { continue };
         for d in 1..=window {
             if p >= d {
-                let c = stream[p - d] as usize;
-                table[base + c] = table[base + c].saturating_add(1);
+                *table[s][0].entry(stream[p - d]).or_default() += 1;
             }
             if p + d < stream.len() {
-                let c = stream[p + d] as usize;
-                table[base + vocab + c] = table[base + vocab + c].saturating_add(1);
+                *table[s][1].entry(stream[p + d]).or_default() += 1;
             }
         }
     }
-    Counts { vocab, unigram, table }
-}
-
-fn top_tokens(unigram: &[u64], top: usize) -> BTreeSet<u32> {
-    let mut order: Vec<u32> = (0..unigram.len() as u32).collect();
-    order.sort_by(|&a, &b| unigram[b as usize].cmp(&unigram[a as usize]).then(a.cmp(&b)));
-    order.into_iter().take(top).collect()
+    let mut order: Vec<(u64, u64)> = unigram.iter().map(|(h, c)| (*c, *h)).collect();
+    order.sort_unstable_by(|a, b| b.cmp(a));
+    let top = order.into_iter().take(top).map(|(_, h)| h).collect();
+    Counts { unigram, table, top }
 }
 
 #[derive(Clone, Copy, PartialEq, Eq, Debug)]
@@ -263,85 +279,122 @@ const CODE_SEED: u64 = 0x5275_2752_7527_0001;
 /// A target with fewer counted neighbours than this keeps its K0 code.
 const MIN_NEIGHBOURS: u64 = 16;
 
-fn counted_codes(kind: Kind, counts: &Counts, top: &BTreeSet<u32>, targets: &[u32], words: usize) -> (Vec<Code>, usize) {
+fn k0_code(word: &str, words: usize) -> Code {
+    random_code(mix(CODE_SEED ^ 0xA0, word_hash(word.as_bytes())), words)
+}
+
+fn ctx_code(h: u64, side: usize, words: usize) -> Code {
+    random_code(mix(CODE_SEED, h.wrapping_mul(2).wrapping_add(side as u64)), words)
+}
+
+/// K2: counts minus the count expected from frequencies. K2w: the positive part of that
+/// excess over the square root of the expected count. Both: scaled to unit length, the mean
+/// over counted targets removed, then the sign.
+fn counted_codes(kind: Kind, counts: &Counts, targets: &[String], words: usize) -> (Vec<Code>, usize) {
     let n = words * 64;
-    let vocab = counts.vocab;
-    let total: u64 = (0..vocab as u32).filter(|c| !top.contains(c)).map(|c| counts.unigram[c as usize]).sum();
+    let total: f64 = counts.unigram.iter().filter(|(h, _)| !counts.top.contains(h)).map(|(_, c)| *c as f64).sum::<f64>().max(1.0);
+    // The neighbour vector expected of a word with no preferences, per side.
+    let mut mean_ctx = [vec![0.0f64; n], vec![0.0f64; n]];
+    if kind == Kind::K2 {
+        for (h, c) in &counts.unigram {
+            if counts.top.contains(h) {
+                continue;
+            }
+            for (side, m) in mean_ctx.iter_mut().enumerate() {
+                add_code(m, &ctx_code(*h, side, words), *c as f64 / total);
+            }
+        }
+    }
     let threads = std::thread::available_parallelism().map_or(4, |p| p.get());
-    let mut out: Vec<(Code, bool)> = vec![(Vec::new(), false); targets.len()];
+    let mut out: Vec<(Vec<f64>, bool)> = vec![(Vec::new(), false); targets.len()];
     let chunk = targets.len().div_ceil(threads).max(1);
     std::thread::scope(|sc| {
         for (ci, part) in out.chunks_mut(chunk).enumerate() {
-            let counts = &counts;
+            let mean_ctx = &mean_ctx;
             sc.spawn(move || {
                 for (off, slot) in part.iter_mut().enumerate() {
                     let ti = ci * chunk + off;
-                    let mut acc = vec![0i64; n];
+                    let mut acc = vec![0.0f64; n];
                     let mut seen = 0u64;
                     for side in 0..2usize {
-                        let row = &counts.table[(ti * 2 + side) * vocab..(ti * 2 + side + 1) * vocab];
-                        let tot: u64 = (0..vocab).filter(|&c| !top.contains(&(c as u32))).map(|c| row[c] as u64).sum();
+                        let row = &counts.table[ti][side];
+                        let tot: u64 = row.iter().filter(|(h, _)| !counts.top.contains(h)).map(|(_, c)| *c as u64).sum();
                         seen += tot;
-                        if tot == 0 || total == 0 {
-                            continue;
-                        }
-                        for c in 0..vocab {
-                            if top.contains(&(c as u32)) {
+                        for (h, c) in row {
+                            if counts.top.contains(h) {
                                 continue;
                             }
-                            let exp = tot as f64 * counts.unigram[c] as f64 / total as f64;
-                            let w: i64 = match kind {
-                                Kind::K2 => row[c] as i64 - exp.round() as i64,
-                                Kind::K2w => {
-                                    let x = row[c] as f64 - exp;
-                                    if x > 0.0 {
-                                        ((x * 16.0) as u64 / isqrt((exp.max(1.0)) as u64).max(1)) as i64
-                                    } else {
-                                        0
-                                    }
+                            let w = match kind {
+                                Kind::K2 => *c as f64,
+                                _ => {
+                                    let exp = tot as f64 * counts.unigram[h] as f64 / total;
+                                    let x = *c as f64 - exp;
+                                    if x > 0.0 { x / exp.max(1.0).sqrt() } else { 0.0 }
                                 }
-                                _ => unreachable!(),
                             };
-                            if w != 0 {
-                                add_code(&mut acc, &random_code(mix(CODE_SEED, (c * 2 + side) as u64 + 1), words), w);
+                            if w != 0.0 {
+                                add_code(&mut acc, &ctx_code(*h, side, words), w);
+                            }
+                        }
+                        if kind == Kind::K2 {
+                            for (a, m) in acc.iter_mut().zip(&mean_ctx[side]) {
+                                *a -= tot as f64 * m;
                             }
                         }
                     }
-                    *slot = if seen < MIN_NEIGHBOURS {
-                        (random_code(mix(CODE_SEED ^ 0xA0, targets[ti] as u64), words), true)
-                    } else {
-                        (sign_code(&acc, mix(CODE_SEED ^ 0x71, targets[ti] as u64)), false)
-                    };
+                    *slot = (acc, seen < MIN_NEIGHBOURS);
                 }
             });
         }
     });
     let fallback = out.iter().filter(|o| o.1).count();
-    (out.into_iter().map(|o| o.0).collect(), fallback)
+    let unit: Vec<Vec<f64>> = out
+        .iter()
+        .map(|(acc, _)| {
+            let norm = acc.iter().map(|v| v * v).sum::<f64>().sqrt().max(1e-12);
+            acc.iter().map(|v| v / norm).collect()
+        })
+        .collect();
+    let live = (targets.len() - fallback).max(1) as f64;
+    let mut mean = vec![0.0f64; n];
+    for (u, (_, fb)) in unit.iter().zip(&out) {
+        if !fb {
+            for (m, v) in mean.iter_mut().zip(u) {
+                *m += v / live;
+            }
+        }
+    }
+    let codes = unit
+        .iter()
+        .zip(&out)
+        .enumerate()
+        .map(|(ti, (u, (_, fb)))| {
+            if *fb {
+                k0_code(&targets[ti], words)
+            } else {
+                let c: Vec<f64> = u.iter().zip(&mean).map(|(v, m)| v - m).collect();
+                sign_code(&c, mix(CODE_SEED ^ 0x71, ti as u64))
+            }
+        })
+        .collect();
+    (codes, fallback)
 }
 
-fn codes_for(
-    kind: Kind,
-    counts: &Counts,
-    top: &BTreeSet<u32>,
-    targets: &[u32],
-    words: usize,
-    text_of: &dyn Fn(u32) -> String,
-) -> (Vec<Code>, usize) {
+fn codes_for(kind: Kind, counts: &Counts, targets: &[String], words: usize) -> (Vec<Code>, usize) {
     match kind {
-        Kind::K0 => (targets.iter().map(|&t| random_code(mix(CODE_SEED ^ 0xA0, t as u64), words)).collect(), 0),
-        Kind::K2 | Kind::K2w => counted_codes(kind, counts, top, targets, words),
+        Kind::K0 => (targets.iter().map(|t| k0_code(t, words)).collect(), 0),
+        Kind::K2 | Kind::K2w => counted_codes(kind, counts, targets, words),
         Kind::K3 => {
             let codes = targets
                 .iter()
-                .map(|&t| {
-                    let s: Vec<char> = format!("^{}$", text_of(t).to_lowercase().replace(' ', "_")).chars().collect();
-                    let mut acc = vec![0i64; words * 64];
+                .map(|t| {
+                    let s: Vec<char> = format!("^{t}$").chars().collect();
+                    let mut acc = vec![0.0f64; words * 64];
                     for g in s.windows(3) {
                         let h = g.iter().fold(0xC3u64, |h, &c| mix(h, c as u64));
-                        add_code(&mut acc, &random_code(mix(CODE_SEED ^ 0x33, h), words), 1);
+                        add_code(&mut acc, &random_code(mix(CODE_SEED ^ 0x33, h), words), 1.0);
                     }
-                    sign_code(&acc, mix(CODE_SEED ^ 0x34, t as u64))
+                    sign_code(&acc, mix(CODE_SEED ^ 0x34, word_hash(t.as_bytes())))
                 })
                 .collect();
             (codes, 0)
@@ -349,57 +402,69 @@ fn codes_for(
     }
 }
 
-/// Scored-set score of every (ask, statement) pair: sum over ask tokens of the best bit
-/// agreement with any statement token.
-fn score_matrix(setup: &Setup, codes: &[Code]) -> Vec<u32> {
-    let t = setup.targets.len();
+// ---------------------------------------------------------------- elections
+
+/// Scored-set score of every (ask, statement) pair: sum over the ask's words of the best bit
+/// agreement with any word of the statement. `core` picks the word set.
+fn score_matrix(setup: &Setup, codes: &[Code], core: bool) -> Vec<u32> {
+    let t = setup.words.len();
     let mut ag = vec![0u32; t * t];
     for i in 0..t {
-        if setup.frequent[i] {
-            continue;
-        }
         for j in i..t {
-            if setup.frequent[j] {
-                continue;
-            }
             let a = agree(&codes[i], &codes[j]);
             ag[i * t + j] = a;
             ag[j * t + i] = a;
         }
     }
+    let pick = |w: &'_ Wording| -> Vec<usize> { if core { w.core.clone() } else { w.all.clone() } };
+    let st: Vec<Vec<usize>> = setup.stmts.iter().map(pick).collect();
     let ns = setup.stmts.len();
     let mut out = vec![0u32; setup.asks.len() * ns];
     for (qi, q) in setup.asks.iter().enumerate() {
-        for (si, s) in setup.stmts.iter().enumerate() {
-            let mut sum = 0u32;
-            for &a in &q.toks {
-                sum += s.toks.iter().map(|&b| ag[a * t + b]).max().unwrap_or(0);
-            }
-            out[qi * ns + si] = sum;
+        let qt = pick(q);
+        for (si, s) in st.iter().enumerate() {
+            out[qi * ns + si] = qt.iter().map(|&a| s.iter().map(|&b| ag[a * t + b]).max().unwrap_or(0)).sum();
         }
     }
     out
 }
 
+/// A word in common (among words used by fewer than half the attributes).
 fn shares(q: &Wording, s: &Wording) -> bool {
-    q.toks.iter().any(|t| s.toks.binary_search(t).is_ok())
+    q.all.iter().any(|t| s.all.binary_search(t).is_ok())
 }
 
-fn cell_of(q: &Wording, s: &Wording) -> &'static str {
+/// Two words alike in their first four letters (settle and settled).
+fn shares_stem(setup: &Setup, q: &Wording, s: &Wording) -> bool {
+    let stem = |i: usize| -> Option<String> {
+        let w = &setup.words[i];
+        (w.chars().count() >= 4).then(|| w.chars().take(4).collect())
+    };
+    q.all.iter().filter_map(|&a| stem(a)).any(|a| s.all.iter().filter_map(|&b| stem(b)).any(|b| a == b))
+}
+
+fn cell_of(setup: &Setup, q: &Wording, s: &Wording) -> usize {
     if shares(q, s) {
-        "C1"
-    } else if matches!((q.form, s.form), (Form::Noun(_), Form::Noun(_))) {
-        "C2"
+        0
+    } else if shares_stem(setup, q, s) {
+        3
+    } else if q.form == Form::Noun && s.form == Form::Noun {
+        1
     } else {
-        "C3"
+        2
     }
 }
+
+/// Clean cells (no stored distractor shares a word or stem with the ask), then the same four
+/// with such a distractor present. Only C1, C2 and C3 are gated.
+const CELLS: [&str; 8] = ["C1", "C2", "C3", "S", "C1d", "C2d", "C3d", "Sd"];
+const GATED: [usize; 3] = [0, 1, 2];
 
 struct Election {
     ask: usize,
     /// Stored statements; `stored[0]` is the gold one.
     stored: Vec<usize>,
-    cell: &'static str,
+    cell: usize,
 }
 
 fn by_attr(items: &[Wording]) -> BTreeMap<usize, Vec<usize>> {
@@ -410,14 +475,17 @@ fn by_attr(items: &[Wording]) -> BTreeMap<usize, Vec<usize>> {
     m
 }
 
-fn draw_elections(setup: &Setup, pool: &[usize], k: usize, seed: u64, min_cell: usize, cap: usize) -> Vec<Election> {
+/// Returns the elections and the number of draws left out because the ask or the gold
+/// statement has no core word.
+fn draw_elections(setup: &Setup, pool: &[usize], k: usize, seed: u64, min_cell: usize, cap: usize) -> (Vec<Election>, usize) {
     let s_by = by_attr(&setup.stmts);
     let a_by = by_attr(&setup.asks);
     let mut rng = Rng(mix(seed, k as u64));
     let mut out = Vec::new();
-    let mut have: BTreeMap<&'static str, usize> = ["C1", "C2", "C3"].iter().map(|c| (*c, 0)).collect();
+    let mut have = [0usize; 8];
+    let mut empty = 0;
     for _ in 0..cap {
-        if have.values().all(|&n| n >= min_cell) {
+        if GATED.iter().all(|&c| have[c] >= min_cell) {
             break;
         }
         let mut attrs = pool.to_vec();
@@ -430,23 +498,34 @@ fn draw_elections(setup: &Setup, pool: &[usize], k: usize, seed: u64, min_cell: 
         let group = rng.below(4);
         let cands: Vec<usize> = a_by[&attrs[0]].iter().copied().filter(|&i| setup.asks[i].group == group).collect();
         let ask = cands[rng.below(cands.len())];
-        let cell = cell_of(&setup.asks[ask], &setup.stmts[stored[0]]);
+        let (q, g) = (&setup.asks[ask], &setup.stmts[stored[0]]);
+        if q.core.is_empty() || g.core.is_empty() {
+            empty += 1;
+            continue;
+        }
+        let mut cell = cell_of(setup, q, g);
+        if stored[1..].iter().any(|&s| shares(q, &setup.stmts[s]) || shares_stem(setup, q, &setup.stmts[s])) {
+            cell += 4;
+        }
         if have[cell] >= min_cell {
             continue;
         }
-        *have.get_mut(cell).unwrap() += 1;
+        have[cell] += 1;
         out.push(Election { ask, stored, cell });
     }
-    out
+    (out, empty)
 }
 
-fn tally(setup: &Setup, scores: &[u32], elections: &[Election]) -> BTreeMap<&'static str, (usize, usize)> {
+/// Correct and scored per (cell, attribute). With `blind`, the score of a statement is the
+/// same for every ask (a reader that never sees the question).
+fn tally(setup: &Setup, scores: &[u32], elections: &[Election], blind: Option<&[u64]>) -> BTreeMap<(usize, usize), (usize, usize)> {
     let ns = setup.stmts.len();
-    let mut t: BTreeMap<&'static str, (usize, usize)> = BTreeMap::new();
+    let mut t: BTreeMap<(usize, usize), (usize, usize)> = BTreeMap::new();
     for e in elections {
-        let gold = scores[e.ask * ns + e.stored[0]];
-        let best_other = e.stored[1..].iter().map(|&s| scores[e.ask * ns + s]).max().unwrap_or(0);
-        let entry = t.entry(e.cell).or_default();
+        let sc = |s: usize| -> u64 { blind.map_or(scores[e.ask * ns + s] as u64, |b| b[s]) };
+        let gold = sc(e.stored[0]);
+        let best_other = e.stored[1..].iter().map(|&s| sc(s)).max().unwrap_or(0);
+        let entry = t.entry((e.cell, setup.asks[e.ask].attr)).or_default();
         entry.1 += 1;
         if gold > best_other {
             entry.0 += 1;
@@ -458,11 +537,11 @@ fn tally(setup: &Setup, scores: &[u32], elections: &[Election]) -> BTreeMap<&'st
 // ---------------------------------------------------------------- T1 on bundled span codes
 
 fn bundle(w: &Wording, codes: &[Code], words: usize, salt: u64) -> Code {
-    let mut acc = vec![0i64; words * 64];
-    for &t in &w.toks {
-        add_code(&mut acc, &codes[t], 1);
+    let mut acc = vec![0.0f64; words * 64];
+    for &t in &w.core {
+        add_code(&mut acc, &codes[t], 1.0);
     }
-    sign_code(&acc, mix(salt, w.attr as u64 * 1000 + w.toks.len() as u64))
+    sign_code(&acc, mix(salt, (w.attr * 1000 + w.pos) as u64))
 }
 
 struct T1 {
@@ -471,28 +550,24 @@ struct T1 {
     positive: (usize, usize),
 }
 
-/// Per-coordinate agreement rates over (ask, statement) pairs: same attribute without a
-/// shared counted token, and different attribute.
-fn rates(setup: &Setup, qc: &[Code], sc: &[Code], attrs: &BTreeSet<usize>, n: usize) -> (Vec<f64>, Vec<f64>) {
+/// Per-coordinate agreement rates over (ask, statement) pairs with no shared word or stem:
+/// same attribute, and different attribute. Only wordings whose position has the given parity.
+fn rates(setup: &Setup, qc: &[Code], sc: &[Code], attrs: &BTreeSet<usize>, parity: usize, n: usize) -> (Vec<f64>, Vec<f64>) {
     let mut same = vec![0u64; n];
     let mut diff = vec![0u64; n];
     let (mut ns, mut nd) = (0u64, 0u64);
     for (qi, q) in setup.asks.iter().enumerate() {
-        if !attrs.contains(&q.attr) || q.toks.is_empty() {
+        if !attrs.contains(&q.attr) || q.core.is_empty() || q.pos % 2 != parity {
             continue;
         }
         for (si, s) in setup.stmts.iter().enumerate() {
-            if !attrs.contains(&s.attr) || s.toks.is_empty() {
+            if !attrs.contains(&s.attr) || s.core.is_empty() || s.pos % 2 != parity {
+                continue;
+            }
+            if shares(q, s) || shares_stem(setup, q, s) {
                 continue;
             }
             let is_same = q.attr == s.attr;
-            if is_same && shares(q, s) {
-                continue;
-            }
-            // Different-attribute pairs are thinned to keep the pass short.
-            if !is_same && (qi * 31 + si * 17) % 8 != 0 {
-                continue;
-            }
             let (tab, cnt) = if is_same { (&mut same, &mut ns) } else { (&mut diff, &mut nd) };
             *cnt += 1;
             for (wi, (a, b)) in qc[qi].iter().zip(&sc[si]).enumerate() {
@@ -509,6 +584,8 @@ fn rates(setup: &Setup, qc: &[Code], sc: &[Code], attrs: &BTreeSet<usize>, n: us
     )
 }
 
+/// Fit on even-position wordings of the fit attributes; test on odd-position wordings of the
+/// test attributes (attributes and frames both unseen).
 fn t1(setup: &Setup, codes: &[Code], pool: &[usize], words: usize, seed: u64) -> T1 {
     let n = words * 64;
     let qc: Vec<Code> = setup.asks.iter().map(|w| bundle(w, codes, words, 0x51)).collect();
@@ -519,8 +596,8 @@ fn t1(setup: &Setup, codes: &[Code], pool: &[usize], words: usize, seed: u64) ->
     for f in 0..folds {
         let test: BTreeSet<usize> = pool.iter().enumerate().filter(|(i, _)| i % folds == f).map(|(_, &a)| a).collect();
         let fit: BTreeSet<usize> = pool.iter().copied().filter(|a| !test.contains(a)).collect();
-        let (fs, fd) = rates(setup, &qc, &sc, &fit, n);
-        let (ts, td) = rates(setup, &qc, &sc, &test, n);
+        let (fs, fd) = rates(setup, &qc, &sc, &fit, 0, n);
+        let (ts, td) = rates(setup, &qc, &sc, &test, 1, n);
         let w: Vec<f64> = fs.iter().zip(&fd).map(|(a, b)| a - b).collect();
         j_sum += w.iter().zip(ts.iter().zip(&td)).map(|(w, (a, b))| w * (a - b)).sum::<f64>();
         let indep: f64 = w.iter().zip(ts.iter().zip(&td)).map(|(w, (a, b))| w * w * (a * (1.0 - a) + b * (1.0 - b))).sum();
@@ -539,20 +616,25 @@ fn t1(setup: &Setup, codes: &[Code], pool: &[usize], words: usize, seed: u64) ->
         let mut rng = Rng(mix(seed, f as u64 + 77));
         let mut gaps = Vec::new();
         for (qi, q) in setup.asks.iter().enumerate() {
-            if !test.contains(&q.attr) || q.toks.is_empty() {
+            if !test.contains(&q.attr) || q.core.is_empty() || q.pos % 2 != 1 {
                 continue;
             }
-            let golds: Vec<usize> = s_by[&q.attr].iter().copied().filter(|&s| !shares(q, &setup.stmts[s])).collect();
+            let ok = |s: &usize| -> bool {
+                let st = &setup.stmts[*s];
+                st.pos % 2 == 1 && !st.core.is_empty() && !shares(q, st) && !shares_stem(setup, q, st)
+            };
+            let golds: Vec<usize> = s_by[&q.attr].iter().copied().filter(ok).collect();
             if golds.is_empty() {
                 continue;
             }
             let g = score(&qc[qi], &sc[golds[rng.below(golds.len())]]);
             let mut worst = f64::MIN;
             for &b in &test {
-                if b == q.attr {
+                let others: Vec<usize> = s_by[&b].iter().copied().filter(ok).collect();
+                if b == q.attr || others.is_empty() {
                     continue;
                 }
-                let d = score(&qc[qi], &sc[s_by[&b][rng.below(s_by[&b].len())]]);
+                let d = score(&qc[qi], &sc[others[rng.below(others.len())]]);
                 gaps.push(g - d);
                 worst = worst.max(d);
             }
@@ -611,84 +693,102 @@ struct Config {
     pool: Vec<usize>,
 }
 
-fn census(
-    stream: &[u16],
-    vocab: usize,
-    enc: &dyn Fn(&str) -> Vec<u32>,
-    text_of: &dyn Fn(u32) -> String,
-    cfg: &Config,
-    header: &str,
-    out: &mut dyn std::io::Write,
-) -> Res<BTreeMap<(String, usize, &'static str), (usize, usize)>> {
-    let mut unigram = vec![0u64; vocab];
-    for &t in stream {
-        unigram[t as usize] += 1;
-    }
-    let top = top_tokens(&unigram, cfg.top);
-    let setup = build_setup(enc, &top);
-    if let Some(bad) = setup.targets.iter().find(|&&t| t as usize >= vocab) {
-        return Err(format!("wording token {bad} is outside the stream vocabulary {vocab}"));
-    }
-    let counts = count_stream(stream, vocab, &setup.targets, cfg.window);
-    let empty_asks = setup.asks.iter().filter(|w| cfg.pool.contains(&w.attr) && w.toks.is_empty()).count();
+/// Pooled over seeds: (reader, k, cell name) -> (correct, scored).
+type Pooled = BTreeMap<(String, usize, &'static str), (usize, usize)>;
+
+fn census(stream: &[u64], cfg: &Config, header: &str, out: &mut dyn std::io::Write) -> Res<Pooled> {
+    let setup = build_setup();
+    let counts = count_stream(stream, &setup.words, cfg.window, cfg.top);
     let w = |out: &mut dyn std::io::Write, s: String| out.write_all(s.as_bytes()).and_then(|()| out.write_all(b"\n")).map_err(|e| e.to_string());
+    let unseen = setup.words.iter().filter(|t| !counts.unigram.contains_key(&word_hash(t.as_bytes()))).count();
     w(out, format!(
-        "{{\"kind\":\"setup\",{header},\"stream_tokens\":{},\"vocab\":{vocab},\"targets\":{},\"frequent_targets\":{},\"statements\":{},\"asks\":{},\"asks_without_counted_tokens\":{empty_asks},\"pool\":{:?},\"window\":{},\"top\":{},\"n\":{}}}",
-        stream.len(), setup.targets.len(), setup.frequent.iter().filter(|f| **f).count(), setup.stmts.len(), setup.asks.len(), cfg.pool, cfg.window, cfg.top, cfg.words * 64
+        "{{\"kind\":\"setup\",{header},\"stream_words\":{},\"distinct_words\":{},\"target_words\":{},\"targets_absent_from_stream\":{unseen},\"statements\":{},\"asks\":{},\"pool\":{:?},\"window\":{},\"top\":{},\"n\":{}}}",
+        stream.len(), counts.unigram.len(), setup.words.len(), setup.stmts.len(), setup.asks.len(), cfg.pool, cfg.window, cfg.top, cfg.words * 64
     ))?;
     let mut elections = Vec::new();
     for &k in &cfg.ks {
         for &seed in &cfg.seeds {
-            let e = draw_elections(&setup, &cfg.pool, k, seed, cfg.min_cell, 4_000_000);
-            let mut have: BTreeMap<&str, usize> = BTreeMap::new();
+            let (e, empty) = draw_elections(&setup, &cfg.pool, k, seed, cfg.min_cell, 4_000_000);
+            let mut have = [0usize; 8];
             for x in &e {
-                *have.entry(x.cell).or_default() += 1;
+                have[x.cell] += 1;
             }
-            for c in ["C1", "C2", "C3"] {
-                let n = have.get(c).copied().unwrap_or(0);
-                if n < 200 {
-                    return Err(format!("cell {c} at k={k} seed={seed} has {n} elections, under 200: not scored"));
-                }
-            }
-            elections.push((k, seed, e));
+            w(out, format!("{{\"kind\":\"draw\",\"k\":{k},\"seed\":{seed},\"cells\":{:?},\"counts\":{have:?},\"left_out_no_core_word\":{empty}}}", CELLS))?;
+            elections.push((k, seed, e, have));
         }
     }
-    let mut pooled = BTreeMap::new();
+    let ns = setup.stmts.len();
+    let pool_asks: Vec<usize> = setup.asks.iter().enumerate().filter(|(_, q)| cfg.pool.contains(&q.attr)).map(|(i, _)| i).collect();
+    let mut pooled: Pooled = BTreeMap::new();
+    let mut per_attr: BTreeMap<(String, usize, &'static str, usize), (usize, usize)> = BTreeMap::new();
     for kind in [Kind::K0, Kind::K3, Kind::K2, Kind::K2w] {
-        let (codes, fallback) = codes_for(kind, &counts, &top, &setup.targets, cfg.words, text_of);
-        let scores = score_matrix(&setup, &codes);
-        for (k, seed, e) in &elections {
-            for (cell, (c, n)) in tally(&setup, &scores, e) {
-                w(out, format!("{{\"kind\":\"election\",\"code\":\"{}\",\"k\":{k},\"seed\":{seed},\"cell\":\"{cell}\",\"correct\":{c},\"n\":{n}}}", kind.name()))?;
-                let p = pooled.entry((kind.name().to_owned(), *k, cell)).or_insert((0, 0));
-                p.0 += c;
-                p.1 += n;
-            }
-        }
-        if let Some((k, _, e)) = elections.last() {
-            let ns = setup.stmts.len();
-            let mut shown = 0;
-            for x in e.iter().filter(|x| x.cell != "C1") {
-                let best = x.stored.iter().copied().max_by_key(|&s| (scores[x.ask * ns + s], s != x.stored[0])).unwrap_or(x.stored[0]);
-                if best == x.stored[0] || shown == 8 {
-                    continue;
+        let (codes, fallback) = codes_for(kind, &counts, &setup.words, cfg.words);
+        for core in [true, false] {
+            let scores = score_matrix(&setup, &codes, core);
+            let name = format!("{}{}", kind.name(), if core { "" } else { "-all" });
+            // Controls on the core score: a reader that never sees the ask, and one that
+            // picks the statement with the most core words.
+            let blind: Vec<u64> = (0..ns).map(|s| pool_asks.iter().map(|&q| scores[q * ns + s] as u64).sum()).collect();
+            let length: Vec<u64> = setup.stmts.iter().map(|s| s.core.len() as u64).collect();
+            let mut readers: Vec<(String, Option<&[u64]>)> = vec![(name.clone(), None)];
+            if core {
+                readers.push((format!("{name}-blind"), Some(&blind)));
+                if kind == Kind::K0 {
+                    readers.push(("LEN".to_owned(), Some(&length)));
                 }
-                shown += 1;
-                w(out, format!(
-                    "{{\"kind\":\"miss\",\"code\":\"{}\",\"k\":{k},\"cell\":\"{}\",\"ask\":\"{}\",\"gold\":\"{}\",\"elected\":\"{}\"}}",
-                    kind.name(), x.cell, setup.asks[x.ask].text, setup.stmts[x.stored[0]].text, setup.stmts[best].text
-                ))?;
+            }
+            for (reader, b) in &readers {
+                for (k, seed, e, have) in &elections {
+                    let mut cells: BTreeMap<usize, (usize, usize)> = BTreeMap::new();
+                    for ((cell, attr), (c, n)) in tally(&setup, &scores, e, *b) {
+                        // A gated cell with fewer than 200 elections is not scored.
+                        if have[cell] < 200 && GATED.contains(&cell) {
+                            continue;
+                        }
+                        let x = cells.entry(cell).or_default();
+                        x.0 += c;
+                        x.1 += n;
+                        let x = per_attr.entry((reader.clone(), *k, CELLS[cell], attr)).or_default();
+                        x.0 += c;
+                        x.1 += n;
+                    }
+                    for (cell, (c, n)) in cells {
+                        w(out, format!("{{\"kind\":\"election\",\"reader\":\"{reader}\",\"k\":{k},\"seed\":{seed},\"cell\":\"{}\",\"correct\":{c},\"n\":{n}}}", CELLS[cell]))?;
+                        let p = pooled.entry((reader.clone(), *k, CELLS[cell])).or_default();
+                        p.0 += c;
+                        p.1 += n;
+                    }
+                }
+            }
+            if core {
+                if let Some((k, _, e, _)) = elections.last() {
+                    let mut shown = 0;
+                    for x in e.iter().filter(|x| x.cell == 1 || x.cell == 2) {
+                        let best = x.stored.iter().copied().max_by_key(|&s| (scores[x.ask * ns + s], s != x.stored[0])).unwrap_or(x.stored[0]);
+                        if best == x.stored[0] || shown == 8 {
+                            continue;
+                        }
+                        shown += 1;
+                        w(out, format!(
+                            "{{\"kind\":\"miss\",\"reader\":\"{name}\",\"k\":{k},\"cell\":\"{}\",\"ask\":\"{}\",\"gold\":\"{}\",\"elected\":\"{}\"}}",
+                            CELLS[x.cell], setup.asks[x.ask].text, setup.stmts[x.stored[0]].text, setup.stmts[best].text
+                        ))?;
+                    }
+                }
             }
         }
         let t = t1(&setup, &codes, &cfg.pool, cfg.words, cfg.seeds[0]);
-        eprintln!("{:4} T1: J {:.3} kappa {:.3} J_eff {:.3} positive {}/{} fallback {fallback}", kind.name(), t.j, t.kappa, t.j / t.kappa, t.positive.0, t.positive.1);
         w(out, format!(
             "{{\"kind\":\"t1\",\"code\":\"{}\",\"fallback_targets\":{fallback},\"J\":{:.4},\"kappa\":{:.4},\"J_eff\":{:.4},\"positive\":{},\"queries\":{}}}",
             kind.name(), t.j, t.kappa, t.j / t.kappa, t.positive.0, t.positive.1
         ))?;
+        eprintln!("{:4} T1: J {:.3} kappa {:.3} J_eff {:.3} positive {}/{} fallback {fallback}", kind.name(), t.j, t.kappa, t.j / t.kappa, t.positive.0, t.positive.1);
     }
-    for ((code, k, cell), (c, n)) in &pooled {
-        eprintln!("{code:4} k={k:2} {cell}: {c}/{n} = {:.1}%", 100.0 * *c as f64 / *n as f64);
+    for ((reader, k, cell, attr), (c, n)) in &per_attr {
+        w(out, format!("{{\"kind\":\"attr\",\"reader\":\"{reader}\",\"k\":{k},\"cell\":\"{cell}\",\"attr\":{attr},\"correct\":{c},\"n\":{n}}}"))?;
+    }
+    for ((reader, k, cell), (c, n)) in &pooled {
+        eprintln!("{reader:10} k={k:2} {cell:3}: {c}/{n} = {:.1}%", 100.0 * *c as f64 / *n as f64);
     }
     Ok(pooled)
 }
@@ -702,6 +802,13 @@ fn parse_pool(s: &str) -> Res<Vec<usize>> {
     Ok((a..b).collect())
 }
 
+fn shuffle(stream: &mut [u64], seed: u64) {
+    let mut rng = Rng(seed);
+    for i in (1..stream.len()).rev() {
+        stream.swap(i, rng.below(i + 1));
+    }
+}
+
 fn cmd_run(args: &Args) -> Res<()> {
     let tok_bytes = std::fs::read(args.need("tokenizer")?).map_err(|e| e.to_string())?;
     let tok = uor_r4_tokenizer::ByteBpeTokenizer::from_tokenizer_json_bytes(&tok_bytes).ok_or("tokenizer: not a byte-level BPE json")?;
@@ -710,15 +817,16 @@ fn cmd_run(args: &Args) -> Res<()> {
     if raw.len() < header || (raw.len() - header) % 2 != 0 {
         return Err("token stream: bad length".into());
     }
-    let mut stream: Vec<u16> = raw[header..].chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect();
+    let pieces: Vec<Vec<u8>> = (0..tok.vocab_size() as u32).map(|id| tok.decode_bytes(&[id])).collect();
+    let ids = raw[header..].chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]]) as usize);
+    if let Some(bad) = ids.clone().find(|&i| i >= pieces.len()) {
+        return Err(format!("stream token {bad} is outside the tokenizer vocabulary {}", pieces.len()));
+    }
+    let mut stream = hash_words(ids.flat_map(|i| pieces[i].iter().copied()));
     let shuffled = args.get("shuffle-stream").map(|s| s.parse::<u64>().map_err(|_| "--shuffle-stream")).transpose()?;
     if let Some(seed) = shuffled {
-        let mut rng = Rng(seed);
-        for i in (1..stream.len()).rev() {
-            stream.swap(i, rng.below(i + 1));
-        }
+        shuffle(&mut stream, seed);
     }
-    let vocab = tok.vocab_size().max(stream.iter().copied().max().unwrap_or(0) as usize + 1);
     let cfg = Config {
         window: args.num("window", 4)?,
         top: args.num("top", 256)?,
@@ -735,80 +843,52 @@ fn cmd_run(args: &Args) -> Res<()> {
         "\"tokenizer_sha256\":\"{}\",\"tokens_sha256\":\"{}\",\"shuffled\":{}",
         sha256_hex(&tok_bytes), sha256_hex(&raw), shuffled.map_or("null".to_owned(), |s| s.to_string())
     );
+    drop(raw);
     let path = args.need("out")?;
     let mut file = std::fs::OpenOptions::new().write(true).create_new(true).open(path).map_err(|e| format!("{path}: {e}"))?;
-    census(&stream, vocab, &|s| tok.encode(s), &|t| tok.decode(&[t]), &cfg, &head, &mut file)?;
+    census(&stream, &cfg, &head, &mut file)?;
     file.flush().map_err(|e| e.to_string())
 }
 
 // ---------------------------------------------------------------- self-test on a planted stream
 
-/// Word-level ids for the self-test: each lowercased word of the wordings gets an id from 300 up.
-fn word_ids() -> (HashMap<String, u32>, Vec<String>) {
-    let mut words = BTreeSet::new();
-    for a in 0..ATTRS_V4.len() {
-        for (_, t) in statements(a) {
-            words.extend(split_words(&t));
-        }
-        for (_, _, t) in asks(a) {
-            words.extend(split_words(&t));
-        }
+/// A word stream in which every core word of an attribute occurs between two words of that
+/// attribute's own context set, with frequent filler around.
+fn planted_stream(seed: u64, len: usize) -> Vec<u64> {
+    let setup = build_setup();
+    let mut per_attr: Vec<BTreeSet<usize>> = vec![BTreeSet::new(); ATTRS_V4.len()];
+    for w in setup.stmts.iter().chain(&setup.asks) {
+        per_attr[w.attr].extend(w.core.iter().copied());
     }
-    let list: Vec<String> = words.into_iter().collect();
-    (list.iter().enumerate().map(|(i, w)| (w.clone(), 300 + i as u32)).collect(), list)
-}
-
-fn split_words(t: &str) -> Vec<String> {
-    t.split(|c: char| !c.is_alphanumeric() && c != '\'').filter(|w| !w.is_empty()).map(str::to_lowercase).collect()
-}
-
-/// A stream in which every word of an attribute's wordings (asks and statements alike) occurs
-/// next to tokens of that attribute's own context set, plus frequent filler.
-fn planted_stream(ids: &HashMap<String, u32>, seed: u64, len: usize) -> (Vec<u16>, usize) {
-    let ctx_per = 24usize;
-    let ctx_base = 300 + ids.len();
-    let vocab = ctx_base + ATTRS_V4.len() * ctx_per;
-    let mut per_attr: Vec<Vec<u32>> = Vec::new();
-    for a in 0..ATTRS_V4.len() {
-        let mut w = BTreeSet::new();
-        for (_, t) in statements(a) {
-            w.extend(split_words(&t).into_iter().map(|x| ids[&x]));
-        }
-        for (_, _, t) in asks(a) {
-            w.extend(split_words(&t).into_iter().map(|x| ids[&x]));
-        }
-        per_attr.push(w.into_iter().collect());
-    }
+    let per_attr: Vec<Vec<usize>> = per_attr.into_iter().map(|s| s.into_iter().collect()).collect();
+    let h = |s: String| word_hash(s.as_bytes());
     let mut rng = Rng(seed);
     let mut s = Vec::with_capacity(len);
     while s.len() < len {
         let a = rng.below(ATTRS_V4.len());
-        s.push(rng.below(256) as u16);
-        s.push((ctx_base + a * ctx_per + rng.below(ctx_per)) as u16);
-        s.push(per_attr[a][rng.below(per_attr[a].len())] as u16);
-        s.push((ctx_base + a * ctx_per + rng.below(ctx_per)) as u16);
-        s.push(rng.below(256) as u16);
+        if per_attr[a].is_empty() {
+            continue;
+        }
+        s.push(h(format!("filler{}", rng.below(256))));
+        s.push(h(format!("ctx{a}x{}", rng.below(24))));
+        s.push(h(setup.words[per_attr[a][rng.below(per_attr[a].len())]].clone()));
+        s.push(h(format!("ctx{a}x{}", rng.below(24))));
+        s.push(h(format!("filler{}", rng.below(256))));
     }
-    (s, vocab)
+    s
 }
 
-fn selftest_run(shuffle: bool) -> Res<BTreeMap<(String, usize, &'static str), (usize, usize)>> {
-    let (ids, list) = word_ids();
-    let (mut stream, vocab) = planted_stream(&ids, 7, 3_000_000);
-    if shuffle {
-        let mut rng = Rng(99);
-        for i in (1..stream.len()).rev() {
-            stream.swap(i, rng.below(i + 1));
-        }
+fn selftest_run(shuffled: bool) -> Res<Pooled> {
+    let mut stream = planted_stream(7, 3_000_000);
+    if shuffled {
+        shuffle(&mut stream, 99);
     }
     let cfg = Config { window: 1, top: 256, words: 16, min_cell: 300, ks: vec![8], seeds: vec![7], pool: (0..12).collect() };
-    let enc = |t: &str| -> Vec<u32> { split_words(t).iter().map(|w| ids[w]).collect() };
-    let text_of = |t: u32| -> String { list.get(t as usize - 300).cloned().unwrap_or_default() };
-    census(&stream, vocab, &enc, &text_of, &cfg, "\"selftest\":true", &mut std::io::sink())
+    census(&stream, &cfg, "\"selftest\":true", &mut std::io::sink())
 }
 
-fn rate(m: &BTreeMap<(String, usize, &'static str), (usize, usize)>, code: &str, cell: &'static str) -> f64 {
-    let (c, n) = m[&(code.to_owned(), 8, cell)];
+fn rate(m: &Pooled, reader: &str, cell: &'static str) -> f64 {
+    let (c, n) = m[&(reader.to_owned(), 8, cell)];
     c as f64 / n as f64
 }
 
@@ -816,13 +896,20 @@ fn cmd_selftest() -> Res<()> {
     let planted = selftest_run(false)?;
     let shuffled = selftest_run(true)?;
     for cell in ["C2", "C3"] {
-        let (k0, k2, sh) = (rate(&planted, "K0", cell), rate(&planted, "K2", cell), rate(&shuffled, "K2", cell));
-        println!("{cell}: K0 {k0:.3}  K2 planted {k2:.3}  K2 shuffled {sh:.3}");
-        if k2 < 0.9 {
-            return Err(format!("planted structure not recovered on {cell}: K2 {k2:.3}"));
+        let k0 = rate(&planted, "K0", cell);
+        for code in ["K2", "K2w"] {
+            let (p, sh) = (rate(&planted, code, cell), rate(&shuffled, code, cell));
+            println!("{cell}: K0 {k0:.3}  {code} planted {p:.3}  {code} shuffled {sh:.3}");
+            if p < 0.9 {
+                return Err(format!("planted structure not recovered on {cell}: {code} {p:.3}"));
+            }
+            if sh > k0 + 0.1 {
+                return Err(format!("shuffled stream still above K0 on {cell}: {code} {sh:.3} against {k0:.3}"));
+            }
         }
-        if sh > k0 + 0.1 {
-            return Err(format!("shuffled stream still above K0 on {cell}: {sh:.3} against {k0:.3}"));
+        let blind = rate(&planted, "K2-blind", cell);
+        if blind > 0.3 {
+            return Err(format!("a reader that never sees the ask wins {blind:.3} on {cell}"));
         }
     }
     println!("selftest ok");
@@ -864,22 +951,28 @@ mod tests {
     }
 
     #[test]
-    fn wording_counts() {
+    fn wording_counts_and_words() {
         assert_eq!(statements(0).len(), 21);
         assert_eq!(asks(0).len(), 12 + 2 + 72 + 3);
-        assert_eq!(strip_value("I work as {V}."), "I work as.");
         assert_eq!(strip_value("{V} is my job."), "is my job.");
+        assert_eq!(split_words("What's my cat's name?"), vec!["what's", "my", "cat's", "name"]);
+        assert_eq!(hash_words("My JOB, my job.".bytes()), vec![word_hash(b"my"), word_hash(b"job"), word_hash(b"my"), word_hash(b"job")]);
+    }
+
+    #[test]
+    fn frame_words_are_not_core_and_cells_see_shared_words() {
+        let s = build_setup();
+        let idx = |w: &str| s.words.iter().position(|x| x == w).unwrap();
+        let q = s.asks.iter().find(|w| w.attr == 0 && w.text == "What is my job?").unwrap();
+        assert_eq!(q.core, vec![idx("job")]);
+        let same = s.stmts.iter().find(|w| w.attr == 0 && w.text == "My job is.").unwrap();
+        let other = s.stmts.iter().find(|w| w.attr == 0 && w.text == "My career is.").unwrap();
+        assert_eq!(cell_of(&s, q, same), 0);
+        assert_eq!(cell_of(&s, q, other), 1);
     }
 
     #[test]
     fn planted_stream_is_recovered_and_shuffle_kills_it() {
         cmd_selftest().unwrap();
-    }
-
-    #[test]
-    fn identical_codes_agree_fully() {
-        let c = random_code(1, 4);
-        assert_eq!(agree(&c, &c), 256);
-        assert_eq!(isqrt(17), 4);
     }
 }
