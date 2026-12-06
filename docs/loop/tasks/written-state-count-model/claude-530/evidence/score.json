@@ -1,0 +1,22 @@
+{
+  "decoder_emits_the_vote": {"D": 3444141, "ED": 3894685},
+  "distribution_check": {"every": 64, "sums_off_by_more_than_4096_of_2pow48": {"D": 0, "ED": 0}, "targets_summed": 168866},
+  "greedy_next_token_right": {"D": 5717027, "ED": 6019701, "model": 4094925},
+  "kind": "score",
+  "model_sha256": "a68bfd5ef5f6f20f90199171fc6f50813bac28beff9c00413e7866176657dcf6",
+  "read_sha256": "3b42ee52f74dcd52703f65d6d0dbcdc741789dc7ad50b9ea7f2017fbbf6323ba",
+  "records": 2670,
+  "tapes": {
+    "census+D": {"bits_q12": "167991518175", "sha256": "4c69fbb4b8106b8b6fdf56b9c60fe5dd00804afc66c52bb3845f551e58e3f8c1"},
+    "census+ED": {"bits_q12": "158404923908", "sha256": "7e91fa798f490f21f55ffb090e7e9bffd3eba1bd263bea420be4da0476674f1e"},
+    "integer_and_float_keys_disagree_on_dot_vote": 6233,
+    "model": {"bits_q12": "206427277139", "sha256": "1ee35c7c1b0fc9f306f3ce509c20f3218fa0dc478bec233706e84aab3fe29588"},
+    "model+D": {"bits_q12": "168454475346", "sha256": "fda9ec1c8c5d1c9ca01cd2f39ddce9c17ffe127a0672ea6f2581e6feeaeb9504"},
+    "model+ED": {"bits_q12": "159011815380", "sha256": "39ce0a206dc1a14b91f9451c460563a687db6c5c022a94f095459f6da7491b54"}
+  },
+  "targets": 10807417,
+  "tokens_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "unit": "claude-530",
+  "weights_sha256": "cab1a7cadc9c193152937a770da1067d3c521ab6889e6b06576bbc16435f477a",
+  "window": 4096
+}
