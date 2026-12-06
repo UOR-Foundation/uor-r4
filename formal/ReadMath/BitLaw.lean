@@ -18,9 +18,11 @@ What is proved (`chernoff_bit_law`): for any natural numbers 0 < u <= v,
 
     P(distractor wins or ties) <= ((wm * v/u + w0 + wp * u/v) / m)^n.
 
-This is the Chernoff bound with t = u/v. At the best t it is
-(p0 + 2 sqrt(p- p+))^n in the notation above, which is at most the
-exp(-n delta^2 / 2) of Thm 4.2 by Hoeffding's lemma. That last comparison
+This is the Chernoff bound with t = u/v. Its infimum over rational t is
+(w0/m + 2 sqrt(wm wp)/m)^n, that is (P(D=0) + 2 sqrt(P(D=-1) P(D=+1)))^n; the
+best t = sqrt(wm/wp) is in general irrational, so the infimum is approached,
+not attained. That infimum is at most the exp(-n delta^2 / 2) of Thm 4.2, with
+delta = P(D=+1) - P(D=-1), by Hoeffding's lemma. That last comparison
 needs the exponential and is NOT proved here; the Lean statement is the
 stronger bound, stated with rational numbers only.
 
@@ -104,8 +106,9 @@ theorem chernoff_general (wm w0 wp c u v : Nat) (huv : u ≤ v) :
       rw [hl, ← hr]; exact e
 
 /-- Thm 4.2, tail bound without an exponential. For 0 < u <= v,
-P(sum of D over n bits <= 0) * (u v)^n * m^n <= (wm v^2 + w0 u v + wp u^2)^n * m^n / m^n,
-that is P <= ((wm v/u + w0 + wp u/v) / m)^n, with P = failWeight / m^n. -/
+failWeight * (u v)^n <= (wm v^2 + w0 u v + wp u^2)^n,
+that is P <= ((wm v/u + w0 + wp u/v) / m)^n, with P = failWeight / m^n the
+probability that the sum of D over n bits is at most 0. -/
 theorem chernoff_bit_law (wm w0 wp n u v : Nat) (hu : 0 < u) (huv : u ≤ v) :
     failWeight wm w0 wp n n 0 * (u * v) ^ n
       ≤ (wm * (v * v) + w0 * (u * v) + wp * (u * u)) ^ n := by
@@ -191,9 +194,10 @@ theorem countP_any_le {α : Type} (Ω : List α) (B : Nat → α → Bool) :
       omega
 
 /-- One worked cell of the bit law. p+ = 3/4, p- = 1/2 (per-bit weights 1, 4, 3
-out of 8), N = 4096, n = 164 bits: the union bound over 4095 distractors puts
-the failure probability at or below 1/20. In integers:
-20 * 4095 * (failure weight) <= 8^164. Uses t = 4/7. -/
+out of 8), N = 4096, n = 164 bits: 4095 times the pairwise failure probability
+is at most 1/20. In integers: 20 * 4095 * (failure weight) <= 8^164. Uses
+t = 4/7. By the union bound, which is not composed with this statement in
+Lean, the top-1 failure probability is then at most 1/20 as well. -/
 theorem bit_law_instance : 20 * 4095 * failWeight 1 4 3 164 164 0 ≤ 8 ^ 164 := by
   have h := chernoff_bit_law 1 4 3 164 4 7 (by decide) (by decide)
   have hnum : 20 * 4095 * (1 * (7 * 7) + 4 * (4 * 7) + 3 * (4 * 4)) ^ 164

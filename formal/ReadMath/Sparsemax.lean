@@ -90,7 +90,8 @@ theorem sparsemax_onehot_of_margin
 /-- Prop 5.1, zero gradient. Two score vectors that both have a margin of at
 least `one` get the same sparsemax output (gold weight `one`, all others 0),
 whatever their scores are. The output is constant on the margin region, so
-every finite difference inside it, and hence the Jacobian on its interior, is 0. -/
+every finite difference inside it is 0. No derivative is defined here; that the
+Jacobian of real-valued sparsemax vanishes on the interior is the paper step. -/
 theorem sparsemax_constant_on_margin_region
     (a a' one tau tau' : Int) (zs zs' : List Int) (hone : 0 < one)
     (hmargin : ∀ z, z ∈ zs → z + one ≤ a)

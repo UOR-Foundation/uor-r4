@@ -6,14 +6,15 @@ Thm 6.1 bounds the failure of a weighted Hamming read by
 (N-1) * exp(-(sum w_i d_i)^2 / (2 * sum w_i^2)), where d_i is the agreement
 gap of coordinate i, and says no weighting beats J = sum d_i^2.
 
-What is proved here is the second half, exactly: for any integer weights w and
-gaps d (gaps scaled to a common denominator),
+What is proved here is the second half, for integer weights w and gaps d
+(so for rational gaps after scaling to a common denominator, not for real ones),
 
     (sum w_i d_i)^2 <= (sum w_i^2) * (sum d_i^2),
 
 so the exponent (sum w d)^2 / (2 sum w^2) never exceeds J / 2, with equality
-at w = d. The tail bound itself (Hoeffding) is not proved in this file; see
-`BitLaw.lean` for the machine-checked tail bound in the equal-weight case.
+at w = d (equality for every w proportional to d is not proved). The tail bound itself (Hoeffding) is not proved in this file; see
+`BitLaw.lean` for the machine-checked tail bound in the equal-weight case with
+identically distributed bits.
 
 A coordinate is a pair (w, d). Core Lean only: no mathlib, no `sorry`.
 -/
