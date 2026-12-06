@@ -13,6 +13,7 @@ on:
     branches: [main]
     paths:
       - 'formal/**'
+      - '.github/workflows/formal-lean.yml'
   workflow_dispatch:
 
 permissions:
@@ -35,7 +36,8 @@ jobs:
       - name: Install elan (the toolchain itself is pinned by formal/lean-toolchain)
         run: |
           set -euo pipefail
-          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh -o elan-init.sh
+          # elan v4.5.0, pinned by commit.
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/36ddaff586712bd1b667caf5ee2a55137eb5a89a/elan-init.sh -o elan-init.sh
           sh elan-init.sh -y --default-toolchain none
           echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
 

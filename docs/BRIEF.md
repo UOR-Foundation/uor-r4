@@ -6,7 +6,7 @@ Every session reads this first, then only the card for its line in [docs/cards/]
 Owner, 6 Dec 2026, verbatim (only Casey sets it): "a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL / we need a working model first / then we make it frontier". A working model answers prompts coherently, runs on a laptop and is built from the project's geometry; none does yet. Pre-alpha: 1 of 8 milestones (M1) complete.
 
 ## The ladder (6 Dec 2026; state in [program/OPERATING-MODEL.md](program/OPERATING-MODEL.md))
-(1) synthetic mechanism tests in minutes, (2) beat count tables on text, (3) answer prompts coherently, (4) recall told facts, (5) scale toward frontier. No unit runs above the lowest unpassed rung: **rung 1 today**, so no corpus or model training. Sections below dated 5 Dec describe lines that are paused or archived under this rule.
+(1) synthetic mechanism tests in minutes, (2) beat count tables on text, (3) answer prompts coherently, (4) recall told facts, (5) scale toward frontier. No unit runs above the lowest unpassed rung: **rung 1 today**, so no corpus training. Sections below dated 5 Dec describe lines that are paused or archived under this rule.
 
 ## Direction lock (Casey's words win over written acceptance text)
 - "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix comes from the project's geometry.

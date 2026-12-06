@@ -28,8 +28,8 @@ Rules that never bend (details and current wording in docs/BRIEF.md):
 - The ladder (docs/program/OPERATING-MODEL.md section 3): (1) synthetic mechanism tests in minutes
   (copy, induction, multi-query recall, paraphrased-key recall at 64/512/4096 tokens), (2) beat
   count tables on text, (3) answer prompts coherently, (4) recall told facts, (5) scale toward
-  frontier. No unit runs above the lowest unpassed rung. No corpus or model training while rung 1
-  is unpassed.
+  frontier. No unit runs above the lowest unpassed rung. No corpus training while rung 1 is
+  unpassed.
 - Every ORDER names its rung, what it closes toward a working model, its published basis with
   numbers and its derivation (kernel, error and capacity bounds), and a pre-registered gate that
   can fail. If it closes nothing toward a working model, it does not run.
@@ -59,13 +59,14 @@ Reply short, plain and direct: result first, negatives first, files linked, no p
 [HEADER ABOVE]
 
 TASK: Start a new research unit.
-Rung: <1 to 5; must be the lowest unpassed rung in docs/program/OPERATING-MODEL.md section 3>
+Rung: <1 to 5, and the lowest unpassed rung in docs/program/OPERATING-MODEL.md section 3; equal,
+      or this is support work that the unit on that rung names as its blocker>
 Closes: <one sentence: the gap between today's model and a working model that this closes>
 Basis: <published work with numbers; function of attention reproduced; derivation (kernel, error
         bound, capacity bound) by statement number; Lean statement or why not feasible>
 Gate: <pre-registered pass and kill numbers, seeds, controls; the planted defect that fails it>
 Question (one sentence): <...>
-Compute: <minutes on CPU for rung 1 | GPU on Wick | pod>
+Compute: <GPU on Wick (CPU only under the D84 program) | pod | none>
 
 Do: read the published work and write the derivation before any code. Prove the mechanism on the
 synthetic harness before any corpus run. Show real decoded examples and rival explanations first. Write the ORDER from

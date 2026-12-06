@@ -21,7 +21,7 @@ What this does not show: that any Rust or CUDA kernel computes these objects (th
 formal/check.sh
 ```
 
-Needs `lake` on PATH (install [elan](https://github.com/leanprover/elan); it reads `lean-toolchain`). The script builds every file, then prints the axioms of every `theorem` under `ReadMath/` and fails if any proof uses `sorry` or an axiom other than `propext`, `Classical.choice` and `Quot.sound`. It also fails if it finds no theorem to check. CI runs it on every change under `formal/` (`.github/workflows/formal-lean.yml`).
+Needs `lake` on PATH (install [elan](https://github.com/leanprover/elan); it reads `lean-toolchain`). The script builds every file with warnings as errors (so any `sorry` fails the build), refuses `private theorem`, an indented `theorem` and `skipKernelTC`, then prints the axioms of every `theorem` under `ReadMath/` and fails if any proof rests on an axiom other than `propext`, `Classical.choice` and `Quot.sound`. It also fails if it finds no theorem to check. CI runs it on every change under `formal/` (`.github/workflows/formal-lean.yml`).
 
 ## The check can fail (planted defects, 6 Dec 2026, Lean 4.28.0, Linux x86-64)
 
@@ -30,9 +30,11 @@ Needs `lake` on PATH (install [elan](https://github.com/leanprover/elan); it rea
 | False statement: `3 *` in place of `2 *` in `dot_eq_length_sub_two_hamming` | `formal/check.sh` | `error: ReadMath/Hamming.lean:34:58: omega could not prove the goal` | exit 1 |
 | `sorry` as the proof of `margin_eq_two_hamming_gap` | `formal/check.sh` | `depends on axioms: [propext, sorryAx]` then `FAIL ... sorryAx` | exit 1 |
 | Added `axiom cheat` and a theorem that uses it | `formal/check.sh` | `depends on axioms: [propext, ReadMath.cheat]` then `FAIL ... ReadMath.cheat` | exit 1 |
+| A false theorem with a long name closed by `sorry`, which makes Lean wrap the axiom list over four lines (found by the fresh-context review: the first version of the script read one line at a time and passed it) | `formal/check.sh` | `declaration uses 'sorry'` under `--wfail`; with the build step removed, the joined axiom list still gives `FAIL ... sorryAx` | exit 1 |
+| `private theorem`, `@[simp] theorem`, an indented `theorem` and an `example`, each proving `(1 : Nat) = 2` by `sorry` | `formal/check.sh` | `declaration uses 'sorry'` | exit 1 each |
 | Restored file | `formal/check.sh` | `formal check: PASS, 4 theorems, no sorry, standard axioms only` | exit 0 |
 
-Known limit of the check: it finds theorems by the word `theorem` at the start of a line under `ReadMath/` in namespace `ReadMath`. A statement declared another way (`lemma`, another namespace) is built but its axioms are not printed. Keep to `theorem` in `namespace ReadMath`, or extend the script in the same PR.
+Known limits of the check: the axiom probe names theorems as `ReadMath.<name>`, so a `theorem` in another namespace fails the check (it fails closed). `lemma` does not exist without mathlib; when mathlib is added, extend the probe to `lemma` in the same PR. `hamming` here is a count over a list of bits, not a machine-word popcount.
 
 ## Adding a statement
 

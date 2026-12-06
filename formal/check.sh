@@ -5,7 +5,15 @@
 set -euo pipefail
 cd "$(dirname "$0")"
 
-lake build
+# --wfail turns every warning into a failure, so a `sorry` fails the build however the
+# declaration is spelled (private, attributed, indented, `example`).
+lake build --wfail
+
+# Spellings the axiom probe below cannot name, or that switch the kernel check off.
+if grep -rnE 'skipKernelTC|^[[:space:]]*private[[:space:]]+theorem|^[[:space:]]+theorem' ReadMath; then
+  echo "formal check: FAIL, declare statements as plain top-level \`theorem\` in namespace ReadMath; skipKernelTC is refused" >&2
+  exit 1
+fi
 
 allowed='propext|Classical.choice|Quot.sound'
 probe="$(mktemp --suffix=.lean)"
@@ -13,7 +21,7 @@ trap 'rm -f "$probe"' EXIT
 {
   echo "import ReadMath"
   # Every `theorem` declared under ReadMath/ is probed; none can be skipped.
-  grep -rhoE '^theorem +[A-Za-z0-9_.]+' ReadMath | awk '{print "#print axioms ReadMath." $2}'
+  grep -rhoE '^(@\[[^]]*\][[:space:]]*)?theorem +[A-Za-z0-9_.]+' ReadMath | awk '{print "#print axioms ReadMath." $NF}'
 } > "$probe"
 
 count="$(grep -c '^#print axioms' "$probe" || true)"
@@ -25,7 +33,8 @@ fi
 out="$(lake env lean "$probe")"
 echo "$out"
 # Every axiom named inside the brackets must be one of the three standard ones.
-bad="$(echo "$out" | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | grep -vE "^($allowed)\$" | sort -u || true)"
+# Lean wraps a long axiom list over several lines, so join the output before parsing it.
+bad="$(echo "$out" | tr '\n' ' ' | grep -oE '\[[^]]*\]' | tr -d '[] ' | tr ',' '\n' | grep -vE "^($allowed)\$" | sort -u || true)"
 if [ -n "$bad" ]; then
   echo "formal check: FAIL, a proof uses sorry or a non-standard axiom:" >&2
   echo "$bad" >&2
