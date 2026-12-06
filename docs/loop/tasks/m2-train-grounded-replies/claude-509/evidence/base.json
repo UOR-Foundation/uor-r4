@@ -1,0 +1,64 @@
+{
+  "constants": {
+    "K": 4,
+    "W": 8,
+    "max_run": 8,
+    "scale_bits": 20,
+    "theta": null,
+    "theta_bits": null,
+    "vocab": 4096
+  },
+  "inputs": {
+    "/home/callard/work/claude/c509/scratch/dev-tune.payload.u16": "27099bbe04ef63a216fe7e0200c4c01bbb9b5c8cb2bca42682861c1a1809eddd"
+  },
+  "positions_with_a_next_token": 10810086,
+  "r5_lookback_by_order": [
+    {
+      "fires": {
+        "k": 1642201,
+        "n": 10810086,
+        "point_ppm": 151913,
+        "wilson_lb_ppm": 151699
+      },
+      "order": 2,
+      "token_equals_next": {
+        "k": 776262,
+        "n": 1642201,
+        "point_ppm": 472696,
+        "wilson_lb_ppm": 471932
+      }
+    },
+    {
+      "fires": {
+        "k": 1163218,
+        "n": 10810086,
+        "point_ppm": 107604,
+        "wilson_lb_ppm": 107420
+      },
+      "order": 3,
+      "token_equals_next": {
+        "k": 637343,
+        "n": 1163218,
+        "point_ppm": 547913,
+        "wilson_lb_ppm": 547009
+      }
+    },
+    {
+      "fires": {
+        "k": 4498387,
+        "n": 10810086,
+        "point_ppm": 416128,
+        "wilson_lb_ppm": 415834
+      },
+      "order": 4,
+      "token_equals_next": {
+        "k": 3116580,
+        "n": 4498387,
+        "point_ppm": 692821,
+        "wilson_lb_ppm": 692395
+      }
+    }
+  ],
+  "subcommand": "base",
+  "tool": "claude509-census"
+}

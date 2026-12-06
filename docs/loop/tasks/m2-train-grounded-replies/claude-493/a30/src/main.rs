@@ -251,6 +251,8 @@ fn head(
     let slots = kv_head_slots(picks, p, cursor, &c.mem, &m.vocab_perm);
     let votes = CopyVotes {
         g: c.cache.g,
+        g_fine: c.cache.g,
+        once: false,
         coarse: kv_copy_coarse(&slots),
         slots,
         extra: Vec::new(),

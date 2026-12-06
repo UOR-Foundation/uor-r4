@@ -1,0 +1,8 @@
+start 2026-12-05T23:00:47Z
+p1A arm=A rc=0 stage_1_DONE_in_493s win_last=1186737 tok/s=6443 givens_table_stale=0 model=79917e2ced73a27f steps=61fcd44add5d8a4f 2026-12-05T23:10:49Z
+p1B arm=B rc=0 stage_1_DONE_in_534s win_last=1186737 tok/s=5947 givens_table_stale=0 model=79917e2ced73a27f steps=61fcd44add5d8a4f 2026-12-05T23:21:08Z
+p2A arm=A rc=0 stage_1_DONE_in_345s win_last=1186737 tok/s=9195 givens_table_stale=0 model=79917e2ced73a27f steps=61fcd44add5d8a4f 2026-12-05T23:27:50Z
+p2B arm=B rc=0 stage_1_DONE_in_342s win_last=1186737 tok/s=9269 givens_table_stale=0 model=79917e2ced73a27f steps=61fcd44add5d8a4f 2026-12-05T23:34:30Z
+p3A arm=A rc=0 stage_1_DONE_in_346s win_last=1186737 tok/s=9182 givens_table_stale=0 model=79917e2ced73a27f steps=61fcd44add5d8a4f 2026-12-05T23:41:12Z
+p3B arm=B rc=0 stage_1_DONE_in_343s win_last=1186737 tok/s=9265 givens_table_stale=0 model=79917e2ced73a27f steps=61fcd44add5d8a4f 2026-12-05T23:47:52Z
+done 2026-12-05T23:47:52Z

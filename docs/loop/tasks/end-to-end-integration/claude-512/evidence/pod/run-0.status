@@ -1,0 +1,7 @@
+queue /workspace/c508/qPodP0.txt dev=0 start 2026-12-06T00:45:46Z
+PA64lr8192 arm=A batch=64 lr=8192 tok=13107200 st=4 wu=819200 seed=20261128 rc=0 stage 1 DONE in 350s] chat-v0-p2=3396344 top1=35‰ E1_all=4383229 stage 2 DONE in 345s] chat-v0-p2=3233752 top1=56‰ E1_all=4002180 stage 3 DONE in 348s] chat-v0-p2=3111066 top1=69‰ E1_all=3695894 stage 4 DONE in 345s] chat-v0-p2=3060344 top1=76‰ E1_all=3581370  tok/s=9121 stale=givens_table_stale=0  model=e39ed6e05982a04d 2026-12-06T01:11:38Z
+PA64lr32768 arm=A batch=64 lr=32768 tok=13107200 st=4 wu=819200 seed=20261128 rc=0 stage 1 DONE in 350s] chat-v0-p2=2986540 top1=84‰ E1_all=3520890 stage 2 DONE in 346s] chat-v0-p2=2582049 top1=145‰ E1_all=2940646 stage 3 DONE in 349s] chat-v0-p2=2429480 top1=176‰ E1_all=2727133 stage 4 DONE in 345s] chat-v0-p2=2375817 top1=185‰ E1_all=2651084  tok/s=9106 stale=givens_table_stale=0  model=b8276cd7e209a927 2026-12-06T01:37:32Z
+queue /workspace/c508/qPodP0.txt done 2026-12-06T01:37:32Z
+queue /workspace/c508/qPodP2.txt dev=0 start 2026-12-06T03:04:53Z
+PA64lr65536 arm=A batch=64 lr=65536 tok=13107200 st=4 wu=819200 seed=20261128 rc=0 stage 1 DONE in 350s] chat-v0-p2=2681391 top1=129‰ E1_all=3096416 stage 2 DONE in 345s] chat-v0-p2=2391639 top1=184‰ E1_all=2684832 stage 3 DONE in 348s] chat-v0-p2=2258525 top1=211‰ E1_all=2499744 stage 4 DONE in 344s] chat-v0-p2=2200076 top1=225‰ E1_all=2423902  tok/s=9132 stale=givens_table_stale=0  model=1e03874cdd337ac5 2026-12-06T03:30:44Z
+queue /workspace/c508/qPodP2.txt done 2026-12-06T03:30:44Z

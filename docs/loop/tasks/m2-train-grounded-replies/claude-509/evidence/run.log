@@ -1,0 +1,21 @@
+27099bbe04ef63a216fe7e0200c4c01bbb9b5c8cb2bca42682861c1a1809eddd  /home/callard/work/claude/c509/scratch/dev-tune.payload.u16
+2f95f28ad80ac95d726edf122a09fd4a843e7388acd0f4d4db97feb0d0f0059d  /home/callard/work/claude/c509/scratch/S250.payload.u16
+/home/callard/work/claude/c509/scratch/dev-tune.payload.u16 21620174
+/home/callard/work/claude/c509/scratch/S250.payload.u16 499975778
+$ claude509-census unigram /home/callard/work/claude/c509/scratch/S250.payload.u16 /home/callard/work/claude/c509/out/unigram.u64
+unigram: 249987889 tokens, sha256 e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1
+exit 0 wall .389703178s
+e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1  /home/callard/work/claude/c509/out/unigram.u64
+32768 bytes
+$ claude509-census fit-theta /home/callard/work/claude/c502/out-a3/train-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c509/out/frozen.json
+error: no θ on the grid reaches 98% anchor recall; /home/callard/work/claude/c509/out/frozen.json records the grid with theta null
+exit 2 wall .106275758s
+$ claude509-census rows /home/callard/work/claude/c502/out-a3/val-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c509/out/frozen.json /home/callard/work/claude/c509/out/a3-val.json
+error: /home/callard/work/claude/c509/out/frozen.json: `theta` is null or missing (no θ on the grid reached the recall rule); nothing can be counted
+exit 2 wall .003126835s
+$ claude509-census rows /home/callard/work/claude/c504/a3j-r1 /home/callard/work/claude/c509/out/unigram.u64 /home/callard/work/claude/c509/out/frozen.json /home/callard/work/claude/c509/out/a3j.json
+error: /home/callard/work/claude/c509/out/frozen.json: `theta` is null or missing (no θ on the grid reached the recall rule); nothing can be counted
+exit 2 wall .002611133s
+$ claude509-census base /home/callard/work/claude/c509/scratch/dev-tune.payload.u16 /home/callard/work/claude/c509/out/base.json
+written /home/callard/work/claude/c509/out/base.json
+exit 0 wall .526660539s

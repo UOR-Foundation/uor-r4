@@ -39,7 +39,7 @@ use crate::butterfly_rotor_v3::{
     TANGENT_CLAMP_V3,
 };
 use crate::butterfly_kvread::{
-    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward, kv_head_slots,
+    kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward_rows, kv_head_slots, KvRowFilter,
     kv_mix, kv_mix_heads, KvGateHead, KV_GATE_BIAS_INIT_MULTI_Q14, KV_MAX_HEADS,
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
@@ -49,7 +49,11 @@ use crate::butterfly_attn::{
 };
 #[cfg(feature = "butterfly-research")]
 use crate::butterfly_kvread::{kv_backward_step_research_trace,KvOriginalCreditStep};
+use crate::butterfly_session_rows::{SessionRows, SessionRowsConfig};
 use crate::{Error, Result};
+
+/// Session rows reset on token 0, the stream's BOS, as the read's memory does in training.
+const SESSION_ROWS_BOS: u16 = 0;
 
 #[path = "butterfly_source_training.rs"]
 mod source_training;
@@ -75,12 +79,23 @@ pub const UORBFY04_KV_HEADS4_FLAG: u8 = 16;
 /// section follows every other block: the number of attention layers (u32), their indices
 /// (u32 each), then per block `norm`, `wq`, `wk`, `wv`, `wo`, `gq`, `gk`, `g`.
 pub const UORBFY04_ATTN_FLAG: u8 = 32;
-/// Header block bit 6: the computed-address context-row table (claude-508),
-/// `CONTEXT_ROWS_TABLE_LEN` Q15 entries, written after every other section.
-pub const UORBFY04_CONTEXT_ROWS_FLAG: u8 = 64;
-/// Block flag bit 7: the context-row table is addressed by the signs of the first layer's
-/// carry instead of by token windows (claude-508 side arm S). Needs bit 6.
-pub const UORBFY04_CONTEXT_ROWS_STATE_FLAG: u8 = 128;
+/// Header block bit 6: the copy read picks only from session rows (claude-511). Needs bit 2.
+/// Its section follows every other block: `theta` (u64), `k`, `w`, `max_run` (u32 each),
+/// `sentence_end`, `bos` (u16 each), the user marker and the assistant marker (u32 length, then
+/// u16 tokens), then the surprisal table (`vocab` u64 values).
+pub const UORBFY04_SESSION_ROWS_FLAG: u8 = 64;
+/// Second header flag byte (the byte after the block flags), bit 0: the computed-address
+/// context-row table (claude-508), `CONTEXT_ROWS_TABLE_LEN` Q15 entries, written after every
+/// other section.
+pub const UORBFY04_CONTEXT_ROWS_FLAG: u8 = 1;
+/// Second header flag byte, bit 1: the context-row table is addressed by the signs of the first
+/// layer's carry instead of by token windows (claude-508 side arm S). Needs bit 0.
+pub const UORBFY04_CONTEXT_ROWS_STATE_FLAG: u8 = 2;
+/// How the claude-508 runs wrote those two flags, before block bit 6 was given to the session
+/// rows: block bits 6 and 7 with a zero second byte. Such a file never has the copy read, which
+/// session rows need, so it cannot be mistaken for one; it is still read, and never written.
+const UORBFY04_LEGACY_CONTEXT_ROWS_BLOCK_BIT: u8 = 64;
+const UORBFY04_LEGACY_CONTEXT_ROWS_STATE_BLOCK_BIT: u8 = 128;
 /// The six row reads of a position that reads nothing.
 pub const CONTEXT_ROWS_NONE6: [u32; CONTEXT_ROWS_PER_POSITION] =
     [CONTEXT_ROWS_NONE; CONTEXT_ROWS_PER_POSITION];
@@ -535,6 +550,40 @@ pub struct ButterflyV4Model {
     /// In-trunk causal integer sparsemax attention (claude-485). `None` keeps the model and its
     /// artifact bytes as before.
     pub attn: Option<TrunkAttnStack>,
+    /// Session rows (claude-511): when set, the copy read picks only from the computed candidate
+    /// positions and stays out of the residual. `None` keeps the model exactly as before.
+    pub session_rows: Option<SessionRowsConfig>,
+}
+
+/// The session-row state of one conversation stream beside the read's memory.
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct SessionRowsState {
+    pub rows: SessionRows,
+    /// The read step at which `rows` took position 0.
+    pub base_step: usize,
+    /// No token observed since the last reset.
+    pub fresh: bool,
+}
+
+impl SessionRowsState {
+    pub fn new(cfg: &SessionRowsConfig) -> Result<Self> {
+        let rows = SessionRows::new(cfg.clone()).map_err(|e| invalid(format!("session rows: {e:?}")))?;
+        Ok(Self { rows, base_step: 0, fresh: true })
+    }
+    pub fn reset(&mut self) {
+        self.rows.reset();
+        self.fresh = true;
+    }
+    /// Observe `token` at read step `step`; the candidates for predicting the next token.
+    fn observe(&mut self, token: u16, step: usize, bos: u16) -> Result<KvRowFilter<'_>> {
+        if self.fresh || token == bos {
+            self.base_step = step;
+            self.fresh = false;
+        }
+        let base_step = self.base_step;
+        let candidates = self.rows.observe(token).map_err(|e| invalid(format!("session rows: {e:?}")))?;
+        Ok(KvRowFilter { base_step, candidates })
+    }
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -551,6 +600,8 @@ pub struct ButterflyV4Session {
     pub kv_mem: KvMemory,
     /// The trunk attention's memories (empty when the model has none).
     pub attn_mem: AttnStackMemory,
+    /// Session-row state (`None` for a model without session rows).
+    pub rows: Option<SessionRowsState>,
 }
 
 impl ButterflyV4Session {
@@ -567,6 +618,9 @@ impl ButterflyV4Session {
         self.kv_mem.clear();
         self.attn_mem.reset();
         self.attn_mem.next_step = 0;
+        if let Some(r) = &mut self.rows {
+            r.reset();
+        }
     }
 }
 
@@ -581,6 +635,20 @@ pub struct V4ResearchNativeProbe {
     pub head0_scores: Vec<(usize, i32)>,
     pub head0_picked: Vec<usize>,
     pub head0_positive: Vec<usize>,
+    /// AR027v frozen original projected head and COPY gate research-only trace.
+    pub v_original_projected_h_coarse: Vec<i32>,
+    pub v_original_projected_h_fine: Vec<i32>,
+    pub v_copy_coarse_gates: Vec<i32>,
+    pub v_copy_fine_gates: Vec<i32>,
+    pub v_copy_slots_by_head: Vec<Vec<(usize,i32)>>,
+    pub v_copy_coarse_by_head: Vec<Vec<i32>>,
+    pub v_copy_fine_by_head: Vec<Vec<i32>>,
+    pub v_original_raw_coarse_scores: Vec<i32>,
+    pub v_original_mixed_coarse_scores: Vec<i32>,
+    pub v_original_raw_fine_scores_for_target_cell: Vec<i32>,
+    pub v_original_mixed_fine_scores_for_target_cell: Vec<i32>,
+    pub v_original_copy_present: bool,
+    pub v_original_loss_target_slot: usize,
 }
 
 #[derive(Clone, Debug, PartialEq, Eq)]
@@ -1067,6 +1135,11 @@ impl ButterflyV4AdamState {
 #[derive(Clone, Debug)]
 pub struct CopyVotes {
     pub g: i32,
+    /// The gate of the fine level. Equal to `g`, except under session rows (claude-511), where
+    /// the vote enters the head once: full (32768) if `g` is at least half, else none.
+    pub g_fine: i32,
+    /// Session rows: the fine level gives the gate no gradient and the gate has a local label.
+    pub once: bool,
     pub slots: Vec<(usize, i32)>,
     pub coarse: [i32; HIER_COARSE],
     /// Read heads `1 .. H` (claude-474); empty for one head.
@@ -1077,6 +1150,7 @@ pub struct CopyVotes {
 #[derive(Clone, Debug)]
 pub struct HeadVotes {
     pub g: i32,
+    pub g_fine: i32,
     pub slots: Vec<(usize, i32)>,
     pub coarse: [i32; HIER_COARSE],
 }
@@ -1085,6 +1159,11 @@ impl CopyVotes {
     /// The gate of every head, head 0 first.
     pub fn gates(&self) -> Vec<i32> {
         std::iter::once(self.g).chain(self.extra.iter().map(|h| h.g)).collect()
+    }
+
+    /// The fine-level gate of every head, head 0 first.
+    pub fn gates_fine(&self) -> Vec<i32> {
+        std::iter::once(self.g_fine).chain(self.extra.iter().map(|h| h.g_fine)).collect()
     }
 
     /// The sum of every head's gate (the one gate for one head).
@@ -1127,12 +1206,68 @@ impl CopyVotes {
     /// Mixed fine score of slot `f`, given `fine` from [`Self::fine`].
     pub fn mix_fine(&self, s: i32, fine: &[[i32; HIER_FINE]], f: usize) -> i32 {
         if self.extra.is_empty() {
-            return kv_mix(s, fine[0][f], self.g);
+            return kv_mix(s, fine[0][f], self.g_fine);
         }
-        let terms: Vec<(i32, i32)> = std::iter::once((fine[0][f], self.g))
-            .chain(self.extra.iter().zip(&fine[1..]).map(|(h, fc)| (fc[f], h.g)))
+        let terms: Vec<(i32, i32)> = std::iter::once((fine[0][f], self.g_fine))
+            .chain(self.extra.iter().zip(&fine[1..]).map(|(h, fc)| (fc[f], h.g_fine)))
             .collect();
         kv_mix_heads(s, &terms)
+    }
+}
+
+/// Half of the gate's range: at or above it the fine vote is let through under session rows.
+/// Longest marker a model file may declare.
+pub const SESSION_ROWS_MARKER_LIMIT: usize = 16;
+/// Half of the gate's range (see [`fine_gate`]).
+pub const SESSION_ROWS_GATE_HALF: i32 = 16384;
+/// Right shift of the gate's local-label term `(g - y * 32768)` (claude-511, fixed before any run).
+pub const SESSION_ROWS_HINGE_SHIFT: u32 = 3;
+
+/// For every token of one training sequence, the read steps whose entries session rows admit
+/// when that token is read: what the training forward computes, for a caller that runs the
+/// read elsewhere (the CUDA trainer). Step `t` is the read step of `tokens[t]`; each list is
+/// ascending.
+pub fn session_row_steps(cfg: &SessionRowsConfig, tokens: &[u16]) -> Result<Vec<Vec<u32>>> {
+    let mut st = SessionRowsState::new(cfg)?;
+    let mut out = Vec::with_capacity(tokens.len());
+    for (t, &tok) in tokens.iter().enumerate() {
+        let f = st.observe(tok, t, SESSION_ROWS_BOS)?;
+        let base = u32::try_from(f.base_step).map_err(|_| invalid("session rows: step out of range"))?;
+        out.push(f.candidates.iter().map(|&c| base + c).collect());
+    }
+    Ok(out)
+}
+
+/// Most anchors, and most candidate positions per anchor, a model may declare.
+pub const SESSION_ROWS_SPAN_LIMIT: usize = 64;
+
+/// A session-row config this model can run: one surprisal per token and bounded spans.
+fn check_session_rows(cfg: &SessionRowsConfig, vocab: usize) -> Result<()> {
+    if cfg.table.len() != vocab {
+        return Err(invalid("session-row surprisal table length differs from the vocabulary"));
+    }
+    if cfg.k == 0 || cfg.k > SESSION_ROWS_SPAN_LIMIT || cfg.w == 0 || cfg.w > SESSION_ROWS_SPAN_LIMIT {
+        return Err(invalid("session-row anchor count or window out of range"));
+    }
+    if cfg.user_marker.len() > SESSION_ROWS_MARKER_LIMIT || cfg.assistant_marker.len() > SESSION_ROWS_MARKER_LIMIT {
+        return Err(invalid("session-row marker length out of range"));
+    }
+    // The session memory and the training loop reset on token 0 only; another value would let
+    // candidate positions and read steps drift apart.
+    if cfg.bos != SESSION_ROWS_BOS {
+        return Err(invalid("session-row start-of-conversation token must be 0"));
+    }
+    SessionRowsState::new(cfg)?;
+    Ok(())
+}
+
+fn fine_gate(g: i32, once: bool) -> i32 {
+    if !once {
+        g
+    } else if g >= SESSION_ROWS_GATE_HALF {
+        32768
+    } else {
+        0
     }
 }
 
@@ -1144,6 +1279,8 @@ pub fn copy_votes(
     vocab_perm: &[u16],
 ) -> Option<CopyVotes> {
     let (_, kvc) = (kv.and_then(|k| k.copy.as_ref())?, cache?);
+    // A read under a session-row filter is the one that stays out of the residual.
+    let once = !kvc.residual;
     let slots = kv_copy_slots(kvc, mem, vocab_perm);
     let coarse = kv_copy_coarse(&slots);
     let extra = kvc
@@ -1153,6 +1290,7 @@ pub fn copy_votes(
             let slots = kv_head_slots(&h.picked, &h.p, &h.cursor, mem, vocab_perm);
             HeadVotes {
                 g: h.g,
+                g_fine: fine_gate(h.g, once),
                 coarse: kv_copy_coarse(&slots),
                 slots,
             }
@@ -1160,6 +1298,8 @@ pub fn copy_votes(
         .collect();
     Some(CopyVotes {
         g: kvc.g,
+        g_fine: fine_gate(kvc.g, once),
+        once,
         slots,
         coarse,
         extra,
@@ -1448,6 +1588,7 @@ impl ButterflyV4Model {
             context_rows_state: false,
             kv: None,
             attn: None,
+            session_rows: None,
         })
     }
 
@@ -1652,6 +1793,32 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// Whether the copy read is restricted to session-row candidates (claude-511).
+    pub fn has_session_rows(&self) -> bool {
+        self.session_rows.is_some()
+    }
+
+    /// Restrict the copy read to the session-row candidates of `cfg` and keep it out of the
+    /// residual. Needs the read; sessions made before this call do not carry the state.
+    pub fn enable_session_rows(&mut self, cfg: SessionRowsConfig) -> Result<()> {
+        if self.kv.as_ref().is_none_or(|kv| kv.copy.is_none()) {
+            return Err(invalid("session rows need the in-context read and its copy gate"));
+        }
+        check_session_rows(&cfg, self.cfg.vocab)?;
+        self.session_rows = Some(cfg);
+        Ok(())
+    }
+
+    /// For every token of one training sequence, the read steps whose entries session rows
+    /// admit when that token is read ([`session_row_steps`]). `None` without session rows.
+    pub fn session_row_steps(&self, tokens: &[u16]) -> Result<Option<Vec<Vec<u32>>>> {
+        self.session_rows.as_ref().map(|cfg| session_row_steps(cfg, tokens)).transpose()
+    }
+
+    fn new_rows_state(&self) -> Option<SessionRowsState> {
+        self.session_rows.as_ref().and_then(|c| SessionRowsState::new(c).ok())
+    }
+
     /// Whether this model has the conversation look-back read.
     pub fn has_lookback(&self) -> bool {
         !self.lookback_emb.is_empty()
@@ -1758,6 +1925,7 @@ impl ButterflyV4Model {
             context_rows: ContextRowHistory::new(),
             kv_mem: KvMemory::default(),
             attn_mem: AttnStackMemory::for_stack(self.attn.as_ref()),
+            rows: self.new_rows_state(),
         }
     }
 
@@ -1791,6 +1959,7 @@ impl ButterflyV4Model {
         shift_hist: &mut [Vec<i32>],
         kv_mem: &mut KvMemory,
         attn_mem: &mut AttnStackMemory,
+        rows: Option<&mut SessionRowsState>,
     ) -> Result<TokenV4StepCache> {
         if attn_mem.mems.len() != self.attn.as_ref().map_or(0, |s| s.blocks.len()) {
             return Err(invalid("trunk attention memory does not match the model"));
@@ -1951,7 +2120,13 @@ impl ButterflyV4Model {
 
         let mut x_pre_final = x;
         let kv = match &self.kv {
-            Some(kv) => Some(kv_forward(kv, kv_mem, &mut x_pre_final, emb_row, token)?),
+            Some(kv) => {
+                let filter = match rows {
+                    Some(st) => Some(st.observe(token, kv_mem.steps, SESSION_ROWS_BOS)?),
+                    None => None,
+                };
+                Some(kv_forward_rows(kv, kv_mem, &mut x_pre_final, emb_row, token, filter)?)
+            }
             None => None,
         };
         let (h_norm, rms_final) = rmsnorm_forward_fast_q15(&x_pre_final, &self.final_norm_q12);
@@ -1993,7 +2168,7 @@ impl ButterflyV4Model {
         let ctx_rows = self.observe_context_rows(token, &mut session.context_rows, &session.carry);
         let cache = self.forward_token_internal(
             token, lb_row, ctx_rows, &mut session.carry, &mut session.shift_hist,
-            &mut session.kv_mem, &mut session.attn_mem,
+            &mut session.kv_mem, &mut session.attn_mem, session.rows.as_mut(),
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -2040,7 +2215,35 @@ impl ButterflyV4Model {
             .filter(|&(_, &weight)| weight > 0)
             .map(|(&e, _)| e)
             .collect::<Vec<_>>();
+        let raw_coarse_full=(0..HIER_COARSE).map(|c|
+            Self::head_dot_q15(&cache.h_coarse,
+               &self.coarse_centroids[c*dim..(c+1)*dim])
+        ).collect::<Vec<_>>();
+        let raw_fine_target=(0..HIER_FINE).map(|f|{
+            let slot=tc*HIER_FINE+f;
+            Self::head_dot_q15(&cache.h_fine,
+                &self.readout_emb[slot*dim..(slot+1)*dim])
+        }).collect::<Vec<_>>();
+        let coarse_copy=copy.as_ref().map(|v|
+            v.coarse_all().into_iter().map(|row|row.to_vec()).collect::<Vec<_>>()
+        ).unwrap_or_default();
+        let fine_copy=copy.as_ref().map(|v|
+            v.fine(tc).into_iter().map(|row|row.to_vec()).collect::<Vec<_>>()
+        ).unwrap_or_default();
         Ok(V4ResearchNativeProbe {
+            v_original_projected_h_coarse:cache.h_coarse.clone(),
+            v_original_projected_h_fine:cache.h_fine.clone(),
+            v_copy_coarse_gates:copy.as_ref().map_or(Vec::new(),|v|v.gates()),
+            v_copy_fine_gates:copy.as_ref().map_or(Vec::new(),|v|v.gates_fine()),
+            v_copy_slots_by_head:copy.as_ref().map_or(Vec::new(),|v|v.all_slots()),
+            v_copy_coarse_by_head:coarse_copy,
+            v_copy_fine_by_head:fine_copy,
+            v_original_raw_coarse_scores:raw_coarse_full,
+            v_original_mixed_coarse_scores:coarse.to_vec(),
+            v_original_raw_fine_scores_for_target_cell:raw_fine_target,
+            v_original_mixed_fine_scores_for_target_cell:fine.to_vec(),
+            v_original_copy_present:copy.is_some(),
+            v_original_loss_target_slot:slot,
             loss: lc.saturating_add(lf),
             coarse_loss: lc,
             fine_loss: lf,
@@ -2073,6 +2276,7 @@ impl ButterflyV4Model {
             &mut session.shift_hist,
             &mut session.kv_mem,
             &mut session.attn_mem,
+            session.rows.as_mut(),
         )?;
         session.tokens_seen += 1;
         Ok(cache
@@ -2109,6 +2313,7 @@ impl ButterflyV4Model {
             &mut session.shift_hist,
             &mut session.kv_mem,
             &mut session.attn_mem,
+            session.rows.as_mut(),
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -2457,6 +2662,8 @@ impl ButterflyV4Model {
         }
         // The read's memory spans this call only: it starts empty and a BOS hides it.
         let mut kv_mem = KvMemory::default();
+        // Session rows follow the same stream as the read's memory (claude-511).
+        let mut rows_state = self.new_rows_state();
         // The trunk attention's memories carry over from the caller when it gives them.
         let mut attn_local = AttnStackMemory::for_stack(self.attn.as_ref());
         let attn_mem: &mut AttnStackMemory = match attn_mem_in {
@@ -2496,9 +2703,8 @@ impl ButterflyV4Model {
             used_context_rows.push(rows_t);
             let cache =
                 self.forward_token_internal(
-                    tokens[t], lb_row,
-                    rows_t,
-                    carry, shift_hist, &mut kv_mem, attn_mem,
+                    tokens[t], lb_row, rows_t, carry, shift_hist, &mut kv_mem, attn_mem,
+                    rows_state.as_mut(),
                 )?;
             let tgt = tokens[t + 1];
             if usize::from(tgt) >= self.cfg.vocab {
@@ -2579,9 +2785,21 @@ impl ButterflyV4Model {
                     dc = cg.mix_backward_heads(&dc, &c_raw, &v.coarse_all(), &gs, &slots, |slot| {
                         Some(slot / HIER_FINE)
                     });
-                    df = cg.mix_backward_heads(&df, &f_raw, fc, &gs, &slots, |slot| {
+                    let dg_coarse: Vec<i64> = (0..gs.len()).map(|h| cg.head(h).dg).collect();
+                    df = cg.mix_backward_heads(&df, &f_raw, fc, &v.gates_fine(), &slots, |slot| {
                         (slot / HIER_FINE == tgt_c).then_some(slot % HIER_FINE)
                     });
+                    if v.once {
+                        // The vote enters once: the gate learns from the coarse level and from
+                        // its own label, "a picked token is the next token".
+                        for (h, &dgc) in dg_coarse.iter().enumerate() {
+                            let y = slots[h].iter().any(|&(slot, w)| slot == tgt_slot && w > 0);
+                            let hinge = (i64::from(gs[h]) - if y { 32768 } else { 0 }) >> SESSION_ROWS_HINGE_SHIFT;
+                            let gr = if h == 0 { &mut cg } else { &mut cg.extra[h - 1] };
+                            gr.dg = dgc;
+                            gr.hinge = hinge;
+                        }
+                    }
                     copy_grads[t] = Some(cg);
                 }
 
@@ -3830,15 +4048,20 @@ impl ButterflyV4Model {
         if self.attn.is_some() {
             blocks |= UORBFY04_ATTN_FLAG;
         }
-        // Bit 6: the context-row table (claude-508), written after every other section.
-        if self.has_context_rows() {
-            blocks |= UORBFY04_CONTEXT_ROWS_FLAG;
-            if self.context_rows_state {
-                blocks |= UORBFY04_CONTEXT_ROWS_STATE_FLAG;
-            }
+        // Bit 6: the copy read picks only from session rows (claude-511).
+        if self.session_rows.is_some() {
+            blocks |= UORBFY04_SESSION_ROWS_FLAG;
         }
         out.push(blocks);
-        out.push(0u8);
+        // Second flag byte: the context-row table (claude-508) and its state addressing.
+        let mut ext = 0u8;
+        if self.has_context_rows() {
+            ext |= UORBFY04_CONTEXT_ROWS_FLAG;
+            if self.context_rows_state {
+                ext |= UORBFY04_CONTEXT_ROWS_STATE_FLAG;
+            }
+        }
+        out.push(ext);
         out.extend_from_slice(&lp.to_le_bytes());
         out.extend_from_slice(&self.step.to_le_bytes());
         out.extend_from_slice(&self.cfg.seed.to_le_bytes());
@@ -3921,6 +4144,20 @@ impl ButterflyV4Model {
                 push_i16(&mut out, &b.gq_q12);
                 push_i16(&mut out, &b.gk_q12);
                 push_i16(&mut out, &b.g_q12);
+            }
+        }
+        if let Some(r) = &self.session_rows {
+            out.extend_from_slice(&r.theta.to_le_bytes());
+            for v in [r.k, r.w, r.max_run] {
+                out.extend_from_slice(&(v as u32).to_le_bytes());
+            }
+            push_u16(&mut out, &[r.sentence_end, r.bos]);
+            for marker in [&r.user_marker, &r.assistant_marker] {
+                out.extend_from_slice(&(marker.len() as u32).to_le_bytes());
+                push_u16(&mut out, marker);
+            }
+            for &v in &r.table {
+                out.extend_from_slice(&v.to_le_bytes());
             }
         }
         push_i16(&mut out, &self.context_rows);
@@ -4010,18 +4247,42 @@ impl ButterflyV4Model {
             return Err(invalid(format!("unknown carry band code {carry_band_code}")));
         }
         let block_flags = loss_hdr[2];
-        if (block_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0
-            && block_flags & UORBFY04_CONTEXT_ROWS_FLAG == 0)
+        let mut block_flags = block_flags;
+        let mut ext_flags = loss_hdr[3];
+        if ext_flags == 0
+            && block_flags & UORBFY04_LEGACY_CONTEXT_ROWS_BLOCK_BIT != 0
+            && block_flags & UORBFY04_COPY_FLAG == 0
+        {
+            // A claude-508 run's file (see the legacy constants).
+            ext_flags = UORBFY04_CONTEXT_ROWS_FLAG;
+            if block_flags & UORBFY04_LEGACY_CONTEXT_ROWS_STATE_BLOCK_BIT != 0 {
+                ext_flags |= UORBFY04_CONTEXT_ROWS_STATE_FLAG;
+            }
+            block_flags &=
+                !(UORBFY04_LEGACY_CONTEXT_ROWS_BLOCK_BIT | UORBFY04_LEGACY_CONTEXT_ROWS_STATE_BLOCK_BIT);
+        }
+        if ext_flags > (UORBFY04_CONTEXT_ROWS_FLAG | UORBFY04_CONTEXT_ROWS_STATE_FLAG)
+            || (ext_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0
+                && ext_flags & UORBFY04_CONTEXT_ROWS_FLAG == 0)
+        {
+            return Err(invalid(format!("unknown UORBFY04 second flag byte {ext_flags}")));
+        }
+        if block_flags
+            > (UORBFY04_KV_FLAG
+                | UORBFY04_LOOKBACK_FLAG
+                | UORBFY04_COPY_FLAG
+                | UORBFY04_ADVANCE_FLAG
+                | UORBFY04_KV_HEADS4_FLAG
+                | UORBFY04_ATTN_FLAG
+                | UORBFY04_SESSION_ROWS_FLAG)
             || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
+            || (block_flags & UORBFY04_SESSION_ROWS_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
             || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
             || (block_flags & UORBFY04_KV_HEADS4_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
         {
             return Err(invalid(format!(
                 "unknown UORBFY04 block flags {block_flags}"
             )));
-        }
-        if loss_hdr[3] != 0 {
-            return Err(invalid("nonzero reserved padding byte in UORBFY04 header"));
         }
         cur += 4;
         let loss_param = read_i32(&mut cur)?;
@@ -4243,7 +4504,48 @@ impl ButterflyV4Model {
         } else {
             None
         };
-        let context_rows = if block_flags & UORBFY04_CONTEXT_ROWS_FLAG != 0 {
+        let session_rows = if block_flags & UORBFY04_SESSION_ROWS_FLAG != 0 {
+            let read_u64 = |c: &mut usize| -> Result<u64> {
+                let s = body.get(*c..*c + 8).ok_or_else(|| invalid("truncated u64"))?;
+                *c += 8;
+                Ok(u64::from_le_bytes(s.try_into().map_err(|_| invalid("u64 slice"))?))
+            };
+            let theta = read_u64(&mut cur)?;
+            let k = read_u32(&mut cur)? as usize;
+            let w = read_u32(&mut cur)? as usize;
+            let max_run = read_u32(&mut cur)? as usize;
+            let ends = read_u16_vec(&mut cur, 2)?;
+            let mut markers = Vec::with_capacity(2);
+            for _ in 0..2 {
+                let n = read_u32(&mut cur)? as usize;
+                if n == 0 || n > SESSION_ROWS_MARKER_LIMIT {
+                    return Err(invalid("UORBFY04 session-row marker length out of range"));
+                }
+                markers.push(read_u16_vec(&mut cur, n)?);
+            }
+            let mut table = Vec::with_capacity(vocab);
+            for _ in 0..vocab {
+                table.push(read_u64(&mut cur)?);
+            }
+            let assistant_marker = markers.pop().unwrap_or_default();
+            let user_marker = markers.pop().unwrap_or_default();
+            let rows = SessionRowsConfig {
+                theta,
+                k,
+                w,
+                max_run,
+                table,
+                sentence_end: ends[0],
+                user_marker,
+                assistant_marker,
+                bos: ends[1],
+            };
+            check_session_rows(&rows, vocab)?;
+            Some(rows)
+        } else {
+            None
+        };
+        let context_rows = if ext_flags & UORBFY04_CONTEXT_ROWS_FLAG != 0 {
             read_i16_vec(&mut cur, CONTEXT_ROWS_TABLE_LEN)?
         } else {
             Vec::new()
@@ -4269,7 +4571,8 @@ impl ButterflyV4Model {
             kv,
             attn,
             context_rows,
-            context_rows_state: block_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0,
+            context_rows_state: ext_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0,
+            session_rows,
         })
     }
 }
@@ -4704,6 +5007,8 @@ pub struct ButterflyV4FastSession {
     pub kv_last: Option<KvStepCache>,
     /// The trunk attention's memories (empty when the model has none).
     pub attn_mem: AttnStackMemory,
+    /// Session-row state (`None` for a model without session rows).
+    pub rows: Option<SessionRowsState>,
 }
 
 impl ButterflyV4FastSession {
@@ -4721,6 +5026,9 @@ impl ButterflyV4FastSession {
         self.kv_last = None;
         self.attn_mem.reset();
         self.attn_mem.next_step = 0;
+        if let Some(r) = &mut self.rows {
+            r.reset();
+        }
     }
 
     pub fn last_hidden_coarse_q15(&self) -> &[i32] {
@@ -4755,6 +5063,7 @@ pub struct ButterflyV4Prepared {
     head_proj_fine: PreparedLinearV4,
     layers: Vec<PreparedLayerV4>,
     kv: Option<KvRead>,
+    session_rows: Option<SessionRowsConfig>,
     attn: Option<TrunkAttnStack>,
     /// `attn.blocks` with their projections prepared (claude-497), one per block.
     attn_prep: Vec<PreparedAttn>,
@@ -4921,6 +5230,7 @@ impl ButterflyV4Prepared {
             head_proj_fine: PreparedLinearV4::from_lin(&m.head_proj_fine),
             layers,
             kv: m.kv.clone(),
+            session_rows: m.session_rows.clone(),
             attn: m.attn.clone(),
             attn_prep: m
                 .attn
@@ -4960,6 +5270,7 @@ impl ButterflyV4Prepared {
             kv_mem: KvMemory::default(),
             kv_last: None,
             attn_mem: AttnStackMemory::for_stack(self.attn.as_ref()),
+            rows: self.session_rows.as_ref().and_then(|c| SessionRowsState::new(c).ok()),
         }
     }
 
@@ -5164,7 +5475,11 @@ impl ButterflyV4Prepared {
         s.attn_mem.next_step += 1;
         if let Some(kv) = &self.kv {
             // The read allocates its cache; the trunk above stays allocation-free.
-            s.kv_last = Some(kv_forward(kv, &mut s.kv_mem, &mut s.x, emb, token)?);
+            let filter = match &mut s.rows {
+                Some(st) => Some(st.observe(token, s.kv_mem.steps, SESSION_ROWS_BOS)?),
+                None => None,
+            };
+            s.kv_last = Some(kv_forward_rows(kv, &mut s.kv_mem, &mut s.x, emb, token, filter)?);
         }
         rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
         self.head_proj_coarse.forward_into(&s.h_norm, &mut s.h_coarse);
@@ -7311,6 +7626,267 @@ mod kv_tests {
         check("kv.wk.b_out", 64, &|x| &mut x.kv.as_mut().unwrap().wk.b_out.shears, &gkv.wk.b_out, 3);
         check("kv.wq.b_in", 64, &|x| &mut x.kv.as_mut().unwrap().wq.b_in.shears, &gkv.wq.b_in, 3);
     }
+
+    // ---- session rows (claude-511): the copy read picks only from computed candidates
+
+    /// Every token is worth 20 bits, so any repeat clears the 18-bit threshold.
+    fn rows_cfg() -> SessionRowsConfig {
+        SessionRowsConfig::new(vec![20 << 20; 256], 16, vec![200, 201], vec![202, 203])
+    }
+
+    /// bos, user marker, "30 31" (name) 40 (value) 16 (full stop) 50 51 "30 31" 60, assistant
+    /// marker. Positions: name ends at 4, value at 5, the question's copy ends at 10.
+    const ROWS_STREAM: [u16; 14] = [0, 200, 201, 30, 31, 40, 16, 50, 51, 30, 31, 60, 202, 203];
+    /// The same shape with no repeated content token.
+    const ROWS_NO_REPEAT: [u16; 14] = [0, 200, 201, 30, 31, 40, 16, 50, 51, 52, 53, 60, 202, 203];
+
+    fn rows_model() -> ButterflyV4Model {
+        let mut m = live_copy_model();
+        m.enable_session_rows(rows_cfg()).unwrap();
+        m
+    }
+
+    #[test]
+    fn session_rows_model_picks_only_candidates_and_can_reach_the_value() {
+        let m = rows_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        for &t in &ROWS_STREAM {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+            assert_eq!(o.hidden_fine_q15, f.last_hidden_fine_q15());
+        }
+        assert_eq!(s.rows, f.rows, "reference and prepared sessions hold the same row state");
+        assert_eq!(s.kv_mem, f.kv_mem);
+        let base = f.rows.as_ref().unwrap().base_step;
+        let last = f.kv_last.as_ref().unwrap();
+        // Anchors: "30 31" ending at 10 (p = 4) and "30" at 9 (p = 3); candidates 4..=12.
+        assert!(!last.picked.is_empty());
+        assert!(!last.residual);
+        for &e in &last.picked {
+            let pos = f.kv_mem.entry_step[e] - base;
+            assert!((4..=12).contains(&pos), "pick at position {pos} is outside the candidate set");
+            assert_eq!(f.kv_mem.tokens[e], ROWS_STREAM[pos], "an entry stores the token of its own position");
+        }
+        // The value's entry (position 5, token 40) is one the read may pick.
+        let e5 = f.kv_mem.entry_step.iter().position(|&st| st - base == 5).unwrap();
+        assert_eq!(f.kv_mem.tokens[e5], 40);
+        // During the user message, before any repeat, there is nothing to pick.
+        let (mut s2, mut picks_before_repeat) = (p.new_session(), 0);
+        for &t in &ROWS_STREAM[..9] {
+            p.step_greedy(t, &mut s2).unwrap();
+            picks_before_repeat += s2.kv_last.as_ref().unwrap().picked.len();
+        }
+        assert_eq!(picks_before_repeat, 0);
+    }
+
+    #[test]
+    fn session_rows_model_no_repeat_gives_no_picks_and_no_vote() {
+        let m = rows_model();
+        let mut voteless = m.clone();
+        voteless.kv.as_mut().unwrap().copy = None;
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut sv, mut f) = (m.new_session(), voteless.new_session(), p.new_session());
+        for &t in &ROWS_NO_REPEAT {
+            let o = m.step(t, &mut s).unwrap();
+            let ov = voteless.step(t, &mut sv).unwrap();
+            p.step_greedy(t, &mut f).unwrap();
+            assert!(f.kv_last.as_ref().unwrap().picked.is_empty());
+            // No picks: the gate has nothing to mix, so the head says what it says without it.
+            assert_eq!(o.coarse_scores, ov.coarse_scores);
+            assert_eq!(o.fine_scores, ov.fine_scores);
+        }
+    }
+
+    #[test]
+    fn session_rows_model_read_stays_out_of_the_trunk() {
+        // live_kv_model has a non-zero output gain; under session rows it must not reach x.
+        let m = rows_model();
+        assert!(m.kv.as_ref().unwrap().o_gain_q12.iter().any(|&g| g != 0));
+        let plain = ButterflyV4Model::new(kv_cfg()).unwrap();
+        let with_residual = live_copy_model();
+        let (mut s, mut sp, mut sr) = (m.new_session(), plain.new_session(), with_residual.new_session());
+        let mut residual_moved = false;
+        for &t in &ROWS_STREAM {
+            let o = m.step(t, &mut s).unwrap();
+            let op = plain.step(t, &mut sp).unwrap();
+            let or = with_residual.step(t, &mut sr).unwrap();
+            assert_eq!(o.hidden_fine_q15, op.hidden_fine_q15, "the trunk equals a model with no read");
+            assert_eq!(o.hidden_coarse_q15, op.hidden_coarse_q15);
+            residual_moved |= or.hidden_fine_q15 != op.hidden_fine_q15;
+        }
+        assert!(residual_moved, "without session rows this model's read does enter the residual");
+    }
+
+    #[test]
+    fn session_rows_model_resets_on_bos_and_training_runs() {
+        let m = rows_model();
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s, mut f) = (m.new_session(), p.new_session());
+        let two: Vec<u16> = ROWS_NO_REPEAT.iter().chain(&ROWS_STREAM).copied().collect();
+        for &t in &two {
+            let o = m.step(t, &mut s).unwrap();
+            assert_eq!(o.greedy_token, p.step_greedy(t, &mut f).unwrap());
+        }
+        // Position 0 is the second bos: the picks of the last step lie in its conversation.
+        let st = f.rows.as_ref().unwrap();
+        assert_eq!(st.base_step, ROWS_NO_REPEAT.len());
+        let last = f.kv_last.as_ref().unwrap();
+        assert!(!last.picked.is_empty());
+        for &e in &last.picked {
+            assert!((4..=12).contains(&(f.kv_mem.entry_step[e] - st.base_step)));
+        }
+        // The training forward takes the same path and gives the read's output gain no gradient.
+        let mut grad = ButterflyV4Grad::zeros_for(&m);
+        let mask = vec![1u8; two.len()];
+        let mut st = m.new_session();
+        m.accumulate_sequence_grad_with_state(&two, &mask, &mut st.carry, &mut st.shift_hist, true, 0, &mut grad)
+            .unwrap();
+        let gkv = grad.g_kv.as_ref().unwrap();
+        assert!(gkv.o_gain.iter().all(|&g| g == 0));
+        assert!(gkv.copy_w.iter().any(|&g| g != 0), "the gate is credited through the vote");
+    }
+
+    #[test]
+    fn session_rows_model_codec_is_lossless_and_needs_the_gate() {
+        let m = rows_model();
+        let bytes = m.to_bytes();
+        assert_eq!(bytes[38], UORBFY04_KV_FLAG | UORBFY04_COPY_FLAG | UORBFY04_SESSION_ROWS_FLAG);
+        let back = ButterflyV4Model::from_bytes(&bytes).unwrap();
+        assert_eq!(back.session_rows, Some(rows_cfg()));
+        assert_eq!(back, m);
+        assert_eq!(back.to_bytes(), bytes);
+        // Without session rows the file is the copy-pointer file, byte for byte.
+        let mut plain = m.clone();
+        plain.session_rows = None;
+        let pb = plain.to_bytes();
+        assert_eq!(pb, live_copy_model().to_bytes());
+        let section = 8 + 3 * 4 + 2 * 2 + 2 * (4 + 2 * 2) + 256 * 8;
+        assert_eq!(bytes.len(), pb.len() + section);
+        // The flag without its section, and the flag without the gate, are refused.
+        assert!(ButterflyV4Model::from_bytes(&with_block_flags(&pb, bytes[38])).is_err());
+        let mut no_gate = live_kv_model();
+        assert!(no_gate.enable_session_rows(rows_cfg()).is_err());
+        let nb = no_gate.to_bytes();
+        assert!(ButterflyV4Model::from_bytes(&with_block_flags(&nb, UORBFY04_KV_FLAG | UORBFY04_SESSION_ROWS_FLAG)).is_err());
+        // A table of the wrong length, or a zero window, is refused.
+        let mut short = rows_cfg();
+        short.table.pop();
+        assert!(live_copy_model().enable_session_rows(short).is_err());
+        let mut zero_w = rows_cfg();
+        zero_w.w = 0;
+        assert!(live_copy_model().enable_session_rows(zero_w).is_err());
+    }
+
+    fn with_block_flags(bytes: &[u8], flags: u8) -> Vec<u8> {
+        let mut out = bytes.to_vec();
+        out[38] = flags;
+        let n = out.len() - 8;
+        let sum = ButterflyV4Model::fnv1a_64(&out[..n]);
+        out[n..].copy_from_slice(&sum.to_le_bytes());
+        out
+    }
+
+    #[test]
+    fn session_rows_model_steps_are_the_steps_the_read_admits() {
+        let m = rows_model();
+        // Two conversations in one sequence: the second one's steps are offset by its bos.
+        let two: Vec<u16> = ROWS_NO_REPEAT.iter().chain(&ROWS_STREAM).copied().collect();
+        let steps = m.session_row_steps(&two).unwrap().unwrap();
+        assert_eq!(steps.len(), two.len());
+        assert!(steps[..ROWS_NO_REPEAT.len() + 9].iter().all(Vec::is_empty));
+        let off = ROWS_NO_REPEAT.len() as u32;
+        // The repeated "30" at position 9: anchor end 3, positions 4..=11, of which 4..=9 exist.
+        assert_eq!(steps[ROWS_NO_REPEAT.len() + 9], (off + 4..=off + 9).collect::<Vec<u32>>());
+        // Every pick of the running read sits at one of those steps, and with at most eight
+        // admitted entries visible it picks all of them.
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut f = p.new_session();
+        for (t, &tok) in two.iter().enumerate() {
+            p.step_greedy(tok, &mut f).unwrap();
+            let last = f.kv_last.as_ref().unwrap();
+            let picked: Vec<u32> = last.picked.iter().map(|&e| f.kv_mem.entry_step[e] as u32).collect();
+            assert!(picked.iter().all(|s| steps[t].contains(s)), "step {t}");
+            let visible = steps[t].iter().filter(|&&s| f.kv_mem.entry_step.contains(&(s as usize))).count();
+            assert_eq!(picked.len(), visible.min(8), "step {t}");
+        }
+        assert!(live_copy_model().session_row_steps(&two).unwrap().is_none());
+    }
+
+    /// A rows model whose gate is the constant `2 * b` (no input weights), clamped to 0..=32768.
+    fn rows_model_with_gate(b: i16) -> ButterflyV4Model {
+        let mut m = rows_model();
+        let gate = m.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        gate.w.iter_mut().for_each(|w| *w = 0);
+        gate.b_q14[0] = b;
+        m
+    }
+
+    #[test]
+    fn session_rows_refuse_a_start_token_other_than_zero() {
+        let m = rows_model();
+        let mut cfg = m.session_rows.clone().unwrap();
+        assert!(check_session_rows(&cfg, m.cfg.vocab).is_ok());
+        cfg.bos = 1;
+        assert!(check_session_rows(&cfg, m.cfg.vocab).is_err());
+    }
+
+    fn last_votes(m: &ButterflyV4Model, stream: &[u16]) -> CopyVotes {
+        let p = ButterflyV4Prepared::from_model(m).unwrap();
+        let mut f = p.new_session();
+        for &t in stream {
+            p.step_greedy(t, &mut f).unwrap();
+        }
+        p.last_copy_votes(&f).unwrap()
+    }
+
+    #[test]
+    fn session_rows_model_vote_enters_the_fine_level_once() {
+        // Just under half: the coarse level still mixes with g, the fine level takes no vote.
+        let low = last_votes(&rows_model_with_gate(8191), &ROWS_STREAM);
+        assert!(low.once && !low.slots.is_empty());
+        assert_eq!((low.g, low.g_fine), (16382, 0));
+        // At half: the fine level takes the whole vote, not a second multiple of g.
+        let high = last_votes(&rows_model_with_gate(8192), &ROWS_STREAM);
+        assert_eq!((high.g, high.g_fine), (16384, 32768));
+        let fine = [[7i32; HIER_FINE]];
+        assert_eq!(low.mix_fine(1000, &fine, 0), 1000);
+        assert_eq!(high.mix_fine(1000, &fine, 0), 7);
+        // Without session rows the fine level mixes with the gate itself, as before.
+        let mut plain = live_copy_model();
+        let gate = plain.kv.as_mut().unwrap().copy.as_mut().unwrap();
+        gate.w.iter_mut().for_each(|w| *w = 0);
+        gate.b_q14[0] = 8191;
+        let v = last_votes(&plain, &ROWS_STREAM);
+        assert!(!v.once);
+        assert_eq!((v.g, v.g_fine), (16382, 16382));
+    }
+
+    #[test]
+    fn session_rows_model_gate_label_reaches_a_clamped_gate() {
+        let grad_b = |b: i16, stream: &[u16]| {
+            let m = rows_model_with_gate(b);
+            let mut grad = ButterflyV4Grad::zeros_for(&m);
+            let mut st = m.new_session();
+            let mask = vec![1u8; stream.len()];
+            m.accumulate_sequence_grad_with_state(stream, &mask, &mut st.carry, &mut st.shift_hist, true, 0, &mut grad)
+                .unwrap();
+            grad.g_kv.as_ref().unwrap().copy_b[0]
+        };
+        // Gate shut below its linear range: the head gives it nothing, the label does. After the
+        // repeated "30" this model's read puts its weight on the entries of 51 and 50; here the
+        // next token is 51, so the vote is right: push g up. (A picked entry with zero weight is
+        // not in the vote and does not count: on ROWS_STREAM the same shut gate gets nothing.)
+        let hit: [u16; 14] = [0, 200, 201, 30, 31, 40, 16, 50, 51, 30, 51, 60, 202, 203];
+        assert!(grad_b(-1, &hit) < 0, "a right vote opens a shut gate");
+        assert_eq!(grad_b(-1, &ROWS_STREAM), 0);
+        // Gate saturated above its range: steps whose picks miss the next token push g down.
+        assert!(grad_b(20000, &ROWS_STREAM) > 0, "wrong picks close a saturated gate");
+        // No picks at all: the gate is held shut and has no label.
+        assert_eq!(grad_b(-1, &ROWS_NO_REPEAT), 0);
+        assert_eq!(grad_b(20000, &ROWS_NO_REPEAT), 0);
+    }
+
 }
 
 #[cfg(test)]
@@ -7872,27 +8448,18 @@ mod context_row_tests {
 
     #[test]
     fn codec_keeps_the_table_under_its_own_bit() {
-        for f in [
-            UORBFY04_KV_FLAG,
-            UORBFY04_LOOKBACK_FLAG,
-            UORBFY04_COPY_FLAG,
-            UORBFY04_ADVANCE_FLAG,
-            UORBFY04_KV_HEADS4_FLAG,
-            UORBFY04_ATTN_FLAG,
-        ] {
-            assert_eq!(UORBFY04_CONTEXT_ROWS_FLAG & f, 0);
-        }
+        // The flag lives in the second flag byte (offset 39); the block flags (38) stay 0.
         let m = live_model(&SEQ);
         let plain = ButterflyV4Model::new(cfg()).unwrap();
         let (bytes, plain_bytes) = (m.to_bytes(), plain.to_bytes());
         assert_eq!(bytes.len(), plain_bytes.len() + 2 * CONTEXT_ROWS_TABLE_LEN);
-        assert_eq!(bytes[38], UORBFY04_CONTEXT_ROWS_FLAG);
-        assert_eq!(plain_bytes[38], 0);
+        assert_eq!((bytes[38], bytes[39]), (0, UORBFY04_CONTEXT_ROWS_FLAG));
+        assert_eq!((plain_bytes[38], plain_bytes[39]), (0, 0));
         assert_eq!(ButterflyV4Model::from_bytes(&bytes).unwrap(), m);
         assert_eq!(ButterflyV4Model::from_bytes(&plain_bytes).unwrap(), plain);
         // A file that claims the table without carrying it is refused.
         let mut lying = plain_bytes.clone();
-        lying[38] = UORBFY04_CONTEXT_ROWS_FLAG;
+        lying[39] = UORBFY04_CONTEXT_ROWS_FLAG;
         let n = lying.len() - 8;
         let sum = ButterflyV4Model::fnv1a_64(&lying[..n]);
         lying[n..].copy_from_slice(&sum.to_le_bytes());
@@ -8119,6 +8686,38 @@ mod context_row_tests {
             *v = ((state >> 33) % 2000) as i16 - 1000;
         }
         m
+    }
+
+    #[test]
+    fn files_written_by_the_claude_508_runs_are_still_read() {
+        // Those runs wrote the table's flag as block bit 6 (and bit 7 for the state-addressed
+        // arm) with a zero second byte. Rebuild that header from today's bytes and read it.
+        for state in [false, true] {
+            let mut m = live_model(&SEQ);
+            m.context_rows_state = state;
+            let now = m.to_bytes();
+            let mut plain = m.clone();
+            plain.context_rows.clear();
+            let plain_bytes = plain.to_bytes();
+            let at = now.iter().zip(&plain_bytes).position(|(a, b)| a != b).unwrap();
+            assert_eq!((plain_bytes[at], now[at]), (0, if state { 3 } else { 1 }));
+            let mut old = now.clone();
+            old[at] = 0;
+            old[at - 1] |= if state { 64 | 128 } else { 64 };
+            let body = old.len() - 8;
+            let sum = ButterflyV4Model::fnv1a_64(&old[..body]);
+            old[body..].copy_from_slice(&sum.to_le_bytes());
+            let back = ButterflyV4Model::from_bytes(&old).unwrap();
+            assert_eq!(back.context_rows_state, state);
+            assert!(back.context_rows == m.context_rows && back.session_rows.is_none());
+            assert_eq!(back.to_bytes(), now, "re-saved in today's encoding");
+            // The state bit alone is refused in both encodings.
+            let mut bad = now.clone();
+            bad[at] = 2;
+            let sum = ButterflyV4Model::fnv1a_64(&bad[..body]);
+            bad[body..].copy_from_slice(&sum.to_le_bytes());
+            assert!(ButterflyV4Model::from_bytes(&bad).is_err());
+        }
     }
 
     #[test]

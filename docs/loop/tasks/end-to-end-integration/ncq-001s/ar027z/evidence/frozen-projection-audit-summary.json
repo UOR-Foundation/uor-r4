@@ -1,0 +1,3199 @@
+{
+  "runs": {
+    "ring1": {
+      "exact_rational_not_native_inference": true,
+      "frozen_random_direction64": [
+        30873,
+        -26613,
+        16882,
+        -16086,
+        -21155,
+        6945,
+        -17276,
+        29394,
+        3769,
+        5636,
+        -20344,
+        8209,
+        -19969,
+        18581,
+        23403,
+        -8107,
+        -31060,
+        13970,
+        -4948,
+        -23109,
+        32265,
+        -23133,
+        -15847,
+        14186,
+        10349,
+        24179,
+        7266,
+        5558,
+        -5873,
+        878,
+        -10389,
+        -27954,
+        3667,
+        3643,
+        27912,
+        7115,
+        -29432,
+        22323,
+        -22087,
+        -8963,
+        -22690,
+        24290,
+        -25736,
+        27389,
+        -20872,
+        -5217,
+        15551,
+        1704,
+        335,
+        4879,
+        31480,
+        -7898,
+        30045,
+        20696,
+        -12519,
+        -8002,
+        22479,
+        6559,
+        11384,
+        -27204,
+        32416,
+        17506,
+        -17412,
+        -28661
+      ],
+      "native_source_records": 27,
+      "no_gold_source_index_in_projection": true,
+      "original_question_cases": [
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            212900,
+            71466,
+            14149
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            569022274780745503256,
+            -2113117440026501609482
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1238482555133731547932,
+            451187263585932520502,
+            124234024673505595440
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 57317,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 141434
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2682139714807247112738,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -569022274780745503256
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 326953238912426925062,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 787295291547799027430
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            200290,
+            68627,
+            9820
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            586704850368912318756,
+            -2116646500468535801410
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1165463683322005347104,
+            433111817012037011850,
+            95010435406092849610
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -58807,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 190470
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2703351350837448120166,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 2116646500468535801410
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -338101381605944162240,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1070453247915912497494
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            219423,
+            76487,
+            -20326
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            690821856978805335333,
+            -2751981566296385450160
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1287887643602665107718,
+            481770388814840025024,
+            -96081659695437960982
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 96813,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 142936
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 3442803423275190785493,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -690821856978805335333
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 577852048510277986006,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 806117254787825082694
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            202895,
+            59763,
+            -15280
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            234669588711076687999,
+            -2415120539346835900832
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1190424774194038380638,
+            377298898340156243398,
+            -66795308124547558718
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -75043,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 218175
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2649790128057912588831,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 2415120539346835900832
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -444094206464703802116,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1257220082318585939356
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            202470,
+            -648,
+            62503
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            -1799578257838996187643,
+            -836420261022404066555
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1177988802340655263194,
+            44300501906269508796,
+            412640412097861543880
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -63151,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 203118
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -963157996816592121088,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1799578257838996187643
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -368339910191592035084,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1133688300434385754398
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            211885,
+            3945,
+            92280
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            -1712849004741115798151,
+            115275522481237053931
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1238658463087433352422,
+            71652093272501766474,
+            597339869712292280036
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 88335,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 119605
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 1828124527222352852082,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -115275522481237053931
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 525687776439790513562,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 641318593375141072386
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            205256,
+            5604,
+            62521
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            -1940450078952548046308,
+            -878962951538896268944
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1198690674666948774000,
+            69126517874799335718,
+            411782236354019778498
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -56917,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 199652
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1061487127413651777364,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1940450078952548046308
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -342655718479220442780,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1129564156792149438282
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            203731,
+            5589,
+            86393
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            -1925070798305544154740,
+            24724394925180502400
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1181585645598927837252,
+            72347605944068595904,
+            562535313680837425702
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 80804,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 117338
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 1949795193230724657140,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -24724394925180502400
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 490187707736768829798,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 619050331918090411550
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            193032,
+            103488,
+            80620
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1417890193911392886340,
+            1555364607056953945726
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1125475752308769841118,
+            662222071989645686285,
+            512802557852783344377
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 22868,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 89544
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -137474413145561059386,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1417890193911392886340
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 149419514136862341908,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 463253680319124154833
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            179274,
+            99094,
+            72034
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1426762713366342686110,
+            1339844016435051642852
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1036771325483395153862,
+            635622614855691677235,
+            459831443042759804947
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -27060,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 107240
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -86918696931291043258,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1339844016435051642852
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -175791171812931872288,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 576939882440635348915
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            200912,
+            103125,
+            81753
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1306639820563913980438,
+            1518734067678504882617
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1175971652737518865086,
+            659609944917471219092,
+            521847692212860676568
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 21372,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 97787
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -212094247114590902179,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1306639820563913980438
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 137762252704610542524,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 516361707820047645994
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            180998,
+            94400,
+            74993
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1232333128076583189634,
+            1417702041076753029261
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1048569882184619189878,
+            606158183295827512336,
+            480392045250245417296
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -19407,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 106005
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 185368913000169839627,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1417702041076753029261
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -125766138045582095040,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 568177836934373772582
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            209085,
+            84187,
+            167826
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1110829335729755190060,
+            3516584362402762830180
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1236248627493844763100,
+            546529944017713467060,
+            1049682069917498553255
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -83639,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 124898
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2405755026673007640120,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1110829335729755190060
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -503152125899785086195,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 689718683476131296040
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            174970,
+            61358,
+            151210
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            594376171589404343490,
+            3339723334634506977046
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1017604952854421952384,
+            406688946014316735140,
+            946807213748252188521
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 89852,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 23760
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2745347163045102633556,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -3339723334634506977046
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 540118267733935453381,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 70797739106169763863
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            211963,
+            83567,
+            183323
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1098188811990168653360,
+            4051107882427538546010
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1259918046464370535248,
+            544100434978675376706,
+            1145643145732978671416
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -99756,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 128396
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2952919070437369892650,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1098188811990168653360
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -601542710754303294710,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 715817611485695158542
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            167302,
+            53154,
+            150105
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            394746102178903491368,
+            3396931021266257882218
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            987364214825914985180,
+            352660806923251022416,
+            938495663353852166330
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 96951,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 17197
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 3002184919087354390850,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -3396931021266257882218
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 585834856430601143914,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 48868551472062818850
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            169227,
+            108051,
+            31823
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1241574680955921890058,
+            -985737356496080195156
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1010544039780195985942,
+            663832629954057842376,
+            201978055566777921110
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 76228,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 61176
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2227312037452002085214,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1241574680955921890058
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 461854574387279921266,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 346711409826138143566
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            163155,
+            96219,
+            32028
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            903743128913298720864,
+            -900683259172996511796
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            999132943340844968936,
+            595501680436253004456,
+            200807379267489787520
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -64191,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 131127
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1804426388086295232660,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 900683259172996511796
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -394694301168763216936,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 798325564073355181416
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            164065,
+            98503,
+            39748
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            973202197261079196348,
+            -937656903398274484752
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            980058731548698714560,
+            604742428370170408332,
+            245663180957517532602
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 58755,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 65562
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 1910859100659353681100,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -973202197261079196348
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 359079247412652875730,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 375316303178528306228
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            167465,
+            100698,
+            58135
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            999042149655002361112,
+            -309648720546403595284
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1018729813323911218102,
+            621923804194660634926,
+            360799892126589876336
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -42563,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 109330
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1308690870201405956396,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 309648720546403595284
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -261123912068070758590,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 657929921197321341766
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            170674,
+            85998,
+            109683
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            813364701064607576226,
+            1407739680617675117902
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1018460636561001774272,
+            537996944388839255270,
+            686157532389562448850
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -23685,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 84676
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -594374979553067541676,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -813364701064607576226
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -148160588000723193580,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 480463692172162519002
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            174101,
+            92320,
+            99445
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            999109201856318342401,
+            977394760864174359359
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1051711742629066972334,
+            576561480777216530470,
+            621457474748006678068
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 7125,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 74656
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -21714440992143983042,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -977394760864174359359
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 44895993970790147598,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 430254267881060294266
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            169510,
+            86541,
+            111872
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            809283904541659250007,
+            1506434193203649696735
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1020583795459666816594,
+            538668680680041760472,
+            699003178131491701900
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -25331,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 82969
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -697150288661990446728,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -809283904541659250007
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -160334497451449941428,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 481915114779625056122
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            173462,
+            97808,
+            110388
+          ],
+          "protocol_axis_norm_squared": 140625656818,
+          "protocol_orthogonal_numerators": [
+            0,
+            1169146176880902592159,
+            1390673727979269701533
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1050430584894201547282,
+            608762900179432806926,
+            689327657178294857228
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 12580,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 63074
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 221527551098367109374,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1390673727979269701533
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 80564756998862050302,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 361102927715906690054
+            }
+          },
+          "side": 1,
+          "swap": true
+        }
+      ],
+      "random_control_direction_norm_squared": 23738046682,
+      "same_passage_actor_pairs": [
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": false,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": false,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": true
+        }
+      ],
+      "sha256_control_seed": "AR027z/protocol-independent-random-direction/v1",
+      "source_sha256": "2c2c1adc384ff99f7f2446c3d938afe1573d6f2e4fe7606c95fbd1f2452a55bc",
+      "summaries": {
+        "original": {
+          "asked_actor_beats_other_actor": 12,
+          "asked_actor_beats_protocol": 0,
+          "median_actor_margin_in_raw_dot_units": -6141.0,
+          "original_train_questions": 24,
+          "protocol_beats_both_actor_keys": 24,
+          "reciprocal_actor_pair_correct": 0,
+          "reciprocal_both_beat_protocol": 0
+        },
+        "protocol_orthogonal_rational_numerators": {
+          "asked_actor_beats_other_actor": 10,
+          "asked_actor_beats_protocol": 18,
+          "median_actor_margin_in_raw_dot_units": -797838442.6935167,
+          "original_train_questions": 24,
+          "protocol_beats_both_actor_keys": 2,
+          "reciprocal_actor_pair_correct": 0,
+          "reciprocal_both_beat_protocol": 6
+        },
+        "random_control_rational_numerators": {
+          "asked_actor_beats_other_actor": 12,
+          "asked_actor_beats_protocol": 0,
+          "median_actor_margin_in_raw_dot_units": -1703386659.3605165,
+          "original_train_questions": 24,
+          "protocol_beats_both_actor_keys": 24,
+          "reciprocal_actor_pair_correct": 0,
+          "reciprocal_both_beat_protocol": 0
+        }
+      },
+      "topology": "ring1"
+    },
+    "ring7": {
+      "exact_rational_not_native_inference": true,
+      "frozen_random_direction64": [
+        30873,
+        -26613,
+        16882,
+        -16086,
+        -21155,
+        6945,
+        -17276,
+        29394,
+        3769,
+        5636,
+        -20344,
+        8209,
+        -19969,
+        18581,
+        23403,
+        -8107,
+        -31060,
+        13970,
+        -4948,
+        -23109,
+        32265,
+        -23133,
+        -15847,
+        14186,
+        10349,
+        24179,
+        7266,
+        5558,
+        -5873,
+        878,
+        -10389,
+        -27954,
+        3667,
+        3643,
+        27912,
+        7115,
+        -29432,
+        22323,
+        -22087,
+        -8963,
+        -22690,
+        24290,
+        -25736,
+        27389,
+        -20872,
+        -5217,
+        15551,
+        1704,
+        335,
+        4879,
+        31480,
+        -7898,
+        30045,
+        20696,
+        -12519,
+        -8002,
+        22479,
+        6559,
+        11384,
+        -27204,
+        32416,
+        17506,
+        -17412,
+        -28661
+      ],
+      "native_source_records": 27,
+      "no_gold_source_index_in_projection": true,
+      "original_question_cases": [
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            223887,
+            102382,
+            26923
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            1937699559049407044563,
+            -1225236199144940905570
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1328553290732507699503,
+            632827042255436115472,
+            196675711874826608844
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 75459,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 121505
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 3162935758194347950133,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1937699559049407044563
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 436151330380609506628,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 695726248477071584031
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            189810,
+            80488,
+            37899
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            1417051083847321748626,
+            -499613102903317713875
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1133968294556079391479,
+            497739600980590806838,
+            257098932103373931550
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -42589,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 151911
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1916664186750639462501,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 499613102903317713875
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -240640668877216875288,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 876869362452705459929
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            234833,
+            103175,
+            -13205
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            1881764250204824596024,
+            -2055876356698761635272
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1403491277419871326645,
+            638212602781506976286,
+            -57620743405780219616
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 116380,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 131658
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 3937640606903586231296,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1881764250204824596024
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 695833346187287195902,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 765278674638364350359
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            16
+          ],
+          "article": 0,
+          "original_native_scores": [
+            199035,
+            70572,
+            2500
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            991336873569488592527,
+            -1252743578431755356425
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1197161419896471255254,
+            436415498785954998422,
+            33131289852721674050
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -68072,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 196535
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2244080452001243948952,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 1252743578431755356425
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -403284208933233324372,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1164030130043749581204
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            218567,
+            12701,
+            78062
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -1091256613940557274279,
+            10437099073900607972
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1299474429109194742068,
+            97746739039526752938,
+            502422047026869676616
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -65361,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 205866
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1101693713014457882251,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 1091256613940557274279
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -404675307987342923678,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1201727690069667989130
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            204261,
+            20366,
+            103666
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -715926885453227859364,
+            1108275635922502017382
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1212573072913687738666,
+            144791164484423646570,
+            661166465473063718492
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 83300,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 100595
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 1824202521375729876746,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1108275635922502017382
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 516375300988640071922,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 551406607440624020174
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            217581,
+            18982,
+            78591
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -1121909998804177341867,
+            41874674303159658873
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1296288370008600039533,
+            124734559838896451039,
+            504898068992794344542
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -59609,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 198599
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1163784673107337000740,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 1121909998804177341867
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -380163509153897893503,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1171553810169703588494
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            16,
+            8
+          ],
+          "article": 0,
+          "original_native_scores": [
+            193407,
+            30347,
+            102825
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -515320924381126013597,
+            1216298188050786413850
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1142869718202081991625,
+            195802468209783774255,
+            656521364887589220908
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 72478,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 90582
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 1731619112431912427447,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -1216298188050786413850
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 460718896677805446653,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 486348353314492770717
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            195628,
+            74950,
+            38252
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            390051107140251958368,
+            -48391724963328267429
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1149985674272212038422,
+            474237283225123533046,
+            239687506376515605556
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 36698,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 120678
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 438442832103580225797,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -390051107140251958368
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 234549776848607927490,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 675748391047088505376
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            192488,
+            73405,
+            38933
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            371555570569435553781,
+            -1317222960316223970
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1136534393725487419068,
+            463916311924944626834,
+            243773845635550350976
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -34472,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 153555
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -372872793529751777751,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 1317222960316223970
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -220142466289394275858,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 892760548089937068092
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            201601,
+            78893,
+            42600
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            461117476714799677564,
+            -28907987326011203730
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1190166312373190016942,
+            498420836310907867994,
+            271653519275672606716
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 36293,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 122708
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 490025464040810881294,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -461117476714799677564
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 226767317035235261278,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 691745476062282148948
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            10,
+            17
+          ],
+          "article": 2,
+          "original_native_scores": [
+            190443,
+            75046,
+            47222
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            454189159117918464741,
+            222330496749796866282
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1123667020420676257974,
+            474143860041286142196,
+            300116081357026518924
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -27824,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 143221
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -231858662368121598459,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -222330496749796866282
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -174027778684259623272,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 823550939063649739050
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            204304,
+            70776,
+            140464
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            554878494500272475011,
+            2848800335847506428832
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1217083287588765647365,
+            454815153363481975912,
+            877902369342407787710
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -69688,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 133528
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2293921841347233953821,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -554878494500272475011
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -423087215978925811798,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 762268134225283671453
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            186800,
+            54102,
+            124841
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            127826750108916393189,
+            2476393594694164841305
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1111207979590206343720,
+            350244119150243086970,
+            780472329682438424578
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 70739,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 61959
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2348566844585248448116,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -2476393594694164841305
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 430228210532195337608,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 330735649907767919142
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            207338,
+            70262,
+            150807
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            564162990094801659271,
+            3186448517770260731971
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1244921413460309918025,
+            450882772307981720353,
+            941635670371033181398
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -80545,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 137076
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2622285527675459072700,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -564162990094801659271
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -490752898063051461045,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 794038641152328197672
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            8
+          ],
+          "article": 2,
+          "original_native_scores": [
+            177548,
+            51414,
+            123402
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            170033406228552214580,
+            2523410364674112266654
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1070309246945761577622,
+            330348225512820709466,
+            770338856186524770224
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 71988,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 54146
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2353376958445560052074,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -2523410364674112266654
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 439990630673704060758,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 299970390759236807398
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            171199,
+            76484,
+            -18344
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            224184100022710797781,
+            -2538076313429426937864
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1033101619836177818262,
+            463054225700395111874,
+            -115523112172502836718
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 94828,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 94715
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2762260413452137735645,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": true,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": -224184100022710797781
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 578577337872897948592,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 570047394135782706388
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            184590,
+            60589,
+            -19663
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -540737488927312352280,
+            -2732465811191605319323
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1144448322242786431444,
+            375347768341843535722,
+            -122538727566512723352
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -80252,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 204253
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -2191728322264292967043,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 2732465811191605319323
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -497886495908356259074,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1266987049809299154796
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            166492,
+            66411,
+            -5423
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -67012126689784933263,
+            -2421171851299310886299
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1004201509530480839004,
+            400533799606042048338,
+            -40478056302854204594
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 71834,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 100081
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 2354159724609525953036,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 67012126689784933263
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 441011855908896252932,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 603667709924438790666
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            9,
+            17
+          ],
+          "article": 3,
+          "original_native_scores": [
+            185301,
+            65613,
+            7870
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -371501639035339648533,
+            -2197347206130752186562
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1143412055716768120437,
+            404423604058934671187,
+            46927613290874315968
+          ],
+          "reverse": false,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -57743,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 177431
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -1825845567095412538029,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 2197347206130752186562
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -357495990768060355219,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 1096484442425893804469
+            }
+          },
+          "side": 1,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            176699,
+            69026,
+            66684
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -6493225561152107651,
+            47301369542434598782
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1062923770785597922789,
+            426596882548756169791,
+            416960734258491108348
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 2342,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 107673
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -53794595103586706433,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 6493225561152107651
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 9636148290265061443,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 636326888236841752998
+            }
+          },
+          "side": 0,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            192336,
+            75752,
+            60978
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            15013828318557901998,
+            -363647213230718239932
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1176959767711214674831,
+            469791616946547628725,
+            380543049554995182262
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -14774,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 131358
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -378661041549276141930,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 363647213230718239932
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -89248567391552446463,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 796416718156219492569
+            }
+          },
+          "side": 1,
+          "swap": false
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            183906,
+            68036,
+            62541
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            -12664304373287617610,
+            -196207407612968332292
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1114076809478376650879,
+            416141317176370321993,
+            390839735906989854326
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": 5495,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 115870
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": 183543103239680714682,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 12664304373287617610
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": 25301581269380467667,
+              "asked_actor_beats_other_actor": true,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 697935492302006328886
+            }
+          },
+          "side": 0,
+          "swap": true
+        },
+        {
+          "actor_writer_steps": [
+            17,
+            9
+          ],
+          "article": 3,
+          "original_native_scores": [
+            196709,
+            78350,
+            71188
+          ],
+          "protocol_axis_norm_squared": 136438619479,
+          "protocol_orthogonal_numerators": [
+            0,
+            185927320901874118330,
+            -56348133857024425110
+          ],
+          "protocol_writer_step": 3,
+          "random_axis_norm_squared": 23738046682,
+          "random_orthogonal_numerators": [
+            1203964078735644122330,
+            482757229173152503234,
+            444084521170150630980
+          ],
+          "reverse": true,
+          "scores": {
+            "original": {
+              "actor_margin_numerator": -7162,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 125521
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "actor_margin_numerator": -242275454758898543440,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": false,
+              "protocol_margin_numerator": 56348133857024425110
+            },
+            "random_control_rational_numerators": {
+              "actor_margin_numerator": -38672708003001872254,
+              "asked_actor_beats_other_actor": false,
+              "asked_actor_beats_protocol": false,
+              "protocol_beats_both_actor_keys": true,
+              "protocol_margin_numerator": 759879557565493491350
+            }
+          },
+          "side": 1,
+          "swap": true
+        }
+      ],
+      "random_control_direction_norm_squared": 23738046682,
+      "same_passage_actor_pairs": [
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": true
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": false,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": false,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "controls": {
+            "original": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "protocol_orthogonal_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            },
+            "random_control_rational_numerators": {
+              "at_least_one_query_correct": true,
+              "both_queries_actor_key_correct": false,
+              "both_queries_asked_actor_beats_protocol": false
+            }
+          },
+          "reverse": true,
+          "swap": true
+        }
+      ],
+      "sha256_control_seed": "AR027z/protocol-independent-random-direction/v1",
+      "source_sha256": "523408b913b989097a372a7a08e86ba3e070b15a22aaf794b10b658674f40637",
+      "summaries": {
+        "original": {
+          "asked_actor_beats_other_actor": 12,
+          "asked_actor_beats_protocol": 0,
+          "median_actor_margin_in_raw_dot_units": -2410.0,
+          "original_train_questions": 24,
+          "protocol_beats_both_actor_keys": 24,
+          "reciprocal_actor_pair_correct": 0,
+          "reciprocal_both_beat_protocol": 0
+        },
+        "protocol_orthogonal_rational_numerators": {
+          "asked_actor_beats_other_actor": 11,
+          "asked_actor_beats_protocol": 12,
+          "median_actor_margin_in_raw_dot_units": -1046819656.2032597,
+          "original_train_questions": 24,
+          "protocol_beats_both_actor_keys": 4,
+          "reciprocal_actor_pair_correct": 0,
+          "reciprocal_both_beat_protocol": 3
+        },
+        "random_control_rational_numerators": {
+          "asked_actor_beats_other_actor": 12,
+          "asked_actor_beats_protocol": 0,
+          "median_actor_margin_in_raw_dot_units": -611603812.6834283,
+          "original_train_questions": 24,
+          "protocol_beats_both_actor_keys": 24,
+          "reciprocal_actor_pair_correct": 0,
+          "reciprocal_both_beat_protocol": 0
+        }
+      },
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar027z/original-native-protocol-orthogonal-rational-probe/1",
+  "scope": "saved original R4 Q64/K64 exact rational posthoc protocol/random projection, NO native inference or BPTT",
+  "status": "PASS"
+}

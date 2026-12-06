@@ -16,6 +16,28 @@ pub const KV_ONE_Q15: i64 = 1 << 15;
 /// Total right shift of a score: Q15 plus 3.
 pub const KV_SCORE_SHIFT: u32 = 15 + 3;
 
+/// AR028b research-only per-thread source-score competition shift.
+/// Production/nonresearch builds always use 0.
+#[cfg(feature = "butterfly-research")]
+thread_local! {
+    static AR028B_NATIVE_SCORE_SHIFT: std::cell::Cell<u32> =
+        const { std::cell::Cell::new(0) };
+}
+
+#[cfg(feature = "butterfly-research")]
+pub fn research_set_native_score_shift(shift: u32) {
+    assert!(matches!(shift, 0 | 8), "AR028b frozen score arms");
+    AR028B_NATIVE_SCORE_SHIFT.with(|s| s.set(shift));
+}
+
+#[inline(always)]
+fn research_native_score_shift() -> u32 {
+    #[cfg(feature = "butterfly-research")]
+    { return AR028B_NATIVE_SCORE_SHIFT.with(|s| s.get()); }
+    #[cfg(not(feature = "butterfly-research"))]
+    { 0 }
+}
+
 #[inline(always)]
 fn round_shift_i64(acc: i64, shift: u32) -> i64 {
     (acc + (1i64 << (shift - 1))) >> shift
@@ -40,6 +62,16 @@ pub fn kv_score(q: &[i32; KV_KEY_DIM], c: &[i32; KV_KEY_DIM]) -> i32 {
         acc += i64::from(q[d]) * i64::from(c[d]);
     }
     round_shift_i64(acc, KV_SCORE_SHIFT).clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
+}
+
+/// Research-only competition score, the original public kv_score is
+/// unchanged and its native Q18 oracle remains valid.
+#[inline(always)]
+fn native_competition_score(q: &[i32; KV_KEY_DIM], k: &[i32; KV_KEY_DIM]) -> i32 {
+    let score=kv_score(q,k);
+    let shift=research_native_score_shift();
+    if shift==0 {score}
+    else {round_shift_i64(i64::from(score),shift) as i32}
 }
 
 /// The top `min(K, scores.len())` entries by score, descending; ties go to the lower index.
@@ -408,6 +440,9 @@ pub fn kv_copy_fine(slots: &[(usize, i32)], cell: usize) -> [i32; KV_HEAD_CELLS]
 pub struct KvCopyGrad {
     pub dp: Vec<i64>,
     pub dg: i64,
+    /// Session rows (claude-511): the gate's own local-label term, added to the gate's
+    /// pre-clamp gradient whether or not the clamp is in its linear range. Zero elsewhere.
+    pub hinge: i64,
     /// Read heads `1 .. H` (claude-474), each with its own picks and gate; empty for one head.
     pub extra: Vec<KvCopyGrad>,
 }
@@ -420,12 +455,14 @@ impl KvCopyGrad {
             extra.push(Self {
                 dp: vec![0; s.len()],
                 dg: 0,
+                hinge: 0,
                 extra: Vec::new(),
             });
         }
         Self {
             dp: vec![0; slots[0].len()],
             dg: 0,
+            hinge: 0,
             extra,
         }
     }
@@ -597,6 +634,10 @@ pub struct KvStepCache {
     pub cursor: Vec<(usize, i32)>,
     /// Read heads `1 .. H` (claude-474); empty for one head.
     pub extra: Vec<KvHeadCache>,
+    /// Whether `r` entered the residual (claude-511): `false` under a session-row filter,
+    /// where the read's only effect is its copy vote and the backward sends nothing through
+    /// `r` (no `o_gain` gradient, no `dr`).
+    pub residual: bool,
 }
 
 /// One extra read head's selection at one step (claude-474), as head 0's fields above.
@@ -646,6 +687,45 @@ pub fn kv_forward(
     x: &mut [i32],
     emb_row: &[i16],
     tok: u16,
+) -> Result<KvStepCache> {
+    kv_forward_rows(kv, mem, x, emb_row, tok, None)
+}
+
+/// The session-row candidate set of one read step (claude-511).
+///
+/// Entry `e` stores the token of step `mem.entry_step[e]` (see the push in
+/// [`kv_forward_rows`]), so its stream position is `entry_step[e] - base_step`, where
+/// `base_step` is the read step at which `SessionRows` took position 0 (the last BOS, or the
+/// first token after its reset). Entries from before `base_step` have no position.
+#[derive(Clone, Copy, Debug)]
+pub struct KvRowFilter<'a> {
+    /// The read step of stream position 0.
+    pub base_step: usize,
+    /// Candidate stream positions, sorted ascending and unique (`SessionRows::observe`).
+    pub candidates: &'a [u32],
+}
+
+impl KvRowFilter<'_> {
+    /// Whether the token stored in entry `e` of `mem` sits at a candidate position.
+    pub fn admits(&self, mem: &KvMemory, e: usize) -> bool {
+        mem.entry_step[e]
+            .checked_sub(self.base_step)
+            .and_then(|pos| u32::try_from(pos).ok())
+            .is_some_and(|pos| self.candidates.binary_search(&pos).is_ok())
+    }
+}
+
+/// [`kv_forward`] with an optional session-row filter (claude-511). With `rows`, every head
+/// scores only the visible entries `rows` admits, and the read does not enter the residual:
+/// `x` is left as the trunk output and the read acts only through its copy vote. With `None`
+/// it is exactly [`kv_forward`].
+pub fn kv_forward_rows(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    rows: Option<KvRowFilter<'_>>,
 ) -> Result<KvStepCache> {
     let step = mem.steps;
     mem.steps += 1;
@@ -702,9 +782,15 @@ pub fn kv_forward(
         } else {
             &mem.keys_x[h - 1]
         };
-        let scores: Vec<i32> = keys[mem.start..].iter().map(|c| kv_score(&q, c)).collect();
+        // `cand[i]` is the entry scored `i`-th: every visible entry, or (claude-511) only those
+        // the session-row filter admits.
+        let cand: Vec<usize> = match &rows {
+            None => (mem.start..keys.len()).collect(),
+            Some(f) => (mem.start..keys.len()).filter(|&e| f.admits(mem, e)).collect(),
+        };
+        let scores: Vec<i32> = cand.iter().map(|&e| native_competition_score(&q, &keys[e])).collect();
         let top = kv_top_k(&scores);
-        let picked: Vec<usize> = top.iter().map(|&(i, _)| mem.start + i).collect();
+        let picked: Vec<usize> = top.iter().map(|&(i, _)| cand[i]).collect();
         let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
         let (p, support) = kv_sparsemax(&z);
         (picked, z, p, support)
@@ -739,7 +825,10 @@ pub fn kv_forward(
                 *rd = clamp_i64_act(i64::from(*rd) + i64::from(v));
             }
         }
-        kv_residual_add(x, &kv.o_gain_q12, &r);
+        // Under session rows (claude-511) the read stays out of the residual.
+        if rows.is_none() {
+            kv_residual_add(x, &kv.o_gain_q12, &r);
+        }
     }
 
     let mut c = [0i32; KV_KEY_DIM];
@@ -759,10 +848,22 @@ pub fn kv_forward(
             (hc.g, hc.g_pre) = gate.gate_of(h + 1, &n);
         }
     }
+    // Session rows (claude-511): a head with no picks has nothing to mix. Its gate is shut for
+    // the step and takes no gradient (`pre < 0` is outside the clamp's linear range).
+    let (g, g_pre) = if rows.is_some() && picked.is_empty() { (0, -1) } else { (g, g_pre) };
+    if rows.is_some() {
+        for hc in extra.iter_mut() {
+            if hc.picked.is_empty() {
+                (hc.g, hc.g_pre) = (0, -1);
+            }
+        }
+    }
     // The advancing copy (claude-463): step the last votes along the passage, then keep this
     // step's votes (the cursor if any survived, else the picks) for the next step. Each head
-    // keeps its own cursor (claude-474).
-    let advance = kv.copy.as_ref().is_some_and(|gate| gate.advance);
+    // keeps its own cursor (claude-474). With a session-row filter the cursor is off (claude-511):
+    // it steps a vote onto the next entry whatever that entry's position, so it could vote
+    // outside the candidate set; the votes are this step's picks only.
+    let advance = rows.is_none() && kv.copy.as_ref().is_some_and(|gate| gate.advance);
     let votes_of = |picked: &[usize], p: &[i32], cursor: &[(usize, i32)]| -> Vec<(usize, i32)> {
         if cursor.is_empty() {
             picked
@@ -789,6 +890,7 @@ pub fn kv_forward(
     }
 
     Ok(KvStepCache {
+        residual: rows.is_none(),
         step,
         x_trunk,
         n,
@@ -896,6 +998,71 @@ impl KvBackState {
     }
 }
 
+/// AR027i immutable observation of exact *original forward* top-k scores at a
+/// backward step with nonzero readout gradient. No source labels or selection changes.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvOriginalScoreGapGroup {
+    pub head: usize,
+    pub step: usize,
+    pub total_visible: usize,
+    pub topk_len: usize,
+    pub positive_support: usize,
+    pub score_first: i32,
+    pub score_second: Option<i32>,
+    pub gap_first_second: Option<i64>,
+    pub second_eligible_by_exact_threshold: bool,
+    pub weight_first: i32,
+    pub weight_second: i32,
+    pub first_entry_value_step: Option<usize>,
+    pub second_entry_value_step: Option<usize>,
+    pub first_entry_key_writer_step: Option<usize>,
+    pub second_entry_key_writer_step: Option<usize>,
+    pub nonzero_dr: usize,
+    pub nonzero_dp: usize,
+    pub nonzero_dz: usize,
+    pub copy_cursor: bool,
+    pub copy_grad_present: bool,
+}
+
+/// AR027n: research-only causal original physical writer-key score-credit record.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KvOriginalWriterCredit {
+    pub read_step: usize,
+    pub head: usize,
+    pub source_entry: usize,
+    pub source_value_step: usize,
+    pub writer_key_step: usize,
+    pub positive_weight_q15: i32,
+    pub centered_dz: i64,
+    pub key64: [i32; KV_KEY_DIM],
+    pub query64: [i32; KV_KEY_DIM],
+    pub raw_dz_times_key_nonzero: usize,
+    pub raw_dz_times_query_nonzero: usize,
+    pub shifted_query_adjoint_nonzero: usize,
+    pub shifted_writer_adjoint_nonzero: usize,
+    pub raw_query_adjoint_L1: i128,
+    pub raw_writer_adjoint_L1: i128,
+    pub shifted_query_adjoint_L1: i64,
+    pub shifted_writer_adjoint_L1: i64,
+}
+
+#[cfg(feature = "butterfly-research")]
+impl Default for KvOriginalWriterCredit {
+    fn default()->Self {
+        Self {
+            read_step:0, head:0, source_entry:0, source_value_step:0,
+            writer_key_step:0, positive_weight_q15:0, centered_dz:0,
+            key64:[0; KV_KEY_DIM],query64:[0; KV_KEY_DIM],
+            raw_dz_times_key_nonzero:0,raw_dz_times_query_nonzero:0,
+            shifted_query_adjoint_nonzero:0,shifted_writer_adjoint_nonzero:0,
+            raw_query_adjoint_L1:0,raw_writer_adjoint_L1:0,
+            shifted_query_adjoint_L1:0,shifted_writer_adjoint_L1:0,
+        }
+    }
+}
+
 /// AR024b original-native gradient support trace; observations only.
 #[cfg(feature = "butterfly-research")]
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -911,9 +1078,14 @@ pub struct KvOriginalCreditStep {
     pub cursor_nonempty: bool,
     pub dx_nonzero: usize,
     pub dr_nonzero: usize,
+    /// AR027t: exact original supervised native 1024D dr, research-only
+    /// observation. No source-address input, change to BPTT or optimizer.
+    pub t_original_supervised_dr: Vec<i32>,
     pub read_dp_nonzero: usize,
     pub combined_dp_nonzero: usize,
     pub dz_nonzero: usize,
+    /// AR027n original score credit to immutable earlier physical writer steps.
+    pub n_nonzero_writer_score_credit: Vec<KvOriginalWriterCredit>,
     /// AR027f.1 observational selected-memory derivative diagnostic.
     pub score_groups_processed: usize,
     pub score_groups_singleton: usize,
@@ -922,6 +1094,17 @@ pub struct KvOriginalCreditStep {
     pub score_groups_nonzero_dp_zero_dz: usize,
     pub score_groups_nonuniform_dp_zero_dz: usize,
     pub score_groups_positive_sparse: usize,
+    pub h_active_groups: usize,
+    pub h_active_support_singleton: usize,
+    pub h_active_pairs: usize,
+    pub h_active_distinct_pairs: usize,
+    pub h_active_overlap_pairs: usize,
+    pub h_active_nonzero_dot_pairs: usize,
+    pub h_active_cancelled_pairs: usize,
+    pub h_active_copy_difference_pairs: usize,
+    /// AR027i: exact top-k + sparsemax source gap at original native credit steps.
+    pub i_active_score_gaps: Vec<KvOriginalScoreGapGroup>,
+
     /// Observational decomposition of selected-entry score gradient sources.
     pub score_groups_nonzero_read_dp: usize,
     pub score_groups_nonzero_copy_dp: usize,
@@ -937,6 +1120,11 @@ pub struct KvOriginalCreditStep {
     pub k_product_pre_nonzero: usize,
     pub k_product_post_nonzero: usize,
     pub dq_full_nonzero: usize,
+    /// AR028a exact original NTP score-space query adjoint BEFORE geometric
+    /// transport and WQ backward, only when this is supervised. Read-only.
+    pub a_supervised_query64: Vec<i32>,
+    pub a_supervised_dq_raw64: Vec<i64>,
+    pub a_supervised_dq_clamped64: Vec<i32>,
     pub dc_full_nonzero: usize,
     pub wq_param_nonzero_after: usize,
     pub wk_param_nonzero_after: usize,
@@ -1006,12 +1194,21 @@ fn kv_backward_step_with_trace(
     let mut dq = vec![[0i64; KV_KEY_DIM]; heads];
     if !cache.picked.is_empty() {
         let mut dr = vec![0i32; dim];
-        for d in 0..dim {
-            grad.o_gain[d] += round_shift_i64(i64::from(dx[d]) * i64::from(cache.r[d]), 12);
-            dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
+        // Without the residual add (claude-511 session rows) nothing flows through `r`: no
+        // `o_gain` gradient and `dr = 0`, so only the copy vote's `dp` reaches the picks.
+        if cache.residual {
+            for d in 0..dim {
+                grad.o_gain[d] += round_shift_i64(i64::from(dx[d]) * i64::from(cache.r[d]), 12);
+                dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
+            }
         }
         #[cfg(feature = "butterfly-research")]
-        if let Some(ref mut e)=trace {e.dr_nonzero=dr.iter().filter(|&&v|v!=0).count();}
+        if let Some(ref mut e)=trace {
+            e.dr_nonzero=dr.iter().filter(|&&v|v!=0).count();
+            if final_supervised {
+                e.t_original_supervised_dr=dr.clone();
+            }
+        }
         // `r = clamp(sum_h r_h)`, so every head's `r_h` gets the same `dr`.
         for (h, dq_h) in dq.iter_mut().enumerate() {
             let (picked, p, k, _, _, cursor) = cache.head(h);
@@ -1075,8 +1272,63 @@ fn kv_backward_step_with_trace(
                 ev.score_groups_copy_cursor_suppressed+=usize::from(!cursor.is_empty() && copy_h.is_some());
                 let nonuniform_values=picked[1..].iter().any(|&e|mem.values[e]!=mem.values[picked[0]]);
                 ev.score_groups_nonuniform_value_vectors+=usize::from(nonuniform_values);
+                if dr.iter().any(|&v|v!=0) {
+                    let scores = if h == 0 { &cache.z } else { &cache.extra[h-1].z };
+                    debug_assert_eq!(scores.len(), picked.len());
+                    debug_assert_eq!(p.len(), picked.len());
+                    let first = scores.first().copied();
+                    let second = scores.get(1).copied();
+                    if let Some(first_score) = first {
+                        let gap = second.map(|v| i64::from(first_score)-i64::from(v));
+                        let winner_step = picked.first().map(|&id| mem.entry_step[id]);
+                        let runner_step = picked.get(1).map(|&id|mem.entry_step[id]);
+                        ev.i_active_score_gaps.push(KvOriginalScoreGapGroup {
+                            head:h,step:t,total_visible:mem.keys.len()-mem.start,
+                            topk_len:picked.len(),positive_support:k,
+                            score_first:first_score,score_second:second,
+                            gap_first_second:gap,
+                            second_eligible_by_exact_threshold:gap.is_some_and(|g|g<KV_ONE_Q15),
+                            weight_first:p.first().copied().unwrap_or(0),
+                            weight_second:p.get(1).copied().unwrap_or(0),
+                            first_entry_value_step:winner_step,
+                            second_entry_value_step:runner_step,
+                            first_entry_key_writer_step:winner_step.and_then(|v|v.checked_sub(1)),
+                            second_entry_key_writer_step:runner_step.and_then(|v|v.checked_sub(1)),
+                            nonzero_dr:dr.iter().filter(|&&v|v!=0).count(),
+                            nonzero_dp:dp.iter().filter(|&&v|v!=0).count(),
+                            nonzero_dz:dp.iter().filter(|&&v|v!=mean).count(),
+                            copy_cursor:!cursor.is_empty(),copy_grad_present:copy_h.is_some(),
+                        });
+                    }
+                    ev.h_active_groups+=1;
+                    ev.h_active_support_singleton+=usize::from(k==1);
+                    for i in 0..k {
+                        for j in i+1..k {
+                            ev.h_active_pairs+=1;
+                            let a=&mem.values[picked[i]];
+                            let b=&mem.values[picked[j]];
+                            let mut distinct=false;
+                            let mut overlap=false;
+                            let mut dot=0i128;
+                            for d in 0..dim {
+                                let delta=i128::from(a[d])-i128::from(b[d]);
+                                distinct |= delta!=0;
+                                overlap |= delta!=0 && dr[d]!=0;
+                                dot+=delta*i128::from(dr[d]);
+                            }
+                            ev.h_active_distinct_pairs+=usize::from(distinct);
+                            ev.h_active_overlap_pairs+=usize::from(overlap);
+                            ev.h_active_nonzero_dot_pairs+=usize::from(dot!=0);
+                            ev.h_active_cancelled_pairs+=usize::from(overlap && dot==0);
+                            ev.h_active_copy_difference_pairs+=usize::from(copy_dp_values[i]!=copy_dp_values[j]);
+                            debug_assert_eq!(dot,i128::from(read_dp_before_rounding[i])-i128::from(read_dp_before_rounding[j]));
+                        }
+                    }
+                }
+
             }
             let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
+            let score_gradient_shift=KV_SCORE_SHIFT+research_native_score_shift();
             for i in 0..k {
                 let e = picked[i];
                 let dz = dp[i] - mean;
@@ -1084,6 +1336,36 @@ fn kv_backward_step_with_trace(
                 #[cfg(feature = "butterfly-research")]
                 if let Some(ref mut ev)=trace {ev.dz_nonzero+=usize::from(dz!=0);}
                 let key_step = mem.entry_step[e] - 1;
+                #[cfg(feature = "butterfly-research")]
+                if dz != 0 {
+                    if let Some(ref mut ev)=trace {
+                        debug_assert!(key_step<t);
+                        let mut rec=KvOriginalWriterCredit {
+                            read_step:t,head:h,source_entry:e,
+                            source_value_step:mem.entry_step[e],
+                            writer_key_step:key_step,
+                            positive_weight_q15:p[i],
+                            centered_dz:dz,
+                            key64:*key,query64:q_h.try_into().unwrap(),
+                            ..KvOriginalWriterCredit::default()
+                        };
+                        for d in 0..KV_KEY_DIM {
+                            let raw_q=i128::from(dz)*i128::from(key[d]);
+                            let raw_k=i128::from(dz)*i128::from(q_h[d]);
+                            rec.raw_dz_times_key_nonzero+=usize::from(raw_q!=0);
+                            rec.raw_dz_times_query_nonzero+=usize::from(raw_k!=0);
+                            rec.raw_query_adjoint_L1+=raw_q.abs();
+                            rec.raw_writer_adjoint_L1+=raw_k.abs();
+                            let q_shift=round_shift_i64(dz*i64::from(key[d]),score_gradient_shift);
+                            let k_shift=round_shift_i64(dz*i64::from(q_h[d]),score_gradient_shift);
+                            rec.shifted_query_adjoint_nonzero+=usize::from(q_shift!=0);
+                            rec.shifted_writer_adjoint_nonzero+=usize::from(k_shift!=0);
+                            rec.shifted_query_adjoint_L1+=q_shift.abs();
+                            rec.shifted_writer_adjoint_L1+=k_shift.abs();
+                        }
+                        ev.n_nonzero_writer_score_credit.push(rec);
+                    }
+                }
                 let dc_row = if h == 0 {
                     &mut st.dc[key_step]
                 } else {
@@ -1092,8 +1374,8 @@ fn kv_backward_step_with_trace(
                 for d in 0..KV_KEY_DIM {
                     let raw_q=dz*i64::from(key[d]);
                     let raw_k=dz*i64::from(q_h[d]);
-                    let adj_q=round_shift_i64(raw_q,KV_SCORE_SHIFT);
-                    let adj_k=round_shift_i64(raw_k,KV_SCORE_SHIFT);
+                    let adj_q=round_shift_i64(raw_q,score_gradient_shift);
+                    let adj_k=round_shift_i64(raw_k,score_gradient_shift);
                     #[cfg(feature = "butterfly-research")]
                     if let Some(ref mut ev)=trace {
                         ev.q_product_pre_nonzero+=usize::from(raw_q!=0);
@@ -1124,8 +1406,9 @@ fn kv_backward_step_with_trace(
         let max = gate.gate_max();
         for h in 0..heads {
             let (_, _, _, _, g_pre, _) = cache.head(h);
-            let dg = c.head(h).dg;
-            if (0..=max).contains(&g_pre) && dg != 0 {
+            let through = if (0..=max).contains(&g_pre) { c.head(h).dg } else { 0 };
+            let dg = through + c.head(h).hinge;
+            if dg != 0 {
                 let (gw, gb) = if h == 0 {
                     (&mut grad.copy_w, &mut grad.copy_b)
                 } else {
@@ -1156,6 +1439,11 @@ fn kv_backward_step_with_trace(
     #[cfg(feature = "butterfly-research")]
     if let Some(ref mut ev)=trace {
         ev.dq_full_nonzero=dq_full.iter().filter(|&&v|v!=0).count();
+        if final_supervised {
+            ev.a_supervised_query64=cache.q_out[..KV_KEY_DIM].to_vec();
+            ev.a_supervised_dq_raw64=dq[0].to_vec();
+            ev.a_supervised_dq_clamped64=dq_full[..KV_KEY_DIM].to_vec();
+        }
         ev.dc_full_nonzero=dc_full.iter().filter(|&&v|v!=0).count();
     }
     // Restore original WQ/WK projector coordinates after real native source
@@ -1420,6 +1708,156 @@ mod tests {
                 .unwrap();
             }
             dxs
+        }
+    }
+
+    /// claude-511: the probe's stream (token `100 + t` at step `t`) through the read with the
+    /// session-row filter `(base, cands)` at every step (or none), returning each step's `x`
+    /// after the read, the memory and the caches.
+    fn session_rows_run(
+        p: &TrunkProbe,
+        rows: Option<(usize, &[u32])>,
+    ) -> (Vec<Vec<i32>>, KvMemory, Vec<KvStepCache>) {
+        let mut mem = KvMemory::default();
+        let (mut xs, mut caches) = (Vec::new(), Vec::new());
+        for (t, x0) in p.xs.iter().enumerate() {
+            let mut x = x0.clone();
+            let f = rows.map(|(base_step, candidates)| KvRowFilter {
+                base_step,
+                candidates,
+            });
+            let c = kv_forward_rows(&p.kv, &mut mem, &mut x, &p.embs[t], 100 + t as u16, f);
+            caches.push(c.unwrap());
+            xs.push(x);
+        }
+        (xs, mem, caches)
+    }
+
+    /// With a filter the advancing cursor is off (claude-511 D3). Stream 100..=104 repeated: the
+    /// unfiltered read with `advance` builds a non-empty cursor (asserted, so the setup reaches
+    /// the cursor), while the same read with a filter admitting every position, or only {1, 2},
+    /// keeps every head's cursor and the last votes empty, so no vote can leave the set.
+    #[test]
+    fn kv_session_rows_filter_turns_the_advancing_cursor_off() {
+        let mut p = TrunkProbe::new(128, 10, 13);
+        let mut gate = p.kv.copy.clone().unwrap_or_else(|| KvCopyGate::new(128));
+        gate.advance = true;
+        p.kv.copy = Some(gate);
+        let all: Vec<u32> = (0..10).collect();
+        let run = |rows: Option<&[u32]>| {
+            let mut mem = KvMemory::default();
+            let mut caches = Vec::new();
+            for (t, x0) in p.xs.iter().enumerate() {
+                let mut x = x0.clone();
+                let f = rows.map(|candidates| KvRowFilter { base_step: 0, candidates });
+                let tok = 100 + (t % 5) as u16;
+                caches.push(kv_forward_rows(&p.kv, &mut mem, &mut x, &p.embs[t], tok, f).unwrap());
+            }
+            (mem, caches)
+        };
+        let (_, plain) = run(None);
+        assert!(plain.iter().any(|c| !c.cursor.is_empty()));
+        for rows in [&all[..], &[1u32, 2][..]] {
+            let (mem, caches) = run(Some(rows));
+            assert!(mem.prev_votes.is_empty());
+            for c in &caches {
+                assert!(c.cursor.is_empty(), "step {} kept a cursor", c.step);
+                assert!(c.extra.iter().all(|h| h.cursor.is_empty()));
+            }
+        }
+    }
+
+    /// Entry `e` is pushed at step `e + 1` (step 0 has no pending key) with that step's token,
+    /// so with base step 2 the candidate positions {1, 3, 4} are steps {3, 5, 6}, entries
+    /// {2, 4, 5}, tokens {103, 105, 106}. Three admitted entries are fewer than top-k (8), so
+    /// at the last step the picks are exactly those entries; asserting on the stored tokens
+    /// pins the t-1 key / t token pairing, not only the indices.
+    #[test]
+    fn kv_session_rows_pick_only_candidate_positions() {
+        let p = TrunkProbe::new(128, 10, 11);
+        let cands: &[u32] = &[1, 3, 4];
+        let (_, mem, caches) = session_rows_run(&p, Some((2, cands)));
+        for c in &caches {
+            for &e in &c.picked {
+                let pos = (mem.entry_step[e] - 2) as u32;
+                assert!(cands.contains(&pos), "step {} picked entry {e} at {pos}", c.step);
+                assert_eq!(mem.tokens[e], 100 + 2 + pos as u16);
+            }
+        }
+        let mut last: Vec<usize> = caches[9].picked.clone();
+        last.sort_unstable();
+        assert_eq!(last, vec![2, 4, 5]);
+        let toks: Vec<u16> = last.iter().map(|&e| mem.tokens[e]).collect();
+        assert_eq!(toks, vec![103, 105, 106]);
+    }
+
+    /// A candidate set covering every position scores every visible entry, so the picks and
+    /// weights equal the unfiltered read's (the filter changes the set, not the scoring); the
+    /// residual is the only difference.
+    #[test]
+    fn kv_session_rows_full_set_picks_as_unfiltered() {
+        let p = TrunkProbe::new(128, 10, 12);
+        let all: Vec<u32> = (0..10).collect();
+        let (_, _, filtered) = session_rows_run(&p, Some((0, &all)));
+        let (_, _, plain) = session_rows_run(&p, None);
+        for (a, b) in filtered.iter().zip(&plain) {
+            assert_eq!((&a.picked, &a.p, a.support), (&b.picked, &b.p, b.support));
+            assert!(!a.residual && b.residual);
+        }
+        assert!(plain[9].picked.len() > 1);
+    }
+
+    /// An empty candidate set admits no entry: no picks at any step and `x` stays the trunk
+    /// output (nothing is added).
+    #[test]
+    fn kv_session_rows_empty_set_gives_no_picks() {
+        let p = TrunkProbe::new(128, 10, 13);
+        let (xs, _, caches) = session_rows_run(&p, Some((0, &[])));
+        for (t, c) in caches.iter().enumerate() {
+            assert!(c.picked.is_empty() && c.p.is_empty());
+            assert_eq!(xs[t], p.xs[t]);
+        }
+    }
+
+    /// The probe's `o_gain` is non-zero, so the unfiltered read moves `x`; under session rows
+    /// the picks are non-empty yet `x` is exactly the trunk output: the read is out of the
+    /// residual.
+    #[test]
+    fn kv_session_rows_read_stays_out_of_the_residual() {
+        let p = TrunkProbe::new(128, 10, 14);
+        let all: Vec<u32> = (0..10).collect();
+        let (xs, _, caches) = session_rows_run(&p, Some((0, &all)));
+        let (plain, _, _) = session_rows_run(&p, None);
+        assert_ne!(plain[9], p.xs[9]);
+        for t in 1..10 {
+            assert!(!caches[t].picked.is_empty());
+            assert_eq!(xs[t], p.xs[t]);
+        }
+    }
+
+    /// With the read out of the residual and no copy gradient, the backward sends nothing
+    /// through `r`: `o_gain` gets no gradient and every trunk gradient is left as given (the
+    /// unfiltered read, by contrast, gives `o_gain` a gradient).
+    #[test]
+    fn kv_session_rows_backward_sends_nothing_through_r() {
+        let p = TrunkProbe::new(128, 10, 15);
+        let all: Vec<u32> = (0..10).collect();
+        for filtered in [true, false] {
+            let rows = filtered.then_some((0usize, all.as_slice()));
+            let (_, mem, caches) = session_rows_run(&p, rows);
+            let mut grad = KvReadGrad::zeros_for(&p.kv);
+            grad.trunk = true;
+            let mut st = KvBackState::new(p.xs.len(), p.kv.norm_q12.len());
+            let mut dxs = p.w.clone();
+            for t in (0..p.xs.len()).rev() {
+                kv_backward_step(&p.kv, &mem, &caches[t], &mut dxs[t], None, &mut st, &mut grad)
+                    .unwrap();
+            }
+            let o_gain_moved = grad.o_gain.iter().any(|&g| g != 0);
+            assert_eq!(o_gain_moved, !filtered);
+            if filtered {
+                assert_eq!(dxs, p.w);
+            }
         }
     }
 

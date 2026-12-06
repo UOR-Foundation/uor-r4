@@ -1,0 +1,4 @@
+utilization.gpu [%], temperature.gpu, memory.used [MiB]
+100 %, 54, 4710 MiB
+ 10:41:38 up 5 days, 10:10,  6 users,  load average: 2.37, 2.30, 1.92
+Tctl:         +67.9°C  

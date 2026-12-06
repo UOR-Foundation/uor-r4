@@ -1,0 +1,30 @@
+# AR-027u: frozen native memory-value versus output BPE representation geometry
+
+**Scientific disposition: frozen original native experiment PASS, independent full-vector integer audit PASS; direct input/output representation alignment is poor, but this is NOT a demonstrated semantic-model root cause or a repaired model.** Original UORBFY04 checkpoint SHA256 672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e, original ByteBPE SHA256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377. Frozen model and 6 original TRAIN value-token IDs only, from articles 0,2,3: arrow, balloon, beach, bicycle, bookshelf, branch. Strict articles1/4/5 and S21 TEST unopened. No training, changed gradients, new checkpoint, source-oracle teacher or GPU rental.
+
+## Native definition of compared spaces
+
+Native R4 has three learned **distinct** 1024-dimensional embedding spaces relevant here: input embedding E at the permuted token slot, the original native KV memory value U obtained by applying learned original wv to the input embedding at the factual source, and an **untied** fine output readout embedding R at the same permuted original token slot. Its hierarchical output also uses a 1024-dimensional coarse cell centroid C (slot / 64). All source tokens were verified as exactly one leading-space original ByteBPE token. The output uses separate learned head projections, coarse/fine normalization, copy gates and admissibility logic. **Crucial: the direct dot or cosine of physical U with E, R or C is NOT the original native output logit and does not reproduce prediction.** R+C is expressly exploratory and not an implemented original native output vector or operation.
+
+Two original optimized-release native Wick runs (ring1 and ring7) loaded the original frozen checkpoint, constructed actual physical source-value memories using the original prepared runtime, and emitted each exact original input embedding E1024, physical U1024, fine output R1024, coarse centroid C1024, physical causal K64, actual source writer lag, original token/slot and all 6x6 cross-token dot products. Both exited normally with 45 JSONL records each: 6 immutable original source rows, 36 candidate pair dot comparisons, input seal, identity parity and final unchanged-model seal. The independent saved-only auditor recomputes each complete 1024-dimensional integer dot product, cosine and same-token candidate ranks from full raw native vectors. Source labels grade only the measurement, never BPTT or inference.
+
+## Measured same-token ranks among the six original TRAIN output candidates
+
+| Original physical U1024 compared with candidate token vectors | Same-token top1 from raw 1024D integer dot | Same-token top1 from cosine | Median same-token cosine |
+| --- | ---: | ---: | ---: |
+| Original input embedding E1024 (reference self-identity control) | **6/6** | **6/6** | **+0.18123** |
+| Untied fine output embedding R1024 | **1/6** | **0/6** | **−0.02162** |
+| Coarse output centroid C1024 | **0/6** | **0/6** | **−0.01124** |
+| Exploratory R+C direction, not native operator | **0/6** | **0/6** | **−0.03413** |
+
+Fine output same-token rank by raw dot: [4,1,5,6,2,6]; by cosine [4,2,5,6,2,6]. Input reference self-matching ranks [1,1,1,1,1,1] under both. Both ring1 and ring7 returned identical ranking and cosine results for the six original TRAIN values. This gives a useful **representation-duality hypothesis**: physical memory values retain considerable matching lexical input-embedding identity, but do not directly align with the original UNTIED output fine readout vector or coarse centroid in the raw unprojected spaces. It does NOT demonstrate that the original learned projected hierarchical output is incorrect, nor that making fine outputs equal to inputs would improve actor retrieval.
+
+Important controls: the actual original token IDs were mapped by the real original vocab_perm to true 4096 vocabulary slots, and output coarse/fine slots were taken from that same permutation. Each raw vector is a full signed 1024D native value (input/output weights i16 promoted to i32, original memory value U i32); memory key remains a SEPARATE causal 64D object and was not mixed into a 1024D output cosine. Learned original R and C are not declared tied to E. No source-address label, known correct next BPE or actor query was used to alter any native forward or loss computation.
+
+## Reproducibility
+
+Native optimized offline Cargo check/build completed on Wick. Original checkpoint and tokenizer hashes verified; executable/source/input SHA256 receipts saved in evidence/native-binary-inputs.sha256. Each successful native ring1/ring7 run produced 45 JSONL rows, SHA256-verifiable raw JSONL/stderr and byte-identical mirrored Plexpool copies. Independent audit.py verifies the frozen seal, six unique original TRAIN values, exact token-to-slot permutations, full 6x6 cross-candidate matrix, original i16 and i32 vector dimensions and causal source writer lag, all full 1024D integer dots and descriptive cosines. Audit PASS and reran byte-identically. Small machine-readable result is evidence/full-native-duality-audit.json. Auditor does NOT reproduce original full forward native output projection or original BPTT.
+
+## Next falsifier
+
+Next most useful experiment: inspect the **real projected two-stage output head** on actual original TRAIN actor prompts. Capture the original hidden_coarse and hidden_fine after learned projection, original native coarse and fine token scores, copy-head contributions and the real masked original next-BPE losses for the six value tokens. Independently reproduce actual native head dot/round/clip and gate-mixing arithmetic and then compare native target-vs-wrong-token score margins with physical source-value presence. This separates a harmful representation incompatibility from a perfectly valid learned change of basis. Do not modify softmax, geometric source routing or objective before that test. Semantic promotion remains gated on original second-presented BPE, reciprocal physical source election, generated reciprocal episodes and ordinary4 nondegradation.

@@ -25,6 +25,8 @@ pub mod butterfly_attn;
 pub mod butterfly_rotor_v3;
 #[cfg(feature = "butterfly-research")]
 pub mod butterfly_rotor_v4;
+#[cfg(feature = "butterfly-research")]
+pub mod butterfly_session_rows;
 pub mod contract;
 pub mod read;
 pub mod read_dump;

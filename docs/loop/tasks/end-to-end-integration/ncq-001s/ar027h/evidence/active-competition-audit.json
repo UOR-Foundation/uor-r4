@@ -1,0 +1,47 @@
+{
+  "runs": [
+    {
+      "records": 100,
+      "sha256": "dea2a902132c73cb64a60cf5e49263bfb93cbedb1cc88286082188cee5fa7d87",
+      "topology": "ring1",
+      "totals": {
+        "dz_nonzero": 10,
+        "h_active_cancelled_pairs": 0,
+        "h_active_copy_difference_pairs": 5,
+        "h_active_distinct_pairs": 5,
+        "h_active_groups": 24,
+        "h_active_nonzero_dot_pairs": 5,
+        "h_active_overlap_pairs": 5,
+        "h_active_pairs": 5,
+        "h_active_support_singleton": 19,
+        "score_groups_nonuniform_value_dot_before_shift": 5,
+        "score_groups_nonuniform_value_vectors": 756,
+        "score_groups_nonzero_dp": 24
+      },
+      "training_cases": 24
+    },
+    {
+      "records": 100,
+      "sha256": "30586657ce990a2ff1b80ddde329f3669a18574ddffdb1a9eda02596bcf5927b",
+      "topology": "ring7",
+      "totals": {
+        "dz_nonzero": 0,
+        "h_active_cancelled_pairs": 0,
+        "h_active_copy_difference_pairs": 0,
+        "h_active_distinct_pairs": 0,
+        "h_active_groups": 24,
+        "h_active_nonzero_dot_pairs": 0,
+        "h_active_overlap_pairs": 0,
+        "h_active_pairs": 0,
+        "h_active_support_singleton": 24,
+        "score_groups_nonuniform_value_dot_before_shift": 0,
+        "score_groups_nonuniform_value_vectors": 756,
+        "score_groups_nonzero_dp": 24
+      },
+      "training_cases": 24
+    }
+  ],
+  "schema": "ar027h/original-native-credit-active-competition/1",
+  "scope": "independent saved-only native per-step trace recount; not model forward/backward replay",
+  "status": "PASS"
+}

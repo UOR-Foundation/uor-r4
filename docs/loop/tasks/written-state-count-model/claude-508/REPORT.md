@@ -89,6 +89,7 @@ Training is 2.5 to 3% slower and decode 1 to 3% slower. The decode figures were 
 - The S coordinate is taken modulo the width so the small parity shapes can run; at width 1024 it is the PROTOCOL's table (a crate test pins it).
 - S's scorer was built from the S branch, because the X scorer cannot read S's flag bit.
 - The Wick build's PTX line count differs from claude-485's recorded one; claude-485 recorded no nvcc version, so it is unexplained. The scan passes on both builds.
+- **File flag moved at merge time.** The runs wrote the table's flag as block bit 6 (bit 7 for S). While they trained, main gave block bit 6 to claude-511's session rows. At the merge the two flags moved to the header's second flag byte (until now a reserved zero). The four trained files are still read as they are (a file with block bit 6 and no copy read cannot be a session-rows file); a crate test rebuilds that header and reads it. New files are written in the new form, so a re-saved model has a different sha256 from the ones listed above.
 - `c505` controls: two `sk16` tapes read by me with `tally`; `sk64` from bet 3's interim note.
 
 ## What I recommend (for the coordinator and the trunk plan; nothing here is started)

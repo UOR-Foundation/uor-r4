@@ -1,0 +1,4 @@
+/home/callard/work/claude/c510/out/a3-val.json: R1 1200/1200 lb 996808 ppm, R2 1200/1200 lb 996808 ppm, R3 141/150 lb 889909 ppm; clears=false fails=false
+/home/callard/work/claude/c510/out/a3j.json: R1 1199/1200 lb 995294 ppm, R2 1199/1200 lb 995294 ppm, R3 0/0 lb 0 ppm; clears=false fails=false
+PARTIAL
+exit 0
