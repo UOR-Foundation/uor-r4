@@ -109,6 +109,17 @@ impl IntegerDiscreteModel {
             .tokens)
     }
 
+    /// Answers a prompt from the carried reader's rows and reports whether its form held.
+    pub fn question_reply_with_form(&self, prompt: &[u32], limit: usize) -> Result<(Vec<u32>, bool)> {
+        let reader = self
+            .question_reader()
+            .ok_or_else(|| invalid("this artifact carries no question reader"))?;
+        if prompt.iter().any(|&id| id >= reader.vocabulary) {
+            return Err(invalid("a prompt id is past the vocabulary"));
+        }
+        Ok(reader.asked.reply(&reader.ladder, prompt, limit))
+    }
+
     /// Answers with an explicit frozen-state read policy and optional raw steps.
     pub fn question_reply_selected(
         &self,

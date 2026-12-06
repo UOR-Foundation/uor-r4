@@ -74,6 +74,8 @@ let tokenizerArtifact = null;
 let activeHandle = null;
 let activeDiscrete = null;
 let initialSessionBytes = null;
+let activeLoadedConv = null;
+let activeLoadedEpoch = 0;
 let activeJob = null;
 let latestLoadToken = 0;
 const sessions = new Map();
@@ -433,11 +435,12 @@ function readerChatIds(payload, asShown) {
 
 // A carrier's tokenizer is its parent's: the parent bytes sit unchanged at the
 // end of the file, so the tokenizer artifact is checked against their SHA-256.
-async function loadTokenizerArtifact(stackBytes, headerInfo, payloadArtifact) {
-    const bound = Number.isInteger(headerInfo.parent_offset)
+async function loadTokenizerArtifact(stackBytes, headerInfo, payloadArtifact, fullBytesSha256 = null) {
+    const hasParentOffset = Number.isInteger(headerInfo.parent_offset);
+    const bound = hasParentOffset
         ? stackBytes.subarray(headerInfo.parent_offset)
         : stackBytes;
-    const sha = await sha256Hex(bound);
+    const sha = (!hasParentOffset && fullBytesSha256) ? fullBytesSha256 : await sha256Hex(bound);
     const vocab = headerInfo.shape && headerInfo.shape.vocab;
     if (payloadArtifact === false) {
         return null;
@@ -576,6 +579,8 @@ self.onmessage = async ({ data }) => {
             capabilities = null;
             tokenizerArtifact = null;
             activeHandle = null;
+            activeLoadedConv = null;
+            activeLoadedEpoch = 0;
             // A load attempt retires the previous discrete model whether or not
             // the new one loads, so free it here before the next artifact is
             // parsed into the same linear memory (#4372).
@@ -609,7 +614,7 @@ self.onmessage = async ({ data }) => {
             const { source, source_label } = normalizeSource(payload);
             const nextTokenizerArtifact = headerInfo.token_ids_only
                 ? null
-                : await loadTokenizerArtifact(raw, headerInfo, payload.tokenizerArtifact);
+                : await loadTokenizerArtifact(raw, headerInfo, payload.tokenizerArtifact, artifactSha256);
             if (loadToken !== latestLoadToken) return;
             if (headerInfo.engine_kind === 'discrete') {
                 const carried = headerInfo.question_reader || null;
@@ -806,6 +811,8 @@ self.onmessage = async ({ data }) => {
                 bumpSessionEpoch(convId);
             }
             wasmModule.restoreSession(activeHandle, initialSessionBytes);
+            activeLoadedConv = null;
+            activeLoadedEpoch = 0;
             self.postMessage({
                 action: 'session_reset',
                 id,
@@ -851,11 +858,13 @@ self.onmessage = async ({ data }) => {
             }
             wasmModule.restoreSession(activeHandle, rawCheckpoint);
             const verifiedBytes = wasmModule.saveSession(activeHandle);
-            bumpSessionEpoch(convId);
+            const nextEpoch = bumpSessionEpoch(convId);
             sessions.set(convId, {
                 bytes: new Uint8Array(verifiedBytes),
                 lastToken: typeof payload.lastToken === 'number' ? payload.lastToken : null,
             });
+            activeLoadedConv = convId;
+            activeLoadedEpoch = nextEpoch;
             self.postMessage({
                 action: 'session_imported',
                 id,
@@ -970,7 +979,7 @@ self.onmessage = async ({ data }) => {
         const convId = payload.conversationId || 'default';
         const entry = hasTurnMemory ? null : ensureSessionEntry(convId);
         const startEpoch = sessionEpochs.get(convId) || 1;
-        if (!hasTurnMemory) {
+        if (!hasTurnMemory && (activeLoadedConv !== convId || activeLoadedEpoch !== startEpoch)) {
             wasmModule.restoreSession(activeHandle, entry.bytes);
         }
 
@@ -981,12 +990,23 @@ self.onmessage = async ({ data }) => {
         activeJob = job;
 
         const started = performance.now();
+        activeLoadedConv = null;
+        activeLoadedEpoch = 0;
         try {
             let tok = promptTokens[0];
-            for (let i = 1; i < promptTokens.length; i++) {
-                wasmModule.tickClock(1n);
-                wasmModule.step(activeHandle, tok);
-                tok = promptTokens[i];
+            if (promptTokens.length > 1) {
+                if (typeof wasmModule.prefillStack === 'function') {
+                    wasmModule.tickClock(1n);
+                    const prefillIds = Uint32Array.from(promptTokens.slice(0, promptTokens.length - 1));
+                    wasmModule.prefillStack(activeHandle, prefillIds, false);
+                    tok = promptTokens[promptTokens.length - 1];
+                } else {
+                    for (let i = 1; i < promptTokens.length; i++) {
+                        wasmModule.tickClock(1n);
+                        wasmModule.step(activeHandle, tok);
+                        tok = promptTokens[i];
+                    }
+                }
             }
 
             if (hasTurnMemory) {
@@ -1029,12 +1049,14 @@ self.onmessage = async ({ data }) => {
 
             const allocAfter = wasmModule.allocEvents();
             const allocDelta = Number(allocAfter - allocBefore);
-            if (!hasTurnMemory && (sessionEpochs.get(convId) || 0) === startEpoch && sessions.has(convId)) {
+            if (!hasTurnMemory && !job.cancelled && (sessionEpochs.get(convId) || 0) === startEpoch && sessions.has(convId)) {
                 const savedBytes = wasmModule.saveSession(activeHandle);
                 sessions.set(convId, {
                     bytes: new Uint8Array(savedBytes),
                     lastToken: tok,
                 });
+                activeLoadedConv = convId;
+                activeLoadedEpoch = startEpoch;
             }
 
             capabilities.alloc_events = Number(allocAfter);

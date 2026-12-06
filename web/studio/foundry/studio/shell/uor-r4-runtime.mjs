@@ -740,18 +740,19 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
   const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
   notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
   try {
-    const tokenizerBytes = await fetchReaderBytes(source.tokenizerUrl, { signal });
-    // A different tokenizer would turn the same words into different prompt ids without any error.
-    if ((await sha256HexOf(tokenizerBytes)) !== entry.tokenizer_sha256) {
-      throw new Error('UOR-R4 question reader: the tokenizer file is not the listed one');
-    }
-    const tokenizerArtifact = JSON.parse(new TextDecoder().decode(tokenizerBytes));
-    const bytes = await fetchReaderBytes(source.artifactUrl, {
+    const tokenizerPromise = fetchReaderBytes(source.tokenizerUrl, { signal });
+    const artifactPromise = fetchReaderBytes(source.artifactUrl, {
       signal,
       size: entry.size_bytes,
       onBytes: (loaded) =>
         notifyProgress({ ...progress, phase: 'hydrating', bytesLoaded: loaded, percent: Math.min(99, Math.floor((100 * loaded) / entry.size_bytes)) }),
     });
+    const [tokenizerBytes, bytes] = await Promise.all([tokenizerPromise, artifactPromise]);
+    // A different tokenizer would turn the same words into different prompt ids without any error.
+    if ((await sha256HexOf(tokenizerBytes)) !== entry.tokenizer_sha256) {
+      throw new Error('UOR-R4 question reader: the tokenizer file is not the listed one');
+    }
+    const tokenizerArtifact = JSON.parse(new TextDecoder().decode(tokenizerBytes));
     if (bytes.byteLength !== entry.size_bytes) {
       throw new Error(`UOR-R4 question reader: read ${bytes.byteLength} bytes, the artifact has ${entry.size_bytes}`);
     }
@@ -902,6 +903,10 @@ function ensureButterflyV4Worker() {
   w.addEventListener('message', ({ data }) => {
     const entry = data && typeof data === 'object' ? w.pending.get(data.id) : null;
     if (!entry) return;
+    if (data.action === 'stream_token') {
+      entry.onToken?.(data);
+      return;
+    }
     w.pending.delete(data.id);
     if (String(data.action).endsWith('_error')) {
       entry.reject(new Error(data.error || 'UOR-R4 Butterfly V4 operation failed'));
@@ -938,11 +943,11 @@ function releaseButterflyV4Worker() {
   if (butterflyV4Worker) stopButterflyV4Worker(butterflyV4Worker, 'UOR-R4 Butterfly V4 was released');
 }
 
-function callButterflyV4Worker(action, payload, expectAction, transfer = []) {
+function callButterflyV4Worker(action, payload, expectAction, transfer = [], { onToken } = {}) {
   const w = ensureButterflyV4Worker();
   const id = `bfy4-${nextMsgId++}`;
   return new Promise((resolve, reject) => {
-    w.pending.set(id, { expectAction, resolve, reject });
+    w.pending.set(id, { expectAction, resolve, reject, onToken });
     w.postMessage({ action, id, payload }, transfer);
   });
 }
@@ -981,8 +986,10 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
   const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
   notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
   try {
-    const tokenizer = await fetchButterflyV4Bytes(source.tokenizerUrl, { signal });
-    const checkpoint = await fetchButterflyV4Bytes(source.artifactUrl, { signal, size: entry.size_bytes });
+    const [tokenizer, checkpoint] = await Promise.all([
+      fetchButterflyV4Bytes(source.tokenizerUrl, { signal }),
+      fetchButterflyV4Bytes(source.artifactUrl, { signal, size: entry.size_bytes }),
+    ]);
     // The engine binds both files to these pins and refuses either one on a mismatch.
     const resp = await callButterflyV4Worker(
       'load_model',
@@ -1057,7 +1064,7 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
 
 // One reply from the loaded Butterfly V4 entry. The whole conversation goes in, the model's own
 // earlier replies included, as the command line reads a messages file.
-async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
+async function generateWithButterflyV4({ prompt, messages, maxNewTokens, onToken }) {
   const turns = (Array.isArray(messages) ? messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
     .map((m) => ({ role: m.role, content: String(m.content ?? '') }));
@@ -1065,7 +1072,14 @@ async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
   const entry = loadedButterflyV4Entry;
   if (!entry) throw new Error('no UOR-R4 Butterfly V4 model is loaded');
   const cap = Math.max(1, Math.min(Number.isInteger(maxNewTokens) ? maxNewTokens : entry.reply_limit, entry.reply_limit));
-  const result = await callButterflyV4Worker('generate', { messages: turns, cap }, 'generate_complete');
+  const genPayload = typeof onToken === 'function' ? { messages: turns, cap, stream: true } : { messages: turns, cap };
+  const result = await callButterflyV4Worker(
+    'generate',
+    genPayload,
+    'generate_complete',
+    [],
+    { onToken },
+  );
   return {
     fullText: result.fullText,
     tokenCount: result.tokenCount,
@@ -1440,7 +1454,7 @@ export async function generate({
       return reply;
     }
     if (loadedButterflyV4Entry && shortId === loadedButterflyV4Entry.id) {
-      const reply = await generateWithButterflyV4({ prompt, messages, maxNewTokens });
+      const reply = await generateWithButterflyV4({ prompt, messages, maxNewTokens, onToken });
       onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
       return reply;
     }

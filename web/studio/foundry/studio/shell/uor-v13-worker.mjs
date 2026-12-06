@@ -56,30 +56,6 @@ async function openIdb() {
   });
 }
 
-async function cacheStat(scopeKey, fileKey) {
-  try {
-    if (self.navigator?.storage?.getDirectory) {
-      const root = await self.navigator.storage.getDirectory();
-      const baseDir = await root.getDirectoryHandle(OPFS_ROOT_DIR, { create: false });
-      const scopeDir = await baseDir.getDirectoryHandle(scopeKey, { create: false });
-      const fh = await scopeDir.getFileHandle(fileKey, { create: false });
-      if (typeof fh.createSyncAccessHandle === 'function') {
-        const access = await fh.createSyncAccessHandle();
-        try {
-          return { byteLength: access.getSize(), backend: 'opfs' };
-        } finally {
-          access.close();
-        }
-      }
-      const f = await fh.getFile();
-      return { byteLength: f.size, backend: 'opfs' };
-    }
-  } catch {
-    // Fall back to full read/fetch path.
-  }
-  return null;
-}
-
 async function cacheRead(scopeKey, fileKey) {
   const fullKey = `${scopeKey}/${fileKey}`;
   try {
@@ -465,99 +441,94 @@ async function handleLoadV13(id, payload) {
         return sealed && sealed.byte_length === pack.byte_length && sealed.sha256 === pack.sha256;
       });
     if (sealCoversAll) {
-      let allStatsOk = true;
-      await mapLimit(orderedPacks, 6, async (pack) => {
-        throwIfCancelled();
-        const st = await cacheStat(containerSha, pack.file);
-        if (!st || st.byteLength !== pack.byte_length) {
-          allStatsOk = false;
+      try {
+        mountedContainerSha = null;
+        mountedModelId = null;
+        const sealedBegin = JSON.parse(wasm.v13_begin_mount(modelId, piecesTotal, containerSha, true));
+        if (!sealedBegin.ok) {
+          throw new Error(sealedBegin.message || 'v13_begin_mount failed');
         }
-      });
-      if (allStatsOk) {
-        try {
-          mountedContainerSha = null;
-          mountedModelId = null;
-          const sealedBegin = JSON.parse(wasm.v13_begin_mount(modelId, piecesTotal, containerSha, true));
-          if (!sealedBegin.ok) {
-            throw new Error(sealedBegin.message || 'v13_begin_mount failed');
+        emitProgress('mounting');
+        let pushedSealed = 0;
+        let nextHitPromise = orderedPacks.length > 0 ? cacheRead(containerSha, orderedPacks[0].file) : null;
+        for (let packIdx = 0; packIdx < orderedPacks.length; packIdx += 1) {
+          throwIfCancelled();
+          const pack = orderedPacks[packIdx];
+          const hit = await nextHitPromise;
+          nextHitPromise = packIdx + 1 < orderedPacks.length
+            ? cacheRead(containerSha, orderedPacks[packIdx + 1].file)
+            : null;
+          if (!hit || hit.bytes.byteLength !== pack.byte_length) {
+            throw new Error(`Sealed cache read mismatch for ${pack.file}`);
           }
+          cacheBackend = hit.backend;
+          let packBuf = hit.bytes;
+          for (let p = pack.piece_start; p < pack.piece_start + pack.piece_count; p += 1) {
+            if (pushedSealed !== p) {
+              throw new Error(`Non-contiguous piece order in sealed mount: expected ${pushedSealed}, got ${p}`);
+            }
+            const pieceMeta = expectedPiecesMeta[p];
+            const rel = pieceMeta.byte_offset - pack.byte_offset;
+            const slice = packBuf.subarray(rel, rel + pieceMeta.byte_length);
+            if (slice.byteLength !== pieceMeta.byte_length) {
+              throw new Error(`Invalid piece ${p} length in ${pack.file}`);
+            }
+            const pushRes = JSON.parse(wasm.v13_push_piece(slice));
+            if (!pushRes.ok) {
+              throw new Error(pushRes.message || `v13_push_piece(${p}) failed`);
+            }
+            pushedSealed += 1;
+          }
+          packBuf = null;
+          packsDone += 1;
+          piecesDone += pack.piece_count;
+          bytesLoaded += pack.byte_length;
           emitProgress('mounting');
-          let pushedSealed = 0;
-          for (const pack of orderedPacks) {
-            throwIfCancelled();
-            const hit = await cacheRead(containerSha, pack.file);
-            if (!hit || hit.bytes.byteLength !== pack.byte_length) {
-              throw new Error(`Sealed cache read mismatch for ${pack.file}`);
-            }
-            cacheBackend = hit.backend;
-            let packBuf = hit.bytes;
-            for (let p = pack.piece_start; p < pack.piece_start + pack.piece_count; p += 1) {
-              if (pushedSealed !== p) {
-                throw new Error(`Non-contiguous piece order in sealed mount: expected ${pushedSealed}, got ${p}`);
-              }
-              const pieceMeta = expectedPiecesMeta[p];
-              const rel = pieceMeta.byte_offset - pack.byte_offset;
-              const slice = packBuf.subarray(rel, rel + pieceMeta.byte_length);
-              if (slice.byteLength !== pieceMeta.byte_length) {
-                throw new Error(`Invalid piece ${p} length in ${pack.file}`);
-              }
-              const pushRes = JSON.parse(wasm.v13_push_piece(slice));
-              if (!pushRes.ok) {
-                throw new Error(pushRes.message || `v13_push_piece(${p}) failed`);
-              }
-              pushedSealed += 1;
-            }
-            packBuf = null;
-            packsDone += 1;
-            piecesDone += pack.piece_count;
-            bytesLoaded += pack.byte_length;
-            emitProgress('mounting');
-            await yieldMacrotask();
-          }
-          if (pushedSealed !== piecesTotal) {
-            throw new Error(`Incomplete sealed mount: pushed ${pushedSealed} of ${piecesTotal}`);
-          }
-          const sealedFinal = JSON.parse(wasm.v13_finalize_mount());
-          if (!sealedFinal.ok || sealedFinal.container_sha256 !== containerSha) {
-            throw new Error(sealedFinal.message || 'v13_finalize_mount failed');
-          }
-          mountedContainerSha = containerSha;
-          mountedModelId = modelId;
-          try { wasm.v13_configure(JSON.stringify({ speculative: true })); } catch {}
-          self.postMessage({
-            id,
-            action: 'v13_progress',
-            phase: 'ready',
-            percent: 100,
-            packsDone,
-            packsTotal,
-            piecesDone,
-            piecesTotal,
-            bytesLoaded,
-            bytesTotal,
-            cached: true,
-            cacheBackend,
-            recoveredPieces: [],
-          });
-          self.postMessage({
-            id,
-            action: 'v13_loaded',
-            modelId,
-            status: sealedFinal,
-            cacheBackend,
-            recoveredPieces: [],
-          });
-          return;
-        } catch (sealedErr) {
-          if (sealedErr?.name === 'AbortError' || loadCtrl.signal.aborted) {
-            throw sealedErr;
-          }
-          // Fall back to full verify + Stitch recovery if the sealed fast-path failed.
-          sealMap = null;
-          packsDone = 0;
-          piecesDone = 0;
-          bytesLoaded = 0;
+          await yieldMacrotask();
         }
+        if (pushedSealed !== piecesTotal) {
+          throw new Error(`Incomplete sealed mount: pushed ${pushedSealed} of ${piecesTotal}`);
+        }
+        const sealedFinal = JSON.parse(wasm.v13_finalize_mount());
+        if (!sealedFinal.ok || sealedFinal.container_sha256 !== containerSha) {
+          throw new Error(sealedFinal.message || 'v13_finalize_mount failed');
+        }
+        mountedContainerSha = containerSha;
+        mountedModelId = modelId;
+        try { wasm.v13_configure(JSON.stringify({ speculative: true })); } catch {}
+        self.postMessage({
+          id,
+          action: 'v13_progress',
+          phase: 'ready',
+          percent: 100,
+          packsDone,
+          packsTotal,
+          piecesDone,
+          piecesTotal,
+          bytesLoaded,
+          bytesTotal,
+          cached: true,
+          cacheBackend,
+          recoveredPieces: [],
+        });
+        self.postMessage({
+          id,
+          action: 'v13_loaded',
+          modelId,
+          status: sealedFinal,
+          cacheBackend,
+          recoveredPieces: [],
+        });
+        return;
+      } catch (sealedErr) {
+        if (sealedErr?.name === 'AbortError' || loadCtrl.signal.aborted) {
+          throw sealedErr;
+        }
+        // Fall back to full verify + Stitch recovery if the sealed fast-path failed.
+        sealMap = null;
+        packsDone = 0;
+        piecesDone = 0;
+        bytesLoaded = 0;
       }
     }
 
@@ -1011,16 +982,18 @@ async function handleGenerateV13(id, payload) {
             ttftMs: lastTtftMs,
             tokensPerSec: lastTps,
           });
-          self.postMessage({
-            id,
-            action: 'v13_progress',
-            modelId: mountedModelId,
-            phase: 'generating',
-            percent: 100,
-            tokensEmitted: emitted,
-            ttftMs: lastTtftMs,
-            tokensPerSec: lastTps,
-          });
+          if (emitted % 8 === 0 || last.status === 'done') {
+            self.postMessage({
+              id,
+              action: 'v13_progress',
+              modelId: mountedModelId,
+              phase: 'generating',
+              percent: 100,
+              tokensEmitted: emitted,
+              ttftMs: lastTtftMs,
+              tokensPerSec: lastTps,
+            });
+          }
         }
         if (last.status === 'done') {
           turnEndedInWasm = true;

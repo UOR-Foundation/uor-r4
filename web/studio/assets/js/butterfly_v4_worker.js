@@ -24,6 +24,7 @@ let wasmModule = null;
 let wasmInitPromise = null;
 let handle = null;
 let bound = null;
+let activeJob = null;
 
 async function ensureWasmLoaded() {
     if (!wasmInitPromise) {
@@ -95,37 +96,127 @@ async function onMessage(data) {
             });
             return;
         }
+        if (action === 'stop') {
+            if (activeJob && (!payload?.targetId || activeJob.id === payload.targetId)) {
+                activeJob.cancelled = true;
+            }
+            self.postMessage({ action: 'stopped', id });
+            return;
+        }
         if (action === 'generate') {
             if (handle === null) throw new Error('no Butterfly V4 model is loaded');
+            if (activeJob) activeJob.cancelled = true;
             const messages = Array.isArray(payload.messages) ? payload.messages : [];
             const json = new TextEncoder().encode(
                 JSON.stringify(messages.map((m) => ({ role: String(m.role), content: String(m.content) }))),
             );
             const cap = Number.isInteger(payload.cap) ? payload.cap : 48;
+            const batchSteps = Number.isInteger(payload.batchSteps) && payload.batchSteps > 0 ? payload.batchSteps : 4;
+            const canStream = payload.stream === true
+                && typeof wasmModule.startButterflyV4 === 'function'
+                && typeof wasmModule.stepButterflyV4Batch === 'function';
             const t0 = now();
-            const out = JSON.parse(wasmModule.replyButterflyV4(handle, json, cap));
-            const durationSec = (now() - t0) / 1000;
-            const bytes = Uint8Array.from(out.bytes);
-            const stepped = out.prompt_ids.length + out.ids.length;
-            self.postMessage({
-                action: 'generate_complete',
-                id,
-                promptIds: out.prompt_ids,
-                ids: out.ids,
-                stop: out.stop,
-                bytes,
-                fullText: new TextDecoder().decode(bytes),
-                tokenCount: out.ids.length,
-                durationSec,
-                // Every prompt token and every reply token is one step of the same transition.
-                tps: durationSec > 0 ? stepped / durationSec : null,
-                // The hashes the engine computed from the bytes it holds, not the pins it was given.
-                checkpointSha256: out.checkpoint_sha256,
-                tokenizerSha256: out.tokenizer_sha256,
-            });
+            if (!canStream) {
+                const out = JSON.parse(wasmModule.replyButterflyV4(handle, json, cap));
+                const durationSec = (now() - t0) / 1000;
+                const bytes = Uint8Array.from(out.bytes);
+                const stepped = out.prompt_ids.length + out.ids.length;
+                self.postMessage({
+                    action: 'generate_complete',
+                    id,
+                    promptIds: out.prompt_ids,
+                    ids: out.ids,
+                    stop: out.stop,
+                    bytes,
+                    fullText: new TextDecoder().decode(bytes),
+                    tokenCount: out.ids.length,
+                    durationSec,
+                    // Every prompt token and every reply token is one step of the same transition.
+                    tps: durationSec > 0 ? stepped / durationSec : null,
+                    // The hashes the engine computed from the bytes it holds, not the pins it was given.
+                    checkpointSha256: out.checkpoint_sha256,
+                    tokenizerSha256: out.tokenizer_sha256,
+                });
+                return;
+            }
+
+            const job = { id, cancelled: false };
+            activeJob = job;
+            try {
+                const started = JSON.parse(wasmModule.startButterflyV4(handle, json, cap));
+                const ids = [];
+                const byteChunks = [];
+                let totalBytes = 0;
+                const streamDecoder = new TextDecoder('utf-8');
+                let fullText = '';
+                let stop = 'cap';
+                let ttftMs = null;
+
+                while (!job.cancelled) {
+                    const batch = JSON.parse(wasmModule.stepButterflyV4Batch(handle, batchSteps));
+                    if (batch.ids && batch.ids.length > 0) {
+                        for (let i = 0; i < batch.ids.length; i += 1) ids.push(batch.ids[i]);
+                    }
+                    if (batch.bytes && batch.bytes.length > 0) {
+                        const chunkBytes = Uint8Array.from(batch.bytes);
+                        byteChunks.push(chunkBytes);
+                        totalBytes += chunkBytes.byteLength;
+                        const textChunk = streamDecoder.decode(chunkBytes, { stream: true });
+                        fullText += textChunk;
+                        if (ttftMs === null) ttftMs = Math.max(0, Math.round(now() - t0));
+                        const elapsed = (now() - t0) / 1000;
+                        self.postMessage({
+                            action: 'stream_token',
+                            id,
+                            chunk: textChunk,
+                            fullText,
+                            ids: batch.ids,
+                            tokensEmitted: ids.length,
+                            promptTokens: started.prompt_ids.length,
+                            ttftMs,
+                            tps: elapsed > 0 ? (started.prompt_ids.length + ids.length) / elapsed : null,
+                        });
+                    }
+                    if (batch.done) {
+                        stop = batch.stop || 'cap';
+                        break;
+                    }
+                    await new Promise((r) => setTimeout(r, 0));
+                }
+
+                if (job.cancelled && typeof wasmModule.cancelButterflyV4 === 'function') {
+                    wasmModule.cancelButterflyV4(handle);
+                }
+                fullText += streamDecoder.decode();
+                const bytes = new Uint8Array(totalBytes);
+                let offset = 0;
+                for (let i = 0; i < byteChunks.length; i += 1) {
+                    bytes.set(byteChunks[i], offset);
+                    offset += byteChunks[i].byteLength;
+                }
+                const durationSec = (now() - t0) / 1000;
+                const stepped = started.prompt_ids.length + ids.length;
+                self.postMessage({
+                    action: 'generate_complete',
+                    id,
+                    promptIds: started.prompt_ids,
+                    ids,
+                    stop: job.cancelled ? 'cancelled' : stop,
+                    bytes,
+                    fullText,
+                    tokenCount: ids.length,
+                    durationSec,
+                    tps: durationSec > 0 ? stepped / durationSec : null,
+                    checkpointSha256: started.checkpoint_sha256,
+                    tokenizerSha256: started.tokenizer_sha256,
+                });
+            } finally {
+                if (activeJob === job) activeJob = null;
+            }
             return;
         }
         if (action === 'release') {
+            if (activeJob) activeJob.cancelled = true;
             release();
             self.postMessage({ action: 'released', id });
             return;

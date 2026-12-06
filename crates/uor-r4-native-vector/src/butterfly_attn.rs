@@ -453,13 +453,17 @@ fn attn_step_serve_body<P: AttnProjections>(
                 len = (len + 1).min(top.len());
             }
         }
-        let z: Vec<i32> = top[..len].iter().map(|&(_, s)| s).collect();
-        let (p, _) = kv_sparsemax(&z);
-        let vals: Vec<&[i32]> = top[..len]
-            .iter()
-            .map(|&(j, _)| &mem.entries[j].v[h][..])
-            .collect();
-        kv_combine(&p, &vals, &mut o[head_range(h)]);
+        let mut z = [0i32; crate::butterfly_kvread::KV_TOP_K];
+        for (slot, &(_, s)) in z.iter_mut().zip(&top[..len]) {
+            *slot = s;
+        }
+        let (p, _) = kv_sparsemax(&z[..len]);
+        let mut vals: [&[i32]; crate::butterfly_kvread::KV_TOP_K] =
+            [&[]; crate::butterfly_kvread::KV_TOP_K];
+        for (slot, &(j, _)) in vals.iter_mut().zip(&top[..len]) {
+            *slot = &mem.entries[j].v[h][..];
+        }
+        kv_combine(&p, &vals[..len], &mut o[head_range(h)]);
     }
     let r_out = proj.project(AttnProj::O, &o)?;
     kv_residual_add(x, &a.g_q12, &r_out);

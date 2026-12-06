@@ -36,9 +36,9 @@ done
 
 mkdir -p "$pkg_dir"
 
-echo "== wasm bundle (crates/uor-r4-integer, --features reader-serving,butterfly-v4-serving) =="
+echo "== wasm bundle (crates/uor-r4-integer, --features reader-serving,butterfly-v4-serving, +simd128) =="
 cd "$repo_root/crates/uor-r4-integer"
-RUSTFLAGS='-C target-feature=-simd128' "$wasm_pack_bin" build --target web --no-opt \
+RUSTFLAGS='-C target-feature=+simd128 -C link-arg=-zstack-size=8388608' "$wasm_pack_bin" build --target web --no-opt \
     --out-dir "$pkg_dir" -- --features reader-serving,butterfly-v4-serving
 
 echo "== synthetic stack fixture (seed $seed) =="

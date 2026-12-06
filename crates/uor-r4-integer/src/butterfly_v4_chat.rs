@@ -11,7 +11,10 @@
 
 use crate::ordinary_p4::encode_discrete_messages_with_source;
 use sha2::{Digest, Sha256};
-use uor_r4_native_vector::butterfly_rotor_v4::{ButterflyV4Model, ButterflyV4Prepared};
+use std::cell::RefCell;
+use uor_r4_native_vector::butterfly_rotor_v4::{
+    ButterflyV4FastSession, ButterflyV4Model, ButterflyV4Prepared,
+};
 use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
 
 pub const BOS: u16 = 0;
@@ -49,6 +52,47 @@ pub struct Reply {
     pub stop: Stop,
 }
 
+/// One streamed batch returned by [`ChatModel::step_reply_batch`].
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct StreamBatch {
+    pub ids: Vec<u16>,
+    pub bytes: Vec<u8>,
+    pub done: bool,
+    pub stop: Option<Stop>,
+}
+
+#[derive(Clone)]
+struct PrefixSnapshot {
+    tokens: Vec<u16>,
+    session: ButterflyV4FastSession,
+    next: u16,
+}
+
+#[derive(Default)]
+struct PrefixCache {
+    prompt: Option<PrefixSnapshot>,
+    reply_end: Option<PrefixSnapshot>,
+}
+
+impl PrefixCache {
+    fn best_match(&self, prefix: &[u16]) -> Option<&PrefixSnapshot> {
+        let candidates = [self.reply_end.as_ref(), self.prompt.as_ref()];
+        candidates
+            .into_iter()
+            .flatten()
+            .filter(|snap| !snap.tokens.is_empty() && prefix.starts_with(&snap.tokens))
+            .max_by_key(|snap| snap.tokens.len())
+    }
+}
+
+struct ActiveStream {
+    prefix: Vec<u16>,
+    session: ButterflyV4FastSession,
+    next: u16,
+    cap: usize,
+    emitted: Vec<u16>,
+}
+
 /// A bound checkpoint and tokenizer.
 pub struct ChatModel {
     model: ButterflyV4Prepared,
@@ -57,6 +101,9 @@ pub struct ChatModel {
     // The SHA-256 of the bytes actually loaded, computed here, not copied from the caller.
     checkpoint_sha256: String,
     tokenizer_sha256: String,
+    protocol: Option<DialogueProtocol>,
+    prefix_cache: RefCell<PrefixCache>,
+    stream: RefCell<Option<ActiveStream>>,
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
@@ -100,12 +147,16 @@ impl ChatModel {
             return Err("tokenizer does not match the checkpoint vocabulary or special IDs".into());
         }
         let model = ButterflyV4Prepared::from_model(&raw).map_err(|e| e.to_string())?;
+        let protocol = DialogueProtocol::literal_roles_v2(&tokenizer).ok();
         Ok(Self {
             model,
             tokenizer,
             vocab,
             checkpoint_sha256: checkpoint_hex,
             tokenizer_sha256: tokenizer_hex,
+            protocol,
+            prefix_cache: RefCell::new(PrefixCache::default()),
+            stream: RefCell::new(None),
         })
     }
 
@@ -126,9 +177,20 @@ impl ChatModel {
     /// Encode a JSON array of alternating user/assistant turns ending in a user turn into the
     /// prompt ids, `<|bos|>` first and the open `Assistant:` turn last.
     pub fn encode(&self, messages: &[u8]) -> Result<Vec<u16>> {
-        let protocol =
-            DialogueProtocol::literal_roles_v2(&self.tokenizer).map_err(|e| e.to_string())?;
-        let encoder = protocol.bind(&self.tokenizer).map_err(|e| e.to_string())?;
+        let (encoder, protocol) = match &self.protocol {
+            Some(protocol) => {
+                let encoder = protocol
+                    .bind_with_address(&self.tokenizer, &protocol.tokenizer_cid)
+                    .map_err(|e| e.to_string())?;
+                (encoder, protocol.clone())
+            }
+            None => {
+                let protocol =
+                    DialogueProtocol::literal_roles_v2(&self.tokenizer).map_err(|e| e.to_string())?;
+                let encoder = protocol.bind(&self.tokenizer).map_err(|e| e.to_string())?;
+                (encoder, protocol)
+            }
+        };
         let (ids, _) = encode_discrete_messages_with_source(messages, &encoder, &protocol)
             .map_err(|e| e.to_string())?;
         if ids.len() > MAX_PROMPT_TOKENS {
@@ -145,12 +207,10 @@ impl ChatModel {
             .collect()
     }
 
-    /// Greedy reply to a prompt, at most `cap` content tokens.
-    pub fn reply(&self, prefix: &[u16], cap: usize) -> Result<Reply> {
-        if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
-            return Err(format!("MAX_TOKENS must be in 1..={MAX_OUTPUT_TOKENS}"));
+    fn prefill_prefix(&self, prefix: &[u16]) -> Result<(ButterflyV4FastSession, u16)> {
+        if prefix.is_empty() {
+            return Err("empty encoded prompt".to_string());
         }
-        let (&last, head) = prefix.split_last().ok_or("empty encoded prompt")?;
         if prefix.iter().any(|&id| usize::from(id) >= self.vocab) {
             return Err("prompt token outside the bound vocabulary".into());
         }
@@ -159,25 +219,88 @@ impl ChatModel {
                 .step_greedy(id, session)
                 .map_err(|e| e.to_string())
         };
-        let mut session = self.model.new_session();
-        for &id in head {
-            step(id, &mut session)?;
+
+        let cached = self
+            .prefix_cache
+            .borrow()
+            .best_match(prefix)
+            .map(|snap| (snap.tokens.len(), snap.session.clone(), snap.next));
+
+        let (session, next) = match cached {
+            Some((matched, snap_session, snap_next)) if matched == prefix.len() => {
+                (snap_session, snap_next)
+            }
+            Some((matched, mut snap_session, _)) => {
+                let tail = &prefix[matched..];
+                let (&last, rest) = tail.split_last().ok_or("empty encoded prompt")?;
+                for &id in rest {
+                    step(id, &mut snap_session)?;
+                }
+                let next = step(last, &mut snap_session)?;
+                (snap_session, next)
+            }
+            None => {
+                let (&last, head) = prefix.split_last().ok_or("empty encoded prompt")?;
+                let mut fresh = self.model.new_session();
+                for &id in head {
+                    step(id, &mut fresh)?;
+                }
+                let next = step(last, &mut fresh)?;
+                (fresh, next)
+            }
+        };
+        self.prefix_cache.borrow_mut().prompt = Some(PrefixSnapshot {
+            tokens: prefix.to_vec(),
+            session: session.clone(),
+            next,
+        });
+        Ok((session, next))
+    }
+
+    fn record_reply_end(
+        &self,
+        prefix: &[u16],
+        emitted: &[u16],
+        session: ButterflyV4FastSession,
+        next: u16,
+    ) {
+        let mut tokens = Vec::with_capacity(prefix.len() + emitted.len());
+        tokens.extend_from_slice(prefix);
+        tokens.extend_from_slice(emitted);
+        self.prefix_cache.borrow_mut().reply_end = Some(PrefixSnapshot {
+            tokens,
+            session,
+            next,
+        });
+    }
+
+    /// Greedy reply to a prompt, at most `cap` content tokens.
+    pub fn reply(&self, prefix: &[u16], cap: usize) -> Result<Reply> {
+        if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
+            return Err(format!("MAX_TOKENS must be in 1..={MAX_OUTPUT_TOKENS}"));
         }
-        let mut next = step(last, &mut session)?;
+        let step = |id, session: &mut _| {
+            self.model
+                .step_greedy(id, session)
+                .map_err(|e| e.to_string())
+        };
+        let (mut session, mut next) = self.prefill_prefix(prefix)?;
         let mut ids = Vec::with_capacity(cap);
         for _ in 0..cap {
             match next {
                 EOS => {
+                    self.record_reply_end(prefix, &ids, session, EOS);
                     return Ok(Reply {
                         ids,
                         stop: Stop::Eos,
-                    })
+                    });
                 }
                 BOS => {
+                    self.record_reply_end(prefix, &ids, session, BOS);
                     return Ok(Reply {
                         ids,
                         stop: Stop::InvalidBos,
-                    })
+                    });
                 }
                 id => ids.push(id),
             }
@@ -185,10 +308,92 @@ impl ChatModel {
             // proposal lies outside the cap and is not read.
             next = step(next, &mut session)?;
         }
+        self.record_reply_end(prefix, &ids, session, next);
         Ok(Reply {
             ids,
             stop: Stop::Cap,
         })
+    }
+
+    /// Prefill `messages` and start an incremental reply session returning the encoded prompt ids.
+    pub fn start_reply(&self, messages: &[u8], cap: usize) -> Result<Vec<u16>> {
+        if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
+            return Err(format!("MAX_TOKENS must be in 1..={MAX_OUTPUT_TOKENS}"));
+        }
+        let prefix = self.encode(messages)?;
+        let (session, next) = self.prefill_prefix(&prefix)?;
+        *self.stream.borrow_mut() = Some(ActiveStream {
+            prefix: prefix.clone(),
+            session,
+            next,
+            cap,
+            emitted: Vec::with_capacity(cap),
+        });
+        Ok(prefix)
+    }
+
+    /// Advance the active streaming reply by up to `max_steps` tokens.
+    pub fn step_reply_batch(&self, max_steps: usize) -> Result<StreamBatch> {
+        let mut guard = self.stream.borrow_mut();
+        let active = guard
+            .as_mut()
+            .ok_or_else(|| "no active Butterfly V4 streaming reply".to_string())?;
+        let batch_cap = max_steps.max(1);
+        let mut batch_ids = Vec::new();
+        let mut stop = None;
+
+        for _ in 0..batch_cap {
+            if active.emitted.len() >= active.cap {
+                stop = Some(Stop::Cap);
+                break;
+            }
+            match active.next {
+                EOS => {
+                    stop = Some(Stop::Eos);
+                    break;
+                }
+                BOS => {
+                    stop = Some(Stop::InvalidBos);
+                    break;
+                }
+                id => {
+                    active.emitted.push(id);
+                    batch_ids.push(id);
+                }
+            }
+            active.next = self
+                .model
+                .step_greedy(active.next, &mut active.session)
+                .map_err(|e| e.to_string())?;
+        }
+        if stop.is_none() && active.emitted.len() >= active.cap {
+            stop = Some(Stop::Cap);
+        }
+
+        let bytes = self.decode(&batch_ids);
+        let done = stop.is_some();
+        if done {
+            if let Some(finished) = guard.take() {
+                drop(guard);
+                self.record_reply_end(
+                    &finished.prefix,
+                    &finished.emitted,
+                    finished.session,
+                    finished.next,
+                );
+            }
+        }
+        Ok(StreamBatch {
+            ids: batch_ids,
+            bytes,
+            done,
+            stop,
+        })
+    }
+
+    /// Clear any active streaming reply.
+    pub fn cancel_reply(&self) {
+        *self.stream.borrow_mut() = None;
     }
 
     /// The reply bytes, exactly as the command line writes them to standard output.
@@ -436,6 +641,70 @@ mod tests {
         assert!(chat.reply(&prefix, MAX_OUTPUT_TOKENS + 1).is_err());
         assert!(chat.reply(&[], 1).is_err());
         assert!(chat.reply(&[BOS, 259], 1).is_err());
+        Ok(())
+    }
+
+    #[test]
+    fn prefix_cache_and_streaming_match_fresh_session() -> Result<()> {
+        let tokenizer = fixture_tokenizer();
+        let mut model = ButterflyV4Model::new(ButterflyV4Config {
+            vocab: 259,
+            dim: 16,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 2,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 4 },
+            seed: 42,
+        })
+        .map_err(|e| e.to_string())?;
+        for (i, v) in model.readout_emb.iter_mut().enumerate() {
+            *v = ((i % 17) as i16 - 8) * 16;
+        }
+        let artifact = model.to_bytes();
+        let chat = bound(&artifact, &tokenizer)?;
+
+        let turn1 = br#"[{"role":"user","content":"Hello"}]"#;
+        let p1 = chat.encode(turn1)?;
+        let r1 = chat.reply(&p1, 8)?;
+        let r1_text = String::from_utf8_lossy(&chat.decode(&r1.ids)).into_owned();
+
+        let turn2 = serde_json::to_vec(&serde_json::json!([
+            {"role": "user", "content": "Hello"},
+            {"role": "assistant", "content": r1_text},
+            {"role": "user", "content": "Next?"}
+        ]))
+        .map_err(|e| e.to_string())?;
+        let p2 = chat.encode(&turn2)?;
+        let r2_cached = chat.reply(&p2, 8)?;
+        let r2_exact = chat.reply(&p2, 8)?;
+        assert_eq!(r2_cached, r2_exact);
+
+        let fresh = bound(&artifact, &tokenizer)?;
+        let r2_fresh = fresh.reply(&p2, 8)?;
+        assert_eq!(r2_cached, r2_fresh);
+
+        let stream_prompt = chat.start_reply(&turn2, 8)?;
+        assert_eq!(stream_prompt, p2);
+        let mut streamed_ids = Vec::new();
+        let mut streamed_bytes = Vec::new();
+        let mut stop = None;
+        loop {
+            let batch = chat.step_reply_batch(3)?;
+            streamed_ids.extend_from_slice(&batch.ids);
+            streamed_bytes.extend_from_slice(&batch.bytes);
+            if batch.done {
+                stop = batch.stop;
+                break;
+            }
+        }
+        assert_eq!(streamed_ids, r2_fresh.ids);
+        assert_eq!(stop, Some(r2_fresh.stop));
+        assert_eq!(streamed_bytes, fresh.decode(&r2_fresh.ids));
+
+        let other = br#"[{"role":"user","content":"Completely different opener"}]"#;
+        let p_other = chat.encode(other)?;
+        assert_eq!(chat.reply(&p_other, 6)?, fresh.reply(&p_other, 6)?);
         Ok(())
     }
 }

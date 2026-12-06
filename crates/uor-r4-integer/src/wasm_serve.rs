@@ -150,6 +150,33 @@ pub fn wasm_step(handle: u32, token: u32) -> Result<StepOut, String> {
     })
 }
 
+/// Feed a slice of prompt tokens in a single call, optionally marking the reply start
+/// right before feeding the final token; returns the final token's `StepOut`.
+#[inline(never)]
+pub fn wasm_prefill_stack(
+    handle: u32,
+    tokens: &[u32],
+    mark_reply_start_on_last: bool,
+) -> Result<StepOut, String> {
+    let (&last, head) = tokens
+        .split_last()
+        .ok_or_else(|| "cannot prefill an empty token sequence".to_string())?;
+    with_slot_mut(handle, |slot| {
+        for &tok in head {
+            slot.session.serve_step(tok).map_err(take_error)?;
+        }
+        if mark_reply_start_on_last {
+            slot.session.mark_reply_start();
+        }
+        let (next, margin_q16) = slot.session.serve_step(last).map_err(take_error)?;
+        Ok(StepOut {
+            next,
+            margin_q16,
+            position: slot.session.position() as u32,
+        })
+    })
+}
+
 /// Serialize the session state (position + recurrence + read caches) as an
 /// integer-safe little-endian stream ([`crate::session_codec`]) — no serde,
 /// no float, no division, R2-clean.
@@ -387,19 +414,10 @@ pub fn wasm_discrete_info(handle: u32) -> Result<String, String> {
 #[inline(never)]
 pub fn wasm_discrete_reply(handle: u32, ids: &[u32], limit: u32) -> Result<String, String> {
     with_discrete(handle, |slot| {
-        let reply = slot
+        let (reply, form_held) = slot
             .model
-            .question_reply(ids, limit as usize)
+            .question_reply_with_form(ids, limit as usize)
             .map_err(|e| e.to_string())?;
-        // `question_reply` has refused an artifact with no reader.
-        let reader = slot
-            .model
-            .question_reader()
-            .ok_or_else(|| "this artifact carries no question reader".to_string())?;
-        let (again, form_held) = reader.asked.reply(&reader.ladder, ids, limit as usize);
-        if again != reply {
-            return Err("the question reader gave two replies to one prompt".to_string());
-        }
         let out = serde_json::json!({
             "schema": "uor-r4.wasm-discrete-reply/1",
             "artifact_sha256": slot.model.artifact_sha256(),
@@ -462,18 +480,28 @@ pub fn wasm_bfy4_release(handle: u32) -> Result<(), String> {
     })
 }
 
-/// Reply to a JSON array of alternating user/assistant turns ending in a user turn, greedy, at
-/// most `cap` content tokens. Returns JSON: the prompt ids, the content ids, the stop name and
-/// the reply bytes as the command line writes them.
 #[cfg(feature = "butterfly-v4-serving")]
-#[inline(never)]
-pub fn wasm_bfy4_reply(handle: u32, messages: &[u8], cap: u32) -> Result<String, String> {
+fn with_bfy4<T>(
+    handle: u32,
+    f: impl FnOnce(&crate::butterfly_v4_chat::ChatModel) -> Result<T, String>,
+) -> Result<T, String> {
     BFY4_SLOTS.with(|slots| {
         let slots = slots.borrow();
         let chat = slots
             .get(handle as usize)
             .and_then(|slot| slot.as_deref())
             .ok_or_else(|| format!("no Butterfly V4 model at handle {handle}"))?;
+        f(chat)
+    })
+}
+
+/// Reply to a JSON array of alternating user/assistant turns ending in a user turn, greedy, at
+/// most `cap` content tokens. Returns JSON: the prompt ids, the content ids, the stop name and
+/// the reply bytes as the command line writes them.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_reply(handle: u32, messages: &[u8], cap: u32) -> Result<String, String> {
+    with_bfy4(handle, |chat| {
         let prefix = chat.encode(messages)?;
         let reply = chat.reply(&prefix, cap as usize)?;
         let out = serde_json::json!({
@@ -487,5 +515,48 @@ pub fn wasm_bfy4_reply(handle: u32, messages: &[u8], cap: u32) -> Result<String,
             "tokenizer_sha256": chat.tokenizer_sha256(),
         });
         serde_json::to_string(&out).map_err(|e| e.to_string())
+    })
+}
+
+/// Encode and prefill `messages` on a Butterfly V4 handle for streamed batch decoding.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_start(handle: u32, messages: &[u8], cap: u32) -> Result<String, String> {
+    with_bfy4(handle, |chat| {
+        let prompt_ids = chat.start_reply(messages, cap as usize)?;
+        let out = serde_json::json!({
+            "schema": "uor-r4.wasm-butterfly-v4-start/1",
+            "prompt_ids": prompt_ids,
+            "cap": cap,
+            "checkpoint_sha256": chat.checkpoint_sha256(),
+            "tokenizer_sha256": chat.tokenizer_sha256(),
+        });
+        serde_json::to_string(&out).map_err(|e| e.to_string())
+    })
+}
+
+/// Advance the active Butterfly V4 streamed reply by up to `max_steps` tokens.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_step_batch(handle: u32, max_steps: u32) -> Result<String, String> {
+    with_bfy4(handle, |chat| {
+        let batch = chat.step_reply_batch(max_steps as usize)?;
+        let out = serde_json::json!({
+            "ids": batch.ids,
+            "bytes": batch.bytes,
+            "done": batch.done,
+            "stop": batch.stop.map(|s| s.name()),
+        });
+        serde_json::to_string(&out).map_err(|e| e.to_string())
+    })
+}
+
+/// Cancel any active Butterfly V4 streamed reply on `handle`.
+#[cfg(feature = "butterfly-v4-serving")]
+#[inline(never)]
+pub fn wasm_bfy4_cancel(handle: u32) -> Result<(), String> {
+    with_bfy4(handle, |chat| {
+        chat.cancel_reply();
+        Ok(())
     })
 }
