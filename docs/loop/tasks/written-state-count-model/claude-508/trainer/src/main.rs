@@ -1463,6 +1463,28 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             long: false,
             ctx: true,
         },
+        // claude-508: every table entry at a Q15 extreme, so all six rows of a position are
+        // +-32767 and the largest possible sum goes through the add, the FWHT and the fold.
+        ParityCase {
+            name: "v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax",
+            dim: 256,
+            layers: 2,
+            reglu_branches: 4,
+            pkm_heads: 8,
+            sub_keys: 8,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            reset_on_bos: true,
+            sft_eos_shift: 0,
+            carry_chunks: 2,
+            kv: false,
+            copy: false,
+            advance: false,
+            trunk: false,
+            heads4: false,
+            attn: &[],
+            long: false,
+            ctx: true,
+        },
         // claude-508: the table at the arm's width and table shape (d1024, 8 heads, 16 sub-keys).
         ParityCase {
             name: "v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape",
@@ -1586,10 +1608,14 @@ fn cmd_finite(args: &[String]) -> Res<()> {
             cpu_model.enable_context_rows();
             for (i, v) in cpu_model.context_rows.iter_mut().enumerate() {
                 let r = splitmix64(0xC508_7AB1 ^ (cfg.seed << 20) ^ i as u64);
-                *v = match r % 97 {
-                    0 => 32767,
-                    1 => -32767,
-                    _ => ((r >> 8) % 6001) as i16 - 3000,
+                *v = if tc.name.ends_with("_allmax") {
+                    if r & 1 == 0 { 32767 } else { -32767 }
+                } else {
+                    match r % 97 {
+                        0 => 32767,
+                        1 => -32767,
+                        _ => ((r >> 8) % 6001) as i16 - 3000,
+                    }
                 };
             }
         }

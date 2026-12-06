@@ -431,7 +431,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/gate0b.rs trai
      let (mut frozen_moved, mut free_moved) = (0usize, 0usize);
 diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs trainer/src/main.rs
 --- ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs	2026-12-06 02:44:29.863097890 +0000
-+++ trainer/src/main.rs	2026-12-06 03:00:46.866321790 +0000
++++ trainer/src/main.rs	2026-12-06 03:05:09.271890424 +0000
 @@ -42,6 +42,8 @@
  use std::time::Instant;
  #[cfg(feature = "cuda")]
@@ -602,7 +602,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
          },
          ParityCase {
              name: "v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape",
-@@ -1416,8 +1439,55 @@
+@@ -1416,8 +1439,77 @@
              heads4: true,
              attn: &[2, 4, 6, 8],
              long: false,
@@ -621,6 +621,28 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
 +            reset_on_bos: true,
 +            sft_eos_shift: 2,
 +            carry_chunks: 3,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: true,
++        },
++        // claude-508: every table entry at a Q15 extreme, so all six rows of a position are
++        // +-32767 and the largest possible sum goes through the add, the FWHT and the fold.
++        ParityCase {
++            name: "v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax",
++            dim: 256,
++            layers: 2,
++            reglu_branches: 4,
++            pkm_heads: 8,
++            sub_keys: 8,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 0,
++            carry_chunks: 2,
 +            kv: false,
 +            copy: false,
 +            advance: false,
@@ -658,7 +680,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
  
      let mut counts = [0u64; HIER_VOCAB];
      for (id, c) in counts.iter_mut().enumerate().skip(1) {
-@@ -1510,6 +1580,20 @@
+@@ -1510,6 +1602,24 @@
                  }
              }
          }
@@ -668,10 +690,14 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
 +            cpu_model.enable_context_rows();
 +            for (i, v) in cpu_model.context_rows.iter_mut().enumerate() {
 +                let r = splitmix64(0xC508_7AB1 ^ (cfg.seed << 20) ^ i as u64);
-+                *v = match r % 97 {
-+                    0 => 32767,
-+                    1 => -32767,
-+                    _ => ((r >> 8) % 6001) as i16 - 3000,
++                *v = if tc.name.ends_with("_allmax") {
++                    if r & 1 == 0 { 32767 } else { -32767 }
++                } else {
++                    match r % 97 {
++                        0 => 32767,
++                        1 => -32767,
++                        _ => ((r >> 8) % 6001) as i16 - 3000,
++                    }
 +                };
 +            }
 +        }
@@ -679,7 +705,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
          let mut cpu_adam =
              uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&cpu_model);
          let batch_n = 4usize;
-@@ -1592,7 +1676,25 @@
+@@ -1592,7 +1702,25 @@
                  let sess = &mut cpu_sessions[s];
                  // With attention (claude-485) the session's attention memory carries over, as the
                  // GPU's rings do.
@@ -706,7 +732,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
                      cpu_model.accumulate_sequence_grad_with_state(
                          t,
                          m,
-@@ -1682,6 +1784,38 @@
+@@ -1682,6 +1810,38 @@
                      return Err(format!("{}: the attention never changed the loss; the case is vacuous", tc.name));
                  }
              }
@@ -745,7 +771,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
              if tc.advance && ch == 0 {
                  // Liveness (claude-464): the same chunk with the flag off must score differently,
                  // or the cursor never fired and the advance parity below proves nothing.
-@@ -1916,6 +2050,8 @@
+@@ -1916,6 +2076,8 @@
              "eval_diffs": eval_diffs,
              "kv": tc.kv,
              "copy": tc.copy,
@@ -754,7 +780,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
              "read_diffs": read_diffs,
              "reads_checked": reads_checked,
              "reads_nonempty": reads_nonempty,
-@@ -1935,6 +2071,18 @@
+@@ -1935,6 +2097,18 @@
      });
      fs::write(&out_path, serde_json::to_string_pretty(&report).unwrap())
          .map_err(|e| e.to_string())?;
@@ -773,7 +799,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
      if total_diffs != 0 {
          return Err(format!("Gate 2 V4 finite parity FAILED with {total_diffs} diffs"));
      }
-@@ -2386,6 +2534,8 @@
+@@ -2386,6 +2560,8 @@
          );
      }
      let smoke = has_flag(args, "--smoke");
@@ -782,7 +808,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
  
      if pretrain_stages == 0 {
          return Err("pretrain_stages must be >= 1".to_owned());
-@@ -2536,6 +2686,24 @@
+@@ -2536,6 +2712,24 @@
      if !attn_layers.is_empty() {
          model.enable_trunk_attn(attn_layers.clone()).map_err(|e| e.to_string())?;
      }
@@ -807,7 +833,7 @@ diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs traine
      let mut adam =
          uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
      let mut gpu = cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch_size, seq_len)?;
-@@ -2890,6 +3058,9 @@
+@@ -2890,6 +3084,9 @@
              "kv_trunk_grad": kv_trunk_grad,
              "max_steps": max_steps,
              "smoke": smoke,
