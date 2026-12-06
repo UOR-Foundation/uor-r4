@@ -1,0 +1,82 @@
+{
+  "result": {
+    "lexical_pair_grid": {
+      "actorpair0_valuepair0": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 0,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair0_valuepair2": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 0,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair0_valuepair3": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 0,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair2_valuepair0": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 1,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair2_valuepair2": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 2,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair2_valuepair3": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 1,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair3_valuepair0": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 0,
+        "queried_actor_QK_positive": 1
+      },
+      "actorpair3_valuepair2": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 0,
+        "queried_actor_QK_positive": 2
+      },
+      "actorpair3_valuepair3": {
+        "cases": 4,
+        "native_relative_score_gradient_nonzero": 1,
+        "queried_actor_QK_positive": 2
+      }
+    },
+    "metrics": {
+      "true_BPE": {
+        "cases": 36,
+        "nonzero_key_score_gradient_cases": 5,
+        "nonzero_query_score_gradient_cases": 5,
+        "nonzero_score_gradient_cases": 5,
+        "support1": 31,
+        "support2plus": 5,
+        "total_original_masked_BPE_loss": 73552624,
+        "true_queried_actor_QK_direction_positive": 17
+      },
+      "wrong_BPE": {
+        "cases": 36,
+        "nonzero_key_score_gradient_cases": 5,
+        "nonzero_query_score_gradient_cases": 5,
+        "nonzero_score_gradient_cases": 5,
+        "support1": 31,
+        "support2plus": 5,
+        "total_original_masked_BPE_loss": 74506540,
+        "true_queried_actor_QK_direction_positive": 17
+      }
+    },
+    "no_source_oracle": true,
+    "original_actor_question_comparisons": 36,
+    "original_native_BPE_gradients": 72,
+    "original_train_examples": 36,
+    "raw_sha256": "8f387b5b245ec5d2885f00da824bb718f36b4a2e96b80af15bb960960685dcd1",
+    "records": 75
+  },
+  "schema": "ar027s/original-native-lexical-gradient-pilot/1",
+  "scope": "saved-only full factorial and original native summary counters; NOT BPTT replay",
+  "status": "PASS"
+}
