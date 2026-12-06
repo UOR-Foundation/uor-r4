@@ -128,3 +128,12 @@ It does not separate three causes for `s300`, and I name them so the kill is not
 3. Decoding: greedy with no repetition control loops on any weak model.
 
 The one path not tried is cause 1: the hinge-trained read of claude-529 (selective, 61.4% copy rate, trained in minutes on CPU) as the pick rule inside the trunk, with the layers trained to use what it fetches. It cannot be tested without training a trunk, which the standing rule forbids until a mechanism is shown working in the model. That is a circle only Casey can break, so it goes to Casey as a choice.
+
+## Amendment 6 (6 Dec 2026): corrections from the fresh-context review
+
+1. **The times in the headings of amendments 1 to 5 are wrong.** They are my own notes and run 10 to 35 minutes ahead of the real clock. The commit times (UTC) are the record: amendment 1 `cccad8723` 22:10:31, linear run 22:11; amendment 2 `8cb1e0a76` 22:16:07, gate run sent after the push and started in the same minute (47 s); amendment 4 `e85cfac50` 22:25:02, `s300` run 22:27:27; amendment 3 22:21:10; amendment 5 22:30:37. Each bar was committed before its run. For the gate the margin is under a minute and rests on the order push, then send.
+2. **Loops.** "7 of 8 replies loop" in amendment 5 was not defined. All eight replies repeat a span of token ids inside 48 tokens (01 repeats `**Confirmed**` under 1. and 2.; 05 repeats `**Current + 1`).
+3. **Which branch of amendment 4.** The reply to `What is 2 + 2?` begins ` The 2` and then repeats `— 1`. I read that as one token of the prompt echoed, not a reply on the prompt's topic, and applied the third branch. A stricter reader could place that one prompt in the middle branch. The middle branch and the third branch name the same follow-up (the claude-529 read as the pick rule, a choice for Casey), so the next step does not depend on the reading.
+4. **Cost of the path not tried**, which amendment 4 required and amendment 5 left out: about two days to wire the read into the trainer, then one run of the size of claude-488's (18 h 18 min on Wick's GPU, $0).
+5. **"No model this project has built"** in amendment 5 covers only the models named there and in the units cited.
+6. **"Held-out"** in amendments 1 to 3 means held out of the row counts. The records are from the stream Z22 was trained on.
