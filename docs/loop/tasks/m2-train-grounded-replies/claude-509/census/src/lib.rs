@@ -661,6 +661,9 @@ pub fn told(conv: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
         return Err(format!("{out} exists; outputs are never overwritten"));
     }
     let fz = load_frozen(frozen)?;
+    if fz.question_only {
+        return Err(format!("{frozen}: told supports only anchor_source all"));
+    }
     let (table, uh) = load_table(unigram)?;
     let cb = read_file(conv)?;
     let text = std::str::from_utf8(&cb).map_err(|e| format!("{conv}: {e}"))?;

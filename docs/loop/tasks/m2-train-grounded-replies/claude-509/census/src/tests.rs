@@ -354,6 +354,9 @@ fn anchors_from_drops_events_before_min_t() {
     let q = anchors_from(&ev, 10, 0, 6);
     assert_eq!(q, vec![ev[1]], "only the event at t >= 6 may be an anchor");
     assert_eq!(anchors_from(&ev, 10, 0, 0), anchors(&ev, 10, 0));
+    assert_eq!(anchors_from(&ev, 10, 0, 5).len(), 2, "an event exactly at min_t is kept");
+    assert_eq!(anchors_from(&ev, 10, 0, 9), vec![ev[1]]);
+    assert!(anchors_from(&ev, 10, 0, 10).is_empty());
 }
 #[test]
 fn fit_theta_q_marks_the_source_and_rows_follows_it() {
@@ -369,7 +372,12 @@ fn fit_theta_q_marks_the_source_and_rows_follows_it() {
     assert_eq!(r["anchor_source"], json!("question"));
     assert_eq!(r["r1_anchor_recall"]["hits"], r["r1_anchor_recall"]["hits_whose_anchor_t_ge_qstart"]);
     let fz = format!("{d}/frozen.json");
-    assert_eq!(rows(&d, &uni, &fz, &format!("{d}/all.json")).unwrap()["anchor_source"], json!("all"));
+    let all = rows(&d, &uni, &fz, &format!("{d}/all.json")).unwrap();
+    assert_eq!(all["anchor_source"], json!("all"));
+    // B's passage-side repeat (the shared 3022) holds an anchor only in the all-source count
+    assert_eq!(all["r2_value_coverage"]["set_size_max"], json!(13));
+    assert_ne!(r["r2_value_coverage"]["set_size_max"], json!(13), "rows must drop passage-side anchors under a question-only frozen file");
+    assert!(told(&format!("{d}/none.jsonl"), &uni, &fzq, &format!("{d}/t.json")).unwrap_err().contains("only anchor_source all"));
     fs::remove_dir_all(&d).unwrap();
 }
 #[test]
@@ -383,5 +391,23 @@ fn diag_counts_add_up() {
     assert_eq!(v["hits_all_sources"].as_u64().unwrap() + miss, 2);
     assert_eq!(v["hits_all_sources"], json!(2));
     assert_eq!(v["hits_variant_q_question_only"], json!(2));
+    fs::remove_dir_all(&d).unwrap();
+}
+
+#[test]
+fn diag_classes_a_miss() {
+    let (d, uni, _fz) = fixture("diagmiss");
+    // A's question copy no longer shares any token with the asked name: no event can point at it
+    let rows_path = format!("{d}/rows.jsonl");
+    let text = fs::read_to_string(&rows_path).unwrap();
+    assert!(text.contains("3003,3002,22"));
+    fs::write(&rows_path, text.replace("3003,3002,22", "3003,3004,22")).unwrap();
+    let v = diag(&d, &uni, &format!("{d}/diag.json")).unwrap();
+    assert_eq!(v["hits_all_sources"], json!(1));
+    assert_eq!(v["hits_variant_q_question_only"], json!(1));
+    assert_eq!(v["misses"]["name_tokens_not_in_question"], json!(1));
+    assert_eq!(v["misses"]["event_in_question_crowded_out"], json!(0));
+    assert_eq!(v["misses"]["asked_first_written"], json!(1));
+    assert_eq!(v["examples_first_12_misses"][0]["id"], json!("A"));
     fs::remove_dir_all(&d).unwrap();
 }
