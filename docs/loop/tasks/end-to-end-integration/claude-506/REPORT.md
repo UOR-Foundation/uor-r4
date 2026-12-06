@@ -12,7 +12,7 @@ This unit merges the `--warmup-tokens` flag only. It does not change the trainin
 
 - **The two arms cannot be told apart.** Arm A's seed-to-seed delta is 15,620 q15. That is larger than the B−A gap of 6,432 (two-seed means 447,902.5 vs 441,470). The bar passes, but this unit shows only that batch 256 is not measurably worse. It does not show that the two are equal.
 - **The winning lr is at the edge of the grid.** lr 8,192 → 16,384 → 32,768 gave seed-1 Q 601,611 → 554,177 → 450,427, still falling at 32,768. The ORDER forbade widening the grid in this unit. A higher lr may do better, or may diverge. That is untested.
-- **The runs are short, and Q is training loss.** Each run saw 13,107,200 tokens. Q is a training-loss window, not held-out loss or replies. A longer run could separate the arms either way.
+- **The runs are short, and the bar was on training loss.** Each run saw 13,107,200 tokens. The pre-registered Q is a training-loss window; the held-out reading below (B 1.4% lower) was not pre-registered, and no replies were scored. A longer run could separate the arms either way.
 - **The compute moved from the ORDER's pod to Wick.** The ORDER named the pool pod `vast-64285608`. Wick's ssh recovered before the 3.2 GB inputs finished copying, and its RTX 4090 was free, so every E11 run ran on Wick, back to back. That pod ran claude-507 (E12) at the same time. Every E11 ratio compares runs on the same machine, as the ORDER required.
 
 ## What changed
@@ -78,6 +78,24 @@ The coordinator asked for this check. It used 1,310,720 tokens, lr 8,192, seed 2
 | E11-I: identity at budget S | step log, win_last and sha equal | **pass** |
 | E11-S: B@256 lr 8,192 tok/s ÷ A@64, same machine, ≥ 1.25× | 28,924 / 9,060 = **3.19×** | **pass** |
 | E11-Q: two-seed mean Q of B at the winning lr ÷ two-seed mean Q of A, ≤ 1.02 | 447,902.5 / 441,470 = **1.0146** | **pass**; the B−A gap (6,432) is smaller than A's seed delta (15,620), so the arms cannot be told apart |
+
+**Held-out reading.** This was not pre-registered. It is reported because the train-loss window is the weaker measure.
+
+Every run already ends with the trainer's held-out evals ([heldout.txt](evidence/heldout.txt)):
+- chat-v0-p2: stream micro-BPB over 512 windows of 384 tokens from `heldout.u16`;
+- E1 dev-tune: answer micro-BPB.
+
+Lower is better.
+
+| Run | chat-v0-p2 µBPB | top-1 | E1_all µBPB |
+|---|---|---|---|
+| A@64 seed 1 / seed 2 | 3,102,834 / 3,103,431 | 72‰ / 73‰ | 3,676,474 / 3,640,873 |
+| B@256 lr 32,768 seed 1 / seed 2 | **3,047,212 / 3,074,269** | 83‰ / 78‰ | 3,594,022 / 3,637,060 |
+| B@256 lr 8,192 / 16,384, seed 1 | 3,396,662 / 3,323,104 | 37‰ / 49‰ | 4,387,316 / 4,138,458 |
+
+- On held-out text, B at lr 32,768 beats A on both seeds. The two-seed means are 3,060,741 vs 3,103,133, so B is 1.4% lower.
+- On E1 it is lower too, at 3,615,541 vs 3,658,674.
+- This is one 13.1M-token budget, so it supports "not worse" and no stronger claim. claude-508 (E13) tests it at 100M+ tokens with a held-out bar fixed in advance.
 
 ## Checks run at the head
 
