@@ -1,0 +1,61 @@
+{
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "distinct_contexts": 405906,
+  "first_2000_targets_differing_from_tape": 0,
+  "kn_highest": 2,
+  "lab": "claude",
+  "name": "S735-kn2",
+  "orders": [
+    {
+      "context_sha256": "4a64ba3b71e1cf2d9e1b605f040f1806fe13029ab71b8771fa4da7241d8bcab7",
+      "contexts": 1,
+      "count_of_counts": [
+        8,
+        7,
+        11,
+        12
+      ],
+      "grams": 4077,
+      "order": 0,
+      "triple_sha256": "533af79b6929ed76beb0617398d9c856e3f749bc4dc757325ee4340b2c40fbb4"
+    },
+    {
+      "context_sha256": "c53fe82c673ea9e0d0a953a01e5f6adbc2db1e870c9f0acb2ac7d026eae034cb",
+      "contexts": 4078,
+      "count_of_counts": [
+        967655,
+        410497,
+        233813,
+        152584
+      ],
+      "grams": 2539137,
+      "order": 1,
+      "triple_sha256": "edc73c1e97e8cec068b1774ea20a1f7beb06112616d90c1e0605ae77ef2d6d4e"
+    },
+    {
+      "context_sha256": "2c36e9b3322c734add44aec59d7ce91461fe16eace5c1fb975b55bdb513f7df3",
+      "contexts": 2538099,
+      "count_of_counts": [
+        14599896,
+        4215116,
+        2020692,
+        1279816
+      ],
+      "grams": 28260417,
+      "order": 2,
+      "triple_sha256": "d0fea3dd24144456903a9f67b3ef6f7eeb34a98b8e8e379abdd251e7da1517d9"
+    }
+  ],
+  "slice_sha256": "6e23ac9d5cfaf87a05381473de8adb9a62df3106314da6890c74037ddb08bdb1",
+  "tape_sha256": "17a1ab1dcc9d7de90925db905fc07c6f97f31d6dfcdcbf51b64627265f45db96",
+  "target_is_top1": 3605570,
+  "target_is_top1_ppm": "333619",
+  "targets": 10807417,
+  "targets_differing_from_tape": 0,
+  "targets_whose_context_has_a_tied_maximum": 0,
+  "tie_rule": {
+    "model_sha256": "8b67ccef1008d447fc2080780ddda3fe965aacb7a9b0104d3fdc1f50d322a90f",
+    "order": "head slots of the model's vocabulary table"
+  },
+  "unit": "claude-506"
+}

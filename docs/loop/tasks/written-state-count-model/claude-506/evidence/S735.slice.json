@@ -1,0 +1,120 @@
+{
+  "header_note": "bytes 0..64 are the source UORT header with the token count at 8..16 replaced",
+  "lab": "claude",
+  "recipe": {
+    "batch_size": 170,
+    "pretrain_stages": 5,
+    "pretrain_tokens": 685000000,
+    "seed": 20261128,
+    "seq_len": 512,
+    "sft_mix": null,
+    "sft_tokens": 50000000
+  },
+  "records": 515324,
+  "slice_bytes": 1469942484,
+  "slice_non_bos_tokens": 734455886,
+  "slice_sha256": "6e23ac9d5cfaf87a05381473de8adb9a62df3106314da6890c74037ddb08bdb1",
+  "slice_tokens": 734971210,
+  "stages": [
+    {
+      "dialogues": 96578,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 42,
+      "first_record_start": 0,
+      "last_record_end": 136998583,
+      "planned_targets_past_last_step": 345571,
+      "planned_tokens": 136998583,
+      "stage": "pretrain_stage_1",
+      "steps": 1570,
+      "token_range": [
+        0,
+        137000000
+      ],
+      "tokens_seen": 136652800
+    },
+    {
+      "dialogues": 96975,
+      "dialogues_partly_past_last_step": 169,
+      "dialogues_wholly_past_last_step": 37,
+      "first_record_start": 137004671,
+      "last_record_end": 273988882,
+      "planned_targets_past_last_step": 331205,
+      "planned_tokens": 136984211,
+      "stage": "pretrain_stage_2",
+      "steps": 1570,
+      "token_range": [
+        137000000,
+        274000000
+      ],
+      "tokens_seen": 136652800
+    },
+    {
+      "dialogues": 96128,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 42,
+      "first_record_start": 274001797,
+      "last_record_end": 410999431,
+      "planned_targets_past_last_step": 344622,
+      "planned_tokens": 136997634,
+      "stage": "pretrain_stage_3",
+      "steps": 1570,
+      "token_range": [
+        274000000,
+        411000000
+      ],
+      "tokens_seen": 136652800
+    },
+    {
+      "dialogues": 96041,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 37,
+      "first_record_start": 411000314,
+      "last_record_end": 547999012,
+      "planned_targets_past_last_step": 345691,
+      "planned_tokens": 136998698,
+      "stage": "pretrain_stage_4",
+      "steps": 1570,
+      "token_range": [
+        411000000,
+        548000000
+      ],
+      "tokens_seen": 136652800
+    },
+    {
+      "dialogues": 94452,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 24,
+      "first_record_start": 548001862,
+      "last_record_end": 684999716,
+      "planned_targets_past_last_step": 257820,
+      "planned_tokens": 136997854,
+      "stage": "pretrain_stage_5",
+      "steps": 1571,
+      "token_range": [
+        548000000,
+        685000000
+      ],
+      "tokens_seen": 136739840
+    },
+    {
+      "dialogues": 35150,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 4,
+      "first_record_start": 685000469,
+      "last_record_end": 734994699,
+      "planned_targets_past_last_step": 294216,
+      "planned_tokens": 49994230,
+      "stage": "sft",
+      "steps": 571,
+      "token_range": [
+        685000000,
+        735000000
+      ],
+      "tokens_seen": 49699840
+    }
+  ],
+  "tool": "claude506-slice",
+  "train_sha256": "ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670",
+  "train_tokens": 737542620,
+  "unit": "claude-506"
+}

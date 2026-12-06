@@ -1,0 +1,45 @@
+diff -ru -x target -x .gitignore -x DIFF.txt end-to-end-integration/claude-454/butterfly-v4/Cargo.toml written-state-count-model/claude-506/u3-trainer/Cargo.toml
+--- end-to-end-integration/claude-454/butterfly-v4/Cargo.toml	2026-12-05 18:07:43.543777736 -0500
++++ written-state-count-model/claude-506/u3-trainer/Cargo.toml	2026-12-05 18:44:56.947051115 -0500
+@@ -18,7 +18,7 @@
+ sha2 = "0.10"
+ uor-r4-core = { path = "../../../../../../crates/uor-r4-core" }
+ uor-r4-integer = { path = "../../../../../../crates/uor-r4-integer", features = ["p1-count-serving"] }
+-uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector" }
++uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector", features = ["butterfly-zero-layer-control"] }
+ uor-r4-tokenizer = { path = "../../../../../../crates/uor-r4-tokenizer" }
+ 
+ [patch.crates-io]
+diff -ru -x target -x .gitignore -x DIFF.txt end-to-end-integration/claude-454/butterfly-v4/src/cuda_backend.rs written-state-count-model/claude-506/u3-trainer/src/cuda_backend.rs
+--- end-to-end-integration/claude-454/butterfly-v4/src/cuda_backend.rs	2026-12-05 18:07:43.543806491 -0500
++++ written-state-count-model/claude-506/u3-trainer/src/cuda_backend.rs	2026-12-05 18:45:12.690294139 -0500
+@@ -347,10 +347,10 @@
+             let carry_elems = max_batch * model.cfg.layers * model.cfg.dim;
+             let shift_elems = max_batch * model.cfg.layers * (SHIFT_MIX_TAPS_V4 - 1) * model.cfg.dim;
+             let d_act_ws = stream.alloc_zeros::<i32>(act_elems).map_err(|e| e.to_string())?;
+-            let d_carry_state = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
+-            let d_shift_state = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
+-            let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems).map_err(|e| e.to_string())?;
+-            let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems).map_err(|e| e.to_string())?;
++            let d_carry_state = stream.alloc_zeros::<i32>(carry_elems.max(1)).map_err(|e| e.to_string())?;
++            let d_shift_state = stream.alloc_zeros::<i32>(shift_elems.max(1)).map_err(|e| e.to_string())?;
++            let d_dh_carry_ws = stream.alloc_zeros::<i32>(carry_elems.max(1)).map_err(|e| e.to_string())?;
++            let d_dshift_ws = stream.alloc_zeros::<i32>(shift_elems.max(1)).map_err(|e| e.to_string())?;
+ 
+             Ok(Self {
+                 ctx,
+@@ -617,12 +617,12 @@
+             let d_lens = self.stream.clone_htod(rec_lens).map_err(|e| e.to_string())?;
+             let mut d_carry = self
+                 .stream
+-                .alloc_zeros::<i32>(n_recs * self.cfg.layers * self.cfg.dim)
++                .alloc_zeros::<i32>((n_recs * self.cfg.layers * self.cfg.dim).max(1))
+                 .map_err(|e| e.to_string())?;
+             let mut d_shift = self
+                 .stream
+                 .alloc_zeros::<i32>(
+-                    n_recs * self.cfg.layers * (SHIFT_MIX_TAPS_V4 - 1) * self.cfg.dim,
++                    (n_recs * self.cfg.layers * (SHIFT_MIX_TAPS_V4 - 1) * self.cfg.dim).max(1),
+                 )
+                 .map_err(|e| e.to_string())?;
+             let mut d_masses = self

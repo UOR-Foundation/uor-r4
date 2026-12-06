@@ -1,0 +1,117 @@
+{
+  "cfg": {
+    "dim": 1024,
+    "has_kv_read": false,
+    "layers": 6,
+    "loss_kind": "HuiBelkinRescaledSquare { pos_weight_k: 64 }",
+    "pkm_heads": 8,
+    "pkm_sub_keys": 16,
+    "reglu_branches": 4,
+    "seed": 20261128,
+    "vocab": 4096
+  },
+  "grid": [
+    {
+      "k": -2,
+      "stats": {
+        "bits_q12": "33599624843",
+        "both_numerators_zero": 171,
+        "coarse_numerator_zero": 5655,
+        "fine_numerator_zero": 8371,
+        "floor_per_mille_x1000": "15",
+        "floor_targets": 17,
+        "mass_exactly_one": 0,
+        "masses_outside_1_to_2pow48": 0,
+        "mean_top1_mass_ppm": "15857",
+        "positions_not_summing_to_2pow48": 0,
+        "target_is_top1": 228734,
+        "targets": 1089150
+      }
+    },
+    {
+      "k": -1,
+      "stats": {
+        "bits_q12": "31334848198",
+        "both_numerators_zero": 160,
+        "coarse_numerator_zero": 5112,
+        "fine_numerator_zero": 7918,
+        "floor_per_mille_x1000": "14",
+        "floor_targets": 16,
+        "mass_exactly_one": 0,
+        "masses_outside_1_to_2pow48": 0,
+        "mean_top1_mass_ppm": "30011",
+        "positions_not_summing_to_2pow48": 0,
+        "target_is_top1": 234339,
+        "targets": 1089150
+      }
+    },
+    {
+      "k": 0,
+      "stats": {
+        "bits_q12": "27042684885",
+        "both_numerators_zero": 150,
+        "coarse_numerator_zero": 4868,
+        "fine_numerator_zero": 7695,
+        "floor_per_mille_x1000": "13",
+        "floor_targets": 15,
+        "mass_exactly_one": 0,
+        "masses_outside_1_to_2pow48": 0,
+        "mean_top1_mass_ppm": "279774",
+        "positions_not_summing_to_2pow48": 0,
+        "target_is_top1": 245952,
+        "targets": 1089150
+      }
+    },
+    {
+      "k": 1,
+      "stats": {
+        "bits_q12": "31107013226",
+        "both_numerators_zero": 145,
+        "coarse_numerator_zero": 4783,
+        "fine_numerator_zero": 7590,
+        "floor_per_mille_x1000": "18",
+        "floor_targets": 20,
+        "mass_exactly_one": 0,
+        "masses_outside_1_to_2pow48": 0,
+        "mean_top1_mass_ppm": "77503",
+        "positions_not_summing_to_2pow48": 0,
+        "target_is_top1": 122093,
+        "targets": 1089150
+      }
+    },
+    {
+      "k": 2,
+      "stats": {
+        "bits_q12": "35555745325",
+        "both_numerators_zero": 141,
+        "coarse_numerator_zero": 4704,
+        "fine_numerator_zero": 7544,
+        "floor_per_mille_x1000": "9",
+        "floor_targets": 10,
+        "mass_exactly_one": 0,
+        "masses_outside_1_to_2pow48": 0,
+        "mean_top1_mass_ppm": "29406",
+        "positions_not_summing_to_2pow48": 0,
+        "target_is_top1": 77510,
+        "targets": 1089150
+      }
+    }
+  ],
+  "lab": "claude",
+  "model": {
+    "kind": "trained",
+    "path": "/mnt/plexpool/uor-r4-corpus/runs/20261130-claude-454-run2/artifacts/v4k_d1024_l6_h8sk16_lookback0.uorbfy04",
+    "sha256": "2167738513deb29b499f84ea00197b7c5153a1d6efa09e69c2594f48540a6b5a"
+  },
+  "picked_k": 0,
+  "slice": {
+    "path": "~/uor-codex/20261118-diagnostics/inputs/c420/train.tokens.u16",
+    "records": 64,
+    "slice_first_token_index": 2090470787,
+    "slice_tokens": 1089214,
+    "slice_u16le_sha256": "2e6c6df8eae53308bc387d194aad1c4318f1d539692d1ff9d88d6e9d7146a046",
+    "stream_tokens": 2091560001
+  },
+  "step": "score scale on a TRAIN-only slice",
+  "unit": "claude-500"
+}

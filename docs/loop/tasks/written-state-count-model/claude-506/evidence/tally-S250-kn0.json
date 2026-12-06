@@ -1,0 +1,65 @@
+{
+  "all": {
+    "bits_q12": "392996465238",
+    "bpb_micro": "4375425",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "all_band_micro_bpb": [
+    "4339835",
+    "4414927"
+  ],
+  "bootstrap": {
+    "kept": "25th and 975th sorted",
+    "records": 2670,
+    "resamples": 1000,
+    "rng": "splitmix64",
+    "seed": 4390,
+    "unit": "complete record"
+  },
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "5226eb01be95daaf9af4411469a8ebb3fcd6af5bf77641f467d0e18250667dab",
+  "name": "S250-kn0",
+  "novel": {
+    "bits_q12": "283904629603",
+    "bpb_micro": "4333172",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "novel_band_micro_bpb": [
+    "4296864",
+    "4367880"
+  ],
+  "paired": [],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "ratio_to_rstar_ppm": {
+    "all": "3054786",
+    "all_band": [
+      "3029938",
+      "3082365"
+    ],
+    "novel": "2480137",
+    "novel_band": [
+      "2459356",
+      "2500002"
+    ],
+    "rstar_all_bpb_micro": "1432318",
+    "rstar_novel_bpb_micro": "1747150"
+  },
+  "records_without_found_windows": {
+    "all_band_micro_bpb": [
+      "4424206",
+      "4519647"
+    ],
+    "all_bpb_micro": "4471358",
+    "mask_sha256": "6d922051703cf2ad69d90e96cbd32a189eaa4417ccb6d83b322fa3848ba8b42b",
+    "novel_band_micro_bpb": [
+      "4384557",
+      "4479536"
+    ],
+    "novel_bpb_micro": "4429483",
+    "records": 1545
+  },
+  "unit": "claude-500"
+}

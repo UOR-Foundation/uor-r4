@@ -1,0 +1,72 @@
+{
+  "header_note": "bytes 0..64 are the source UORT header with the token count at 8..16 replaced",
+  "lab": "claude",
+  "recipe": {
+    "batch_size": 170,
+    "pretrain_stages": 2,
+    "pretrain_tokens": 200000000,
+    "seed": 20261128,
+    "seq_len": 512,
+    "sft_mix": null,
+    "sft_tokens": 50000000
+  },
+  "records": 176669,
+  "slice_bytes": 499975842,
+  "slice_non_bos_tokens": 249811220,
+  "slice_sha256": "afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264",
+  "slice_tokens": 249987889,
+  "stages": [
+    {
+      "dialogues": 70333,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 26,
+      "first_record_start": 0,
+      "last_record_end": 99996981,
+      "planned_targets_past_last_step": 335985,
+      "planned_tokens": 99996981,
+      "stage": "pretrain_stage_1",
+      "steps": 1145,
+      "token_range": [
+        0,
+        100000000
+      ],
+      "tokens_seen": 99660800
+    },
+    {
+      "dialogues": 71328,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 37,
+      "first_record_start": 100002311,
+      "last_record_end": 199998356,
+      "planned_targets_past_last_step": 335038,
+      "planned_tokens": 99996045,
+      "stage": "pretrain_stage_2",
+      "steps": 1145,
+      "token_range": [
+        100000000,
+        200000000
+      ],
+      "tokens_seen": 99660800
+    },
+    {
+      "dialogues": 35008,
+      "dialogues_partly_past_last_step": 170,
+      "dialogues_wholly_past_last_step": 25,
+      "first_record_start": 200004906,
+      "last_record_end": 249999769,
+      "planned_targets_past_last_step": 294828,
+      "planned_tokens": 49994863,
+      "stage": "sft",
+      "steps": 571,
+      "token_range": [
+        200000000,
+        250000000
+      ],
+      "tokens_seen": 49699840
+    }
+  ],
+  "tool": "claude506-slice",
+  "train_sha256": "ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670",
+  "train_tokens": 737542620,
+  "unit": "claude-506"
+}
