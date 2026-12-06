@@ -289,6 +289,7 @@ mod tests {
             g_pre: 0,
             cursor: vec![],
             extra: vec![],
+            residual: true,
         };
         (mem, cache)
     }

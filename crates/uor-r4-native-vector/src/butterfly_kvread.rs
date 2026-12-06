@@ -597,6 +597,10 @@ pub struct KvStepCache {
     pub cursor: Vec<(usize, i32)>,
     /// Read heads `1 .. H` (claude-474); empty for one head.
     pub extra: Vec<KvHeadCache>,
+    /// Whether `r` entered the residual (claude-511): `false` under a session-row filter,
+    /// where the read's only effect is its copy vote and the backward sends nothing through
+    /// `r` (no `o_gain` gradient, no `dr`).
+    pub residual: bool,
 }
 
 /// One extra read head's selection at one step (claude-474), as head 0's fields above.
@@ -646,6 +650,45 @@ pub fn kv_forward(
     x: &mut [i32],
     emb_row: &[i16],
     tok: u16,
+) -> Result<KvStepCache> {
+    kv_forward_rows(kv, mem, x, emb_row, tok, None)
+}
+
+/// The session-row candidate set of one read step (claude-511).
+///
+/// Entry `e` stores the token of step `mem.entry_step[e]` (see the push in
+/// [`kv_forward_rows`]), so its stream position is `entry_step[e] - base_step`, where
+/// `base_step` is the read step at which `SessionRows` took position 0 (the last BOS, or the
+/// first token after its reset). Entries from before `base_step` have no position.
+#[derive(Clone, Copy, Debug)]
+pub struct KvRowFilter<'a> {
+    /// The read step of stream position 0.
+    pub base_step: usize,
+    /// Candidate stream positions, sorted ascending and unique (`SessionRows::observe`).
+    pub candidates: &'a [u32],
+}
+
+impl KvRowFilter<'_> {
+    /// Whether the token stored in entry `e` of `mem` sits at a candidate position.
+    pub fn admits(&self, mem: &KvMemory, e: usize) -> bool {
+        mem.entry_step[e]
+            .checked_sub(self.base_step)
+            .and_then(|pos| u32::try_from(pos).ok())
+            .is_some_and(|pos| self.candidates.binary_search(&pos).is_ok())
+    }
+}
+
+/// [`kv_forward`] with an optional session-row filter (claude-511). With `rows`, every head
+/// scores only the visible entries `rows` admits, and the read does not enter the residual:
+/// `x` is left as the trunk output and the read acts only through its copy vote. With `None`
+/// it is exactly [`kv_forward`].
+pub fn kv_forward_rows(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    rows: Option<KvRowFilter<'_>>,
 ) -> Result<KvStepCache> {
     let step = mem.steps;
     mem.steps += 1;
@@ -702,9 +745,15 @@ pub fn kv_forward(
         } else {
             &mem.keys_x[h - 1]
         };
-        let scores: Vec<i32> = keys[mem.start..].iter().map(|c| kv_score(&q, c)).collect();
+        // `cand[i]` is the entry scored `i`-th: every visible entry, or (claude-511) only those
+        // the session-row filter admits.
+        let cand: Vec<usize> = match &rows {
+            None => (mem.start..keys.len()).collect(),
+            Some(f) => (mem.start..keys.len()).filter(|&e| f.admits(mem, e)).collect(),
+        };
+        let scores: Vec<i32> = cand.iter().map(|&e| kv_score(&q, &keys[e])).collect();
         let top = kv_top_k(&scores);
-        let picked: Vec<usize> = top.iter().map(|&(i, _)| mem.start + i).collect();
+        let picked: Vec<usize> = top.iter().map(|&(i, _)| cand[i]).collect();
         let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
         let (p, support) = kv_sparsemax(&z);
         (picked, z, p, support)
@@ -739,7 +788,10 @@ pub fn kv_forward(
                 *rd = clamp_i64_act(i64::from(*rd) + i64::from(v));
             }
         }
-        kv_residual_add(x, &kv.o_gain_q12, &r);
+        // Under session rows (claude-511) the read stays out of the residual.
+        if rows.is_none() {
+            kv_residual_add(x, &kv.o_gain_q12, &r);
+        }
     }
 
     let mut c = [0i32; KV_KEY_DIM];
@@ -789,6 +841,7 @@ pub fn kv_forward(
     }
 
     Ok(KvStepCache {
+        residual: rows.is_none(),
         step,
         x_trunk,
         n,
@@ -1084,9 +1137,13 @@ fn kv_backward_step_with_trace(
     let mut dq = vec![[0i64; KV_KEY_DIM]; heads];
     if !cache.picked.is_empty() {
         let mut dr = vec![0i32; dim];
-        for d in 0..dim {
-            grad.o_gain[d] += round_shift_i64(i64::from(dx[d]) * i64::from(cache.r[d]), 12);
-            dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
+        // Without the residual add (claude-511 session rows) nothing flows through `r`: no
+        // `o_gain` gradient and `dr = 0`, so only the copy vote's `dp` reaches the picks.
+        if cache.residual {
+            for d in 0..dim {
+                grad.o_gain[d] += round_shift_i64(i64::from(dx[d]) * i64::from(cache.r[d]), 12);
+                dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
+            }
         }
         #[cfg(feature = "butterfly-research")]
         if let Some(ref mut e)=trace {e.dr_nonzero=dr.iter().filter(|&&v|v!=0).count();}
@@ -1582,6 +1639,122 @@ mod tests {
                 .unwrap();
             }
             dxs
+        }
+    }
+
+    /// claude-511: the probe's stream (token `100 + t` at step `t`) through the read with the
+    /// session-row filter `(base, cands)` at every step (or none), returning each step's `x`
+    /// after the read, the memory and the caches.
+    fn session_rows_run(
+        p: &TrunkProbe,
+        rows: Option<(usize, &[u32])>,
+    ) -> (Vec<Vec<i32>>, KvMemory, Vec<KvStepCache>) {
+        let mut mem = KvMemory::default();
+        let (mut xs, mut caches) = (Vec::new(), Vec::new());
+        for (t, x0) in p.xs.iter().enumerate() {
+            let mut x = x0.clone();
+            let f = rows.map(|(base_step, candidates)| KvRowFilter {
+                base_step,
+                candidates,
+            });
+            let c = kv_forward_rows(&p.kv, &mut mem, &mut x, &p.embs[t], 100 + t as u16, f);
+            caches.push(c.unwrap());
+            xs.push(x);
+        }
+        (xs, mem, caches)
+    }
+
+    /// Entry `e` is pushed at step `e + 1` (step 0 has no pending key) with that step's token,
+    /// so with base step 2 the candidate positions {1, 3, 4} are steps {3, 5, 6}, entries
+    /// {2, 4, 5}, tokens {103, 105, 106}. Three admitted entries are fewer than top-k (8), so
+    /// at the last step the picks are exactly those entries; asserting on the stored tokens
+    /// pins the t-1 key / t token pairing, not only the indices.
+    #[test]
+    fn kv_session_rows_pick_only_candidate_positions() {
+        let p = TrunkProbe::new(128, 10, 11);
+        let cands: &[u32] = &[1, 3, 4];
+        let (_, mem, caches) = session_rows_run(&p, Some((2, cands)));
+        for c in &caches {
+            for &e in &c.picked {
+                let pos = (mem.entry_step[e] - 2) as u32;
+                assert!(cands.contains(&pos), "step {} picked entry {e} at {pos}", c.step);
+                assert_eq!(mem.tokens[e], 100 + 2 + pos as u16);
+            }
+        }
+        let mut last: Vec<usize> = caches[9].picked.clone();
+        last.sort_unstable();
+        assert_eq!(last, vec![2, 4, 5]);
+        let toks: Vec<u16> = last.iter().map(|&e| mem.tokens[e]).collect();
+        assert_eq!(toks, vec![103, 105, 106]);
+    }
+
+    /// A candidate set covering every position scores every visible entry, so the picks and
+    /// weights equal the unfiltered read's (the filter changes the set, not the scoring); the
+    /// residual is the only difference.
+    #[test]
+    fn kv_session_rows_full_set_picks_as_unfiltered() {
+        let p = TrunkProbe::new(128, 10, 12);
+        let all: Vec<u32> = (0..10).collect();
+        let (_, _, filtered) = session_rows_run(&p, Some((0, &all)));
+        let (_, _, plain) = session_rows_run(&p, None);
+        for (a, b) in filtered.iter().zip(&plain) {
+            assert_eq!((&a.picked, &a.p, a.support), (&b.picked, &b.p, b.support));
+            assert!(!a.residual && b.residual);
+        }
+        assert!(plain[9].picked.len() > 1);
+    }
+
+    /// An empty candidate set admits no entry: no picks at any step and `x` stays the trunk
+    /// output (nothing is added).
+    #[test]
+    fn kv_session_rows_empty_set_gives_no_picks() {
+        let p = TrunkProbe::new(128, 10, 13);
+        let (xs, _, caches) = session_rows_run(&p, Some((0, &[])));
+        for (t, c) in caches.iter().enumerate() {
+            assert!(c.picked.is_empty() && c.p.is_empty());
+            assert_eq!(xs[t], p.xs[t]);
+        }
+    }
+
+    /// The probe's `o_gain` is non-zero, so the unfiltered read moves `x`; under session rows
+    /// the picks are non-empty yet `x` is exactly the trunk output: the read is out of the
+    /// residual.
+    #[test]
+    fn kv_session_rows_read_stays_out_of_the_residual() {
+        let p = TrunkProbe::new(128, 10, 14);
+        let all: Vec<u32> = (0..10).collect();
+        let (xs, _, caches) = session_rows_run(&p, Some((0, &all)));
+        let (plain, _, _) = session_rows_run(&p, None);
+        assert_ne!(plain[9], p.xs[9]);
+        for t in 1..10 {
+            assert!(!caches[t].picked.is_empty());
+            assert_eq!(xs[t], p.xs[t]);
+        }
+    }
+
+    /// With the read out of the residual and no copy gradient, the backward sends nothing
+    /// through `r`: `o_gain` gets no gradient and every trunk gradient is left as given (the
+    /// unfiltered read, by contrast, gives `o_gain` a gradient).
+    #[test]
+    fn kv_session_rows_backward_sends_nothing_through_r() {
+        let p = TrunkProbe::new(128, 10, 15);
+        let all: Vec<u32> = (0..10).collect();
+        for filtered in [true, false] {
+            let rows = filtered.then_some((0usize, all.as_slice()));
+            let (_, mem, caches) = session_rows_run(&p, rows);
+            let mut grad = KvReadGrad::zeros_for(&p.kv);
+            grad.trunk = true;
+            let mut st = KvBackState::new(p.xs.len(), p.kv.norm_q12.len());
+            let mut dxs = p.w.clone();
+            for t in (0..p.xs.len()).rev() {
+                kv_backward_step(&p.kv, &mem, &caches[t], &mut dxs[t], None, &mut st, &mut grad)
+                    .unwrap();
+            }
+            let o_gain_moved = grad.o_gain.iter().any(|&g| g != 0);
+            assert_eq!(o_gain_moved, !filtered);
+            if filtered {
+                assert_eq!(dxs, p.w);
+            }
         }
     }
 
