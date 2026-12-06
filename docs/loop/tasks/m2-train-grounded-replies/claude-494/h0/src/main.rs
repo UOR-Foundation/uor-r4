@@ -277,6 +277,8 @@ fn head_rule(
     let slots = kv_head_slots(picks, p, &cache.cursor, mem, &m.vocab_perm);
     let votes = CopyVotes {
         g: cache.g,
+        g_fine: cache.g,
+        once: false,
         coarse: kv_copy_coarse(&slots),
         slots,
         extra: Vec::new(),

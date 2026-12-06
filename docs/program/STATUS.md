@@ -1,4 +1,4 @@
-# Program status (updated 6 Dec 2026 03:30Z)
+# Program status (updated 6 Dec 2026 05:40Z)
 
 M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [TRUNK-SPEC.md](TRUNK-SPEC.md) says what it must be and [TRUNK-PLAN.md](TRUNK-PLAN.md) orders the units. Numbers below come from the PRs named, which win over this page.
 
@@ -9,6 +9,7 @@ M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [T
 | Bet 2, native read on the Stage 2 trunk | probe479 624 per mille at s300 against 800 | #4538 |
 | Bet 3, trained binding on the frozen state | 16/24 on the fresh strict panel, under the 17 KILL line | #4525 |
 | Bet 4, slot addressing on the frozen snapshot | five units, none localises the name without labels; closed 5 Dec 22:51Z | #4520 #4541 #4546 #4549 #4550 |
+| P2, session rows (computed address for told facts) | claude-511 stopped before training; claude-512 stopped at its coverage gate (first value token in the candidate set on 34% of told replies, bar 85%); claude-513 value-side census FAIL (best 85.7%, with the set overflowing on 46%). No model trained, $0 | #4579 |
 | Q0, V4 against count references | `f0` 2.376, 1.66 x the order-10 reference; ties its own two-token table at equal tokens | #4551, #4556 |
 
 ## Running now
@@ -16,7 +17,7 @@ M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [T
 |---|---|---|---|
 | P0 corpus context rows (claude-508) | trunk-rows thread | ORDER red-teamed, crate build under way (#4565 draft) | three seeds at 250M: below the two-token table 2,392,245; share of the third token reported |
 | Q1 table-size scaling (claude-505) | bet 3 lead | nine runs on pods, due about 11:00Z 6 Dec (#4560 draft) | slope per table doubling: SCALES at most -0.125, DOES NOT SCALE above -0.063 |
-| P1 session-row census (claude-509) | chief architect | ORDER written, tool in build | anchor recall 95%, value coverage 90%, silence 95% on two open sets; decides P2 |
+| P1 session-row census (claude-509, claude-510) | chief architect | done, NOT CLEARED; P2 then closed (see Closed) | decided P2 |
 | Workstream E, training speed | efficiency lead | E10 merged (1.82x, bit-identical); batch 256 gives 3.19x, quality unvalidated (#4559) | held-out validation of batch 256 (E13) |
 
 ## Stopped
@@ -26,3 +27,4 @@ Read probes and hand reads on the frozen checkpoint; variants of bets 1 to 3; fu
 None blocking. D95 and D96 numbers await the maintainer's entry in docs/integration/DECISIONS.md.
 
 - 6 Dec, P1 census (claude-509, claude-510): NOT CLEARED. Name found and value covered on 99.9% or more of A3 validation and A3J items with no labels; silence on no-source items 141/150 (lower bound 88.99%, bar 95%). Census line closed; building session rows in the model is an owner choice.
+- 6 Dec, P2 (claude-511, 512, 513): closed as an M2 lever at $0. Both computed addresses for told facts fail on the conversational TRAIN dialogs: the question and the fact share no rare token in first-person wordings, and invented values tokenize into pieces no rarer than the words around them. C3 (compute every address) holds for corpus rows and does not extend to told facts in a session. The next M2 unit is a trained in-context read (chief architect, after P3), carrying a no-source dialog kind and the claude-511 local gate label, keys trained with no softmax, trunk frozen.

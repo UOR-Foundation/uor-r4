@@ -297,6 +297,8 @@ fn head(
     let slots = kv_head_slots(picks, p, cursor, mem, &m.vocab_perm);
     let votes = CopyVotes {
         g: if one_gate { ONE_GATE } else { cache.g },
+        g_fine: if one_gate { ONE_GATE } else { cache.g },
+        once: false,
         coarse: kv_copy_coarse(&slots),
         slots,
         extra: Vec::new(),
