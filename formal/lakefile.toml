@@ -1,0 +1,6 @@
+name = "uor_r4_formal"
+version = "0.1.0"
+defaultTargets = ["ReadMath"]
+
+[[lean_lib]]
+name = "ReadMath"

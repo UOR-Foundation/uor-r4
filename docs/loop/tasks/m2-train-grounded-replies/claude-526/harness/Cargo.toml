@@ -1,0 +1,10 @@
+[package]
+name = "claude526-harness"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+[workspace]
+
+[profile.release]
+opt-level = 3
