@@ -55,7 +55,7 @@ Thresholds are point values from one seed; the all-target condition also needs i
 ## Stop and ask
 A check fails; the pod passes $25; a result needs a measurement this ORDER does not name; anything touches a sealed panel.
 
-## Amendment 1 (6 Dec 2026, about 12:25Z, before any run and before any zero-layer number with rows exists)
+## Amendment 1 (6 Dec 2026, about 12:18Z, before any run and before any zero-layer number with rows exists)
 From the chief architect's reply (12:13Z, approved with three additions) and the fresh-context red team of this ORDER (verdict: fix, then go). Where this section and the text above differ, this section holds.
 
 **Layers rule, restated.**
