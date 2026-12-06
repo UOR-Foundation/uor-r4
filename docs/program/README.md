@@ -9,6 +9,8 @@ How UOR-R4 is run as a research lab: roles, portfolio, cadence. Written 5 Dec 20
 | [ROADMAP-2WEEK.md](ROADMAP-2WEEK.md) | 5 to 19 Dec schedule to the M2 decision point |
 | [POSTMORTEM-M2.md](POSTMORTEM-M2.md) | Independent skeptic post-mortem of the M2 effort |
 | [../ops/STEWARDSHIP.md](../ops/STEWARDSHIP.md) | Repo stewardship charter (front door, contributors, hygiene) |
+| [TRUNK-SPEC.md](TRUNK-SPEC.md) | What the trunk must be, each criterion tied to a measured result (6 Dec) |
+| [TRUNK-PLAN.md](TRUNK-PLAN.md) | Ordered units that execute the trunk spec, with headline, kill and cost |
 | [STATUS.md](STATUS.md) | One-table live status, updated by the PM |
 | [DECISION-LOG.md](DECISION-LOG.md) | Append-only program decisions |
 | [panels.md](panels.md) | Ledger of blind panels and how often each was read |
