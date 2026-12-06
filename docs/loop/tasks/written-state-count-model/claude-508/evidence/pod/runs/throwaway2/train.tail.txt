@@ -1,0 +1,12 @@
+[v4 build] context_rows=true table_params=23592960 init_sha256_without_context_rows=971703c0da002fe33f150a6109484830113ba2dece38697b418138869652496d
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=34456064
+[v4 stage 0] chat-v0-p2=4930577 E1_all=7411158 E1_nov=4692941 params=34456064 bytes=68920388 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 100/227 gstep=100] win_loss_q15=1110159 st_loss_q15=1110159 tok/s=38479 lr_q8=4352
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 200/227 gstep=200] win_loss_q15=456928 st_loss_q15=783545 tok/s=38540 lr_q8=8192
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 227/227 gstep=227] win_loss_q15=382196 st_loss_q15=735807 tok/s=38616 lr_q8=512
+[v4 stage 1 DONE in 512s] chat-v0-p2=2981191 top1=92‰ E1_all=3403218 E1_nov=3182950 shuf_delta=4436 gold_eos=0/82 win_mid=456928 win_last=382196
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c508/runs/throwaway2/stages/stage1.uorbfy04 sha256=3e61d712b61bb13b455ac792ecdcf98165296dd493a1aaebb8383dddecbfdb59
+Saved /workspace/c508/runs/throwaway2/artifacts/throwaway2.uorbfy04 (68920388 B, sha256=3e61d712b61b) & /workspace/c508/runs/throwaway2/evidence/throwaway2_report.json
+PEAK_GPU_MIB 9620
+RUN_DONE throwaway2 rc=0

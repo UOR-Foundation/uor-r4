@@ -1,0 +1,10 @@
+[v4 build] context_rows=false table_params=0 init_sha256_without_context_rows=430cef693cdd318eb43db4d4ce7ef3968305a85b84e2291192540896c76de78c
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=10863104
+[v4 stage 0] chat-v0-p2=4926691 E1_all=7414044 E1_nov=4696347 params=10863104 bytes=21734468 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 20/20 gstep=20] win_loss_q15=1620231 st_loss_q15=1620231 tok/s=38549 lr_q8=8192
+[v4 stage 1 DONE in 45s] chat-v0-p2=3623318 top1=32‰ E1_all=4680767 E1_nov=3899567 shuf_delta=669 gold_eos=0/82 win_mid=1620231 win_last=1620231
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c508/runs/id-noctx-6b/stages/stage1.uorbfy04 sha256=a7d1517618ba3c98e7b5d4a77a36233571f9d69cb18bce4a4a9146912a2908ba
+Saved /workspace/c508/runs/id-noctx-6b/artifacts/id-noctx-6b.uorbfy04 (21734468 B, sha256=a7d1517618ba) & /workspace/c508/runs/id-noctx-6b/evidence/id-noctx-6b_report.json
+PEAK_GPU_MIB 8388
+RUN_DONE id-noctx-6b rc=0
