@@ -45,9 +45,11 @@ Negatives on the development set: no trained code beats counting on the same str
 
 Frozen for the recorded run: **M = M4** (`--top 32 --epochs 3 --window 16`, vector file `dev4.vec` sha256 4297c581…, trained before any recorded attribute was scored; the trainer does not read the tables). S: the same settings with `--loss softmax`. Planted defect: the same settings on the shuffled stream (`--shuffle-stream 99`). G: `glove.6B.300d.txt` sha256 a12599d4…. All four development trainings are used; no further training is allowed.
 
-## Amendment 3 (6 Dec 2026, about 20:25Z by the commit clock, before the recorded census)
+## Amendment 3 (committed 6 Dec 2026 20:18:55Z, 21 seconds AFTER the recorded census ended; corrected by the REPORT's review)
+
+The recorded census (20:17:53Z to 20:18:34Z) was sent without S once the softmax training had been refused, and ran before this amendment was committed. The same commit edited ORDER.md after the census: the reference line, the protocol line, the bar line, and it deleted the prediction "S within 5 points of M". Nothing in the census, its inputs or its bars for M changed.
 
 - **The softmax reference S is dropped and its code removed.** CHARTER 3.2 bars softmax "anywhere", losses included, and the owner's direction lock says "not even for training". The ORDER carried S as an off-path reference on the coordinator's bound; that was my error to write into an ORDER. It was never run on the stream (the session on the owner's machine declined it, correctly). Before removal it ran only inside this tool's self-test on a planted stream. The trainer now has the hinge only. The recorded census has no S row.
-- **Bootstrap over attributes** is computed by a new `boot` subcommand (reads the census file's per-attribute lines; 2,000 resamples). It was added after the recorded census started; the census itself ran on the binary frozen before (sha256 fb3e7079…), which this commit does not change in what it measures.
+- **Bootstrap over attributes** is computed by a new `boot` subcommand (reads the census file's per-attribute lines; 2,000 resamples). It was added after the recorded census; the census itself ran on the binary frozen before (sha256 fb3e7079…), which this commit does not change in what it measures.
 - Clock: the times in the headings of amendments 1 and 2 run a few minutes ahead; the commit times are the record.
 - Planted defect, training side: the frozen settings on the shuffled stream found 162,538 pairs (against 4,069,549) and held-out pairs first 12.1% before, 10.9% after (chance 11.1%).
