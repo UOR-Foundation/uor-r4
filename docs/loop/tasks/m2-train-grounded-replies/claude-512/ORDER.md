@@ -64,3 +64,19 @@ Both S seeds must pass (a) to (d).
 
 ## Scope and cost
 Crate `uor-r4-native-vector` (gate input, model-file field, tests), the claude-511 trainer copied to this folder with the kernel and generator edits, PROTOCOL, evidence, REPORT. Rust only, no binaries or corpora in git. Wick only, $0.
+
+## Red-team revision (fresh context, 6 Dec; binding, overrides the text above where they differ)
+Verdict of the review: DO NOT RUN as written; proceed with these edits. All are accepted.
+
+**Order of work changes: G0d runs first, before any code for change 1 or 2.** The review read the mix v2 wordings and expects many told dialogs to share no high-surprisal token between question and fact ("Where do I live?" against "My home is in V."). If so the repeat rule does not cover this data and nothing below is built.
+- **G0d (replaces the gate above).** On a `v2-noack` TRAIN draw (the told kinds are unchanged by change 1), the share of told answers whose candidate set at the reply holds the whole gold value, over **all** told kinds in the proportion of the (b) draw, and per kind. **Under 85% overall is a stop before any build or training**: with an empty set arm S answers unaided, so coverage is the ceiling of (b). The per-kind table is reported whatever the outcome. Decision on a stop: the exact-repeat address is CLOSED for conversational data with disjoint wordings; the result goes to TRUNK-SPEC C3 and the plan, and the next address mechanism is a new unit, not a variant of this one.
+
+If G0d passes:
+1. **Change 2 arithmetic.** `u` is an i16 row of length one, updated by the same optimizer path as the other gate rows. Forward `rs(u·s, SH)`. Backward `du = rs(dg·s, SH)` and `ds = rs(dg·u, SH)`, products in i128 or with `dg` clamped first so nothing leaves i64. `SH` is fixed in PROTOCOL from the range of `s` on the stage-one trained read, not on F0. A planted defect (`ds` zeroed) must fail a test.
+2. **Arms.** K is `kv-ptr` with no advancing cursor and one head, so K and S differ only in rows plus change 2. `kv-ptr-adv` is run as a second, reported-only control if Wick time allows.
+3. **Data.** A new kind list (`KINDS_V2_NOSRC`), `KINDS_V2_NOACK` untouched so `--mix v2-noack` hashes do not move. The dose is 3 `nosrc` in 27 dialogs per cycle (11%). `recall` gets an explicit `nosrc` arm for `want` (1 to 3). Third-person `nosrc` draws a second name different from `person`. A third variant reuses a stated slot noun for a different person or attribute so that some `nosrc` items have picks.
+4. **No-source reply.** PROTOCOL picks a reply none of whose tokens, the final full stop aside, can occur in a candidate window; the generator checks it and fails closed. The gate label is 1 at a reply-final full stop whenever a window holds one; that is a property of the label and is stated in PROTOCOL.
+5. **Gate (a) split.** (a1) 293/300 on all `nosrc` items as written. (a2) on `nosrc` items with a non-empty pick set, at least 100 of them drawn, the same reply rule on at least 95%. (a1) passing with (a2) failing is a fail.
+6. **Gate (b), (c), (d) take the claude-511 revision forms**: the Wilson comparison against K for (b); for (c) also "S under 71% with the vote zeroed at decode" and "K under 71%"; (d) on 300 items with the 5-point allowance.
+7. **G2** adds: with `u ≠ 0`, the gate path contributes a non-zero term to the top entry's score gradient on at least 99% of pick steps; the mean of `s` on told picks and on non-empty `nosrc` picks is reported.
+8. **Sealed reads.** The owner's standing direction, recorded in project memory with its time (Casey, 5 Dec 2:07 PM ET): "leads may open any sealed panel once their model is frozen and comitted ... approve all of them to go ahead and do what they need". Sealed reads proceed under it once the models are frozen and committed and every pre-read gate has passed.
