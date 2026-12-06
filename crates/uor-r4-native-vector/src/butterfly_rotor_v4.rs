@@ -2616,6 +2616,9 @@ impl ButterflyV4Model {
             if !self.has_context_rows() || self.cfg.layers == 0 || self.cfg.dim < 18 {
                 return Err(invalid("state-addressed context rows need the table, a layer and dim >= 18"));
             }
+            if crate::butterfly_context_rows::CONTEXT_ROWS_BLOCK_BITS != crate::butterfly_context_rows::CONTEXT_ROWS_STATE_BITS {
+                return Err(invalid("state-addressed context rows exist only for the ordinary 2^18 table"));
+            }
             if grad.g_context_rows.len() != self.context_rows.len() {
                 return Err(invalid("ButterflyV4Grad has no context-row table gradient"));
             }
@@ -4550,6 +4553,11 @@ impl ButterflyV4Model {
         } else {
             Vec::new()
         };
+        if ext_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0
+            && crate::butterfly_context_rows::CONTEXT_ROWS_BLOCK_BITS != crate::butterfly_context_rows::CONTEXT_ROWS_STATE_BITS
+        {
+            return Err(invalid("state-addressed context rows exist only for the ordinary 2^18 table"));
+        }
         if cur != body.len() {
             return Err(invalid("trailing bytes in UORBFY04 payload"));
         }
@@ -8689,6 +8697,10 @@ mod context_row_tests {
     }
 
     #[test]
+    #[cfg_attr(
+        any(feature = "butterfly-context-rows-2p21", feature = "butterfly-context-rows-2p22"),
+        ignore = "pins the ordinary 2^18 table"
+    )]
     fn files_written_by_the_claude_508_runs_are_still_read() {
         // Those runs wrote the table's flag as block bit 6 (and bit 7 for the state-addressed
         // arm) with a zero second byte. Rebuild that header from today's bytes and read it.
@@ -8721,6 +8733,10 @@ mod context_row_tests {
     }
 
     #[test]
+    #[cfg_attr(
+        any(feature = "butterfly-context-rows-2p21", feature = "butterfly-context-rows-2p22"),
+        ignore = "pins the ordinary 2^18 table"
+    )]
     fn state_addressed_rows_are_the_carry_signs_in_training_serving_and_the_codec() {
         let m = live_state_model();
         let back = ButterflyV4Model::from_bytes(&m.to_bytes()).unwrap();

@@ -54,3 +54,26 @@ Thresholds are point values from one seed; the all-target condition also needs i
 
 ## Stop and ask
 A check fails; the pod passes $25; a result needs a measurement this ORDER does not name; anything touches a sealed panel.
+
+## Amendment 1 (6 Dec 2026, about 12:25Z, before any run and before any zero-layer number with rows exists)
+From the chief architect's reply (12:13Z, approved with three additions) and the fresh-context red team of this ORDER (verdict: fix, then go). Where this section and the text above differ, this section holds.
+
+**Layers rule, restated.**
+- L-none: Z18 minus X is at or under +1,431. The alternative "or its band includes zero" is struck: claude-508's paired bands are about 5,600 wide on each side, so it would have accepted four times the stated number. Consequence: the trunk plan may not count the six layers as earning their cost at this budget; any later layered run is compared against its zero-layer twin.
+- L-work: +50,000 or more. Consequence: the zero-layer model stays a control only.
+- Between: named "layers add some", reported with the share (Z18 minus X) / (Z0 minus X); earns no follow-up by itself.
+- Z0 is also reported against `sk16` of seed 20261128 (bet 3, same recipe, six layers, no rows), so that "rows without layers" (Z0 minus Z18) is read beside "rows with layers" (`sk16` minus X).
+
+**Size rule, restated.**
+- S-yes reads "size, including the step size each row gets": the table is updated by AdamW per entry, so a row with fewer tenants also takes differently scaled steps. The two are not separated here.
+- S-no: Z22 minus Z18 lies between -5,000 and 0, or its paired band includes zero.
+- Z22 worse than Z18 with the band wholly above zero is neither: it is reported as a defect or under-training of the larger table and closes nothing.
+- A result between S-no and S-yes is named "unresolved": one decision review with the coordinator and the chief architect, no extra run from this unit.
+- If the 2^21 fallback is used, the thresholds stay as written.
+- R15 is defined exactly: three-token windows seen 1 to 15 times in the slice whose class is "holds none" at 2^18 (1,590,563 targets; the 98 further targets seen 1 to 15 times that hold one row are left out).
+
+**Checks, added.**
+- Check 3 also requires, in the zero-layer parity case with rows, a non-zero table gradient on both sides and a loss that differs from the same case with the table zeroed. Check 4 also requires that the Z22 throwaway's saved table has non-zero rows and that its loss at the last step differs from a Z0 throwaway's at the same step. (Without this, a zero-layer model that silently skipped the rows would pass parity and turn Z18 and Z22 into Z0.)
+- Check 2, made exact. Under either size feature these five tests are marked ignored, because each pins the 2^18 table or the state-addressed side arm, and every other crate test must pass: `butterfly_context_rows::tests::{table_shape_matches_the_order, one_window_per_length_by_hand, state_rows_read_the_signs_of_the_named_coordinates}` and in `butterfly_rotor_v4`: `files_written_by_the_claude_508_runs_are_still_read`, `state_addressed_rows_are_the_carry_signs_in_training_serving_and_the_codec`. The "merged sixteen to one" test runs in every build.
+
+**Run command, made exact.** This unit carries its own copy of the trainer (claude-508's, with a `DIFF.txt`) and its own `podrun.sh`, which is claude-508's with `--layers 0` written in place of `--layers 6`; Z0 is run with `NOCTX=1`. Z18 uses the default build, Z22 the build with the size feature; Z0 uses the default build.

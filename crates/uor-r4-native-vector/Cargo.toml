@@ -16,6 +16,11 @@ butterfly-research = []
 # claude-506 U3 only: admits a `UORBFY04` model with `layers = 0` (embedding, final norm and head, no
 # trunk) as a measurement control. Off by default; no served model uses it.
 butterfly-zero-layer-control = []
+# claude-521 only: the context-row table (claude-508) with 2^22 or 2^21 rows per window length in
+# place of 2^18, to measure table size. Off by default; a build with one of them cannot open an
+# ordinary model file, and no served model uses it. 2p22 wins if both are on.
+butterfly-context-rows-2p22 = []
+butterfly-context-rows-2p21 = []
 
 [dev-dependencies]
 hex = "0.4"
