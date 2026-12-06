@@ -139,6 +139,50 @@ pub fn context_rows_for_stream(tokens: &[u16]) -> Vec<[u32; CONTEXT_ROWS_PER_POS
     ContextRowHistory::new().rows_for(tokens)
 }
 
+/// Offset of the coordinate draws of the state-addressed side arm.
+const STATE_COORD_BASE: u64 = 0x5_0000;
+
+/// Coordinates of the first layer's carry that address row slot `i = (n - 2) * 2 + p` in the
+/// state-addressed side arm (claude-508 arm S): the first `CONTEXT_ROWS_BLOCK_BITS` distinct
+/// values of `splitmix64(seed(n, p) ^ (0x50000 + j)) % dim` for `j = 0, 1, 2, …`. `dim` must be
+/// at least `CONTEXT_ROWS_BLOCK_BITS`.
+pub fn state_coords(i: usize, dim: usize) -> [usize; CONTEXT_ROWS_BLOCK_BITS as usize] {
+    let s = seed(CONTEXT_ROWS_MIN_ORDER + i / CONTEXT_ROWS_PROBES, i % CONTEXT_ROWS_PROBES);
+    let mut out = [0usize; CONTEXT_ROWS_BLOCK_BITS as usize];
+    let mut have = 0;
+    let mut j = 0u64;
+    while have < out.len() {
+        let c = (splitmix64(s ^ (STATE_COORD_BASE + j)) % dim as u64) as usize;
+        j += 1;
+        if !out[..have].contains(&c) {
+            out[have] = c;
+            have += 1;
+        }
+    }
+    out
+}
+
+/// Rows of the state-addressed side arm for a position whose first-layer carry, as it stands
+/// when the position starts, is `carry0`: slot `i` reads row `(i / 2) * 2^18 + bits`, where bit
+/// `k` of `bits` is 1 when `carry0[state_coords(i)[k]] > 0`. Every slot reads a row at every
+/// position; no gradient goes to the address. `None` when `carry0` is shorter than 18.
+pub fn state_rows(carry0: &[i32]) -> Option<[u32; CONTEXT_ROWS_PER_POSITION]> {
+    if carry0.len() < CONTEXT_ROWS_BLOCK_BITS as usize {
+        return None;
+    }
+    let mut rows = [0u32; CONTEXT_ROWS_PER_POSITION];
+    for (i, row) in rows.iter_mut().enumerate() {
+        let mut bits = 0u32;
+        for (k, &c) in state_coords(i, carry0.len()).iter().enumerate() {
+            if carry0[c] > 0 {
+                bits |= 1 << k;
+            }
+        }
+        *row = ((i / CONTEXT_ROWS_PROBES) * CONTEXT_ROWS_BLOCK_ROWS) as u32 + bits;
+    }
+    Some(rows)
+}
+
 #[cfg(test)]
 mod tests {
     use super::*;
@@ -243,5 +287,46 @@ mod tests {
                 assert_eq!(sign(n, p, 3), if splitmix64(seed(n, p) ^ 3) >> 63 == 1 { -1 } else { 1 });
             }
         }
+    }
+
+    #[test]
+    fn state_coordinates_match_the_protocol_table() {
+        // PROTOCOL.md section 7, first and last rows of the table.
+        assert_eq!(
+            state_coords(0, 1024),
+            [248, 573, 991, 786, 476, 901, 731, 156, 223, 925, 1020, 518, 953, 820, 9, 935, 368, 37]
+        );
+        assert_eq!(
+            state_coords(5, 1024),
+            [483, 847, 784, 312, 638, 555, 378, 267, 957, 107, 207, 53, 796, 759, 385, 206, 291, 499]
+        );
+        for i in 0..CONTEXT_ROWS_PER_POSITION {
+            for dim in [32usize, 256, 1024] {
+                let c = state_coords(i, dim);
+                assert!(c.iter().all(|&v| v < dim));
+                assert!((0..c.len()).all(|a| !c[..a].contains(&c[a])));
+            }
+        }
+    }
+
+    #[test]
+    fn state_rows_read_the_signs_of_the_named_coordinates() {
+        assert_eq!(state_rows(&[0; 17]), None);
+        let zero = state_rows(&[0; 1024]).unwrap();
+        assert_eq!(zero, [0, 0, 1 << 18, 1 << 18, 2 << 18, 2 << 18]);
+        let mut carry = vec![-5i32; 1024];
+        carry[state_coords(3, 1024)[7]] = 1;
+        let rows = state_rows(&carry).unwrap();
+        // Coordinates are shared between slots, so compare against the definition.
+        for (i, &r) in rows.iter().enumerate() {
+            let mut bits = 0u32;
+            for (k, &c) in state_coords(i, 1024).iter().enumerate() {
+                bits |= u32::from(carry[c] > 0) << k;
+            }
+            assert_eq!(r, ((i / 2) << 18) as u32 + bits);
+        }
+        assert_eq!(rows[3] & 0x3ffff, 1 << 7);
+        let all = state_rows(&[1; 1024]).unwrap();
+        assert!(all.iter().enumerate().all(|(i, &r)| r == ((i / 2) << 18) as u32 + 0x3ffff));
     }
 }

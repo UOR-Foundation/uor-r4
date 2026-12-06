@@ -23,7 +23,7 @@ use crate::butterfly_lookback::{
     LOOKBACK_NO_ROW,
 };
 use crate::butterfly_context_rows::{
-    context_rows_for_stream, sign as context_row_sign, ContextRowHistory, CONTEXT_ROWS_MIN_ORDER, CONTEXT_ROWS_NONE,
+    context_rows_for_stream, sign as context_row_sign, state_rows as context_state_rows, ContextRowHistory, CONTEXT_ROWS_MIN_ORDER, CONTEXT_ROWS_NONE,
     CONTEXT_ROWS_PER_POSITION, CONTEXT_ROWS_PROBES, CONTEXT_ROWS_TABLE_LEN, CONTEXT_ROWS_WIDTH,
 };
 use crate::butterfly_rotor::{
@@ -78,6 +78,9 @@ pub const UORBFY04_ATTN_FLAG: u8 = 32;
 /// Header block bit 6: the computed-address context-row table (claude-508),
 /// `CONTEXT_ROWS_TABLE_LEN` Q15 entries, written after every other section.
 pub const UORBFY04_CONTEXT_ROWS_FLAG: u8 = 64;
+/// Block flag bit 7: the context-row table is addressed by the signs of the first layer's
+/// carry instead of by token windows (claude-508 side arm S). Needs bit 6.
+pub const UORBFY04_CONTEXT_ROWS_STATE_FLAG: u8 = 128;
 /// The six row reads of a position that reads nothing.
 pub const CONTEXT_ROWS_NONE6: [u32; CONTEXT_ROWS_PER_POSITION] =
     [CONTEXT_ROWS_NONE; CONTEXT_ROWS_PER_POSITION];
@@ -524,6 +527,8 @@ pub struct ButterflyV4Model {
     /// at `r * 30`. Empty for a model without it; such a model computes, trains and serializes
     /// exactly as before this field existed.
     pub context_rows: Vec<i16>,
+    /// Address the context-row table by the first layer's carry signs (claude-508 side arm S).
+    pub context_rows_state: bool,
     /// The optional in-context associative read (claude-457, D94), applied to the trunk
     /// output before the final norm. `None` keeps the model and its artifact bytes as before.
     pub kv: Option<KvRead>,
@@ -1440,6 +1445,7 @@ impl ButterflyV4Model {
             layers,
             lookback_emb: Vec::new(),
             context_rows: Vec::new(),
+            context_rows_state: false,
             kv: None,
             attn: None,
         })
@@ -1692,12 +1698,20 @@ impl ButterflyV4Model {
         &self,
         token: u16,
         history: &mut ContextRowHistory,
+        carry: &[Vec<i32>],
     ) -> [u32; CONTEXT_ROWS_PER_POSITION] {
-        if self.has_context_rows() {
-            history.observe(token)
-        } else {
+        if !self.has_context_rows() {
             CONTEXT_ROWS_NONE6
+        } else if self.context_rows_state {
+            self.state_context_rows(carry)
+        } else {
+            history.observe(token)
         }
+    }
+
+    /// Rows of the state-addressed side arm from the first layer's carry before a position.
+    fn state_context_rows(&self, carry: &[Vec<i32>]) -> [u32; CONTEXT_ROWS_PER_POSITION] {
+        carry.first().and_then(|c| context_state_rows(c)).unwrap_or(CONTEXT_ROWS_NONE6)
     }
 
     /// The table row for `lb_row`, or `None` when there is nothing to add.
@@ -1976,7 +1990,7 @@ impl ButterflyV4Model {
             return Err(invalid("S42 query or target token outside original vocab"));
         }
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
-        let ctx_rows = self.observe_context_rows(token, &mut session.context_rows);
+        let ctx_rows = self.observe_context_rows(token, &mut session.context_rows, &session.carry);
         let cache = self.forward_token_internal(
             token, lb_row, ctx_rows, &mut session.carry, &mut session.shift_hist,
             &mut session.kv_mem, &mut session.attn_mem,
@@ -2050,7 +2064,7 @@ impl ButterflyV4Model {
             return Err(invalid("token id out of vocab"));
         }
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
-        let ctx_rows = self.observe_context_rows(token, &mut session.context_rows);
+        let ctx_rows = self.observe_context_rows(token, &mut session.context_rows, &session.carry);
         let cache = self.forward_token_internal(
             token,
             lb_row,
@@ -2086,7 +2100,7 @@ impl ButterflyV4Model {
             return Err(invalid("token id out of vocab"));
         }
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
-        let ctx_rows = self.observe_context_rows(token, &mut session.context_rows);
+        let ctx_rows = self.observe_context_rows(token, &mut session.context_rows, &session.carry);
         let cache = self.forward_token_internal(
             token,
             lb_row,
@@ -2393,10 +2407,17 @@ impl ButterflyV4Model {
                 return Err(invalid("ButterflyV4Grad has no look-back table gradient"));
             }
         }
-        if self.has_context_rows() && context_rows.is_empty() {
+        if self.context_rows_state {
+            if !self.has_context_rows() || self.cfg.layers == 0 || self.cfg.dim < 18 {
+                return Err(invalid("state-addressed context rows need the table, a layer and dim >= 18"));
+            }
+            if grad.g_context_rows.len() != self.context_rows.len() {
+                return Err(invalid("ButterflyV4Grad has no context-row table gradient"));
+            }
+        } else if self.has_context_rows() && context_rows.is_empty() {
             return Err(invalid("a model with the context-row table needs its rows"));
         }
-        if !context_rows.is_empty() {
+        if !self.context_rows_state && !context_rows.is_empty() {
             if !self.has_context_rows() {
                 return Err(invalid("context rows given to a model without the table"));
             }
@@ -2426,6 +2447,7 @@ impl ButterflyV4Model {
         let init_shift_hist: Vec<Vec<i32>> = shift_hist.to_vec();
         let mut caches = Vec::with_capacity(seq_len);
         let mut reset_flags = vec![false; seq_len];
+        let mut used_context_rows: Vec<[u32; CONTEXT_ROWS_PER_POSITION]> = Vec::with_capacity(seq_len);
         let mut dh_coarse_seq = vec![vec![0i32; dim]; seq_len];
         let mut dh_fine_seq = vec![vec![0i32; dim]; seq_len];
         let mut total_loss = 0u64;
@@ -2466,10 +2488,16 @@ impl ButterflyV4Model {
                 reset_flags[t] = true;
             }
             let lb_row = lookback_rows.get(t).copied().unwrap_or(LOOKBACK_NO_ROW);
+            let rows_t = if self.context_rows_state {
+                self.state_context_rows(carry)
+            } else {
+                context_rows.get(t).copied().unwrap_or(CONTEXT_ROWS_NONE6)
+            };
+            used_context_rows.push(rows_t);
             let cache =
                 self.forward_token_internal(
                     tokens[t], lb_row,
-                    context_rows.get(t).copied().unwrap_or(CONTEXT_ROWS_NONE6),
+                    rows_t,
                     carry, shift_hist, &mut kv_mem, attn_mem,
                 )?;
             let tgt = tokens[t + 1];
@@ -3019,7 +3047,7 @@ impl ButterflyV4Model {
             }
             // Each context row was added with a fixed sign fan-out, so it takes the signed
             // gradient folded back onto its `CONTEXT_ROWS_WIDTH` entries.
-            if let Some(rows) = context_rows.get(t) {
+            if let Some(rows) = used_context_rows.get(t).filter(|_| self.has_context_rows()) {
                 for (i, &r) in rows.iter().enumerate() {
                     if r == CONTEXT_ROWS_NONE {
                         continue;
@@ -3805,6 +3833,9 @@ impl ButterflyV4Model {
         // Bit 6: the context-row table (claude-508), written after every other section.
         if self.has_context_rows() {
             blocks |= UORBFY04_CONTEXT_ROWS_FLAG;
+            if self.context_rows_state {
+                blocks |= UORBFY04_CONTEXT_ROWS_STATE_FLAG;
+            }
         }
         out.push(blocks);
         out.push(0u8);
@@ -3979,14 +4010,8 @@ impl ButterflyV4Model {
             return Err(invalid(format!("unknown carry band code {carry_band_code}")));
         }
         let block_flags = loss_hdr[2];
-        if block_flags
-            > (UORBFY04_KV_FLAG
-                | UORBFY04_LOOKBACK_FLAG
-                | UORBFY04_COPY_FLAG
-                | UORBFY04_ADVANCE_FLAG
-                | UORBFY04_KV_HEADS4_FLAG
-                | UORBFY04_ATTN_FLAG
-                | UORBFY04_CONTEXT_ROWS_FLAG)
+        if (block_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0
+            && block_flags & UORBFY04_CONTEXT_ROWS_FLAG == 0)
             || (block_flags & UORBFY04_COPY_FLAG != 0 && block_flags & UORBFY04_KV_FLAG == 0)
             || (block_flags & UORBFY04_ADVANCE_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
             || (block_flags & UORBFY04_KV_HEADS4_FLAG != 0 && block_flags & UORBFY04_COPY_FLAG == 0)
@@ -4244,6 +4269,7 @@ impl ButterflyV4Model {
             kv,
             attn,
             context_rows,
+            context_rows_state: block_flags & UORBFY04_CONTEXT_ROWS_STATE_FLAG != 0,
         })
     }
 }
@@ -4720,6 +4746,8 @@ pub struct ButterflyV4Prepared {
     lookback_emb: Vec<i16>,
     /// Context-row table (claude-508); empty without it.
     context_rows: Vec<i16>,
+    /// Whether the table is addressed by the first layer's carry signs (side arm S).
+    context_rows_state: bool,
     readout_emb: Vec<i16>,
     coarse_centroids: Vec<i16>,
     final_norm_q12: Vec<i16>,
@@ -4885,6 +4913,7 @@ impl ButterflyV4Prepared {
             embeddings: m.embeddings.clone(),
             lookback_emb: m.lookback_emb.clone(),
             context_rows: m.context_rows.clone(),
+            context_rows_state: m.context_rows_state,
             readout_emb: m.readout_emb.clone(),
             coarse_centroids: m.coarse_centroids.clone(),
             final_norm_q12: m.final_norm_q12.clone(),
@@ -4980,7 +5009,11 @@ impl ButterflyV4Prepared {
             }
         }
         if !self.context_rows.is_empty() {
-            let rows = s.context_rows.observe(token);
+            let rows = if self.context_rows_state {
+                s.carry.first().and_then(|c| context_state_rows(c)).unwrap_or(CONTEXT_ROWS_NONE6)
+            } else {
+                s.context_rows.observe(token)
+            };
             add_context_rows(&self.context_rows, &rows, &mut s.x)?;
         }
         fwht_inplace_q15_with_scratch(&mut s.x, &mut s.fwht_work)?;
@@ -8073,5 +8106,87 @@ mod context_row_tests {
         let forgetful = run(&[(0, 6), (6, 14)], true);
         assert_eq!(forgetful.1, whole.1);
         assert_ne!(forgetful.0, whole.0, "a per-chunk row history must be visible");
+    }
+
+    /// A state-addressed model whose every table entry is a small nonzero value.
+    fn live_state_model() -> ButterflyV4Model {
+        let mut m = ButterflyV4Model::new(cfg()).unwrap();
+        m.enable_context_rows();
+        m.context_rows_state = true;
+        let mut state = 0x0c50_8c50_8c50_8c53u64;
+        for v in &mut m.context_rows {
+            state = state.wrapping_mul(6_364_136_223_846_793_005).wrapping_add(1_442_695_040_888_963_407);
+            *v = ((state >> 33) % 2000) as i16 - 1000;
+        }
+        m
+    }
+
+    #[test]
+    fn state_addressed_rows_are_the_carry_signs_in_training_serving_and_the_codec() {
+        let m = live_state_model();
+        let back = ButterflyV4Model::from_bytes(&m.to_bytes()).unwrap();
+        assert!(back.context_rows_state && back.context_rows == m.context_rows);
+        let mut token_mode = m.clone();
+        token_mode.context_rows_state = false;
+        assert_ne!(token_mode.to_bytes(), m.to_bytes());
+        assert!(!ButterflyV4Model::from_bytes(&token_mode.to_bytes()).unwrap().context_rows_state);
+
+        // Step the reference and the prepared session; record the rows the carry names.
+        let prep = ButterflyV4Prepared::from_model(&m).unwrap();
+        let (mut s_ref, mut s_fast) = (m.new_session(), prep.new_session());
+        let mut rows = Vec::new();
+        for (t, &tok) in SEQ.iter().enumerate() {
+            if tok == 0 {
+                s_ref.reset();
+                s_fast.reset();
+            }
+            rows.push(crate::butterfly_context_rows::state_rows(&s_ref.carry[0]).unwrap());
+            let out = m.step(tok, &mut s_ref).unwrap();
+            assert_eq!(prep.step_greedy(tok, &mut s_fast).unwrap(), out.greedy_token, "position {t}");
+            assert_eq!(s_fast.carry, s_ref.carry);
+        }
+        assert_eq!(rows[0], [0, 0, 1 << 18, 1 << 18, 2 << 18, 2 << 18], "a record starts from a zero carry");
+        assert_eq!(rows[12], rows[0]);
+        assert!(rows[1..12].iter().any(|r| *r != rows[0]), "the carry never named another row");
+
+        // Training in state mode equals training the same table with those rows handed in.
+        let mask = [1u8; 15];
+        let (mut g_state, mut g_given) = (ButterflyV4Grad::zeros_for(&m), ButterflyV4Grad::zeros_for(&m));
+        let (mut a, mut b) = (m.new_session(), token_mode.new_session());
+        let got = m
+            .accumulate_sequence_grad_with_state_context(
+                &SEQ, &mask, &[], &[], &mut a.carry, &mut a.shift_hist, true, 0, &mut g_state,
+            )
+            .unwrap();
+        let want = token_mode
+            .accumulate_sequence_grad_with_state_context(
+                &SEQ, &mask, &[], &rows, &mut b.carry, &mut b.shift_hist, true, 0, &mut g_given,
+            )
+            .unwrap();
+        assert_eq!(got, want);
+        assert!(g_state.g_context_rows == g_given.g_context_rows);
+        assert!(g_state.g_embeddings == g_given.g_embeddings);
+        assert!(g_state.g_context_rows.iter().any(|&g| g != 0));
+        // Token rows handed to a state-addressed model are ignored, not mixed in.
+        let mut g_both = ButterflyV4Grad::zeros_for(&m);
+        let mut c = m.new_session();
+        let both = m
+            .accumulate_sequence_grad_with_state_context(
+                &SEQ, &mask, &[], &context_rows_for_stream(&SEQ), &mut c.carry, &mut c.shift_hist,
+                true, 0, &mut g_both,
+            )
+            .unwrap();
+        assert_eq!(both, got);
+        assert!(g_both.g_context_rows == g_state.g_context_rows);
+        // And the address is live: a different table address rule gives a different loss.
+        let mut g_tok = ButterflyV4Grad::zeros_for(&m);
+        let mut d = token_mode.new_session();
+        let tok = token_mode
+            .accumulate_sequence_grad_with_state_context(
+                &SEQ, &mask, &[], &context_rows_for_stream(&SEQ), &mut d.carry, &mut d.shift_hist,
+                true, 0, &mut g_tok,
+            )
+            .unwrap();
+        assert_ne!(tok.0, got.0);
     }
 }
