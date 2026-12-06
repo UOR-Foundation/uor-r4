@@ -23,10 +23,10 @@ Phase P as pre-registered: d512, l10, 13,107,200 tokens, 4 stages, `--warmup-tok
 | A@64 | 16,384 | 3,012,071 | 2,654,871 | 133 | 9,101 | pod | `af85b22ee1f7fc4d` |
 | A@64 | 32,768 | 2,651,084 | 2,375,817 | 185 | 9,106 | pod | `b8276cd7e209a927` |
 | A@64 | 65,536 | **2,423,902** | 2,200,076 | 225 | 9,132 | pod | `1e03874cdd337ac5` |
-| B@256 | 16,384 | 4,141,135 | 3,319,294 | n/a | 28,995 | Wick | `c4407aad00390aa5` |
+| B@256 | 16,384 | 4,141,135 | 3,319,294 | 48 | 28,995 | Wick | `c4407aad00390aa5` |
 | B@256 | 32,768 | 3,617,314 | 3,056,738 | 84 | 28,922 | Wick | `009fd1c58d9903de` |
-| B@256 | 65,536 | **3,215,394** | 2,779,539 | n/a | 28,897 | Wick | `be65dd9d8fab5e43` |
-| B@256 | 131,072 | 3,481,318 | 2,967,214 | n/a | 28,896 | Wick | `67ccb09c50e90fea` |
+| B@256 | 65,536 | **3,215,394** | 2,779,539 | 115 | 28,897 | Wick | `be65dd9d8fab5e43` |
+| B@256 | 131,072 | 3,481,318 | 2,967,214 | 95 | 28,896 | Wick | `67ccb09c50e90fea` |
 
 - B@256 at lr 32,768 also ran on the pod: the model sha is `009fd1c58d9903de`, identical to Wick's. The trainer is cross-host bit-identical (nvcc 13.1 on Wick, 12.8 on the pod).
 - B's optimum is interior (131,072 is worse than 65,536). A's is at the edge.
@@ -52,7 +52,7 @@ Phase P as pre-registered: d512, l10, 13,107,200 tokens, 4 stages, `--warmup-tok
 - Pod `vast-64320168` (2 × RTX 4090, $1.044/h), up about 00:35Z to 03:35Z: about **$3.2**. It idled from 01:37Z to 03:04Z because the local watchers died with an earlier session; that was about $1.5 of the total.
 - Wick's RTX 4090: the four B runs, $0.
 - The pod is deleted, and its results were copied off first (evidence/pod). The model files stayed on the pod; they are not evidence for any claim here.
-- `~/work/claude/c508` on Wick is removed after this merges.
+- `~/work/claude/c508` on Wick (the folder name predates the renumbering) is removed after this merges.
 
 ## Skills used
 

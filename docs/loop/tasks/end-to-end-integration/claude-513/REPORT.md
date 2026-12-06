@@ -9,8 +9,8 @@
   - Each is one butterfly of about 10 µs (inferred, below). A handoff through global memory with a flag costs about as much, and it would be paid several times per layer and position.
 - **Splitting a sequence by position: 1.0×.** Positions are a true recurrence. The shift taps read `saved_n1[t − tap]`, the attention rings advance with `cur = attn_ws_start + t`, the kv read carries `kv_ms.n_entries`, and the backward carries `dshift`. The second half cannot start before the first ends.
 - **Forward and backward cannot overlap.** Backward at the last position needs the forward of every position before it, so forward and backward are serial per sequence.
-- **Nothing here is measured yet.** The per-stage time shares are inferred from loop structure and one throughput figure. Step 1 of the ORDER measures them before anything is built.
-- **A subagent's first estimate said `(a) 0.9 to 1.05×` and treated the handoff as costly.** That assumed a fine-grained split. At the layer granularity it is 0.3% of the work, as computed below.
+- **Superseded by Step 1 below: the per-stage shares are now measured (1.90× and 1.93× ceilings).** The first draft of this report inferred them from loop structure and one throughput figure; the inferred figures in the feasibility arithmetic are kept as written and marked "inferred".
+- **A subagent's first estimate said `(a) 0.9 to 1.05×` and treated the handoff as costly.** That assumed a fine-grained split. At the layer granularity it is about 0.2% of the work, as computed below (inferred, about 0.2%).
 
 ## What the code does (read from main, `butterfly_kernels_v4.cu`)
 
@@ -25,10 +25,10 @@
 ## Feasibility arithmetic
 
 - Batch 64 × seq 512 = 32,768 tokens per step. At 9,100 tok/s (claude-512's pre-pass, d512 l10, pod RTX 4090) one step takes about 3.6 s, so one block spends about **7 ms per position** (forward and backward, 10 layers), or about 700 µs per layer and position.
-- A handoff through global memory with a flag (`__threadfence`, an acquire load, a spin) costs a few µs. Per position there are two handoffs forward and two backward at one split point: about 10 µs of 7,000. That is 0.15%, so the handoff is not the obstacle.
+- A handoff through global memory with a flag (`__threadfence`, an acquire load, a spin) costs a few µs. Per position there are two handoffs forward and two backward at one split point: about 10 µs of 7,000. That is about 0.2% (inferred, not measured), so the handoff is not the obstacle.
 - E11 supports the claim that an SM is latency-bound at one block: B@256 puts two blocks on each SM and gives 3.19× the tok/s of batch 64 (E10 and the attribute together). Two blocks per sequence on two SMs uses the idle SMs; two blocks per SM would also overlap latency.
 - Dependency check, from the code: layer l at position t needs layer l − 1 at t (the input vector) and layer l at earlier positions (shift taps, rings, carry). It needs nothing from layer l + 1. So a wavefront works: A runs t + 1 while B runs t. The backward wavefront is the mirror: B runs position ti, A runs ti + 1's remaining layers one step behind.
-- **Ceiling.** An ideal two-stage split halves the per-block latency, so 2×. The loss are: stage B carries the head, the loss and the kv read (about 5 to 10% of a position, inferred), the fill and drain of the pipeline (1 position of 512, 0.4%), and imbalance if the layers are not equal (attention layers at 2, 4, 6, 8 split two and two). **Estimate: 1.5× to 1.8×**, to be measured in step 1. A 4-stage split would reach 256 blocks (two per SM), with a higher ceiling and more handoffs; it is the second step if the first lands.
+- **Ceiling.** An ideal two-stage split halves the per-block latency, so 2×. The losses are: stage B carries the head, the loss and the kv read (about 5 to 10% of a position, inferred), the fill and drain of the pipeline (1 position of 512, 0.4%), and imbalance if the layers are not equal (attention layers at 2, 4, 6, 8 split two and two). **First estimate: 1.5× to 1.8×; superseded by the measured 1.90× and 1.93× in Step 1.** A 4-stage split would reach 256 blocks (two per SM), with a higher ceiling and more handoffs; it is the second step if the first lands.
 
 ## Risks that could still kill the unit
 
