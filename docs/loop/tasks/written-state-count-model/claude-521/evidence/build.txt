@@ -1,0 +1,39 @@
+claude-521 pod build, 6 Dec 2026 (pod vast-64399076)
+source: branch claude/claude-521-zero-layer-rows at f4a05e2ecb1dce092ecfc5ce7f60910c7139ef66, directory docs/loop/tasks/written-state-count-model/claude-521/trainer
+env: UOR_NVCC_ARCH=compute_120 CUDA_DISABLE_PTX_JIT=1 PATH with /usr/local/cuda/bin and cargo; each build with its own CARGO_TARGET_DIR on /workspace
+default: cargo build --release --locked --features cuda            -> /workspace/c521/bin/butterfly-v4
+2p22:    cargo build --release --locked --features cuda,rows-2p22  -> /workspace/c521/bin22/butterfly-v4
+note: the two builds first ran at the same time and the 2p22 one failed with "component download failed for clippy ... could not rename downloaded file" (rustup toolchain install race, no code error); it was re-run alone and built (rc 0).
+
+sha256 butterfly-v4 default (bin):   a96d236490ba79044e0d3fcca1de276ba46aebf6a52a4a9c10cc93d982a123ad
+sha256 butterfly-v4 rows-2p22 (bin22): 237ac27dc7ee2cb8b29b60bf816e6b84fdb4a49defbe7c5e98d9c7d680d6bbb1
+sha256 butterfly_kernels_v4.cu:       29c1925aa6322f468bac6de88e57bd40364b7a2e8ea15176898cf6f60b3ff816 (equal to claude-508's kernel file, and to the one hashed on Wick)
+sha256 butterfly_kernels_v4.sm_120.cubin (both builds): a73ce813e28958d648e710349de218577afc4a71c030057a6fec370753f8c669
+sha256 podrun.sh (pod copy = repo file):                 69a80d9b88f201302481e423136da9fa2b314b53e8b63221ec4260663d93549b
+
+inputs under /workspace/c521/in (eleven pinned files; sha256 checked on the pod after each copy; no dev-test file):
+ corpus/train.tokens.u16    ca3d57b6c5b8cc6292acef0fcc3348f28ebbd0b888229a6e7328926839aa9670
+ corpus/train.mask.u8       c90aaea431910dd82ccb277678b99fad3ef7ae78e1c8d6826aeabbc4c0f88292
+ corpus/dev-tune.tokens.u16 99b714a67415d92e42750577110d9ce405625d93adabbd906739bbfca60d9c78
+ corpus/dev-tune.mask.u8    643fccbbd63f38f4ac61dbedff02d75964c91809d9b277e75a27e5a8fbd30199
+ corpus/dev-tune.novel.u8   6239ac461ebb4e32fe8f170290ffd78c6d3149e0214b67e8068a485816e29fe4
+ corpus/dev-tune.absent.u8  8860f193f6f069037ac87f2a590a3a6ddd1d3ba72c0b3a0de148a6aa08cc658b
+ corpus/id-bytes.u8         befb22f6908751ae522a80336afa584eb2c24e36a10b90ad3105e39271a48ac9
+ heldout.u16                e5f400b0e676791fd0458ce810163c5d2542adda80dccc8282f37d9ca8904cef
+ tokenizer.json             a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377
+ m2/inputs.json             1de2fc28607eff6bc412eee41a259d806ee1479b7c925059f00e9d3b54afa99a
+ m2/labels.json             3b5c54771b8dc62e3c30aef2b30de28c09dfe79625f333854af046e6e354e2be
+
+GPU parity (PROTOCOL check 3), RTX 5090, one process per card, run at the same time (default on GPU 0, 2p22 on GPU 1):
+ a) default  finite --out finite-default.json                          -> "Gate 2 V4 finite parity PASSED (0 diffs across every config including D=1024, carry streaming and the advancing copy)"  [28 cases, block bits 18]
+ b) default  finite --ctx-negative-chunk-reset --out finite-default-neg.json -> "context-row negative gate PASSED: a per-chunk history reset shows as diffs in every context-row case and in no other (145912669 diffs)"
+ c) 2p22     finite --only _l0_ --out finite-2p22.json                  -> "Gate 2 V4 finite parity PASSED (0 diffs ...)"  [3 cases, block bits 22]
+    2p22     finite --only _l0_ --ctx-negative-chunk-reset --out finite-2p22-neg.json -> "context-row negative gate PASSED: ... (11153540 diffs)"
+ d) context-row liveness lines (chunk-0 CPU loss with the table, at zero table; table entries that take gradient). Four lines per case = band 0/1 x table sorted/balanced, as printed in the stdout:
+  default (a):
+   v4_d32_l0_hb64_carry_bos_eos4x_ctxrows: 90883660 / 90533168 ; 91172730 / 91442272 ; (same two again); 5760 entries take gradient in every line
+   v4_d1024_l0_hb64_carry_ctxrows_run_shape: 89169736 / 89986870 ; 89442655 / 91237899 ; (same two again); 5760 entries take gradient in every line
+  2p22 (c):
+   v4_d32_l0_hb64_carry_bos_eos4x_ctxrows: 89137864 / 91037168 ; 92514519 / 90356672 ; (same two again); 5760 entries take gradient in every line
+   v4_d1024_l0_hb64_carry_ctxrows_run_shape: 89654140 / 91646005 ; 88204850 / 88919286 ; (same two again); 5760 entries take gradient in every line
+ The loss with the table differs from the loss at zero in all sixteen lines. Full lines are in finite-default.stdout.txt and finite-2p22.stdout.txt.

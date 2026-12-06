@@ -1,0 +1,52 @@
+claude-521 throwaways (PROTOCOL check 4), pod vast-64399076, 6 Dec 2026 13:00Z, run at the same time
+commands (in /workspace/c521, podrun.sh as in the repo):
+ GPU 0: NOCTX=1 podrun.sh tZ0 20261128 20000000 1 0
+ GPU 1: CUDA_GPU=1 C521_BIN=/workspace/c521/bin22/butterfly-v4 podrun.sh tZ22 20261128 20000000 1 0
+
+                          tZ0 (no layers, no rows)     tZ22 (no layers, 2^22 rows per length)
+RUN_DONE rc               0                            0
+steps                     227 (one stage)              227 (one stage)
+window loss q15, step 100 1362795                      1208908
+window loss q15, step 200 430454                       345272
+window loss q15, step 227 362494                       267823   (last step; differs from tZ0's)
+st_loss_q15 step 227      833095                       716518
+training tokens/s (last)  502788  (log lines 502105, 502525)   479274  (log lines 480644, 479334)
+stage 1 wall              39 s                         46 s
+PEAK_GPU_MIB              2064                         22224   (card has 32607)
+parameters                8477696                      385965056 (table_params 377487360)
+model file bytes          16963652                     771938372
+artifact sha256           c632359578c30ae095182ae492b75b1bfbd332c7ec028491e922452fc85ecb6b   fd48f5ab6adac07309f84815d2b134a47a792b97f456d438be68a1204fd4efef
+post-run replay step      replay fixture and report written (tZ0_replay_fixture.json, tZ0_report.json)   same for tZ22; rc 0
+non-zero table rows       n/a (no table)               block n=2: 1816492 of 4194304 rows, 31015176 of 125829120 entries
+                                                       block n=3: 3925187 of 4194304 rows, 93605023 of 125829120 entries
+                                                       block n=4: 4171660 of 4194304 rows, 116116518 of 125829120 entries
+                          (table = last 754974720 bytes of the file, 3 blocks x 4194304 rows x 30 int16; counted with od and awk as in claude-508's nonzero-table-rows check; nonzero bytes in the table 368779628)
+The 20,000 tokens/s floor and the memory test: both pass (479274 tokens/s; 22224 of 32607 MiB), so 2^22 stays; no 2^21 repeat.
+
+== last 20 lines of tZ0 train.log
+[v4 build] context_rows=false context_rows_state=false table_params=0 init_sha256_without_context_rows=8a7b72dfcd10a085a8ff22f212242dee1fd6701cf5269320971a13979cc8c5e0
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=8477696
+[v4 stage 0] chat-v0-p2=4932987 E1_all=7354098 E1_nov=4690966 params=8477696 bytes=16963652 D=1024 L=0 ReGLU=4 H=8 sk=16
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 100/227 gstep=100] win_loss_q15=1362795 st_loss_q15=1362795 tok/s=502105 lr_q8=4352
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 200/227 gstep=200] win_loss_q15=430454 st_loss_q15=896625 tok/s=502525 lr_q8=8192
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 227/227 gstep=227] win_loss_q15=362494 st_loss_q15=833095 tok/s=502788 lr_q8=512
+[v4 stage 1 DONE in 39s] chat-v0-p2=2482933 top1=146‰ E1_all=3204577 E1_nov=2814320 shuf_delta=0 gold_eos=0/82 win_mid=430454 win_last=362494
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c521/runs/tZ0/stages/stage1.uorbfy04 sha256=c632359578c30ae095182ae492b75b1bfbd332c7ec028491e922452fc85ecb6b
+Saved /workspace/c521/runs/tZ0/artifacts/tZ0.uorbfy04 (16963652 B, sha256=c632359578c3) & /workspace/c521/runs/tZ0/evidence/tZ0_report.json
+PEAK_GPU_MIB 2064
+RUN_DONE tZ0 rc=0
+
+== last 20 lines of tZ22 train.log
+[v4 build] context_rows=true context_rows_state=false table_params=377487360 init_sha256_without_context_rows=8a7b72dfcd10a085a8ff22f212242dee1fd6701cf5269320971a13979cc8c5e0
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=385965056
+[v4 stage 0] chat-v0-p2=4932987 E1_all=7354098 E1_nov=4690966 params=385965056 bytes=771938372 D=1024 L=0 ReGLU=4 H=8 sk=16
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 100/227 gstep=100] win_loss_q15=1208908 st_loss_q15=1208908 tok/s=480644 lr_q8=4352
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 200/227 gstep=200] win_loss_q15=345272 st_loss_q15=777091 tok/s=479334 lr_q8=8192
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 227/227 gstep=227] win_loss_q15=267823 st_loss_q15=716518 tok/s=479274 lr_q8=512
+[v4 stage 1 DONE in 46s] chat-v0-p2=2142612 top1=295‰ E1_all=2473266 E1_nov=2405835 shuf_delta=0 gold_eos=5/82 win_mid=345272 win_last=267823
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c521/runs/tZ22/stages/stage1.uorbfy04 sha256=fd48f5ab6adac07309f84815d2b134a47a792b97f456d438be68a1204fd4efef
+Saved /workspace/c521/runs/tZ22/artifacts/tZ22.uorbfy04 (771938372 B, sha256=fd48f5ab6ada) & /workspace/c521/runs/tZ22/evidence/tZ22_report.json
+PEAK_GPU_MIB 22224
+RUN_DONE tZ22 rc=0
