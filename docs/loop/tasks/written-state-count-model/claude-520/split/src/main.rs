@@ -3,7 +3,7 @@
 //!
 //!   claude520-split --slice S250.tokens.u16 --dev dev-tune.tokens.u16 --id-bytes IDB.u8
 //!        --model-masses X.u64 --table2-masses KN2.u64 --table3-masses KN3.u64
-//!        --name NAME --out OUT.json
+//!        --name NAME --out OUT.json [--per-probe]
 //!
 //! For each window length n in 2..=4, every DEV-tune target is put in one class by the window of
 //! the n tokens before it (the window whose rows the model reads when it predicts the target):
@@ -97,7 +97,12 @@ fn check_rule(tokens: &[u16]) -> R<()> {
 
 /// Per DEV-tune target, in target order: (class, slice-count bin, absent and both probes
 /// collided, share bin), and the number of distinct slice windows of length `n`.
-fn classes(slice: &[u16], dev: &[u16], n: usize) -> (Vec<(u8, u8, bool, u8)>, usize) {
+///
+/// The two probes of a length address the same block of rows, so a row's tenants are the windows
+/// that reach it by either probe. `per_probe` reproduces the first version of this tool and
+/// claude-508 `collide`, which kept the probes apart as if each had its own block.
+fn classes(slice: &[u16], dev: &[u16], n: usize, per_probe: bool) -> (Vec<(u8, u8, bool, u8)>, usize) {
+    let at = |p: usize, r: usize| if per_probe { p * CONTEXT_ROWS_BLOCK_ROWS + r } else { r };
     let counts = count_codes(window_codes(slice, n).into_iter().flatten().collect());
     let base = (n - CONTEXT_ROWS_MIN_ORDER) * CONTEXT_ROWS_BLOCK_ROWS;
     let mut top = vec![(0u32, 0u64); CONTEXT_ROWS_PROBES * CONTEXT_ROWS_BLOCK_ROWS];
@@ -105,8 +110,8 @@ fn classes(slice: &[u16], dev: &[u16], n: usize) -> (Vec<(u8, u8, bool, u8)>, us
     for &(code, k) in &counts {
         for p in 0..CONTEXT_ROWS_PROBES {
             let r = row_of_code(code, n, p) as usize - base;
-            row_total[p * CONTEXT_ROWS_BLOCK_ROWS + r] += u64::from(k);
-            let slot = &mut top[p * CONTEXT_ROWS_BLOCK_ROWS + r];
+            row_total[at(p, r)] += u64::from(k);
+            let slot = &mut top[at(p, r)];
             if k > slot.0 {
                 *slot = (k, code);
             }
@@ -128,9 +133,9 @@ fn classes(slice: &[u16], dev: &[u16], n: usize) -> (Vec<(u8, u8, bool, u8)>, us
         let mut share = SHARES.len() - 1;
         for p in 0..CONTEXT_ROWS_PROBES {
             let r = row_of_code(code, n, p) as usize - base;
-            let (k, holder) = top[p * CONTEXT_ROWS_BLOCK_ROWS + r];
+            let (k, holder) = top[at(p, r)];
             hits += u8::from(holder != code && k > own);
-            share = share.min(share_bin(own, row_total[p * CONTEXT_ROWS_BLOCK_ROWS + r]));
+            share = share.min(share_bin(own, row_total[at(p, r)]));
         }
         let all = usize::from(hits) == CONTEXT_ROWS_PROBES;
         out.push(if own == 0 { (1, 0, all, 0) } else { (2 + hits.min(2), count_bin(own) as u8, false, share as u8) });
@@ -199,7 +204,7 @@ fn tape_bits(path: &str, want: usize) -> R<(Vec<u64>, String)> {
 }
 
 /// The whole split as JSON. `bits` are per target, in target order: model, table 2, table 3.
-fn split(slice: &[u16], dev: &[u16], idb: &[u8], bits: [&[u64]; 3]) -> R<serde_json::Value> {
+fn split(slice: &[u16], dev: &[u16], idb: &[u8], bits: [&[u64]; 3], per_probe: bool) -> R<serde_json::Value> {
     let target_ids: Vec<u16> = dev.iter().copied().filter(|&t| t != CONTEXT_ROWS_BOS).collect();
     let nt = target_ids.len();
     if bits.iter().any(|b| b.len() != nt) {
@@ -209,7 +214,7 @@ fn split(slice: &[u16], dev: &[u16], idb: &[u8], bits: [&[u64]; 3]) -> R<serde_j
     let mut per_n = Vec::new();
     let mut distinct = Vec::new();
     for n in CONTEXT_ROWS_MIN_ORDER..=CONTEXT_ROWS_MAX_ORDER {
-        let (c, d) = classes(slice, dev, n);
+        let (c, d) = classes(slice, dev, n, per_probe);
         if c.len() != nt {
             return Err("class list does not have one entry per target".into());
         }
@@ -298,9 +303,11 @@ fn main() -> R<()> {
     let (m, m_sha) = tape_bits(&opt("--model-masses")?, nt)?;
     let (t2, t2_sha) = tape_bits(&opt("--table2-masses")?, nt)?;
     let (t3, t3_sha) = tape_bits(&opt("--table3-masses")?, nt)?;
-    let mut doc = split(&slice, &dev, &idb, [&m, &t2, &t3])?;
+    let per_probe = a.iter().any(|x| x == "--per-probe");
+    let mut doc = split(&slice, &dev, &idb, [&m, &t2, &t3], per_probe)?;
     let head = serde_json::json!({
         "unit": "claude-520", "lab": "claude", "tool": "claude520-split", "name": opt("--name")?,
+        "row_tenants": if per_probe { "per probe (first version; not the model's table)" } else { "both probes pooled (the model's table)" },
         "slice_sha256": slice_sha, "slice_tokens": slice.len(), "dev_sha256": dev_sha,
         "model_masses_sha256": m_sha, "table2_masses_sha256": t2_sha, "table3_masses_sha256": t3_sha,
         "note": "d2 = model minus two-token table, d3 = model minus three-token table, bits_q12; in_bin divides by 4096 * the bin's bytes, of_total by 4096 * all bytes; truncated toward zero. A target's class for length n is that of the n tokens before it. Collided at a probe: another slice window of the same length has the same row and a larger slice count.",
@@ -334,11 +341,11 @@ mod tests {
         // Targets: 5 (window (0) too short for n=2), 6 (window (0,5) present), 9 (window (5,6)
         // present), 4 (window (6,9) absent); then a new record: 8 (no window).
         let dev: Vec<u16> = vec![0, 5, 6, 9, 4, 0, 8];
-        let (c2, d2) = classes(&slice, &dev, 2);
+        let (c2, d2) = classes(&slice, &dev, 2, false);
         assert_eq!(d2, 3);
         assert_eq!(c2.iter().map(|x| x.0).collect::<Vec<_>>(), vec![0, 2, 2, 1, 0]);
         assert_eq!(c2[1].1, 1, "count 2 is in the '2 to 3' bin");
-        let (c3, _) = classes(&slice, &dev, 3);
+        let (c3, _) = classes(&slice, &dev, 3, false);
         // n=3: target 9 has window (0,5,6), present; target 4 has (5,6,9), absent; others none.
         assert_eq!(c3.iter().map(|x| x.0).collect::<Vec<_>>(), vec![0, 0, 2, 1, 0]);
     }
@@ -364,7 +371,7 @@ mod tests {
         // dev: record [0, x, y, 9]: targets x (no window), y (window (0,x): present, count 1),
         // 9 (window (x,y): present, loses one row). Record [0, 1, 2, 9]: target 9 after (1,2) holds both.
         let dev: Vec<u16> = vec![0, x, y, 9, 0, 1, 2, 9];
-        let (c2, _) = classes(&slice, &dev, 2);
+        let (c2, _) = classes(&slice, &dev, 2, false);
         assert_eq!(c2[2].0, 3, "B holds one row");
         assert_eq!(c2[5].0, 2, "A holds both rows");
         assert_eq!(c2[5].1, 2, "count 5 is in the '4 to 15' bin");
@@ -379,7 +386,7 @@ mod tests {
         let m: Vec<u64> = (0..6).map(|k| 100 + k).collect();
         let t2: Vec<u64> = (0..6).map(|k| 10 + k).collect();
         let t3: Vec<u64> = (0..6).map(|k| 1000 + k).collect();
-        let doc = split(&slice, &dev, &idb, [&m, &t2, &t3]).unwrap();
+        let doc = split(&slice, &dev, &idb, [&m, &t2, &t3], false).unwrap();
         assert_eq!(doc["total"]["targets"], 6);
         assert_eq!(doc["total"]["bytes"], 1 + 1 + 3 + 1 + 1 + 3);
         assert_eq!(doc["total"]["model_bits_q12"], (100 + 101 + 102 + 103 + 104 + 105).to_string());
@@ -394,5 +401,26 @@ mod tests {
         assert_eq!((sh[1]["targets"].as_u64(), sh[1]["model_bits_q12"].as_str()), (Some(1), Some("102")));
         let jsum: u64 = doc["joint"].as_array().unwrap().iter().map(|c| c["targets"].as_u64().unwrap()).sum();
         assert_eq!(jsum, 6);
+    }
+
+    #[test]
+    fn a_tenant_that_arrives_by_the_other_probe_counts_on_the_shared_row() {
+        // B's probe-0 row is A's probe-1 row: one block serves both probes, so B loses that row.
+        let a = [1u16, 2];
+        let mut found = None;
+        'outer: for x in 3..4096u16 {
+            for y in 3..4096u16 {
+                if row_of_code(window_code(&[x, y]), 2, 0) == row_of_code(window_code(&a), 2, 1) {
+                    found = Some((x, y));
+                    break 'outer;
+                }
+            }
+        }
+        let (x, y) = found.expect("a cross-probe shared row exists");
+        let mut slice: Vec<u16> = std::iter::repeat([0u16, 1, 2]).take(5).flatten().collect();
+        slice.extend([0, x, y]);
+        let dev: Vec<u16> = vec![0, x, y, 9];
+        assert_eq!(classes(&slice, &dev, 2, false).0[2].0, 3, "pooled: B holds one row");
+        assert_eq!(classes(&slice, &dev, 2, true).0[2].0, 2, "per probe: the tenant is not seen");
     }
 }

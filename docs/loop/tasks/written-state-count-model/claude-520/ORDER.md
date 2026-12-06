@@ -35,3 +35,11 @@ The same three quantities for n = 2 against the two-token table (D2 on O2 and L2
 
 ## Stop and ask
 If a check fails, or the tapes on Wick do not hash to the values in claude-508's and claude-506's evidence, stop. No second rule is added after the numbers are seen.
+
+## Amendment 1 (6 Dec 2026, about 12:05Z, AFTER the first read; the rule is unchanged)
+The fresh-context review of the first REPORT found a defect in the tool, inherited from claude-508 `collide`: the two probes of a window length address the same block of 262,144 rows (`row_of_code`), but the tool kept the probes apart, as if each had its own block. So a row's tenants that arrive by the other probe were not counted, and "holds its row" and the row share were overstated. That is not the measurement written above ("another slice window with that row", "every slice window on the same row").
+- The tool now pools both probes on a row (default). `--per-probe` reproduces the first version. A third unit test covers a tenant that arrives by the other probe, shown red once by restoring the per-probe index.
+- The six runs are repeated with the pooled tool. The classes, the reading rule, the 50,000 floor and the branches are exactly as written above; no number in the rule moves.
+- The first-version outputs stay in `evidence/per-probe/` and the REPORT gives both readings.
+- Check (2) changes, since `collide.json` has the same defect: the pooled runs must give the same "no window" and "absent" counts as `collide.json`, a "holds none" count at or above the per-probe one, and one `--per-probe` run must reproduce the first JSON exactly apart from the new `row_tenants` field. Check (1) is unchanged.
+- claude-508's reported collision fractions (5.6%, 35%, 57%) are per-probe and so understated; the pooled fractions are reported here as an erratum to it.
