@@ -428,6 +428,60 @@ fn train_ar027m_conditioner_only(
             "original_BPE_only_no_source_oracle":true}));
     }
 }
+/// AR027q: real native target-dependent dr probes on BOTH immutable actor
+/// values, including those outside original sparsemax-positive support.
+fn ar027q_paired_precenter(model:&ButterflyV4Model,training:&[Case],topology:&str) {
+    use uor_r4_native_vector::butterfly_kvread::research_set_actor_probe_steps;
+    assert_eq!(training.len(),24);
+    for pair in training.chunks_exact(2) {
+        assert_eq!(pair[0].side,0);
+        assert_eq!(pair[1].side,1);
+        for (index,c) in pair.iter().enumerate() {
+            for wrong in [false,true] {
+                let target=if wrong {pair[1-index].target} else {c.target};
+                let mut grad=ButterflyV4Grad::zeros_for(model);
+                let mut ids=c.ids.clone();
+                ids.push(target);
+                let mut mask=vec![0u8;ids.len()];
+                *mask.last_mut().unwrap()=1;
+                research_set_actor_probe_steps(Some((c.source0_step,c.source1_step)));
+                let result=model.research_original_gradient_support_trace(&ids,&mask,&mut grad);
+                research_set_actor_probe_steps(None);
+                let (loss,count,trace)=result.unwrap();
+                assert_eq!(count,1);
+                let records=trace.iter().flat_map(|t|t.q_precenter_actor_value_probe.iter())
+                    .map(|r|json!({
+                        "read_step":r.read_step,"head":r.head,"model_dim":r.model_dim,
+                        "dr":r.dr,"query64":r.original_query64,
+                        "positive_support":r.original_positive_support,
+                        "selected_writer_steps":r.original_selected_writer_steps,
+                        "selected_weights_q15":r.original_selected_weights_q15,
+                        "actor0_value_step":r.actor0_value_step,
+                        "actor1_value_step":r.actor1_value_step,
+                        "actor0_writer_step":r.actor0_writer_step,
+                        "actor1_writer_step":r.actor1_writer_step,
+                        "actor0_key64":r.actor0_key64,"actor1_key64":r.actor1_key64,
+                        "actor0_value":r.actor0_value,"actor1_value":r.actor1_value,
+                        "actor0_raw_dr_dot_value":r.actor0_raw_dr_dot_value,
+                        "actor1_raw_dr_dot_value":r.actor1_raw_dr_dot_value,
+                        "actor0_rounded_read_dp":r.actor0_rounded_read_dp,
+                        "actor1_rounded_read_dp":r.actor1_rounded_read_dp,
+                        "actor0_qk_score":r.original_actor0_qk_score,
+                        "actor1_qk_score":r.original_actor1_qk_score
+                    })).collect::<Vec<_>>();
+                emit(json!({"stage":"AR027Q_ORIGINAL_PRECENTER",
+                    "topology":topology,"article":c.article,"reverse":c.reverse,
+                    "swap":c.swap,"side":c.side,"wrong_target_control":wrong,
+                    "correct_original_BPE":c.target,"other_original_BPE":pair[1-index].target,
+                    "actual_target_BPE":target,"original_BPE_NTP_loss":loss,
+                    "prefix_sha256":sha(&c.ids.iter().flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+                    "source_addresses_posthoc_grading_only":true,
+                    "original_gradients_not_modified":true,
+                    "probes":records}));
+            }
+        }
+    }
+}
 fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
     assert_eq!(training.len(), 24);
     if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
@@ -733,6 +787,14 @@ fn main() {
             "topology":coupling,"frozen_original_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
             "source_labels_only_posthoc_grading":true,
             "no_model_promotion":true,"S21_TEST_unopened":true}));
+        return;
+    }
+    if std::env::var_os("AR027Q_PRECENTER_ONLY").is_some() {
+        ar027q_paired_precenter(&identity,&train,coupling);
+        emit(json!({"stage":"AR027Q_PRECENTER_COMPLETE","topology":coupling,
+            "frozen_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
+            "source_positions_grading_only":true,"S21_TEST_unopened":true,
+            "no_model_promotion":true}));
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
