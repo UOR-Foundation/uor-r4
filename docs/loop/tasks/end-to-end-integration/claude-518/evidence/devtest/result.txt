@@ -1,9 +1,7 @@
-VAR=0 cases=72 elements=4848 mismatch_s_buf2=0 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=2389
+VAR=0 cases=72 elements=4848 mismatch_s_buf2=0 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=1872
 exit=0
-VAR=1 cases=72 elements=4848 mismatch_s_buf2=2389 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=2389
+VAR=1 cases=72 elements=4848 mismatch_s_buf2=1872 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=1872
 exit=1
-VAR=2 cases=72 elements=4848 mismatch_s_buf2=2627 mismatch_grads=5509 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=2389
+VAR=2 cases=72 elements=4848 mismatch_s_buf2=2929 mismatch_grads=5509 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=1872
 exit=1
-                        const uint32_t kd2 = 2U * pkm_key_dim;
-                        // Step 2: the gradient atomics (exact integer adds, so their order is free), flattened over
-                        // (entry, half, j).
+DEVTEST PASS

@@ -20,9 +20,10 @@ for V in 0 1 2; do
   ./t$V $V | tee out$V.txt; echo "exit=$?" >> out$V.txt
 done
 grep -q "exit=0" out0.txt || { echo "FAIL: real text does not match the references"; RC=1; }
-grep -q "mismatch_s_buf2=0 mismatch_grads=0" out0.txt || RC=1
+grep -q "mismatch_s_buf2=0 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 " out0.txt || { echo "FAIL: real text or old-loop transcription differs from the CPU reference"; RC=1; }
 grep -q "exit=1" out1.txt || { echo "FAIL: reversed-order defect not detected"; RC=1; }
 grep -q "exit=1" out2.txt || { echo "FAIL: skip-rule defect not detected"; RC=1; }
-grep -q "cpu_forward_vs_reversed_differ=0" out0.txt && { echo "FAIL: inputs do not saturate the chain"; RC=1; }
+grep -q "mismatch_s_buf2=0 " out2.txt && { echo "FAIL: skip-rule defect not caught in s_buf2 (step 3)"; RC=1; }
+grep -q "cpu_forward_vs_reversed_differ=0$" out0.txt && { echo "FAIL: inputs do not saturate the chain"; RC=1; }
 [ $RC -eq 0 ] && echo "DEVTEST PASS" || echo "DEVTEST FAIL"
 exit $RC

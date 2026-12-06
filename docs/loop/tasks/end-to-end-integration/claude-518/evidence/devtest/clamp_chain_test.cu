@@ -9,7 +9,7 @@
 
 struct Lo { size_t pkm_key_a; size_t pkm_key_b; };
 
-__global__ void old_ref_kernel(const int32_t* weights, int64_t* grads, const int32_t* b1in, int32_t* b2io, const int32_t* raw,
+__global__ void old_ref_kernel(const int16_t* weights, int64_t* grads, const int32_t* b1in, int32_t* b2io, const int32_t* raw,
                                const int64_t* dsc, const uint32_t* suba, const uint32_t* subb, uint32_t pkm_key_dim,
                                uint32_t h_off, size_t k_base, Lo lo) {
     if (threadIdx.x != 0) return;
@@ -28,7 +28,7 @@ __global__ void old_ref_kernel(const int32_t* weights, int64_t* grads, const int
     }
 }
 
-__global__ void new_kernel(const int32_t* weights, int64_t* grads, const int32_t* b1in, int32_t* b2io, const int32_t* raw,
+__global__ void new_kernel(const int16_t* weights, int64_t* grads, const int32_t* b1in, int32_t* b2io, const int32_t* raw,
                            const int64_t* dsc, const uint32_t* suba, const uint32_t* subb, uint32_t pkm_key_dim,
                            uint32_t h_off, size_t k_base, Lo lo) {
     __shared__ int32_t s_work_pair[2 * MAX_DIM];
@@ -66,9 +66,9 @@ int main(int argc, char** argv) {
         const uint32_t rows = 6;                                  // sub-key rows per half
         Lo lo; lo.pkm_key_a = 11; lo.pkm_key_b = lo.pkm_key_a + k_base + rows * kd + 13;
         const size_t wlen = lo.pkm_key_b + k_base + rows * kd + 5;
-        std::vector<int32_t> w(wlen); std::vector<int64_t> g0(wlen, 0), g1(wlen, 0);
-        const int64_t scales[] = {1LL << 8, 1LL << 12, 1LL << 15, 1LL << 18, ACT_CLAMP};
-        for (auto& x : w) x = (int32_t)rnd_range(scales[rnd() % 5]);
+        std::vector<int16_t> w(wlen); std::vector<int64_t> g0(wlen, 0), g1(wlen, 0);
+        const int64_t scales[] = {1LL << 4, 1LL << 8, 1LL << 11, 1LL << 13, 32767};
+        for (auto& x : w) x = (int16_t)rnd_range(scales[rnd() % 5]);
         std::vector<int32_t> b1(MAX_DIM, 0), b2(MAX_DIM, 0);
         for (auto& x : b1) x = (int32_t)rnd_range(ACT_CLAMP);
         for (auto& x : b2) x = (int32_t)(((rnd() & 1) ? 1 : -1) * (ACT_CLAMP - (int64_t)(rnd() % 40000)));  // near the clamp
@@ -103,11 +103,11 @@ int main(int argc, char** argv) {
         }
         total_elems += 2 * kd;
         // device
-        int32_t *dw, *db1, *db2o, *db2n, *draw; int64_t *dg_o, *dg_n, *ddsc; uint32_t *dsa, *dsb;
-        cudaMalloc(&dw, wlen * 4); cudaMalloc(&dg_o, wlen * 8); cudaMalloc(&dg_n, wlen * 8); cudaMalloc(&db1, MAX_DIM * 4);
+        int16_t *dw; int32_t *db1, *db2o, *db2n, *draw; int64_t *dg_o, *dg_n, *ddsc; uint32_t *dsa, *dsb;
+        cudaMalloc(&dw, wlen * 2); cudaMalloc(&dg_o, wlen * 8); cudaMalloc(&dg_n, wlen * 8); cudaMalloc(&db1, MAX_DIM * 4);
         cudaMalloc(&db2o, MAX_DIM * 4); cudaMalloc(&db2n, MAX_DIM * 4); cudaMalloc(&draw, 16); cudaMalloc(&ddsc, 32);
         cudaMalloc(&dsa, 16); cudaMalloc(&dsb, 16);
-        cudaMemcpy(dw, w.data(), wlen * 4, cudaMemcpyHostToDevice); cudaMemset(dg_o, 0, wlen * 8); cudaMemset(dg_n, 0, wlen * 8);
+        cudaMemcpy(dw, w.data(), wlen * 2, cudaMemcpyHostToDevice); cudaMemset(dg_o, 0, wlen * 8); cudaMemset(dg_n, 0, wlen * 8);
         cudaMemcpy(db1, b1.data(), MAX_DIM * 4, cudaMemcpyHostToDevice); cudaMemcpy(db2o, b2.data(), MAX_DIM * 4, cudaMemcpyHostToDevice);
         cudaMemcpy(db2n, b2.data(), MAX_DIM * 4, cudaMemcpyHostToDevice); cudaMemcpy(draw, raw, 16, cudaMemcpyHostToDevice);
         cudaMemcpy(ddsc, dsc, 32, cudaMemcpyHostToDevice); cudaMemcpy(dsa, sa, 16, cudaMemcpyHostToDevice); cudaMemcpy(dsb, sb, 16, cudaMemcpyHostToDevice);
