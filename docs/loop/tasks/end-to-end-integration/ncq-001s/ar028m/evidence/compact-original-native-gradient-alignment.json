@@ -1,0 +1,81 @@
+{
+  "status": "PASS",
+  "topologies": {
+    "ring1": {
+      "original_D_SHA256": "57ccc4cefe2b2eccaeafc65480a24a5711b22e9133310cfae85fb81d942800ec",
+      "original_K_SHA256": "bd76905b4fde9f1b934aa2b75ca68582643bff4b841b8066bcd66c9e6f094844",
+      "summary": {
+        "TRAIN_reciprocal_passages": 12,
+        "cyclic_control_shifted_actor_keys": {
+          "1": {
+            "true_cosine_median": 0.34240226932235657,
+            "wrong_cosine_median": -0.3475287901989665
+          },
+          "3": {
+            "true_cosine_median": 0.13199570011468148,
+            "wrong_cosine_median": -0.11563442209720293
+          },
+          "6": {
+            "true_cosine_median": -0.1353929671034304,
+            "wrong_cosine_median": 0.14048631118554522
+          }
+        },
+        "native_score_gradient_straight_through_Q26_not_exact_hard_topk_derivative": true,
+        "no_new_BPTT_or_optimizer": true,
+        "original_both_actor_key_own_scores_favorable": 0,
+        "original_reciprocal_query_alignment_positive": 7,
+        "source_addresses_for_posthoc_only": true,
+        "true_both_reciprocal_actor_downhill_favorable_passages": 5,
+        "true_gradient_differential_cos_actor_Dk_median": 0.5671127728888112,
+        "true_gradient_differential_cos_query_Dq_median": 0.0032978254359433508,
+        "true_source_gradient_actor_downhill_favorable_queries": 17,
+        "true_target_gradient_differential_favorable_actor_Dk": 12,
+        "true_target_gradient_differential_favorable_query_Dq": 7,
+        "true_wrong_per_example_gradient_cosine_median": 0.6463362299956988,
+        "wrong_gradient_differential_cos_actor_Dk_median": -0.5343951238034079,
+        "wrong_gradient_differential_cos_query_Dq_median": -0.03610163484415039,
+        "wrong_source_gradient_actor_downhill_favorable_queries": 7,
+        "wrong_target_gradient_differential_favorable_actor_Dk": 0,
+        "wrong_target_gradient_differential_favorable_query_Dq": 5
+      }
+    },
+    "ring7": {
+      "original_D_SHA256": "af89225f1e961a68b76cb53565c81020b7724fcfdb3eebfcc4e784eebfbf2b72",
+      "original_K_SHA256": "7d119f756e0bb195ca0b481a8ecee1c84306c8e4c772c24e7188c40e905a3002",
+      "summary": {
+        "TRAIN_reciprocal_passages": 12,
+        "cyclic_control_shifted_actor_keys": {
+          "1": {
+            "true_cosine_median": 0.31682206404415564,
+            "wrong_cosine_median": -0.3049436473938601
+          },
+          "3": {
+            "true_cosine_median": 0.07529309049371308,
+            "wrong_cosine_median": -0.07765332264090105
+          },
+          "6": {
+            "true_cosine_median": -0.17870024889807568,
+            "wrong_cosine_median": 0.20170900652779866
+          }
+        },
+        "native_score_gradient_straight_through_Q26_not_exact_hard_topk_derivative": true,
+        "no_new_BPTT_or_optimizer": true,
+        "original_both_actor_key_own_scores_favorable": 0,
+        "original_reciprocal_query_alignment_positive": 9,
+        "source_addresses_for_posthoc_only": true,
+        "true_both_reciprocal_actor_downhill_favorable_passages": 3,
+        "true_gradient_differential_cos_actor_Dk_median": 0.48903792131148033,
+        "true_gradient_differential_cos_query_Dq_median": 0.020975412469679745,
+        "true_source_gradient_actor_downhill_favorable_queries": 15,
+        "true_target_gradient_differential_favorable_actor_Dk": 12,
+        "true_target_gradient_differential_favorable_query_Dq": 8,
+        "true_wrong_per_example_gradient_cosine_median": 0.5366996825229441,
+        "wrong_gradient_differential_cos_actor_Dk_median": -0.4832444832285666,
+        "wrong_gradient_differential_cos_query_Dq_median": -0.03941469811374123,
+        "wrong_source_gradient_actor_downhill_favorable_queries": 9,
+        "wrong_target_gradient_differential_favorable_actor_Dk": 0,
+        "wrong_target_gradient_differential_favorable_query_Dq": 4
+      }
+    }
+  }
+}
