@@ -1710,6 +1710,23 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// For every token of one training sequence, the read steps whose entries session rows
+    /// admit when that token is read: what the training forward computes, for a caller that
+    /// runs the read elsewhere (the CUDA trainer). Step `t` is the read step of `tokens[t]`.
+    /// `None` without session rows.
+    pub fn session_row_steps(&self, tokens: &[u16]) -> Result<Option<Vec<Vec<u32>>>> {
+        let Some(mut st) = self.new_rows_state() else {
+            return Ok(None);
+        };
+        let mut out = Vec::with_capacity(tokens.len());
+        for (t, &tok) in tokens.iter().enumerate() {
+            let f = st.observe(tok, t, SESSION_ROWS_BOS)?;
+            let base = u32::try_from(f.base_step).map_err(|_| invalid("session rows: step out of range"))?;
+            out.push(f.candidates.iter().map(|&c| base + c).collect());
+        }
+        Ok(Some(out))
+    }
+
     fn new_rows_state(&self) -> Option<SessionRowsState> {
         self.session_rows.as_ref().and_then(|c| SessionRowsState::new(c).ok())
     }
@@ -7453,6 +7470,32 @@ mod kv_tests {
         let sum = ButterflyV4Model::fnv1a_64(&out[..n]);
         out[n..].copy_from_slice(&sum.to_le_bytes());
         out
+    }
+
+    #[test]
+    fn session_rows_model_steps_are_the_steps_the_read_admits() {
+        let m = rows_model();
+        // Two conversations in one sequence: the second one's steps are offset by its bos.
+        let two: Vec<u16> = ROWS_NO_REPEAT.iter().chain(&ROWS_STREAM).copied().collect();
+        let steps = m.session_row_steps(&two).unwrap().unwrap();
+        assert_eq!(steps.len(), two.len());
+        assert!(steps[..ROWS_NO_REPEAT.len() + 9].iter().all(Vec::is_empty));
+        let off = ROWS_NO_REPEAT.len() as u32;
+        // The repeated "30" at position 9: anchor end 3, positions 4..=11, of which 4..=9 exist.
+        assert_eq!(steps[ROWS_NO_REPEAT.len() + 9], (off + 4..=off + 9).collect::<Vec<u32>>());
+        // Every pick of the running read sits at one of those steps, and with at most eight
+        // admitted entries visible it picks all of them.
+        let p = ButterflyV4Prepared::from_model(&m).unwrap();
+        let mut f = p.new_session();
+        for (t, &tok) in two.iter().enumerate() {
+            p.step_greedy(tok, &mut f).unwrap();
+            let last = f.kv_last.as_ref().unwrap();
+            let picked: Vec<u32> = last.picked.iter().map(|&e| f.kv_mem.entry_step[e] as u32).collect();
+            assert!(picked.iter().all(|s| steps[t].contains(s)), "step {t}");
+            let visible = steps[t].iter().filter(|&&s| f.kv_mem.entry_step.contains(&(s as usize))).count();
+            assert_eq!(picked.len(), visible.min(8), "step {t}");
+        }
+        assert!(live_copy_model().session_row_steps(&two).unwrap().is_none());
     }
 
     /// A rows model whose gate is the constant `2 * b` (no input weights), clamped to 0..=32768.
