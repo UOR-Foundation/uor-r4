@@ -25,3 +25,15 @@ Verdict FIX FIRST; seven findings. The reviewer found no difference between this
 6. "Paired band" in the bars means: `claude500-q0 tally --paired T3=S250-kn3.u64`, the record bootstrap of 1,000 resamples of the difference in micro-BPB, both ends below zero.
 7. Cost: with the parity arm the votes are computed twice; expect more than an hour on a busy machine.
 Not reviewed (the reviewer ran out of budget): the reply loop against `ChatModel::reply` line by line (gates P3 and P3b test it on the real model), and that every head row sums to 2^24 (the tool's test checks the product sums to 2^48 on a small model; gate P4 checks it on the real one).
+
+## Amendment 3 (6 Dec 2026, 21:37Z, before any score result was read)
+
+Owner, 21:36Z, verbatim: "why the fuck are you still running training when your mechanisms still do not work and cannot produce working models - thought you said you were going to fix that first?"
+
+Coordinator ruling that followed: stage (b) is dropped. No CUDA build path is requested and no training of any kind is ordered from this unit.
+
+Changes to the ORDER:
+
+- The REPRODUCE bar no longer orders a trainer build. Meeting it means only that the read scores inside the integer decoder on frozen weights as the census said.
+- Nothing trains until the read decodes the eight everyday prompts. This unit's own prediction is 0 of 8 answered; if that holds, the REPORT says the read does not produce a working model and no training follows from it.
+- What this unit ran that fits anything: 67 counted constants per arm from 1,000 held-out records (3 minutes, CPU, no gradient). The read itself was fitted in claude-529 (3 minutes, CPU). No model weights are trained here.
