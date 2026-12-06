@@ -1,0 +1,111 @@
+--- docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu	2026-12-06 03:15:24
++++ /private/tmp/claude-501/s/266031032781/scratchpad/e15/prof.cu	2026-12-06 03:28:31
+@@ -1,3 +1,8 @@
++#define BFY_PROF 1
++#ifdef BFY_PROF
++__device__ unsigned long long g_prof[512][16];
++#define PROF_MARK(k) do { __syncthreads(); if (threadIdx.x == 0) { long long _n = clock64(); g_prof[blockIdx.x & 511][k] += (unsigned long long)(_n - _pt); _pt = _n; } } while (0)
++#endif
+ // Pure-integer AOT CUDA kernels for UOR-R4 Butterfly-Rotor V4 (`UORBFY04`).
+ // Strictly CHARTER §3 compliant:
+ // - Strictly integer-only arithmetic (zero `MUFU`/`I2F`/`F2I` SASS).
+@@ -2954,8 +2959,9 @@
+         }
+         }
+ 
++        long long _pt = clock64();
+         for (int li = (int)l_hi - 1; li >= (int)l_lo; --li) {
+-            uint32_t l = (uint32_t)li;
++            uint32_t l = (uint32_t)li; PROF_MARK(9);
+             LayerV4Offsets lo = compute_layer_v4_offsets(
+                 dim, stages, reglu_branches, pkm_heads, sub_keys, pkm_head_dim, pkm_key_dim, l
+             );
+@@ -3047,6 +3053,7 @@
+             }
+             __syncthreads();
+ 
++            PROF_MARK(0);
+             // 1. Multi-head subspace sparse PKM backward (`n2` in `s_buf1`, `dx` in `s_dx`, `dn2` in `s_buf2`).
+             {
+                 size_t head_k_stride = (size_t)sub_keys * pkm_key_dim;
+@@ -3121,6 +3128,7 @@
+                 }
+             }
+ 
++            PROF_MARK(1);
+             // 2. Shared-`b_in` Bilinear ReGLU FFN backward (`s_buf1` becomes `ffn_shared`, `s_buf3` = `d_ffn_shared`).
+             // `s_red128` is idle here and aliased as `s_tmp_dy[MAX_DIM]`!
+             block_lifting_forward(s_buf1, weights + lo.ffn_b_in, dim, stages);
+@@ -3171,12 +3179,14 @@
+             }
+             __syncthreads();
+ 
++            PROF_MARK(2);
+             block_rmsnorm_backward_fast(s_buf6, weights + lo.norm2, rms2, s_buf2, s_buf3, grads + lo.norm2, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim);
+             // `s_buf6` := `dx_ar` (`clamp_act(dx + dx_from_n2)`). `s_dx` is now free!
+             for (uint32_t d = tid; d < dim; d += bdim) {
+                 s_buf6[d] = clamp_act(s_dx[d] + s_buf3[d]);
+             }
+             __syncthreads();
++            PROF_MARK(3);
+             // Attention backward (claude-485): `dx_ar` at the sublayer's output becomes the gradient
+             // at `x_after_rotor`; picks of this window add into their `dk`/`dv` accumulators.
+             if (((attn_mask >> l) & 1U) != 0U) {
+@@ -3189,6 +3199,7 @@
+                                     attn_sc, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim, stages);
+             }
+ 
++            PROF_MARK(4);
+             // 3. Recompute `n1_mix` -> `attn_shared` (`s_buf1`) and `rot/key/val/qry` (`s_buf2..5`).
+             for (uint32_t d = tid; d < dim; d += bdim) {
+                 int64_t acc = (int64_t)smw[d] * (int64_t)n1_t0[d];
+@@ -3216,6 +3227,7 @@
+             block_diag_out_forward(s_buf1, s_buf4, weights + lo.value_out, dim, stages);
+             block_diag_out_forward(s_buf1, s_buf5, weights + lo.query_out, dim, stages);
+ 
++            PROF_MARK(5);
+             // Stereographic `S³` quaternion backward:
+             // Writes `d_rot_y` -> `s_buf8`, `d_key_y` -> `s_dx`, `d_val_y` -> `s_tmp_dy`, `d_qry_y` -> `s_buf7` (overwriting `h_new` per quat!).
+             for (uint32_t q = tid; q < n_quats; q += bdim) {
+@@ -3288,6 +3300,7 @@
+             }
+             __syncthreads();
+ 
++            PROF_MARK(6);
+             // 4. Shared-`b_in` Rotor/K/V/Q backward (exact Rust order: rotor -> key -> value -> query -> attn_b_in!).
+             block_diag_out_backward(s_buf1, s_buf2, s_buf8, weights + lo.rotor_out, grads + lo.rotor_out, s_buf8, true, dim, stages);
+             block_diag_out_backward(s_buf1, s_buf3, s_dx, weights + lo.key_out, grads + lo.key_out, s_buf8, false, dim, stages);
+@@ -3296,6 +3309,7 @@
+             block_lifting_backward(s_buf1, s_buf8, weights + lo.attn_b_in, grads + lo.attn_b_in, dim, stages);
+             // `s_buf8` now holds `dn1_mix`!
+ 
++            PROF_MARK(7);
+             // 5. Exact 8-tap causal shift-mix backward -> `s_buf2` (`dn1`), respecting BOS reset & `init_shift_gl`!
+             int64_t* g_smw = grads + lo.shift_mix;
+             for (uint32_t d = tid; d < dim; d += bdim) {
+@@ -3334,6 +3348,7 @@
+             }
+             __syncthreads();
+ 
++            PROF_MARK(8);
+             block_rmsnorm_backward_fast(s_x, weights + lo.norm1, rms1, s_buf2, s_buf3, grads + lo.norm1, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim);
+             for (uint32_t d = tid; d < dim; d += bdim) {
+                 s_dx[d] = clamp_act(s_buf6[d] + s_buf3[d]);
+@@ -3341,6 +3356,7 @@
+             __syncthreads();
+         }
+ 
++        PROF_MARK(9);
+         if (!run_embed) {
+             // Role B: the gradient on the trunk vector after layer `l_split - 1`, for role A.
+             for (uint32_t d = tid; d < dim; d += bdim) {
+@@ -3389,6 +3405,9 @@
+         attn_hdr[0] = (int32_t)(attn_ws_start + seq_len);
+         attn_hdr[1] = (int32_t)attn_bos;
+     }
++#ifdef BFY_PROF
++    if (blockIdx.x == 0 && threadIdx.x == 0) { printf("PROF %llu %llu %llu %llu %llu %llu %llu %llu %llu %llu\n", g_prof[0][0], g_prof[0][1], g_prof[0][2], g_prof[0][3], g_prof[0][4], g_prof[0][5], g_prof[0][6], g_prof[0][7], g_prof[0][8], g_prof[0][9]); }
++#endif
+ }
+ 
+ // ---------------------------------------------------------------------------
