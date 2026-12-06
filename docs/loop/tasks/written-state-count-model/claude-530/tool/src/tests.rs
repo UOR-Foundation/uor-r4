@@ -230,4 +230,9 @@ fn fit_records_sharing_a_window_with_the_scored_set_are_skipped() {
     let (recs, skipped) = clean_tail_records(&tail, &avoid, 1);
     assert_eq!((recs, skipped), (vec![(3, 153)], 1));
     assert!(!shares_window(&clean, &avoid));
+    // A short record of the scored set is found whole.
+    let short = [BOS, 9, 8, 7];
+    let avoid = window_set(&short, &records(&short));
+    assert!(shares_window(&short, &avoid));
+    assert!(!shares_window(&[BOS, 9, 8, 6], &avoid));
 }

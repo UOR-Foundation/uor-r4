@@ -13,3 +13,15 @@
 **Not changed.** Bars, arms, predictions, the other four gates.
 
 **Machine note.** Wick was busy at the preparation step (load 20, two scorer jobs of another unit, swap full). The run uses at most 8 threads at low priority; this changes wall time only.
+
+## Amendment 2 (6 Dec 2026, 21:40Z, before any fit, score or chat): fresh-context review of the ORDER and tool
+
+Verdict FIX FIRST; seven findings. The reviewer found no difference between this tool's vote, bucket, constant and mix code and claude-529's, and no leak of the target. Applied:
+1. A model mass of zero would have stopped the run. The target mass is now raised to 1, as the served mass function does. claude-521 counted no zero on DEV-tune, so gate P1 is unchanged.
+2. Gate P3 ran the stock loop only and could not see a fault in the read path. **Gate P3b added:** `chat` decodes every prompt with each arm's table forced to weight zero, through the votes, buckets and choice, and stops unless the ids equal the stock reply.
+3. Fit set: records of 64 tokens or fewer were not compared with DEV-tune; they are now compared whole (test extended). Not closed and stated as limits: near-duplicates are not caught; that the model, read and table saw only the 250M slice rests on their units' documents.
+4. BASIS section 1 overstated gate P4; reworded (it checks the formula and rounding, not the proposal).
+5. BASIS section 2 now says the choice compares floored masses.
+6. "Paired band" in the bars means: `claude500-q0 tally --paired T3=S250-kn3.u64`, the record bootstrap of 1,000 resamples of the difference in micro-BPB, both ends below zero.
+7. Cost: with the parity arm the votes are computed twice; expect more than an hour on a busy machine.
+Not reviewed (the reviewer ran out of budget): the reply loop against `ChatModel::reply` line by line (gates P3 and P3b test it on the real model), and that every head row sums to 2^24 (the tool's test checks the product sums to 2^48 on a small model; gate P4 checks it on the real one).

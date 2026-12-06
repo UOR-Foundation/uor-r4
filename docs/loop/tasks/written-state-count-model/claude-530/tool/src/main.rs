@@ -786,9 +786,10 @@ fn score_record(h: &Head, rec: &[u16], picks: Option<[&[(u16, u16)]; 2]>, first:
         let served = h.prep.step_greedy(rec[i], &mut sess).map_err(er)?;
         let y = rec[i + 1];
         dist.fill(h, &sess)?;
-        let base = dist.mass(h.slot(y));
-        if base == 0 || base > Q48 {
-            return Err(format!("target {}: model mass {base} outside 1..=2^48", first + i));
+        // The served mass (`target_q48_mass_with_votes`) is raised to 1 where the product is 0.
+        let base = dist.mass(h.slot(y)).max(1);
+        if base > Q48 {
+            return Err(format!("target {}: model mass {base} above 2^48", first + i));
         }
         out.base.push(base);
         out.stock_top1 += u64::from(served == y);
@@ -861,13 +862,20 @@ fn window_set(tokens: &[u16], recs: &[(usize, usize)]) -> HashSet<u64> {
             for w in tokens[s + 1..e].windows(WINDOW) {
                 set.insert(window_hash(w));
             }
+        } else {
+            // A record too short for a window is entered whole.
+            set.insert(window_hash(&tokens[s..e]));
         }
     }
     set
 }
 
 fn shares_window(rec: &[u16], set: &HashSet<u64>) -> bool {
-    rec.len() > WINDOW && rec[1..].windows(WINDOW).any(|w| set.contains(&window_hash(w)))
+    if rec.len() > WINDOW {
+        rec[1..].windows(WINDOW).any(|w| set.contains(&window_hash(w)))
+    } else {
+        set.contains(&window_hash(rec))
+    }
 }
 
 /// The last `want` complete records of the tail that share no 64-token window with the scored
@@ -1133,6 +1141,18 @@ fn cmd_chat(a: &Args) -> R<()> {
             return Err(format!("{id}: prefix does not start with BOS or leaves the vocabulary"));
         }
         text += &format!("=== {id}\nPROMPT (messages): {}\n", line["messages"]);
+        // Gate P3b: with every weight forced to zero the read path (votes, buckets, choice) runs
+        // and must give the stock reply token for token.
+        let stock = reply(&h, &keys, None, &prefix, cap)?;
+        for t in &tables {
+            let mut zero = t.clone();
+            zero.g.iter_mut().for_each(|g| *g = 0);
+            let r = reply(&h, &keys, Some(&zero), &prefix, cap)?;
+            if r.ids != stock.ids || r.stop != stock.stop {
+                return Err(format!("{id}: gate P3b failed, arm {} at weight zero differs from the stock reply", t.arm.name()));
+            }
+        }
+        text += "P3b: both arms at weight zero give the stock reply.\n";
         for (name, table) in [("model", None), ("D", Some(&tables[0])), ("ED", Some(&tables[1]))] {
             let r = reply(&h, &keys, table, &prefix, cap)?;
             let plain = String::from_utf8_lossy(&tokenizer.decode_bytes(&r.ids.iter().map(|&t| u32::from(t)).collect::<Vec<_>>())).into_owned();
