@@ -896,6 +896,33 @@ impl KvBackState {
     }
 }
 
+/// AR027i immutable observation of exact *original forward* top-k scores at a
+/// backward step with nonzero readout gradient. No source labels or selection changes.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvOriginalScoreGapGroup {
+    pub head: usize,
+    pub step: usize,
+    pub total_visible: usize,
+    pub topk_len: usize,
+    pub positive_support: usize,
+    pub score_first: i32,
+    pub score_second: Option<i32>,
+    pub gap_first_second: Option<i64>,
+    pub second_eligible_by_exact_threshold: bool,
+    pub weight_first: i32,
+    pub weight_second: i32,
+    pub first_entry_value_step: Option<usize>,
+    pub second_entry_value_step: Option<usize>,
+    pub first_entry_key_writer_step: Option<usize>,
+    pub second_entry_key_writer_step: Option<usize>,
+    pub nonzero_dr: usize,
+    pub nonzero_dp: usize,
+    pub nonzero_dz: usize,
+    pub copy_cursor: bool,
+    pub copy_grad_present: bool,
+}
+
 /// AR024b original-native gradient support trace; observations only.
 #[cfg(feature = "butterfly-research")]
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -930,6 +957,8 @@ pub struct KvOriginalCreditStep {
     pub h_active_nonzero_dot_pairs: usize,
     pub h_active_cancelled_pairs: usize,
     pub h_active_copy_difference_pairs: usize,
+    /// AR027i: exact top-k + sparsemax source gap at original native credit steps.
+    pub i_active_score_gaps: Vec<KvOriginalScoreGapGroup>,
 
     /// Observational decomposition of selected-entry score gradient sources.
     pub score_groups_nonzero_read_dp: usize,
@@ -1085,6 +1114,33 @@ fn kv_backward_step_with_trace(
                 let nonuniform_values=picked[1..].iter().any(|&e|mem.values[e]!=mem.values[picked[0]]);
                 ev.score_groups_nonuniform_value_vectors+=usize::from(nonuniform_values);
                 if dr.iter().any(|&v|v!=0) {
+                    let scores = if h == 0 { &cache.z } else { &cache.extra[h-1].z };
+                    debug_assert_eq!(scores.len(), picked.len());
+                    debug_assert_eq!(p.len(), picked.len());
+                    let first = scores.first().copied();
+                    let second = scores.get(1).copied();
+                    if let Some(first_score) = first {
+                        let gap = second.map(|v| i64::from(first_score)-i64::from(v));
+                        let winner_step = picked.first().map(|&id| mem.entry_step[id]);
+                        let runner_step = picked.get(1).map(|&id|mem.entry_step[id]);
+                        ev.i_active_score_gaps.push(KvOriginalScoreGapGroup {
+                            head:h,step:t,total_visible:mem.keys.len()-mem.start,
+                            topk_len:picked.len(),positive_support:k,
+                            score_first:first_score,score_second:second,
+                            gap_first_second:gap,
+                            second_eligible_by_exact_threshold:gap.is_some_and(|g|g<KV_ONE_Q15),
+                            weight_first:p.first().copied().unwrap_or(0),
+                            weight_second:p.get(1).copied().unwrap_or(0),
+                            first_entry_value_step:winner_step,
+                            second_entry_value_step:runner_step,
+                            first_entry_key_writer_step:winner_step.and_then(|v|v.checked_sub(1)),
+                            second_entry_key_writer_step:runner_step.and_then(|v|v.checked_sub(1)),
+                            nonzero_dr:dr.iter().filter(|&&v|v!=0).count(),
+                            nonzero_dp:dp.iter().filter(|&&v|v!=0).count(),
+                            nonzero_dz:dp.iter().filter(|&&v|v!=mean).count(),
+                            copy_cursor:!cursor.is_empty(),copy_grad_present:copy_h.is_some(),
+                        });
+                    }
                     ev.h_active_groups+=1;
                     ev.h_active_support_singleton+=usize::from(k==1);
                     for i in 0..k {
