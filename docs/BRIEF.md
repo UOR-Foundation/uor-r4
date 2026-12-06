@@ -3,7 +3,10 @@
 Every session reads this first, then only the card for its line in [docs/cards/](cards/README.md). It summarizes; CHARTER wins, then AGENTS, PLAN, DECISIONS, milestones.json. Status as of 5 Dec 2026, assembled by hand from PLAN, DECISIONS and the owner's directions. STATE.md and milestones.json stay the authority for numbers; if they disagree with this page, they win and this page is stale. Owner decisions are indexed in [docs/decisions/](decisions/README.md).
 
 ## Goal
-A geometric language model that replaces transformers: frontier-quality, integer-served, running in a browser on a laptop. Pre-alpha: 1 of 8 milestones (M1) complete.
+Owner, 6 Dec 2026, verbatim (only Casey sets it): "a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL / we need a working model first / then we make it frontier". A working model answers prompts coherently, runs on a laptop and is built from the project's geometry; none does yet. Pre-alpha: 1 of 8 milestones (M1) complete.
+
+## The ladder (6 Dec 2026; state in [program/OPERATING-MODEL.md](program/OPERATING-MODEL.md))
+(1) synthetic mechanism tests in minutes, (2) beat count tables on text, (3) answer prompts coherently, (4) recall told facts, (5) scale toward frontier. No unit runs above the lowest unpassed rung: **rung 1 today**, so no corpus training. Sections below dated 5 Dec describe lines that are paused or archived under this rule.
 
 ## Direction lock (Casey's words win over written acceptance text)
 - "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix comes from the project's geometry.
@@ -42,7 +45,7 @@ A geometric language model that replaces transformers: frontier-quality, integer
 
 ## How to work (five lines)
 1. `uor-harness status`. Read this brief, then your line's card.
-2. Each unit names the milestone headline it moves, today's number and the target, or it does not run. Three merged PRs with no headline change: stop and write the pivot (L-008).
+2. Each ORDER names its rung, what it closes toward a working model, its published basis and derivation, and a pre-registered gate that can fail, or it does not run. A claim stands only on a machine check (gate, test, or Lean proof in `formal/`). Three merged PRs with no headline change: stop and write the pivot (L-008).
 3. ORDER, then REPORT with negatives first. Record one row in the line's notebook.
 4. PR, your own fresh-context exact-head review, merge queue, verify on fresh main, delete branch.
 5. Before any push, origin must be UOR-Foundation/uor-r4.

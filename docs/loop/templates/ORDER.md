@@ -9,6 +9,13 @@ Base: `<short sha of origin/main when the ORDER was written>`.
 
 What this task must achieve, in the item's own done-when terms.
 
+## Ladder (all four lines, or the unit does not run)
+
+- **Rung:** <1 to 5>. Lowest unpassed rung today: <n>, from `docs/program/OPERATING-MODEL.md` section 3. They are equal, or this is support work that the unit on that rung names as its blocker: <unit>.
+- **Closes:** one sentence on the gap this closes between today's model and a working model (coherent replies, on a laptop, geometric).
+- **Basis:** published work with its measured numbers; the function of attention reproduced; the derivation by statement number (kernel, error bound, capacity bound) in `BASIS.md` beside this file or in `docs/program/READ-MATH.md`; the Lean statement in `formal/` that checks it, or one line on why Lean is not feasible.
+- **Gate:** the pre-registered test: numbers, seeds, controls, written before any run; and the planted defect that shows it fails.
+
 ## Cancel probe (run first)
 
 A quick check that the work is still needed, its result at the base, and whether the task stands.

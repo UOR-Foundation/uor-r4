@@ -1,0 +1,49 @@
+model Z0 sha256 c464a4bad27383b8d6e2b97d7b7520216d52e5e5caa8a53708c79ab7089cef84
+=== 01-hello
+PROMPT (messages): [{"role":"user","content":"Hello!"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== 02-arith
+PROMPT (messages): [{"role":"user","content":"What is 2 + 2?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== 03-qa
+PROMPT (messages): [{"role":"user","content":"What is the capital of France?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== 04-told-one-turn
+PROMPT (messages): [{"role":"user","content":"My current job is azure orchard. What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== 05-told-three-turns
+PROMPT (messages): [{"role":"user","content":"My current job is azure orchard."},{"role":"assistant","content":"Okay."},{"role":"user","content":"I currently live in violet hillside."},{"role":"assistant","content":"Okay."},{"role":"user","content":"What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== 06-rust
+PROMPT (messages): [{"role":"user","content":"Write a Rust function that adds two numbers."}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== 07-story
+PROMPT (messages): [{"role":"user","content":"Tell me a short story about a dog."}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>
+=== c1-near-job
+PROMPT (messages): [{"role":"user","content":"What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+                                                
+<<END>>

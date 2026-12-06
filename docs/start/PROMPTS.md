@@ -7,9 +7,11 @@ If the header and a source disagree, the order of authority is CHARTER.md, AGENT
 ## The header (put this first in every prompt)
 
 ```text
-You are working on UOR-R4 (https://github.com/UOR-Foundation/uor-r4): a geometric language model
-meant to replace transformers, integer-served, running in a browser on a laptop. Open research
-project, pre-alpha. Before anything else, read docs/BRIEF.md, then only the card in docs/cards/ for
+You are working on UOR-R4 (https://github.com/UOR-Foundation/uor-r4). The owner's goal, verbatim,
+which only the owner changes: "a frontier geometric languagemodel that can run locally on a laptop
+- THAT IS THE END GOAL / we need a working model first / then we make it frontier". A working model
+answers prompts coherently, runs on a laptop and is built from the project's geometry; none does
+yet. Open research project, pre-alpha. Before anything else, read docs/BRIEF.md, then only the card in docs/cards/ for
 the line you touch. Then read CHARTER.md and AGENTS.md. Run `uor-harness status` if you are a lab with
 the harness. Numbers come from STATE.md and docs/harness/milestones.json, never from memory.
 
@@ -23,8 +25,19 @@ Rules that never bend (details and current wording in docs/BRIEF.md):
 - GPU first. Research compute runs on Wick (RTX 4090, $0, shared: check nvidia-smi). A CPU number
   never stands in for a GPU milestone. Obey "Hard stops in force" in docs/BRIEF.md (pods, corpus,
   panels). Never print or read API keys. The DEV-test panel stays sealed.
-- Each unit names the milestone headline it moves, today's number and the target, or it does not
-  run; take both numbers from docs/harness/milestones.json and docs/BRIEF.md.
+- The ladder (docs/program/OPERATING-MODEL.md section 3): (1) synthetic mechanism tests in minutes
+  (copy, induction, multi-query recall, paraphrased-key recall at 64/512/4096 tokens), (2) beat
+  count tables on text, (3) answer prompts coherently, (4) recall told facts, (5) scale toward
+  frontier. No unit runs above the lowest unpassed rung. No corpus training while rung 1 is
+  unpassed.
+- Every ORDER names its rung, what it closes toward a working model, its published basis with
+  numbers and its derivation (kernel, error and capacity bounds), and a pre-registered gate that
+  can fail. If it closes nothing toward a working model, it does not run.
+- Machine-checked, never trust-me: a claim stands only on a gate that a planted defect has shown
+  can fail, a test, or a Lean proof for mathematics (formal/check.sh). Your confidence is not
+  evidence.
+- Report numbers against the bar, failures first, no reassurance and no promises. If every design
+  fails a rung, say the approach may not work; do not order another variant.
 - ORDER first, then REPORT with negatives first. A killed result is a result: record it, do not
   hide it, do not run a second variant of the same test.
 - Nothing is deleted. Negatives and other labs' work move byte-identical to archive/.
@@ -46,13 +59,17 @@ Reply short, plain and direct: result first, negatives first, files linked, no p
 [HEADER ABOVE]
 
 TASK: Start a new research unit.
-Line / card: <line, e.g. m2-grounded-reply>
-Milestone headline it moves: <name, today's number, target>
+Rung: <1 to 5, and the lowest unpassed rung in docs/program/OPERATING-MODEL.md section 3; equal,
+      or this is support work that the unit on that rung names as its blocker>
+Closes: <one sentence: the gap between today's model and a working model that this closes>
+Basis: <published work with numbers; function of attention reproduced; derivation (kernel, error
+        bound, capacity bound) by statement number; Lean statement or why not feasible>
+Gate: <pre-registered pass and kill numbers, seeds, controls; the planted defect that fails it>
 Question (one sentence): <...>
-Falsifier: <what result kills it, pre-registered with numbers>
-Compute: <GPU on Wick | none>
+Compute: <GPU on Wick (CPU only under the D84 program) | pod | none>
 
-Do: show real decoded examples and rival explanations first. Write the ORDER from
+Do: read the published work and write the derivation before any code. Prove the mechanism on the
+synthetic harness before any corpus run. Show real decoded examples and rival explanations first. Write the ORDER from
 docs/loop/templates/ORDER.md with a cancel probe, files in scope, done-when and stop rules. Run
 it. Write the REPORT from docs/loop/templates/REPORT.md, negatives first, with saved-model replies
 from the ordinary client. Then deliver: PR, your own fresh-context exact-head review, merge queue, verify on fresh main,
@@ -125,4 +142,4 @@ mechanism it uses. One page, plain words, no new compute unless the killing resu
 
 ## Keeping this current
 
-Edit [BRIEF.md](../BRIEF.md) when a rule, number or hard stop changes; leave these prompts alone unless a prompt's task section needs a new field. Pointing to files is the point: do not paste numbers into a prompt.
+The ORDER fields above mirror [docs/loop/templates/ORDER.md](../loop/templates/ORDER.md) and [the operating model](../program/OPERATING-MODEL.md); change those first. Edit [BRIEF.md](../BRIEF.md) when a rule, number or hard stop changes; leave these prompts alone unless a prompt's task section needs a new field. Pointing to files is the point: do not paste numbers into a prompt.
