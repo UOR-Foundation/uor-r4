@@ -65,6 +65,14 @@ Evidence files: `evidence/` in this folder.
 - Wick build (parity, float scan, scorer regression): hashes in `evidence/build.txt`.
 - Pod build (binary and cubin sha256, nvcc, tests, `finite` on the pod's card): added below as amendment 6a before the first full run.
 
+### 6a. Pod build (amendment, written 6 Dec before any full run)
+- Pod: Vast `vast-64344753`, 2 x NVIDIA GeForce RTX 5090 (driver 595.99.02), offer 58237350, Quebec CA, $1.775/h; record in `evidence/pod.txt`.
+- Source: PR branch at `a1ba32219` (includes `ec4f0259d`); trainer built with `UOR_NVCC_ARCH=compute_120 CUDA_DISABLE_PTX_JIT=1 cargo build --release --locked --features cuda`, nvcc 12.8.93.
+- Installed as `$W/bin/butterfly-v4`, sha256 `950eb449f57f2685c44149f7953dd456fe0bd95595f6efbc9a5e21e46735a533`; cubin `butterfly_kernels_v4.sm_120.cubin` sha256 `06d1bb3d588d76d66f1b67397f8938c8a66c344f38b6d509b2139c3fe5a5be63`.
+- `cargo test --release --locked --features cuda`: 44 passed, 0 failed.
+- Inputs on the pod match the pins in section 3 (sha256 checked after copy; no dev-test file was copied).
+- `finite` on the pod's card: PASSED, 0 diffs in every case; 12 context-row liveness lines (5760 table entries take gradient). `finite --ctx-negative-chunk-reset`: PASSED, 36,740,675 diffs, all in context-row cases (same count as on Wick). Outputs in `evidence/pod/`.
+
 ## 7. Side arm S (reported only, seed 20261128)
 Built on its own branch after arm X's pod build is frozen; nothing of S is in the binary that trains or scores X. Same table, budget, slice and command; the flag is `--context-rows-state`. Row slot i = (n − 2)·2 + p reads row `(n − 2)·2^18 + bits`, where bit k of `bits` is 1 when coordinate c(i, k) of the first layer's carry, as it stands when the position starts (after the previous position; zero at a record's first position), is greater than zero. The coordinates are the first 18 distinct values of `splitmix64(seed(n, p) XOR (0x50000 + j)) mod 1024` for j = 0, 1, 2, …:
 
