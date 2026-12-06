@@ -63,3 +63,26 @@ Bars unchanged: (1) held-out reply bits at least 2% below the model's on the sco
 Predictions: bits 3% to 8% lower; top choice right up by 2 points or more; at least 5 of 8 replies without the LaTeX opening; ANSWERED 1 of 5; replies are on the subject but wander.
 
 If bar 1 is missed again, a bag of prompt tokens does not carry the reply in any combination I can count, and I will say that the prompt must reach the prediction through a state that keeps order, which the layers as built do not provide (claude-522).
+
+## Amendment 3 (6 Dec 2026, 22:45Z): the gate run read against the bars
+
+Run 22:16Z, 47 s, Wick CPU; gate.txt sha256 a3345348…; rows counted on 320,693 records (3,092,189,690 pairs) in 4.5 s; 1,270 held-out records with a reply.
+
+Failures first.
+
+- **Bar 2 missed: 0 of 5 ANSWERED, 0 of 8 with the told prompts.** No reply contains `Paris` or `azure orchard`. All 24 replies run to the cap. Replies with the gate: `[` and 45 spaces (01); `**Short answer:** **` followed by Arabic letters (03, 04); `## 1. **Compare **project/` and box-drawing characters (05, c1); `**“I’m not a whole. **SCENE 4 — Reality (Voiceover` (07); LaTeX again (02, 06). The told fact that arm D copied in claude-530 (prompt 05) is lost with the gate.
+- Top choice right moved 44.69% to 45.17% (55,822 to 56,412 of 124,896), 0.47 points against a prediction of 2 or more.
+- The highest-lift tokens are often names and story words (`Lily`, `Sarah`, `Jake` for `What is 2 + 2?`): the bag is made of word pieces (`Fr`, `ance`, `cap`, `ital`), and pieces are shared by unrelated words.
+
+**Bar 1 met.** Held-out reply bits: model 1,944,970,924, gated 1,893,439,669, 2.65% lower (bar 2%; predicted 3 to 8%). Every bin gains: bin 0 11.6%, bin 1 19.8%, bins 2-3 10.4%, 4-7 8.1%, 8-15 5.5%, 16-31 3.9%, 32-63 2.8%, 64+ 2.0%. Every bin picked full strength (a = 512). 6 of 8 gated replies no longer open with the LaTeX box (predicted at least 5).
+
+### What the three runs rule out
+
+| Fix | Where it acts | Score effect | Everyday prompts answered |
+|---|---|---|---|
+| copy read (claude-530) | output masses | 18.4% fewer bits on text | 0 of 8 |
+| prompt rows, linear | output masses | 0.09% | 0 of 8 |
+| prompt rows, gate | output masses | 2.65% | 0 of 8 |
+| stored exchange replayed (diagnostic, exact match) | output masses | not scored | 1 of 8, a replay |
+
+Each fix changes the masses after the model has computed them. None changes what the model computes them from, which is the last four tokens. The scores improve and the replies do not, so the scores are not measuring what is missing. What is missing is a state that carries, in order, what was asked and what has been said so far, and that the prediction is computed from. The model has no such state with zero layers, and six layers as built do not supply one (claude-522). Gap 1 is therefore not closed by any counted side signal tried here, and I do not expect another of that kind to close it.
