@@ -185,7 +185,13 @@ pub fn repeat_events_seg(ids: &[u16], table: &[u64], seg: &[Option<usize>]) -> V
 /// Anchors at read time `tr`: the K events at positions <= tr with surprisal >= theta, greatest
 /// surprisal first, ties to the later event, an event whose p is already taken skipped.
 pub fn anchors(events: &[Event], tr: usize, theta: u64) -> Vec<Event> {
-    let mut c: Vec<Event> = events.iter().filter(|e| e.t <= tr && e.surprisal >= theta).copied().collect();
+    anchors_from(events, tr, theta, 0)
+}
+
+/// As `anchors`, but only events at positions >= `min_t` may become anchors (claude-510 variant Q:
+/// `min_t` = the question start, so only repeats seen inside the question hold an anchor).
+pub fn anchors_from(events: &[Event], tr: usize, theta: u64, min_t: usize) -> Vec<Event> {
+    let mut c: Vec<Event> = events.iter().filter(|e| e.t >= min_t && e.t <= tr && e.surprisal >= theta).copied().collect();
     c.sort_by(|a, b| b.surprisal.cmp(&a.surprisal).then(b.t.cmp(&a.t)));
     let mut out: Vec<Event> = Vec::with_capacity(K);
     for e in c {
@@ -392,6 +398,8 @@ pub fn find_seq(h: &[u16], n: &[u16]) -> Vec<usize> {
 pub struct Frozen {
     pub theta: u64,
     pub hash: String,
+    /// claude-510: anchors only from events inside the question (`anchor_source` = "question").
+    pub question_only: bool,
 }
 
 pub fn load_frozen(path: &str) -> R<Frozen> {
@@ -401,7 +409,12 @@ pub fn load_frozen(path: &str) -> R<Frozen> {
     if v["constants"] != constants(Some(theta)) {
         return Err(format!("{path}: its constants differ from this tool's"));
     }
-    Ok(Frozen { theta, hash: sha256_hex(&b) })
+    let question_only = match v.get("anchor_source").and_then(Value::as_str) {
+        None | Some("all") => false,
+        Some("question") => true,
+        Some(o) => return Err(format!("{path}: unknown anchor_source {o}")),
+    };
+    Ok(Frozen { theta, hash: sha256_hex(&b), question_only })
 }
 
 pub fn constants(theta: Option<u64>) -> Value {
@@ -422,6 +435,11 @@ fn anchor_hit(it: &Item, an: &[Event]) -> bool {
 
 /// `fit-theta`: the largest grid θ with anchor recall >= 98% on the real items of `dir`.
 pub fn fit_theta(dir: &str, unigram: &str, out: &str) -> R<(Value, bool)> {
+    fit_theta_src(dir, unigram, out, false)
+}
+
+/// `fit-theta` with the anchor source chosen: `question_only` = claude-510 variant Q.
+pub fn fit_theta_src(dir: &str, unigram: &str, out: &str, question_only: bool) -> R<(Value, bool)> {
     if fs::metadata(out).is_ok() {
         return Err(format!("{out} exists; θ is fixed once and never refitted"));
     }
@@ -435,7 +453,7 @@ pub fn fit_theta(dir: &str, unigram: &str, out: &str) -> R<(Value, bool)> {
         let theta = bits << SCALE_BITS;
         let (mut k, mut in_passage, mut in_question) = (0u64, 0u64, 0u64);
         for (i, ev) in &real {
-            let an = anchors(ev, i.t_read(), theta);
+            let an = anchors_from(ev, i.t_read(), theta, if question_only { i.qstart } else { 0 });
             k += u64::from(anchor_hit(i, &an));
             in_passage += an.iter().filter(|x| x.t < i.qstart).count() as u64;
             in_question += an.iter().filter(|x| x.t >= i.qstart).count() as u64;
@@ -452,6 +470,10 @@ pub fn fit_theta(dir: &str, unigram: &str, out: &str) -> R<(Value, bool)> {
     let v = json!({"tool": "claude509-census", "subcommand": "fit-theta", "inputs": inputs,
         "constants": constants(best), "theta": best, "rule": "largest grid value (4,6,..,40 bits x 2^20) with anchor recall on real items >= 98%",
         "real_items": n, "rows_without_ids": l.rows_without_ids, "grid": grid});
+    let mut v = v;
+    if question_only {
+        v["anchor_source"] = json!("question");
+    }
     write_json_new(out, &v)?;
     Ok((v, best.is_some()))
 }
@@ -489,7 +511,7 @@ pub fn rows(dir: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
         }
         let ev = it.events(&table);
         let tr = it.t_read();
-        let an = anchors(&ev, tr, theta);
+        let an = anchors_from(&ev, tr, theta, if fz.question_only { it.qstart } else { 0 });
         if !it.real {
             r3.add(an.is_empty());
             continue;
@@ -537,6 +559,7 @@ pub fn rows(dir: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
     inputs[unigram] = json!(uh);
     inputs[frozen] = json!(fz.hash);
     let v = json!({"tool": "claude509-census", "subcommand": "rows", "inputs": inputs, "constants": constants(Some(theta)),
+        "anchor_source": if fz.question_only { "question" } else { "all" },
         "frozen_sha256": fz.hash, "items": {"real": r1.1, "nosrc": r3.1, "rows_without_ids": l.rows_without_ids},
         "r1_anchor_recall": {"all": r1.v(), "hits_whose_anchor_t_ge_qstart": r1_hit_in_question, "hits": r1.0, "asked_first_written": r1_first.v(), "asked_later": r1_later.v(),
             "final_token_shared_with_other_actor": r1_shared.v(), "final_token_not_shared": r1_unshared.v()},
@@ -549,6 +572,70 @@ pub fn rows(dir: &str, unigram: &str, frozen: &str, out: &str) -> R<Value> {
         "r3_silence": {"nosrc_no_anchor_at_T": r3.v(), "real_no_anchor_at_T": real_silent.v()},
         "check3": {"asked_name_not_found_exactly_once_in_passage_at_facts_span": name_not_once,
             "asked_name_not_exactly_once_in_question_segment": {"count": name_not_once_q.len(), "ids": name_not_once_q}}});
+    write_json_new(out, &v)?;
+    Ok(v)
+}
+
+// ---------------------------------------------------------------- diag (claude-510, TRAIN only)
+
+/// `diag`: why real items miss R1 with no threshold (θ = 0), K = 4, anchors from the whole item
+/// (the claude-509 definition), and the recall of variant Q at θ = 0. Fit set only.
+pub fn diag(dir: &str, unigram: &str, out: &str) -> R<Value> {
+    if fs::metadata(out).is_ok() {
+        return Err(format!("{out} exists; outputs are never overwritten"));
+    }
+    let l = load_dir(dir)?;
+    let (table, uh) = load_table(unigram)?;
+    let (mut n, mut hit, mut hit_q) = (0u64, 0u64, 0u64);
+    let (mut crowded_q, mut crowded_passage_only, mut no_event_name_in_q, mut no_event_name_absent) = (0u64, 0u64, 0u64, 0u64);
+    let (mut miss_first, mut miss_later, mut miss_shared, mut q_event_count) = (0u64, 0u64, 0u64, 0u64);
+    let mut examples = Vec::new();
+    for it in l.items.iter().filter(|i| i.real) {
+        n += 1;
+        let ev = it.events(&table);
+        let tr = it.t_read();
+        let a = it.asked.expect("checked at load");
+        let end = it.name_end(a);
+        let f = &it.facts[a];
+        hit_q += u64::from(anchor_hit(it, &anchors_from(&ev, tr, 0, it.qstart)));
+        q_event_count += ev.iter().filter(|e| e.t >= it.qstart).count() as u64;
+        if anchor_hit(it, &anchors(&ev, tr, 0)) {
+            hit += 1;
+            continue;
+        }
+        let in_q = ev.iter().any(|e| e.p == end && e.t >= it.qstart);
+        let in_p = ev.iter().any(|e| e.p == end && e.t < it.qstart);
+        let name = &it.ids[f.name_pos..f.name_pos + f.name_len];
+        let qseg = if it.qstart <= it.qm { &it.ids[it.qstart..=it.qm] } else { &it.ids[..0] };
+        let cat = if in_q {
+            crowded_q += 1;
+            "event_in_question_crowded_out"
+        } else if in_p {
+            crowded_passage_only += 1;
+            "event_in_passage_only"
+        } else if !find_seq(qseg, name).is_empty() {
+            no_event_name_in_q += 1;
+            "name_in_question_but_event_points_elsewhere"
+        } else {
+            no_event_name_absent += 1;
+            "name_tokens_not_in_question"
+        };
+        if it.order.map_or(a == 0, |o| o == 0) { miss_first += 1 } else { miss_later += 1 }
+        miss_shared += u64::from(it.facts.iter().enumerate().any(|(j, _)| j != a && it.ids[it.name_end(j)] == it.ids[end]));
+        if examples.len() < 12 {
+            examples.push(json!({"id": it.id, "category": cat, "name_pos": f.name_pos, "name_len": f.name_len, "qstart": it.qstart, "qm": it.qm,
+                "events_t_len_p": ev.iter().map(|e| json!([e.t, e.len, e.p, e.surprisal >> SCALE_BITS])).collect::<Vec<_>>()}));
+        }
+    }
+    let mut inputs = l.hashes.clone();
+    inputs[unigram] = json!(uh);
+    let v = json!({"tool": "claude509-census", "subcommand": "diag", "inputs": inputs, "real_items": n,
+        "theta": 0, "K": K, "hits_all_sources": hit, "hits_variant_q_question_only": hit_q,
+        "events_in_question_total": q_event_count,
+        "misses": {"event_in_question_crowded_out": crowded_q, "event_in_passage_only": crowded_passage_only,
+            "name_in_question_but_event_points_elsewhere": no_event_name_in_q, "name_tokens_not_in_question": no_event_name_absent,
+            "asked_first_written": miss_first, "asked_later": miss_later, "final_token_shared_with_other_actor": miss_shared},
+        "examples_first_12_misses": examples});
     write_json_new(out, &v)?;
     Ok(v)
 }

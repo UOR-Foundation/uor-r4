@@ -345,3 +345,43 @@ fn decide_empty_sets() {
     assert_eq!(verdict_of(setn(GOOD.0, (0, 0), GOOD.2)), Verdict::Fails);
     assert_eq!(verdict_of(setn(GOOD.0, GOOD.1, (0, 0))), Verdict::Partial, "no no-source items can at best be PARTIAL");
 }
+
+// ---- claude-510: question-only anchors (variant Q) and diag
+#[test]
+fn anchors_from_drops_events_before_min_t() {
+    let ev = [Event { t: 5, len: 1, p: 2, surprisal: 90 }, Event { t: 9, len: 1, p: 4, surprisal: 50 }];
+    assert_eq!(anchors(&ev, 10, 0).len(), 2);
+    let q = anchors_from(&ev, 10, 0, 6);
+    assert_eq!(q, vec![ev[1]], "only the event at t >= 6 may be an anchor");
+    assert_eq!(anchors_from(&ev, 10, 0, 0), anchors(&ev, 10, 0));
+}
+#[test]
+fn fit_theta_q_marks_the_source_and_rows_follows_it() {
+    let (d, uni, _fz) = fixture("q");
+    let fzq = format!("{d}/frozen-q.json");
+    let (v, ok) = fit_theta_src(&d, &uni, &fzq, true).unwrap();
+    assert!(ok);
+    assert_eq!(v["anchor_source"], json!("question"));
+    for g in v["grid"].as_array().unwrap() {
+        assert_eq!(g["anchors_in_passage_t_lt_qstart"], json!(0), "no anchor from the passage in variant Q");
+    }
+    let r = rows(&d, &uni, &fzq, &format!("{d}/q.json")).unwrap();
+    assert_eq!(r["anchor_source"], json!("question"));
+    assert_eq!(r["r1_anchor_recall"]["hits"], r["r1_anchor_recall"]["hits_whose_anchor_t_ge_qstart"]);
+    let fz = format!("{d}/frozen.json");
+    assert_eq!(rows(&d, &uni, &fz, &format!("{d}/all.json")).unwrap()["anchor_source"], json!("all"));
+    fs::remove_dir_all(&d).unwrap();
+}
+#[test]
+fn diag_counts_add_up() {
+    let (d, uni, _fz) = fixture("diag");
+    let v = diag(&d, &uni, &format!("{d}/diag.json")).unwrap();
+    let m = &v["misses"];
+    let miss: u64 = ["event_in_question_crowded_out", "event_in_passage_only", "name_in_question_but_event_points_elsewhere", "name_tokens_not_in_question"]
+        .iter().map(|k| m[*k].as_u64().unwrap()).sum();
+    assert_eq!(v["real_items"], json!(2));
+    assert_eq!(v["hits_all_sources"].as_u64().unwrap() + miss, 2);
+    assert_eq!(v["hits_all_sources"], json!(2));
+    assert_eq!(v["hits_variant_q_question_only"], json!(2));
+    fs::remove_dir_all(&d).unwrap();
+}

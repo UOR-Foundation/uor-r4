@@ -8,6 +8,8 @@ const HELP: &str = "claude509-census (claude-509 session-row census; integer onl
 USAGE
   claude509-census unigram   <stream.u16> <out.u64>
   claude509-census fit-theta <a3-train-dir> <unigram.u64> <frozen.json>
+  claude509-census fit-theta-q <a3-train-dir> <unigram.u64> <frozen.json>   (claude-510: anchors only from events inside the question)
+  claude509-census diag      <a3-train-dir> <unigram.u64> <out.json>       (claude-510: why R1 misses at theta 0; fit set only)
   claude509-census rows      <extract-dir> <unigram.u64> <frozen.json> <out.json>
   claude509-census told      <conversations.jsonl> <unigram.u64> <frozen.json> <out.json>
   claude509-census base      <stream.u16> <out.json>
@@ -46,6 +48,15 @@ fn run(a: &[String]) -> Result<(), String> {
             println!("theta = {} ({} bits); written to {out}", v["theta"], v["constants"]["theta_bits"]);
             Ok(())
         }
+        ["fit-theta-q", dir, uni, out] => {
+            let (v, ok) = c::fit_theta_src(dir, uni, out, true)?;
+            if !ok {
+                return Err(format!("no θ on the grid reaches 98% anchor recall (question-only anchors); {out} records the grid with theta null"));
+            }
+            println!("theta = {} ({} bits), anchor_source question; written to {out}", v["theta"], v["constants"]["theta_bits"]);
+            Ok(())
+        }
+        ["diag", dir, uni, out] => c::diag(dir, uni, out).map(|_| println!("written {out}")),
         ["rows", dir, uni, fz, out] => c::rows(dir, uni, fz, out).map(|_| println!("written {out}")),
         ["told", conv, uni, fz, out] => c::told(conv, uni, fz, out).map(|_| println!("written {out}")),
         ["base", stream, out] => c::base(stream, out).map(|_| println!("written {out}")),
