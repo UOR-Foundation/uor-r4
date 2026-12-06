@@ -1,0 +1,18 @@
+start 2026-12-06T04:00:18Z
+i512b8-base rc=0 sha=bab0de21d4c87b07 tok/s=530 2026-12-06T04:04:03Z
+i512b8-pair rc=0 sha=bab0de21d4c87b07 tok/s=999 2026-12-06T04:06:54Z
+i512b8-off rc=0 sha=bab0de21d4c87b07 tok/s=526 2026-12-06T04:10:41Z
+RESULT i512b8 ok steps=55
+isftb8-base rc=1 sha=  2026-12-06T04:10:43Z
+isftb8-pair rc=1 sha=  2026-12-06T04:10:46Z
+isftb8-off rc=1 sha=  2026-12-06T04:10:48Z
+RESULT isftb8 STEPLOG-DIFF(off) MODEL-DIFF(off) EMPTY-STEPLOG steps=
+i512b64-base rc=0 sha=b54e0ce51e0c9627 tok/s=2621 2026-12-06T04:16:44Z
+i512b64-pair rc=0 sha=b54e0ce51e0c9627 tok/s=5204 2026-12-06T04:21:10Z
+i512b64-off rc=0 sha=b54e0ce51e0c9627 tok/s=2585 2026-12-06T04:27:24Z
+RESULT i512b64 ok steps=57
+i1024b64-base rc=0 sha=f4e20fb83406a9a4 tok/s=2555 2026-12-06T04:32:02Z
+i1024b64-pair rc=0 sha=f4e20fb83406a9a4 tok/s=6843 2026-12-06T04:34:00Z
+i1024b64-off rc=0 sha=f4e20fb83406a9a4 tok/s=4719 2026-12-06T04:36:27Z
+RESULT i1024b64 ok steps=17
+done 2026-12-06T04:36:27Z

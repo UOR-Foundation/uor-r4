@@ -1,0 +1,6 @@
+start 2026-12-06T04:11:25Z
+isftb8-base rc=0 sha=fa02af819c5eca17 tok/s=349 2026-12-06T04:19:52Z
+isftb8-pair rc=0 sha=fa02af819c5eca17 tok/s=637 2026-12-06T04:26:11Z
+isftb8-off rc=0 sha=fa02af819c5eca17 tok/s=399 2026-12-06T04:33:53Z
+RESULT isftb8 ok steps=62
+done 2026-12-06T04:33:53Z

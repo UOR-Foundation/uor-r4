@@ -61,3 +61,10 @@ The reviewer found no dependency that kills the pipeline: per-layer state (carry
 6. **Reductions.** Gradient atomics round each term before the add (lines 2747 and 2757). The saturating `total_loss` and the `dhc` and `dhf` clamps run in stage B in main's order. The per-layer backward atomics past line 2847 were not read by the reviewer; step 1 reads them before any build.
 
 Open from the review: the 3.6 s step time includes the optimizer and host time, so 7 ms per position is an upper bound. Step 1 measures the real per-position time.
+
+## Stage 2 (build), 2026-12-06: as built
+
+- Result: all four bars pass. See [REPORT.md](REPORT.md). E14-S 1.835× (bar 1.25×).
+- One change to the design above. Item 2 and item 5 of the red-team list used a per-step epoch in each flag. The build uses monotone counters instead: `flag_f` = `t + 1` and `flag_b` = `seq_len − ti`, zeroed by a host memset before each paired launch, so no epoch or stale-flag case exists. Each wait is bounded at 120 s and ends the step with `E14-PAIR-TIMEOUT`.
+- The residency check uses the occupancy API and the SM count: the pair launches only if `batch ≤ min(max_batch, SMs × blocks per SM ÷ 2)`. At batch 256 on a 4090 it falls back.
+- The planted defects were applied by editing the kernel with `sed` on Wick, not by a switch in the merged code.

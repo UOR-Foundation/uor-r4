@@ -1,0 +1,7 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4325690 E1_all=6048928 E1_nov=4278172 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 15/15 gstep=15] win_loss_q15=1809373 st_loss_q15=1809373 tok/s=1095 lr_q8=8192
+[v4 stage 1 DONE in 56s] chat-v0-p2=3901751 top1=29‰ E1_all=5389477 E1_nov=4010922 shuf_delta=43676 gold_eos=0/82 win_mid=1809373 win_last=1809373
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /home/callard/work/claude/c512b/planted/run-nobosfilter/snap/stage1.uorbfy04 sha256=0fada0e181eec466a0a2866ee345aa64245cb87858a90f40ab2a609bf2d2d0ed
+Saved /home/callard/work/claude/c512b/planted/run-nobosfilter/model.uorbfy04 (20605530 B, sha256=0fada0e181ee) & /home/callard/work/claude/c512b/planted/run-nobosfilter/report.json

@@ -1,0 +1,7 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4344190 E1_all=6035507 E1_nov=4287901 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 17/17 gstep=17] win_loss_q15=1736349 st_loss_q15=1736349 tok/s=2585 lr_q8=8192
+[v4 stage 1 DONE in 215s] chat-v0-p2=3790301 top1=31‰ E1_all=5186010 E1_nov=3909673 shuf_delta=14133 gold_eos=0/82 win_mid=1736349 win_last=1736349
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /home/callard/work/claude/c512b/ident/i512b64-off/snap/stage1.uorbfy04 sha256=b54e0ce51e0c9627d282a667fe3e493ebcb55bbddd6c413892659f9d654d03a3
+Saved /home/callard/work/claude/c512b/ident/i512b64-off/model.uorbfy04 (20605530 B, sha256=b54e0ce51e0c) & /home/callard/work/claude/c512b/ident/i512b64-off/report.json

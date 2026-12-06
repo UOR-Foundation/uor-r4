@@ -386,6 +386,9 @@ pub mod gpu {
 
     pub const INT_V4_CUBIN_BYTES: &[u8] = include_bytes!(env!("BFY_V4_INT_CUBIN"));
 
+    /// Words of pair control per sequence in `d_pair_ctl` (mirror of `PAIR_CTL_WORDS` in the kernel).
+    pub const PAIR_CTL_WORDS: usize = 32;
+
     /// Mirror of `kv_ws32_len` in the kernel source (claude-457); `heads` is 1 or 4 (claude-474).
     pub fn kv_ws32_len(max_seq: usize, dim: usize, keep: bool, heads: usize) -> usize {
         let steps = if keep { max_seq } else { 1 };
@@ -535,6 +538,13 @@ pub mod gpu {
         pub d_attn_state: CudaSlice<i32>,
         pub d_attn_ws32: CudaSlice<i32>,
         pub d_attn_ws64: CudaSlice<i64>,
+        /// E14 (claude-513): handoff slots of the block pair, `[pair][forward, backward][seq][dim]`.
+        pub d_pair_hand: CudaSlice<i32>,
+        /// Pair counters: word 0 is the error word, then `PAIR_CTL_WORDS` per pair; cleared per launch.
+        pub d_pair_ctl: CudaSlice<u32>,
+        /// Most sequences one paired launch can hold: every block of every pair must be resident at
+        /// once (SMs times blocks per SM, halved), or the pair deadlocks. 0 = the pair is off.
+        pub pair_capacity: usize,
         pub max_batch: usize,
         pub max_seq_len: usize,
         pub slices: V4AdamWSliceTable,
@@ -635,11 +645,13 @@ pub mod gpu {
                 }
             };
             let attn_ring_bits = ceil_log2(512 + max_seq_len);
+            // The attention scratch is doubled: with the block pair each role has its own (index
+            // `2 * pair + role`), and the one-block kernel uses the first half as before.
             let (a_st, a32, a64) = if attn_mask != 0 {
                 (
                     max_batch * attn_state_len(attn_blocks, attn_ring_bits),
-                    max_batch * attn_ws32_len(model.cfg.dim, attn_blocks, max_seq_len),
-                    max_batch * attn_ws64_len(attn_blocks, max_seq_len),
+                    2 * max_batch * attn_ws32_len(model.cfg.dim, attn_blocks, max_seq_len),
+                    2 * max_batch * attn_ws64_len(attn_blocks, max_seq_len),
                 )
             } else {
                 (1, 1, 1)
@@ -660,6 +672,29 @@ pub mod gpu {
             };
             let d_kv_ws32 = stream.alloc_zeros::<i32>(kv32).map_err(|e| e.to_string())?;
             let d_kv_ws64 = stream.alloc_zeros::<i64>(kv64).map_err(|e| e.to_string())?;
+
+            // E14 (claude-513): how many sequences one paired launch can hold. Each pair is two
+            // blocks that wait on each other, so every block must be resident at once: the
+            // occupancy API says how many blocks per SM, and a launch past that falls back to the
+            // one-block kernel. `UOR_BFY_PAIR=0` turns the pair off (A/B arms and bisecting).
+            let pair_off = std::env::var("UOR_BFY_PAIR").map(|v| v == "0").unwrap_or(false);
+            let pair_capacity = if pair_off || model.cfg.layers < 2 {
+                0usize
+            } else {
+                let threads = (model.cfg.dim as u32).min(256);
+                let per_sm = fn_fwd_bwd
+                    .occupancy_max_active_blocks_per_multiprocessor(threads, 0, None)
+                    .map_err(|e| format!("occupancy query failed: {e}"))? as usize;
+                let sms = ctx
+                    .attribute(cudarc::driver::sys::CUdevice_attribute::CU_DEVICE_ATTRIBUTE_MULTIPROCESSOR_COUNT)
+                    .map_err(|e| format!("SM count query failed: {e}"))? as usize;
+                (sms * per_sm / 2).min(max_batch)
+            };
+            let hand_len = if pair_capacity > 0 { pair_capacity * 2 * max_seq_len * model.cfg.dim } else { 1 };
+            let d_pair_hand = stream.alloc_zeros::<i32>(hand_len).map_err(|e| e.to_string())?;
+            let d_pair_ctl = stream
+                .alloc_zeros::<u32>(PAIR_CTL_WORDS * (1 + pair_capacity.max(1)))
+                .map_err(|e| e.to_string())?;
 
             let mut engine = Self {
                 ctx,
@@ -699,6 +734,9 @@ pub mod gpu {
                 d_attn_state,
                 d_attn_ws32,
                 d_attn_ws64,
+                d_pair_hand,
+                d_pair_ctl,
+                pair_capacity,
                 max_batch,
                 max_seq_len,
                 slice_frozen: vec![false; flat.slices.offsets.len()],
@@ -821,8 +859,15 @@ pub mod gpu {
             let reset_u32 = u32::from(reset_on_bos);
             let threads = dim.min(256);
 
+            // E14 (claude-513): one block pair per sequence when every block of every pair is
+            // resident at once; otherwise the one-block kernel, as before.
+            let paired = self.pair_capacity > 0 && batch_size <= self.pair_capacity;
+            let pair_on = u32::from(paired);
+            if paired {
+                self.stream.memset_zeros(&mut self.d_pair_ctl).map_err(|e| e.to_string())?;
+            }
             let cfg = LaunchConfig {
-                grid_dim: (batch_size as u32, 1, 1),
+                grid_dim: ((if paired { 2 * batch_size } else { batch_size }) as u32, 1, 1),
                 block_dim: (threads, 1, 1),
                 shared_mem_bytes: 0,
             };
@@ -865,9 +910,21 @@ pub mod gpu {
             b.arg(&mut self.d_attn_state);
             b.arg(&mut self.d_attn_ws32);
             b.arg(&mut self.d_attn_ws64);
+            b.arg(&pair_on);
+            b.arg(&mut self.d_pair_hand);
+            b.arg(&mut self.d_pair_ctl);
             #[allow(unsafe_code)]
             unsafe {
                 b.launch(cfg).map_err(|e| format!("launch bfy_v4_batch_fwd_bwd: {e}"))?;
+            }
+            if paired {
+                let ctl = self.stream.clone_dtoh(&self.d_pair_ctl).map_err(|e| e.to_string())?;
+                if ctl[0] != 0 {
+                    return Err(format!(
+                        "E14-PAIR-TIMEOUT: a block of a layer-pipeline pair waited past its limit for its partner (error word {}); the step is void",
+                        ctl[0]
+                    ));
+                }
             }
             let h_loss = self.stream.clone_dtoh(&d_loss).map_err(|e| e.to_string())?;
             let h_sup = self.stream.clone_dtoh(&d_sup).map_err(|e| e.to_string())?;
