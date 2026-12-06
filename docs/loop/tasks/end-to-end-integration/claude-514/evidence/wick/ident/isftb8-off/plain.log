@@ -1,0 +1,11 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4321150 E1_all=6028095 E1_nov=4275423 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/2 (pretrain_stage_1_all_non_bos) 7/7 gstep=7] win_loss_q15=1853489 st_loss_q15=1853489 tok/s=322 lr_q8=8192
+[v4 stage 1 DONE in 88s] chat-v0-p2=4095480 top1=30‰ E1_all=5640650 E1_nov=4128187 shuf_delta=70726 gold_eos=0/82 win_mid=1853489 win_last=1853489
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /home/callard/work/claude/c512b/ident/isftb8-off/snap/stage1.uorbfy04 sha256=a960991501c55e0a9f324be92b19c9397f30af2dabad2dc2d0684e97d5f5a6c8
+  [v4 stage 2/2 (sft_answer_only_eos4x) 15/15 gstep=22] win_loss_q15=1784039 st_loss_q15=1784039 tok/s=399 lr_q8=256
+[v4 stage 2 DONE in 153s] chat-v0-p2=4009067 top1=31‰ E1_all=5532042 E1_nov=4076415 shuf_delta=42483 gold_eos=0/82 win_mid=1784039 win_last=1784039
+[v4 stage 2] givens_table_stale=0
+[v4 save] stage 2 /home/callard/work/claude/c512b/ident/isftb8-off/snap/stage2.uorbfy04 sha256=fa02af819c5eca17c76ed2d4acc9d10b3c4f88c952702fc1ddff3a9e8353ed51
+Saved /home/callard/work/claude/c512b/ident/isftb8-off/model.uorbfy04 (20605530 B, sha256=fa02af819c5e) & /home/callard/work/claude/c512b/ident/isftb8-off/report.json

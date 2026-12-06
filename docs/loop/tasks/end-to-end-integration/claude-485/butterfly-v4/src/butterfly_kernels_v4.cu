@@ -2309,6 +2309,71 @@ __device__ void block_attn_backward(
     __syncthreads();
 }
 
+// ---------------------------------------------------------------------------
+// E14 (claude-513): the layer-pipelined block pair. With `pair_on`, sequence `s` runs on blocks
+// `2s` (role A: embedding and layers [0, layers/2)) and `2s+1` (role B: layers [layers/2, layers),
+// the read, the heads and the loss). The only value that crosses the split inside a position is
+// the trunk vector (`s_x` forward, `s_dx` backward); it travels through one global slot per
+// position and direction, published by a monotone counter. Every reduction stays an integer
+// atomic and every layer runs the same instructions on the same inputs as in the one-block
+// kernel, so the weights, the gradients and the loss are bit-identical to it.
+// ---------------------------------------------------------------------------
+#define PAIR_CTL_WORDS 32U          // per pair: [0] forward count, [16] backward count
+#define PAIR_TIMEOUT_NS 120000000000ULL   // a wait longer than this is a deadlock (not co-resident)
+
+__device__ __forceinline__ uint32_t pair_ld_acquire(const uint32_t* p) {
+    uint32_t v;
+    asm volatile("ld.acquire.gpu.global.u32 %0, [%1];" : "=r"(v) : "l"(p) : "memory");
+    return v;
+}
+
+__device__ __forceinline__ void pair_st_release(uint32_t* p, uint32_t v) {
+    asm volatile("st.release.gpu.global.u32 [%0], %1;" : : "l"(p), "r"(v) : "memory");
+}
+
+__device__ __forceinline__ uint64_t pair_globaltimer() {
+    uint64_t t;
+    asm volatile("mov.u64 %0, %%globaltimer;" : "=l"(t));
+    return t;
+}
+
+// Block-wide: thread 0 spins until `*flag >= need`; every thread returns whether the pair is
+// still healthy (false once any wait in the launch has timed out, `err` word 0 of `pair_ctl`).
+__device__ __forceinline__ bool pair_wait_ge(const uint32_t* flag, uint32_t need, uint32_t* err, uint32_t tid) {
+    __shared__ uint32_t s_pair_ok;
+    if (tid == 0U) {
+        uint64_t t0 = 0ULL;
+        uint32_t ok = 1U;
+        while (pair_ld_acquire(flag) < need) {
+            if (pair_ld_acquire(err) != 0U) {
+                ok = 0U;
+                break;
+            }
+            uint64_t now = pair_globaltimer();
+            if (t0 == 0ULL) {
+                t0 = now;
+            } else if (now - t0 > PAIR_TIMEOUT_NS) {
+                atomicCAS(err, 0U, 1U);
+                ok = 0U;
+                break;
+            }
+            __nanosleep(64);
+        }
+        s_pair_ok = ok;
+    }
+    __syncthreads();
+    return s_pair_ok != 0U;
+}
+
+// Block-wide: publishes `count` on `flag` once every thread's stores before the call are visible.
+__device__ __forceinline__ void pair_publish(uint32_t* flag, uint32_t count, uint32_t tid) {
+    __threadfence();
+    __syncthreads();
+    if (tid == 0U) {
+        pair_st_release(flag, count);
+    }
+}
+
 extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     const int16_t* __restrict__ weights,
     const uint16_t* __restrict__ vocab_perm,
@@ -2346,15 +2411,27 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     uint64_t attn_off,                           // offset of the attention stack in `weights` and `grads`
     uint32_t attn_ring_bits,                     // log2 of each ring, >= log2(ATTN_WINDOW + max_seq_len)
     int32_t* __restrict__ attn_state,            // [batch_size * attn_state_len] (in/out persistent!)
-    int32_t* __restrict__ attn_ws32,             // [batch_size * attn_ws32_len]
-    int64_t* __restrict__ attn_ws64              // [batch_size * attn_ws64_len]
+    int32_t* __restrict__ attn_ws32,             // [batch_size * attn_ws32_len]; 2x with `pair_on`
+    int64_t* __restrict__ attn_ws64,             // [batch_size * attn_ws64_len]; 2x with `pair_on`
+    uint32_t pair_on,                            // 1 = E14: a block pair per sequence (grid = 2 * batch_size)
+    int32_t* __restrict__ pair_hand,             // [batch_size * 2 * max_seq_len * dim]: forward, then backward slots
+    uint32_t* __restrict__ pair_ctl              // [PAIR_CTL_WORDS * (1 + batch_size)]: word 0 = error, then per pair
 ) {
-    uint32_t b_idx = blockIdx.x;
+    const bool paired = pair_on != 0U;
+    const uint32_t b_idx = paired ? (blockIdx.x >> 1) : blockIdx.x;
+    // Role A (0): the embedding and layers [0, split). Role B (1): layers [split, layers), the read,
+    // the heads and the loss. The one-block kernel is both roles with split = 0 and layers = layers.
+    const uint32_t pair_role = paired ? (blockIdx.x & 1U) : 0U;
+    const uint32_t l_split = layers >> 1;
+    const uint32_t l_lo = (paired && pair_role == 1U) ? l_split : 0U;
+    const uint32_t l_hi = (paired && pair_role == 0U) ? l_split : layers;
+    const bool run_embed = !paired || pair_role == 0U;
+    const bool run_head = !paired || pair_role == 1U;
     uint32_t tid = threadIdx.x;
     uint32_t bdim = blockDim.x;
     uint32_t tok_len = batch_lens[b_idx];
     if (tok_len < 2U) {
-        if (tid == 0U) {
+        if (tid == 0U && run_head) {
             out_seq_loss[b_idx] = 0ULL;
             out_seq_sup[b_idx] = 0ULL;
         }
@@ -2409,7 +2486,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     kv_ms.has_prev = false;
     kv_ms.advance = (kv_on & 4U) != 0U;
     kv_ms.reset_votes = true;
-    if (kv_on != 0U) {
+    if (kv_on != 0U && run_head) {
         size_t n64 = kv_ws64_len(max_seq_len, dim, 1U, kv_heads);
         for (size_t i = tid; i < n64; i += bdim) {
             kvw_seq.dc[i] = 0LL;
@@ -2459,8 +2536,11 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     int32_t* attn_hdr = attn_state + (size_t)b_idx * attn_state_len(attn_nb, attn_ring_bits);
     int32_t* attn_rings = attn_hdr + 2;
     size_t attn_ring_stride = ((size_t)1 << attn_ring_bits) * ATTN_ENTRY;
-    int32_t* attn_w32 = attn_ws32 + (size_t)b_idx * attn_ws32_len(dim, attn_nb, max_seq_len);
-    int64_t* attn_w64 = attn_ws64 + (size_t)b_idx * attn_ws64_len(attn_nb, max_seq_len);
+    // Each role of a pair has its own scratch, picks and `dk`/`dv` (index `2 * pair + role`); the
+    // rings and the header stay per sequence, and a layer's ring belongs to the role that owns it.
+    const size_t attn_ws_idx = paired ? ((size_t)b_idx * 2U + pair_role) : (size_t)b_idx;
+    int32_t* attn_w32 = attn_ws32 + attn_ws_idx * attn_ws32_len(dim, attn_nb, max_seq_len);
+    int64_t* attn_w64 = attn_ws64 + attn_ws_idx * attn_ws64_len(attn_nb, max_seq_len);
     AttnScr attn_sc = attn_scr(attn_w32, attn_w64, dim);
     int32_t* attn_picks = attn_w32 + attn_scr32_len(dim);
     int64_t* attn_dk = attn_w64 + ATTN_SCR64;
@@ -2488,6 +2568,14 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     int64_t half_head_i64 = 1LL << (total_head_shift - 1U);
     uint32_t eos_shift = (sft_eos_shift > 4U) ? 4U : sft_eos_shift;
 
+    // The pair's handoff slots (one per position and direction, never reused within a launch) and
+    // its two monotone counters; both are zero at launch (the host clears them).
+    int32_t* hand_f = pair_hand + (size_t)b_idx * 2U * (size_t)max_seq_len * dim;
+    int32_t* hand_b = hand_f + (size_t)max_seq_len * dim;
+    uint32_t* pair_err = pair_ctl;
+    uint32_t* flag_f = pair_ctl + (size_t)PAIR_CTL_WORDS * (1U + b_idx);
+    uint32_t* flag_b = flag_f + 16;
+
     // -------------------- FORWARD PASS --------------------
     // Note: `init_shift_gl` is preserved untouched during forward & backward, and updated
     // to the exiting 7-tap `shift_state` at the very end of this kernel.
@@ -2501,7 +2589,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             kv_ms.start = kv_ms.n_entries;
             kv_ms.has_prev = false;
             kv_ms.reset_votes = true;
-            for (uint32_t l = 0U; l < layers; ++l) {
+            for (uint32_t l = l_lo; l < l_hi; ++l) {
                 int32_t* carry_l = carry_gl + (size_t)l * dim;
                 for (uint32_t d = tid; d < dim; d += bdim) {
                     carry_l[d] = 0;
@@ -2510,15 +2598,24 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             __syncthreads();
         }
 
-        uint32_t inp_slot = (uint32_t)vocab_perm[(uint32_t)toks[t]];
-        const int16_t* emb_row = embeddings + (size_t)inp_slot * dim;
-        for (uint32_t d = tid; d < dim; d += bdim) {
-            s_x[d] = (int32_t)emb_row[d];
+        if (run_embed) {
+            uint32_t inp_slot = (uint32_t)vocab_perm[(uint32_t)toks[t]];
+            const int16_t* emb_row = embeddings + (size_t)inp_slot * dim;
+            for (uint32_t d = tid; d < dim; d += bdim) {
+                s_x[d] = (int32_t)emb_row[d];
+            }
+            __syncthreads();
+            block_fwht_inplace_q15(s_x, (int64_t*)s_work_pair, dim, stages);
+        } else {
+            // Role B: position `t` of the trunk vector after layer `l_split - 1`, from role A.
+            if (!pair_wait_ge(flag_f, t + 1U, pair_err, tid)) return;
+            for (uint32_t d = tid; d < dim; d += bdim) {
+                s_x[d] = __ldcg(&hand_f[(size_t)t * dim + d]);
+            }
+            __syncthreads();
         }
-        __syncthreads();
-        block_fwht_inplace_q15(s_x, (int64_t*)s_work_pair, dim, stages);
 
-        for (uint32_t l = 0U; l < layers; ++l) {
+        for (uint32_t l = l_lo; l < l_hi; ++l) {
             LayerV4Offsets lo = compute_layer_v4_offsets(
                 dim, stages, reglu_branches, pkm_heads, sub_keys, pkm_head_dim, pkm_key_dim, l
             );
@@ -2657,6 +2754,15 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             __syncthreads();
         }
 
+        if (!run_head) {
+            // Role A: hand position `t` to role B and go on to the next position.
+            for (uint32_t d = tid; d < dim; d += bdim) {
+                hand_f[(size_t)t * dim + d] = s_x[d];
+            }
+            pair_publish(flag_f, t + 1U, tid);
+            continue;
+        }
+
         if (kv_on != 0U) {
             uint32_t kv_slot = (uint32_t)vocab_perm[(uint32_t)toks[t]];
             block_kv_read_forward(s_x, kv_wt, embeddings + (size_t)kv_slot * dim, kvw_seq, kv_ms, t, (uint32_t)toks[t], kv_copy,
@@ -2763,13 +2869,13 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
         }
     }
 
-    if (tid == 0U) {
+    if (tid == 0U && run_head) {
         out_seq_loss[b_idx] = total_loss;
         out_seq_sup[b_idx] = sup_count;
     }
 
     // -------------------- BACKWARD BPTT PASS --------------------
-    for (uint32_t l = 0U; l < layers; ++l) {
+    for (uint32_t l = l_lo; l < l_hi; ++l) {
         for (uint32_t d = tid; d < dim; d += bdim) {
             dh_carry_gl[(size_t)l * dim + d] = 0;
         }
@@ -2794,9 +2900,20 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             }
         }
 
+        if (!run_head) {
+            // Role A: the gradient on the trunk vector after layer `l_split - 1` is role B's `s_dx`
+            // for this position; B publishes `seq_len - ti` once it has written slot `ti`.
+            if (!pair_wait_ge(flag_b, seq_len - (uint32_t)ti, pair_err, tid)) return;
+            for (uint32_t d = tid; d < dim; d += bdim) {
+                s_dx[d] = __ldcg(&hand_b[(size_t)t * dim + d]);
+            }
+            __syncthreads();
+        }
+        // The heads and the read run on role B alone (the one block of the unpaired kernel too).
         const int32_t* x_pre_slot = saved_x_pre + (size_t)t * dim;
         const int32_t* dhc_slot = saved_dh_coarse + (size_t)t * dim;
         const int32_t* dhf_slot = saved_dh_fine + (size_t)t * dim;
+        if (run_head) {
         for (uint32_t d = tid; d < dim; d += bdim) {
             s_x[d] = x_pre_slot[d];
         }
@@ -2835,8 +2952,9 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             __syncthreads();
             block_kv_read_backward(s_dx, (kv_on & 8U) != 0U, kv_wt, g_kv, kvw_seq, t, kv_copy, (__int128*)s_red128, &s_inv_tmp, &s_dot_d3_tmp, dim, stages);
         }
+        }
 
-        for (int li = (int)layers - 1; li >= 0; --li) {
+        for (int li = (int)l_hi - 1; li >= (int)l_lo; --li) {
             uint32_t l = (uint32_t)li;
             LayerV4Offsets lo = compute_layer_v4_offsets(
                 dim, stages, reglu_branches, pkm_heads, sub_keys, pkm_head_dim, pkm_key_dim, l
@@ -3223,6 +3341,15 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
             __syncthreads();
         }
 
+        if (!run_embed) {
+            // Role B: the gradient on the trunk vector after layer `l_split - 1`, for role A.
+            for (uint32_t d = tid; d < dim; d += bdim) {
+                hand_b[(size_t)t * dim + d] = s_dx[d];
+            }
+            pair_publish(flag_b, seq_len - (uint32_t)ti, tid);
+            continue;
+        }
+
         block_fwht_inplace_q15(s_dx, (int64_t*)s_work_pair, dim, stages);
         uint32_t inp_slot = (uint32_t)vocab_perm[(uint32_t)toks[t]];
         size_t base_emb = (size_t)inp_slot * dim;
@@ -3233,7 +3360,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     }
 
     // Update persistent exiting `shift_state` (7 taps, descending tap index so in-place shift is exact!).
-    for (uint32_t l = 0U; l < layers; ++l) {
+    for (uint32_t l = l_lo; l < l_hi; ++l) {
         int32_t* sh_l = init_shift_gl + (size_t)l * (size_t)SHIFT_HIST_LEN_V4 * dim;
         for (int tap_idx = SHIFT_HIST_LEN_V4 - 1; tap_idx >= 0; --tap_idx) {
             int src_t = (int)seq_len - 1 - tap_idx;
@@ -3258,7 +3385,7 @@ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
     }
     // The attention header moves past this window (claude-485): the next call's window starts
     // here, and a BOS inside this one is where its reads start.
-    if (attn_mask != 0U && tid == 0U) {
+    if (attn_mask != 0U && tid == 0U && run_embed) {
         attn_hdr[0] = (int32_t)(attn_ws_start + seq_len);
         attn_hdr[1] = (int32_t)attn_bos;
     }

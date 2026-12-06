@@ -1,0 +1,5 @@
+start 2026-12-06T04:37:49Z
+nowait rc=0 STEPLOG-DIFFERS-caught first-diff: /home/callard/work/claude/c512b/planted/run-nowait/steps.log /home/callard/work/claude/c512b/ident/i512b8-base/steps.log differ: byte 19, line 1 2026-12-06T04:42:23Z
+slotprev rc=0 STEPLOG-DIFFERS-caught first-diff: /home/callard/work/claude/c512b/planted/run-slotprev/steps.log /home/callard/work/claude/c512b/ident/i512b8-base/steps.log differ: byte 19, line 1 2026-12-06T04:45:22Z
+nobosfilter rc=0 STEPLOG-DIFFERS-caught first-diff: /home/callard/work/claude/c512b/planted/run-nobosfilter/steps.log /home/callard/work/claude/c512b/ident/i512b8-base/steps.log differ: byte 19, line 1 2026-12-06T04:47:59Z
+done 2026-12-06T04:47:59Z
