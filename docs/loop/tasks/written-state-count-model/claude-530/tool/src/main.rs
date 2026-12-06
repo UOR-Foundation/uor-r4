@@ -1190,7 +1190,8 @@ fn main() {
             Some("fit") => cmd_fit(&a),
             Some("score") => cmd_score(&a),
             Some("chat") => cmd_chat(&a),
-            _ => Err("usage: claude530-decoder fit|score|chat --flag value ...".into()),
+            Some("recall") => recall::cmd_recall(&a),
+            _ => Err("usage: claude530-decoder fit|score|chat|recall --flag value ...".into()),
         }
     };
     if let Err(e) = run() {
@@ -1199,5 +1200,6 @@ fn main() {
     }
 }
 
+mod recall;
 #[cfg(test)]
 mod tests;
