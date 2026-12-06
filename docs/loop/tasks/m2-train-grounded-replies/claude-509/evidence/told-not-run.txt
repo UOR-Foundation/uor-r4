@@ -1,0 +1,11 @@
+claude-509 R4 (told-fact slice): NOT RUN (6 Dec 2026, Wick)
+
+`told` needs a conversations.jsonl with one object per line {"ids":[..], "reply_spans":[[s,e),..], "user_spans":[[s,e),..]}
+(census/src/main.rs HELP, NOTES.md item 7). No such file was found for c0's told-fact slice:
+  - find for conversations*.jsonl (depth 6) under ~/work/claude, /mnt/plexpool/uor-r4-archive and
+    /mnt/plexpool/uor-r4-corpus printed no match in about four minutes; I stopped it (my own pid) before it
+    finished, so the search is incomplete, not exhaustive. find compares names only; no file content was read.
+  - grep -rl "reply_spans" over *.jsonl in ~/work/claude/c454, c506, c508 and /mnt/plexpool/uor-r4-archive/c506: no match.
+The operator brief forbids writing a converter. Independently, `told` also needs unigram.u64 and frozen.json,
+neither of which exists (see stream-format-stop.txt). ORDER stop list: "the told-fact slice cannot be identified
+with certainty (then R4 is "not run")". R4 enters no decision.

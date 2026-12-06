@@ -1,0 +1,39 @@
+claude-509 operator stop: the two raw token streams carry a 64-byte UORT header (6 Dec 2026, Wick)
+
+The census tool reads "token ids as little-endian u16, no header" (census/src/main.rs HELP; lib.rs read_u16_stream
+has no header handling). Both streams named for this run are u16 little-endian ids behind a 64-byte header:
+
+S250 TRAIN slice (c0's 250M-token slice, unit claude-506)
+  path    /mnt/plexpool/uor-r4-archive/c506/out/S250.tokens.u16
+  bytes   499975842
+  sha256  afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264   (equals slice_sha256 in S250.slice.json)
+  header  magic "UORT", u32le@4 = 1, u64le@8 = 249987889 (= slice_tokens), u64le@16 = 4096; bytes 24..64 zero (xxd)
+  S250.slice.json header_note: "bytes 0..64 are the source UORT header with the token count at 8..16 replaced"
+  (bytes - 64) / 2 = 249987889
+  sha256 of bytes 64.. (tail -c +65, computed on a pipe, nothing written)
+          2f95f28ad80ac95d726edf122a09fd4a843e7388acd0f4d4db97feb0d0f0059d
+
+DEV-tune stream (unit claude-420)
+  path    /mnt/plexpool/uor-r4-corpus/runs/20261120-pruned-r-fit-37/tune/c420/dev-tune.tokens.u16
+  bytes   21620238
+  sha256  75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a   (equals dev-tune.json files[0].sha256)
+  header  magic "UORT", u32le@4 = 1, u64le@8 = 10810087 (= dev-tune.json tokens; targets 10807417, records 2670), u64le@16 = 4096
+  (bytes - 64) / 2 = 10810087
+  sha256 of bytes 64.. (tail -c +65, computed on a pipe, nothing written)
+          27099bbe04ef63a216fe7e0200c4c01bbb9b5c8cb2bca42682861c1a1809eddd
+
+What was run
+  $ claude509-census unigram /mnt/plexpool/uor-r4-archive/c506/out/S250.tokens.u16 ~/work/claude/c509/out/unigram.u64
+  error: token stream: token id 20309 at position 0 is not below 4096
+  exit 2, no output written.            (20309 = 0x4F55 = the bytes "UO" of the magic)
+
+What was not run, and why
+  unigram on a stripped copy: not run. Stripping the header is a substitute input the operator brief forbids.
+  base on dev-tune.tokens.u16: not run. `base` has no vocabulary check, so it would count the 32 header
+    words as tokens without an error and write a base.json that can never be overwritten.
+  fit-theta, rows (a3-val, a3j), decide: not run. Each needs unigram.u64. Theta is NOT frozen; no frozen.json exists.
+  No A3 TRAIN, A3 validation or A3J row was read by the census tool. Only sha256sum, wc and jq .kind touched them.
+
+To continue, one of these has to be decided by the unit's author, in writing, before theta is fitted
+  (a) operator strips the header to a scratch file outside git (tail -c +65) and records the payload sha256 above; or
+  (b) the tool learns to read the UORT header (a source change, so not the operator's).
