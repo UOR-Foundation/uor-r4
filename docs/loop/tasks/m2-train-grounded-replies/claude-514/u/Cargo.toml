@@ -16,3 +16,6 @@ uor-r4-tokenizer = { path = "../../../../../../crates/uor-r4-tokenizer" }
 # The synthetic end-to-end test runs the fixed 2,000-step Adam recipe; build tests optimised.
 [profile.test]
 opt-level = 3
+
+[features]
+d1024 = []

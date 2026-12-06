@@ -7,7 +7,7 @@ Written before any real input was read. The ORDER's "Red-team revision" is the s
 - Tokenizer: sha256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377 (the tool refuses any other).
 - Model, gated: `f0` (sha256 8b67ccef…, recorded in full by `extract`). Reported beside it, same commands: claude-468 s5000 and Stage 2 `stage5`.
 
-## Commands (binary `claude514-ceiling`, built with `cargo build --release` in `claude-514/u`)
+## Commands (binary `claude514-ceiling`, built with `cargo build --release` in `claude-514/u`; for the 1,024-wide models `f0` and claude-468, `cargo build --release --features d1024`, added 6 Dec after `extract` stopped on a width assertion with no number produced)
 ```
 extract   --model <UORBFY04> --tokenizer <json> --dialogs <json> --out <dir>
 selfcheck --dir <dir> --model <UORBFY04> --tokenizer <json> --dialogs <json>

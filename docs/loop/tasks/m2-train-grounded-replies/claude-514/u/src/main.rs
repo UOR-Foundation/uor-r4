@@ -20,8 +20,10 @@ use uor_r4_tokenizer::{
 };
 
 const D: usize = KV_KEY_DIM;
-const DIM: usize = 512;
-const STAGES: usize = 9;
+/// Model width. The claude-499 snapshot (`stage5`) is 512 wide; `f0` and the claude-468 files
+/// are 1,024 wide: build with `--features d1024` for those.
+const DIM: usize = if cfg!(feature = "d1024") { 1024 } else { 512 };
+const STAGES: usize = DIM.trailing_zeros() as usize;
 const NSH: usize = STAGES * DIM / 2; // shears per lifting butterfly
 const NLIN: usize = 2 * NSH + DIM; // parameters per ButterflyLinear
 const T_SHA: &str = "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
