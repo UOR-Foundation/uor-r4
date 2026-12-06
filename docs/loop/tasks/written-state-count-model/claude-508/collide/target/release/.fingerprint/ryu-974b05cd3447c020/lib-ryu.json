@@ -1,1 +1,0 @@
-{"rustc":12019306335353385202,"features":"[]","declared_features":"[\"no-panic\", \"small\"]","target":13763186580977333631,"profile":1369601567987815722,"path":3495067253630387698,"deps":[],"local":[{"CheckDepInfo":{"dep_info":"release/.fingerprint/ryu-974b05cd3447c020/dep-lib-ryu","checksum":false}}],"rustflags":[],"config":9396254390672932401,"compile_kind":0}
