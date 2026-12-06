@@ -1,0 +1,144 @@
+{"seed":20261128,"task":"COPY","len":64,"reader":"R1 session rows","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261128,"task":"COPY","len":512,"reader":"R1 session rows","ok":12650,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261128,"task":"COPY","len":4096,"reader":"R1 session rows","ok":16360,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261128,"task":"COPY","len":64,"reader":"R2 sign-keyed 2^12","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":196608}
+{"seed":20261128,"task":"COPY","len":512,"reader":"R2 sign-keyed 2^12","ok":11657,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"COPY","len":4096,"reader":"R2 sign-keyed 2^12","ok":1505,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"COPY","len":64,"reader":"R2 sign-keyed 2^16","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":3145728}
+{"seed":20261128,"task":"COPY","len":512,"reader":"R2 sign-keyed 2^16","ok":12650,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":3145728}
+{"seed":20261128,"task":"COPY","len":4096,"reader":"R2 sign-keyed 2^16","ok":15641,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"COPY","len":64,"reader":"R3 recurrent state rows","ok":2,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"COPY","len":512,"reader":"R3 recurrent state rows","ok":1,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"COPY","len":4096,"reader":"R3 recurrent state rows","ok":3,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"INDUCT","len":64,"reader":"R1 session rows","ok":2739,"of":2739,"ok_heldout":0,"of_heldout":0,"max_reads":7,"cells":524288}
+{"seed":20261128,"task":"INDUCT","len":512,"reader":"R1 session rows","ok":5545,"of":5545,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261128,"task":"INDUCT","len":4096,"reader":"R1 session rows","ok":7116,"of":7116,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261128,"task":"INDUCT","len":64,"reader":"R2 sign-keyed 2^12","ok":2737,"of":2739,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"INDUCT","len":512,"reader":"R2 sign-keyed 2^12","ok":5429,"of":5545,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"INDUCT","len":4096,"reader":"R2 sign-keyed 2^12","ok":4478,"of":7116,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"INDUCT","len":64,"reader":"R2 sign-keyed 2^16","ok":2739,"of":2739,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"INDUCT","len":512,"reader":"R2 sign-keyed 2^16","ok":5544,"of":5545,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"INDUCT","len":4096,"reader":"R2 sign-keyed 2^16","ok":7067,"of":7116,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"INDUCT","len":64,"reader":"R3 recurrent state rows","ok":0,"of":2739,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"INDUCT","len":512,"reader":"R3 recurrent state rows","ok":0,"of":5545,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"INDUCT","len":4096,"reader":"R3 recurrent state rows","ok":0,"of":7116,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"RECALL","len":64,"reader":"R1 session rows","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":7,"cells":524288}
+{"seed":20261128,"task":"RECALL","len":512,"reader":"R1 session rows","ok":6350,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261128,"task":"RECALL","len":4096,"reader":"R1 session rows","ok":8184,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261128,"task":"RECALL","len":64,"reader":"R2 sign-keyed 2^12","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"RECALL","len":512,"reader":"R2 sign-keyed 2^12","ok":6130,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"RECALL","len":4096,"reader":"R2 sign-keyed 2^12","ok":3057,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261128,"task":"RECALL","len":64,"reader":"R2 sign-keyed 2^16","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"RECALL","len":512,"reader":"R2 sign-keyed 2^16","ok":6350,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"RECALL","len":4096,"reader":"R2 sign-keyed 2^16","ok":8105,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261128,"task":"RECALL","len":64,"reader":"R3 recurrent state rows","ok":2,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"RECALL","len":512,"reader":"R3 recurrent state rows","ok":0,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"RECALL","len":4096,"reader":"R3 recurrent state rows","ok":1,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"ALIAS","len":64,"reader":"R1 session rows","ok":1792,"of":1792,"ok_heldout":0,"of_heldout":183,"max_reads":10,"cells":524288}
+{"seed":20261128,"task":"ALIAS","len":512,"reader":"R1 session rows","ok":3605,"of":3605,"ok_heldout":0,"of_heldout":397,"max_reads":11,"cells":524288}
+{"seed":20261128,"task":"ALIAS","len":4096,"reader":"R1 session rows","ok":4477,"of":4477,"ok_heldout":0,"of_heldout":498,"max_reads":11,"cells":524288}
+{"seed":20261128,"task":"ALIAS","len":64,"reader":"R2 sign-keyed 2^12","ok":1792,"of":1792,"ok_heldout":0,"of_heldout":183,"max_reads":41,"cells":196608}
+{"seed":20261128,"task":"ALIAS","len":512,"reader":"R2 sign-keyed 2^12","ok":3513,"of":3605,"ok_heldout":0,"of_heldout":397,"max_reads":41,"cells":196608}
+{"seed":20261128,"task":"ALIAS","len":4096,"reader":"R2 sign-keyed 2^12","ok":1295,"of":4477,"ok_heldout":0,"of_heldout":498,"max_reads":41,"cells":196608}
+{"seed":20261128,"task":"ALIAS","len":64,"reader":"R2 sign-keyed 2^16","ok":1792,"of":1792,"ok_heldout":0,"of_heldout":183,"max_reads":41,"cells":3145728}
+{"seed":20261128,"task":"ALIAS","len":512,"reader":"R2 sign-keyed 2^16","ok":3605,"of":3605,"ok_heldout":0,"of_heldout":397,"max_reads":41,"cells":3145728}
+{"seed":20261128,"task":"ALIAS","len":4096,"reader":"R2 sign-keyed 2^16","ok":4446,"of":4477,"ok_heldout":0,"of_heldout":498,"max_reads":41,"cells":3145728}
+{"seed":20261128,"task":"ALIAS","len":64,"reader":"R3 recurrent state rows","ok":0,"of":1792,"ok_heldout":0,"of_heldout":183,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"ALIAS","len":512,"reader":"R3 recurrent state rows","ok":1,"of":3605,"ok_heldout":0,"of_heldout":397,"max_reads":1,"cells":262528}
+{"seed":20261128,"task":"ALIAS","len":4096,"reader":"R3 recurrent state rows","ok":0,"of":4477,"ok_heldout":0,"of_heldout":498,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"COPY","len":64,"reader":"R1 session rows","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261205,"task":"COPY","len":512,"reader":"R1 session rows","ok":12650,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261205,"task":"COPY","len":4096,"reader":"R1 session rows","ok":16360,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261205,"task":"COPY","len":64,"reader":"R2 sign-keyed 2^12","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":32,"cells":196608}
+{"seed":20261205,"task":"COPY","len":512,"reader":"R2 sign-keyed 2^12","ok":11705,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"COPY","len":4096,"reader":"R2 sign-keyed 2^12","ok":1558,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"COPY","len":64,"reader":"R2 sign-keyed 2^16","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":3145728}
+{"seed":20261205,"task":"COPY","len":512,"reader":"R2 sign-keyed 2^16","ok":12650,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":3145728}
+{"seed":20261205,"task":"COPY","len":4096,"reader":"R2 sign-keyed 2^16","ok":15659,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"COPY","len":64,"reader":"R3 recurrent state rows","ok":2,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"COPY","len":512,"reader":"R3 recurrent state rows","ok":1,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"COPY","len":4096,"reader":"R3 recurrent state rows","ok":1,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"INDUCT","len":64,"reader":"R1 session rows","ok":2786,"of":2786,"ok_heldout":0,"of_heldout":0,"max_reads":7,"cells":524288}
+{"seed":20261205,"task":"INDUCT","len":512,"reader":"R1 session rows","ok":5519,"of":5519,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261205,"task":"INDUCT","len":4096,"reader":"R1 session rows","ok":7122,"of":7122,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261205,"task":"INDUCT","len":64,"reader":"R2 sign-keyed 2^12","ok":2784,"of":2786,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"INDUCT","len":512,"reader":"R2 sign-keyed 2^12","ok":5422,"of":5519,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"INDUCT","len":4096,"reader":"R2 sign-keyed 2^12","ok":4484,"of":7122,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"INDUCT","len":64,"reader":"R2 sign-keyed 2^16","ok":2786,"of":2786,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"INDUCT","len":512,"reader":"R2 sign-keyed 2^16","ok":5518,"of":5519,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"INDUCT","len":4096,"reader":"R2 sign-keyed 2^16","ok":7079,"of":7122,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"INDUCT","len":64,"reader":"R3 recurrent state rows","ok":1,"of":2786,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"INDUCT","len":512,"reader":"R3 recurrent state rows","ok":1,"of":5519,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"INDUCT","len":4096,"reader":"R3 recurrent state rows","ok":1,"of":7122,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"RECALL","len":64,"reader":"R1 session rows","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":7,"cells":524288}
+{"seed":20261205,"task":"RECALL","len":512,"reader":"R1 session rows","ok":6350,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261205,"task":"RECALL","len":4096,"reader":"R1 session rows","ok":8184,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261205,"task":"RECALL","len":64,"reader":"R2 sign-keyed 2^12","ok":2999,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"RECALL","len":512,"reader":"R2 sign-keyed 2^12","ok":6106,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"RECALL","len":4096,"reader":"R2 sign-keyed 2^12","ok":3034,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261205,"task":"RECALL","len":64,"reader":"R2 sign-keyed 2^16","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"RECALL","len":512,"reader":"R2 sign-keyed 2^16","ok":6348,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"RECALL","len":4096,"reader":"R2 sign-keyed 2^16","ok":8085,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261205,"task":"RECALL","len":64,"reader":"R3 recurrent state rows","ok":0,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"RECALL","len":512,"reader":"R3 recurrent state rows","ok":1,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"RECALL","len":4096,"reader":"R3 recurrent state rows","ok":4,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"ALIAS","len":64,"reader":"R1 session rows","ok":1764,"of":1764,"ok_heldout":0,"of_heldout":210,"max_reads":11,"cells":524288}
+{"seed":20261205,"task":"ALIAS","len":512,"reader":"R1 session rows","ok":3587,"of":3587,"ok_heldout":0,"of_heldout":442,"max_reads":11,"cells":524288}
+{"seed":20261205,"task":"ALIAS","len":4096,"reader":"R1 session rows","ok":4551,"of":4551,"ok_heldout":0,"of_heldout":489,"max_reads":11,"cells":524288}
+{"seed":20261205,"task":"ALIAS","len":64,"reader":"R2 sign-keyed 2^12","ok":1764,"of":1764,"ok_heldout":1,"of_heldout":210,"max_reads":41,"cells":196608}
+{"seed":20261205,"task":"ALIAS","len":512,"reader":"R2 sign-keyed 2^12","ok":3483,"of":3587,"ok_heldout":0,"of_heldout":442,"max_reads":41,"cells":196608}
+{"seed":20261205,"task":"ALIAS","len":4096,"reader":"R2 sign-keyed 2^12","ok":1320,"of":4551,"ok_heldout":0,"of_heldout":489,"max_reads":41,"cells":196608}
+{"seed":20261205,"task":"ALIAS","len":64,"reader":"R2 sign-keyed 2^16","ok":1764,"of":1764,"ok_heldout":0,"of_heldout":210,"max_reads":41,"cells":3145728}
+{"seed":20261205,"task":"ALIAS","len":512,"reader":"R2 sign-keyed 2^16","ok":3587,"of":3587,"ok_heldout":0,"of_heldout":442,"max_reads":41,"cells":3145728}
+{"seed":20261205,"task":"ALIAS","len":4096,"reader":"R2 sign-keyed 2^16","ok":4510,"of":4551,"ok_heldout":1,"of_heldout":489,"max_reads":41,"cells":3145728}
+{"seed":20261205,"task":"ALIAS","len":64,"reader":"R3 recurrent state rows","ok":0,"of":1764,"ok_heldout":0,"of_heldout":210,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"ALIAS","len":512,"reader":"R3 recurrent state rows","ok":1,"of":3587,"ok_heldout":0,"of_heldout":442,"max_reads":1,"cells":262528}
+{"seed":20261205,"task":"ALIAS","len":4096,"reader":"R3 recurrent state rows","ok":0,"of":4551,"ok_heldout":1,"of_heldout":489,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"COPY","len":64,"reader":"R1 session rows","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261206,"task":"COPY","len":512,"reader":"R1 session rows","ok":12650,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261206,"task":"COPY","len":4096,"reader":"R1 session rows","ok":16360,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":5,"cells":524288}
+{"seed":20261206,"task":"COPY","len":64,"reader":"R2 sign-keyed 2^12","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"COPY","len":512,"reader":"R2 sign-keyed 2^12","ok":11645,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"COPY","len":4096,"reader":"R2 sign-keyed 2^12","ok":1506,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"COPY","len":64,"reader":"R2 sign-keyed 2^16","ok":5800,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":3145728}
+{"seed":20261206,"task":"COPY","len":512,"reader":"R2 sign-keyed 2^16","ok":12650,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":24,"cells":3145728}
+{"seed":20261206,"task":"COPY","len":4096,"reader":"R2 sign-keyed 2^16","ok":15651,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"COPY","len":64,"reader":"R3 recurrent state rows","ok":0,"of":5800,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"COPY","len":512,"reader":"R3 recurrent state rows","ok":3,"of":12650,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"COPY","len":4096,"reader":"R3 recurrent state rows","ok":3,"of":16360,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"INDUCT","len":64,"reader":"R1 session rows","ok":2778,"of":2778,"ok_heldout":0,"of_heldout":0,"max_reads":7,"cells":524288}
+{"seed":20261206,"task":"INDUCT","len":512,"reader":"R1 session rows","ok":5531,"of":5531,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261206,"task":"INDUCT","len":4096,"reader":"R1 session rows","ok":7101,"of":7101,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261206,"task":"INDUCT","len":64,"reader":"R2 sign-keyed 2^12","ok":2777,"of":2778,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"INDUCT","len":512,"reader":"R2 sign-keyed 2^12","ok":5424,"of":5531,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"INDUCT","len":4096,"reader":"R2 sign-keyed 2^12","ok":4446,"of":7101,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"INDUCT","len":64,"reader":"R2 sign-keyed 2^16","ok":2778,"of":2778,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"INDUCT","len":512,"reader":"R2 sign-keyed 2^16","ok":5531,"of":5531,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"INDUCT","len":4096,"reader":"R2 sign-keyed 2^16","ok":7055,"of":7101,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"INDUCT","len":64,"reader":"R3 recurrent state rows","ok":0,"of":2778,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"INDUCT","len":512,"reader":"R3 recurrent state rows","ok":2,"of":5531,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"INDUCT","len":4096,"reader":"R3 recurrent state rows","ok":0,"of":7101,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"RECALL","len":64,"reader":"R1 session rows","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261206,"task":"RECALL","len":512,"reader":"R1 session rows","ok":6350,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261206,"task":"RECALL","len":4096,"reader":"R1 session rows","ok":8184,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":8,"cells":524288}
+{"seed":20261206,"task":"RECALL","len":64,"reader":"R2 sign-keyed 2^12","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"RECALL","len":512,"reader":"R2 sign-keyed 2^12","ok":6125,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"RECALL","len":4096,"reader":"R2 sign-keyed 2^12","ok":3098,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":196608}
+{"seed":20261206,"task":"RECALL","len":64,"reader":"R2 sign-keyed 2^16","ok":3000,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"RECALL","len":512,"reader":"R2 sign-keyed 2^16","ok":6350,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"RECALL","len":4096,"reader":"R2 sign-keyed 2^16","ok":8108,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":33,"cells":3145728}
+{"seed":20261206,"task":"RECALL","len":64,"reader":"R3 recurrent state rows","ok":0,"of":3000,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"RECALL","len":512,"reader":"R3 recurrent state rows","ok":1,"of":6350,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"RECALL","len":4096,"reader":"R3 recurrent state rows","ok":0,"of":8184,"ok_heldout":0,"of_heldout":0,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"ALIAS","len":64,"reader":"R1 session rows","ok":1810,"of":1810,"ok_heldout":0,"of_heldout":191,"max_reads":11,"cells":524288}
+{"seed":20261206,"task":"ALIAS","len":512,"reader":"R1 session rows","ok":3745,"of":3745,"ok_heldout":0,"of_heldout":310,"max_reads":11,"cells":524288}
+{"seed":20261206,"task":"ALIAS","len":4096,"reader":"R1 session rows","ok":4603,"of":4603,"ok_heldout":0,"of_heldout":390,"max_reads":11,"cells":524288}
+{"seed":20261206,"task":"ALIAS","len":64,"reader":"R2 sign-keyed 2^12","ok":1810,"of":1810,"ok_heldout":0,"of_heldout":191,"max_reads":41,"cells":196608}
+{"seed":20261206,"task":"ALIAS","len":512,"reader":"R2 sign-keyed 2^12","ok":3629,"of":3745,"ok_heldout":0,"of_heldout":310,"max_reads":41,"cells":196608}
+{"seed":20261206,"task":"ALIAS","len":4096,"reader":"R2 sign-keyed 2^12","ok":1296,"of":4603,"ok_heldout":0,"of_heldout":390,"max_reads":41,"cells":196608}
+{"seed":20261206,"task":"ALIAS","len":64,"reader":"R2 sign-keyed 2^16","ok":1810,"of":1810,"ok_heldout":0,"of_heldout":191,"max_reads":41,"cells":3145728}
+{"seed":20261206,"task":"ALIAS","len":512,"reader":"R2 sign-keyed 2^16","ok":3745,"of":3745,"ok_heldout":0,"of_heldout":310,"max_reads":41,"cells":3145728}
+{"seed":20261206,"task":"ALIAS","len":4096,"reader":"R2 sign-keyed 2^16","ok":4579,"of":4603,"ok_heldout":0,"of_heldout":390,"max_reads":41,"cells":3145728}
+{"seed":20261206,"task":"ALIAS","len":64,"reader":"R3 recurrent state rows","ok":0,"of":1810,"ok_heldout":0,"of_heldout":191,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"ALIAS","len":512,"reader":"R3 recurrent state rows","ok":0,"of":3745,"ok_heldout":0,"of_heldout":310,"max_reads":1,"cells":262528}
+{"seed":20261206,"task":"ALIAS","len":4096,"reader":"R3 recurrent state rows","ok":0,"of":4603,"ok_heldout":0,"of_heldout":390,"max_reads":1,"cells":262528}
