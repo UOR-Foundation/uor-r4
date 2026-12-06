@@ -1,0 +1,10 @@
+[package]
+name="ar027e-native-transport-qualification"
+version="0.1.0"
+edition="2021"
+publish=false
+
+[workspace]
+
+[dependencies]
+uor-r4-native-vector={path="../../../../../../../crates/uor-r4-native-vector"}

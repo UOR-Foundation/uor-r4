@@ -1,0 +1,720 @@
+//! AR-027: original native QK geometric transport, true NTP and reciprocal generation.
+//! gradients vs coarse/fine credit, with original readout and native AdamW.
+//! No source oracle or semantic-inference rule, no model promotion.
+#![recursion_limit = "512"]
+use serde_json::{json, Value};
+use sha2::{Digest, Sha256};
+use std::{env, fs};
+use uor_r4_native_vector::butterfly_kvread::{kv_score, KV_KEY_DIM};
+use uor_r4_native_vector::butterfly_rotor_v4::{
+    ButterflyV4Grad, ButterflyV4Model, ButterflyV4Prepared, KvAdamStateV4,
+};
+use uor_r4_tokenizer::{
+    dialogue::{DialogueProtocol, Message},
+    ByteBpeTokenizer,
+};
+#[path = "../../s49/src/roster.rs"]
+mod roster;
+use roster::*;
+const MODEL: &str = "672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e";
+const TOKENIZER: &str = "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377";
+const ORDINARY16: [&str; 16] = [
+    "The river flowed beneath the ancient bridge",
+    "Soft rain settled across the distant valley",
+    "Quiet footsteps echoed along the empty corridor",
+    "Bright stars appeared above the mountain ridge",
+    "Evening shadows stretched across the quiet garden",
+    "A silver train passed through the station",
+    "Several clouds drifted beyond the ridge",
+    "The small orchard bloomed after winter",
+    "Warm sunlight reached the kitchen floor",
+    "An old notebook rested on the desk",
+    "The distant harbor welcomed the fishing boats",
+    "Fresh snow covered the narrow village road",
+    "A careful artist mixed colors beside the window",
+    "Beneath the bridge a clear stream flowed",
+    "A gentle breeze moved the tall grasses",
+    "Many travelers crossed the stone courtyard",
+];
+fn sha(b: &[u8]) -> String {
+    format!("{:x}", Sha256::digest(b))
+}
+fn emit(v: Value) {
+    println!("{}", v);
+}
+fn seq(tok: &ByteBpeTokenizer, text: &str) -> Vec<u16> {
+    tok.encode(text)
+        .iter()
+        .map(|&id| u16::try_from(id).unwrap())
+        .collect::<Vec<_>>()
+}
+fn native_target_grad(
+    m: &ButterflyV4Model,
+    prefix: &[u16],
+    target: u16,
+    g: &mut ButterflyV4Grad,
+) -> u64 {
+    let mut ids = prefix.to_vec();
+    ids.push(target);
+    let mut mask = vec![0u8; ids.len()];
+    *mask.last_mut().unwrap() = 1;
+    let (loss, n) = m.accumulate_sequence_grad(&ids, &mask, g).unwrap();
+    assert_eq!(n, 1);
+    loss
+}
+fn eval(
+    m: &ButterflyV4Model,
+    p: &ButterflyV4Prepared,
+    prefix: &[u16],
+    target: u16,
+) -> (u16, u64, u64, u64, bool) {
+    let mut slow = m.new_session();
+    let mut fast = p.new_session();
+    let mut predicted = 0u16;
+    let mut coarse = 0u64;
+    let mut fine = 0u64;
+    let mut total = 0u64;
+    let mut prev: Option<[i32; KV_KEY_DIM]> = None;
+    for (i, &t) in prefix.iter().enumerate() {
+        if i + 1 == prefix.len() {
+            let mut cloned = slow.clone();
+            let probe = m
+                .research_native_target_loss_probe(t, target, &mut cloned)
+                .unwrap();
+            coarse = probe.coarse_loss;
+            fine = probe.fine_loss;
+            total = probe.loss;
+            assert_eq!(total, coarse + fine);
+        }
+        let out = m.step(t, &mut slow).unwrap();
+        predicted = p.step_greedy(t, &mut fast).unwrap();
+        assert_eq!(out.greedy_token, predicted);
+        assert_eq!(out.hidden_coarse_q15, fast.last_hidden_coarse_q15());
+        assert_eq!(out.hidden_fine_q15, fast.last_hidden_fine_q15());
+        assert_eq!(slow.carry, fast.carry);
+        assert_eq!(slow.kv_mem, fast.kv_mem);
+        let cache = fast.kv_last.as_ref().unwrap();
+        assert_eq!(slow.kv_mem.keys.len(), i);
+        if i > 0 {
+            assert_eq!(slow.kv_mem.keys.last().copied(), prev);
+        }
+        prev = Some(cache.c_out[..64].try_into().unwrap());
+    }
+    let last = fast.kv_last.as_ref().unwrap();
+    let mem = &fast.kv_mem;
+    let source_positive = last
+        .picked
+        .iter()
+        .zip(&last.p)
+        .any(|(&e, &weight)| weight > 0 && mem.tokens[e] == target);
+    (predicted, total, coarse, fine, source_positive)
+}
+#[derive(Clone)]
+struct Case {
+    article: usize,
+    reverse: bool,
+    swap: bool,
+    side: usize,
+    ids: Vec<u16>,
+    target: u16,
+    source0_step: usize,
+    source1_step: usize,
+    txt: String,
+}
+fn cases(tok: &ByteBpeTokenizer, articles: &[usize]) -> Vec<Case> {
+    let protocol = DialogueProtocol::literal_roles_v2(tok).unwrap();
+    let encoder = protocol.bind(tok).unwrap();
+    let mut rows = Vec::new();
+    for &article in articles {
+        for reverse in [false, true] {
+            for swap in [false, true] {
+                for side in [0, 1] {
+                    let txt = roster::text(article, side, reverse, swap);
+                    let encoded = encoder.encode_assistant_prefix(&[Message {
+                        role: "user",
+                        content: &txt,
+                    }]);
+                    assert_eq!(encoded.special_token_occurrences, 0);
+                    let ids = encoded
+                        .tokens
+                        .iter()
+                        .map(|&i| u16::try_from(i).unwrap())
+                        .collect::<Vec<_>>();
+                    assert_eq!(&ids[..4], &[0, 55, 2728, 28]);
+                    let vals = VALUES[2 * article + (side ^ usize::from(swap))];
+                    let target = seq(tok, &format!(" {vals}"));
+                    assert_eq!(target.len(), 1);
+                    let v0 = seq(
+                        tok,
+                        &format!(" {}", VALUES[2 * article + usize::from(swap)]),
+                    );
+                    let v1 = seq(
+                        tok,
+                        &format!(" {}", VALUES[2 * article + (1 ^ usize::from(swap))]),
+                    );
+                    assert_eq!(v0.len(), 1);
+                    assert_eq!(v1.len(), 1);
+                    assert_ne!(v0, v1);
+                    let find = |target: u16| {
+                        let steps = ids
+                            .iter()
+                            .enumerate()
+                            .filter_map(|(i, &x)| (x == target).then_some(i))
+                            .collect::<Vec<_>>();
+                        assert_eq!(steps.len(), 1, "source value must occur exactly once");
+                        assert!(steps[0] >= 4);
+                        steps[0]
+                    };
+                    let source0_step = find(v0[0]);
+                    let source1_step = find(v1[0]);
+                    rows.push(Case {
+                        article,
+                        reverse,
+                        swap,
+                        side,
+                        ids,
+                        target: target[0],
+                        source0_step,
+                        source1_step,
+                        txt,
+                    });
+                }
+            }
+        }
+    }
+    rows
+}
+#[derive(Clone)]
+struct Observation {
+    arm: String,
+    article: usize,
+    reverse: bool,
+    swap: bool,
+    side: usize,
+    score0: i32,
+    score1: i32,
+    margin: i64,
+    correct: bool,
+    greedy: u16,
+    source0: [i32; KV_KEY_DIM],
+    source1: [i32; KV_KEY_DIM],
+    q: [i32; KV_KEY_DIM],
+    native_loss: u64,
+    ordinary_probe_valid: bool,
+}
+fn original_case_eval(
+    m: &ButterflyV4Model,
+    prepared: &ButterflyV4Prepared,
+    c: &Case,
+    arm: &str,
+) -> Observation {
+    let mut session = m.new_session();
+    let mut fast = prepared.new_session();
+    let mut prev: Option<[i32; KV_KEY_DIM]> = None;
+    let mut greedy = 0u16;
+    let mut last_probe = None;
+    for (i, &token) in c.ids.iter().enumerate() {
+        if i + 1 == c.ids.len() {
+            let mut copy = session.clone();
+            let p = m
+                .research_native_target_loss_probe(token, c.target, &mut copy)
+                .unwrap();
+            assert_eq!(p.loss, p.coarse_loss + p.fine_loss);
+            last_probe = Some((p.loss, p.coarse_loss, p.fine_loss));
+        }
+        let actual = m.step(token, &mut session).unwrap();
+        greedy = prepared.step_greedy(token, &mut fast).unwrap();
+        assert_eq!(actual.greedy_token, greedy);
+        assert_eq!(actual.hidden_coarse_q15, fast.last_hidden_coarse_q15());
+        assert_eq!(actual.hidden_fine_q15, fast.last_hidden_fine_q15());
+        assert_eq!(session.carry, fast.carry);
+        assert_eq!(session.kv_mem, fast.kv_mem);
+        assert_eq!(session.kv_mem.keys.len(), i);
+        if i > 0 {
+            assert_eq!(session.kv_mem.keys[i - 1], prev.unwrap());
+        }
+        let last = fast.kv_last.as_ref().unwrap();
+        prev = Some(last.c_out[..KV_KEY_DIM].try_into().unwrap());
+    }
+    let memory = &session.kv_mem;
+    let locate = |index: usize| {
+        let matches = (memory.start..memory.keys.len())
+            .filter(|&e| memory.entry_step[e] == index)
+            .collect::<Vec<_>>();
+        assert_eq!(matches.len(), 1);
+        assert_eq!(memory.tokens[matches[0]], c.ids[index]);
+        matches[0]
+    };
+    let e0 = locate(c.source0_step);
+    let e1 = locate(c.source1_step);
+    let k0 = memory.keys[e0];
+    let k1 = memory.keys[e1];
+    let q: [i32; KV_KEY_DIM] = fast.kv_last.as_ref().unwrap().q_out[..KV_KEY_DIM]
+        .try_into()
+        .unwrap();
+    let score0 = kv_score(&q, &k0);
+    let score1 = kv_score(&q, &k1);
+    let margin = i64::from(score0) - i64::from(score1);
+    let (loss, coarse, fine) = last_probe.unwrap();
+    let mut check = ButterflyV4Grad::zeros_for(m);
+    assert_eq!(loss, native_target_grad(m, &c.ids, c.target, &mut check));
+    emit(
+        json!({"stage":"readout","arm":arm,"article":c.article,"reverse":c.reverse,"swap":c.swap,"side":c.side,
+   "source_text":c.txt,"prefix_sha256":sha(&c.ids.iter().flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+   "original_next_BPE_target":c.target,"actual_original_greedy":greedy,"correct":greedy==c.target,
+   "physical_actor0_step":c.source0_step,"physical_actor1_step":c.source1_step,
+   "q64":q.to_vec(),"physical_actor0_k64":k0.to_vec(),"physical_actor1_k64":k1.to_vec(),
+   "physical_score_actor0":score0,"physical_score_actor1":score1,"physical_margin_actor0_minus_actor1":margin,
+   "coarse_loss":coarse,"fine_loss":fine,"original_native_masked_next_BPE_loss":loss,
+   "native_prepared_reference_parity_exact":true,
+   "physical_writer_lag_exact":true,"true_masked_NTP_equals_probe":true}),
+    );
+    Observation {
+        arm: arm.to_string(),
+        article: c.article,
+        reverse: c.reverse,
+        swap: c.swap,
+        side: c.side,
+        score0,
+        score1,
+        margin,
+        correct: greedy == c.target,
+        greedy,
+        source0: k0,
+        source1: k1,
+        q,
+        native_loss: loss,
+        ordinary_probe_valid: true,
+    }
+}
+fn angles(m: &ButterflyV4Model) -> Vec<i16> {
+    m.kv.as_ref()
+        .unwrap()
+        .relation_transport
+        .as_ref()
+        .map(|t| t.half_angles_q15.to_vec())
+        .unwrap_or_default()
+}
+fn conditioners(m:&ButterflyV4Model)->Vec<[i16;2]> {
+    m.kv.as_ref().unwrap().relation_transport.as_ref().unwrap()
+      .local_conditioner.as_ref().map(|v|v.to_vec()).unwrap_or_default()
+}
+fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
+    assert_eq!(training.len(), 24);
+    if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
+        for c in training.iter() {
+            let mut grad = ButterflyV4Grad::zeros_for(m);
+            let mut ids = c.ids.clone();
+            ids.push(c.target);
+            let mut mask = vec![0u8; ids.len()];
+            *mask.last_mut().unwrap() = 1;
+            let (loss, count, rows) = m.research_original_gradient_support_trace(&ids,&mask,&mut grad).unwrap();
+            assert_eq!(count,1);
+            let mut support = Vec::new();
+            for x in rows {
+                support.push(json!({
+                    "step":x.step, "final_supervised":x.final_supervised,
+                    "picked":x.picked,"sparse_support":x.sparse_support,
+                    "copy_grad_present":x.copy_grad_present,
+                    "copy_dp_nonzero":x.copy_dp_nonzero,"copy_dg_nonzero":x.copy_dg_nonzero,
+                    "gate_q15":x.gate_q15,"cursor_nonempty":x.cursor_nonempty,
+                    "dx_nonzero":x.dx_nonzero,"dr_nonzero":x.dr_nonzero,
+                    "read_dp_nonzero":x.read_dp_nonzero,"combined_dp_nonzero":x.combined_dp_nonzero,
+                    "dz_nonzero":x.dz_nonzero,
+                    "score_groups_processed":x.score_groups_processed,
+                    "score_groups_singleton":x.score_groups_singleton,
+                    "score_groups_nonzero_dp":x.score_groups_nonzero_dp,
+                    "score_groups_uniform_dp":x.score_groups_uniform_dp,
+                    "score_groups_nonzero_dp_zero_dz":x.score_groups_nonzero_dp_zero_dz,
+                    "score_groups_nonuniform_dp_zero_dz":x.score_groups_nonuniform_dp_zero_dz,
+                    "score_groups_positive_sparse":x.score_groups_positive_sparse,
+                    "score_groups_nonzero_read_dp":x.score_groups_nonzero_read_dp,
+                    "score_groups_nonzero_copy_dp":x.score_groups_nonzero_copy_dp,
+                    "score_groups_nonuniform_value_vectors":x.score_groups_nonuniform_value_vectors,
+                    "score_groups_nonuniform_value_dot_before_shift":x.score_groups_nonuniform_value_dot_before_shift,
+                    "score_groups_nonuniform_read_dp_after_shift":x.score_groups_nonuniform_read_dp_after_shift,
+                    "score_groups_nonuniform_copy_dp":x.score_groups_nonuniform_copy_dp,
+                    "score_groups_nonuniform_combined_dp":x.score_groups_nonuniform_combined_dp,
+                    "score_groups_all_read_dp_rounded_zero":x.score_groups_all_read_dp_rounded_zero,
+                    "score_groups_copy_cursor_suppressed":x.score_groups_copy_cursor_suppressed,
+                    "q_product_pre_nonzero":x.q_product_pre_nonzero,
+                    "q_product_post_nonzero":x.q_product_post_nonzero,
+                    "k_product_pre_nonzero":x.k_product_pre_nonzero,
+                    "k_product_post_nonzero":x.k_product_post_nonzero,
+                    "dq_full_nonzero":x.dq_full_nonzero,"dc_full_nonzero":x.dc_full_nonzero,
+                    "wq_param_nonzero_after":x.wq_param_nonzero_after,
+                    "wk_param_nonzero_after":x.wk_param_nonzero_after
+                }));
+            }
+            emit(json!({"stage":"AR027F_ORIGINAL_NATIVE_CREDIT_TRACE","arm":arm,
+                "article":c.article,"side":c.side,"reverse":c.reverse,"swap":c.swap,
+                "actual_original_BPE_loss":loss,
+                "trace_rows":support,
+                "wq_group_nonzero":grad.g_kv.as_ref().unwrap().wq.b_in.iter()
+                    .chain(&grad.g_kv.as_ref().unwrap().wq.diag_q12)
+                    .chain(&grad.g_kv.as_ref().unwrap().wq.b_out)
+                    .filter(|&&x|x!=0).count(),
+                "wk_group_nonzero":grad.g_kv.as_ref().unwrap().wk.b_in.iter()
+                    .chain(&grad.g_kv.as_ref().unwrap().wk.diag_q12)
+                    .chain(&grad.g_kv.as_ref().unwrap().wk.b_out)
+                    .filter(|&&x|x!=0).count()}));
+        }
+        return;
+    }
+    let upstream = matches!(arm,
+        "conditioned_upstream_original_BPE_train" | "conditioned_upstream_wrong_BPE_control");
+    let mut moments = KvAdamStateV4::zeros(m.cfg.dim);
+    for epoch in 0..2 {
+        let mut theta_sum = [0i64; 32];
+        let mut upstream_sum = ButterflyV4Grad::zeros_for(m);
+        let mut conditioner_sum = [[0i64;2];32];
+        let mut conditioner_nonzero_examples=0usize;
+        let mut train_total = 0u64;
+        let mut active = 0usize;
+        let mut cases_with_gradient = 0usize;
+        for pair in training.chunks_exact(2) {
+            assert_eq!(pair[0].side, 0);
+            assert_eq!(pair[1].side, 1);
+            for (index, c) in pair.iter().enumerate() {
+                let tgt = if wrong {
+                    pair[1 - index].target
+                } else {
+                    c.target
+                };
+                let mut grad = ButterflyV4Grad::zeros_for(m);
+                let loss = native_target_grad(m, &c.ids, tgt, &mut grad);
+                train_total = train_total.checked_add(loss).unwrap();
+                let g = grad.g_kv.as_ref().unwrap();
+                if upstream {
+                    let dst = upstream_sum.g_kv.as_mut().unwrap();
+                    for (a,b) in [(&mut dst.wq,&g.wq),(&mut dst.wk,&g.wk)] {
+                        for (d,v) in [(&mut a.b_in,&b.b_in),(&mut a.diag_q12,&b.diag_q12),(&mut a.b_out,&b.b_out)] {
+                            for (x,y) in d.iter_mut().zip(v) { *x=x.checked_add(*y).unwrap(); }
+                        }
+                    }
+                }
+                let nz = g.relation_theta.iter().filter(|&&x| x != 0).count();
+                active += nz;
+                cases_with_gradient += usize::from(nz > 0);
+                for (sum, &v) in theta_sum.iter_mut().zip(&g.relation_theta) {
+                    *sum = sum.checked_add(v).unwrap();
+                }
+                let cnz=g.relation_conditioner.iter().flatten().filter(|&&v|v!=0).count();
+                conditioner_nonzero_examples+=usize::from(cnz>0);
+                for (dst,src) in conditioner_sum.iter_mut().zip(&g.relation_conditioner) {
+                    for (a,&b) in dst.iter_mut().zip(src) {*a=a.checked_add(b).unwrap();}
+                }
+                emit(
+                    json!({"stage":"train_original_BPE_gradient","arm":arm,"epoch":epoch,
+             "article":c.article,"reverse":c.reverse,"swap":c.swap,
+             "side":c.side,"target":tgt,"original_true_masked_BPE_loss":loss,
+             "intentionally_wrong_target_control":wrong,
+              "theta_grad_32":g.relation_theta.to_vec(),
+             "theta_grad_nonzero_coordinates":nz,
+             "conditioner_grad_32x2":g.relation_conditioner.to_vec(),
+             "conditioner_grad_nonzero_coordinates":cnz,
+             "original_native_BPTT":true}),
+                );
+            }
+        }
+        let mut combined = ButterflyV4Grad::zeros_for(m);
+        combined.g_kv.as_mut().unwrap().relation_theta = theta_sum;
+        combined.g_kv.as_mut().unwrap().relation_conditioner = conditioner_sum;
+        let before = angles(m);
+        let local_before=conditioners(m);
+        let (moved,local_moved) = if m.kv.as_ref().unwrap()
+            .relation_transport.as_ref().unwrap().local_conditioner.is_some() {
+                m.apply_research_local_relation_step(&combined,256,128).unwrap()
+            } else {
+                (m.apply_research_relation_gradient_step(&combined,256).unwrap(),0)
+            };
+        if upstream {
+            let g=upstream_sum.g_kv.as_ref().unwrap();
+            let nz=|v:&[i64]| v.iter().filter(|&&x|x!=0).count();
+            emit(json!({"stage":"upstream_gradient_support","arm":arm,"epoch":epoch,
+                "wq_nonzero":nz(&g.wq.b_in)+nz(&g.wq.diag_q12)+nz(&g.wq.b_out),
+                "wk_nonzero":nz(&g.wk.b_in)+nz(&g.wk.diag_q12)+nz(&g.wk.b_out)}));
+            m.apply_research_source_wq_wk_step(g,&mut moments,8192,20,16,epoch as u64).unwrap();
+        }
+        let after = angles(m);
+        let local_after=conditioners(m);
+        emit(
+            json!({"stage":"train_transport_step","arm":arm,"epoch":epoch,
+        "train_correct_or_wrong_original_BPE_loss":train_total,
+        "gradient_nonzero_count":active,"cases_with_nonzero_angle_gradient":cases_with_gradient,
+        "sum_gradient_32":theta_sum.to_vec(),"angles_before":before,
+         "angles_after":after,"changed_angles":moved,
+        "conditioner_sum_gradient_32x2":conditioner_sum.to_vec(),
+        "conditioner_before":local_before,"conditioner_after":local_after,
+        "conditioner_changed_weights":local_moved,
+        "conditioner_gradient_nonzero_examples":conditioner_nonzero_examples,
+        "rule":"signed original BPE BPTT angular surrogate SGD base256 conditioner128",
+        "no_gold_physical_source_address":true}),
+        );
+    }
+}
+fn original_target_loss(m: &ButterflyV4Model, c: &Case) -> u64 {
+    let mut grad = ButterflyV4Grad::zeros_for(m);
+    native_target_grad(m, &c.ids, c.target, &mut grad)
+}
+fn check_default_identity(source: &ButterflyV4Model, identity: &ButterflyV4Model, c: &Case) {
+    let (mut sa, mut sb) = (source.new_session(), identity.new_session());
+    let (pa, pb) = (
+        ButterflyV4Prepared::from_model(source).unwrap(),
+        ButterflyV4Prepared::from_model(identity).unwrap(),
+    );
+    let (mut fa, mut fb) = (pa.new_session(), pb.new_session());
+    for &token in &c.ids {
+        let a = source.step(token, &mut sa).unwrap();
+        let b = identity.step(token, &mut sb).unwrap();
+        assert_eq!(a, b, "AR027 identity cannot change original native logits");
+        assert_eq!(
+            pa.step_greedy(token, &mut fa).unwrap(),
+            pb.step_greedy(token, &mut fb).unwrap()
+        );
+        assert_eq!(sa.carry, sb.carry);
+        assert_eq!(sa.kv_mem, sb.kv_mem);
+        assert_eq!(fa.kv_mem, fb.kv_mem);
+    }
+}
+fn finite_difference_theta_probe(m: &ButterflyV4Model, c: &Case) {
+    let mut grad = ButterflyV4Grad::zeros_for(m);
+    let before = native_target_grad(m, &c.ids, c.target, &mut grad);
+    let saved = grad.g_kv.as_ref().unwrap().relation_theta;
+    let mut observed = Vec::new();
+    for i in 0..4 {
+        let mut up = m.clone();
+        let mut down = m.clone();
+        let initial = i32::from(angles(m)[i]);
+        up.kv
+            .as_mut()
+            .unwrap()
+            .relation_transport
+            .as_mut()
+            .unwrap()
+            .half_angles_q15[i] = (initial + 64).clamp(-8192, 8192) as i16;
+        down.kv
+            .as_mut()
+            .unwrap()
+            .relation_transport
+            .as_mut()
+            .unwrap()
+            .half_angles_q15[i] = (initial - 64).clamp(-8192, 8192) as i16;
+        let plus = original_target_loss(&up, c);
+        let minus = original_target_loss(&down, c);
+        let empirical = (i128::from(plus) - i128::from(minus)).signum();
+        observed.push(json!({"angle_index":i,"native_BPE_loss_plus_64":plus,
+      "native_BPE_loss_minus_64":minus,
+      "empirical_finite_difference_sign":empirical,
+      "actual_BPTT_surrogate_theta_grad":saved[i],
+      "surrogate_sign_agreement":i128::from(saved[i]).signum()==empirical}));
+    }
+    emit(
+        json!({"stage":"angular_finite_difference_probe","article":c.article,
+    "reverse":c.reverse,"swap":c.swap,"side":c.side,
+    "actual_original_BPE_loss":before,"angle_checks":observed,
+    "straight_through_derivative_not_exact_discrete_jacobian":true}),
+    );
+}
+fn main() {
+    let args = env::args().collect::<Vec<_>>();
+    assert!(args.len()==3 || args.len()==4, "usage: model tokenizer [none|ring1|ring7]");
+    let coupling=if args.len()==4 {args[3].as_str()} else {"none"};
+    assert!(matches!(coupling,"none"|"ring1"|"ring7"));
+    let modelbytes = fs::read(&args[1]).unwrap();
+    let tokbytes = fs::read(&args[2]).unwrap();
+    assert_eq!(sha(&modelbytes), MODEL);
+    assert_eq!(sha(&tokbytes), TOKENIZER);
+    let model = ButterflyV4Model::from_bytes(&modelbytes).unwrap();
+    assert_eq!(sha(&model.to_bytes()), MODEL);
+    let tok = ByteBpeTokenizer::from_tokenizer_json_bytes(&tokbytes).unwrap();
+    let train = cases(&tok, &[0, 2, 3]);
+    let strict = cases(&tok, &[1, 4, 5]);
+    assert_eq!(train.len(), 24);
+    assert_eq!(strict.len(), 24);
+    emit(
+        json!({"stage":"seal","schema":"ar027d/native-upstream-probe/1","cross_plane_variant":coupling,
+    "original_checkpoint_sha256":MODEL,"original_tokenizer_sha256":TOKENIZER,
+    "train_articles":[0,2,3],"strict_articles":[1,4,5],
+    "train_cases":24,"strict_cases_per_arm":24,"original_AR027_dependency":"a13fb86f6fd084397275d6baf6e1b5c5d2e4cb25","reciprocal_pairs_per_arm":12,
+    "physical_source_addresses_used_only_for_posthoc_grading":true,
+    "no_S21_TEST_access":true,"no_artifact_promotion":true,
+    "reference_prepared_same_kv_forward":true,
+    "strict_gate":{"physical_reciprocal_at_least":2,"generated_reciprocal_at_least":1,
+      "second_presented_BPE_at_least":1,"ordinary4_nondegradation":true}}),
+    );
+    let mut identity = model.clone();
+    identity
+        .enable_research_relation_transport([0i16; 32])
+        .unwrap();
+    for c in strict.iter().step_by(4) {
+        check_default_identity(&model, &identity, c);
+    }
+    emit(json!({"stage":"identity_parity","cases":6,
+    "every_original_native_token_greedy_hidden_carry_physical_memory_equal":true}));
+    let mut fixed = model.clone();
+    let mut fixed_angles = [0i16; 32];
+    for (i, x) in fixed_angles.iter_mut().enumerate() {
+        *x = if i % 2 == 0 { 512 } else { -512 };
+    }
+    fixed
+        .enable_research_relation_transport(fixed_angles)
+        .unwrap();
+    let mut local_control = identity.clone();
+    let mut correct = identity.clone();
+    let mut wrong = identity.clone();
+    local_control.enable_research_local_relation_conditioner().unwrap();
+    correct.enable_research_local_relation_conditioner().unwrap();
+    wrong.enable_research_local_relation_conditioner().unwrap();
+    let mut global=identity.clone();
+    if coupling != "none" {
+        let stride=if coupling=="ring1" {1} else {7};
+        for m in [&mut identity,&mut fixed,&mut local_control,&mut correct,&mut wrong,&mut global] {
+            m.enable_research_cross_plane_coupling(stride).unwrap();
+        }
+    }
+    // This diagnostic proves the derivative is an original NTP-based surrogate,
+    // not an unverified source-identity-labelled gradient.
+    let baseline_probe = train
+        .iter()
+        .find(|c| {
+            let mut g = ButterflyV4Grad::zeros_for(&identity);
+            native_target_grad(&identity, &c.ids, c.target, &mut g);
+            g.g_kv
+                .as_ref()
+                .unwrap()
+                .relation_theta
+                .iter()
+                .any(|&x| x != 0)
+        })
+        .unwrap_or(&train[0]);
+    finite_difference_theta_probe(&identity, baseline_probe);
+    train_angles(&mut global,&train,"global_original_BPE_control",false);
+    train_angles(&mut local_control, &train, "conditioned_transport_only_original_BPE", false);
+    train_angles(&mut correct, &train, "conditioned_upstream_original_BPE_train", false);
+    train_angles(&mut wrong, &train, "conditioned_upstream_wrong_BPE_control", true);
+    if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
+        emit(json!({"stage":"AR027F_TRACE_COMPLETE",
+            "trace_source":"native KvOriginalCreditStep original masked BPE",
+            "no_model_promotion":true,
+            "frozen_model_unchanged":sha(&model.to_bytes())==MODEL,
+            "no_S21_TEST_access":true}));
+        return;
+    }
+    let arms = [
+        ("baseline", &model),
+        ("identity", &identity),
+        ("fixed_angles", &fixed),
+        ("global_original_BPE_control",&global),
+        ("conditioned_transport_only_original_BPE",&local_control),
+        ("conditioned_upstream_original_BPE_train",&correct),
+        ("conditioned_upstream_wrong_BPE_control",&wrong),
+    ];
+    emit(
+        json!({"stage":"trained_before_strict","arms":arms.iter().map(|(a,m)|json!({
+     "arm":a,"angles":angles(m),"conditioner":m.kv.as_ref()
+         .and_then(|k|k.relation_transport.as_ref())
+         .and_then(|t|t.local_conditioner.as_ref()).map(|v|v.to_vec())})).collect::<Vec<_>>(),
+     "no_strict_labels_used_in_optimizer":true,
+     "original_model_checkpoint_unchanged":sha(&model.to_bytes())==MODEL}),
+    );
+    let mut stats = Vec::new();
+    for (arm, m) in arms {
+        let p = ButterflyV4Prepared::from_model(m).unwrap();
+        let mut physical = 0usize;
+        let mut generated = 0usize;
+        let mut second = 0usize;
+        let mut correct_bpe = 0usize;
+        let mut strict_loss = 0u64;
+        let mut positive_separation = 0usize;
+        let mut separation_sum = 0i128;
+        for cases in strict.chunks_exact(2) {
+            let a = original_case_eval(m, &p, &cases[0], arm);
+            let b = original_case_eval(m, &p, &cases[1], arm);
+            assert_eq!(
+                a.source0, b.source0,
+                "original writer actor0 K must not change with query"
+            );
+            assert_eq!(
+                a.source1, b.source1,
+                "original writer actor1 K must not change with query"
+            );
+            let reciprocal = a.margin > 0 && b.margin < 0;
+            let fully_generated = a.correct && b.correct;
+            let second_presented = if cases[0].reverse {
+                a.correct
+            } else {
+                b.correct
+            };
+            physical += usize::from(reciprocal);
+            generated += usize::from(fully_generated);
+            second += usize::from(second_presented);
+            correct_bpe += usize::from(a.correct) + usize::from(b.correct);
+            strict_loss += a.native_loss + b.native_loss;
+            positive_separation += usize::from(a.margin > b.margin);
+            separation_sum += i128::from(a.margin - b.margin);
+            emit(json!({"stage":"strict_pair","arm":arm,
+        "article":a.article,"reverse":a.reverse,"swap":a.swap,
+        "actor0_query_margin":a.margin,"actor1_query_margin":b.margin,
+        "original_same_physical_writer_K64_across_queries":true,
+        "physical_source_reciprocal":reciprocal,
+        "generated_actual_reciprocal":fully_generated,
+        "second_presented_native_BPE_correct":second_presented,
+        "greedy_actor0":a.greedy,"greedy_actor1":b.greedy,
+        "correct_native_BPE_actor0":a.correct,"correct_native_BPE_actor1":b.correct}));
+        }
+        let mut ordinary_loss = 0u64;
+        let mut ordinary_correct = 0usize;
+        for (i, text) in ORDINARY16[..4].iter().enumerate() {
+            let t = seq(&tok, text);
+            let target = *t.last().unwrap();
+            let prefix = &t[..t.len() - 1];
+            let (greedy, loss, coarse, fine, _) = eval(m, &p, prefix, target);
+            let mut check = ButterflyV4Grad::zeros_for(m);
+            assert_eq!(loss, native_target_grad(m, prefix, target, &mut check));
+            ordinary_loss += loss;
+            ordinary_correct += usize::from(greedy == target);
+            emit(json!({"stage":"ordinary","arm":arm,"id":i,
+         "target":target,"greedy":greedy,"correct":greedy==target,
+         "original_true_NTP":loss,"coarse_loss":coarse,"fine_loss":fine,
+         "reference_prepared_and_original_BPTT_agree":true}));
+        }
+        let summary = json!({"stage":"arm_summary","arm":arm,
+       "physical_reciprocal":physical,
+       "actual_generated_reciprocal":generated,
+       "real_second_presented_BPE_correct":second,
+       "strict_actual_correct_BPE":correct_bpe,
+       "strict24_original_true_next_BPE_loss":strict_loss,
+       "ordinary4_original_NTP":ordinary_loss,
+       "ordinary4_actual_correct_BPE":ordinary_correct,
+       "positive_actor_margin_separation_pairs":positive_separation,
+       "actor_margin_separation_sum":separation_sum.to_string(),
+        "angles":angles(m),"conditioner":m.kv.as_ref()
+          .and_then(|k|k.relation_transport.as_ref())
+          .and_then(|t|t.local_conditioner.as_ref()).map(|v|v.to_vec()),
+          "no_checkpoint_saved":true});
+        emit(summary.clone());
+        stats.push(summary);
+    }
+    let original = &stats[0];
+    let trained = &stats[4];
+    let eligible = trained["physical_reciprocal"].as_u64().unwrap() >= 2
+        && trained["actual_generated_reciprocal"].as_u64().unwrap() >= 1
+        && trained["real_second_presented_BPE_correct"]
+            .as_u64()
+            .unwrap()
+            >= 1
+        && trained["ordinary4_original_NTP"].as_u64().unwrap()
+            <= original["ordinary4_original_NTP"].as_u64().unwrap();
+    assert_eq!(sha(&model.to_bytes()), MODEL);
+    emit(
+        json!({"stage":"summary","ar027_semantic_promotion_gate":eligible,
+    "actual_original_BPE_inference_was_executed":true,
+    "actual_original_masked_BPE_BPTT_trained_angles":true,
+    "angular_gradient_is_piecewise_rounded_straight_through_surrogate":true,
+    "causal_QK_local_conditioner_trainable":true,
+    "original_frozen_checkpoint_unchanged":true,
+    "model_checkpoint_promoted":false,
+    "S21_TEST_unopened":true,"arm_results":stats}),
+    );
+}

@@ -1432,6 +1432,15 @@ impl ButterflyV4Model {
         Ok(())
     }
 
+    /// AR027e fixed degree causal ring coupling before geometric Q/K rotation.
+    #[cfg(feature = "butterfly-research")]
+    pub fn enable_research_cross_plane_coupling(&mut self, stride: usize) -> Result<()> {
+        let kv=self.kv.as_mut().ok_or_else(||invalid("AR027e requires native KV"))?;
+        let transport=kv.relation_transport.as_mut()
+            .ok_or_else(||invalid("AR027e requires research relation transport"))?;
+        transport.enable_cross_plane_coupling(stride)
+    }
+
     /// Research-only integer angular update from REAL original hierarchical
     /// masked next-BPE gradient. The Q15 projection uses a straight-through
     /// angular derivative and cannot imply exact differentiation of top-k.

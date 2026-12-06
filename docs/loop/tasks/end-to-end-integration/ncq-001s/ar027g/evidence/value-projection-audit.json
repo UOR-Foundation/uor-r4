@@ -1,0 +1,55 @@
+{
+  "runs": [
+    {
+      "record_count": 100,
+      "sha256": "7353a4ba764d9275ddb609d6d8e693daad3415c2eb84466a2faa699dfb14c35f",
+      "topology": "ring1",
+      "totals": {
+        "combined_dp_nonzero": 29,
+        "dz_nonzero": 10,
+        "score_groups_all_read_dp_rounded_zero": 0,
+        "score_groups_copy_cursor_suppressed": 0,
+        "score_groups_nonuniform_combined_dp": 5,
+        "score_groups_nonuniform_copy_dp": 5,
+        "score_groups_nonuniform_read_dp_after_shift": 5,
+        "score_groups_nonuniform_value_dot_before_shift": 5,
+        "score_groups_nonuniform_value_vectors": 756,
+        "score_groups_nonzero_copy_dp": 24,
+        "score_groups_nonzero_dp": 24,
+        "score_groups_nonzero_dp_zero_dz": 19,
+        "score_groups_nonzero_read_dp": 24,
+        "score_groups_processed": 780,
+        "score_groups_singleton": 403,
+        "score_groups_uniform_dp": 775
+      },
+      "train_case_count": 24
+    },
+    {
+      "record_count": 100,
+      "sha256": "826f617630b5400a9deaabfc0fc7cac78bf7170d72eb7ab358a0455404ea30d3",
+      "topology": "ring7",
+      "totals": {
+        "combined_dp_nonzero": 24,
+        "dz_nonzero": 0,
+        "score_groups_all_read_dp_rounded_zero": 0,
+        "score_groups_copy_cursor_suppressed": 0,
+        "score_groups_nonuniform_combined_dp": 0,
+        "score_groups_nonuniform_copy_dp": 0,
+        "score_groups_nonuniform_read_dp_after_shift": 0,
+        "score_groups_nonuniform_value_dot_before_shift": 0,
+        "score_groups_nonuniform_value_vectors": 756,
+        "score_groups_nonzero_copy_dp": 24,
+        "score_groups_nonzero_dp": 24,
+        "score_groups_nonzero_dp_zero_dz": 24,
+        "score_groups_nonzero_read_dp": 24,
+        "score_groups_processed": 780,
+        "score_groups_singleton": 338,
+        "score_groups_uniform_dp": 780
+      },
+      "train_case_count": 24
+    }
+  ],
+  "schema": "ar027g/native-selected-value-projection/1",
+  "scope": "saved-only aggregation of actual native trace; not BPTT reproduction",
+  "status": "PASS"
+}

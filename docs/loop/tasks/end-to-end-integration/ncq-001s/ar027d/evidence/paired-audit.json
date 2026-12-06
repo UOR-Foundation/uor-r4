@@ -1,0 +1,264 @@
+{
+  "runs": [
+    {
+      "audit_scope": "saved-only; does not reconstruct BPTT, AdamW or original model inference",
+      "metrics": {
+        "baseline": {
+          "actor_margin_separation_sum": 29719,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223954,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590742,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_transport_only_original_BPE": {
+          "actor_margin_separation_sum": 29739,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224416,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 8,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50147865,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_original_BPE_train": {
+          "actor_margin_separation_sum": 30277,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224754,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 37366915,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_wrong_BPE_control": {
+          "actor_margin_separation_sum": 31827,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224465,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 8,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 39434571,
+          "strict_actual_correct_BPE": 0
+        },
+        "fixed_angles": {
+          "actor_margin_separation_sum": 29780,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223779,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50547313,
+          "strict_actual_correct_BPE": 0
+        },
+        "global_original_BPE_control": {
+          "actor_margin_separation_sum": 30050,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224408,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 8,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50250814,
+          "strict_actual_correct_BPE": 0
+        },
+        "identity": {
+          "actor_margin_separation_sum": 29719,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223954,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590742,
+          "strict_actual_correct_BPE": 0
+        }
+      },
+      "records": 496,
+      "scientific_disposition": "NO_PROMOTION; native semantic generation and source binding are separately audited from saved physical Q/K receipts",
+      "sha256": "f5786e5eb4545682319f3423378b6a8dde133b18cd90c7484016273dbd5d9a87",
+      "stage_counts": {
+        "angular_finite_difference_probe": 1,
+        "arm_summary": 7,
+        "identity_parity": 1,
+        "ordinary": 28,
+        "readout": 168,
+        "seal": 1,
+        "strict_pair": 84,
+        "summary": 1,
+        "train_original_BPE_gradient": 192,
+        "train_transport_step": 8,
+        "trained_before_strict": 1,
+        "upstream_gradient_support": 4
+      },
+      "upstream_gradient_support": [
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10175,
+          "wq_nonzero": 10176
+        },
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10176
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10174
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10176
+        }
+      ]
+    },
+    {
+      "audit_scope": "saved-only; does not reconstruct BPTT, AdamW or original model inference",
+      "metrics": {
+        "baseline": {
+          "actor_margin_separation_sum": 29719,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223954,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590742,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_transport_only_original_BPE": {
+          "actor_margin_separation_sum": 29739,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224416,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 8,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50147865,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_original_BPE_train": {
+          "actor_margin_separation_sum": 30285,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224754,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 37366020,
+          "strict_actual_correct_BPE": 0
+        },
+        "conditioned_upstream_wrong_BPE_control": {
+          "actor_margin_separation_sum": 31908,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224586,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 39394040,
+          "strict_actual_correct_BPE": 0
+        },
+        "fixed_angles": {
+          "actor_margin_separation_sum": 29780,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223779,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 7,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50547313,
+          "strict_actual_correct_BPE": 0
+        },
+        "global_original_BPE_control": {
+          "actor_margin_separation_sum": 30050,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5224408,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 8,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50250814,
+          "strict_actual_correct_BPE": 0
+        },
+        "identity": {
+          "actor_margin_separation_sum": 29719,
+          "actual_generated_reciprocal": 0,
+          "ordinary4_actual_correct_BPE": 0,
+          "ordinary4_original_NTP": 5223954,
+          "physical_reciprocal": 0,
+          "positive_actor_margin_separation_pairs": 9,
+          "real_second_presented_BPE_correct": 0,
+          "strict24_original_true_next_BPE_loss": 50590742,
+          "strict_actual_correct_BPE": 0
+        }
+      },
+      "records": 496,
+      "scientific_disposition": "NO_PROMOTION; native semantic generation and source binding are separately audited from saved physical Q/K receipts",
+      "sha256": "28a2c1eac5171ba2c993715a11c64aae7a0b373280aa8b6db87b050deb31344e",
+      "stage_counts": {
+        "angular_finite_difference_probe": 1,
+        "arm_summary": 7,
+        "identity_parity": 1,
+        "ordinary": 28,
+        "readout": 168,
+        "seal": 1,
+        "strict_pair": 84,
+        "summary": 1,
+        "train_original_BPE_gradient": 192,
+        "train_transport_step": 8,
+        "trained_before_strict": 1,
+        "upstream_gradient_support": 4
+      },
+      "upstream_gradient_support": [
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10175,
+          "wq_nonzero": 10176
+        },
+        {
+          "arm": "conditioned_upstream_original_BPE_train",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10176
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 0,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10174
+        },
+        {
+          "arm": "conditioned_upstream_wrong_BPE_control",
+          "epoch": 1,
+          "stage": "upstream_gradient_support",
+          "wk_nonzero": 10176,
+          "wq_nonzero": 10176
+        }
+      ]
+    }
+  ],
+  "schema": "ar027d/saved-only-independent-audit/1",
+  "status": "PASS"
+}
