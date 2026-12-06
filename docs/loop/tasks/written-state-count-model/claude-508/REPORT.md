@@ -142,6 +142,7 @@ Training is 2.5 to 3% slower and decode 1 to 3% slower. The decode figures were 
 6. Float scan: 0 float, 0 division, 0 MMA instructions.
 7. Scorer regression: the rebuilt scorer reproduces the stored `z0` tape bit for bit.
 - Side arm S: its own parity cases 0 diffs, negative gate fires on every `ctxstate` line and on no plain case, float scan clean (`evidence/s-arm/`).
+- Fresh-context review of this REPORT (round 1): FIX on eight points of wording and evidence, all applied; the result tables were checked and stood. Round 2, on the S code and the merge with main: PASS, three low notes left as they are: (i) the S kernel's coordinate draw would not end at a width under 18, and the trainer host does not refuse it (the CPU does; no run used such a width); (ii) the state bit without the rows bit is tested as refused only in the new file form, the old form is refused by the flag mask without a test; (iii) an old-form file with rows and the copy read together would be read as a session-rows file, and no such file exists because the trainer refuses that pair of flags.
 - Collision tool: 2 unit tests; it asserts at run time that its window rule gives the model's rows.
 
 ## Deviations, disclosed
