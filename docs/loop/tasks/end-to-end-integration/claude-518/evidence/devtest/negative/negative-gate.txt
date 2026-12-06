@@ -13,3 +13,12 @@ exit=0
 >             s_buf2[h_off + j] = clamp_act(s_buf2[h_off + j] + ((d_sc * (int64_t)weights[ka_base + j]) >> Q15_SHIFT));
 VAR=0 cases=72 elements=4848 mismatch_s_buf2=0 mismatch_grads=0 old_loop_vs_cpu_mismatch=1294 cpu_forward_vs_reversed_differ=1872
 exit=0
+# run.sh verdict for n1
+FAIL: real text or old-loop transcription differs from the CPU reference
+DEVTEST FAIL
+# run.sh verdict for n2
+FAIL: real text or old-loop transcription differs from the CPU reference
+DEVTEST FAIL
+# run.sh verdict for n3
+FAIL: real text or old-loop transcription differs from the CPU reference
+DEVTEST FAIL
