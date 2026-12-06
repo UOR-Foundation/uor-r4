@@ -63,12 +63,12 @@ Next, in this order, each one decision:
 
 The M2 read line stays paused. Its condition was a better trunk; this result means that condition is not met by context rows at 250M tokens, and the transfer question waits with it.
 
-## Split of the P0 tapes by row ownership (6 Dec, claude-520, PR #4604; corrected tool, second review pending when this was written)
+## Split of the P0 tapes by row ownership (6 Dec, claude-520, PR #4604; corrected tool, two reviews)
 $0, no new model. Positive numbers mean X is worse.
 - Three-token windows that hold both of their rows (5,067,269 targets, 47%): X against the three-token table +0.007 / +0.000 / +0.004 on the three seeds, a tie; against the two-token table -0.143 / -0.150 / -0.146. The no-rows `sk16` is +0.177 there.
 - Windows that own 90% or more of the counts on both rows (2,247,082 targets): X is **0.114 to 0.119 better than the three-token table** on every seed; `sk16` is +0.013 to +0.015. The unit's pre-registered branch A.
 - Where the P0 gap sits: of the +0.191 to the three-token table, +0.137 is in windows owning under 10% of their rows (3.50M targets), +0.034 in windows absent from training, +0.034 at 10 to 50%, +0.005 at 50 to 90%, -0.019 at 90% and over.
-- Against "collisions as such are the cause": at equal sighting count the rows' gain over `sk16` is not lower for collided windows; it follows sightings (0.04, 0.05, 0.07, 0.13 for 1, 2 to 3, 4 to 15, 16 to 63 sightings; 0.17 to 0.24 at 64 and over).
+- Gap to the three-token table by sightings of the three-token window: 1 to 15 times +0.068 (35%), 16 to 63 +0.045 (24%), 64 and over +0.043 to +0.046 (22%), absent +0.034 (18%). Inside "64 and over" nearly all of it is in windows that lost a row to a more frequent one (+0.19 and +0.30 in bin), while windows of the same bin that hold both rows tie the table. The no-rows control shows a like pattern, so the split neither clears collisions nor convicts them (second review, REPORT at 0fe10c3ca).
 - Not separable here: every window seen under 16 times holds neither row, so table size and "too few updates" are confounded.
 
 Reading: **row capacity is not the limit.** A row of 30 numbers read through the head matches or beats a stored three-token distribution wherever the window owns its row. The P0 miss is in rarely seen, crowded windows. Two rivals remain, table size and budget, and the zero-layer unit at two table sizes (next, about $5, decision table recorded in its ORDER) separates the layers question and the size question. Step 3 of "Next" above is therefore not a row-capacity unit.
