@@ -1,0 +1,17 @@
+claude-523 costs
+model | parameters | file bytes | PEAK_GPU_MIB | train tok/s (last printed per stage) | stage wall s | run wall s
+Z735-s20261128 | 385965056 | 771938372 | 22226 | 476198/475196/475284/476597/477718/478619 | 291/290/290/289/288/106 | 1589
+Z735-s20261205 | 385965056 | 771938372 | 22226 | 476455/475464/475590/476864/478017/478754 | 291/290/289/289/288/106 | 1589
+Z735-s20261206 | 385965056 | 771938372 | 22226 | 476435/475514/475654/476904/478020/478781 | 291/289/289/289/288/106 | 1588
+Z250-s20261205 | 385965056 | 771938372 | 22226 | 476469/477584/479452 | 213/211/106 | 556
+Z250-s20261206 | 385965056 | 771938372 | 22226 | 476864/478023/479788 | 213/211/106 | 556
+pod vast-64433130, 1 x RTX 5090, 0.521 USD/h, destroyed 19:53:49Z; watcher at 19:53:05Z showed 137 cents; about 1.37 USD of lease at the quoted rate.
+Wick scoring: CPU only, 4 pinned threads on cores 12-19 at nice 10, 0 USD. About 52 minutes per model (start/end in scoring/score-*.status).
+splits (claude521-split, rows-2p22, class set from the S735 slice): each run took 1 to 2 minutes wall; peak resident set size is in each split/NAME.stderr.txt ('Maximum resident set size' from /usr/bin/time -v):
+  Z735-s20261128 Elapsed (wall clock) time (h:mm:ss or m:ss): 1:49.29 Maximum resident set size (kbytes): 19053172 
+  Z735-s20261205 Elapsed (wall clock) time (h:mm:ss or m:ss): 0:51.46 Maximum resident set size (kbytes): 19047628 
+  Z735-s20261206 Elapsed (wall clock) time (h:mm:ss or m:ss): 0:50.17 Maximum resident set size (kbytes): 19047664 
+  Z250-s20261205 Elapsed (wall clock) time (h:mm:ss or m:ss): 0:49.99 Maximum resident set size (kbytes): 19047748 
+  Z250-s20261206 Elapsed (wall clock) time (h:mm:ss or m:ss): 0:49.42 Maximum resident set size (kbytes): 19047652 
+  Z22-250-s20261128 Elapsed (wall clock) time (h:mm:ss or m:ss): 0:49.85 Maximum resident set size (kbytes): 19047644 
+Two first attempts of the Z250-s20261205 and Z22-250-s20261128 splits ran beside the Z735 splits and were killed by the host out-of-memory killer (rc=137, 22:34:36Z and 22:35:08Z in split/status.txt); they were rerun one at a time and are the numbers used. The host has 59 GB and other labs were using most of it; I ran the rest strictly one at a time.

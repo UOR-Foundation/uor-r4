@@ -1,0 +1,12 @@
+[v4 build] context_rows=true context_rows_state=false table_params=377487360 init_sha256_without_context_rows=8a7b72dfcd10a085a8ff22f212242dee1fd6701cf5269320971a13979cc8c5e0
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=385965056
+[v4 stage 0] chat-v0-p2=4932987 E1_all=7354098 E1_nov=4690966 params=385965056 bytes=771938372 D=1024 L=0 ReGLU=4 H=8 sk=16
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 100/227 gstep=100] win_loss_q15=1208908 st_loss_q15=1208908 tok/s=482831 lr_q8=4352
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 200/227 gstep=200] win_loss_q15=345272 st_loss_q15=777091 tok/s=480830 lr_q8=8192
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 227/227 gstep=227] win_loss_q15=267823 st_loss_q15=716518 tok/s=480603 lr_q8=512
+[v4 stage 1 DONE in 45s] chat-v0-p2=2142612 top1=295‰ E1_all=2473266 E1_nov=2405835 shuf_delta=0 gold_eos=5/82 win_mid=345272 win_last=267823
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c523/runs/tZ22/stages/stage1.uorbfy04 sha256=fd48f5ab6adac07309f84815d2b134a47a792b97f456d438be68a1204fd4efef
+Saved /workspace/c523/runs/tZ22/artifacts/tZ22.uorbfy04 (771938372 B, sha256=fd48f5ab6ada) & /workspace/c523/runs/tZ22/evidence/tZ22_report.json
+PEAK_GPU_MIB 22226
+RUN_DONE tZ22 rc=0

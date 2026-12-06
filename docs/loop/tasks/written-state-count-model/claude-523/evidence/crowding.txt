@@ -1,0 +1,105 @@
+claude-523 crowding (description only, no threshold): one class set from the S735 slice at 2^22 rows (claude521-split, rows-2p22). Per class, targets and d3 = model minus three-token table in micro-BPB inside the class, at each rung's own table.
+Three-token classes n=3; rungs: S735 tables for the Z735 tapes, S250 tables for the Z250 tapes and claude-521's Z22.
+== Z735-s20261128
+n=3 no window         targets=5340 d3="-5215454"
+n=3 absent            targets=745963 d3="203002"
+n=3 holds both        targets=7621865 d3="-505"
+n=3 holds one         targets=1161147 d3="206028"
+n=3 holds none        targets=1273102 d3="283167"
+n=3 under 10%         targets=1357068 d3="287384"
+n=3 10% to under 50%  targets=1520885 d3="189685"
+n=3 50% to under 90%  targets=1889532 d3="60827"
+n=3 90% and over      targets=5288629 d3="-43798"
+"d3_micro_bpb_of_total":"76091"
+== Z735-s20261205
+n=3 no window         targets=5340 d3="-4253295"
+n=3 absent            targets=745963 d3="204718"
+n=3 holds both        targets=7621865 d3="3004"
+n=3 holds one         targets=1161147 d3="201497"
+n=3 holds none        targets=1273102 d3="285196"
+n=3 under 10%         targets=1357068 d3="287019"
+n=3 10% to under 50%  targets=1520885 d3="188536"
+n=3 50% to under 90%  targets=1889532 d3="62807"
+n=3 90% and over      targets=5288629 d3="-39374"
+"d3_micro_bpb_of_total":"78553"
+== Z735-s20261206
+n=3 no window         targets=5340 d3="-5344970"
+n=3 absent            targets=745963 d3="202994"
+n=3 holds both        targets=7621865 d3="1810"
+n=3 holds one         targets=1161147 d3="204010"
+n=3 holds none        targets=1273102 d3="284110"
+n=3 under 10%         targets=1357068 d3="286629"
+n=3 10% to under 50%  targets=1520885 d3="188588"
+n=3 50% to under 90%  targets=1889532 d3="63774"
+n=3 90% and over      targets=5288629 d3="-41138"
+"d3_micro_bpb_of_total":"77502"
+== Z250-s20261205
+n=3 no window         targets=5340 d3="-3194702"
+n=3 absent            targets=745963 d3="167754"
+n=3 holds both        targets=7621865 d3="17382"
+n=3 holds one         targets=1161147 d3="207887"
+n=3 holds none        targets=1273102 d3="236744"
+n=3 under 10%         targets=1357068 d3="239921"
+n=3 10% to under 50%  targets=1520885 d3="199838"
+n=3 50% to under 90%  targets=1889532 d3="94920"
+n=3 90% and over      targets=5288629 d3="-32668"
+"d3_micro_bpb_of_total":"79887"
+== Z250-s20261206
+n=3 no window         targets=5340 d3="-3913452"
+n=3 absent            targets=745963 d3="164993"
+n=3 holds both        targets=7621865 d3="13243"
+n=3 holds one         targets=1161147 d3="213285"
+n=3 holds none        targets=1273102 d3="236498"
+n=3 under 10%         targets=1357068 d3="238513"
+n=3 10% to under 50%  targets=1520885 d3="205708"
+n=3 50% to under 90%  targets=1889532 d3="94412"
+n=3 90% and over      targets=5288629 d3="-38964"
+"d3_micro_bpb_of_total":"77319"
+== Z22-250-s20261128
+n=3 no window         targets=5340 d3="-4952026"
+n=3 absent            targets=745963 d3="164993"
+n=3 holds both        targets=7621865 d3="12893"
+n=3 holds one         targets=1161147 d3="208874"
+n=3 holds none        targets=1273102 d3="236015"
+n=3 under 10%         targets=1357068 d3="238009"
+n=3 10% to under 50%  targets=1520885 d3="201265"
+n=3 50% to under 90%  targets=1889532 d3="91530"
+n=3 90% and over      targets=5288629 d3="-37909"
+"d3_micro_bpb_of_total":"76250"
+
+Per-class change in the gap (735M minus 250M), seed by seed, n=3 d3 (positive means the model lost ground to the table in that class):
+== seed 20261128: Z735-s20261128 minus Z22-250-s20261128
+  no window              d3_250=-4952026 d3_735=-5215454 change=-263428
+  absent                 d3_250=164993 d3_735=203002 change=38009
+  holds both             d3_250=12893 d3_735=-505 change=-13398
+  holds one              d3_250=208874 d3_735=206028 change=-2846
+  holds none             d3_250=236015 d3_735=283167 change=47152
+  under 10%              d3_250=238009 d3_735=287384 change=49375
+  10% to under 50%       d3_250=201265 d3_735=189685 change=-11580
+  50% to under 90%       d3_250=91530 d3_735=60827 change=-30703
+  90% and over           d3_250=-37909 d3_735=-43798 change=-5889
+== seed 20261205: Z735-s20261205 minus Z250-s20261205
+  no window              d3_250=-3194702 d3_735=-4253295 change=-1058593
+  absent                 d3_250=167754 d3_735=204718 change=36964
+  holds both             d3_250=17382 d3_735=3004 change=-14378
+  holds one              d3_250=207887 d3_735=201497 change=-6390
+  holds none             d3_250=236744 d3_735=285196 change=48452
+  under 10%              d3_250=239921 d3_735=287019 change=47098
+  10% to under 50%       d3_250=199838 d3_735=188536 change=-11302
+  50% to under 90%       d3_250=94920 d3_735=62807 change=-32113
+  90% and over           d3_250=-32668 d3_735=-39374 change=-6706
+== seed 20261206: Z735-s20261206 minus Z250-s20261206
+  no window              d3_250=-3913452 d3_735=-5344970 change=-1431518
+  absent                 d3_250=164993 d3_735=202994 change=38001
+  holds both             d3_250=13243 d3_735=1810 change=-11433
+  holds one              d3_250=213285 d3_735=204010 change=-9275
+  holds none             d3_250=236498 d3_735=284110 change=47612
+  under 10%              d3_250=238513 d3_735=286629 change=48116
+  10% to under 50%       d3_250=205708 d3_735=188588 change=-17120
+  50% to under 90%       d3_250=94412 d3_735=63774 change=-30638
+  90% and over           d3_250=-38964 d3_735=-41138 change=-2174
+
+Shares (all DEV-tune targets 10,807,417): S250 shares from the claude-522 split on the S250 slice; S735 from the Z735 split on the S735 slice.
+  S250: windows holding both rows 7611835 (70.43%), three-token window absent from training 1100150 (10.18%)
+  S735: windows holding both rows 7621865 (70.52%), three-token window absent from training 745963 (6.90%)
+(the 735M splits of the 250M tapes use the S735 slice as the class set and so report the S735 counts for every tape: both the 250M and the 735M numbers of one class set describe the same targets by design.)

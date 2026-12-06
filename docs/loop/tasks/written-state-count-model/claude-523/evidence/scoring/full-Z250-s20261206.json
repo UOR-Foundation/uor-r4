@@ -1,0 +1,49 @@
+{
+  "cfg": {
+    "dim": 1024,
+    "has_kv_read": false,
+    "layers": 0,
+    "loss_kind": "HuiBelkinRescaledSquare { pos_weight_k: 64 }",
+    "pkm_heads": 8,
+    "pkm_sub_keys": 16,
+    "reglu_branches": 4,
+    "seed": 20261206,
+    "vocab": 4096
+  },
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "gate_b": null,
+  "k": 0,
+  "lab": "claude",
+  "limit_targets": null,
+  "masses_bytes": 86459336,
+  "masses_sha256": "bfe931b62fbaa6750b048c357b93284b58d6f25037cc31af684cf6e18fcfea8c",
+  "model": {
+    "kind": "trained",
+    "path": "/mnt/plexpool/uor-r4-archive/c523/runs/Z250-s20261206/artifacts/Z250-s20261206.uorbfy04",
+    "sha256": "80c77e331b87f039ca6d42c5d33ec05f075c91a0fa082dc920e4dd0c87e3d442"
+  },
+  "pre_gate": {
+    "every_mass_in_1_to_2pow48": true,
+    "every_position_sums_to_2pow48": true,
+    "floor_below_1_per_mille": true,
+    "pass": true
+  },
+  "records": 2670,
+  "seconds": 2976,
+  "stats": {
+    "bits_q12": "206523366629",
+    "both_numerators_zero": 811,
+    "coarse_numerator_zero": 33258,
+    "fine_numerator_zero": 44601,
+    "floor_per_mille_x1000": "19",
+    "floor_targets": 206,
+    "mass_exactly_one": 0,
+    "masses_outside_1_to_2pow48": 0,
+    "mean_top1_mass_ppm": "407943",
+    "positions_not_summing_to_2pow48": 0,
+    "target_is_top1": 4150910,
+    "targets": 10807417
+  },
+  "threads": 4,
+  "unit": "claude-500"
+}

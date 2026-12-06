@@ -1,0 +1,110 @@
+[v4 build] context_rows=true context_rows_state=false table_params=377487360 init_sha256_without_context_rows=589fd566fe73fba42dd541d28f7d12cdebbf1f24e7c8eb818b332f6bec49e319
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=385965056
+[v4 stage 0] chat-v0-p2=4947206 E1_all=7446500 E1_nov=4693168 params=385965056 bytes=771938372 D=1024 L=0 ReGLU=4 H=8 sk=16
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 100/1571 gstep=100] win_loss_q15=1226095 st_loss_q15=1226095 tok/s=481495 lr_q8=4352
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 200/1571 gstep=200] win_loss_q15=346393 st_loss_q15=786241 tok/s=479625 lr_q8=8192
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 300/1571 gstep=300] win_loss_q15=246390 st_loss_q15=606291 tok/s=478671 lr_q8=8092
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 400/1571 gstep=400] win_loss_q15=219275 st_loss_q15=509538 tok/s=478097 lr_q8=7992
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 500/1571 gstep=500] win_loss_q15=211548 st_loss_q15=449940 tok/s=477743 lr_q8=7891
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 600/1571 gstep=600] win_loss_q15=205595 st_loss_q15=409216 tok/s=477494 lr_q8=7791
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 700/1571 gstep=700] win_loss_q15=199680 st_loss_q15=379282 tok/s=477305 lr_q8=7691
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 800/1571 gstep=800] win_loss_q15=195800 st_loss_q15=356346 tok/s=477150 lr_q8=7590
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 900/1571 gstep=900] win_loss_q15=194426 st_loss_q15=338356 tok/s=477004 lr_q8=7490
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1000/1571 gstep=1000] win_loss_q15=190554 st_loss_q15=323576 tok/s=476881 lr_q8=7390
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1100/1571 gstep=1100] win_loss_q15=187597 st_loss_q15=311214 tok/s=476796 lr_q8=7289
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1200/1571 gstep=1200] win_loss_q15=191355 st_loss_q15=301225 tok/s=476694 lr_q8=7189
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1300/1571 gstep=1300] win_loss_q15=186730 st_loss_q15=292418 tok/s=476616 lr_q8=7089
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1400/1571 gstep=1400] win_loss_q15=186035 st_loss_q15=284819 tok/s=476556 lr_q8=6988
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1500/1571 gstep=1500] win_loss_q15=185397 st_loss_q15=278191 tok/s=476487 lr_q8=6888
+  [v4 stage 1/6 (pretrain_stage_1_all_non_bos) 1571/1571 gstep=1571] win_loss_q15=184276 st_loss_q15=273947 tok/s=476455 lr_q8=6817
+[v4 stage 1 DONE in 291s] chat-v0-p2=1780179 top1=347‰ E1_all=1979654 E1_nov=1979730 shuf_delta=0 gold_eos=16/82 win_mid=195800 win_last=184276
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c523/runs/Z735-s20261205/stages/stage1.uorbfy04 sha256=8d39d9f6547064e85eab849fe5b861a6942252112d6e0c70092817a68356e274
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 100/1570 gstep=1671] win_loss_q15=185636 st_loss_q15=185636 tok/s=475810 lr_q8=6716
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 200/1570 gstep=1771] win_loss_q15=185768 st_loss_q15=185702 tok/s=475485 lr_q8=6616
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 300/1570 gstep=1871] win_loss_q15=182708 st_loss_q15=184704 tok/s=475507 lr_q8=6516
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 400/1570 gstep=1971] win_loss_q15=182849 st_loss_q15=184240 tok/s=475537 lr_q8=6415
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 500/1570 gstep=2071] win_loss_q15=184708 st_loss_q15=184334 tok/s=475545 lr_q8=6315
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 600/1570 gstep=2171] win_loss_q15=180683 st_loss_q15=183725 tok/s=475520 lr_q8=6215
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 700/1570 gstep=2271] win_loss_q15=179574 st_loss_q15=183132 tok/s=475535 lr_q8=6114
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 800/1570 gstep=2371] win_loss_q15=179968 st_loss_q15=182737 tok/s=475534 lr_q8=6014
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 900/1570 gstep=2471] win_loss_q15=178659 st_loss_q15=182284 tok/s=475538 lr_q8=5913
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1000/1570 gstep=2571] win_loss_q15=181450 st_loss_q15=182200 tok/s=475511 lr_q8=5813
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1100/1570 gstep=2671] win_loss_q15=180257 st_loss_q15=182024 tok/s=475479 lr_q8=5713
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1200/1570 gstep=2771] win_loss_q15=179391 st_loss_q15=181804 tok/s=475463 lr_q8=5612
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1300/1570 gstep=2871] win_loss_q15=177163 st_loss_q15=181447 tok/s=475462 lr_q8=5512
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1400/1570 gstep=2971] win_loss_q15=179589 st_loss_q15=181314 tok/s=475466 lr_q8=5412
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1500/1570 gstep=3071] win_loss_q15=180295 st_loss_q15=181246 tok/s=475456 lr_q8=5311
+  [v4 stage 2/6 (pretrain_stage_2_all_non_bos) 1570/1570 gstep=3141] win_loss_q15=183311 st_loss_q15=181339 tok/s=475464 lr_q8=5241
+[v4 stage 2 DONE in 290s] chat-v0-p2=1742904 top1=356‰ E1_all=1923737 E1_nov=1926955 shuf_delta=0 gold_eos=15/82 win_mid=179968 win_last=183311
+[v4 stage 2] givens_table_stale=0
+[v4 save] stage 2 /workspace/c523/runs/Z735-s20261205/stages/stage2.uorbfy04 sha256=345078ce749d1a728959df4071a8227a814b3ea7de5e9fda3e5663d5d1ff3dcf
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 100/1570 gstep=3241] win_loss_q15=179361 st_loss_q15=179361 tok/s=475264 lr_q8=5141
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 200/1570 gstep=3341] win_loss_q15=181217 st_loss_q15=180289 tok/s=475329 lr_q8=5040
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 300/1570 gstep=3441] win_loss_q15=176832 st_loss_q15=179137 tok/s=475377 lr_q8=4940
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 400/1570 gstep=3541] win_loss_q15=181136 st_loss_q15=179637 tok/s=475388 lr_q8=4840
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 500/1570 gstep=3641] win_loss_q15=178671 st_loss_q15=179444 tok/s=475347 lr_q8=4739
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 600/1570 gstep=3741] win_loss_q15=174548 st_loss_q15=178628 tok/s=475407 lr_q8=4639
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 700/1570 gstep=3841] win_loss_q15=177790 st_loss_q15=178508 tok/s=475405 lr_q8=4539
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 800/1570 gstep=3941] win_loss_q15=176015 st_loss_q15=178196 tok/s=475404 lr_q8=4438
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 900/1570 gstep=4041] win_loss_q15=177583 st_loss_q15=178128 tok/s=475446 lr_q8=4338
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1000/1570 gstep=4141] win_loss_q15=177829 st_loss_q15=178098 tok/s=475456 lr_q8=4238
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1100/1570 gstep=4241] win_loss_q15=179183 st_loss_q15=178197 tok/s=475467 lr_q8=4137
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1200/1570 gstep=4341] win_loss_q15=178415 st_loss_q15=178215 tok/s=475494 lr_q8=4037
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1300/1570 gstep=4441] win_loss_q15=177135 st_loss_q15=178132 tok/s=475520 lr_q8=3937
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1400/1570 gstep=4541] win_loss_q15=177043 st_loss_q15=178054 tok/s=475556 lr_q8=3836
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1500/1570 gstep=4641] win_loss_q15=175998 st_loss_q15=177917 tok/s=475576 lr_q8=3736
+  [v4 stage 3/6 (pretrain_stage_3_all_non_bos) 1570/1570 gstep=4711] win_loss_q15=175992 st_loss_q15=177831 tok/s=475590 lr_q8=3666
+[v4 stage 3 DONE in 289s] chat-v0-p2=1718474 top1=360‰ E1_all=1889713 E1_nov=1901735 shuf_delta=0 gold_eos=20/82 win_mid=176015 win_last=175992
+[v4 stage 3] givens_table_stale=0
+[v4 save] stage 3 /workspace/c523/runs/Z735-s20261205/stages/stage3.uorbfy04 sha256=f648936ecc7744d58a03f652505041acedd2faee8929b2c6ee087c246236e301
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 100/1571 gstep=4811] win_loss_q15=175526 st_loss_q15=175526 tok/s=476044 lr_q8=3565
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 200/1571 gstep=4911] win_loss_q15=174156 st_loss_q15=174841 tok/s=476096 lr_q8=3465
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 300/1571 gstep=5011] win_loss_q15=174689 st_loss_q15=174790 tok/s=476218 lr_q8=3365
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 400/1571 gstep=5111] win_loss_q15=177013 st_loss_q15=175346 tok/s=476253 lr_q8=3264
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 500/1571 gstep=5211] win_loss_q15=175904 st_loss_q15=175458 tok/s=476315 lr_q8=3164
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 600/1571 gstep=5311] win_loss_q15=171495 st_loss_q15=174797 tok/s=476378 lr_q8=3063
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 700/1571 gstep=5411] win_loss_q15=171636 st_loss_q15=174346 tok/s=476450 lr_q8=2963
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 800/1571 gstep=5511] win_loss_q15=174162 st_loss_q15=174323 tok/s=476484 lr_q8=2863
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 900/1571 gstep=5611] win_loss_q15=173039 st_loss_q15=174180 tok/s=476548 lr_q8=2762
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1000/1571 gstep=5711] win_loss_q15=174909 st_loss_q15=174253 tok/s=476584 lr_q8=2662
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1100/1571 gstep=5811] win_loss_q15=174257 st_loss_q15=174253 tok/s=476646 lr_q8=2562
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1200/1571 gstep=5911] win_loss_q15=173303 st_loss_q15=174174 tok/s=476689 lr_q8=2461
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1300/1571 gstep=6011] win_loss_q15=171466 st_loss_q15=173966 tok/s=476732 lr_q8=2361
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1400/1571 gstep=6111] win_loss_q15=173750 st_loss_q15=173950 tok/s=476769 lr_q8=2261
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1500/1571 gstep=6211] win_loss_q15=168601 st_loss_q15=173594 tok/s=476826 lr_q8=2160
+  [v4 stage 4/6 (pretrain_stage_4_all_non_bos) 1571/1571 gstep=6282] win_loss_q15=170931 st_loss_q15=173473 tok/s=476864 lr_q8=2089
+[v4 stage 4 DONE in 289s] chat-v0-p2=1705505 top1=364‰ E1_all=1866566 E1_nov=1883077 shuf_delta=0 gold_eos=13/82 win_mid=174162 win_last=170931
+[v4 stage 4] givens_table_stale=0
+[v4 save] stage 4 /workspace/c523/runs/Z735-s20261205/stages/stage4.uorbfy04 sha256=ee6295d53bd1dfa7c00631b68151a1ce296c11a2cf226d2c5555c30f6591d058
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 100/1571 gstep=6382] win_loss_q15=168611 st_loss_q15=168611 tok/s=477743 lr_q8=1989
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 200/1571 gstep=6482] win_loss_q15=173157 st_loss_q15=170884 tok/s=477795 lr_q8=1888
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 300/1571 gstep=6582] win_loss_q15=174964 st_loss_q15=172244 tok/s=477795 lr_q8=1788
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 400/1571 gstep=6682] win_loss_q15=175142 st_loss_q15=172969 tok/s=477821 lr_q8=1688
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 500/1571 gstep=6782] win_loss_q15=173461 st_loss_q15=173067 tok/s=477837 lr_q8=1587
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 600/1571 gstep=6882] win_loss_q15=173888 st_loss_q15=173204 tok/s=477882 lr_q8=1487
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 700/1571 gstep=6982] win_loss_q15=172610 st_loss_q15=173119 tok/s=477892 lr_q8=1387
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 800/1571 gstep=7082] win_loss_q15=172424 st_loss_q15=173032 tok/s=477949 lr_q8=1286
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 900/1571 gstep=7182] win_loss_q15=170671 st_loss_q15=172770 tok/s=477982 lr_q8=1186
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1000/1571 gstep=7282] win_loss_q15=171678 st_loss_q15=172661 tok/s=478000 lr_q8=1086
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1100/1571 gstep=7382] win_loss_q15=172945 st_loss_q15=172687 tok/s=478007 lr_q8=985
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1200/1571 gstep=7482] win_loss_q15=172440 st_loss_q15=172666 tok/s=477990 lr_q8=885
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1300/1571 gstep=7582] win_loss_q15=171902 st_loss_q15=172607 tok/s=478001 lr_q8=784
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1400/1571 gstep=7682] win_loss_q15=173134 st_loss_q15=172645 tok/s=478005 lr_q8=684
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1500/1571 gstep=7782] win_loss_q15=173931 st_loss_q15=172731 tok/s=478012 lr_q8=584
+  [v4 stage 5/6 (pretrain_stage_5_all_non_bos) 1571/1571 gstep=7853] win_loss_q15=175588 st_loss_q15=172860 tok/s=478017 lr_q8=512
+[v4 stage 5 DONE in 288s] chat-v0-p2=1696364 top1=367‰ E1_all=1850317 E1_nov=1873286 shuf_delta=0 gold_eos=16/82 win_mid=172424 win_last=175588
+[v4 stage 5] givens_table_stale=0
+[v4 save] stage 5 /workspace/c523/runs/Z735-s20261205/stages/stage5.uorbfy04 sha256=8c6c5dce2c62cf84701cf337fe6b6f520239c0e7124db00ddb52b3abfa4951b7
+  [v4 stage 6/6 (sft_answer_only_eos4x) 100/570 gstep=7953] win_loss_q15=204383 st_loss_q15=204383 tok/s=478452 lr_q8=1734
+  [v4 stage 6/6 (sft_answer_only_eos4x) 200/570 gstep=8053] win_loss_q15=205457 st_loss_q15=204921 tok/s=478609 lr_q8=1420
+  [v4 stage 6/6 (sft_answer_only_eos4x) 300/570 gstep=8153] win_loss_q15=203917 st_loss_q15=204587 tok/s=478741 lr_q8=1105
+  [v4 stage 6/6 (sft_answer_only_eos4x) 400/570 gstep=8253] win_loss_q15=204076 st_loss_q15=204459 tok/s=478734 lr_q8=791
+  [v4 stage 6/6 (sft_answer_only_eos4x) 500/570 gstep=8353] win_loss_q15=201992 st_loss_q15=203963 tok/s=478720 lr_q8=477
+  [v4 stage 6/6 (sft_answer_only_eos4x) 570/570 gstep=8423] win_loss_q15=202922 st_loss_q15=203834 tok/s=478754 lr_q8=256
+[v4 stage 6 DONE in 106s] chat-v0-p2=1710021 top1=361‰ E1_all=1840272 E1_nov=1862990 shuf_delta=0 gold_eos=38/82 win_mid=203917 win_last=202922
+[v4 stage 6] givens_table_stale=0
+[v4 save] stage 6 /workspace/c523/runs/Z735-s20261205/stages/stage6.uorbfy04 sha256=50be5a60484288ae7bf6d7d0146df6fe7a395a473bbdce22b3cf2f44c15a0744
+Saved /workspace/c523/runs/Z735-s20261205/artifacts/Z735-s20261205.uorbfy04 (771938372 B, sha256=50be5a604842) & /workspace/c523/runs/Z735-s20261205/evidence/Z735-s20261205_report.json
+PEAK_GPU_MIB 22226
+RUN_DONE Z735-s20261205 rc=0
