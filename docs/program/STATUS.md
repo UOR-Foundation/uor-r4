@@ -1,4 +1,4 @@
-# Program status (updated 6 Dec 2026 05:40Z)
+# Program status (updated 6 Dec 2026 06:30Z)
 
 M2 headline: blind 21/128 against a bar of 52. The working line is the trunk: [TRUNK-SPEC.md](TRUNK-SPEC.md) says what it must be and [TRUNK-PLAN.md](TRUNK-PLAN.md) orders the units. Numbers below come from the PRs named, which win over this page.
 
@@ -28,3 +28,4 @@ None blocking. D95 and D96 numbers await the maintainer's entry in docs/integrat
 
 - 6 Dec, P1 census (claude-509, claude-510): NOT CLEARED. Name found and value covered on 99.9% or more of A3 validation and A3J items with no labels; silence on no-source items 141/150 (lower bound 88.99%, bar 95%). Census line closed; building session rows in the model is an owner choice.
 - 6 Dec, P2 (claude-511, 512, 513): closed as an M2 lever at $0. Both computed addresses for told facts fail on the conversational TRAIN dialogs: the question and the fact share no rare token in first-person wordings, and invented values tokenize into pieces no rarer than the words around them. C3 (compute every address) holds for corpus rows and does not extend to told facts in a session. The next M2 unit is a trained in-context read (chief architect, after P3), carrying a no-source dialog kind and the claude-511 local gate label, keys trained with no softmax, trunk frozen.
+- 6 Dec, claude-514 (ceiling probe of a sentence-pooled trained read on frozen frames): KILL by its recorded rule at $0. 90.6% on held-out question wordings, but the swapped-question control stays 31 points above chance (allowance 5). The existing trained read of claude-468 already wins the same elections at 91 to 92%, so the M2 blind gap is transfer, not election on seen wordings. No claude-515. The M2 direction is with the owner as a choice; the lab's recommendation is that M2 waits on trunk quality.

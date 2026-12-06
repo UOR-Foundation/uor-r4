@@ -43,3 +43,6 @@ Butterfly, bilinear, raw pooled dot, chance (mean of 1/candidates), most recent 
 
 ## Stated before the run
 The numbers of candidates per election in this file are not yet known. `extract.json` reports the histogram first; if fewer than 200 held-out elections have four or more candidates the added draw is generated and its hash recorded before any fit.
+
+## Result note (6 Dec, after the run)
+Run on Wick 05:13Z to 06:11Z, head ff62e50a, binary sha256 febba37c…2a28a1 (`--features d1024`). Report hashes, f0: extract d8451542…219d88, fit-nd 773ea06f…f48268, fit-nw 5f1dda9f…f014b6c, fit-nw-shuf 1f48a1d6…8fa048, score-nd 9f59e95c…e56cfd9, score-nw 7a2c4d5a…a9ca59e, score-nw-shuf dbf050e4…1a6d31. claude-468: extract e2e36549…f1361c4, fit-nd f8961623…bee242, fit-nw de528b24…0a16398, score-nd 41bd3114…25c81c3a7, score-nw 705ac2d8…4219a56. Deviation: the conditional added draw for four-or-more-candidate elections (164 and 187 held out, under 200) was not generated before the fits; that gate is not counted (REPORT negative 3).
