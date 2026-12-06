@@ -1,0 +1,81 @@
+{
+  "audit_scope": "saved-only native full source rankings and exact selected positive weights; not original forward replay",
+  "runs": [
+    {
+      "actor_source_rank_max": 27,
+      "actor_source_rank_median": 5.5,
+      "cases": 24,
+      "record_count": 27,
+      "sha256": "234b98818b9fb2c921da27f8c3330b07beecb508205e0686302e818897f0b108",
+      "topology": "ring1",
+      "variants": [
+        {
+          "mean_positive_support": 1.2083333333333333,
+          "other_in_positive_support": 1,
+          "other_in_top8": 16,
+          "shift": 0,
+          "target_in_positive_support": 2,
+          "target_in_top8": 17
+        },
+        {
+          "mean_positive_support": 1.5416666666666667,
+          "other_in_positive_support": 3,
+          "other_in_top8": 16,
+          "shift": 1,
+          "target_in_positive_support": 3,
+          "target_in_top8": 17
+        },
+        {
+          "mean_positive_support": 3.5833333333333335,
+          "other_in_positive_support": 8,
+          "other_in_top8": 16,
+          "shift": 2,
+          "target_in_positive_support": 8,
+          "target_in_top8": 17
+        }
+      ],
+      "winner_writer_steps": {
+        "3": 24
+      }
+    },
+    {
+      "actor_source_rank_max": 25,
+      "actor_source_rank_median": 8.0,
+      "cases": 24,
+      "record_count": 27,
+      "sha256": "f2272f648b8cb0e49cd0b5c3f3d7a43339bc5c96325aab758dcc6ee0c829f7b3",
+      "topology": "ring7",
+      "variants": [
+        {
+          "mean_positive_support": 1,
+          "other_in_positive_support": 0,
+          "other_in_top8": 14,
+          "shift": 0,
+          "target_in_positive_support": 0,
+          "target_in_top8": 14
+        },
+        {
+          "mean_positive_support": 1.625,
+          "other_in_positive_support": 1,
+          "other_in_top8": 14,
+          "shift": 1,
+          "target_in_positive_support": 2,
+          "target_in_top8": 14
+        },
+        {
+          "mean_positive_support": 3.75,
+          "other_in_positive_support": 2,
+          "other_in_top8": 14,
+          "shift": 2,
+          "target_in_positive_support": 4,
+          "target_in_top8": 14
+        }
+      ],
+      "winner_writer_steps": {
+        "3": 24
+      }
+    }
+  ],
+  "schema": "ar027j/native-physical-source-rank-counterfactual/1",
+  "status": "PASS"
+}

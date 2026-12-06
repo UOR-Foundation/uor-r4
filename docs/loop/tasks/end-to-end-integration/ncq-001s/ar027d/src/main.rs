@@ -287,6 +287,82 @@ fn original_case_eval(
         ordinary_probe_valid: true,
     }
 }
+/// AR027j: read-only original forward source ranking and score-rescale
+/// counterfactual. Strict actor addresses are used *only for auditing*.
+fn ar027j_actor_rank(
+    model: &ButterflyV4Model,
+    tok: &ByteBpeTokenizer,
+    cases: &[Case],
+    topology: &str,
+) {
+    use uor_r4_native_vector::butterfly_kvread::{kv_sparsemax, kv_top_k};
+    assert_eq!(cases.len(),24);
+    for c in cases {
+        let prepared=ButterflyV4Prepared::from_model(model).unwrap();
+        let mut session=prepared.new_session();
+        for &id in &c.ids {
+            prepared.step_greedy(id,&mut session).unwrap();
+        }
+        let memory=&session.kv_mem;
+        let last=session.kv_last.as_ref().unwrap();
+        let q:[i32;KV_KEY_DIM]=last.q_out[..KV_KEY_DIM].try_into().unwrap();
+        let rows=(memory.start..memory.keys.len()).map(|e|{
+            (e,memory.entry_step[e],kv_score(&q,&memory.keys[e]))
+        }).collect::<Vec<_>>();
+        assert_eq!(rows.len(),c.ids.len()-1);
+        let mut ranked=rows.clone();
+        ranked.sort_by(|a,b|b.2.cmp(&a.2).then(a.0.cmp(&b.0)));
+        let source_grades=[c.source0_step,c.source1_step];
+        let actual_target_source=source_grades[c.side];
+        let raw_ranks=source_grades.map(|step|
+            ranked.iter().position(|x|x.1==step).unwrap()+1);
+        let top_writer_step=ranked[0].1.checked_sub(1).unwrap();
+        let mut variations=Vec::new();
+        for shift in [0u32,1,2] {
+            let scaled=rows.iter().map(|x|x.2>>shift).collect::<Vec<_>>();
+            let picked=kv_top_k(&scaled);
+            let top_scores=picked.iter().map(|x|x.1).collect::<Vec<_>>();
+            let (weights,k)=kv_sparsemax(&top_scores);
+            let entries=picked.iter().map(|(idx,score)|json!({
+                "writer_step":rows[*idx].1-1,
+                "value_step":rows[*idx].1,
+                "scaled_score":score,
+                "weight_q15":weights[picked.iter().position(|x|x.0==*idx).unwrap()]
+            })).collect::<Vec<_>>();
+            let grad_pos=source_grades.map(|step|
+                picked.iter().position(|x|rows[x.0].1==step));
+            let actor_support=source_grades.map(|step|
+                picked.iter().enumerate().any(|(i,x)|rows[x.0].1==step && weights[i]>0));
+            variations.push(json!({
+                "shift":shift,"positive_support":k,
+                "winner_writer_step":rows[picked[0].0].1-1,
+                "top8_writer_steps":entries,
+                "actor_source_top8_zero_based":grad_pos,
+                "actor_source_positive_support":actor_support,
+                "target_source_in_positive_support":actor_support[c.side],
+                "non_target_source_in_positive_support":actor_support[1-c.side],
+                "original_scale_source_ranks":raw_ranks
+            }));
+        }
+        emit(json!({"stage":"AR027J_FROZEN_ACTOR_RANK",
+            "topology":topology,"article":c.article,"reverse":c.reverse,
+            "swap":c.swap,"side":c.side,"prefix_sha256":sha(&c.ids.iter().flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+            "actor_source_steps":source_grades,"actor_source_raw_rank":raw_ranks,
+            "native_original_top_writer_step":top_writer_step,
+            "target_source_step":actual_target_source,
+            "visible_count":rows.len(),
+            "physical_all_visible_scores":rows.iter().map(|(absolute_index,value_step,score)|json!({
+                "absolute_index":absolute_index,
+                "value_step":value_step,
+                "writer_step":value_step-1,
+                "score":score
+            })).collect::<Vec<_>>(),
+            "score_variants":variations,
+            "source_addresses_posthoc_grading_only":true,
+            "native_model_forward_unchanged":true}));
+    }
+    let _=tok;
+}
 fn angles(m: &ButterflyV4Model) -> Vec<i16> {
     m.kv.as_ref()
         .unwrap()
@@ -581,6 +657,15 @@ fn main() {
         for m in [&mut identity,&mut fixed,&mut local_control,&mut correct,&mut wrong,&mut global] {
             m.enable_research_cross_plane_coupling(stride).unwrap();
         }
+    }
+    if std::env::var_os("AR027J_RANK_ONLY").is_some() {
+        let candidate=&identity;
+        ar027j_actor_rank(candidate,&tok,&train,coupling);
+        emit(json!({"stage":"AR027J_RANK_COMPLETE",
+            "topology":coupling,"frozen_original_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
+            "source_labels_only_posthoc_grading":true,
+            "no_model_promotion":true,"S21_TEST_unopened":true}));
+        return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
     // not an unverified source-identity-labelled gradient.

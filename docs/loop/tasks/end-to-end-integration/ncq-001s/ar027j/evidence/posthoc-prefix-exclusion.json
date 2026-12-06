@@ -1,0 +1,471 @@
+{
+  "runs": [
+    {
+      "cases": [
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 26,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 26,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 26,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 26,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": true,
+          "reverse": true,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 9,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 9,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 9,
+          "other_actor_would_win": true,
+          "reverse": false,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": true
+        }
+      ],
+      "raw_sha256": "234b98818b9fb2c921da27f8c3330b07beecb508205e0686302e818897f0b108",
+      "topology": "ring1",
+      "winner_step_counts": {
+        "26": 4,
+        "29": 6,
+        "30": 5,
+        "31": 2,
+        "8": 4,
+        "9": 3
+      },
+      "winner_target_count": 4,
+      "winner_wrong_actor_count": 3
+    },
+    {
+      "cases": [
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 29,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 0,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 32,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 20,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 32,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 30,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 32,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": true,
+          "reverse": true,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 2,
+          "correct_actor_would_win": true,
+          "new_winner_writer_step": 8,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": false,
+          "side": 1,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": false
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 20,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 0,
+          "swap": true
+        },
+        {
+          "article": 3,
+          "correct_actor_would_win": false,
+          "new_winner_writer_step": 31,
+          "other_actor_would_win": false,
+          "reverse": true,
+          "side": 1,
+          "swap": true
+        }
+      ],
+      "raw_sha256": "f2272f648b8cb0e49cd0b5c3f3d7a43339bc5c96325aab758dcc6ee0c829f7b3",
+      "topology": "ring7",
+      "winner_step_counts": {
+        "20": 2,
+        "29": 3,
+        "30": 5,
+        "31": 7,
+        "32": 3,
+        "8": 4
+      },
+      "winner_target_count": 3,
+      "winner_wrong_actor_count": 1
+    }
+  ],
+  "schema": "ar027j/exploratory-role-prefix-exclusion/2",
+  "scope": "posthoc selected-top8 comparison, no native masking or inference intervention",
+  "status": "PASS"
+}
