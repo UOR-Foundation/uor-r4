@@ -472,12 +472,21 @@ fn init_params(m: &ButterflyV4Model) -> Vec<f64> {
 }
 fn load_inputs(f: &HashMap<String, String>) -> (ButterflyV4Model, ButterflyV4Prepared, ByteBpeTokenizer, Vec<Dialog>, Value) {
     let mb = fs::read(need(f, "model")).unwrap();
-    let model = ButterflyV4Model::from_bytes(&mb).unwrap();
+    let mut model = ButterflyV4Model::from_bytes(&mb).unwrap();
+    // A base with no in-context read (f0) gets an untrained one, as the trainer attaches it
+    // (`enable_kv_read`), so the normalised frame `n` and the Wq/Wk initial values exist. The
+    // trunk is not changed. The native baseline of such a model is an untrained read.
+    let attached = model.kv.is_none();
+    if attached {
+        let seed: u64 = need(f, "attach-kv-seed").parse().expect("--attach-kv-seed: a u64");
+        model.enable_kv_read(seed).unwrap();
+    }
     let prep = ButterflyV4Prepared::from_model(&model).unwrap();
     let tok = load_tok(need(f, "tokenizer"));
     let db = fs::read(need(f, "dialogs")).unwrap();
     let dialogs = serde_json::from_slice::<DialogFile>(&db).unwrap().dialogs;
-    let shas = json!({"model": sha(&mb), "tokenizer": T_SHA, "dialogs": sha(&db)});
+    let shas = json!({"model": sha(&mb), "tokenizer": T_SHA, "dialogs": sha(&db),
+        "kv_read_attached_untrained": attached, "attach_kv_seed": f.get("attach-kv-seed")});
     (model, prep, tok, dialogs, shas)
 }
 fn extract(a: &[String]) {

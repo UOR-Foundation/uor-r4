@@ -18,6 +18,8 @@ score --dir <dir> --split new-wordings --maps <dir>/maps-nw.bin --report <dir>/s
 fit   --dir <dir> --split new-wordings --shuffle-labels --out <dir>/maps-nw-shuf.bin --report <dir>/fit-nw-shuf.json
 score --dir <dir> --split new-wordings --maps <dir>/maps-nw-shuf.bin --report <dir>/score-nw-shuf.json
 ```
+`f0` carries no in-context read; for it `extract` and `selfcheck` take `--attach-kv-seed 20261130`, which attaches the untrained read the trainer attaches (trunk unchanged) so the frame `n` and the maps' initial values exist. Its native baseline is then an untrained read and is labelled so. Added 6 Dec after the first `extract` stopped with "model must carry a KV read"; no number had been produced.
+
 `selfcheck` must exit 0 before any `fit`. Each command runs once per model; outputs are never overwritten.
 
 ## Elections
