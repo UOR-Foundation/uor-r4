@@ -1,0 +1,11 @@
+# AR-027i: frozen native gradient-active sparsemax score-gap diagnosis
+
+**Question:** Why does stride-7 cross-plane geometry produce singleton support at every original next-BPE backward-credit step while stride-1 sometimes retains competing source weight? This is read-only measurement, no model correction or semantic promotion.
+
+Freeze original checkpoint SHA256 672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e; original ByteBPE SHA256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377. Native 24 TRAIN from articles 0/2/3, both fact orders, swaps, actor sides; sealed strict articles 1/4/5 untouched; AR027F_TRACE_ONLY=1. Original masked next-BPE objective; frozen model; no trained model written.
+
+Use existing exact native cached top-k scores z sorted descending and exact sparsemax support k. For every group with original nonzero dr, record head, token step, original top-k length, top two score values, signed gap z0-z1, positive sparsemax weights p0/p1, support k, visible entry count, winner/runner source writer steps, whether original dp is nonzero, original dz support, original copy cursor status. Do not feed source addresses to optimization. Record full 24 TRAIN for ring1 and ring7. No additional labels or score manipulation.
+
+Falsification threshold: when two scores exist, second candidate has positive sparsemax support iff 32768 + z1 > z0 (gap strictly below 32768) for the native integer sparsemax convention. Distinguish top-k length from positive support, and distinguish score competition from timing (selected writer steps). Native representation parity, writer lag, original forward/backward and integer rounding remain unchanged. Independently verify all recorded gap inequalities and support counts against the score values; do not silently assign root cause before seeing results.
+
+Save immutable source/build hashes, 100-row original native trace receipts for each topology and exact original checkpoint/tokenizer hashes. Mirror raw evidence to Plexpool, commit small saved-only auditor and report to GitHub in own clean branch. No S21 TEST, no synthetic source oracle, no model checkpoint promotion. NOTE experimental contract recorded before new score-gap instrumented build/execution; preceding AR027h result provides hypothesis.
