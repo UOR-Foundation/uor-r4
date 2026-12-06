@@ -15,12 +15,12 @@ Four binaries per size: `butterfly-v4` (trainer, `--features cuda` and `--featur
 1. Wick CPU, default build: `cargo test -p uor-r4-native-vector --lib` (215 tests: 214 before this unit plus the merge test) and with `--features butterfly-zero-layer-control` (216). Trainer host tests as in claude-508. `replay485` fixture unchanged.
 2. Wick CPU, `--features butterfly-zero-layer-control,butterfly-context-rows-2p22`, `--release -- --test-threads=1`: all pass except the five ignored.
 3. GPU parity (Wick's GPU if idle, else the pod): default build `finite` over all cases, 0 diffs, and `finite --ctx-negative-chunk-reset` passes (every context-row case shows diffs, no other does; this now includes the two zero-layer row cases and excludes the zero-layer case without rows). `rows-2p22` build: `finite --only _l0_`, 0 diffs, and the negative gate on the same selection. The liveness lines for the zero-layer row cases (loss with the table against loss at zero; table entries taking gradient) are saved.
-4. Pod throwaways, 200 steps each (`--max-steps 200`), Z0 and Z22: falling loss; Z22's saved table has non-zero rows; Z22's last-step loss differs from Z0's; the post-run replay passes; peak memory and tokens/s recorded. If Z22 does not fit or is under 20,000 tokens/s, the same throwaway at 2^21.
+4. Pod throwaways as in claude-508 (`podrun.sh NAME 20261128 20000000 1 0`, at least 200 steps), Z0 (`NOCTX=1`) and Z22: falling loss; Z22's saved table has non-zero rows; Z22's last-step loss differs from Z0's; the post-run replay passes; peak memory and tokens/s recorded. If Z22 does not fit or is under 20,000 tokens/s, the same throwaway at 2^21.
 5. Fresh-context review of the diff (crate, trainer `DIFF.txt`, manifests).
 6. Cost notice to the coordinator with the measured tokens/s.
 
 ## Runs
-One Vast pod, 2 x RTX 5090 class, data from the private store as in claude-508. GPU 0: Z0 then Z18 (default build). GPU 1: Z22 (size build). `podrun.sh NAME 20261128 <claude-508's pretrain tokens, stages and SFT tokens for seed 20261128>`; Z0 with `NOCTX=1`. A watcher destroys the pod when the three `RUN_DONE` lines and the copy-out are complete, or at $25.
+One Vast pod, 2 x RTX 5090 class, data from the private store as in claude-508. GPU 0: Z0 then Z18 (default build). GPU 1: Z22 (size build). `podrun.sh NAME 20261128 200000000 2 50000000`, the arguments of claude-508's full runs; Z0 with `NOCTX=1`. Each run's stage plan (dialogues, supervised targets and tokens seen per stage) must equal X's of seed 20261128. A watcher destroys the pod when the three `RUN_DONE` lines and the copy-out are complete, or at $25.
 
 ## Scoring (Wick CPU, four idle pinned cores, nice 10)
 - k by `scale` on TRAIN records before any DEV-tune number, per model, as in claude-508.
