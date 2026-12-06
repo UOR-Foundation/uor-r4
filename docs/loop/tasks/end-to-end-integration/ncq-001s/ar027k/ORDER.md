@@ -1,0 +1,9 @@
+# AR027k: Frozen actor-question geometric query-discrimination audit
+
+The paired original AR027j READ-ONLY native score receipts encode exact physical Q/K integer scores for every visible source for 24 original TRAIN questions per topology, ring1/ring7. This program analyzes only those receipts. It does NOT execute a modified native model, change inference, use actor-source labels in optimization, or train.
+
+Frozen hypothesis before analysis: the two actor questions in each (article,reverse,swap) pair should induce a sign flip in D(q) = score(q,k_actor0)-score(q,k_actor1) when selecting reciprocal correct physical sources, but a protocol-prefix winner may dominate both actor-conditioned queries. Paired comparisons require key identity checked by ORIGINAL native writer/value positions and same factual passage. Because question lengths may differ by one token, only compare **shared visible memory entries** and do not assume all visible keys are the same, nor that the full Q vectors can be reconstructed from scalar scores. Explicitly track query end-position difference.
+
+Evaluate 12 TRAIN question pairs per topology (articles0/2/3, both fact orders and swaps), both physically recorded source-key steps, each query's source scores, margins, common/differential decomposition C=(m0+m1)/2, D=(m0-m1)/2, signed reciprocal condition m0>0 and m1<0, the top1 protocol writer step, and whether question differences change either source rank ordering. Also compute cross-query changes on common physical memory positions and actor score shifts. SOURCE ADDRESS IS POSTHOC GRADING ONLY. Do not claim true query-vector cosine or exact difference norms from scalar scores.
+
+All source input JSONL files must be SHA256 checked from original AR027j, independently parsed/audited, saved to mirrored Plexpool and GitHub concise evidence. No S21 TEST, no model promotion; original next-BPE semantic gates unchanged.
