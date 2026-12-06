@@ -1,0 +1,4 @@
+before:
+2730 MHz, 39, 73.38 W, 77 %, 1 MiB
+after:
+2520 MHz, 39, 76.36 W, 13 %, 1 MiB

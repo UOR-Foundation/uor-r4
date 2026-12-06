@@ -1,0 +1,137 @@
+step 1 loss_q15 1932228 sup 32747 lr_q8 591
+glog step 1 layer 2 max_abs_dg 1 nonzero_g 130/512
+glog step 1 layer 4 max_abs_dg 1 nonzero_g 148/512
+glog step 1 layer 6 max_abs_dg 1 nonzero_g 153/512
+glog step 1 layer 8 max_abs_dg 1 nonzero_g 153/512
+step 2 loss_q15 1889982 sup 32735 lr_q8 670
+glog step 2 layer 2 max_abs_dg 1 nonzero_g 235/512
+glog step 2 layer 4 max_abs_dg 1 nonzero_g 269/512
+glog step 2 layer 6 max_abs_dg 1 nonzero_g 272/512
+glog step 2 layer 8 max_abs_dg 1 nonzero_g 303/512
+step 3 loss_q15 1881983 sup 32742 lr_q8 749
+glog step 3 layer 2 max_abs_dg 1 nonzero_g 306/512
+glog step 3 layer 4 max_abs_dg 1 nonzero_g 355/512
+glog step 3 layer 6 max_abs_dg 1 nonzero_g 349/512
+glog step 3 layer 8 max_abs_dg 1 nonzero_g 385/512
+step 4 loss_q15 1874357 sup 32738 lr_q8 828
+glog step 4 layer 2 max_abs_dg 1 nonzero_g 349/512
+glog step 4 layer 4 max_abs_dg 1 nonzero_g 392/512
+glog step 4 layer 6 max_abs_dg 1 nonzero_g 408/512
+glog step 4 layer 8 max_abs_dg 1 nonzero_g 442/512
+step 5 loss_q15 1896531 sup 32742 lr_q8 907
+glog step 5 layer 2 max_abs_dg 1 nonzero_g 403/512
+glog step 5 layer 4 max_abs_dg 1 nonzero_g 433/512
+glog step 5 layer 6 max_abs_dg 1 nonzero_g 453/512
+glog step 5 layer 8 max_abs_dg 1 nonzero_g 463/512
+step 6 loss_q15 1883125 sup 32736 lr_q8 987
+glog step 6 layer 2 max_abs_dg 1 nonzero_g 427/512
+glog step 6 layer 4 max_abs_dg 1 nonzero_g 460/512
+glog step 6 layer 6 max_abs_dg 1 nonzero_g 468/512
+glog step 6 layer 8 max_abs_dg 1 nonzero_g 469/512
+step 7 loss_q15 1875031 sup 32734 lr_q8 1066
+glog step 7 layer 2 max_abs_dg 1 nonzero_g 447/512
+glog step 7 layer 4 max_abs_dg 1 nonzero_g 465/512
+glog step 7 layer 6 max_abs_dg 1 nonzero_g 475/512
+glog step 7 layer 8 max_abs_dg 1 nonzero_g 482/512
+step 8 loss_q15 1863379 sup 32739 lr_q8 1145
+glog step 8 layer 2 max_abs_dg 1 nonzero_g 457/512
+glog step 8 layer 4 max_abs_dg 2 nonzero_g 482/512
+glog step 8 layer 6 max_abs_dg 2 nonzero_g 484/512
+glog step 8 layer 8 max_abs_dg 2 nonzero_g 493/512
+step 9 loss_q15 1824182 sup 32752 lr_q8 1224
+glog step 9 layer 2 max_abs_dg 1 nonzero_g 466/512
+glog step 9 layer 4 max_abs_dg 2 nonzero_g 482/512
+glog step 9 layer 6 max_abs_dg 2 nonzero_g 486/512
+glog step 9 layer 8 max_abs_dg 2 nonzero_g 496/512
+step 10 loss_q15 1822206 sup 32748 lr_q8 1303
+glog step 10 layer 2 max_abs_dg 2 nonzero_g 470/512
+glog step 10 layer 4 max_abs_dg 2 nonzero_g 483/512
+glog step 10 layer 6 max_abs_dg 2 nonzero_g 487/512
+glog step 10 layer 8 max_abs_dg 2 nonzero_g 502/512
+step 11 loss_q15 1800973 sup 32746 lr_q8 1382
+step 12 loss_q15 1809076 sup 32750 lr_q8 1462
+step 13 loss_q15 1806216 sup 32743 lr_q8 1541
+step 14 loss_q15 1805805 sup 32743 lr_q8 1620
+step 15 loss_q15 1762953 sup 32742 lr_q8 1699
+step 16 loss_q15 1741048 sup 32736 lr_q8 1778
+step 17 loss_q15 1728369 sup 32744 lr_q8 1857
+step 18 loss_q15 1720162 sup 32741 lr_q8 1937
+step 19 loss_q15 1717386 sup 32745 lr_q8 2016
+step 20 loss_q15 1715306 sup 32748 lr_q8 2095
+step 21 loss_q15 1682789 sup 32748 lr_q8 2174
+step 22 loss_q15 1656063 sup 32746 lr_q8 2253
+step 23 loss_q15 1651525 sup 32737 lr_q8 2333
+step 24 loss_q15 1616189 sup 32745 lr_q8 2412
+step 25 loss_q15 1593045 sup 32743 lr_q8 2491
+step 26 loss_q15 1567799 sup 32746 lr_q8 2570
+step 27 loss_q15 1565171 sup 32742 lr_q8 2649
+step 28 loss_q15 1562262 sup 32749 lr_q8 2728
+step 29 loss_q15 1555446 sup 32744 lr_q8 2808
+step 30 loss_q15 1558164 sup 32733 lr_q8 2887
+step 31 loss_q15 1537228 sup 32740 lr_q8 2966
+step 32 loss_q15 1528151 sup 32745 lr_q8 3045
+step 33 loss_q15 1528819 sup 32740 lr_q8 3124
+step 34 loss_q15 1549252 sup 32743 lr_q8 3203
+step 35 loss_q15 1531536 sup 32738 lr_q8 3283
+step 36 loss_q15 1505710 sup 32731 lr_q8 3362
+step 37 loss_q15 1501847 sup 32732 lr_q8 3441
+step 38 loss_q15 1500688 sup 32750 lr_q8 3520
+step 39 loss_q15 1452608 sup 32734 lr_q8 3599
+step 40 loss_q15 1407298 sup 32737 lr_q8 3679
+step 41 loss_q15 1380521 sup 32748 lr_q8 3758
+step 42 loss_q15 1352258 sup 32748 lr_q8 3837
+step 43 loss_q15 1334605 sup 32744 lr_q8 3916
+step 44 loss_q15 1290067 sup 32756 lr_q8 3995
+step 45 loss_q15 1258812 sup 32736 lr_q8 4074
+step 46 loss_q15 1219380 sup 32745 lr_q8 4154
+step 47 loss_q15 1198970 sup 32738 lr_q8 4233
+step 48 loss_q15 1207291 sup 32738 lr_q8 4312
+step 49 loss_q15 1213820 sup 32748 lr_q8 4391
+step 50 loss_q15 1169887 sup 32740 lr_q8 4470
+step 51 loss_q15 1118509 sup 32736 lr_q8 4549
+step 52 loss_q15 1085934 sup 32746 lr_q8 4629
+step 53 loss_q15 1061872 sup 32741 lr_q8 4708
+step 54 loss_q15 1016486 sup 32742 lr_q8 4787
+step 55 loss_q15 1004688 sup 32751 lr_q8 4866
+step 56 loss_q15 976325 sup 32749 lr_q8 4945
+step 57 loss_q15 966391 sup 32748 lr_q8 5024
+step 58 loss_q15 963135 sup 32754 lr_q8 5104
+step 59 loss_q15 905513 sup 32736 lr_q8 5183
+step 60 loss_q15 878842 sup 32747 lr_q8 5262
+step 61 loss_q15 841941 sup 32735 lr_q8 5341
+step 62 loss_q15 795872 sup 32742 lr_q8 5420
+step 63 loss_q15 797158 sup 32749 lr_q8 5500
+step 64 loss_q15 797639 sup 32743 lr_q8 5579
+step 65 loss_q15 786669 sup 32745 lr_q8 5658
+step 66 loss_q15 810282 sup 32738 lr_q8 5737
+step 67 loss_q15 768710 sup 32737 lr_q8 5816
+step 68 loss_q15 728821 sup 32746 lr_q8 5895
+step 69 loss_q15 713194 sup 32749 lr_q8 5975
+step 70 loss_q15 711790 sup 32739 lr_q8 6054
+step 71 loss_q15 684184 sup 32748 lr_q8 6133
+step 72 loss_q15 675659 sup 32745 lr_q8 6212
+step 73 loss_q15 670479 sup 32749 lr_q8 6291
+step 74 loss_q15 667702 sup 32741 lr_q8 6370
+step 75 loss_q15 673870 sup 32734 lr_q8 6450
+step 76 loss_q15 671471 sup 32736 lr_q8 6529
+step 77 loss_q15 664353 sup 32748 lr_q8 6608
+step 78 loss_q15 653264 sup 32751 lr_q8 6687
+step 79 loss_q15 659748 sup 32740 lr_q8 6766
+step 80 loss_q15 660705 sup 32742 lr_q8 6846
+step 81 loss_q15 640482 sup 32736 lr_q8 6925
+step 82 loss_q15 636759 sup 32747 lr_q8 7004
+step 83 loss_q15 627575 sup 32746 lr_q8 7083
+step 84 loss_q15 625420 sup 32749 lr_q8 7162
+step 85 loss_q15 640247 sup 32746 lr_q8 7241
+step 86 loss_q15 636220 sup 32744 lr_q8 7321
+step 87 loss_q15 622977 sup 32735 lr_q8 7400
+step 88 loss_q15 602364 sup 32745 lr_q8 7479
+step 89 loss_q15 587353 sup 32745 lr_q8 7558
+step 90 loss_q15 600856 sup 32738 lr_q8 7637
+step 91 loss_q15 622902 sup 32750 lr_q8 7716
+step 92 loss_q15 623094 sup 32737 lr_q8 7796
+step 93 loss_q15 633810 sup 32750 lr_q8 7875
+step 94 loss_q15 645886 sup 32742 lr_q8 7954
+step 95 loss_q15 645198 sup 32745 lr_q8 8033
+step 96 loss_q15 638977 sup 32740 lr_q8 8112
+step 97 loss_q15 645384 sup 32742 lr_q8 8192

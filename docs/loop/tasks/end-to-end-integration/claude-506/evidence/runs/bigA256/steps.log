@@ -1,0 +1,7 @@
+step 1 loss_q15 2125394 sup 130938 lr_q8 1609
+step 2 loss_q15 2105562 sup 130950 lr_q8 2706
+step 3 loss_q15 2055570 sup 130979 lr_q8 3803
+step 4 loss_q15 1981504 sup 130966 lr_q8 4900
+step 5 loss_q15 1892278 sup 130977 lr_q8 5997
+step 6 loss_q15 1796279 sup 130977 lr_q8 7094
+step 7 loss_q15 1684306 sup 130954 lr_q8 8192
