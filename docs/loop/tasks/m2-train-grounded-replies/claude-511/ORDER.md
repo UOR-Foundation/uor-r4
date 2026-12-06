@@ -50,3 +50,31 @@ Both seeds must pass (a) to (d).
 
 ## Scope, cost, stop list
 Crate `uor-r4-native-vector` (new module, the one selection site, model-file fields, tests), a trainer copy under this folder with the kernel change, PROTOCOL, evidence, REPORT. Rust only. No binaries or corpora in git. Pod: Vast 4090, at most 3 runs, estimate $10 to $30, cap $50; over that, notice first. Stop: G0 to G2 fail and the fix would change a definition; the base recipe cannot be identified; a pod run exceeds twice its estimate.
+
+## Revision after the red team (6 Dec; binding, and it replaces the text above wherever they differ)
+A fresh-context red team returned FIX THEN GO with ten findings. All ten are taken. Its main point: the draft dropped two of the four things the spec said make this different from the closed lines, and left a third closed path switched on.
+
+**Mechanism (replaces "Departures from the spec").** Under `--session-rows`:
+1. **The read does not enter the residual.** The read's output gain stays zero and takes no update (`kv_residual_add` is a no-op), so nothing is fed at the input (the claude-454 path, C9).
+2. **The vote enters the head once.** Coarse level: the existing mix with the gate g. Fine level: the copy's fine votes are mixed with weight one if g is at least half (16,384 of 32,768) and not at all otherwise. The gate's gradient comes from the coarse level and from the hinge below; a shut gate lets no fine vote through.
+3. **The gate has its own local label.** At every position with a non-empty pick set, y = 1 if a picked entry's token equals the next token, else 0. A margin hinge on the gate's pre-clamp value toward 32,768 (y = 1) or 0 (y = 0), added to the gate's weight and bias gradients only. No term at positions with no picks.
+So the departures are none; what remains unlike the spec is only that the candidate rule is the claude-510 one (question sentence), which the spec did not yet have.
+
+**Streaming definitions (replaces item 1's window).** A run is a sequence of tokens inside one user message's content; it never crosses a message or role marker. Its earlier occurrence may lie in any earlier user-message content of the conversation, the same message included. An event can hold an anchor only if it ends in the last sentence of the latest user message: after the most recent sentence-end token of that message, where the only sentence-end token is the extractor's `dot_id` (a question mark is not one). On a single-message item this is the claude-510 rule exactly. **Facts told in an earlier turn are in scope and untested by the census**; G0c covers the code path only.
+
+**Gates, added or changed.**
+- G0b: for every item of G0, the tokens of the memory entries the read visits equal the tokens at the census candidate positions, on CPU and on CUDA (an entry pairs the key of step t-1 with the token of step t; a set-only comparison would pass an off-by-one).
+- G0c: planted two-message conversations (fact in message 1, question in message 2): candidates are the positions after the name in message 1.
+- G1b: with the feature on, CPU and CUDA picks are identical on the G0 items.
+- G2 uses C4's number: on at least 99% of steps with a non-empty pick set, the gate and the query/key projections receive a non-zero gradient.
+- **G4, control first.** Before any training of arm S, frozen control K is scored on its own no-source and form draws (separate from the pre-read draws). K under 293/300 silent is reported and is not a stop for S, but then (a) is read as "S fixes silence", not "S keeps it". PROTOCOL counts the TRAIN no-source items with a non-empty pick set; zero is a stop, since the gate would have no negative of that kind.
+
+**Pre-read gate (replaces (a) to (d)).** Scorer, the value rule (the whole value, free-running reply), the registered no-source reply, the answer-sentence pattern, the generator commits and the draw seeds (derived from the frozen model commit hash) are committed in PROTOCOL before training. The measurement owner draws and scores. (c) uses (b)'s items.
+- (a) Silence: the reply is the registered no-source reply and contains no value token on at least **293/300** (Wilson lower bound 95.3%, the bar of C7 and of claude-510; the draft's 286 was weaker and is withdrawn).
+- (b) Told value: at least 71% on each set, and each S seed's Wilson lower bound above K's Wilson upper bound on the same items.
+- (c) Pointer wins: at least 71% where the set holds gold; K under 71% on the same items; and S under 71% with the vote zeroed at decode.
+- (d) Form: on 300 items, S's share of answer-sentence starts is at least K's minus 5 points.
+
+**Sealed reads (replaces the "All pass" bullet).** They wait for the owner's logged answer to the build card; the coordinator's word is not it. Then control K and the pre-named seed 1 of arm S read each panel together, once; seed 2 reads nothing sealed. Order and bars as above; reading stops at the first failed gate. M2 has moved only if the paired S minus K difference on blind128 has a 95% interval that excludes zero; the milestone bar stays 52/128. PROTOCOL states each panel's prior read count; non-zero is a stop.
+
+**Base, settled before PROTOCOL.** Whether the claude-483 / 484 recipe has the copy read on is checked first. Three runs leave no retry: a run lost to infrastructure is rerun once with a notice; a run that completes and fails is not rerun.
