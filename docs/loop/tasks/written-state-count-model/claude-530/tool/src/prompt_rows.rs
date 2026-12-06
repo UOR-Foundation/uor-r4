@@ -3,10 +3,12 @@
 //! The model's prediction reads four tokens, so at the start of a reply it cannot depend on the
 //! prompt. Prompt rows give it that path inside the model: one counted row per (prompt token,
 //! reply position bin), holding how often each token followed in replies to prompts with that
-//! token. At every reply step the rows of the prompt's distinct tokens are added with counted
-//! integer weights and mixed into the model's distribution at the mass level, exactly as the copy
-//! read is. Rows are addressed by token identity; nothing is trained by gradient, and no stored
-//! text is replayed.
+//! token. Amendment 1 mixed the rows into the model's distribution linearly (0.09% of the reply
+//! bits, bar missed). Amendment 2, here: the rows act as a gate. Each token's mass is multiplied by
+//! the weighted mean, over the prompt's distinct tokens, of how much more often that token follows
+//! such a prompt than it follows any prompt (its lift), and the masses are divided by their sum.
+//! Rows are addressed by token identity; nothing is trained by gradient, there is no exponential,
+//! and no stored text is replayed.
 use super::recall::{first_turn, last_turn, weights};
 use super::*;
 use std::sync::atomic::AtomicU32;
@@ -26,39 +28,66 @@ pub(crate) fn pbin(p: usize) -> usize {
 pub(crate) struct Rows {
     c: Vec<AtomicU32>,
     n: Vec<u64>,
+    /// Per bin: pairs holding each next token, and all pairs.
+    col: Vec<u64>,
+    tot: [u64; BINS],
 }
+
+/// A lift of one, the cap on a lift, and the count of prior pairs every row is smoothed with.
+pub(crate) const ONE: u64 = 1 << 16;
+const LIFT_CAP: u64 = 64 * ONE;
+const PRIOR_PAIRS: u128 = 16;
+/// Gate strengths tried, in 512ths: gate = ((512 - a) + a * lift) / 512.
+pub(crate) const STRENGTHS: [u64; 9] = [0, 64, 128, 192, 256, 320, 384, 448, 512];
 
 impl Rows {
     pub(crate) fn new() -> Self {
-        Rows { c: (0..BINS * VOCAB * VOCAB).map(|_| AtomicU32::new(0)).collect(), n: vec![0; BINS * VOCAB] }
+        Rows { c: (0..BINS * VOCAB * VOCAB).map(|_| AtomicU32::new(0)).collect(), n: vec![0; BINS * VOCAB], col: vec![0; BINS * VOCAB], tot: [0; BINS] }
     }
     pub(crate) fn add(&self, b: usize, u: u16, y: u16) {
         self.c[(b * VOCAB + usize::from(u)) * VOCAB + usize::from(y)].fetch_add(1, Ordering::Relaxed);
     }
     pub(crate) fn seal(&mut self) {
         for r in 0..BINS * VOCAB {
-            self.n[r] = self.c[r * VOCAB..(r + 1) * VOCAB].iter().map(|x| u64::from(x.load(Ordering::Relaxed))).sum();
+            let b = r / VOCAB;
+            for y in 0..VOCAB {
+                let c = u64::from(self.c[r * VOCAB + y].load(Ordering::Relaxed));
+                self.n[r] += c;
+                self.col[b * VOCAB + y] += c;
+                self.tot[b] += c;
+            }
         }
+    }
+    /// Lift of every token in bin `b` for a bag, at scale 2^16: the weighted mean over the bag's
+    /// tokens of (count(u,b,y) + k p0(y)) / ((count(u,b) + k) p0(y)), p0 the bin's share of y over
+    /// all prompts, k = 16, capped at 64. A token never seen in the bin keeps lift one. None where
+    /// no token of the bag has a row.
+    pub(crate) fn lift(&self, bag: &[(u16, u64)], b: usize) -> Option<Vec<u64>> {
+        let live: Vec<(u16, u64, u128)> = bag.iter().map(|&(u, w)| (u, w, u128::from(self.n[b * VOCAB + usize::from(u)]))).filter(|x| x.2 > 0).collect();
+        let wsum: u64 = live.iter().map(|x| x.1).sum();
+        if wsum == 0 {
+            return None;
+        }
+        let tot = u128::from(self.tot[b]);
+        Some(
+            (0..VOCAB)
+                .map(|y| {
+                    let c0 = u128::from(self.col[b * VOCAB + y]);
+                    if c0 == 0 {
+                        return ONE;
+                    }
+                    let mut s = 0u64;
+                    for &(u, w, n) in &live {
+                        let l = ((u128::from(self.get(b, u, y)) * tot + PRIOR_PAIRS * c0) << 16) / ((n + PRIOR_PAIRS) * c0);
+                        s += w * (l as u64).min(LIFT_CAP);
+                    }
+                    s / wsum
+                })
+                .collect(),
+        )
     }
     fn get(&self, b: usize, u: u16, y: usize) -> u64 {
         u64::from(self.c[(b * VOCAB + usize::from(u)) * VOCAB + y].load(Ordering::Relaxed))
-    }
-    /// Q48 mass the prompt rows give token `y` in bin `b`: the weighted mean over the bag's tokens
-    /// of count(u, b, y) / count(u, b). None where no token of the bag has a row.
-    pub(crate) fn mass(&self, bag: &[(u16, u64)], b: usize, y: usize) -> Option<u64> {
-        let (mut s, mut wsum) = (0u64, 0u64);
-        for &(u, w) in bag {
-            let n = self.n[b * VOCAB + usize::from(u)];
-            if n > 0 {
-                s += w * ((self.get(b, u, y) << 30) / n);
-                wsum += w;
-            }
-        }
-        (wsum > 0).then(|| (s / wsum) << 18)
-    }
-    fn all(&self, bag: &[(u16, u64)], b: usize) -> Option<Vec<u64>> {
-        self.mass(bag, b, 0)?;
-        Some((0..VOCAB).map(|y| self.mass(bag, b, y).unwrap_or(0)).collect())
     }
 }
 
@@ -70,25 +99,42 @@ pub(crate) fn bag(w: &[i64], turn: &[u16]) -> Vec<(u16, u64)> {
     seen.into_iter().filter(|&t| w[usize::from(t)] > 0).map(|t| (t, w[usize::from(t)] as u64)).collect()
 }
 
-pub(crate) fn mix(m: u64, t: u64, g: u64) -> u64 {
-    (((DEN - g) as u128 * u128::from(m) + g as u128 * u128::from(t)) / DEN as u128) as u64
+/// Gated scores of every token: model mass times ((512 - a) + a * lift) / 512, unnormalised.
+pub(crate) fn gated(m: &[u64], lift: &[u64], a: u64) -> Vec<u128> {
+    m.iter().zip(lift).map(|(&m, &l)| u128::from(m) * u128::from(((DEN - a) * ONE + a * l) / DEN)).collect()
 }
 
-fn argmax(v: &[u64]) -> u16 {
-    let mut best = 2usize;
-    for y in 1..v.len() {
-        if v[y] > v[best] || (y == 1 && v[1] >= v[best]) {
+/// Q48 mass of token `y` after dividing the gated scores by their sum; at least 1.
+pub(crate) fn share(g: &[u128], y: usize) -> u64 {
+    let sum: u128 = g.iter().sum();
+    if sum == 0 {
+        return 1;
+    }
+    (((g[y] << 48) / sum) as u64).clamp(1, Q48)
+}
+
+fn argmax(v: &[u128]) -> u16 {
+    let mut best = 1usize;
+    for y in 2..v.len() {
+        if v[y] > v[best] {
             best = y;
         }
     }
     best as u16
 }
 
+struct Held {
+    bin: usize,
+    eval: bool,
+    mass: [u64; 9],
+    right: [bool; 9],
+}
+
 pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
     let threads: usize = a.num("threads", 8)?;
     let cap: usize = a.num("cap", 48)?;
     let hold: usize = a.num("holdout-every", 250)?;
-    let turn_cap: usize = a.num("turn-tokens", 64)?;
+    let turn_cap: usize = a.num("turn-tokens", 256)?;
     let reply_cap: usize = a.num("reply-tokens", 256)?;
     let (model, model_sha) = load_model(a.get("model")?)?;
     let prep = ButterflyV4Prepared::from_model(&model).map_err(er)?;
@@ -133,6 +179,7 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
     let mut rows = Rows::new();
     let next = AtomicUsize::new(0);
     let pairs = AtomicUsize::new(0);
+    let counted = AtomicUsize::new(0);
     std::thread::scope(|s| {
         for _ in 0..threads.max(1) {
             s.spawn(|| loop {
@@ -140,10 +187,12 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
                 if lo >= store.len() {
                     break;
                 }
-                let mut local = 0usize;
+                let (mut local, mut used) = (0usize, 0usize);
                 for i in (lo..store.len().min(lo + 1024)).filter(|&i| !held(i)) {
                     let b = bag(&w, turn(i));
-                    for (p, &y) in reply(i).iter().enumerate() {
+                    let rep = reply(i);
+                    used += usize::from(!rep.is_empty());
+                    for (p, &y) in rep.iter().enumerate() {
                         for &(u, _) in &b {
                             rows.add(pbin(p), u, y);
                         }
@@ -151,106 +200,98 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
                     }
                 }
                 pairs.fetch_add(local, Ordering::Relaxed);
+                counted.fetch_add(used, Ordering::Relaxed);
             });
         }
     });
     rows.seal();
-    let count_secs = started.elapsed().as_secs();
+    let count_ms = started.elapsed().as_millis();
 
-    // Held-out records: weights on one half, the score on the other.
+    // Held-out records: the gate strength per bin on one half, the score on the other.
     let held_ids: Vec<usize> = (0..store.len()).filter(|&i| held(i) && !reply(i).is_empty()).collect();
-    let per = par_map(held_ids.len(), threads, "held", |n| -> R<Vec<(usize, u64, Option<u64>, bool, Option<Vec<u64>>)>> {
+    let per = par_map(held_ids.len(), threads, "held", |n| -> R<Vec<Held>> {
         let i = held_ids[n];
         let (s, _, tl) = store[i];
         let rep = reply(i);
         let rec = &stream[s..s + 4 + tl + MARK_LEN + rep.len()];
-        let b = bag(&w, turn(i));
+        let bg = bag(&w, turn(i));
+        let lifts: Vec<Option<Vec<u64>>> = (0..BINS).map(|b| rows.lift(&bg, b)).collect();
         let eval = (i / hold) % 2 == 1;
         let mut sess = h.prep.new_session();
         let mut dist = Dist::new();
         let mut out = Vec::new();
         for j in 0..rec.len() - 1 {
-            let served = h.prep.step_greedy(rec[j], &mut sess).map_err(er)?;
+            h.prep.step_greedy(rec[j], &mut sess).map_err(er)?;
             if j + 1 < 4 + tl + MARK_LEN {
                 continue;
             }
             let p = j + 1 - (4 + tl + MARK_LEN);
-            let y = rec[j + 1];
+            let y = usize::from(rec[j + 1]);
             dist.fill(&h, &sess)?;
-            let m = dist.mass(h.slot(y)).max(1);
-            let t = rows.mass(&b, pbin(p), usize::from(y));
-            // On the scoring half keep the whole model distribution of every 32nd target, to
-            // count how often the mixed top choice is right.
-            let full = (eval && p % 32 == 0).then(|| (0..VOCAB).map(|v| dist.mass(h.slot(v as u16))).collect());
-            out.push((p, m, t, served == y, full));
+            let m: Vec<u64> = (0..VOCAB).map(|v| dist.mass(h.slot(v as u16))).collect();
+            let mut one = Held { bin: pbin(p), eval, mass: [0; 9], right: [false; 9] };
+            for (k, &st) in STRENGTHS.iter().enumerate() {
+                let g = match (&lifts[pbin(p)], st) {
+                    (Some(l), st) if st > 0 => gated(&m, l, st),
+                    _ => m.iter().map(|&x| u128::from(x) * u128::from(ONE)).collect(),
+                };
+                one.mass[k] = share(&g, y);
+                one.right[k] = usize::from(argmax(&g)) == y;
+            }
+            out.push(one);
         }
         Ok(out)
     });
-    let mut fit: Vec<Vec<(u64, u64)>> = vec![Vec::new(); BINS];
-    let mut evals = Vec::new();
-    for (n, r) in per.into_iter().enumerate() {
-        let i = held_ids[n];
-        let eval = (i / hold) % 2 == 1;
-        for (p, m, t, right, full) in r? {
-            if eval {
-                evals.push((i, p, m, t, right, full));
-            } else if let Some(t) = t {
-                fit[pbin(p)].push((m, t));
-            }
-        }
+    let mut all = Vec::new();
+    for r in per {
+        all.extend(r?);
     }
-    let mut g = [0u64; BINS];
+    let bits = |sel: &dyn Fn(&Held) -> bool, k: usize| -> R<u128> {
+        let mut s = 0u128;
+        for x in all.iter().filter(|x| sel(x)) {
+            s += u128::from(bits_q12(x.mass[k]).map_err(er)?);
+        }
+        Ok(s)
+    };
+    let mut st = [0usize; BINS];
     for b in 0..BINS {
         let mut best = u128::MAX;
-        for cand in grid() {
-            let masses: Vec<u64> = fit[b].iter().map(|&(m, t)| mix(m, t, cand).max(1)).collect();
-            let bits = bits_sum(&masses)?;
-            if bits < best {
-                (best, g[b]) = (bits, cand);
+        for k in 0..STRENGTHS.len() {
+            let v = bits(&|x: &Held| !x.eval && x.bin == b, k)?;
+            if v < best {
+                (best, st[b]) = (v, k);
             }
-        }
-    }
-    let (mut bm, mut bx) = (vec![0u128; BINS], vec![0u128; BINS]);
-    let (mut nb, mut top_m, mut top_x, mut top_n) = (vec![0u64; BINS], 0u64, 0u64, 0u64);
-    for (i, p, m, t, right, full) in &evals {
-        let b = pbin(*p);
-        let x = t.map_or(*m, |t| mix(*m, t, g[b]).max(1));
-        bm[b] += u128::from(bits_q12(*m).map_err(er)?);
-        bx[b] += u128::from(bits_q12(x).map_err(er)?);
-        nb[b] += 1;
-        if let Some(full) = full {
-            let bg = bag(&w, turn(*i));
-            let y = stream[store[*i].0 + 4 + store[*i].2 + MARK_LEN + p];
-            let mixed: Vec<u64> = match rows.all(&bg, b) {
-                Some(t) => (0..VOCAB).map(|v| mix(full[v], t[v], g[b])).collect(),
-                None => full.clone(),
-            };
-            top_n += 1;
-            top_m += u64::from(*right);
-            top_x += u64::from(argmax(&mixed) == y);
         }
     }
     let mut text = format!(
-        "claude-531 prompt rows. model sha256 {model_sha}; read sha256 {read_sha}; copy-read weights sha256 {weights_sha}; tokenizer sha256 {}.\n\
-         Stream tokens {count}; {} records open with a user turn; every {hold}th is held out ({} with a reply); rows counted on the rest in {count_secs} s, {} (prompt token, reply token) pairs.\n\
-         Rows: {BINS} reply position bins x {VOCAB} prompt tokens x {VOCAB} next tokens, counts. Mixed at the mass level, weight g/512 per bin counted on half of the held-out records.\n\
+        "claude-531 prompt rows as a gate. model sha256 {model_sha}; read sha256 {read_sha}; copy-read weights sha256 {weights_sha}; tokenizer sha256 {}.\n\
+         Stream tokens {count}; {} records open with a user turn; every {hold}th is held out ({} with a reply); rows counted on {} of the rest in {count_ms} ms, {} (prompt token, reply token) pairs.\n\
+         Rows: {BINS} reply position bins x {VOCAB} prompt tokens x {VOCAB} next tokens, counts. Gate: mass x ((512 - a) + a x lift)/512, divided by the sum; a per bin picked on half of the held-out records.\n\
          HELD-OUT SCORING HALF (reply tokens, bits_q12 sums; lower is better):\n",
         sha256_hex(&tok_bytes),
         store.len(),
         held_ids.len(),
+        counted.load(Ordering::Relaxed),
         pairs.load(Ordering::Relaxed)
     );
     let names = ["0", "1", "2-3", "4-7", "8-15", "16-31", "32-63", "64+"];
+    let (mut tm, mut tg, mut tn, mut rm, mut rg) = (0u128, 0u128, 0usize, 0usize, 0usize);
     for b in 0..BINS {
-        text += &format!("bin {} g={} targets={} model={} with_prompt_rows={}\n", names[b], g[b], nb[b], bm[b], bx[b]);
+        let sel = |x: &Held| x.eval && x.bin == b;
+        let (m, g) = (bits(&sel, 0)?, bits(&sel, st[b])?);
+        let n = all.iter().filter(|x| sel(x)).count();
+        let (r0, r1) = (all.iter().filter(|x| sel(x) && x.right[0]).count(), all.iter().filter(|x| sel(x) && x.right[st[b]]).count());
+        text += &format!("bin {} a={} targets={n} model={m} gated={g} top_right_model={r0} top_right_gated={r1}\n", names[b], STRENGTHS[st[b]]);
+        tm += m;
+        tg += g;
+        tn += n;
+        rm += r0;
+        rg += r1;
     }
     text += &format!(
-        "all bins: targets={} model={} with_prompt_rows={}\ntop choice right on {top_n} sampled targets: model {top_m}, with prompt rows {top_x}\n\
-         Arms: model = stock decoder; P = model with prompt rows; P+D = P with the copy read (claude-530 constants).\n\
-         {{..}} marks tokens the prompt rows changed, [..] tokens taken from the copy read.\n",
-        nb.iter().sum::<u64>(),
-        bm.iter().sum::<u128>(),
-        bx.iter().sum::<u128>()
+        "all bins: targets={tn} model={tm} gated={tg} top_right_model={rm} top_right_gated={rg}\n\
+         Arms: model = stock decoder; G = model with the prompt-row gate; G+D = G with the copy read (claude-530 constants).\n\
+         {{..}} marks tokens the gate changed, [..] tokens taken from the copy read.\n"
     );
     let mut trace = Vec::new();
     for id in want {
@@ -269,15 +310,17 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
             .collect::<R<_>>()?;
         let q = last_turn(&prefix).ok_or_else(|| format!("{id}: prefix has no closing user turn"))?;
         let bg = bag(&w, &q[..q.len().min(turn_cap)]);
-        let trig: Vec<Option<Vec<u64>>> = (0..BINS).map(|b| rows.all(&bg, b)).collect();
+        let lifts: Vec<Option<Vec<u64>>> = (0..BINS).map(|b| rows.lift(&bg, b)).collect();
         text += &format!("=== {id}\nPROMPT (messages): {}\nBAG: {}\n", line["messages"], bg.iter().map(|&(u, wt)| format!("{}:{wt}", show(&[u]))).collect::<Vec<_>>().join("|"));
-        if let Some(t0) = &trig[0] {
-            let mut idx: Vec<usize> = (0..VOCAB).collect();
-            idx.sort_by(|&x, &y| t0[y].cmp(&t0[x]).then(x.cmp(&y)));
-            let tops: Vec<String> = idx[..8].iter().map(|&y| format!("{:?} {}", show(&[y as u16]), t0[y] * 1000 >> 48)).collect();
-            text += &format!("FIRST REPLY TOKEN BY PROMPT ROWS (per mille): {}\n", tops.join(", "));
+        for b in [0usize, 3] {
+            if let Some(l) = &lifts[b] {
+                let mut idx: Vec<usize> = (2..VOCAB).filter(|&y| rows.col[b * VOCAB + y] >= 200).collect();
+                idx.sort_by(|&x, &y| l[y].cmp(&l[x]).then(x.cmp(&y)));
+                let tops: Vec<String> = idx.iter().take(10).map(|&y| format!("{:?} {}", show(&[y as u16]), l[y] * 10 / ONE)).collect();
+                text += &format!("HIGHEST LIFT, bin {} (tenths; tokens seen 200+ times in the bin): {}\n", names[b], tops.join(", "));
+            }
         }
-        for (name, use_p, table) in [("model", false, None), ("P", true, None), ("P+D", true, Some(&tables[0]))] {
+        for (name, use_g, table) in [("model", false, None), ("G", true, None), ("G+D", true, Some(&tables[0]))] {
             let d = keys.d();
             let mut ctx = prefix.clone();
             let mut k8 = all_keys(&keys, &ctx);
@@ -293,23 +336,21 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
             let (mut ids, mut source, mut stop) = (Vec::new(), Vec::new(), "cap");
             for p in 0..cap {
                 dist.fill(&h, &sess)?;
-                let mut mixed: Vec<u64> = (0..VOCAB).map(|v| dist.mass(h.slot(v as u16))).collect();
-                let mut next = served;
-                let mut src = 0u8;
-                if let (true, Some(t)) = (use_p, &trig[pbin(p)]) {
-                    for v in 0..VOCAB {
-                        mixed[v] = mix(mixed[v], t[v], g[pbin(p)]);
-                    }
-                    next = argmax(&mixed);
-                    src = u8::from(next != served);
-                }
+                let m: Vec<u64> = (0..VOCAB).map(|v| dist.mass(h.slot(v as u16))).collect();
+                let b = pbin(p);
+                let g: Vec<u128> = match (use_g, &lifts[b]) {
+                    (true, Some(l)) if STRENGTHS[st[b]] > 0 => gated(&m, l, STRENGTHS[st[b]]),
+                    _ => m.iter().map(|&x| u128::from(x) * u128::from(ONE)).collect(),
+                };
+                let mut next = if use_g { argmax(&g) } else { served };
+                let mut src = u8::from(next != served);
                 if let Some(tb) = table {
                     keys.query(&ctx, ctx.len(), &mut sc, &mut qi);
                     let v = vote_at(&ctx, ctx.len(), &k8, d, &qi, &mut best);
                     let (tok, g2) = tb.pick_served(&v);
                     if g2 != 0 && tok != NOVOTE && tok != BOS && usize::from(tok) < VOCAB && tok != next {
-                        let mv = mix_mass(mixed[usize::from(tok)], u64::from(g2), true);
-                        let ms = mix_mass(mixed[usize::from(next)], u64::from(g2), false);
+                        let mv = mix_mass(share(&g, usize::from(tok)), u64::from(g2), true);
+                        let ms = mix_mass(share(&g, usize::from(next)), u64::from(g2), false);
                         if mv > ms {
                             next = tok;
                             src = 2;
@@ -318,10 +359,6 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
                 }
                 if next == EOS {
                     stop = "eos";
-                    break;
-                }
-                if next == BOS {
-                    stop = "invalid_bos";
                     break;
                 }
                 ids.push(next);
@@ -343,7 +380,7 @@ pub(crate) fn cmd_prompt_rows(a: &Args) -> R<()> {
                 };
             }
             text += &format!(
-                "ARM {name}: stop={stop} tokens={} changed_by_prompt_rows={} taken_from_read={}\nREPLY:\n{plain}\n<<END>>\nMARKED:\n{marked}\n<<END>>\n",
+                "ARM {name}: stop={stop} tokens={} changed_by_gate={} taken_from_read={}\nREPLY:\n{plain}\n<<END>>\nMARKED:\n{marked}\n<<END>>\n",
                 ids.len(),
                 source.iter().filter(|&&s| s == 1).count(),
                 source.iter().filter(|&&s| s == 2).count()
@@ -371,29 +408,42 @@ mod tests {
     }
 
     #[test]
-    fn rows_give_the_counted_share_and_the_mix_is_the_formula() {
+    fn the_lift_is_the_counted_ratio_and_the_gate_moves_the_choice() {
         let mut r = Rows::new();
-        for _ in 0..3 {
+        // Prompt token 10 is followed by 500 three times in four; token 11 by 600 always. Token 12
+        // stands for all other prompts: 600 and 700, 480 times each.
+        for _ in 0..30 {
             r.add(0, 10, 500);
         }
-        r.add(0, 10, 600);
-        r.add(0, 11, 600);
+        for _ in 0..10 {
+            r.add(0, 10, 600);
+        }
+        for _ in 0..40 {
+            r.add(0, 11, 600);
+        }
+        for _ in 0..480 {
+            r.add(0, 12, 600);
+            r.add(0, 12, 700);
+        }
         r.seal();
-        let half = 1u64 << 47;
-        // Token 10 alone: 3 of 4 on 500.
-        assert_eq!(r.mass(&[(10, 1)], 0, 500), Some(3 * (1 << 46)));
-        // Tokens 10 and 11 with equal weight: (1/4 + 1) / 2 on 600.
-        assert_eq!(r.mass(&[(10, 2), (11, 2)], 0, 600), Some(half + (1 << 45)));
-        // A token with no row in the bin is left out; a bag with none gives nothing.
-        assert_eq!(r.mass(&[(10, 1), (12, 5)], 0, 500), Some(3 * (1 << 46)));
-        assert_eq!(r.mass(&[(12, 5)], 0, 500), None);
-        assert_eq!(r.mass(&[(10, 1)], 1, 500), None);
-        let total: u64 = (0..VOCAB).map(|y| r.mass(&[(10, 2), (11, 3)], 0, y).unwrap()).sum();
-        // Each share is floored at 2^-30, so the sum can fall short by up to 4096 * 2^18.
-        assert!(Q48 - total <= 4096 << 18, "{total}");
-        assert_eq!(mix(100, 612, 0), 100);
-        assert_eq!(mix(100, 612, 256), 356);
-        assert_eq!(argmax(&[9, 1, 5, 7, 7]), 3);
-        assert_eq!(argmax(&[9, 7, 5, 7, 6]), 1);
+        assert_eq!(r.tot[0], 1040);
+        let l = r.lift(&[(10, 1)], 0).unwrap();
+        // (30 * 1040 + 16 * 30) * 2^16 / ((40 + 16) * 30), floored.
+        assert_eq!(l[500], ((30u128 * 1040 + 16 * 30) << 16) as u64 / (56 * 30));
+        assert!(l[500] > 18 * ONE && l[600] < ONE && l[700] < ONE / 2);
+        assert_eq!(l[900], ONE);
+        assert!(r.lift(&[(13, 5)], 0).is_none() && r.lift(&[(10, 1)], 1).is_none());
+        // The model prefers 700; the gate at full strength moves the choice to 500.
+        let mut m = vec![0u64; VOCAB];
+        (m[500], m[600], m[700]) = (Q48 / 10, Q48 / 10, Q48 * 8 / 10);
+        let plain = gated(&m, &l, 0);
+        assert_eq!(argmax(&plain), 700);
+        assert!(share(&plain, 700).abs_diff(Q48 * 8 / 10) <= 2);
+        let g = gated(&m, &l, 512);
+        assert_eq!(argmax(&g), 500);
+        let total: u64 = (0..VOCAB).map(|y| share(&g, y)).sum();
+        assert!(total <= Q48 + 4096 && Q48 - total.min(Q48) <= 4096, "{total}");
+        // Half strength is the mean of one and the lift.
+        assert_eq!(gated(&m, &l, 256)[500], u128::from(m[500]) * u128::from((256 * ONE + 256 * l[500]) / 512));
     }
 }

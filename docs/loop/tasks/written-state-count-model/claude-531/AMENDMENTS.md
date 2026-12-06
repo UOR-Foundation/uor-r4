@@ -40,3 +40,26 @@ Bars, fixed now:
 Predictions: bits 4% to 10% lower overall, most of it in bins 0 and 1; at least 6 of 8 replies no longer open with the LaTeX box; ANSWERED 1 of 5; replies drift off the subject after about ten tokens; at most 2 of 8 stop with the end token.
 
 Limits: a bag of prompt tokens has no order, so `dog bites man` and `man bites dog` give the same rows. The copy-read constants were counted without prompt rows. One read of eight prompts.
+
+## Amendment 2 (6 Dec 2026, 22:35Z): prompt rows mixed linearly missed both bars; the same rows as a gate
+
+### The linear run (22:11Z, 20 s; prompt-rows.txt sha256 129ac6be…)
+
+Failures first.
+
+- **Bar 1 missed.** Held-out reply bits: model 839,877,882, with prompt rows 839,154,124, which is 0.09% lower against a bar of 2%. Only the first reply token gains (bin 0: 4,246,691 to 3,589,226, 15.5% lower, weight 496 of 512). From the fourth token on the counted weight is 0 or 8: the rows carry nothing a linear mix can use. Top choice right on 1,530 sampled targets: 623 to 629.
+- **Bar 2 missed: 0 of 5 ANSWERED.** Arm P gives the same reply for seven of eight prompts (the LaTeX box again). Prompt 01 opens `Here is a comprehensive, authorities.` and then loops. No reply stops. Predictions: bits 4 to 10% lower (0.09%, wrong by fifty times), at least 6 of 8 without the LaTeX opening (1 of 8), ANSWERED 1 of 5 (0).
+- Tool limit found in the output: with the turn cut at 64 tokens only 477 of about 2,067 held-out records had a reply, so the counts covered about a quarter of the store. The default is now 256.
+- The header's "counted in 0 s" was a whole-second timer; it now prints milliseconds and the number of records counted.
+
+### Why, and what changes
+
+A linear mix adds a wide distribution (the mean of what follows prompts holding each token) to a narrow one (the model's choice among continuations of the last four tokens). The wide one can never pick among the narrow one's candidates; it can only take mass away. That is arithmetic, not a finding about the rows. Evidence of this kind combines by multiplying: the rows should say, of each candidate, how much more often it follows this kind of prompt than any prompt.
+
+**The gate.** lift(u, b, y) = (count(u,b,y) + 16·p0(b,y)) / ((count(u,b) + 16)·p0(b,y)), p0 the bin's share of y over all prompts, capped at 64, one where y was never seen in the bin. The bag's lift is the weighted mean of its tokens' lifts (same counted weights). Gated mass = model mass × ((512 − a) + a·lift)/512, divided by the sum of gated masses; a per bin from nine values (0, 64, … 512), picked by bits on half of the held-out records. No exponential and no logarithm: non-negative scores divided by their sum, as the model's own head does (`scores_64_to_q24_probs`). Arms: model, G, G+D (copy read on the gated masses, claude-530 constants).
+
+Bars unchanged: (1) held-out reply bits at least 2% below the model's on the scoring half; (2) ANSWERED by G+D on at least 3 of prompts 01, 02, 03, 06, 07.
+
+Predictions: bits 3% to 8% lower; top choice right up by 2 points or more; at least 5 of 8 replies without the LaTeX opening; ANSWERED 1 of 5; replies are on the subject but wander.
+
+If bar 1 is missed again, a bag of prompt tokens does not carry the reply in any combination I can count, and I will say that the prompt must reach the prediction through a state that keeps order, which the layers as built do not provide (claude-522).
