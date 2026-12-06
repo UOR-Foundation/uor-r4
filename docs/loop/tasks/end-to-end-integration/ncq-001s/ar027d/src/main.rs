@@ -375,6 +375,59 @@ fn conditioners(m:&ButterflyV4Model)->Vec<[i16;2]> {
     m.kv.as_ref().unwrap().relation_transport.as_ref().unwrap()
       .local_conditioner.as_ref().map(|v|v.to_vec()).unwrap_or_default()
 }
+/// AR027m existing native original next-BPE objective, but no upstream WQ/WK,
+/// and strictly bounded LOCAL conditioner-only Q15 updates. This is a genuine
+/// opt-in experimental optimizer, not a source-address or actor-identity teacher.
+fn train_ar027m_conditioner_only(
+    m:&mut ButterflyV4Model, training:&[Case],arm:&str, wrong:bool,
+) {
+    assert_eq!(training.len(),24);
+    for epoch in 0..2 {
+        let mut original_BPE_loss=0u64;
+        let mut theta_nonzero=0usize;
+        let mut nonzero_examples=0usize;
+        let mut condition_grad=[[0i64;2];32];
+        for pair in training.chunks_exact(2) {
+            assert_eq!(pair[0].side,0);
+            assert_eq!(pair[1].side,1);
+            for (index,c) in pair.iter().enumerate() {
+                let target=if wrong {pair[1-index].target} else {c.target};
+                let mut grad=ButterflyV4Grad::zeros_for(m);
+                original_BPE_loss+=native_target_grad(m,&c.ids,target,&mut grad);
+                let g=grad.g_kv.as_ref().unwrap();
+                theta_nonzero+=g.relation_theta.iter().filter(|&&x|x!=0).count();
+                nonzero_examples+=usize::from(g.relation_conditioner.iter().flatten().any(|&x|x!=0));
+                for (dst,src) in condition_grad.iter_mut().zip(g.relation_conditioner) {
+                    for j in 0..2 {dst[j]=dst[j].checked_add(src[j]).unwrap();}
+                }
+            }
+        }
+        let mut changed=0usize;
+        let t=m.kv.as_mut().unwrap().relation_transport.as_mut().unwrap();
+        let original_angles=t.half_angles_q15;
+        let weights=t.local_conditioner.as_mut().unwrap();
+        for (w,g) in weights.iter_mut().zip(condition_grad) {
+            for j in 0..2 {
+                let old=i32::from(w[j]);
+                let v=(old-128*(g[j].signum() as i32)).clamp(-8192,8192);
+                changed+=usize::from(v!=old);
+                w[j]=v as i16;
+            }
+        }
+        assert_eq!(t.half_angles_q15,original_angles,
+            "AR027m conditioner-only arm must not update global angles");
+        emit(json!({"stage":"AR027M_CONDITIONER_STEP","arm":arm,
+            "epoch":epoch,"intentionally_wrong_original_BPE_target":wrong,
+            "original_next_BPE_loss":original_BPE_loss,
+            "theta_nonzero_original_BPTT":theta_nonzero,
+            "conditioner_nonzero_examples":nonzero_examples,
+            "conditioner_changed_weights":changed,
+            "conditioner_grad_32x2":condition_grad.to_vec(),
+            "conditioner_after_32x2":weights.to_vec(),
+            "original_WQ_WK_frozen":true,"original_base_angles_frozen":true,
+            "original_BPE_only_no_source_oracle":true}));
+    }
+}
 fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
     assert_eq!(training.len(), 24);
     if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
@@ -702,6 +755,22 @@ fn main() {
     train_angles(&mut local_control, &train, "conditioned_transport_only_original_BPE", false);
     train_angles(&mut correct, &train, "conditioned_upstream_original_BPE_train", false);
     train_angles(&mut wrong, &train, "conditioned_upstream_wrong_BPE_control", true);
+    let mut ar027m_correct=identity.clone();
+    let mut ar027m_wrong=identity.clone();
+    ar027m_correct.enable_research_local_relation_conditioner().unwrap();
+    ar027m_wrong.enable_research_local_relation_conditioner().unwrap();
+    // Both arms inherit EXACTLY the already-configured causal geometry from
+    // identity.clone(); do not re-enable the same cross-plane sidecar.
+    assert_eq!(
+        ar027m_correct.kv.as_ref().unwrap().relation_transport.as_ref().unwrap().cross_plane_stride,
+        identity.kv.as_ref().unwrap().relation_transport.as_ref().unwrap().cross_plane_stride
+    );
+    if std::env::var_os("AR027M_MATCHED_TRAIN").is_some() {
+        train_ar027m_conditioner_only(&mut ar027m_correct,&train,
+            "ar027m_correct_original_BPE_conditioner_only",false);
+        train_ar027m_conditioner_only(&mut ar027m_wrong,&train,
+            "ar027m_wrong_original_BPE_conditioner_only",true);
+    }
     if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
         emit(json!({"stage":"AR027F_TRACE_COMPLETE",
             "trace_source":"native KvOriginalCreditStep original masked BPE",
@@ -718,6 +787,8 @@ fn main() {
         ("conditioned_transport_only_original_BPE",&local_control),
         ("conditioned_upstream_original_BPE_train",&correct),
         ("conditioned_upstream_wrong_BPE_control",&wrong),
+        ("ar027m_correct_original_BPE_conditioner_only",&ar027m_correct),
+        ("ar027m_wrong_original_BPE_conditioner_only",&ar027m_wrong),
     ];
     emit(
         json!({"stage":"trained_before_strict","arms":arms.iter().map(|(a,m)|json!({
