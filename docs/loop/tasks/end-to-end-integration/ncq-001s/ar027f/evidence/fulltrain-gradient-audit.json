@@ -1,0 +1,57 @@
+{
+  "runs": [
+    {
+      "cases_with_nonzero_projector_gradient": 5,
+      "first_observed_zero_edge": "not universal",
+      "records": 100,
+      "sha256": "28dea3955d75dc6596d5f643b49b3bd3ece105ffe8942d45df1a9fae436ba480",
+      "step_stage_totals": {
+        "combined_dp_nonzero": 29,
+        "dc_full_nonzero": 640,
+        "dq_full_nonzero": 320,
+        "dr_nonzero": 24382,
+        "dx_nonzero": 24570,
+        "dz_nonzero": 10,
+        "k_product_post_nonzero": 640,
+        "k_product_pre_nonzero": 640,
+        "picked": 5568,
+        "q_product_post_nonzero": 640,
+        "q_product_pre_nonzero": 640,
+        "read_dp_nonzero": 29,
+        "sparse_support": 1320,
+        "wk_param_nonzero_after": 901367,
+        "wq_param_nonzero_after": 1715683
+      },
+      "topology": "ring1",
+      "training_cases": 24
+    },
+    {
+      "cases_with_nonzero_projector_gradient": 0,
+      "first_observed_zero_edge": "combined dp to dz (subtraction of selected mean); no observed post-dz signal",
+      "records": 100,
+      "sha256": "d3f33d2cb4f6f8b6843c5ba6528a2e5054e0ae2e38e51f5ddc9cde8e1b3661b6",
+      "step_stage_totals": {
+        "combined_dp_nonzero": 24,
+        "dc_full_nonzero": 0,
+        "dq_full_nonzero": 0,
+        "dr_nonzero": 24382,
+        "dx_nonzero": 24572,
+        "dz_nonzero": 0,
+        "k_product_post_nonzero": 0,
+        "k_product_pre_nonzero": 0,
+        "picked": 5568,
+        "q_product_post_nonzero": 0,
+        "q_product_pre_nonzero": 0,
+        "read_dp_nonzero": 24,
+        "sparse_support": 1398,
+        "wk_param_nonzero_after": 0,
+        "wq_param_nonzero_after": 0
+      },
+      "topology": "ring7",
+      "training_cases": 24
+    }
+  ],
+  "schema": "ar027f/native-gradient-dead-edge/1",
+  "scope": "saved original-native KvOriginalCreditStep trace only; no BPTT replay",
+  "status": "PASS"
+}

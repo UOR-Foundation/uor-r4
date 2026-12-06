@@ -1,0 +1,58 @@
+{
+  "cfg": {
+    "dim": 1024,
+    "has_kv_read": false,
+    "layers": 0,
+    "loss_kind": "HuiBelkinRescaledSquare { pos_weight_k: 64 }",
+    "pkm_heads": 8,
+    "pkm_sub_keys": 16,
+    "reglu_branches": 4,
+    "seed": 20261128,
+    "vocab": 4096
+  },
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "gate_b": {
+    "disagreements": 0,
+    "joint_argmax_equals_served": 1641,
+    "k0_parity_bad": 0,
+    "k0_parity_with_target_q48_mass_with_votes_ok": 2000,
+    "pass": true,
+    "positions": 2000,
+    "strict_mass_argmax_equals_served": 2000,
+    "ties": 0
+  },
+  "k": 0,
+  "lab": "claude",
+  "limit_targets": 2000,
+  "masses_bytes": 16000,
+  "masses_sha256": "65bfeef83523be644e48ae54c1fb1a7be0febc01612149e09a7d1ad11b6a83fa",
+  "model": {
+    "kind": "trained",
+    "path": "/mnt/plexpool/uor-r4-archive/c506/out/u3/pod/z0/artifacts/z0.uorbfy04",
+    "sha256": "c464a4bad27383b8d6e2b97d7b7520216d52e5e5caa8a53708c79ab7089cef84"
+  },
+  "pre_gate": {
+    "every_mass_in_1_to_2pow48": true,
+    "every_position_sums_to_2pow48": true,
+    "floor_below_1_per_mille": true,
+    "pass": true
+  },
+  "records": 2,
+  "seconds": 2,
+  "stats": {
+    "bits_q12": "55633588",
+    "both_numerators_zero": 0,
+    "coarse_numerator_zero": 5,
+    "fine_numerator_zero": 0,
+    "floor_per_mille_x1000": "0",
+    "floor_targets": 0,
+    "mass_exactly_one": 0,
+    "masses_outside_1_to_2pow48": 0,
+    "mean_top1_mass_ppm": "181386",
+    "positions_not_summing_to_2pow48": 0,
+    "target_is_top1": 259,
+    "targets": 2000
+  },
+  "threads": 1,
+  "unit": "claude-500"
+}

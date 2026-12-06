@@ -914,6 +914,33 @@ pub struct KvOriginalCreditStep {
     pub read_dp_nonzero: usize,
     pub combined_dp_nonzero: usize,
     pub dz_nonzero: usize,
+    /// AR027f.1 observational selected-memory derivative diagnostic.
+    pub score_groups_processed: usize,
+    pub score_groups_singleton: usize,
+    pub score_groups_nonzero_dp: usize,
+    pub score_groups_uniform_dp: usize,
+    pub score_groups_nonzero_dp_zero_dz: usize,
+    pub score_groups_nonuniform_dp_zero_dz: usize,
+    pub score_groups_positive_sparse: usize,
+    pub h_active_groups: usize,
+    pub h_active_support_singleton: usize,
+    pub h_active_pairs: usize,
+    pub h_active_distinct_pairs: usize,
+    pub h_active_overlap_pairs: usize,
+    pub h_active_nonzero_dot_pairs: usize,
+    pub h_active_cancelled_pairs: usize,
+    pub h_active_copy_difference_pairs: usize,
+
+    /// Observational decomposition of selected-entry score gradient sources.
+    pub score_groups_nonzero_read_dp: usize,
+    pub score_groups_nonzero_copy_dp: usize,
+    pub score_groups_nonuniform_value_vectors: usize,
+    pub score_groups_nonuniform_value_dot_before_shift: usize,
+    pub score_groups_nonuniform_read_dp_after_shift: usize,
+    pub score_groups_nonuniform_copy_dp: usize,
+    pub score_groups_nonuniform_combined_dp: usize,
+    pub score_groups_all_read_dp_rounded_zero: usize,
+    pub score_groups_copy_cursor_suppressed: usize,
     pub q_product_pre_nonzero: usize,
     pub q_product_post_nonzero: usize,
     pub k_product_pre_nonzero: usize,
@@ -999,6 +1026,12 @@ fn kv_backward_step_with_trace(
             let (picked, p, k, _, _, cursor) = cache.head(h);
             let copy_h = copy.map(|c| c.head(h));
             let mut dp = vec![0i64; k];
+            #[cfg(feature = "butterfly-research")]
+            let mut read_dp_before_rounding = Vec::with_capacity(k);
+            #[cfg(feature = "butterfly-research")]
+            let mut read_dp_after_rounding = Vec::with_capacity(k);
+            #[cfg(feature = "butterfly-research")]
+            let mut copy_dp_values = Vec::with_capacity(k);
             for (i, dpi) in dp.iter_mut().enumerate() {
                 let u = &mem.values[picked[i]];
                 let mut acc = 0i64;
@@ -1014,12 +1047,71 @@ fn kv_backward_step_with_trace(
                 };
                 let read_dp=round_shift_i64(acc,15);
                 #[cfg(feature = "butterfly-research")]
+                {
+                    read_dp_before_rounding.push(acc);
+                    read_dp_after_rounding.push(read_dp);
+                    copy_dp_values.push(copy_dp);
+                }
+                #[cfg(feature = "butterfly-research")]
                 if let Some(ref mut e)=trace {e.read_dp_nonzero+=usize::from(read_dp!=0);}
                 *dpi = read_dp + copy_dp;
                 #[cfg(feature = "butterfly-research")]
                 if let Some(ref mut e)=trace {e.combined_dp_nonzero+=usize::from(*dpi!=0);}
             }
             let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
+            #[cfg(feature = "butterfly-research")]
+            if let Some(ref mut ev)=trace {
+                ev.score_groups_processed+=1;
+                ev.score_groups_singleton+=usize::from(k==1);
+                let nonzero_dp=dp.iter().any(|&v|v!=0);
+                ev.score_groups_nonzero_dp+=usize::from(nonzero_dp);
+                let uniform=dp.iter().all(|&v|v==dp[0]);
+                ev.score_groups_uniform_dp+=usize::from(uniform);
+                let zero_dz=dp.iter().all(|&v|v==mean);
+                ev.score_groups_nonzero_dp_zero_dz+=usize::from(nonzero_dp && zero_dz);
+                ev.score_groups_nonuniform_dp_zero_dz+=usize::from(!uniform && zero_dz);
+                ev.score_groups_positive_sparse+=usize::from(p.iter().any(|&v|v>0));
+                let uniform_i64=|xs:&[i64]|xs.iter().all(|&x|x==xs[0]);
+                ev.score_groups_nonzero_read_dp+=usize::from(read_dp_after_rounding.iter().any(|&x|x!=0));
+                ev.score_groups_nonzero_copy_dp+=usize::from(copy_dp_values.iter().any(|&x|x!=0));
+                ev.score_groups_nonuniform_value_dot_before_shift+=usize::from(!uniform_i64(&read_dp_before_rounding));
+                ev.score_groups_nonuniform_read_dp_after_shift+=usize::from(!uniform_i64(&read_dp_after_rounding));
+                ev.score_groups_nonuniform_copy_dp+=usize::from(!uniform_i64(&copy_dp_values));
+                ev.score_groups_nonuniform_combined_dp+=usize::from(!uniform_i64(&dp));
+                ev.score_groups_all_read_dp_rounded_zero+=usize::from(
+                    read_dp_before_rounding.iter().any(|&x|x!=0) &&
+                    read_dp_after_rounding.iter().all(|&x|x==0));
+                ev.score_groups_copy_cursor_suppressed+=usize::from(!cursor.is_empty() && copy_h.is_some());
+                let nonuniform_values=picked[1..].iter().any(|&e|mem.values[e]!=mem.values[picked[0]]);
+                ev.score_groups_nonuniform_value_vectors+=usize::from(nonuniform_values);
+                if dr.iter().any(|&v|v!=0) {
+                    ev.h_active_groups+=1;
+                    ev.h_active_support_singleton+=usize::from(k==1);
+                    for i in 0..k {
+                        for j in i+1..k {
+                            ev.h_active_pairs+=1;
+                            let a=&mem.values[picked[i]];
+                            let b=&mem.values[picked[j]];
+                            let mut distinct=false;
+                            let mut overlap=false;
+                            let mut dot=0i128;
+                            for d in 0..dim {
+                                let delta=i128::from(a[d])-i128::from(b[d]);
+                                distinct |= delta!=0;
+                                overlap |= delta!=0 && dr[d]!=0;
+                                dot+=delta*i128::from(dr[d]);
+                            }
+                            ev.h_active_distinct_pairs+=usize::from(distinct);
+                            ev.h_active_overlap_pairs+=usize::from(overlap);
+                            ev.h_active_nonzero_dot_pairs+=usize::from(dot!=0);
+                            ev.h_active_cancelled_pairs+=usize::from(overlap && dot==0);
+                            ev.h_active_copy_difference_pairs+=usize::from(copy_dp_values[i]!=copy_dp_values[j]);
+                            debug_assert_eq!(dot,i128::from(read_dp_before_rounding[i])-i128::from(read_dp_before_rounding[j]));
+                        }
+                    }
+                }
+
+            }
             let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
             for i in 0..k {
                 let e = picked[i];

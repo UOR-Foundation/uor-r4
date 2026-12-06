@@ -1,0 +1,94 @@
+{
+  "all": {
+    "bits_q12": "199578562960",
+    "bpb_micro": "2222007",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "gate_c": null,
+  "kn_highest": 3,
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "264de1759566f5a3d0ddc1885fa24fb85b0d9713b77661f74ec590113dc3b496",
+  "novel": {
+    "bits_q12": "161526642380",
+    "bpb_micro": "2465344",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "orders": [
+    {
+      "context_sha256": "e0630940e1244fd14d717adfcb44df91c72be55553670881d18e1731249ff8f4",
+      "contexts": 1,
+      "count_of_counts": [
+        21,
+        17,
+        20,
+        22
+      ],
+      "grams": 4068,
+      "kept_contexts": 1,
+      "kept_triples": 3920,
+      "order": 0,
+      "pieces": 1,
+      "targets": 1753997,
+      "triple_sha256": "d7e00bd288359041ffb455ea7b5ed84d003311edccc5c32c990d04c57354850a"
+    },
+    {
+      "context_sha256": "4617325fc8ae587bb02f205208342ba514dbdb05429428677134f34a74e3619b",
+      "contexts": 4069,
+      "count_of_counts": [
+        756282,
+        291469,
+        156640,
+        97916
+      ],
+      "grams": 1753997,
+      "kept_contexts": 3920,
+      "kept_triples": 366939,
+      "order": 1,
+      "pieces": 64,
+      "targets": 15240517,
+      "triple_sha256": "9bc6608f6655e435d82071db353efb593c27a3361ade0ab8d197d343d7467c0e"
+    },
+    {
+      "context_sha256": "95abb83aae6318219f139e9bf9542093bddf0d1ea56e6331a07675c4b0aecc10",
+      "contexts": 1753287,
+      "count_of_counts": [
+        10390578,
+        2101214,
+        836320,
+        441764
+      ],
+      "grams": 15063848,
+      "kept_contexts": 366828,
+      "kept_triples": 1235357,
+      "order": 2,
+      "pieces": 64,
+      "targets": 39572724,
+      "triple_sha256": "e7c26ba0546dcf1dcebfaadd142df94e88c3e64c16bc1cfb311ae416dbd9d240"
+    },
+    {
+      "context_sha256": "5e54dfcb6dab89edc0b0624027936bb5e782fadd554e4bb00a9650ae5c098fff",
+      "contexts": 15056895,
+      "count_of_counts": [
+        26791207,
+        5224487,
+        2106958,
+        1241119
+      ],
+      "grams": 39396055,
+      "kept_contexts": 1234724,
+      "kept_triples": 1580776,
+      "order": 3,
+      "pieces": 64,
+      "targets": 249457882,
+      "triple_sha256": "f56c2177a3ea312b73f7d934b0fc617661396a568214110182cdfc8353b513f4"
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "seconds": 109,
+  "train_sha256": "afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264",
+  "train_tokens": 249987889,
+  "unit": "claude-500"
+}

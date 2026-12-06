@@ -1,0 +1,289 @@
+{
+  "dev_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "lab": "claude",
+  "model_masses_sha256": "41862131fe83152ca4efbdd34f94ba3a2e486e4d49e5c73ab6d6752d41efa7a0",
+  "name": "c0-vs-S250-kn2",
+  "note": "diff = model minus table, bits_q12; diff_micro_bpb_of_total = diff * 10^6 / (4096 * total bytes), truncated toward zero; counts per million are of all slice tokens, BOS included; a zero-byte target is in the 1-byte bin",
+  "pair_previous_target_in_slice": [
+    {
+      "bin": "yes",
+      "bytes": 21500227,
+      "diff_bits_q12": "18279282998",
+      "diff_micro_bpb_of_total": "203512",
+      "model_bits_q12": "226429672971",
+      "model_bpb_micro_in_bin": "2571167",
+      "table_bits_q12": "208150389973",
+      "table_bpb_micro_in_bin": "2363601",
+      "targets": 10712818
+    },
+    {
+      "bin": "no",
+      "bytes": 428248,
+      "diff_bits_q12": "-1048914107",
+      "diff_micro_bpb_of_total": "-11678",
+      "model_bits_q12": "5669880658",
+      "model_bpb_micro_in_bin": "3232351",
+      "table_bits_q12": "6718794765",
+      "table_bpb_micro_in_bin": "3830329",
+      "targets": 94599
+    }
+  ],
+  "position_in_record": [
+    {
+      "bin": "1 to 8",
+      "bytes": 44491,
+      "diff_bits_q12": "-70649038",
+      "diff_micro_bpb_of_total": "-786",
+      "model_bits_q12": "446449301",
+      "model_bpb_micro_in_bin": "2449853",
+      "table_bits_q12": "517098339",
+      "table_bpb_micro_in_bin": "2837533",
+      "targets": 21360
+    },
+    {
+      "bin": "9 to 32",
+      "bytes": 158736,
+      "diff_bits_q12": "227056880",
+      "diff_micro_bpb_of_total": "2527",
+      "model_bits_q12": "1143140006",
+      "model_bpb_micro_in_bin": "1758182",
+      "table_bits_q12": "916083126",
+      "table_bpb_micro_in_bin": "1408962",
+      "targets": 64080
+    },
+    {
+      "bin": "33 to 128",
+      "bytes": 587835,
+      "diff_bits_q12": "695653485",
+      "diff_micro_bpb_of_total": "7745",
+      "model_bits_q12": "4931790883",
+      "model_bpb_micro_in_bin": "2048279",
+      "table_bits_q12": "4236137398",
+      "table_bpb_micro_in_bin": "1759359",
+      "targets": 256160
+    },
+    {
+      "bin": "129 and later",
+      "bytes": 21137413,
+      "diff_bits_q12": "16378307564",
+      "diff_micro_bpb_of_total": "182347",
+      "model_bits_q12": "225578173439",
+      "model_bpb_micro_in_bin": "2605465",
+      "table_bits_q12": "209199865875",
+      "table_bpb_micro_in_bin": "2416293",
+      "targets": 10465817
+    }
+  ],
+  "previous_token": [
+    {
+      "bin": "BOS",
+      "bytes": 2670,
+      "diff_bits_q12": "-149709570",
+      "diff_micro_bpb_of_total": "-1666",
+      "model_bits_q12": "132407970",
+      "model_bpb_micro_in_bin": "12107177",
+      "table_bits_q12": "282117540",
+      "table_bpb_micro_in_bin": "25796386",
+      "targets": 2670
+    },
+    {
+      "bin": "under 1",
+      "bytes": 4509,
+      "diff_bits_q12": "9813949",
+      "diff_micro_bpb_of_total": "109",
+      "model_bits_q12": "59506596",
+      "model_bpb_micro_in_bin": "3221995",
+      "table_bits_q12": "49692647",
+      "table_bpb_micro_in_bin": "2690617",
+      "targets": 1821
+    },
+    {
+      "bin": "1 to under 10",
+      "bytes": 158661,
+      "diff_bits_q12": "242904425",
+      "diff_micro_bpb_of_total": "2704",
+      "model_bits_q12": "1634875192",
+      "model_bpb_micro_in_bin": "2515674",
+      "table_bits_q12": "1391970767",
+      "table_bpb_micro_in_bin": "2141903",
+      "targets": 57284
+    },
+    {
+      "bin": "10 to under 100",
+      "bytes": 1817962,
+      "diff_bits_q12": "2498563160",
+      "diff_micro_bpb_of_total": "27817",
+      "model_bits_q12": "17223618081",
+      "model_bpb_micro_in_bin": "2313021",
+      "table_bits_q12": "14725054921",
+      "table_bpb_micro_in_bin": "1977480",
+      "targets": 684588
+    },
+    {
+      "bin": "100 to under 1000",
+      "bytes": 6292459,
+      "diff_bits_q12": "8058074951",
+      "diff_micro_bpb_of_total": "89714",
+      "model_bits_q12": "62159800638",
+      "model_bpb_micro_in_bin": "2411733",
+      "table_bits_q12": "54101725687",
+      "table_bpb_micro_in_bin": "2099088",
+      "targets": 2702933
+    },
+    {
+      "bin": "1000 and over",
+      "bytes": 13652214,
+      "diff_bits_q12": "6570721976",
+      "diff_micro_bpb_of_total": "73155",
+      "model_bits_q12": "150889345152",
+      "model_bpb_micro_in_bin": "2698332",
+      "table_bits_q12": "144318623176",
+      "table_bpb_micro_in_bin": "2580829",
+      "targets": 7358121
+    }
+  ],
+  "slice_sha256": "afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264",
+  "slice_tokens": 249987889,
+  "table_masses_sha256": "b5dadc12fc33c38164672375a377363232ce3dd1c22fea7fd5c76bc391a83dc2",
+  "target_byte_length": [
+    {
+      "bin": "1",
+      "bytes": 5665911,
+      "diff_bits_q12": "2548493645",
+      "diff_micro_bpb_of_total": "28373",
+      "model_bits_q12": "90235565551",
+      "model_bpb_micro_in_bin": "3888195",
+      "table_bits_q12": "87687071906",
+      "table_bpb_micro_in_bin": "3778382",
+      "targets": 5668581
+    },
+    {
+      "bin": "2 to 3",
+      "bytes": 8334776,
+      "diff_bits_q12": "10391160205",
+      "diff_micro_bpb_of_total": "115689",
+      "model_bits_q12": "82560922517",
+      "model_bpb_micro_in_bin": "2418358",
+      "table_bits_q12": "72169762312",
+      "table_bpb_micro_in_bin": "2113982",
+      "targets": 3514481
+    },
+    {
+      "bin": "4 or more",
+      "bytes": 7927788,
+      "diff_bits_q12": "4290715041",
+      "diff_micro_bpb_of_total": "47770",
+      "model_bits_q12": "59303065561",
+      "model_bpb_micro_in_bin": "1826270",
+      "table_bits_q12": "55012350520",
+      "table_bpb_micro_in_bin": "1694135",
+      "targets": 1624355
+    }
+  ],
+  "target_count_per_million": [
+    {
+      "bin": "under 1",
+      "bytes": 9176,
+      "diff_bits_q12": "-14137645",
+      "diff_micro_bpb_of_total": "-157",
+      "model_bits_q12": "128164372",
+      "model_bpb_micro_in_bin": "3409996",
+      "table_bits_q12": "142302017",
+      "table_bpb_micro_in_bin": "3786149",
+      "targets": 1821
+    },
+    {
+      "bin": "1 to under 10",
+      "bytes": 336775,
+      "diff_bits_q12": "225457036",
+      "diff_micro_bpb_of_total": "2510",
+      "model_bits_q12": "3246174081",
+      "model_bpb_micro_in_bin": "2353271",
+      "table_bits_q12": "3020717045",
+      "table_bpb_micro_in_bin": "2189829",
+      "targets": 57284
+    },
+    {
+      "bin": "10 to under 100",
+      "bytes": 3208350,
+      "diff_bits_q12": "2550996489",
+      "diff_micro_bpb_of_total": "28401",
+      "model_bits_q12": "30005697308",
+      "model_bpb_micro_in_bin": "2283295",
+      "table_bits_q12": "27454700819",
+      "table_bpb_micro_in_bin": "2089175",
+      "targets": 684588
+    },
+    {
+      "bin": "100 to under 1000",
+      "bytes": 7867878,
+      "diff_bits_q12": "7468539781",
+      "diff_micro_bpb_of_total": "83150",
+      "model_bits_q12": "77990062703",
+      "model_bpb_micro_in_bin": "2420035",
+      "table_bits_q12": "70521522922",
+      "table_bpb_micro_in_bin": "2188286",
+      "targets": 2705603
+    },
+    {
+      "bin": "1000 and over",
+      "bytes": 10506296,
+      "diff_bits_q12": "6999513230",
+      "diff_micro_bpb_of_total": "77929",
+      "model_bits_q12": "120729455165",
+      "model_bpb_micro_in_bin": "2805457",
+      "table_bits_q12": "113729941935",
+      "table_bpb_micro_in_bin": "2642805",
+      "targets": 7358121
+    }
+  ],
+  "total": [
+    {
+      "bin": "all",
+      "bytes": 21928475,
+      "diff_bits_q12": "17230368891",
+      "diff_micro_bpb_of_total": "191834",
+      "model_bits_q12": "232099553629",
+      "model_bpb_micro_in_bin": "2584079",
+      "table_bits_q12": "214869184738",
+      "table_bpb_micro_in_bin": "2392245",
+      "targets": 10807417
+    }
+  ],
+  "two_token_context_in_slice": [
+    {
+      "bin": "yes",
+      "bytes": 21695822,
+      "diff_bits_q12": "17205258591",
+      "diff_micro_bpb_of_total": "191554",
+      "model_bits_q12": "229260512214",
+      "model_bpb_micro_in_bin": "2579842",
+      "table_bits_q12": "212055253623",
+      "table_bpb_micro_in_bin": "2386233",
+      "targets": 10710157
+    },
+    {
+      "bin": "no",
+      "bytes": 229983,
+      "diff_bits_q12": "174819870",
+      "diff_micro_bpb_of_total": "1946",
+      "model_bits_q12": "2706633445",
+      "model_bpb_micro_in_bin": "2873252",
+      "table_bits_q12": "2531813575",
+      "table_bpb_micro_in_bin": "2687670",
+      "targets": 94590
+    },
+    {
+      "bin": "not applicable",
+      "bytes": 2670,
+      "diff_bits_q12": "-149709570",
+      "diff_micro_bpb_of_total": "-1666",
+      "model_bits_q12": "132407970",
+      "model_bpb_micro_in_bin": "12107177",
+      "table_bits_q12": "282117540",
+      "table_bpb_micro_in_bin": "25796386",
+      "targets": 2670
+    }
+  ],
+  "unit": "claude-506"
+}
