@@ -117,5 +117,8 @@ The pinned build on the RTX 5090 ran 18,392 (sk16) and 17,731 (sk64) tok/s.
 
 **Scripts.** `podrun.sh` v3 (`BIN` overridable as `C505_BIN`, the GPU as `CUDA_GPU`) sha256 `90b23c7fa1c6625334b3307fbe37eabc5b21aa6c39f22d10ea7e925636bb655c`; `queue.sh` v2 (`queue.sh "SEEDS" GPU LEASE`, waits for a run already in progress) sha256 `547e079b290a8793a2cdfb33ad840a1a795762d241e93b927a4304cb582fc708`. The training command is unchanged from §2.
 
+## 6b. Amendment, 6 Dec 2026 01:35Z: one run moved (compute only)
+On the coordinator's 01:10Z note: `s20261128-sk64`, not yet started, moves from the pool RTX 4090 to `vast-64315298` GPU 0 (RTX 5090), where it starts when seed `20261205` ends (`late.sh` waits for that queue's `QUEUE_DONE`, then runs `queue.sh "20261128" 0 claude-c505b "64"`). On the pool pod a marker file `runs/s20261128-sk64/train.log` says so and stops that queue from starting the arm; it is not a run. `s20261128-sk16` and `s20261128-sk32` stay on the 4090. The same E10 build and pins are on both pods (§6a), and §6a shows the trained bits do not depend on the card. `queue.sh` v3 adds an optional fourth argument, the arms (default `16 32 64`), sha256 `1a971ab7bc25a988b4e104cb87d18bf62cf8029956a1881ee7e58dfab5f72a98`. Each finished run is copied to Wick (`/mnt/plexpool/uor-r4-archive/c505/models/`) and its model, stage snapshots, report and log are compared by sha256 before a pod is released.
+
 ## 7. What is not settled here
 Nothing in the ORDER's list is left open. The seed SD, the slope and every branch are read only in REPORT.

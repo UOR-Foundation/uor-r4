@@ -4,9 +4,9 @@
 # A crashed run (rc != 0) is rerun once with the same seed under NAME-r2.
 # While the queue lives it renews lease LEASE to now + 2 h every 20 min, so the lease lapses on
 # its own within 2 h if the queue dies.
-# usage: queue.sh "SEED [SEED...]" GPU LEASE
+# usage: queue.sh "SEED [SEED...]" GPU LEASE ["ARMS"]   (ARMS default "16 32 64")
 set -u
-SEEDS=$1 GPU=$2 LEASE=$3
+SEEDS=$1 GPU=$2 LEASE=$3 ARMS=${4:-"16 32 64"}
 W=/workspace/c505
 renew() { python3 - "$LEASE" <<'PY'
 import json, datetime, sys
@@ -22,7 +22,7 @@ PY
 RENEW=$!
 trap 'kill $RENEW 2>/dev/null' EXIT
 for SEED in $SEEDS; do
-  for SK in 16 32 64; do
+  for SK in $ARMS; do
     NAME=s${SEED}-sk${SK}
     L=$W/runs/$NAME/train.log
     if [[ -f $L ]] && ! grep -q "RUN_DONE $NAME" $L; then
