@@ -1,0 +1,56 @@
+claude-520 pooled re-run checks (tool 2b5c397e8, pooled by default), 2026-12-06T12:03:29Z
+-- (a) total bits vs tally bits_q12 (all) and S250 order-2/3 bits from the tally paired block
+x20261128 model_bits=216866628407 tally=216866628407 | table2=214869184738 ref=214869184738 | table3=199578562960 ref=199578562960  OK
+x20261205 model_bits=216738104184 tally=216738104184 | table2=214869184738 ref=214869184738 | table3=199578562960 ref=199578562960  OK
+x20261206 model_bits=216792083697 tally=216792083697 | table2=214869184738 ref=214869184738 | table3=199578562960 ref=199578562960  OK
+s20261128 model_bits=227220426040 tally=227220426040 | table2=214869184738 ref=214869184738 | table3=199578562960 ref=199578562960  OK
+sk16-20261205 model_bits=229733470665 tally=229733470665 | table2=214869184738 ref=214869184738 | table3=199578562960 ref=199578562960  OK
+sk16-20261206 model_bits=229654378400 tally=229654378400 | table2=214869184738 ref=214869184738 | table3=199578562960 ref=199578562960  OK
+-- (b) per n: no window and absent equal the per-probe JSON and collide.json (absent=window_absent_from_slice; targets-no_window=dev_input_positions_with_window); holds none >= per-probe (both given); collided = holds none + absent_and_both_probes_collided; ppm of positions with a window
+x20261128 n=2 OK nowin=2670(pp 2670) absent=94590(pp 94590) holds_none=872005(pp 507947) abs_and_both=94590(pp 94412) pos_with_window=10804747 pooled_collided=966595 ppm=89460 per_probe_collided=602359 ppm=55749
+x20261128 n=3 OK nowin=5340(pp 5340) absent=1100150(pp 1100150) holds_none=3339524(pp 2687255) abs_and_both=1100150(pp 1100150) pos_with_window=10802077 pooled_collided=4439674 ppm=411001 per_probe_collided=3787405 ppm=350618
+x20261128 n=4 OK nowin=8010(pp 8010) absent=3063889(pp 3063889) holds_none=3625848(pp 3126369) abs_and_both=3063889(pp 3063889) pos_with_window=10799407 pooled_collided=6689737 ppm=619454 per_probe_collided=6190258 ppm=573203
+x20261205 n=2 OK nowin=2670(pp 2670) absent=94590(pp 94590) holds_none=872005(pp 507947) abs_and_both=94590(pp 94412) pos_with_window=10804747 pooled_collided=966595 ppm=89460 per_probe_collided=602359 ppm=55749
+x20261205 n=3 OK nowin=5340(pp 5340) absent=1100150(pp 1100150) holds_none=3339524(pp 2687255) abs_and_both=1100150(pp 1100150) pos_with_window=10802077 pooled_collided=4439674 ppm=411001 per_probe_collided=3787405 ppm=350618
+x20261205 n=4 OK nowin=8010(pp 8010) absent=3063889(pp 3063889) holds_none=3625848(pp 3126369) abs_and_both=3063889(pp 3063889) pos_with_window=10799407 pooled_collided=6689737 ppm=619454 per_probe_collided=6190258 ppm=573203
+x20261206 n=2 OK nowin=2670(pp 2670) absent=94590(pp 94590) holds_none=872005(pp 507947) abs_and_both=94590(pp 94412) pos_with_window=10804747 pooled_collided=966595 ppm=89460 per_probe_collided=602359 ppm=55749
+x20261206 n=3 OK nowin=5340(pp 5340) absent=1100150(pp 1100150) holds_none=3339524(pp 2687255) abs_and_both=1100150(pp 1100150) pos_with_window=10802077 pooled_collided=4439674 ppm=411001 per_probe_collided=3787405 ppm=350618
+x20261206 n=4 OK nowin=8010(pp 8010) absent=3063889(pp 3063889) holds_none=3625848(pp 3126369) abs_and_both=3063889(pp 3063889) pos_with_window=10799407 pooled_collided=6689737 ppm=619454 per_probe_collided=6190258 ppm=573203
+s20261128 n=2 OK nowin=2670(pp 2670) absent=94590(pp 94590) holds_none=872005(pp 507947) abs_and_both=94590(pp 94412) pos_with_window=10804747 pooled_collided=966595 ppm=89460 per_probe_collided=602359 ppm=55749
+s20261128 n=3 OK nowin=5340(pp 5340) absent=1100150(pp 1100150) holds_none=3339524(pp 2687255) abs_and_both=1100150(pp 1100150) pos_with_window=10802077 pooled_collided=4439674 ppm=411001 per_probe_collided=3787405 ppm=350618
+s20261128 n=4 OK nowin=8010(pp 8010) absent=3063889(pp 3063889) holds_none=3625848(pp 3126369) abs_and_both=3063889(pp 3063889) pos_with_window=10799407 pooled_collided=6689737 ppm=619454 per_probe_collided=6190258 ppm=573203
+sk16-20261205 n=2 OK nowin=2670(pp 2670) absent=94590(pp 94590) holds_none=872005(pp 507947) abs_and_both=94590(pp 94412) pos_with_window=10804747 pooled_collided=966595 ppm=89460 per_probe_collided=602359 ppm=55749
+sk16-20261205 n=3 OK nowin=5340(pp 5340) absent=1100150(pp 1100150) holds_none=3339524(pp 2687255) abs_and_both=1100150(pp 1100150) pos_with_window=10802077 pooled_collided=4439674 ppm=411001 per_probe_collided=3787405 ppm=350618
+sk16-20261205 n=4 OK nowin=8010(pp 8010) absent=3063889(pp 3063889) holds_none=3625848(pp 3126369) abs_and_both=3063889(pp 3063889) pos_with_window=10799407 pooled_collided=6689737 ppm=619454 per_probe_collided=6190258 ppm=573203
+sk16-20261206 n=2 OK nowin=2670(pp 2670) absent=94590(pp 94590) holds_none=872005(pp 507947) abs_and_both=94590(pp 94412) pos_with_window=10804747 pooled_collided=966595 ppm=89460 per_probe_collided=602359 ppm=55749
+sk16-20261206 n=3 OK nowin=5340(pp 5340) absent=1100150(pp 1100150) holds_none=3339524(pp 2687255) abs_and_both=1100150(pp 1100150) pos_with_window=10802077 pooled_collided=4439674 ppm=411001 per_probe_collided=3787405 ppm=350618
+sk16-20261206 n=4 OK nowin=8010(pp 8010) absent=3063889(pp 3063889) holds_none=3625848(pp 3126369) abs_and_both=3063889(pp 3063889) pos_with_window=10799407 pooled_collided=6689737 ppm=619454 per_probe_collided=6190258 ppm=573203
+-- (c) --per-probe run of the new binary on x20261128 vs evidence/per-probe/x20261128.json after jq del(.row_tenants) on both
+per-probe run rc=0
+JSON equal after del(.row_tenants): OK (dd92d0140adfed7bdcc0487a7ab93fcf593ab909009eb799a6d742593473d0a8)
+stdout equal: OK
+has row_tenants in new per-probe JSON: true; in per-probe evidence: false
+-- inputs sha256
+afaf918132e6c93636b0014fadee6dd1125a9265959a86e811f0263cf54d9264  S250.tokens.u16
+75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a  dev-tune.tokens.u16
+befb22f6908751ae522a80336afa584eb2c24e36a10b90ad3105e39271a48ac9  id-bytes.u8
+b5dadc12fc33c38164672375a377363232ce3dd1c22fea7fd5c76bc391a83dc2  S250-kn2.u64
+264de1759566f5a3d0ddc1885fa24fb85b0d9713b77661f74ec590113dc3b496  S250-kn3.u64
+7591f79843168cd8933f6b94f872c80350f75c454080c44a095df5a449ce7cda  full-s20261128-ctx.u64
+5beb3d11f7f21d201474e6c0721738b42ba09250a62dbd293de2791a24297fa9  full-s20261205-ctx.u64
+734a6bcb75a3fda299ee0d16f76a4ec3d91ce74781f3c3f64243f51970dfee28  full-s20261206-ctx.u64
+a9ed95e18699143fa237ea5341dbee1dbe2a20b765fb3c10092d8dc33bb3d4a4  full-s20261128-state.u64
+9592d3d63dd42d6cec964cc89baff608b432c7c8247b39f3653217af40dbaca2  full-s20261205-sk16.u64
+46db566de4801abfa4ee2f3bcf3d90a5a76b2fb7af57abf648eb30aa95cb775f  full-s20261206-sk16.u64
+70295865846c766256efbb3d834ebeec2c5bf6dbb82845c40aad3ad3ee1fc6d9  claude520-split
+-- tape hashes vs claude-508 tape-sha256-all.txt and claude-505 sha list; inputs equal the first run's
+full-s20261128-ctx OK (in tape-sha256-all.txt)
+full-s20261205-ctx OK (in tape-sha256-all.txt)
+full-s20261206-ctx OK (in tape-sha256-all.txt)
+full-s20261128-state OK (in tape-sha256-all.txt)
+full-s20261205-sk16 OK (in c505 list)
+full-s20261206-sk16 OK (in c505 list)
+non-binary inputs identical to the first run's list: OK
+S250o2 b5dadc12fc33c38164672375a377363232ce3dd1c22fea7fd5c76bc391a83dc2 OK
+S250o3 264de1759566f5a3d0ddc1885fa24fb85b0d9713b77661f74ec590113dc3b496 OK
+FAILS=0
