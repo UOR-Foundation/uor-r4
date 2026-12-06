@@ -1,0 +1,6 @@
+2026-12-06T01:27:39Z start pid 1019120 model /mnt/plexpool/uor-r4-archive/c506/out/u3/pod/z0/artifacts/z0.uorbfy04 sha c464a4bad27383b8d6e2b97d7b7520216d52e5e5caa8a53708c79ab7089cef84 scorer ed10de86e26527941c743f49c184ec6d6dfc4b756affaeac22967572bf0e074a
+2026-12-06T01:32:57Z picked_k 0
+2026-12-06T01:33:03Z gate (a) PASS 65bfeef83523be644e48ae54c1fb1a7be0febc01612149e09a7d1ad11b6a83fa
+2026-12-06T01:33:03Z gate (b) true {"disagreements":0,"joint_argmax_equals_served":1641,"k0_parity_bad":0,"k0_parity_with_target_q48_mass_with_votes_ok":2000,"pass":true,"positions":2000,"strict_mass_argmax_equals_served":2000,"ties":0}
+2026-12-06T02:21:57Z full 69d6975593838ece834f954fa4f55c798cda25471eef6e057a223d78e8cb18cf
+2026-12-06T02:21:57Z done
