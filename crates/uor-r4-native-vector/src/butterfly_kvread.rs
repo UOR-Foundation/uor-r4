@@ -1088,6 +1088,11 @@ pub struct KvOriginalCreditStep {
     pub k_product_pre_nonzero: usize,
     pub k_product_post_nonzero: usize,
     pub dq_full_nonzero: usize,
+    /// AR028a exact original NTP score-space query adjoint BEFORE geometric
+    /// transport and WQ backward, only when this is supervised. Read-only.
+    pub a_supervised_query64: Vec<i32>,
+    pub a_supervised_dq_raw64: Vec<i64>,
+    pub a_supervised_dq_clamped64: Vec<i32>,
     pub dc_full_nonzero: usize,
     pub wq_param_nonzero_after: usize,
     pub wk_param_nonzero_after: usize,
@@ -1401,6 +1406,11 @@ fn kv_backward_step_with_trace(
     #[cfg(feature = "butterfly-research")]
     if let Some(ref mut ev)=trace {
         ev.dq_full_nonzero=dq_full.iter().filter(|&&v|v!=0).count();
+        if final_supervised {
+            ev.a_supervised_query64=cache.q_out[..KV_KEY_DIM].to_vec();
+            ev.a_supervised_dq_raw64=dq[0].to_vec();
+            ev.a_supervised_dq_clamped64=dq_full[..KV_KEY_DIM].to_vec();
+        }
         ev.dc_full_nonzero=dc_full.iter().filter(|&&v|v!=0).count();
     }
     // Restore original WQ/WK projector coordinates after real native source
