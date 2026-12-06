@@ -716,6 +716,121 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
         "source_labels_posthoc_only":true,
         "S21_TEST_unopened":true,"no_model_promotion":true}));
 }
+/// AR027u read-only original frozen input E, physical memory U and untied
+/// original output head R and C. These are different learned spaces and their
+/// cosine is NOT an original inference operator or evidence of source binding.
+fn ar027u_original_output_duality(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
+    topology:&str) {
+    let prepared=ButterflyV4Prepared::from_model(model).unwrap();
+    let protocol=DialogueProtocol::literal_roles_v2(tok).unwrap();
+    let encoder=protocol.bind(tok).unwrap();
+    let dim=model.cfg.dim;
+    assert_eq!(dim,1024);
+    let mut target_tokens=Vec::<u16>::new();
+    let mut words=Vec::<String>::new();
+    for a in [0usize,2,3] {
+      for side in [0usize,1] {
+        let word=VALUES[2*a+side];
+        let encoded=seq(tok,&format!(" {}",word));
+        assert_eq!(encoded.len(),1);
+        assert!(!target_tokens.contains(&encoded[0]));
+        target_tokens.push(encoded[0]);
+        words.push(word.to_string());
+      }
+    }
+    assert_eq!(target_tokens.len(),6);
+    let mut physical_u=Vec::<Vec<i32>>::new();
+    let mut physical_k=Vec::<Vec<i32>>::new();
+    let mut physical_steps=Vec::<usize>::new();
+    let mut input_rows=Vec::<Vec<i32>>::new();
+    let mut fine_rows=Vec::<Vec<i32>>::new();
+    let mut coarse_rows=Vec::<Vec<i32>>::new();
+    let mut slots=Vec::<usize>::new();
+    for (i,&target) in target_tokens.iter().enumerate() {
+        let slot=usize::from(model.vocab_perm[usize::from(target)]);
+        assert_eq!(model.vocab_inv[slot],target);
+        let coarse=slot/64usize;
+        let word=&words[i];
+        let article=[0usize,0,2,2,3,3][i];
+        let side=i%2;
+        let txt=roster::text(article,side,false,false);
+        let encoded=encoder.encode_assistant_prefix(&[Message {
+            role:"user",content:&txt
+        }]);
+        assert_eq!(encoded.special_token_occurrences,0);
+        let ids=encoded.tokens.iter()
+            .map(|&x|u16::try_from(x).unwrap()).collect::<Vec<_>>();
+        let step=ids.iter().enumerate().filter_map(|(i,&x)|
+            (x==target).then_some(i)).collect::<Vec<_>>();
+        assert_eq!(step.len(),1);
+        let mut session=prepared.new_session();
+        for &t in &ids {
+            prepared.step_greedy(t,&mut session).unwrap();
+        }
+        let mem=&session.kv_mem;
+        let entry=(mem.start..mem.keys.len()).find(|&e|
+            mem.entry_step[e]==step[0]).unwrap();
+        assert_eq!(mem.tokens[entry],target);
+        assert_eq!(mem.entry_step[entry]-1,step[0]-1);
+        let U=mem.values[entry].clone();
+        assert_eq!(U.len(),dim);
+        let K=mem.keys[entry].to_vec();
+        let E=model.embeddings[slot*dim..(slot+1)*dim].iter()
+            .map(|&v|i32::from(v)).collect::<Vec<_>>();
+        let R=model.readout_emb[slot*dim..(slot+1)*dim].iter()
+            .map(|&v|i32::from(v)).collect::<Vec<_>>();
+        let C=model.coarse_centroids[coarse*dim..(coarse+1)*dim].iter()
+            .map(|&v|i32::from(v)).collect::<Vec<_>>();
+        slots.push(slot);
+        physical_u.push(U.clone());
+        physical_k.push(K.clone());
+        physical_steps.push(step[0]);
+        input_rows.push(E.clone());
+        fine_rows.push(R.clone());
+        coarse_rows.push(C.clone());
+        emit(json!({"stage":"AR027U_FROZEN_NATIVE_EMBEDDING_ROW",
+            "topology":topology,"value_word":word,"original_token":target,
+            "true_vocab_slot":slot,"coarse_cell":coarse,
+            "fine_slot":slot%64usize,"source_value_step":step[0],
+            "source_writer_step":step[0]-1,
+            "original_physical_value_U":U,
+            "original_physical_key_K64":K,
+            "original_input_embedding_E":E,
+            "original_untied_fine_readout_R":R,
+            "original_output_coarse_centroid_C":C,
+            "input_and_output_untied":true,
+            "source_grading_only":true,
+            "native_inference_unchanged":true}));
+    }
+    // All SIX canonical source value tokens, cross-comparison included. Emit
+    // original numerical diagnostic scores in exact i128 to avoid overflow.
+    for i in 0..6 {
+      let dot64=|a:&[i32],b:&[i32]|->i128{
+          a.iter().zip(b).map(|(&x,&y)|i128::from(x)*i128::from(y)).sum()
+      };
+      for j in 0..6 {
+        let U=&physical_u[i];
+        let E=&input_rows[j];let R=&fine_rows[j];let C=&coarse_rows[j];
+        let combined=R.iter().zip(C).map(|(&r,&c)|r+c)
+            .collect::<Vec<_>>();
+        emit(json!({"stage":"AR027U_FROZEN_DUALITY_PAIR",
+           "topology":topology,"row":i,"output_candidate":j,
+           "input_value_word":words[i],"output_candidate_word":words[j],
+           "same_original_BPE_token":target_tokens[i]==target_tokens[j],
+           "dot_U_input_E":dot64(U,E).to_string(),
+           "dot_U_fine_R":dot64(U,R).to_string(),
+           "dot_U_coarse_C":dot64(U,C).to_string(),
+           "dot_U_exploratory_R_plus_C":dot64(U,&combined).to_string(),
+           "native_inference_not_using_this_dot":true}));
+      }
+    }
+    emit(json!({"stage":"AR027U_DUALITY_COMPLETE",
+       "topology":topology,"original_value_tokens":target_tokens,
+       "original_vocab_slots":slots,"original_source_value_steps":physical_steps,
+       "frozen_checkpoint_sha256":MODEL,
+       "S21_TEST_unopened":true,"no_model_promotion":true,
+       "source_addresses_grading_only":true}));
+}
 fn angles(m: &ButterflyV4Model) -> Vec<i16> {
     m.kv.as_ref()
         .unwrap()
@@ -1122,6 +1237,10 @@ fn main() {
     }
     if std::env::var_os("AR027S_VALIDATE_PERMUTATIONS").is_some() {
         ar027s_validate_permutation_roster(&tok,&identity,sha(&model.to_bytes())==MODEL);
+        return;
+    }
+    if std::env::var_os("AR027U_EMBEDDING_DUALITY_ONLY").is_some() {
+        ar027u_original_output_duality(&tok,&identity,coupling);
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
