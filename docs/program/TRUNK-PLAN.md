@@ -73,3 +73,14 @@ $0, no new model. Positive numbers mean X is worse.
 
 Reading: **row capacity is not the limit.** A row of 30 numbers read through the head matches or beats a stored three-token distribution wherever the window owns its row. The P0 miss is in rarely seen, crowded windows. Two rivals remain, table size and budget, and the zero-layer unit at two table sizes (next, about $5, decision table recorded in its ORDER) separates the layers question and the size question. Step 3 of "Next" above is therefore not a row-capacity unit.
 
+## P3: Q1 folded in (6 Dec, claude-505, PR #4560)
+**DOES NOT SCALE**, on the nine final models (numbers from the unit lead's result note; the REPORT and its under-training check on the stage-1 snapshots were still to come, and that check can only turn the branch into "under-trained", not into SCALES). DEV-tune micro-BPB on seeds 20261128 / 05 / 06: `sk16` 2,557,539 / 2,557,737 / 2,556,856; `sk32` 2,552,375 / 2,555,582 / 2,553,350; `sk64` 2,545,565 / 2,547,791 / 2,547,225. Slope -0.0027 BPB per doubling of the product-key table over 3.9 doublings (interval -0.0034 to -0.0020), against a line of -0.063: fifteen times the table buys 0.4%. Caveats: 250M tokens, stock learning rate, top-K 4.
+
+Decision by this plan's rule for "Q1 DOES NOT SCALE": **the product-key memory stays at `sk16`; capacity goes only into computed-address rows.** Spec C10 is read accordingly: its scaling test now applies to rows alone, and the first rows-size measurement is claude-521 (zero-layer, 2^18 against 2^22 rows per length).
+
+## Where the trunk stands after P0, the split and Q1 (chief architect's reading, 6 Dec 12:25Z)
+- Established at 250M tokens: exact-token rows are worth 0.143 over the plain trunk; a row matches or beats a stored three-token distribution wherever its window owns the row; the product-key table is not the limiter; state-sign addresses are worth about a fifth of token addresses.
+- Not met: C13. The model is behind the two-token table overall and nothing shows use of context past what the rows' own addresses supply.
+- Open, in order: table size against budget (claude-521); whether the layers add anything past the rows (claude-521); then, and only if a size gain is shown, one six-layer run at the larger table.
+- Parked: P4, P7, P8, and the M2 read line.
+
