@@ -3,15 +3,15 @@
 set -euo pipefail
 NAME=$1 SK=$2 SEED=$3 PT=$4 PS=$5 ST=$6
 W=/workspace/c505; OUT=$W/runs/$NAME; IN=$W/in
-BIN=$W/bin/butterfly-v4
+BIN=${C505_BIN:-$W/bin/butterfly-v4}
 if [[ -e $OUT ]]; then echo "ERROR: $OUT exists" >&2; exit 1; fi
 mkdir -p $OUT/artifacts $OUT/evidence $OUT/stages
 export CUDA_DISABLE_PTX_JIT=1
-( while true; do nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits; sleep 5; done ) > $OUT/gpumem.log 2>&1 &
+( while true; do nvidia-smi -i ${CUDA_GPU:-0} --query-gpu=memory.used --format=csv,noheader,nounits; sleep 5; done ) > $OUT/gpumem.log 2>&1 &
 SAMP=$!
 trap "kill $SAMP 2>/dev/null || true" EXIT
 SFTARGS=(--sft-tokens "$ST")
-CUDA_VISIBLE_DEVICES=0 $BIN train-int \
+CUDA_VISIBLE_DEVICES=${CUDA_GPU:-0} $BIN train-int \
   --corpus-dir $IN/corpus --heldout $IN/heldout.u16 --tokenizer $IN/tokenizer.json --m2-dir $IN/m2 \
   --dim 1024 --layers 6 --reglu-branches 4 --pkm-heads 8 --pkm-sub-keys "$SK" \
   --carry-band 0 --vocab-table sorted --lookback 0 \

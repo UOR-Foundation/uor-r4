@@ -75,5 +75,47 @@ The order of every token a run reads is fixed by `build_carry_streams(tokens, ma
 - **Stops.** 150 USD actual is 168 pod-hours from 22:37Z 5 Dec, that is 12 Dec 22:37Z; the queue is stopped and reported before that whatever its state. A completion watcher follows every run; the queue renews the lease to now + 2 h every 20 minutes, so the lease lapses within 2 h if the queue dies and the pod's reaper deletes the pod 20 idle minutes after that.
 - **Scripts:** `podrun.sh` sha256 `7e0114eedaffdaef58221f21aa99421fe2c6d9f035d4e7edabb101694e99c6dc`, `queue.sh` sha256 `03acb2936d0b541fe2a060ad72a1a14d17999fb7146973b1fbebebd9ff8526e2` (this folder).
 
+## 6a. Amendment, 6 Dec 2026 01:20Z: compute and build only (before any full-run number)
+Made on the coordinator's 23:51Z decisions (a 5-day wall clock is refused; add Vast pods per seed; adopt the E10 speed-up only after a same-seed identity check; no E11). Nothing about the recipe, the arms, the seeds, the scorer or the decision rule changes.
+
+**Build.** E10 (commit `74f123d86`, a per-step Givens beta table, #4553) exists only in the `claude-485` trainer, not in `claude-454`. All nine runs therefore use `docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/` at `origin/main` `6558b607a89a6ef36ad7a31d1875eaabf6727d25`, with exactly the §2 command and no attention layers (`attn_layers=[]`, no exit head). That trainer has no `--lookback` flag and ignores it; its report's `config` block lacks `lookback` and `sft_mix` and adds `exit_head`, `kv_trunk_grad`, `max_steps`, `smoke`. The §2 config hash is therefore taken over this trainer's `config` block and compared across the nine runs only.
+
+| pod | card | binary sha256 | cubin sha256 | tests | finite parity |
+|---|---|---|---|---|---|
+| `vast-64285608` | RTX 4090 (sm_89) | `f9782e7dd50ab6348bae5d767ff150b612039214b60c05cb9f3a683b408ccdee` | `080c81ccbeb1157856a7c01f88d49f6619acaac5120e2e5e87b69de7cf5b1769` | 42 passed | 0 diffs |
+| `vast-64315298` | 2 x RTX 5090 (sm_120) | `bba3956b12e6ff7b7b4f3d61bda72a2fe0b1d9ded359a991973064352025ef94` | `21dea34464ad9812e4c65f1881d92f8811db8c898cf0a3bb943cdff9b33f96b6` | 42 passed | 0 diffs |
+
+nvcc 12.8 on both; `UOR_NVCC_ARCH=compute_89` / `compute_120`, `CUDA_DISABLE_PTX_JIT=1`. Inputs on the new pod were copied from the pool pod and hash to the same eleven pins; no `dev-test` file is on either pod.
+
+**Identity check (the gate for E10).** Same seed `20261128`, same flags, the pinned `claude-454` build (at `495d91582`, rebuilt for sm_120: binary `41193fd0…`, cubin `bb706f21…`, 23 + 5 tests passed, parity 0 diffs) against the E10 build, on the RTX 5090:
+
+| run | pinned final model sha256 | E10 final model sha256 | step logs |
+|---|---|---|---|
+| 2M tokens, sk16 | `a7d1517618ba3c98e7b5d4a77a36233571f9d69cb18bce4a4a9146912a2908ba` | the same | identical |
+| 2M tokens, sk64 | `b332cc256795af6c99ab0159e92ee7760d48153e99cb8c7348424bcf84918dfc` | the same | identical |
+| 2M + 2M TRAIN + 1M SFT, sk16 | stages 1-3 `d0499657…`, `5264644f…`, `a2db901d…` | the same at every stage | identical |
+
+"Identical" means every log line is equal once `tok/s=`, wall seconds, the E10 build's banner line and its `givens_table_stale=0` line are removed; the report JSONs differ only in the config keys named above and wall seconds. The same model hashes come out of the RTX 4090 with the pinned build (§6) and with the E10 build (sk32 `346a41ed20fb1ea2…` as well), so the trained bits do not depend on the card. E10 passed, so it is adopted for all nine runs.
+
+**Discarded run.** The pinned-build run `s20261128-sk16` that the pool queue started at 23:49:37Z was stopped at 00:45Z (my own pids) and moved, unread, to `/workspace/c505/discarded/` on the pool pod. It is not used.
+
+**E10 2M-token timings** (one TRAIN stage of 20 steps, as §6):
+
+| card | arm | train tok/s | stage wall (s) | run wall incl. evals (s) | peak GPU MiB |
+|---|---|---|---|---|---|
+| RTX 4090 | sk16 | 14,939 | 116 | 359 | 8,272 |
+| RTX 4090 | sk32 | 14,463 | 120 | 365 | 8,528 |
+| RTX 4090 | sk64 | 14,091 | 124 | 377 | 9,554 |
+| RTX 5090 | sk16 | 39,385 | 44 | 339 | 8,372 |
+| RTX 5090 | sk64 | 36,515 | 48 | 359 | 9,656 |
+
+The pinned build on the RTX 5090 ran 18,392 (sk16) and 17,731 (sk64) tok/s.
+
+**Pods and runs.** Pool `vast-64285608` (1 x RTX 4090, $0.8926/h): seed `20261128`, all three arms, queue restarted 01:09Z. `vast-64315298` (2 x RTX 5090, $1.04/h, rented 23:54Z 5 Dec): GPU 0 seed `20261205`, GPU 1 seed `20261206`, both from 00:49Z. Each run's card is the card of its seed's pod. That pod's reaper cannot reach the Vast API, so a laptop-side backstop deletes it once lease `claude-c505b` has lapsed and both GPUs have been idle for 20 minutes. The queues renew their pod's lease to now + 2 h every 20 minutes.
+
+**Projection.** The 5090 seeds finish about 07:05Z 6 Dec; the 4090 seed about 16:10Z 6 Dec. Total spend is about $23 ($15.6 for the 4090 from 22:37Z, $7.7 for the 5090), against the 150 USD stop on total actual spend across all pods.
+
+**Scripts.** `podrun.sh` v3 (`BIN` overridable as `C505_BIN`, the GPU as `CUDA_GPU`) sha256 `90b23c7fa1c6625334b3307fbe37eabc5b21aa6c39f22d10ea7e925636bb655c`; `queue.sh` v2 (`queue.sh "SEEDS" GPU LEASE`, waits for a run already in progress) sha256 `547e079b290a8793a2cdfb33ad840a1a795762d241e93b927a4304cb582fc708`. The training command is unchanged from §2.
+
 ## 7. What is not settled here
 Nothing in the ORDER's list is left open. The seed SD, the slope and every branch are read only in REPORT.
