@@ -23,3 +23,20 @@ claude509-census fit-theta-q ~/work/claude/c502/out-a3/train-r1 ~/work/claude/c5
    frozen-q.json sha256 7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906.  Run once; not rerun.
 
 Raw tool output: run.log. Outputs kept on Wick in ~/work/claude/c510/out (new directory; nothing overwritten).
+
+---- step 3 (decision sets), 6 Dec 2026 UTC, after the review. Each of rows, rows, decide run once. ----
+head commit used for the build: f86f41d5ece474082209668cae00e41a27cf4d31 (branch head at commit time f86f41d5ece474082209668cae00e41a27cf4d31). No source changed.
+   cargo test --release   exit 0   "test result: ok. 36 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out"
+   cargo build --release  exit 0   binary sha256 78a1a60676d60647df42c3b0360309eef41378974332d985e64f9a57a1925c4f (not committed)
+inputs verified before the tool ran
+   7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906  ~/work/claude/c510/out/frozen-q.json  (cmp: byte-identical to the committed evidence/frozen-q.json; not refitted)
+   e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1  ~/work/claude/c509/out/unigram.u64
+   22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf  c502/out-a3/val-r1/rows.jsonl (= manifest rows_sha256); a3-val.jsonl: OK
+   112a59cc344e3ef5e1c1df4ed0ef35b9d3bf4a11e2e843227cca6c95c1cf80f1  c504/a3j-r1/rows.jsonl       (= manifest rows_sha256); a3j.jsonl: OK
+claude509-census rows ~/work/claude/c502/out-a3/val-r1 unigram.u64 frozen-q.json ~/work/claude/c510/out/a3-val.json   exit 0, 0.03 s
+   a3-val.json sha256 f2bca6c6ee33061cd5ae97c9ef8272b9290099812ccf05696c92c7f6bf9debb8
+claude509-census rows ~/work/claude/c504/a3j-r1 unigram.u64 frozen-q.json ~/work/claude/c510/out/a3j.json             exit 0, 0.03 s
+   a3j.json sha256 1d08a7cd3e3d53c6ab18c8aac5472dc2e8ada9c3d01309e74623efcd4357fe07
+claude509-census decide a3-val.json a3j.json > decide.txt    exit 0, stderr empty, last line PARTIAL
+   decide.txt is the tool's stdout with one line "exit 0" appended by the operator.
+Raw output: run-step3.log.

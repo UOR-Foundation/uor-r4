@@ -1,0 +1,130 @@
+{
+  "anchor_source": "question",
+  "check3": {
+    "asked_name_not_exactly_once_in_question_segment": {
+      "count": 0,
+      "ids": []
+    },
+    "asked_name_not_found_exactly_once_in_passage_at_facts_span": []
+  },
+  "constants": {
+    "K": 4,
+    "W": 8,
+    "max_run": 8,
+    "scale_bits": 20,
+    "theta": 18874368,
+    "theta_bits": 18,
+    "vocab": 4096
+  },
+  "frozen_sha256": "7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906",
+  "inputs": {
+    "/home/callard/work/claude/c502/out-a3/val-r1/manifest.json": "c8809a4a7cc5fba9b8f87917270c561474ecf352ee58b7464e476cb2db51f847",
+    "/home/callard/work/claude/c502/out-a3/val-r1/rows.jsonl": "22cd413e0233262e24c9c91923433162ed9161d7a2052d78a3f660c4a8b16fbf",
+    "/home/callard/work/claude/c509/out/unigram.u64": "e44e0c73a9d2b4de74918b90dfce7a689f38f051cda433da02f53714fa0784a1",
+    "/home/callard/work/claude/c510/out/frozen-q.json": "7e06b8b0a699036a747be2f0a81c5f3ca06dfa078e2f10d075e89fa2d57ce906"
+  },
+  "items": {
+    "nosrc": 150,
+    "real": 1200,
+    "rows_without_ids": []
+  },
+  "r1_anchor_recall": {
+    "all": {
+      "k": 1200,
+      "n": 1200,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 996808
+    },
+    "asked_first_written": {
+      "k": 600,
+      "n": 600,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 993638
+    },
+    "asked_later": {
+      "k": 600,
+      "n": 600,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 993638
+    },
+    "final_token_not_shared": {
+      "k": 884,
+      "n": 884,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 995673
+    },
+    "final_token_shared_with_other_actor": {
+      "k": 316,
+      "n": 316,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 987989
+    },
+    "hits": 1200,
+    "hits_whose_anchor_t_ge_qstart": 1200
+  },
+  "r2_value_coverage": {
+    "all": {
+      "k": 1200,
+      "n": 1200,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 996808
+    },
+    "asked_first_written": {
+      "k": 600,
+      "n": 600,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 993638
+    },
+    "asked_later": {
+      "k": 600,
+      "n": 600,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 993638
+    },
+    "beside_lookback_at_T_source_is_value_step": {
+      "k": 0,
+      "n": 1200,
+      "point_ppm": 0,
+      "wilson_lb_ppm": 0
+    },
+    "beside_lookback_at_T_token_is_value_tok": {
+      "k": 0,
+      "n": 1200,
+      "point_ppm": 0,
+      "wilson_lb_ppm": 0
+    },
+    "final_token_not_shared": {
+      "k": 884,
+      "n": 884,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 995673
+    },
+    "final_token_shared_with_other_actor": {
+      "k": 316,
+      "n": 316,
+      "point_ppm": 1000000,
+      "wilson_lb_ppm": 987989
+    },
+    "items_with_another_actors_value_in_set": 23,
+    "items_with_another_actors_value_in_set_and_gold_in_set": 23,
+    "items_with_gold_in_set": 1200,
+    "set_size_max": 18,
+    "set_size_median_lower": 9
+  },
+  "r3_silence": {
+    "nosrc_no_anchor_at_T": {
+      "k": 141,
+      "n": 150,
+      "point_ppm": 940000,
+      "wilson_lb_ppm": 889909
+    },
+    "real_no_anchor_at_T": {
+      "k": 0,
+      "n": 1200,
+      "point_ppm": 0,
+      "wilson_lb_ppm": 0
+    }
+  },
+  "subcommand": "rows",
+  "tool": "claude509-census"
+}
