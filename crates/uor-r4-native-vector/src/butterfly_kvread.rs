@@ -923,6 +923,44 @@ pub struct KvOriginalScoreGapGroup {
     pub copy_grad_present: bool,
 }
 
+/// AR027n: research-only causal original physical writer-key score-credit record.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct KvOriginalWriterCredit {
+    pub read_step: usize,
+    pub head: usize,
+    pub source_entry: usize,
+    pub source_value_step: usize,
+    pub writer_key_step: usize,
+    pub positive_weight_q15: i32,
+    pub centered_dz: i64,
+    pub key64: [i32; KV_KEY_DIM],
+    pub query64: [i32; KV_KEY_DIM],
+    pub raw_dz_times_key_nonzero: usize,
+    pub raw_dz_times_query_nonzero: usize,
+    pub shifted_query_adjoint_nonzero: usize,
+    pub shifted_writer_adjoint_nonzero: usize,
+    pub raw_query_adjoint_L1: i128,
+    pub raw_writer_adjoint_L1: i128,
+    pub shifted_query_adjoint_L1: i64,
+    pub shifted_writer_adjoint_L1: i64,
+}
+
+#[cfg(feature = "butterfly-research")]
+impl Default for KvOriginalWriterCredit {
+    fn default()->Self {
+        Self {
+            read_step:0, head:0, source_entry:0, source_value_step:0,
+            writer_key_step:0, positive_weight_q15:0, centered_dz:0,
+            key64:[0; KV_KEY_DIM],query64:[0; KV_KEY_DIM],
+            raw_dz_times_key_nonzero:0,raw_dz_times_query_nonzero:0,
+            shifted_query_adjoint_nonzero:0,shifted_writer_adjoint_nonzero:0,
+            raw_query_adjoint_L1:0,raw_writer_adjoint_L1:0,
+            shifted_query_adjoint_L1:0,shifted_writer_adjoint_L1:0,
+        }
+    }
+}
+
 /// AR024b original-native gradient support trace; observations only.
 #[cfg(feature = "butterfly-research")]
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -941,6 +979,8 @@ pub struct KvOriginalCreditStep {
     pub read_dp_nonzero: usize,
     pub combined_dp_nonzero: usize,
     pub dz_nonzero: usize,
+    /// AR027n original score credit to immutable earlier physical writer steps.
+    pub n_nonzero_writer_score_credit: Vec<KvOriginalWriterCredit>,
     /// AR027f.1 observational selected-memory derivative diagnostic.
     pub score_groups_processed: usize,
     pub score_groups_singleton: usize,
@@ -1176,6 +1216,36 @@ fn kv_backward_step_with_trace(
                 #[cfg(feature = "butterfly-research")]
                 if let Some(ref mut ev)=trace {ev.dz_nonzero+=usize::from(dz!=0);}
                 let key_step = mem.entry_step[e] - 1;
+                #[cfg(feature = "butterfly-research")]
+                if dz != 0 {
+                    if let Some(ref mut ev)=trace {
+                        debug_assert!(key_step<t);
+                        let mut rec=KvOriginalWriterCredit {
+                            read_step:t,head:h,source_entry:e,
+                            source_value_step:mem.entry_step[e],
+                            writer_key_step:key_step,
+                            positive_weight_q15:p[i],
+                            centered_dz:dz,
+                            key64:*key,query64:q_h.try_into().unwrap(),
+                            ..KvOriginalWriterCredit::default()
+                        };
+                        for d in 0..KV_KEY_DIM {
+                            let raw_q=i128::from(dz)*i128::from(key[d]);
+                            let raw_k=i128::from(dz)*i128::from(q_h[d]);
+                            rec.raw_dz_times_key_nonzero+=usize::from(raw_q!=0);
+                            rec.raw_dz_times_query_nonzero+=usize::from(raw_k!=0);
+                            rec.raw_query_adjoint_L1+=raw_q.abs();
+                            rec.raw_writer_adjoint_L1+=raw_k.abs();
+                            let q_shift=round_shift_i64(dz*i64::from(key[d]),KV_SCORE_SHIFT);
+                            let k_shift=round_shift_i64(dz*i64::from(q_h[d]),KV_SCORE_SHIFT);
+                            rec.shifted_query_adjoint_nonzero+=usize::from(q_shift!=0);
+                            rec.shifted_writer_adjoint_nonzero+=usize::from(k_shift!=0);
+                            rec.shifted_query_adjoint_L1+=q_shift.abs();
+                            rec.shifted_writer_adjoint_L1+=k_shift.abs();
+                        }
+                        ev.n_nonzero_writer_score_credit.push(rec);
+                    }
+                }
                 let dc_row = if h == 0 {
                     &mut st.dc[key_step]
                 } else {

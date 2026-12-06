@@ -450,6 +450,25 @@ fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: b
                     "dx_nonzero":x.dx_nonzero,"dr_nonzero":x.dr_nonzero,
                     "read_dp_nonzero":x.read_dp_nonzero,"combined_dp_nonzero":x.combined_dp_nonzero,
                     "dz_nonzero":x.dz_nonzero,
+                    "n_nonzero_writer_score_credit":x.n_nonzero_writer_score_credit.iter()
+                        .map(|r|json!({
+                            "read_step":r.read_step,"head":r.head,
+                            "source_entry":r.source_entry,
+                            "source_value_step":r.source_value_step,
+                            "writer_key_step":r.writer_key_step,
+                            "positive_weight_q15":r.positive_weight_q15,
+                            "centered_dz":r.centered_dz,
+                            "key64":r.key64.to_vec(),
+                            "query64":r.query64.to_vec(),
+                            "raw_dz_times_key_nonzero":r.raw_dz_times_key_nonzero,
+                            "raw_dz_times_query_nonzero":r.raw_dz_times_query_nonzero,
+                            "shifted_query_adjoint_nonzero":r.shifted_query_adjoint_nonzero,
+                            "shifted_writer_adjoint_nonzero":r.shifted_writer_adjoint_nonzero,
+                            "raw_query_adjoint_L1":r.raw_query_adjoint_L1.to_string(),
+                            "raw_writer_adjoint_L1":r.raw_writer_adjoint_L1.to_string(),
+                            "shifted_query_adjoint_L1":r.shifted_query_adjoint_L1,
+                            "shifted_writer_adjoint_L1":r.shifted_writer_adjoint_L1
+                        })).collect::<Vec<_>>(),
                     "score_groups_processed":x.score_groups_processed,
                     "score_groups_singleton":x.score_groups_singleton,
                     "score_groups_nonzero_dp":x.score_groups_nonzero_dp,
@@ -502,6 +521,11 @@ fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: b
             emit(json!({"stage":"AR027F_ORIGINAL_NATIVE_CREDIT_TRACE","arm":arm,
                 "article":c.article,"side":c.side,"reverse":c.reverse,"swap":c.swap,
                 "actual_original_BPE_loss":loss,
+                "source_actor0_value_step":c.source0_step,
+                "source_actor1_value_step":c.source1_step,
+                "source_actor0_writer_step":c.source0_step-1,
+                "source_actor1_writer_step":c.source1_step-1,
+                "source_addresses_posthoc_grading_only":true,
                 "trace_rows":support,
                 "wq_group_nonzero":grad.g_kv.as_ref().unwrap().wq.b_in.iter()
                     .chain(&grad.g_kv.as_ref().unwrap().wq.diag_q12)
