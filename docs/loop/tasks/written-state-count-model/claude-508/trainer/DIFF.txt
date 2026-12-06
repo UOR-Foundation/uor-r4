@@ -1,0 +1,849 @@
+diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu trainer/src/butterfly_kernels_v4.cu
+--- ../../end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu	2026-12-06 02:44:29.859097890 +0000
++++ trainer/src/butterfly_kernels_v4.cu	2026-12-06 02:58:56.249478989 +0000
+@@ -2309,6 +2309,55 @@
+     __syncthreads();
+ }
+ 
++// ---------------------------------------------------------------------------
++// Context rows (claude-508): six computed-address rows of 30 Q15 numbers per position, added to
++// the layer-1 input before the FWHT with a fixed sign per (row slot, coordinate). Mirrors
++// `butterfly_context_rows.rs` and `add_context_rows` in `butterfly_rotor_v4.rs`. The host
++// computes the row numbers; `0xFFFFFFFF` means "window not admitted".
++// ---------------------------------------------------------------------------
++static constexpr uint32_t CTX_ROWS_PER_POS = 6U;
++static constexpr uint32_t CTX_ROW_WIDTH = 30U;
++static constexpr uint32_t CTX_ROW_NONE = 0xFFFFFFFFU;
++
++// Seed of row slot `i = (n - 2) * 2 + p`: `splitmix64(0xC5080000 + 2n + p)`, and `2n + p = 4 + i`.
++__device__ __forceinline__ uint64_t ctx_row_seed(uint32_t i) {
++    return splitmix64(0xC5080000ULL + 4ULL + (uint64_t)i);
++}
++
++// x[d] += sign(i, d) * row_i[d % 30] for every admitted row. One thread owns each `d`.
++__device__ void block_ctx_rows_forward(int32_t* x, const int16_t* table, const uint32_t* rows, uint32_t dim) {
++    uint32_t tid = threadIdx.x;
++    uint32_t bdim = blockDim.x;
++    for (uint32_t i = 0U; i < CTX_ROWS_PER_POS; ++i) {
++        uint32_t r = rows[i];
++        if (r == CTX_ROW_NONE) continue;
++        uint64_t seed = ctx_row_seed(i);
++        const int16_t* row = table + (size_t)r * CTX_ROW_WIDTH;
++        for (uint32_t d = tid; d < dim; d += bdim) {
++            int32_t v = (int32_t)row[d % CTX_ROW_WIDTH];
++            x[d] += ((splitmix64(seed ^ (uint64_t)d) >> 63) != 0ULL) ? -v : v;
++        }
++    }
++    __syncthreads();
++}
++
++// g_row_i[d % 30] += sign(i, d) * dx[d]: the signed fold of the input gradient.
++__device__ void block_ctx_rows_backward(const int32_t* dx, int64_t* g_table, const uint32_t* rows, uint32_t dim) {
++    uint32_t tid = threadIdx.x;
++    uint32_t bdim = blockDim.x;
++    for (uint32_t i = 0U; i < CTX_ROWS_PER_POS; ++i) {
++        uint32_t r = rows[i];
++        if (r == CTX_ROW_NONE) continue;
++        uint64_t seed = ctx_row_seed(i);
++        int64_t* g_row = g_table + (size_t)r * CTX_ROW_WIDTH;
++        for (uint32_t d = tid; d < dim; d += bdim) {
++            int64_t g = (int64_t)dx[d];
++            atomic_add_i64(&g_row[d % CTX_ROW_WIDTH], ((splitmix64(seed ^ (uint64_t)d) >> 63) != 0ULL) ? -g : g);
++        }
++    }
++    __syncthreads();
++}
++
+ extern "C" __global__ void bfy_v4_batch_fwd_bwd_kernel(
+     const int16_t* __restrict__ weights,
+     const uint16_t* __restrict__ vocab_perm,
+@@ -2347,7 +2396,10 @@
+     uint32_t attn_ring_bits,                     // log2 of each ring, >= log2(ATTN_WINDOW + max_seq_len)
+     int32_t* __restrict__ attn_state,            // [batch_size * attn_state_len] (in/out persistent!)
+     int32_t* __restrict__ attn_ws32,             // [batch_size * attn_ws32_len]
+-    int64_t* __restrict__ attn_ws64              // [batch_size * attn_ws64_len]
++    int64_t* __restrict__ attn_ws64,             // [batch_size * attn_ws64_len]
++    uint32_t ctx_on,                             // 1 = the context-row table (claude-508)
++    uint64_t ctx_off,                            // offset of the table in `weights` and `grads`
++    const uint32_t* __restrict__ batch_ctx_rows  // [batch_size * stride_tok * 6] row numbers
+ ) {
+     uint32_t b_idx = blockIdx.x;
+     uint32_t tid = threadIdx.x;
+@@ -2516,6 +2568,10 @@
+             s_x[d] = (int32_t)emb_row[d];
+         }
+         __syncthreads();
++        if (ctx_on != 0U) {
++            block_ctx_rows_forward(s_x, weights + ctx_off,
++                batch_ctx_rows + ((size_t)b_idx * stride_tok + t) * CTX_ROWS_PER_POS, dim);
++        }
+         block_fwht_inplace_q15(s_x, (int64_t*)s_work_pair, dim, stages);
+ 
+         for (uint32_t l = 0U; l < layers; ++l) {
+@@ -3230,6 +3286,10 @@
+             atomic_add_i64(&g_embeddings[base_emb + d], (int64_t)s_dx[d]);
+         }
+         __syncthreads();
++        if (ctx_on != 0U) {
++            block_ctx_rows_backward(s_dx, grads + ctx_off,
++                batch_ctx_rows + ((size_t)b_idx * stride_tok + t) * CTX_ROWS_PER_POS, dim);
++        }
+     }
+ 
+     // Update persistent exiting `shift_state` (7 taps, descending tap index so in-place shift is exact!).
+@@ -3376,7 +3436,10 @@
+     uint64_t attn_off,
+     uint32_t attn_ring_bits,                     // log2 of each ring, >= log2(min(ATTN_WINDOW, kv_max_seq))
+     int32_t* __restrict__ attn_ws32,             // [num_recs * (attn_scr32_len(dim) + rings)]
+-    int64_t* __restrict__ attn_ws64              // [num_recs * ATTN_SCR64]
++    int64_t* __restrict__ attn_ws64,             // [num_recs * ATTN_SCR64]
++    uint32_t ctx_on,                             // 1 = the context-row table (claude-508)
++    uint64_t ctx_off,                            // offset of the table in `weights`
++    const uint32_t* __restrict__ flat_ctx_rows   // [len(flat_tokens) * 6] row numbers
+ ) {
+     uint32_t r_idx = blockIdx.x;
+     uint32_t tid = threadIdx.x;
+@@ -3476,6 +3539,10 @@
+             s_x[d] = (int32_t)emb_row[d];
+         }
+         __syncthreads();
++        if (ctx_on != 0U) {
++            block_ctx_rows_forward(s_x, weights + ctx_off,
++                flat_ctx_rows + ((size_t)roff + t) * CTX_ROWS_PER_POS, dim);
++        }
+         block_fwht_inplace_q15(s_x, (int64_t*)s_work_pair, dim, stages);
+ 
+         for (uint32_t l = 0U; l < layers; ++l) {
+diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/cuda_backend.rs trainer/src/cuda_backend.rs
+--- ../../end-to-end-integration/claude-485/butterfly-v4/src/cuda_backend.rs	2026-12-06 02:44:29.859097890 +0000
++++ trainer/src/cuda_backend.rs	2026-12-06 03:03:37.191166090 +0000
+@@ -22,8 +22,13 @@
+     Head,
+     Layer(usize),
+     Read,
++    /// The context-row table (claude-508): the last slices of all, never frozen.
++    ContextRows,
+ }
+ 
++/// Entries per AdamW slice of the context-row table (claude-508): 2^14 rows of 30.
++pub const CONTEXT_ROWS_SLICE_LEN: usize = (1 << 14) * 30;
++
+ #[derive(Clone, Debug)]
+ pub struct V4AdamWSliceTable {
+     pub offsets: Vec<u64>,
+@@ -45,7 +50,7 @@
+             .map(|g| match g {
+                 V4SliceGroup::Embeddings => true,
+                 V4SliceGroup::Layer(i) => *i < below,
+-                V4SliceGroup::Head | V4SliceGroup::Read => false,
++                V4SliceGroup::Head | V4SliceGroup::Read | V4SliceGroup::ContextRows => false,
+             })
+             .collect()
+     }
+@@ -179,7 +184,22 @@
+                 push_slice!(&b.g_q12, &a.m_g, &a.v_g, true, false, true, false);
+             }
+         }
++        // The context-row table (claude-508) is last, as in the CPU AdamW step: Q15, lazy-sparse,
++        // weight decay on. It is cut into `CONTEXT_ROWS_SLICE_LEN` pieces so the update kernel
++        // gives it many blocks; consecutive cursors make that the same rounding stream as one slice.
++        if model.has_context_rows() {
++            assert_eq!(adam.m_context_rows.len(), model.context_rows.len(), "context-row moments are not shaped for the table");
++            assert_eq!(adam.v_context_rows.len(), model.context_rows.len(), "context-row moments are not shaped for the table");
++            cur_group = V4SliceGroup::ContextRows;
++            let mut at = 0usize;
++            while at < model.context_rows.len() {
++                let to = (at + CONTEXT_ROWS_SLICE_LEN).min(model.context_rows.len());
++                push_slice!(&model.context_rows[at..to], &adam.m_context_rows[at..to], &adam.v_context_rows[at..to], false, true, false, false);
++                at = to;
++            }
++        }
+         let _ = cursor;
++        let _ = cur_group;
+         assert_eq!(weights.len(), model.param_count());
+         assert_eq!(adam_m.len(), model.param_count());
+         assert_eq!(adam_v.len(), model.param_count());
+@@ -277,6 +297,9 @@
+                 copy_slice(&mut cur, &mut b.g_q12, &mut a.m_g, &mut a.v_g);
+             }
+         }
++        if model.has_context_rows() {
++            copy_slice(&mut cur, &mut model.context_rows, &mut adam.m_context_rows, &mut adam.v_context_rows);
++        }
+         assert_eq!(cur, self.weights.len());
+     }
+ 
+@@ -349,6 +372,13 @@
+             }
+             attn_len = out.len() - before;
+         }
++        let ctx_len = if model.has_context_rows() {
++            assert_eq!(grad.g_context_rows.len(), model.context_rows.len(), "gradient is not shaped for the context-row table");
++            out.extend_from_slice(&grad.g_context_rows);
++            model.context_rows.len()
++        } else {
++            0
++        };
+         assert_eq!(out.len(), model.param_count());
+         let dim = model.cfg.dim;
+         let stages = dim.trailing_zeros() as usize;
+@@ -370,7 +400,7 @@
+             + (3 * model.cfg.reglu_branches) * dob_sz
+             + 2 * key_sz
+             + val_sz;
+-        assert_eq!(out.len(), top + model.cfg.layers * layer_sz + kv_len + attn_len);
++        assert_eq!(out.len(), top + model.cfg.layers * layer_sz + kv_len + attn_len + ctx_len);
+         out
+     }
+ }
+@@ -378,6 +408,9 @@
+ #[cfg(feature = "cuda")]
+ pub mod gpu {
+     use super::*;
++    use uor_r4_native_vector::butterfly_context_rows::{
++        ContextRowHistory, CONTEXT_ROWS_NONE, CONTEXT_ROWS_PER_POSITION,
++    };
+     use uor_r4_native_vector::butterfly_kvread::{KV_KEY_DIM, KV_TOP_K};
+     use cudarc::driver::{
+         CudaContext, CudaFunction, CudaSlice, CudaStream, LaunchConfig, Ptx, PushKernelArg,
+@@ -535,6 +568,12 @@
+         pub d_attn_state: CudaSlice<i32>,
+         pub d_attn_ws32: CudaSlice<i32>,
+         pub d_attn_ws64: CudaSlice<i64>,
++        /// 1 when the model has the context-row table (claude-508).
++        pub ctx_on: u32,
++        /// Offset of the table in the flat weights and grads (it is the last block).
++        pub ctx_off: u64,
++        /// The last tokens of each stream's current record, carried like `carry_state`.
++        pub ctx_hist: Vec<ContextRowHistory>,
+         pub max_batch: usize,
+         pub max_seq_len: usize,
+         pub slices: V4AdamWSliceTable,
+@@ -610,8 +649,16 @@
+             let kv_heads = model.kv.as_ref().and_then(|k| k.copy.as_ref()).map_or(1, |g| g.heads());
+             let kv_on = if kv_heads == 4 { kv_on | 16 } else { kv_on };
+             let attn_params = model.attn.as_ref().map_or(0, |a| a.param_count());
+-            let kv_off = (model.param_count() - attn_params - model.kv.as_ref().map_or(0, |k| k.param_count())) as u64;
+-            let attn_off = (model.param_count() - attn_params) as u64;
++            // The context-row table (claude-508) is the last block; the read and the attention
++            // stack end where it starts.
++            let ctx_len = model.context_rows.len();
++            let ctx_on = u32::from(model.has_context_rows());
++            let ctx_off = (model.param_count() - ctx_len) as u64;
++            if ctx_on != 0 && adam.m_context_rows.len() != ctx_len {
++                return Err("model has the context-row table but the AdamW state does not".to_string());
++            }
++            let kv_off = (model.param_count() - ctx_len - attn_params - model.kv.as_ref().map_or(0, |k| k.param_count())) as u64;
++            let attn_off = (model.param_count() - ctx_len - attn_params) as u64;
+             let (attn_mask, attn_blocks) = match model.attn.as_ref() {
+                 None => (0u32, 0usize),
+                 Some(st) => {
+@@ -699,6 +746,9 @@
+                 d_attn_state,
+                 d_attn_ws32,
+                 d_attn_ws64,
++                ctx_on,
++                ctx_off,
++                ctx_hist: vec![ContextRowHistory::new(); max_batch],
+                 max_batch,
+                 max_seq_len,
+                 slice_frozen: vec![false; flat.slices.offsets.len()],
+@@ -778,6 +828,9 @@
+         }
+ 
+         pub fn reset_stream_states(&mut self) -> Result<(), String> {
++            for h in &mut self.ctx_hist {
++                h.reset();
++            }
+             self.stream.memset_zeros(&mut self.d_carry_state).map_err(|e| e.to_string())?;
+             self.stream.memset_zeros(&mut self.d_attn_state).map_err(|e| e.to_string())?;
+             self.stream.memset_zeros(&mut self.d_shift_state).map_err(|e| e.to_string())
+@@ -805,6 +858,30 @@
+             let d_lens = self.stream.clone_htod(batch_lens).map_err(|e| e.to_string())?;
+             let mut d_loss = self.stream.alloc_zeros::<u64>(batch_size).map_err(|e| e.to_string())?;
+             let mut d_sup = self.stream.alloc_zeros::<u64>(batch_size).map_err(|e| e.to_string())?;
++            // Context rows (claude-508): stream `b`'s history observes this call's input tokens
++            // (every token but the last, which is a target only) and carries over to the next
++            // call, exactly as its carry does. A start token clears it inside `observe`.
++            let mut h_ctx = vec![CONTEXT_ROWS_NONE; if self.ctx_on != 0 { batch_size * stride_tok * CONTEXT_ROWS_PER_POSITION } else { 1 }];
++            if self.ctx_on != 0 {
++                if batch_tokens.len() < batch_size * stride_tok {
++                    return Err("batch_tokens shorter than batch_size * stride_tok".to_string());
++                }
++                for (bi, (&len, hist)) in batch_lens.iter().zip(self.ctx_hist.iter_mut()).enumerate() {
++                    let len = len as usize;
++                    if len < 2 {
++                        continue;
++                    }
++                    if len > stride_tok {
++                        return Err("sequence longer than stride_tok".to_string());
++                    }
++                    for t in 0..len - 1 {
++                        let rows = hist.observe(batch_tokens[bi * stride_tok + t]);
++                        let at = (bi * stride_tok + t) * CONTEXT_ROWS_PER_POSITION;
++                        h_ctx[at..at + CONTEXT_ROWS_PER_POSITION].copy_from_slice(&rows);
++                    }
++                }
++            }
++            let d_ctx = self.stream.clone_htod(&h_ctx).map_err(|e| e.to_string())?;
+ 
+             let (loss_code_u8, loss_param) = self.cfg.loss_kind.code();
+             let loss_code = u32::from(loss_code_u8);
+@@ -865,6 +942,9 @@
+             b.arg(&mut self.d_attn_state);
+             b.arg(&mut self.d_attn_ws32);
+             b.arg(&mut self.d_attn_ws64);
++            b.arg(&self.ctx_on);
++            b.arg(&self.ctx_off);
++            b.arg(&d_ctx);
+             #[allow(unsafe_code)]
+             unsafe {
+                 b.launch(cfg).map_err(|e| format!("launch bfy_v4_batch_fwd_bwd: {e}"))?;
+@@ -1021,6 +1101,21 @@
+             };
+             let mut d_attn32 = self.stream.alloc_zeros::<i32>(e32).map_err(|e| e.to_string())?;
+             let mut d_attn64 = self.stream.alloc_zeros::<i64>(e64).map_err(|e| e.to_string())?;
++            // Context rows (claude-508): every record is read from a fresh history, as a new
++            // serving session reads it.
++            let mut h_ctx = vec![CONTEXT_ROWS_NONE; if self.ctx_on != 0 { flat_tokens.len() * CONTEXT_ROWS_PER_POSITION } else { 1 }];
++            if self.ctx_on != 0 {
++                for (&off, &len) in rec_offsets.iter().zip(rec_lens) {
++                    let (off, len) = (off as usize, len as usize);
++                    let rec = flat_tokens.get(off..off + len).ok_or("record outside flat_tokens")?;
++                    let mut hist = ContextRowHistory::new();
++                    for (t, &tok) in rec.iter().enumerate() {
++                        let at = (off + t) * CONTEXT_ROWS_PER_POSITION;
++                        h_ctx[at..at + CONTEXT_ROWS_PER_POSITION].copy_from_slice(&hist.observe(tok));
++                    }
++                }
++            }
++            let d_ctx = self.stream.clone_htod(&h_ctx).map_err(|e| e.to_string())?;
+             let d_toks = self.stream.clone_htod(flat_tokens).map_err(|e| e.to_string())?;
+             let d_mask = self.stream.clone_htod(flat_mask).map_err(|e| e.to_string())?;
+             let d_offs = self.stream.clone_htod(rec_offsets).map_err(|e| e.to_string())?;
+@@ -1098,6 +1193,9 @@
+             b.arg(&eval_ring_bits);
+             b.arg(&mut d_attn32);
+             b.arg(&mut d_attn64);
++            b.arg(&self.ctx_on);
++            b.arg(&self.ctx_off);
++            b.arg(&d_ctx);
+             #[allow(unsafe_code)]
+             unsafe {
+                 b.launch(cfg).map_err(|e| format!("launch bfy_v4_eval_records: {e}"))?;
+@@ -1128,3 +1226,74 @@
+         }
+     }
+ }
++
++#[cfg(test)]
++mod context_row_layout_tests {
++    //! claude-508: the context-row table is the last block of the flat layout, cut into slices
++    //! whose cursors continue as one slice's would, and it survives pack and unpack.
++    use super::*;
++    use uor_r4_native_vector::butterfly_rotor::LossKind;
++
++    fn model() -> ButterflyV4Model {
++        let mut m = ButterflyV4Model::new(ButterflyV4Config {
++            vocab: HIER_VOCAB,
++            dim: 32,
++            layers: 2,
++            reglu_branches: 2,
++            pkm_heads: 4,
++            pkm_sub_keys: 4,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            seed: 20261128,
++        })
++        .unwrap();
++        m.enable_context_rows();
++        for (i, v) in m.context_rows.iter_mut().enumerate() {
++            *v = (i % 251) as i16 - 125;
++        }
++        m
++    }
++
++    #[test]
++    fn table_is_the_last_block_with_one_continuous_cursor() {
++        let m = model();
++        let mut plain = m.clone();
++        plain.context_rows.clear();
++        let a = ButterflyV4AdamState::zeros_for(&m);
++        let flat = FlatV4AdamWBuffers::pack(&m, &a);
++        let flat_plain = FlatV4AdamWBuffers::pack(&plain, &ButterflyV4AdamState::zeros_for(&plain));
++        let n = m.context_rows.len();
++        let off = flat.weights.len() - n;
++        assert_eq!(off, flat_plain.weights.len());
++        assert_eq!(&flat.weights[..off], &flat_plain.weights[..]);
++        assert_eq!(&flat.weights[off..], &m.context_rows[..]);
++        // Every slice before the table is the plain model's slice.
++        let k = flat_plain.slices.offsets.len();
++        assert_eq!(&flat.slices.offsets[..k], &flat_plain.slices.offsets[..]);
++        assert_eq!(&flat.slices.cursors[..k], &flat_plain.slices.cursors[..]);
++        // The table's slices tile it, and each cursor is the first cursor plus the distance.
++        let (c0, mut at) = (flat.slices.cursors[k], off as u64);
++        for i in k..flat.slices.offsets.len() {
++            assert_eq!(flat.slices.group[i], V4SliceGroup::ContextRows);
++            assert_eq!(flat.slices.offsets[i], at);
++            assert_eq!(flat.slices.cursors[i], c0 + (at - off as u64));
++            assert!(flat.slices.is_sparse[i] && !flat.slices.is_q12[i] && !flat.slices.no_wd[i]);
++            assert!(flat.slices.lens[i] as usize <= CONTEXT_ROWS_SLICE_LEN);
++            at += flat.slices.lens[i];
++        }
++        assert_eq!(at as usize, flat.weights.len());
++        assert_eq!(c0, flat_plain.slices.cursors[k - 1] + flat_plain.slices.lens[k - 1]);
++        assert!(!flat.slices.freeze_below_mask(2)[k]);
++
++        let mut back = m.clone();
++        back.context_rows.fill(0);
++        let mut a_back = a.clone();
++        flat.unpack_into(&mut back, &mut a_back);
++        assert_eq!(back, m);
++
++        let mut g = ButterflyV4Grad::zeros_for(&m);
++        g.g_context_rows[7] = -5;
++        let gflat = FlatV4AdamWBuffers::pack_grad(&m, &g);
++        assert_eq!(gflat.len(), flat.weights.len());
++        assert_eq!(gflat[off + 7], -5);
++    }
++}
+diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/gate0.rs trainer/src/gate0.rs
+--- ../../end-to-end-integration/claude-485/butterfly-v4/src/gate0.rs	2026-12-06 02:44:29.859097890 +0000
++++ trainer/src/gate0.rs	2026-12-06 03:03:16.827573467 +0000
+@@ -601,7 +601,7 @@
+     #[test]
+     fn conversations_switch_only_the_fact_and_swap_exchanges_it() {
+         // The kit is a copy of claude-457's; the passages stay in claude-457's folder.
+-        let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../claude-457/gate0/passages.json");
++        let p = Path::new(env!("CARGO_MANIFEST_DIR")).join("../../../end-to-end-integration/claude-457/gate0/passages.json");
+         let plain = load_convs(&p, false).unwrap();
+         let swap = load_convs(&p, true).unwrap();
+         assert_eq!(plain.len(), 20);
+diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/gate0b.rs trainer/src/gate0b.rs
+--- ../../end-to-end-integration/claude-485/butterfly-v4/src/gate0b.rs	2026-12-06 02:44:29.859097890 +0000
++++ trainer/src/gate0b.rs	2026-12-06 03:01:22.993530750 +0000
+@@ -308,6 +308,7 @@
+         V4SliceGroup::Head => "head".to_owned(),
+         V4SliceGroup::Layer(i) => format!("layer{i}"),
+         V4SliceGroup::Read => "read".to_owned(),
++        V4SliceGroup::ContextRows => "context_rows".to_owned(),
+     };
+     let mut groups: BTreeMap<String, (usize, usize, u64, u64)> = BTreeMap::new();
+     let (mut frozen_moved, mut free_moved) = (0usize, 0usize);
+diff -ru ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs trainer/src/main.rs
+--- ../../end-to-end-integration/claude-485/butterfly-v4/src/main.rs	2026-12-06 02:44:29.863097890 +0000
++++ trainer/src/main.rs	2026-12-06 03:07:27.981485021 +0000
+@@ -42,6 +42,8 @@
+ use std::time::Instant;
+ #[cfg(feature = "cuda")]
+ use uor_r4_core::answer_oracle::FrozenAnswers;
++#[cfg(feature = "cuda")]
++use uor_r4_native_vector::butterfly_context_rows::ContextRowHistory;
+ #[cfg(any(feature = "cuda", test))]
+ #[cfg(feature = "cuda")]
+ use uor_r4_native_vector::butterfly_kvread::KV_TOP_K;
+@@ -1028,6 +1030,8 @@
+         /// 300-token chunks (claude-485), so the 512-entry window wraps and picks reach back
+         /// into the previous call's entries.
+         long: bool,
++        /// The context-row table (claude-508), filled with live values.
++        ctx: bool,
+     }
+     let cases = [
+         ParityCase {
+@@ -1048,6 +1052,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d256_l2_reglu4_h8sk8_hb64_carry",
+@@ -1067,6 +1072,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape",
+@@ -1086,6 +1092,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape",
+@@ -1105,6 +1112,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry",
+@@ -1124,6 +1132,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos",
+@@ -1143,6 +1152,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape",
+@@ -1162,6 +1172,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         // The shape of `f0` itself (claude-448 band 0), the model Gate 0 fine-tunes.
+         ParityCase {
+@@ -1182,6 +1193,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         // The read with its copy pointer (claude-459): small, then the shape Gate 0c trains.
+         ParityCase {
+@@ -1202,6 +1214,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape",
+@@ -1221,6 +1234,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         // The advancing copy (claude-464): small, then the shape Gate 0e trains.
+         ParityCase {
+@@ -1241,6 +1255,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape",
+@@ -1260,6 +1275,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         // The read's gradient into the trunk (claude-467): small, then the shape it trains.
+         ParityCase {
+@@ -1280,6 +1296,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape",
+@@ -1299,6 +1316,7 @@
+             heads4: false,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         // The four-head read (claude-474): small, then the shape it trains (fa: bands, f0 sizes).
+         ParityCase {
+@@ -1319,6 +1337,7 @@
+             heads4: true,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape",
+@@ -1338,6 +1357,7 @@
+             heads4: true,
+             attn: &[],
+             long: false,
++            ctx: false,
+         },
+         // In-trunk attention (claude-485): two blocks with carry and BOS; the long case wraps the
+         // window across three calls; then with the four-head read; then the Stage-1 shape.
+@@ -1359,6 +1379,7 @@
+             heads4: false,
+             attn: &[1, 2],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d256_l2_reglu2_h4sk4_attn1_long_wrap",
+@@ -1378,6 +1399,7 @@
+             heads4: false,
+             attn: &[1],
+             long: true,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk",
+@@ -1397,6 +1419,7 @@
+             heads4: true,
+             attn: &[2],
+             long: false,
++            ctx: false,
+         },
+         ParityCase {
+             name: "v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape",
+@@ -1416,8 +1439,77 @@
+             heads4: true,
+             attn: &[2, 4, 6, 8],
+             long: false,
++            ctx: false,
++        },
++        // claude-508: the context-row table on the smallest shape, three carried chunks with a
++        // start token at a chunk start and inside a chunk, and the 4x end-token weight.
++        ParityCase {
++            name: "v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows",
++            dim: 32,
++            layers: 2,
++            reglu_branches: 2,
++            pkm_heads: 4,
++            sub_keys: 4,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 2,
++            carry_chunks: 3,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: true,
++        },
++        // claude-508: every table entry at a Q15 extreme, so all six rows of a position are
++        // +-32767 and the largest possible sum goes through the add, the FWHT and the fold.
++        ParityCase {
++            name: "v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax",
++            dim: 256,
++            layers: 2,
++            reglu_branches: 4,
++            pkm_heads: 8,
++            sub_keys: 8,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 0,
++            carry_chunks: 2,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: true,
++        },
++        // claude-508: the table at the arm's width and table shape (d1024, 8 heads, 16 sub-keys).
++        ParityCase {
++            name: "v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape",
++            dim: 1024,
++            layers: 2,
++            reglu_branches: 4,
++            pkm_heads: 8,
++            sub_keys: 16,
++            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
++            reset_on_bos: true,
++            sft_eos_shift: 2,
++            carry_chunks: 2,
++            kv: false,
++            copy: false,
++            advance: false,
++            trunk: false,
++            heads4: false,
++            attn: &[],
++            long: false,
++            ctx: true,
+         },
+     ];
++    // claude-508 negative gate: the CPU side forgets each stream's last tokens at every chunk
++    // start. The context-row cases must then show diffs, and only they.
++    let ctx_negative = has_flag(args, "--ctx-negative-chunk-reset");
+ 
+     let mut counts = [0u64; HIER_VOCAB];
+     for (id, c) in counts.iter_mut().enumerate().skip(1) {
+@@ -1510,6 +1602,24 @@
+                 }
+             }
+         }
++        if tc.ctx {
++            // A live table: every entry nonzero, one in 97 at a Q15 extreme, so each read moves
++            // the input and the extremes pass through the add and the fold.
++            cpu_model.enable_context_rows();
++            for (i, v) in cpu_model.context_rows.iter_mut().enumerate() {
++                let r = splitmix64(0xC508_7AB1 ^ (cfg.seed << 20) ^ i as u64);
++                *v = if tc.name.ends_with("_allmax") {
++                    if r & 1 == 0 { 32767 } else { -32767 }
++                } else {
++                    match r % 97 {
++                        0 => 32767,
++                        1 => -32767,
++                        _ => ((r >> 8) % 6001) as i16 - 3000,
++                    }
++                };
++            }
++        }
++        let mut cpu_ctx_hist: Vec<ContextRowHistory> = vec![ContextRowHistory::new(); 4];
+         let mut cpu_adam =
+             uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&cpu_model);
+         let batch_n = 4usize;
+@@ -1592,7 +1702,25 @@
+                 let sess = &mut cpu_sessions[s];
+                 // With attention (claude-485) the session's attention memory carries over, as the
+                 // GPU's rings do.
+-                let (l, c) = if tc.attn.is_empty() {
++                let (l, c) = if tc.ctx {
++                    // The stream's own history, kept here and not taken from the engine: it
++                    // observes the input tokens (all but the last) and carries to the next chunk.
++                    if ctx_negative {
++                        cpu_ctx_hist[s].reset();
++                    }
++                    let rows = cpu_ctx_hist[s].rows_for(&t[..t.len() - 1]);
++                    cpu_model.accumulate_sequence_grad_with_state_context(
++                        t,
++                        m,
++                        &[],
++                        &rows,
++                        &mut sess.carry,
++                        &mut sess.shift_hist,
++                        tc.reset_on_bos,
++                        tc.sft_eos_shift,
++                        &mut cpu_grad,
++                    )
++                } else if tc.attn.is_empty() {
+                     cpu_model.accumulate_sequence_grad_with_state(
+                         t,
+                         m,
+@@ -1682,6 +1810,38 @@
+                     return Err(format!("{}: the attention never changed the loss; the case is vacuous", tc.name));
+                 }
+             }
++            if tc.ctx && ch == 0 {
++                // Liveness (claude-508): the same chunk with a zero table (an exact no-op) must
++                // score differently and the table must take gradient, or the parity is vacuous.
++                let mut off = cpu_model.clone();
++                off.context_rows.fill(0);
++                let mut off_grad =
++                    uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Grad::zeros_for(&off);
++                let mut off_loss = 0u128;
++                for (t, m) in &last_seqs {
++                    let mut sess = off.new_session();
++                    let rows = ContextRowHistory::new().rows_for(&t[..t.len() - 1]);
++                    let (l, _) = off
++                        .accumulate_sequence_grad_with_state_context(
++                            t,
++                            m,
++                            &[],
++                            &rows,
++                            &mut sess.carry,
++                            &mut sess.shift_hist,
++                            tc.reset_on_bos,
++                            tc.sft_eos_shift,
++                            &mut off_grad,
++                        )
++                        .map_err(|e| e.to_string())?;
++                    off_loss += u128::from(l);
++                }
++                let table_grads = cpu_grad.g_context_rows.iter().filter(|&&g| g != 0).count();
++                println!("  [{}] context-row liveness: chunk-0 CPU loss {cpu_loss} with the table, {off_loss} at 0; {table_grads} table entries take gradient", tc.name);
++                if off_loss == cpu_loss || table_grads == 0 {
++                    return Err(format!("{}: the context rows never changed the loss; the case is vacuous", tc.name));
++                }
++            }
+             if tc.advance && ch == 0 {
+                 // Liveness (claude-464): the same chunk with the flag off must score differently,
+                 // or the cursor never fired and the advance parity below proves nothing.
+@@ -1916,6 +2076,8 @@
+             "eval_diffs": eval_diffs,
+             "kv": tc.kv,
+             "copy": tc.copy,
++            "context_rows": tc.ctx,
++            "ctx_negative_chunk_reset": ctx_negative,
+             "read_diffs": read_diffs,
+             "reads_checked": reads_checked,
+             "reads_nonempty": reads_nonempty,
+@@ -1935,6 +2097,18 @@
+     });
+     fs::write(&out_path, serde_json::to_string_pretty(&report).unwrap())
+         .map_err(|e| e.to_string())?;
++    if ctx_negative {
++        // The negative gate passes when every context-row case shows diffs and no other case does.
++        let bad = results.iter().filter(|r| {
++            let diffs = r["pass"] == json!(false);
++            diffs != (r["context_rows"] == json!(true))
++        }).count();
++        if bad != 0 {
++            return Err(format!("context-row negative gate FAILED: {bad} cases did not behave as expected"));
++        }
++        println!("context-row negative gate PASSED: a per-chunk history reset shows as diffs in every context-row case and in no other ({total_diffs} diffs)");
++        return Ok(());
++    }
+     if total_diffs != 0 {
+         return Err(format!("Gate 2 V4 finite parity FAILED with {total_diffs} diffs"));
+     }
+@@ -2386,6 +2560,12 @@
+         );
+     }
+     let smoke = has_flag(args, "--smoke");
++    // claude-508: the context-row table (3 x 2^18 rows of 30, zero at the start, no random draw).
++    let context_rows = has_flag(args, "--context-rows");
++    if context_rows && (!attn_layers.is_empty() || exit_head.is_some()) {
++        // No parity case covers the table together with trunk attention or the read.
++        return Err("--context-rows cannot be combined with --attn-layers or --exit-head".to_owned());
++    }
+ 
+     if pretrain_stages == 0 {
+         return Err("pretrain_stages must be >= 1".to_owned());
+@@ -2536,6 +2716,24 @@
+     if !attn_layers.is_empty() {
+         model.enable_trunk_attn(attn_layers.clone()).map_err(|e| e.to_string())?;
+     }
++    // The model before the table exists: this hash must be the same with and without
++    // `--context-rows`, which shows that the table drew nothing and moved no other parameter.
++    let init_sha_without_context_rows = sha256_hex(&model.to_bytes());
++    if context_rows {
++        model.enable_context_rows();
++        let mut stripped = model.clone();
++        stripped.context_rows.clear();
++        if sha256_hex(&stripped.to_bytes()) != init_sha_without_context_rows {
++            return Err("enabling the context-row table changed another parameter".to_owned());
++        }
++        if model.context_rows.iter().any(|&v| v != 0) {
++            return Err("the context-row table is not zero at the start".to_owned());
++        }
++    }
++    println!(
++        "[v4 build] context_rows={context_rows} table_params={} init_sha256_without_context_rows={init_sha_without_context_rows}",
++        model.context_rows.len()
++    );
+     let mut adam =
+         uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4AdamState::zeros_for(&model);
+     let mut gpu = cuda_backend::gpu::CudaV4ButterflyEngine::new(&model, &adam, batch_size, seq_len)?;
+@@ -2890,6 +3088,9 @@
+             "kv_trunk_grad": kv_trunk_grad,
+             "max_steps": max_steps,
+             "smoke": smoke,
++            "context_rows": context_rows,
++            "context_row_table_params": best_model.context_rows.len(),
++            "init_sha256_without_context_rows": init_sha_without_context_rows,
+             "carry_band_code": best_model.carry_band_code,
+             "vocab_table": vocab_table,
+             "param_count": best_model.param_count(),

@@ -1,0 +1,22 @@
+[package]
+name = "claude508-collide"
+version = "0.1.0"
+edition = "2021"
+publish = false
+
+# Standalone (claude-508): how often both context rows of a DEV-tune window are also the rows of a
+# more frequent training window. Integer only. Detached from the repository workspace.
+[workspace]
+
+[dependencies]
+serde_json = "1"
+sha2 = "0.10.8"
+uor-r4-discrete = { path = "../../../../../../crates/uor-r4-discrete", features = ["count-oracle"] }
+uor-r4-native-vector = { path = "../../../../../../crates/uor-r4-native-vector" }
+
+[patch.crates-io]
+cudarc = { path = "../../../../../../third_party/cudarc-0.19.10" }
+arrayref = { path = "../../../../../../third_party/arrayref" }
+
+[profile.release]
+opt-level = 3

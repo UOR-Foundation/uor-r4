@@ -1,0 +1,193 @@
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d512_l2_reglu4_h8sk32_hb64_arm1_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_arm2_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d64_l2_reglu2_h4sk4_short_chunk_len4_carry band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_live_carry_bos band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d512_l2_reglu4_h8sk32_kv_live_arm1_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_live_f0_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_live_f0_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_live_f0_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_live_f0_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_f0_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 68726549 with the flag, 80413682 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 71854003 with the flag, 83753489 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 70158406 with the flag, 82526136 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 77684418 with the flag, 86795096 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape] advance liveness: chunk-0 CPU loss 70779037 with the flag, 85241130 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape] advance liveness: chunk-0 CPU loss 73339522 with the flag, 84875017 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape] advance liveness: chunk-0 CPU loss 72499961 with the flag, 84355678 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape] advance liveness: chunk-0 CPU loss 71166180 with the flag, 83658048 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_f0_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] trunk liveness: 10976/539104 trunk grads move with the route, 0 read grads
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 77924090 with the flag, 86715728 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] trunk liveness: 10976/539104 trunk grads move with the route, 0 read grads
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 80800658 with the flag, 85992263 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] trunk liveness: 10963/539104 trunk grads move with the route, 0 read grads
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 78838376 with the flag, 87274683 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] trunk liveness: 10929/539104 trunk grads move with the route, 0 read grads
+  [v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 68646275 with the flag, 83106146 without
+  [finite v4_d64_l2_reglu2_h4sk4_kv_copy_adv_trunk_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=36/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] trunk liveness: 1423263/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 74316820 with the flag, 87415863 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] trunk liveness: 1458281/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 74461139 with the flag, 86500611 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] trunk liveness: 1386605/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 72086183 with the flag, 83356668 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] trunk liveness: 1431940/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 79908955 with the flag, 86354000 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_copy_adv_trunk_f0_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=35/40)
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] trunk liveness: 49752/2163584 trunk grads move with the route, 0 read grads
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 71706863 with the flag, 83821743 without
+  [finite v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=144/160)
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] trunk liveness: 49792/2163584 trunk grads move with the route, 0 read grads
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 71833223 with the flag, 84121842 without
+  [finite v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=144/160)
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] trunk liveness: 49790/2163584 trunk grads move with the route, 0 read grads
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 71530038 with the flag, 83458783 without
+  [finite v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=144/160)
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] trunk liveness: 49726/2163584 trunk grads move with the route, 0 read grads
+  [v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x] advance liveness: chunk-0 CPU loss 72480816 with the flag, 85155411 without
+  [finite v4_d256_l2_reglu2_h4sk4_kv_heads4_adv_trunk_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=144/160)
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] trunk liveness: 1458568/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 75129653 with the flag, 86006793 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] trunk liveness: 1452157/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 71649080 with the flag, 84846880 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] trunk liveness: 1445961/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 72564977 with the flag, 86085307 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] trunk liveness: 1425949/10863104 trunk grads move with the route, 0 read grads
+  [v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape] advance liveness: chunk-0 CPU loss 69321101 with the flag, 82927121 without
+  [finite v4_d1024_l6_reglu4_h8sk16_kv_heads4_adv_trunk_f0_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x] attention liveness: chunk-0 CPU loss 90996433 with the gains, 89905844 at 0
+  [finite v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x] attention liveness: chunk-0 CPU loss 91667608 with the gains, 89201875 at 0
+  [finite v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x] attention liveness: chunk-0 CPU loss 90859648 with the gains, 92528046 at 0
+  [finite v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x] attention liveness: chunk-0 CPU loss 89245779 with the gains, 90271423 at 0
+  [finite v4_d256_l3_reglu2_h4sk4_attn12_carry_bos_eos4x band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu2_h4sk4_attn1_long_wrap] attention liveness: chunk-0 CPU loss 2541920131 with the gains, 2551699973 at 0
+  [finite v4_d256_l2_reglu2_h4sk4_attn1_long_wrap band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu2_h4sk4_attn1_long_wrap] attention liveness: chunk-0 CPU loss 2526486114 with the gains, 2570618760 at 0
+  [finite v4_d256_l2_reglu2_h4sk4_attn1_long_wrap band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu2_h4sk4_attn1_long_wrap] attention liveness: chunk-0 CPU loss 2537587260 with the gains, 2536048602 at 0
+  [finite v4_d256_l2_reglu2_h4sk4_attn1_long_wrap band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu2_h4sk4_attn1_long_wrap] attention liveness: chunk-0 CPU loss 2552126519 with the gains, 2582605167 at 0
+  [finite v4_d256_l2_reglu2_h4sk4_attn1_long_wrap band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] trunk liveness: 307276/4537344 trunk grads move with the route, 0 read grads
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] attention liveness: chunk-0 CPU loss 69830973 with the gains, 71052062 at 0
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] advance liveness: chunk-0 CPU loss 69830973 with the flag, 83407049 without
+  [finite v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] trunk liveness: 303594/4537344 trunk grads move with the route, 0 read grads
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] attention liveness: chunk-0 CPU loss 73066147 with the gains, 73166072 at 0
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] advance liveness: chunk-0 CPU loss 73066147 with the flag, 85200449 without
+  [finite v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] trunk liveness: 303405/4537344 trunk grads move with the route, 0 read grads
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] attention liveness: chunk-0 CPU loss 75877601 with the gains, 72898770 at 0
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] advance liveness: chunk-0 CPU loss 75877601 with the flag, 85740332 without
+  [finite v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] trunk liveness: 304055/4537344 trunk grads move with the route, 0 read grads
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] attention liveness: chunk-0 CPU loss 71597580 with the gains, 71983061 at 0
+  [v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk] advance liveness: chunk-0 CPU loss 71597580 with the flag, 84519037 without
+  [finite v4_d512_l4_reglu2_h8sk8_attn2_kv_heads4_adv_trunk band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] trunk liveness: 1331729/10193664 trunk grads move with the route, 0 read grads
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] attention liveness: chunk-0 CPU loss 75102042 with the gains, 70954452 at 0
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] advance liveness: chunk-0 CPU loss 75102042 with the flag, 85687120 without
+  [finite v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] trunk liveness: 1360369/10193664 trunk grads move with the route, 0 read grads
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] attention liveness: chunk-0 CPU loss 74192135 with the gains, 70398067 at 0
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] advance liveness: chunk-0 CPU loss 74192135 with the flag, 86780261 without
+  [finite v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] trunk liveness: 1306794/10193664 trunk grads move with the route, 0 read grads
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] attention liveness: chunk-0 CPU loss 71103501 with the gains, 75259187 at 0
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] advance liveness: chunk-0 CPU loss 71103501 with the flag, 84926224 without
+  [finite v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] trunk liveness: 1331317/10193664 trunk grads move with the route, 0 read grads
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] attention liveness: chunk-0 CPU loss 74681804 with the gains, 76478949 at 0
+  [v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape] advance liveness: chunk-0 CPU loss 74681804 with the flag, 86961702 without
+  [finite v4_d512_l10_reglu4_h8sk32_attn2468_kv_heads4_adv_trunk_stage1_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=140/160)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 88881066 with the table, 89661683 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 94067623 with the table, 91294722 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 89107687 with the table, 90616569 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows] context-row liveness: chunk-0 CPU loss 94788278 with the table, 90088029 at 0; 5760 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxrows band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 84717724 with the table, 85774770 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 83076374 with the table, 84966495 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 84354611 with the table, 85080634 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax] context-row liveness: chunk-0 CPU loss 83039787 with the table, 85316970 at 0; 5760 table entries take gradient
+  [finite v4_d256_l2_reglu4_h8sk8_hb64_carry_ctxrows_allmax band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 88778344 with the table, 92434872 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 92349487 with the table, 91609601 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 91067845 with the table, 93417698 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape] context-row liveness: chunk-0 CPU loss 91954557 with the table, 91344132 at 0; 5760 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxrows_arm_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate] context-row liveness: chunk-0 CPU loss 91890645 with the table, 89614471 at 0; 5955 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate] context-row liveness: chunk-0 CPU loss 91899473 with the table, 91545274 at 0; 5775 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate] context-row liveness: chunk-0 CPU loss 90753297 with the table, 88612809 at 0; 5625 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate] context-row liveness: chunk-0 CPU loss 92128828 with the table, 90690950 at 0; 5715 table entries take gradient
+  [finite v4_d32_l2_reglu2_h4sk4_hb64_carry_bos_eos4x_ctxstate band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape] context-row liveness: chunk-0 CPU loss 88280629 with the table, 92685016 at 0; 5820 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape band=0 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape] context-row liveness: chunk-0 CPU loss 92942586 with the table, 90605406 at 0; 5970 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape band=0 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape] context-row liveness: chunk-0 CPU loss 89803284 with the table, 91701596 at 0; 5850 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape band=1 table=sorted] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+  [v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape] context-row liveness: chunk-0 CPU loss 91364189 with the table, 91727458 at 0; 5970 table entries take gradient
+  [finite v4_d1024_l2_reglu4_h8sk16_hb64_carry_ctxstate_arm_shape band=1 table=balanced] diffs=0 (loss=0 grad=0 state=0 w=0 m=0 v=0 eval=0 read=0 reads=0/0)
+Gate 2 V4 finite parity PASSED (0 diffs across every config including D=1024, carry streaming and the advancing copy)

@@ -1,0 +1,15 @@
+[v4 build] context_rows=true table_params=23592960 init_sha256_without_context_rows=430cef693cdd318eb43db4d4ce7ef3968305a85b84e2291192540896c76de78c
+[v4 build] attn_layers=[] exit_head=None kv_trunk_grad=false max_steps=None smoke=false params=34456064
+[v4 stage 0] chat-v0-p2=4926691 E1_all=7414044 E1_nov=4696347 params=34456064 bytes=68920388 D=1024 L=6 ReGLU=4 H=8 sk=16
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 20/20 gstep=20] win_loss_q15=1575148 st_loss_q15=1575148 tok/s=38335 lr_q8=8192
+[v4 stage 1 DONE in 46s] chat-v0-p2=3610149 top1=34‰ E1_all=4618148 E1_nov=3881613 shuf_delta=1395 gold_eos=0/82 win_mid=1575148 win_last=1575148
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c508/runs/diag-ctx2m/stages/stage1.uorbfy04 sha256=8b372658a9ad54cc19e4acbbdca5ce1a072563f4eb6bfe9ad5da25d9ce781e89
+
+thread 'main' (7754) panicked at src/cuda_backend.rs:191:13:
+assertion `left == right` failed: context-row moments are not shaped for the table
+  left: 0
+ right: 23592960
+note: run with `RUST_BACKTRACE=1` environment variable to display a backtrace
+PEAK_GPU_MIB 17187
+RUN_DONE diag-ctx2m rc=101

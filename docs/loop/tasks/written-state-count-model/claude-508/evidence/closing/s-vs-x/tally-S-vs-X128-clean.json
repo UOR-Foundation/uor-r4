@@ -1,0 +1,90 @@
+{
+  "all": {
+    "bits_q12": "227220426040",
+    "bpb_micro": "2529758",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "all_band_micro_bpb": [
+    "2495318",
+    "2562787"
+  ],
+  "bootstrap": {
+    "kept": "25th and 975th sorted",
+    "records": 2670,
+    "resamples": 1000,
+    "rng": "splitmix64",
+    "seed": 4390,
+    "unit": "complete record"
+  },
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "a9ed95e18699143fa237ea5341dbee1dbe2a20b765fb3c10092d8dc33bb3d4a4",
+  "name": "s20261128-state-vs-x128-clean",
+  "novel": {
+    "bits_q12": "180593073149",
+    "bpb_micro": "2756351",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "novel_band_micro_bpb": [
+    "2724649",
+    "2784636"
+  ],
+  "paired": [
+    {
+      "diff_all_micro_bpb_band": [
+        "110716",
+        "119642"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "89785",
+        "95878"
+      ],
+      "other": "X128",
+      "other_all": {
+        "bits_q12": "216866628407",
+        "bpb_micro": "2414484",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "7591f79843168cd8933f6b94f872c80350f75c454080c44a095df5a449ce7cda",
+      "other_novel": {
+        "bits_q12": "174513831774",
+        "bpb_micro": "2663565",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "ratio_to_rstar_ppm": {
+    "all": "1766198",
+    "all_band": [
+      "1742153",
+      "1789258"
+    ],
+    "novel": "1577626",
+    "novel_band": [
+      "1559482",
+      "1593816"
+    ],
+    "rstar_all_bpb_micro": "1432318",
+    "rstar_novel_bpb_micro": "1747150"
+  },
+  "records_without_found_windows": {
+    "all_band_micro_bpb": [
+      "2852177",
+      "2925608"
+    ],
+    "all_bpb_micro": "2888985",
+    "mask_sha256": "6d922051703cf2ad69d90e96cbd32a189eaa4417ccb6d83b322fa3848ba8b42b",
+    "novel_band_micro_bpb": [
+      "2881610",
+      "2959565"
+    ],
+    "novel_bpb_micro": "2919942",
+    "records": 1545
+  },
+  "unit": "claude-500"
+}

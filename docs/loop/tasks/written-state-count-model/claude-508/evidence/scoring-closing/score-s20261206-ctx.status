@@ -1,0 +1,4 @@
+2026-12-06T09:12:38Z start machine=pod-vast-64344753 threads=48 model=/workspace/c508/score/in/s20261206.uorbfy04 sha=e59dc8cf85699825c229ae76854e713172a73662909688fbfb23415dab054e4f
+2026-12-06T09:24:10Z picked_k 0
+2026-12-06T11:19:32Z full k=0 tape 734a6bcb75a3fda299ee0d16f76a4ec3d91ce74781f3c3f64243f51970dfee28 pre_gate {"every_mass_in_1_to_2pow48":true,"every_position_sums_to_2pow48":true,"floor_below_1_per_mille":true,"pass":true}
+2026-12-06T11:19:43Z SCORED k=0

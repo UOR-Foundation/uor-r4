@@ -1,0 +1,31 @@
+{
+  "missing_ptx_kernels": [],
+  "missing_sass_kernels": [],
+  "pass": true,
+  "ptx_code_lines": 70997,
+  "ptx_div_hits": 0,
+  "ptx_float_hits": 0,
+  "ptx_mma_hits": 0,
+  "required_kernels": [
+    "bfy_v4_batch_fwd_bwd_kernel",
+    "bfy_v4_adamw_update_kernel",
+    "bfy_v4_eval_records_kernel"
+  ],
+  "samples": {
+    "ptx_div": [],
+    "ptx_float": [],
+    "ptx_mma": [],
+    "sass_float": [],
+    "sass_mma": []
+  },
+  "sass_float_hits": 0,
+  "sass_hfma2_mov_aliases_exempted": 0,
+  "sass_lines": 230237,
+  "sass_mma_hits": 0,
+  "static_smem_bytes": {
+    "bfy_v4_adamw_update_kernel": 0,
+    "bfy_v4_batch_fwd_bwd_kernel": 46512,
+    "bfy_v4_eval_records_kernel": 34356
+  },
+  "static_smem_le_48kb": true
+}

@@ -1,0 +1,3 @@
+n=2 positions=10804747 unseen=94590 both_collided=602359 (55749 ppm) probe0=1106285 probe1=1145620 distinct_slice_windows=1753997
+n=3 positions=10802077 unseen=1100150 both_collided=3787405 (350618 ppm) probe0=4447827 probe1=4436262 distinct_slice_windows=15063848
+n=4 positions=10799407 unseen=3063889 both_collided=6190258 (573203 ppm) probe0=6644443 probe1=6665937 distinct_slice_windows=39396055

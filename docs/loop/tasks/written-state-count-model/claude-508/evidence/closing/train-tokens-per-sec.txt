@@ -1,0 +1,6 @@
+s20261128-ctx stage1=tok/s=39422 stage2=tok/s=39624 stage3=tok/s=40116 PEAK_GPU_MIB 9620
+s20261205-ctx stage1=tok/s=39591 stage2=tok/s=39882 stage3=tok/s=40365 PEAK_GPU_MIB 9624
+s20261206-ctx stage1=tok/s=39223 stage2=tok/s=39417 stage3=tok/s=39985 PEAK_GPU_MIB 9624
+s20261128-state stage1=tok/s=39274 stage2=tok/s=39449 stage3=tok/s=39916 PEAK_GPU_MIB 9616
+s20261205-sk16 stage1=tok/s=40213 stage2=tok/s=40427 stage3=tok/s=41115 PEAK_GPU_MIB 8376
+s20261206-sk16 stage1=tok/s=40505 stage2=tok/s=40746 stage3=tok/s=41437 PEAK_GPU_MIB 8376
