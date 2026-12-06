@@ -1,0 +1,12 @@
+start 4090 2026-12-06T08:36:42Z NVIDIA GeForce RTX 5090, 3105 MHz
+B64-off rc=0 sha=91d77f282f9af197 steplog=60edf44fc8da3519 tok/s=11293 2026-12-06T08:39:29Z
+B64-pair rc=0 sha=91d77f282f9af197 steplog=60edf44fc8da3519 tok/s=20699 2026-12-06T08:41:25Z
+B85-off rc=0 sha=0828558d988bc0f7 steplog=745ccb8769b0ebaf tok/s=14847 2026-12-06T08:43:43Z
+B85-pair rc=0 sha=0828558d988bc0f7 steplog=745ccb8769b0ebaf tok/s=24295 2026-12-06T08:45:29Z
+B86-off rc=0 sha=d1f5386d006bd906 steplog=7b5e73833eeba3b3 tok/s=14798 2026-12-06T08:47:46Z
+B86-pair rc=0 sha=d1f5386d006bd906 steplog=7b5e73833eeba3b3 tok/s=14141 2026-12-06T08:50:06Z
+B128-off rc=0 sha=5478b741a61a2b0a steplog=bf7ff439064f7031 tok/s=18604 2026-12-06T08:52:02Z
+B128-pair rc=0 sha=5478b741a61a2b0a steplog=bf7ff439064f7031 tok/s=21942 2026-12-06T08:53:49Z
+B170-off rc=0 sha=09e2b54108d6dbe4 steplog=37c2f7b501f630d2 tok/s=28377 2026-12-06T08:55:22Z
+B170-pair rc=0 sha=09e2b54108d6dbe4 steplog=37c2f7b501f630d2 tok/s=28494 2026-12-06T08:56:55Z
+scan-done 2026-12-06T08:56:55Z
