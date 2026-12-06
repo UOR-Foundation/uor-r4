@@ -1,0 +1,11 @@
+--- a/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
++++ b/docs/loop/tasks/end-to-end-integration/claude-485/butterfly-v4/src/butterfly_kernels_v4.cu
+@@ -3137,7 +3137,7 @@
+                             int32_t acc = s_buf2[h_off + r];
+                             for (uint32_t idx = 0U; idx < (uint32_t)PKM_TOP_K; ++idx) {
+                                 if (s_pkm_raw[idx] <= 0) continue;
+-                                size_t base = kb_half
++                                size_t base = !kb_half
+                                     ? lo.pkm_key_b + k_base + (size_t)s_pkm_sub_b[idx] * pkm_key_dim
+                                     : lo.pkm_key_a + k_base + (size_t)s_pkm_sub_a[idx] * pkm_key_dim;
+                                 acc = clamp_act(acc + round_shift_q15(s_pkm_dsc[idx] * (int64_t)weights[base + j]));
