@@ -1,0 +1,13 @@
+diff --git a/crates/uor-r4-integer/src/bin/uor-chat-butterfly-common.rs b/crates/uor-r4-integer/src/bin/uor-chat-butterfly-common.rs
+index f829bc24..28fed078 100644
+--- a/crates/uor-r4-integer/src/bin/uor-chat-butterfly-common.rs
++++ b/crates/uor-r4-integer/src/bin/uor-chat-butterfly-common.rs
+@@ -13,7 +13,7 @@ use uor_r4_tokenizer::{dialogue::DialogueProtocol, ByteBpeTokenizer};
+ pub(super) type Result<T> = std::result::Result<T, Box<dyn Error>>;
+ pub(super) const BOS: u16 = 0;
+ pub(super) const EOS: u16 = 1;
+-pub(super) const MAX_ARTIFACT_BYTES: usize = 128 * 1024 * 1024;
++pub(super) const MAX_ARTIFACT_BYTES: usize = 1024 * 1024 * 1024;
+ pub(super) const MAX_TOKENIZER_BYTES: usize = 16 * 1024 * 1024;
+ pub(super) const MAX_OUTPUT_TOKENS: usize = 1_024;
+ const MAX_PROMPT_TOKENS: usize = 32_768;

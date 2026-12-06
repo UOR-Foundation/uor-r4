@@ -1,0 +1,81 @@
+model Z18 sha256 acd61c43df04b713763d45a9c772e44e12dc1a2dcc57b4ed9069ee34331ab5fa
+=== 01-hello
+PROMPT (messages): [{"role":"user","content":"Hello!"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== 02-arith
+PROMPT (messages): [{"role":"user","content":"What is 2 + 2?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== 03-qa
+PROMPT (messages): [{"role":"user","content":"What is the capital of France?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== 04-told-one-turn
+PROMPT (messages): [{"role":"user","content":"My current job is azure orchard. What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== 05-told-three-turns
+PROMPT (messages): [{"role":"user","content":"My current job is azure orchard."},{"role":"assistant","content":"Okay."},{"role":"user","content":"I currently live in violet hillside."},{"role":"assistant","content":"Okay."},{"role":"user","content":"What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== 06-rust
+PROMPT (messages): [{"role":"user","content":"Write a Rust function that adds two numbers."}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== 07-story
+PROMPT (messages): [{"role":"user","content":"Tell me a short story about a dog."}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
+=== c1-near-job
+PROMPT (messages): [{"role":"user","content":"What is my current job?"}]
+STATUS: stop=cap
+REPLY (full, 48-token cap, k=0):
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+<<END>>
