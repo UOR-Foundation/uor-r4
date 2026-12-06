@@ -3,6 +3,7 @@
 ORDER (with Amendment 1) and PROTOCOL were pushed before any GPU check or run. One seed (20261128), 250M training tokens per model, the claude-508 recipe with no layers. Numbers are micro-BPB on DEV-tune (10,807,417 targets, 21,928,475 bytes), k = 0 for every model, bands are 95% record-bootstrap bands (2,670 records, 1,000 resamples). No sealed panel was opened and no milestone number moves. Cost: about $1.73 on one rented pod (ORDER expected $5 to $10, stop line $25); scoring on Wick's CPU at $0.
 
 ## Negatives and limits first
+0. **None of these models can answer a prompt, and the zero-layer ones cannot even read one.** Each zero-layer model gives the same continuation to all eight of claude-508's everyday prompts: Z22 a fragment of a boxed formula, Z18 a formula fragment and a scene heading, Z0 blanks. 0 of 8 sensible answers for each. That follows from the construction: with no layers the model sees at most the last four tokens, and after the reply marker those are the same for every prompt. The gain reported below is next-token prediction on DEV-tune and nothing more. (claude-508's six-layer X also answered 0 of 8.)
 1. **One seed.** A zero-layer model's seed spread is not measured. The six-layer context-row model's was 1,431; every reading below is far outside it except the layers reading, which is inside it by design of the rule.
 2. **The larger table is expensive to hold.** Z22 is a 771,938,372-byte file with 385,965,056 parameters, against 64,149,572 bytes for Z18 and 16,963,652 for Z0. It took 22,224 MiB of GPU memory to train and opens in 1.4 s against 0.12 s. That is a real cost against the laptop goal, and this unit does not reduce it.
 3. **Z22 is still crowded.** With 2^22 rows per length, three-token targets whose window holds both of its rows are 7,611,835 of 10,807,417 (5,067,269 at 2^18) and four-token targets 5,129,690 (3,246,562 at 2^18). 945,135 three-token targets and 1,589,561 four-token targets still hold neither row. So the gain measured here is the gain from 16 times the rows, not the gain from removing crowding.
@@ -12,7 +13,7 @@ ORDER (with Amendment 1) and PROTOCOL were pushed before any GPU check or run. O
 7. **A scoring mistake, caught and redone.** The first scoring pass of Z0 read the pod's dev-tune file, not the DEV-tune file claude-508 scored. Its tape had 3.8M targets and `tally` refused it. All scoring was stopped, the input was fixed (sha256 `75c6d1ac…` equals `dev_sha256` in claude-508's X tape) and the three models were rescored from the start. No number from the first pass is used. Recorded in `evidence/build.txt`.
 8. **Two promised checks were not fully met.** (a) ORDER check 4 says the post-run replay step must pass. The trainer wrote each replay fixture and exited 0, and `bench-cpu` on Wick reports 0 determinism diffs for all three models. There is no separate "replay passed" line in the train logs, and the CUDA-against-CPU replay was not re-run on Wick (no free GPU). GPU parity itself passed on the pod before the runs (below). So the replay is "fixture written, CPU determinism 0 diffs, CUDA-against-CPU replay not verified". (b) ORDER check 1 asks that a model file written by the default build be shown byte-identical to one written before the change. That comparison was not run; what stands in for it is that the default-build crate suite (including the codec and the claude-508 file-reading tests) and the 43 trainer host tests pass unchanged, and that the changed functions are the same expressions in the default build (code review, answer a).
 9. **The binaries were built at commit f4a05e2ec**, before main was merged into this branch. Trainer and scorer were both built from that commit; the crate files this unit touches are identical at the branch head.
-10. **Sample replies were not produced at this commit.** The job that decodes claude-508's eight everyday prompts with the saved models is running on Wick; `evidence/replies/` does not exist yet (see "Replies").
+10. **The reply client refuses Z22's file** (over its 134,217,728-byte limit). The Z22 replies were decoded with a scratch build whose limit was raised to 1 GiB; the one-line patch is saved in `evidence/replies/` and is not part of this PR's code. Z0 and Z18 used the stock client.
 11. Code review left one low note, not changed: the trainer compares against a literal `18` in two places where the constant `CONTEXT_ROWS_STATE_BITS` would be clearer.
 
 ## Result
@@ -88,7 +89,7 @@ Pod `vast-64399076`, 2 x RTX 5090, $1.775/h, 12:30:03Z to 13:28:29Z, about $1.73
 2. Size feature, Wick CPU: 211 passed, 0 failed, the five named tests ignored. The merge test was shown red once (low bits in place of top bits).
 3. GPU parity on the pod: default build 28 cases, 0 diffs; negative gate passed. 2^22 build, zero-layer cases, 0 diffs; negative gate passed. Liveness with zero layers: the loss differs with the table against a zero table on all sixteen lines and 5,760 table entries take gradient. The kernel source is byte-identical to claude-508's.
 4. Throwaways (post-run replay: fixture written, not verified; see limit 8): tZ0 and tZ22 both exit 0, loss falling (tZ22 1,208,908 to 267,823 over 227 steps), tZ22's table non-zero, its last-step loss differs from tZ0's, 479,274 tokens/s, 22,224 MiB. 2^22 fits; no 2^21 fallback.
-5. Fresh-context review of the diff: PASS, one low note (limit 11). Red team of the ORDER: seven fixes, all in Amendment 1 before any run. Fresh-context review of this REPORT (round 1): readings confirmed (L-none, S-yes); fixed from it: differences recomputed on raw bits (twenty-two values moved by 1), the two unmet checks stated (limit 8), replies marked as not produced, five sentences that read a mechanism into the numbers reworded, and the one-token tally, the Z0 split and Z0 minus Z22 added.
+5. Fresh-context review of the diff: PASS, one low note (limit 11). Red team of the ORDER: seven fixes, all in Amendment 1 before any run. Fresh-context review of this REPORT (round 1): readings confirmed (L-none, S-yes); fixed from it: differences recomputed on raw bits (twenty-two values moved by 1), the two unmet checks stated (limit 8), replies added once produced (negative 0), five sentences that read a mechanism into the numbers reworded, and the one-token tally, the Z0 split and Z0 minus Z22 added.
 6. Cost notices to the coordinator before the pod and before the runs.
 - Stage plan of all three runs equals X's: 70,333 / 71,328 / 35,008 dialogues; tokens seen 99,660,800 / 99,660,800 / 49,699,840.
 - Config hash equal for X, Z0, Z18, Z22 (`96c1ea80…`) after removing seed, layers, parameter count, the row fields and the artifact fields.
@@ -96,12 +97,30 @@ Pod `vast-64399076`, 2 x RTX 5090, $1.775/h, 12:30:03Z to 13:28:29Z, about $1.73
 - Final model sha256: Z0 `c464a4ba…`, Z18 `acd61c43…`, Z22 `a68bfd5e…` (full values in `evidence/model-sha256.txt`), equal on the pod and on Wick. Tape hashes in `evidence/tape-sha256.txt`.
 
 ## Replies
-Not produced at this commit. When the Wick job is in, the replies go to `evidence/replies/` and a line is added here with the count that reads as a sensible answer. Nothing in this report rests on them.
+`evidence/replies/{Z0,Z18,Z22}.txt`: claude-508's eight prompts, same client command, 48-token cap, k = 0. In each model the reply is identical for all eight prompts (negative 0). In full:
+
+Z22, every prompt:
+~~~~text
+ \[
+\boxed{\text{ is the midpoint of \(\mathbf b\cdot \frac{\pi}{3}\r
+~~~~
+Z18, every prompt:
+~~~~text
+ \[
+\boxed{\text{ is a subtle changes.
+
+**SCENE 2 — Classification",
+   
+~~~~
+Z0, every prompt: spaces only.
+
+Sensible answers: Z22 0 of 8, Z18 0 of 8, Z0 0 of 8.
 
 ## What this changes
 - The rival "table too small" left open by claude-508 and claude-520 is supported by a direct test (S-yes, read as size including the step size each row gets): 16 times the rows moves the model from 21,229 behind the two-token table to 93,987 ahead of it, with the same data, tokens and recipe.
 - At 2^18 rows the six layers did not add to the rows. Whether they add at 2^22 is the one run this unit earns.
+- A zero-layer row model is a fast, strong next-token predictor over four tokens of context and is not a model that can hold a conversation (negative 0). Whatever carries a prompt further than four tokens has to come from somewhere else: layers, a longer or different address, or a read.
 - Not claimed: that layers are useless (limit 5, and one seed), that a still larger table would keep paying (not run), or that a 772 MB table is acceptable for a laptop (limit 2).
 
 ## Evidence
-`evidence/`: `checks-wick.txt`, `pod.txt`, `build.txt`, `finite-*.json` and stdout, `throwaway.txt`, `runs/`, `run-fields.jsonl`, `model-sha256.txt`, `tape-sha256.txt`, `scoring/` (scale, tally, full), `paired/`, `split/` (three tapes at 2^18 classes, Z22 at 2^22 classes), `nonzero-rows.txt`, `costs.txt`, `bench/`, `config-hash.txt` (`replies/` to follow). Models and tapes are on Wick under `/mnt/plexpool/uor-r4-archive/c521/`, none in git.
+`evidence/`: `checks-wick.txt`, `pod.txt`, `build.txt`, `finite-*.json` and stdout, `throwaway.txt`, `runs/`, `run-fields.jsonl`, `model-sha256.txt`, `tape-sha256.txt`, `scoring/` (scale, tally, full), `paired/`, `split/` (three tapes at 2^18 classes, Z22 at 2^22 classes), `nonzero-rows.txt`, `costs.txt`, `bench/`, `config-hash.txt`, `replies/`. Models and tapes are on Wick under `/mnt/plexpool/uor-r4-archive/c521/`, none in git.
