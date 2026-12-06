@@ -41,3 +41,71 @@ claude-509 as specified did not reach its decision sets: anchor recall on A3 TRA
 
 ## Trained read ceiling probe (6 Dec, claude-514)
 **KILL by its recorded rule, $0.** A sentence-pooled read (question mean against one key per stated sentence, butterfly-class map fit offline on frozen f0 frames) elects the gold sentence on 93.7% of new-dialog and 90.6% of new-wording elections, but with the question swapped for another it still picks the original gold on 72.2% (chance 41%, allowance 5 points), so the control fails. Two defects of the ORDER are recorded in its REPORT: the control had no key-only baseline, and the gate did not include the existing trained read, which already wins the same elections at 91 to 92% on the claude-468 model. The blind gap of that family is a transfer gap, not an election failure on seen wordings. claude-515 is not ordered; no further read on frozen frames; the M2 read line is paused and waits on trunk quality (P0, P4, the claude-508 arms). The transfer question is first in line once a context-row trunk is frozen.
+
+## P0 result (6 Dec, claude-508, PR #4565)
+**CLOSED at this size and budget by its own rule (1).** Context rows (exact last 2, 3 and 4 tokens as the address, 262,144 rows per block) at 250M tokens read 2,414,484 / 2,413,053 / 2,413,654 micro-BPB on DEV-tune on three seeds, against the two-token count table's 2,392,245: +0.021 BPB behind, band above zero on every seed, 0.19 behind the three-token table. Share of the third token's value c = -0.13.
+- What it did buy: 0.143 to 0.145 over `sk16` at equal tokens, the largest single gain of the V4 line at this budget, at a parameter count under `sk64`.
+- What it did not show: any use of more than two tokens of context. On targets whose two-token context is absent from the training slice the arm is 0.237 behind the table.
+- Side arm S (rows addressed by 18 layer-0 carry signs, one seed): 0.115 worse than X. State addresses carry about a fifth of what token addresses carry at this budget.
+- Crowding: 35% of three-token and 57% of four-token DEV-tune windows share both rows with a more frequent training window (5.6% for two-token). **Erratum (claude-520):** the tool counted the two probes of a length as separate tables although they share one block; the corrected fractions are 8.9% / 41.1% / 61.9% for two-, three- and four-token windows.
+- No model answers an everyday prompt (eight prompts, both arms and the control).
+
+Consequences for this plan:
+- **P4 (735M rung) is not earned and does not run.** P8 (1B run sheet) is not written. P6 may still measure serve speed on a rows model, since speed does not depend on the quality gate.
+- **P7 (state rows) loses its premise as written**: its one number (side arm S) is below exact rows, not above. It does not start without a new argument.
+- Q1 (claude-505) is interim: about -0.003 BPB per table doubling against a DOES NOT SCALE line of -0.063. If the final agrees, neither table family is the limiter at 250M tokens and the stock recipe.
+- Three rivals for the P0 miss are open and the unit could not separate them: table size, row capacity (30 numbers through the same head against a whole next-token distribution per context), and budget (still falling at the end).
+
+Next, in this order, each one decision:
+1. **Collided against uncollided split of the P0 tapes ($0, trunk-rows thread, already requested).** If the arm matches or beats the three-token table on uncollided windows, the miss is table size and a larger table is the next rung; if it is still at the two-token level there, size is not the cause.
+2. **Zero-layer model with rows (one run of about $2), the step this plan recorded for "P0 fails".** Rows help as much without layers: the layers add nothing past the rows and the trunk question is the value path, not depth. Rows help much less without layers: the layers are doing the work and the limit is elsewhere.
+3. Only after 1 and 2: one unit on row capacity or on budget, whichever they leave standing. No second address inside P0.
+
+The M2 read line stays paused. Its condition was a better trunk; this result means that condition is not met by context rows at 250M tokens, and the transfer question waits with it.
+
+## Split of the P0 tapes by row ownership (6 Dec, claude-520, PR #4604; corrected tool, two reviews)
+$0, no new model. Positive numbers mean X is worse.
+- Three-token windows that hold both of their rows (5,067,269 targets, 47%): X against the three-token table +0.007 / +0.000 / +0.004 on the three seeds, a tie; against the two-token table -0.143 / -0.150 / -0.146. The no-rows `sk16` is +0.177 there.
+- Windows that own 90% or more of the counts on both rows (2,247,082 targets): X is **0.114 to 0.119 better than the three-token table** on every seed; `sk16` is +0.013 to +0.015. The unit's pre-registered branch A.
+- Where the P0 gap sits: of the +0.191 to the three-token table, +0.137 is in windows owning under 10% of their rows (3.50M targets), +0.034 in windows absent from training, +0.034 at 10 to 50%, +0.005 at 50 to 90%, -0.019 at 90% and over.
+- Gap to the three-token table by sightings of the three-token window: 1 to 15 times +0.068 (35%), 16 to 63 +0.045 (24%), 64 and over +0.043 to +0.046 (22%), absent +0.034 (18%). Inside "64 and over" nearly all of it is in windows that lost a row to a more frequent one (+0.19 and +0.30 in bin), while windows of the same bin that hold both rows tie the table. The no-rows control shows a like pattern, so the split neither clears collisions nor convicts them (second review, REPORT at 0fe10c3ca).
+- Not separable here: every window seen under 16 times holds neither row, so table size and "too few updates" are confounded.
+
+Reading: **row capacity is not the limit.** A row of 30 numbers read through the head matches or beats a stored three-token distribution wherever the window owns its row. The P0 miss is in rarely seen, crowded windows. Two rivals remain, table size and budget, and the zero-layer unit at two table sizes (next, about $5, decision table recorded in its ORDER) separates the layers question and the size question. Step 3 of "Next" above is therefore not a row-capacity unit.
+
+## P3: Q1 folded in (6 Dec, claude-505, PR #4560)
+**DOES NOT SCALE**, on the nine final models (numbers from the unit lead's result note; the REPORT and its under-training check on the stage-1 snapshots were still to come, and that check can only turn the branch into "under-trained", not into SCALES). DEV-tune micro-BPB on seeds 20261128 / 05 / 06: `sk16` 2,557,539 / 2,557,737 / 2,556,856; `sk32` 2,552,375 / 2,555,582 / 2,553,350; `sk64` 2,545,565 / 2,547,791 / 2,547,225. Slope -0.0027 BPB per doubling of the product-key table over 3.9 doublings (interval -0.0034 to -0.0020), against a line of -0.063: fifteen times the table buys 0.4%. Caveats: 250M tokens, stock learning rate, top-K 4.
+
+Decision by this plan's rule for "Q1 DOES NOT SCALE": **the product-key memory stays at `sk16`; capacity goes only into computed-address rows.** Spec C10 is read accordingly: its scaling test now applies to rows alone, and the first rows-size measurement is claude-521 (zero-layer, 2^18 against 2^22 rows per length).
+
+## Where the trunk stands after P0, the split and Q1 (chief architect's reading, 6 Dec 12:25Z)
+- Established at 250M tokens: exact-token rows are worth 0.143 over the plain trunk; a row matches or beats a stored three-token distribution wherever its window owns the row; the product-key table is not the limiter; state-sign addresses are worth about a fifth of token addresses.
+- Not met: C13. The model is behind the two-token table overall and nothing shows use of context past what the rows' own addresses supply.
+- Open, in order: table size against budget (claude-521); whether the layers add anything past the rows (claude-521); then, and only if a size gain is shown, one six-layer run at the larger table.
+- Parked: P4, P7, P8, and the M2 read line.
+
+## Zero-layer model at two table sizes (6 Dec, claude-521, PR #4606; numbers from the unit's evidence note, REPORT to follow)
+One seed (20261128), 250M tokens, DEV-tune micro-BPB, all targets.
+
+| model | score | against two-token table (2,392,245) | against three-token table (2,222,007) |
+|---|---|---|---|
+| Z0, no layers, no rows | 3,028,415 | +0.636 | +0.806 |
+| `sk16`, six layers, no rows | 2,557,539 | +0.165 | +0.336 |
+| X, six layers, 2^18 rows per length | 2,414,484 | +0.022 | +0.192 |
+| Z18, no layers, 2^18 rows | 2,413,474 | +0.021 | +0.191 |
+| **Z22, no layers, 2^22 rows** | **2,298,257** | **-0.094** (band -0.098 to -0.090) | +0.076 (band +0.072 to +0.081) |
+
+- **Layers: L-none.** Z18 minus X is -1,010 micro-BPB (paired band -3,632 to +1,714). At 2^18 rows the six layers add nothing net over the rows alone. The zero hides structure: on three-token windows owning 90% or more of their rows the layered model is 0.065 better; on windows holding no row and on absent windows the zero-layer model is 0.010 and 0.021 better.
+- **Size: S-yes on all three recorded conditions.** Sixteen times the rows buys 0.115 overall, 0.182 on low-share windows, 0.148 on windows seen 1 to 15 times. Every share class gains. This is the first model of the line below the two-token count table at equal tokens. It is one seed.
+- Still behind the three-token table by 0.076, and the table is still crowded at 2^22 (7.61M of 10.81M three-token targets hold both rows).
+- Costs: 386M parameters, 772 MB file, 22.2 GB peak GPU memory in training, 473k tok/s training, 36.1k tok/s decode on one Wick core, 1.4 s cold open, 360 bytes of rows read per token at either size.
+
+What this changes:
+- **Table size was a cause of the P0 miss**; row capacity was not (claude-520). Budget is still untested.
+- **The zero-layer rows model is the cheapest known point of the line by a wide margin**: it trains at 473k tok/s against 14k to 39k tok/s for the layered trunk (4090 and 5090 figures of claude-505), roughly twelve times or more, and decodes at 36k tok/s on one core against the native M1 figure of 1,498 tok/s, at the same quality as the layered model at 2^18. Under the standing priority on operation efficiency that makes it the base for the ladder until the layers show a gain.
+- C13 is still not met: a hashed table of rows read through a head is a count-like device. The claim it supports is "fixed bytes per token, no softmax, no matmul, count-table quality", not "beats counting".
+
+Next (two units, in parallel, each with its own ORDER):
+1. **The one six-layer run at 2^22 that S-yes earned** (same seed, compared with Z22 and X). claude-522, thresholds recorded in its ORDER before the run: the layered model better than Z22 by 20,000 micro-BPB or more with the band below zero, and the layers earn their place; within 5,000, the spec treats layers as optional and the ladder continues on rows alone; in between, a decision review.
+2. **Token ladder of the zero-layer rows model** (735M and the 2.09B reference TRAIN, 2^22 rows, three seeds at 735M), against the count tables at equal tokens (three-token 2,177,452 at 735M; the order-10 reference 1,432,318 at 2.09B). At 473k tok/s the 2.09B pass is about 75 minutes of one card. This is the budget rival and the first look at whether rows keep pace with counting as tokens grow. It replaces P4 as written.
+

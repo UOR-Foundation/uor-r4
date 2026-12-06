@@ -828,6 +828,194 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
 /// native target-loss probe; this does NOT change inference or gradients.
 /// AR028h: original source-memory VALUE removal and original hierarchical
 /// copy-vote-only score intervention. Both are read-only and never promote.
+/// AR028i original actual actor-to-actor VALUE swap (not a source teacher).
+/// The same physically selected K64, causal writer steps and copied token IDs
+/// remain unchanged. Original and explicitly copy-disabled model branches
+/// are separated, and all original true/wrong hierarchical losses are native.
+fn ar028i_original_physical_value_swap(
+    tok:&ByteBpeTokenizer, model:&ButterflyV4Model,topology:&str) {
+    assert!(matches!(topology,"ring1"|"ring7"));
+    let train=cases(tok,&[0,2,3]);
+    assert_eq!(train.len(),24);
+    let mut diagnostic=model.clone();
+    let gate=diagnostic.kv.as_mut().unwrap().copy.as_mut().unwrap();
+    gate.w.fill(0);
+    gate.b_q14.fill(0);
+    for h in &mut gate.extra {
+        h.w.fill(0);
+        h.b_q14.fill(0);
+    }
+    // The research-attached identity model carries an intentionally
+    // unserializable transport. Only the untouched on-disk UORBFY04 model
+    // can be compared by serialization. Native main validates that
+    // frozen checkpoint BEFORE enabling this research attachment.
+    let kvg=model.kv.as_ref().unwrap();
+    let original_o_gain_nonzero=kvg.o_gain_q12.iter().filter(|&&g|g!=0).count();
+    assert_eq!(original_o_gain_nonzero,1024);
+    let mut cases=0usize;
+    for pair in train.chunks_exact(2) {
+      assert_eq!(pair[0].side,0);
+      assert_eq!(pair[1].side,1);
+      for (idx,c) in pair.iter().enumerate() {
+        let wrong=pair[1-idx].target;
+        assert_ne!(c.target,wrong);
+        let s0=c.source0_step;
+        let s1=c.source1_step;
+        let source=if c.side==0{s0}else{s1};
+        let other=if c.side==0{s1}else{s0};
+        let mut controls=Vec::new();
+        for (copy_disabled,m) in [(false,model),(true,&diagnostic)] {
+            let mut ready=m.new_session();
+            for &token in &c.ids[..c.ids.len()-1] {
+                m.step(token,&mut ready).unwrap();
+            }
+            let entries=|step:usize|{
+                let xs=(ready.kv_mem.start..ready.kv_mem.keys.len())
+                    .filter(|&e|ready.kv_mem.entry_step[e]==step).collect::<Vec<_>>();
+                assert_eq!(xs.len(),1);
+                xs[0]
+            };
+            let entry0=entries(s0);
+            let entry1=entries(s1);
+            assert_ne!(entry0,entry1);
+            let v0=ready.kv_mem.values[entry0].clone();
+            let v1=ready.kv_mem.values[entry1].clone();
+            assert_eq!(v0.len(),1024);assert_eq!(v1.len(),1024);
+            let difference_l1=v0.iter().zip(&v1)
+                .map(|(&a,&b)|i64::from(a-i64::from(b) as i32).abs()).sum::<i64>();
+            let mut swapped=ready.clone();
+            swapped.kv_mem.values[entry0]=v1.clone();
+            swapped.kv_mem.values[entry1]=v0.clone();
+            assert_eq!(swapped.kv_mem.keys,ready.kv_mem.keys);
+            assert_eq!(swapped.kv_mem.tokens,ready.kv_mem.tokens);
+            assert_eq!(swapped.kv_mem.entry_step,ready.kv_mem.entry_step);
+            assert_eq!(swapped.kv_mem.start,ready.kv_mem.start);
+            let finaltok=*c.ids.last().unwrap();
+            let output_before=m.step(finaltok,&mut ready).unwrap();
+            let output_after=m.step(finaltok,&mut swapped).unwrap();
+            assert_eq!(ready.kv_mem.keys,swapped.kv_mem.keys);
+            assert_eq!(ready.kv_mem.tokens,swapped.kv_mem.tokens);
+            assert_eq!(ready.kv_mem.entry_step,swapped.kv_mem.entry_step);
+            let native_for=|mut sess:uor_r4_native_vector::butterfly_rotor_v4::ButterflyV4Session,
+                            target:u16|{
+                m.research_native_target_loss_probe(finaltok,target,&mut sess).unwrap()
+            };
+            // Native loss probes need the unadvanced original prefix session.
+            let mut original_prefix=m.new_session();
+            for &token in &c.ids[..c.ids.len()-1]{
+                m.step(token,&mut original_prefix).unwrap();
+            }
+            let mut swapped_prefix=original_prefix.clone();
+            swapped_prefix.kv_mem.values[entry0]=v1.clone();
+            swapped_prefix.kv_mem.values[entry1]=v0.clone();
+            let true_before=native_for(original_prefix.clone(),c.target);
+            let wrong_before=native_for(original_prefix,wrong);
+            let true_after=native_for(swapped_prefix.clone(),c.target);
+            let wrong_after=native_for(swapped_prefix,wrong);
+            assert_eq!(true_before.loss,true_before.coarse_loss+true_before.fine_loss);
+            assert_eq!(wrong_before.loss,wrong_before.coarse_loss+wrong_before.fine_loss);
+            assert_eq!(true_after.loss,true_after.coarse_loss+true_after.fine_loss);
+            assert_eq!(wrong_after.loss,wrong_after.coarse_loss+wrong_after.fine_loss);
+            assert_eq!(true_before.v_original_projected_h_coarse,output_before.hidden_coarse_q15);
+            assert_eq!(true_before.v_original_projected_h_fine,output_before.hidden_fine_q15);
+            assert_eq!(true_after.v_original_projected_h_coarse,output_after.hidden_coarse_q15);
+            assert_eq!(true_after.v_original_projected_h_fine,output_after.hidden_fine_q15);
+            assert_eq!(true_before.v_copy_slots_by_head,true_after.v_copy_slots_by_head);
+            assert_eq!(true_before.v_copy_coarse_gates,true_after.v_copy_coarse_gates);
+            assert_eq!(true_before.v_copy_fine_gates,true_after.v_copy_fine_gates);
+            let mut selection_ready=m.new_session();
+            for &token in &c.ids[..c.ids.len()-1]{
+                m.step(token,&mut selection_ready).unwrap();
+            }
+            let before_probe=selection_ready.clone();
+            let mem_before=before_probe.kv_mem.clone();
+            m.step(finaltok,&mut selection_ready).unwrap();
+            let read=selection_ready.kv_mem;
+            assert!(entry0<read.entry_step.len() && entry1<read.entry_step.len());
+            let active_source=entry0<read.entry_step.len() && entry1<read.entry_step.len();
+            let q=if copy_disabled{"copy_disabled"}else{"original_copy_enabled"};
+            let original_copy_votes=true_before.v_copy_slots_by_head.clone();
+            let physical_slot0=usize::from(model.vocab_perm[usize::from(mem_before.tokens[entry0])]);
+            let physical_slot1=usize::from(model.vocab_perm[usize::from(mem_before.tokens[entry1])]);
+            let copied0=original_copy_votes.iter().flat_map(|h|h.iter())
+                .filter(|&&(slot,w)|slot==physical_slot0&&w>0).map(|&(_,w)|i64::from(w)).sum::<i64>();
+            let copied1=original_copy_votes.iter().flat_map(|h|h.iter())
+                .filter(|&&(slot,w)|slot==physical_slot1&&w>0).map(|&(_,w)|i64::from(w)).sum::<i64>();
+            let hidden_delta=output_before.hidden_coarse_q15.iter().zip(&output_after.hidden_coarse_q15)
+                .map(|(&a,&b)|i64::from(a).abs_diff(i64::from(b)) as u64).sum::<u64>();
+            let hidden_fine_delta=output_before.hidden_fine_q15.iter().zip(&output_after.hidden_fine_q15)
+                .map(|(&a,&b)|i64::from(a).abs_diff(i64::from(b)) as u64).sum::<u64>();
+            let entry0unchanged=read.entry_step[entry0]==mem_before.entry_step[entry0]
+                && read.entry_step[entry1]==mem_before.entry_step[entry1];
+            assert!(entry0unchanged && active_source);
+            assert_eq!(ready.kv_mem.keys,swapped.kv_mem.keys);
+            assert_eq!(ready.kv_mem.tokens,swapped.kv_mem.tokens);
+            assert_eq!(ready.kv_mem.entry_step,swapped.kv_mem.entry_step);
+            controls.push(json!({
+                "copy_mode":q,"copy_disabled":copy_disabled,
+                "article":c.article,"reverse":c.reverse,"swap":c.swap,"side":c.side,
+                "source_value_step":source,"other_value_step":other,
+                "source_entry0":entry0,"source_entry1":entry1,
+                "writer_step0":s0-1,"writer_step1":s1-1,
+                "actor_value_L1_difference":difference_l1,
+                "original_o_gain_nonzero":original_o_gain_nonzero,
+                "source_slot0":physical_slot0,"source_slot1":physical_slot1,
+                "source0_copy_q15":copied0,"source1_copy_q15":copied1,
+                "coarse_hidden_L1_delta":hidden_delta,"fine_hidden_L1_delta":hidden_fine_delta,
+                "original_true_loss":true_before.loss,"swapped_true_loss":true_after.loss,
+                "original_wrong_loss":wrong_before.loss,"swapped_wrong_loss":wrong_after.loss,
+                "original_true_coarse_loss":true_before.coarse_loss,
+                "original_true_fine_loss":true_before.fine_loss,
+                "swapped_true_coarse_loss":true_after.coarse_loss,
+                "swapped_true_fine_loss":true_after.fine_loss,
+                "original_wrong_coarse_loss":wrong_before.coarse_loss,
+                "original_wrong_fine_loss":wrong_before.fine_loss,
+                "swapped_wrong_coarse_loss":wrong_after.coarse_loss,
+                "swapped_wrong_fine_loss":wrong_after.fine_loss,
+                "original_greedy":output_before.greedy_token,
+                "swapped_greedy":output_after.greedy_token,
+                "original_true_coarse_scores":true_before.v_original_mixed_coarse_scores,
+                "swapped_true_coarse_scores":true_after.v_original_mixed_coarse_scores,
+                "original_true_fine_scores":true_before.v_original_mixed_fine_scores_for_target_cell,
+                "swapped_true_fine_scores":true_after.v_original_mixed_fine_scores_for_target_cell,
+                "original_wrong_fine_scores":wrong_before.v_original_mixed_fine_scores_for_target_cell,
+                "swapped_wrong_fine_scores":wrong_after.v_original_mixed_fine_scores_for_target_cell,
+                "original_hidden_coarse":output_before.hidden_coarse_q15,
+                "swapped_hidden_coarse":output_after.hidden_coarse_q15,
+                "original_hidden_fine":output_before.hidden_fine_q15,
+                "swapped_hidden_fine":output_after.hidden_fine_q15,
+                "original_copy_slots":original_copy_votes,
+                "original_copy_coarse_gates":true_before.v_copy_coarse_gates,
+                "original_copy_fine_gates":true_before.v_copy_fine_gates,
+                "read_keys_unchanged":true,
+                "read_source_tokens_unchanged":true,
+                "read_copy_votes_unchanged":true,
+                "posthoc_source_intervention_only":true
+            }));
+        }
+        let original=&controls[0];let no_copy=&controls[1];
+        assert_eq!(original["copy_disabled"],false);
+        assert_eq!(no_copy["copy_disabled"],true);
+        assert_eq!(original["source_value_step"],no_copy["source_value_step"]);
+        cases+=1;
+        emit(json!({"stage":"AR028I_ORIGINAL_NATIVE_VALUE_SWAP",
+            "topology":topology,"case_index":cases,
+            "article":c.article,"reverse":c.reverse,"swap":c.swap,"side":c.side,
+            "prefix_sha256":sha(&c.ids.iter().flat_map(|x|x.to_le_bytes()).collect::<Vec<_>>()),
+            "true_BPE":c.target,"wrong_BPE":wrong,
+            "original":original,"copy_disabled":no_copy,
+            "original_bpe_only_no_model_promotion":true}));
+      }
+    }
+    assert_eq!(cases,24);
+    emit(json!({"stage":"AR028I_ORIGINAL_NATIVE_SWAP_COMPLETE",
+       "topology":topology,"original_train_questions":cases,
+       "two_original_actor_value_branches_per_case":true,
+       "native_original_copy_gate_disabled_diagnostic":true,
+       "original_frozen_bytes_pinned_at_main_input":true,
+       "no_BPTT_no_optimizer":true,"S21_TEST_unopened":true,
+       "no_model_promotion":true}));
+}
 fn ar028h_native_value_and_copy_ablation(tok:&ByteBpeTokenizer,
     model:&ButterflyV4Model,topology:&str) {
     use uor_r4_native_vector::butterfly_rotor::loss_and_grad_64;
@@ -2362,6 +2550,10 @@ fn main() {
     }
     if std::env::var_os("AR027U_EMBEDDING_DUALITY_ONLY").is_some() {
         ar027u_original_output_duality(&tok,&identity,coupling);
+        return;
+    }
+    if std::env::var_os("AR028I_NATIVE_ACTOR_VALUE_SWAP").is_some() {
+        ar028i_original_physical_value_swap(&tok,&identity,coupling);
         return;
     }
     if std::env::var_os("AR028H_NATIVE_VALUE_ABLATION").is_some() {

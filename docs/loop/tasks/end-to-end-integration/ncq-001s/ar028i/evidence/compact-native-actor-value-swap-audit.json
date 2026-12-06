@@ -1,0 +1,174 @@
+{
+  "runs": {
+    "ring1": {
+      "AR027v_source_sha256": "edda03db5944cfe8f9b90f17be385fa7407013f43b1034b0609de613e9804981",
+      "AR028h_source_sha256": "c3bfeadc735e2cb5808382caae8861f42030397c89017ba880b1ab939f7c70f6",
+      "copy_mode_result": {
+        "copy_disabled": {
+          "aggregate_original_true_loss": 51799100,
+          "aggregate_original_wrong_loss": 51936074,
+          "aggregate_swapped_true_loss": 51798909,
+          "aggregate_swapped_wrong_loss": 51936671,
+          "causal_actor_value_swap_actual_greedy_changed": 0,
+          "causal_actor_value_swap_hidden_changed": 3,
+          "causal_actor_value_swap_true_BPE_loss_changed": 3,
+          "causal_actor_value_swap_wrong_BPE_loss_changed": 3,
+          "changed_cases": [
+            {
+              "article": 2,
+              "coarse_hidden_delta_L1": 13672,
+              "fine_hidden_delta_L1": 16788,
+              "original_greedy": 287,
+              "reverse": true,
+              "side": 1,
+              "swap": false,
+              "swapped_greedy": 287,
+              "true_loss_effect": -379,
+              "wrong_loss_effect": 1
+            },
+            {
+              "article": 2,
+              "coarse_hidden_delta_L1": 6276,
+              "fine_hidden_delta_L1": 7758,
+              "original_greedy": 287,
+              "reverse": true,
+              "side": 0,
+              "swap": true,
+              "swapped_greedy": 287,
+              "true_loss_effect": 93,
+              "wrong_loss_effect": -1
+            },
+            {
+              "article": 2,
+              "coarse_hidden_delta_L1": 23339,
+              "fine_hidden_delta_L1": 28776,
+              "original_greedy": 287,
+              "reverse": true,
+              "side": 1,
+              "swap": true,
+              "swapped_greedy": 287,
+              "true_loss_effect": 95,
+              "wrong_loss_effect": 597
+            }
+          ],
+          "original_actor_true_loss_better_than_wrong_count": 12,
+          "original_native_correct_greedy_BPE": 0,
+          "source_actor0_copied_slot_positive": 0,
+          "source_actor1_copied_slot_positive": 3,
+          "swapped_actor_true_loss_better_than_wrong_count": 12,
+          "true_loss_swap_effect": -191
+        },
+        "original": {
+          "aggregate_original_true_loss": 49551202,
+          "aggregate_original_wrong_loss": 50332931,
+          "aggregate_swapped_true_loss": 49551072,
+          "aggregate_swapped_wrong_loss": 50333121,
+          "causal_actor_value_swap_actual_greedy_changed": 0,
+          "causal_actor_value_swap_hidden_changed": 3,
+          "causal_actor_value_swap_true_BPE_loss_changed": 3,
+          "causal_actor_value_swap_wrong_BPE_loss_changed": 2,
+          "changed_cases": [
+            {
+              "article": 2,
+              "coarse_hidden_delta_L1": 13672,
+              "fine_hidden_delta_L1": 16788,
+              "original_greedy": 287,
+              "reverse": true,
+              "side": 1,
+              "swap": false,
+              "swapped_greedy": 287,
+              "true_loss_effect": -95,
+              "wrong_loss_effect": 1
+            },
+            {
+              "article": 2,
+              "coarse_hidden_delta_L1": 6276,
+              "fine_hidden_delta_L1": 7758,
+              "original_greedy": 1240,
+              "reverse": true,
+              "side": 0,
+              "swap": true,
+              "swapped_greedy": 1240,
+              "true_loss_effect": 1,
+              "wrong_loss_effect": 0
+            },
+            {
+              "article": 2,
+              "coarse_hidden_delta_L1": 23339,
+              "fine_hidden_delta_L1": 28776,
+              "original_greedy": 287,
+              "reverse": true,
+              "side": 1,
+              "swap": true,
+              "swapped_greedy": 287,
+              "true_loss_effect": -36,
+              "wrong_loss_effect": 189
+            }
+          ],
+          "original_actor_true_loss_better_than_wrong_count": 13,
+          "original_native_correct_greedy_BPE": 0,
+          "source_actor0_copied_slot_positive": 0,
+          "source_actor1_copied_slot_positive": 3,
+          "swapped_actor_true_loss_better_than_wrong_count": 13,
+          "true_loss_swap_effect": -130
+        }
+      },
+      "independent_64way_loss_kernel_saved_only": true,
+      "model_not_promoted": true,
+      "native_forward_not_replayed_by_Python": true,
+      "native_original_source_sha256": "a6e72c477fb79ebb02b6343a4e26e8f1c849006ef3b55335f27970e116367173",
+      "native_original_train_questions": 24,
+      "original_source_labels_posthoc_only": true,
+      "topology": "ring1"
+    },
+    "ring7": {
+      "AR027v_source_sha256": "d45399559f4852c07694ffd9f3eeee85ea628ea7b88dd1ef89df4b6c26b0f123",
+      "AR028h_source_sha256": "7c7c44bce3db4265b77b52af7e24cfdf30fbebf1900348edfa24999feedd3ffc",
+      "copy_mode_result": {
+        "copy_disabled": {
+          "aggregate_original_true_loss": 51799165,
+          "aggregate_original_wrong_loss": 51936668,
+          "aggregate_swapped_true_loss": 51799165,
+          "aggregate_swapped_wrong_loss": 51936668,
+          "causal_actor_value_swap_actual_greedy_changed": 0,
+          "causal_actor_value_swap_hidden_changed": 0,
+          "causal_actor_value_swap_true_BPE_loss_changed": 0,
+          "causal_actor_value_swap_wrong_BPE_loss_changed": 0,
+          "changed_cases": [],
+          "original_actor_true_loss_better_than_wrong_count": 12,
+          "original_native_correct_greedy_BPE": 0,
+          "source_actor0_copied_slot_positive": 0,
+          "source_actor1_copied_slot_positive": 0,
+          "swapped_actor_true_loss_better_than_wrong_count": 12,
+          "true_loss_swap_effect": 0
+        },
+        "original": {
+          "aggregate_original_true_loss": 50434738,
+          "aggregate_original_wrong_loss": 50492243,
+          "aggregate_swapped_true_loss": 50434738,
+          "aggregate_swapped_wrong_loss": 50492243,
+          "causal_actor_value_swap_actual_greedy_changed": 0,
+          "causal_actor_value_swap_hidden_changed": 0,
+          "causal_actor_value_swap_true_BPE_loss_changed": 0,
+          "causal_actor_value_swap_wrong_BPE_loss_changed": 0,
+          "changed_cases": [],
+          "original_actor_true_loss_better_than_wrong_count": 12,
+          "original_native_correct_greedy_BPE": 0,
+          "source_actor0_copied_slot_positive": 0,
+          "source_actor1_copied_slot_positive": 0,
+          "swapped_actor_true_loss_better_than_wrong_count": 12,
+          "true_loss_swap_effect": 0
+        }
+      },
+      "independent_64way_loss_kernel_saved_only": true,
+      "model_not_promoted": true,
+      "native_forward_not_replayed_by_Python": true,
+      "native_original_source_sha256": "aaeeb19bebbc24f77e6ae3859427cef2ccea3f13763564da33fbb32f94259e55",
+      "native_original_train_questions": 24,
+      "original_source_labels_posthoc_only": true,
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar028i/actual-original-native-actor-value-swap-and-copy-disabled-output/1",
+  "status": "PASS"
+}
