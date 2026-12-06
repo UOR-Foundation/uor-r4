@@ -559,12 +559,12 @@ fn run(r: &mut Reader, ep: &Episode, train: bool, t: &mut Tally) {
 fn main() {
     let args: Vec<String> = std::env::args().collect();
     let get = |name: &str, def: i64| -> i64 { args.iter().position(|a| a == name).map(|p| args[p + 1].parse().unwrap()).unwrap_or(def) };
-    let d = get("--d", 512) as usize;
+    let d = get("--d", 4096) as usize;
     let own = get("--own", 4) as i32;
-    let margin = get("--margin", 512);
+    let margin = get("--margin", 4096);
     let step = get("--step", 64);
     let min_cat = get("--min-cat", 200) as u64;
-    let passes = get("--passes", 2);
+    let passes = get("--passes", 6);
     let gain = get("--gain", 16);
     let anneal = get("--anneal", 4);
     let seeds: Vec<u64> = match args.iter().position(|a| a == "--seeds") {
