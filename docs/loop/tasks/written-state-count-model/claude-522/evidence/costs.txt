@@ -1,0 +1,11 @@
+claude-522 costs
+model | parameters | file bytes | PEAK_GPU_MIB | train tok/s stage1/2/3 | stage wall s | run wall s
+X22 | 388350464 | 776709188 | 28527 | 39221/39379/39744 | 2548/2535/1260 | 6659
+Z22 (claude-521) | 385965056 | 771938372
+pod vast-64432001, 1 x RTX 5090, 1.056 USD/h, destroyed 20:08:17Z, about 3.12 USD.
+bench-cpu (rows-2p22 CPU build, taskset core 16, nice 10, X22 then Z22 back to back, twice). NOT an idle-core measurement: cores 12-19 were running claude-523 scoring and another lab's decoder was running on the host, so the decode figures below are noisy (Z22 34,334 vs 18,588 tok/s between two runs).
+X22 | cold open ms 2202 | decode(128)=2186 tok/s | replay diffs 0
+Z22 | cold open ms 1467 | decode(128)=34334 tok/s | replay diffs 0
+X22b | cold open ms 1544 | decode(128)=2214 tok/s | replay diffs 0
+Z22b | cold open ms 1808 | decode(128)=18588 tok/s | replay diffs 0
+replies: NOT produced. The chat binary used (target-chat22) has the 128 MiB checkpoint cap, so every X22 prompt exited rc=1 'checkpoint exceeds 134217728 bytes' (replies/status.txt); claude-521's Z22 replies failed the same way. The owner's 21:36Z stop order came before a rerun with the 1 GiB build (target-chat22b).

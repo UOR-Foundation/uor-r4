@@ -1,0 +1,1 @@
+claude-522 throwaway (tX22, 20-minute window): rc=0. window loss 1,108,130 (step 100) -> 453,382 (200) -> 377,448 (227). tok/s about 38.3k to 38.4k. non-zero table: 361,760,626 of the 754,974,720 table-region bytes. PEAK_GPU_MIB 28527 of 32607. model sha256 (Wick) 9a9a3408edc0c0ff4464649602bd862ec1f1644b1a42339b8c05aff36db3dcb0 (throwaway; not scored).
