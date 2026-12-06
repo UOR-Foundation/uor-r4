@@ -17,7 +17,7 @@
   - The PR commits it, then reverts it, so main keeps the shift-subtract divide.
 - This unit adds its ORDER, REPORT and evidence, plus one notebook row.
 
-## Gates (pre-registered in the ORDER)
+## Checks run at the head (pre-registered gates)
 
 | Gate | Result |
 |---|---|
