@@ -1,0 +1,162 @@
+{
+  "all": {
+    "bits_q12": "237240428582",
+    "bpb_micro": "2641315",
+    "bytes": 21928475,
+    "targets": 10807417
+  },
+  "all_band_micro_bpb": [
+    "2605759",
+    "2676885"
+  ],
+  "bootstrap": {
+    "kept": "25th and 975th sorted",
+    "records": 2670,
+    "resamples": 1000,
+    "rng": "splitmix64",
+    "seed": 4390,
+    "unit": "complete record"
+  },
+  "lab": "claude",
+  "masses_bytes": 86459336,
+  "masses_sha256": "952475e7f139edeae872c3ecc5d9a2f22d33b7c773642f05e805839dd8c48830",
+  "name": "s20261206-sk16-st1",
+  "novel": {
+    "bits_q12": "189282763102",
+    "bpb_micro": "2888980",
+    "bytes": 15995822,
+    "targets": 7566174
+  },
+  "novel_band_micro_bpb": [
+    "2857856",
+    "2916511"
+  ],
+  "paired": [
+    {
+      "diff_all_micro_bpb_band": [
+        "623157",
+        "650258"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "677718",
+        "710469"
+      ],
+      "other": "T2",
+      "other_all": {
+        "bits_q12": "180063499260",
+        "bpb_micro": "2004736",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "4593dd9308e61c981bfe6c8181440558b29dae462ebf371874c8d56d7b6d0917",
+      "other_novel": {
+        "bits_q12": "143768885229",
+        "bpb_micro": "2194312",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    },
+    {
+      "diff_all_micro_bpb_band": [
+        "-1698894",
+        "-1623190"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "-1369337",
+        "-1322183"
+      ],
+      "other": "unigram",
+      "other_all": {
+        "bits_q12": "386202559759",
+        "bpb_micro": "4299785",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "996f163abc3a64b953a2e465fa9c4e71774494c0fe7000fd91b9034ceea9a9c6",
+      "other_novel": {
+        "bits_q12": "277384448574",
+        "bpb_micro": "4233656",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    },
+    {
+      "diff_all_micro_bpb_band": [
+        "241347",
+        "256593"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "274946",
+        "291733"
+      ],
+      "other": "S250o2",
+      "other_all": {
+        "bits_q12": "214869184738",
+        "bpb_micro": "2392245",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "b5dadc12fc33c38164672375a377363232ce3dd1c22fea7fd5c76bc391a83dc2",
+      "other_novel": {
+        "bits_q12": "170746245379",
+        "bpb_micro": "2606061",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    },
+    {
+      "diff_all_micro_bpb_band": [
+        "406697",
+        "431529"
+      ],
+      "diff_novel_micro_bpb_band": [
+        "411711",
+        "436861"
+      ],
+      "other": "S250o3",
+      "other_all": {
+        "bits_q12": "199578562960",
+        "bpb_micro": "2222007",
+        "bytes": 21928475,
+        "targets": 10807417
+      },
+      "other_masses_sha256": "264de1759566f5a3d0ddc1885fa24fb85b0d9713b77661f74ec590113dc3b496",
+      "other_novel": {
+        "bits_q12": "161526642380",
+        "bpb_micro": "2465344",
+        "bytes": 15995822,
+        "targets": 7566174
+      }
+    }
+  ],
+  "query_sha256": "75c6d1ac479bf120bac3aa60ac160536e8146f8052aa49c002209500799b7d0a",
+  "ratio_to_rstar_ppm": {
+    "all": "1844084",
+    "all_band": [
+      "1819260",
+      "1868918"
+    ],
+    "novel": "1653538",
+    "novel_band": [
+      "1635724",
+      "1669296"
+    ],
+    "rstar_all_bpb_micro": "1432318",
+    "rstar_novel_bpb_micro": "1747150"
+  },
+  "records_without_found_windows": {
+    "all_band_micro_bpb": [
+      "2977345",
+      "3048854"
+    ],
+    "all_bpb_micro": "3012472",
+    "mask_sha256": "6d922051703cf2ad69d90e96cbd32a189eaa4417ccb6d83b322fa3848ba8b42b",
+    "novel_band_micro_bpb": [
+      "3006823",
+      "3083240"
+    ],
+    "novel_bpb_micro": "3043977",
+    "records": 1545
+  },
+  "unit": "claude-500"
+}
