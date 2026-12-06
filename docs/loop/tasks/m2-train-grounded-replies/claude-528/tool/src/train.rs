@@ -69,7 +69,9 @@ pub fn pointer_pairs(ids: &[u32], vocab: usize, p: &Params) -> Vec<(u32, u32)> {
         }
         let j = last[x as usize];
         last[x as usize] = t as u32;
-        if j != u32::MAX && t - j as usize >= p.min_gap && t - j as usize <= p.max_gap {
+        // The query (before t) and the key (around j) never share a position.
+        let min_gap = p.min_gap.max(2 * p.window + 1);
+        if j != u32::MAX && t - j as usize >= min_gap && t - j as usize <= p.max_gap {
             out.push((t as u32, j));
         }
     }
@@ -294,9 +296,10 @@ impl Trained {
     fn row(&self, id: u32, dim: usize) -> &[f32] {
         &self.table[id as usize * dim..(id as usize + 1) * dim]
     }
-    /// The vectors of the given words that are in the vocabulary.
-    pub fn vectors(&self, words: &[String], dim: usize) -> HashMap<String, Vec<f32>> {
-        words.iter().filter_map(|w| self.vocab.id_of.get(&word_hash(w.as_bytes())).map(|&id| (w.clone(), self.row(id, dim).to_vec()))).collect()
+    /// The vectors of the given words that were trained: in the vocabulary and not among the
+    /// `top` most frequent, which never enter a window and so keep their random start.
+    pub fn vectors(&self, words: &[String], dim: usize, top: u32) -> HashMap<String, Vec<f32>> {
+        words.iter().filter_map(|w| self.vocab.id_of.get(&word_hash(w.as_bytes())).filter(|&&id| id >= top).map(|&id| (w.clone(), self.row(id, dim).to_vec()))).collect()
     }
 }
 
@@ -342,7 +345,8 @@ pub fn cmd_train(args: &Args) -> Res<()> {
     let started = std::time::Instant::now();
     let tr = train(&stream, &p);
     let setup = build_setup();
-    let vectors = tr.vectors(&setup.words, p.dim);
+    let vectors = tr.vectors(&setup.words, p.dim, p.top);
+    let frequent = setup.words.iter().filter(|w| tr.vocab.id_of.get(&word_hash(w.as_bytes())).is_some_and(|&id| id < p.top)).count();
     let mut text = String::new();
     for w in &setup.words {
         if let Some(v) = vectors.get(w) {
@@ -373,7 +377,7 @@ pub fn cmd_train(args: &Args) -> Res<()> {
         eprintln!("probe {probe} (rank {id}): {}", names.join(", "));
     }
     println!(
-        "{{\"kind\":\"train\",{head},\"shuffled\":{},\"loss\":\"{}\",\"dim\":{},\"epochs\":{},\"seed\":{},\"threads\":{},\"min_count\":{},\"top\":{},\"content\":{},\"window\":{},\"min_gap\":{},\"max_gap\":{},\"negs\":{},\"margin\":{},\"tau\":{},\"lr\":{},\"vocab\":{},\"pairs\":{},\"held_pairs\":{},\"held_first_before\":{:.4},\"held_first_after\":{:.4},\"epoch_loss\":{:?},\"target_words\":{},\"target_words_with_vector\":{},\"vectors_sha256\":\"{}\",\"seconds\":{:.1}}}",
+        "{{\"kind\":\"train\",{head},\"shuffled\":{},\"loss\":\"{}\",\"dim\":{},\"epochs\":{},\"seed\":{},\"threads\":{},\"min_count\":{},\"top\":{},\"content\":{},\"window\":{},\"min_gap\":{},\"max_gap\":{},\"negs\":{},\"margin\":{},\"tau\":{},\"lr\":{},\"vocab\":{},\"pairs\":{},\"held_pairs\":{},\"held_first_before\":{:.4},\"held_first_after\":{:.4},\"epoch_loss\":{:?},\"target_words\":{},\"target_words_with_vector\":{},\"target_words_too_frequent\":{frequent},\"vectors_sha256\":\"{}\",\"seconds\":{:.1}}}",
         shuffled.map_or("null".to_owned(), |s| s.to_string()),
         if p.softmax { "softmax" } else { "hinge" },
         p.dim, p.epochs, p.seed, p.threads, p.min_count, p.top, p.content, p.window, p.min_gap, p.max_gap, p.negs, p.margin, p.tau, p.lr,
@@ -383,75 +387,129 @@ pub fn cmd_train(args: &Args) -> Res<()> {
     Ok(())
 }
 
-/// Counts exact occurrences in the stream of every wording of three or more words: the trainer
-/// must not be fed the test's own sentences.
+/// Looks for the test's own sentences in the stream: the trainer must not be fed them.
 pub fn cmd_leak(args: &Args) -> Res<()> {
     let (stream, head) = load_stream(args, None)?;
     println!("{}", leak_report(&stream, &head));
     Ok(())
 }
 
-pub fn leak_report(stream: &[u64], head: &str) -> String {
-    let setup = build_setup();
-    let mut seqs: Vec<(usize, bool, &str, Vec<u64>)> = Vec::new();
-    for (is_ask, list) in [(false, &setup.stmts), (true, &setup.asks)] {
-        for w in list.iter() {
-            let s: Vec<u64> = split_words(&w.text).iter().map(|x| word_hash(x.as_bytes())).collect();
-            if s.len() >= 3 {
-                seqs.push((w.attr, is_ask, &w.text, s));
-            }
+/// Every statement frame of an attribute with `{V}` kept.
+fn raw_statements(a: usize) -> Vec<String> {
+    let at = &ATTRS_V4[a];
+    let mut out = Vec::new();
+    for f in FACT_FRAMES_V4.iter().chain(UPDATE_FRAMES_V4) {
+        for n in at.nouns {
+            out.push(f.replace("{N}", n));
         }
     }
-    let mut by_first: HashMap<u64, Vec<usize>> = HashMap::new();
-    for (i, s) in seqs.iter().enumerate() {
-        by_first.entry(s.3[0]).or_default().push(i);
+    out.extend(at.facts.iter().chain(std::iter::once(&at.update)).map(|f| (*f).to_owned()));
+    out
+}
+
+struct Pattern {
+    attr: usize,
+    is_ask: bool,
+    text: String,
+    /// Words before and after the value; a statement matches with 1 to 4 words between them.
+    pre: Vec<u64>,
+    post: Vec<u64>,
+}
+
+impl Pattern {
+    fn first(&self) -> u64 {
+        *self.pre.first().or(self.post.first()).expect("non-empty pattern")
     }
-    let mut hits = vec![0u64; seqs.len()];
-    // An ask wording within 512 words after a statement wording of the same attribute. A
-    // statement wording that starts inside an ask wording ("is my job" in "What is my job?")
+    /// The end of a match starting at `t`, if any.
+    fn end(&self, stream: &[u64], t: usize) -> Option<usize> {
+        let at = |seq: &[u64], t: usize| t + seq.len() <= stream.len() && stream[t..t + seq.len()] == *seq;
+        if self.pre.is_empty() {
+            return at(&self.post, t).then_some(t + self.post.len());
+        }
+        if !at(&self.pre, t) {
+            return None;
+        }
+        let e = t + self.pre.len();
+        if self.post.is_empty() {
+            return Some(e);
+        }
+        (1..=4).find(|g| at(&self.post, e + g)).map(|g| e + g + self.post.len())
+    }
+}
+
+/// Counts occurrences in the stream of every ask wording and every statement frame (the value
+/// replaced by any 1 to 4 words) of three or more words, and how often an ask and a statement
+/// of the same attribute lie within 512 words of each other, in either order.
+pub fn leak_report(stream: &[u64], head: &str) -> String {
+    let hashes = |t: &str| -> Vec<u64> { split_words(t).iter().map(|x| word_hash(x.as_bytes())).collect() };
+    let mut pats: Vec<Pattern> = Vec::new();
+    let mut short = 0usize;
+    for a in 0..ATTRS_V4.len() {
+        for text in raw_statements(a) {
+            let (pre, post) = text.split_once("{V}").map_or((hashes(&text), Vec::new()), |(x, y)| (hashes(x), hashes(y)));
+            pats.push(Pattern { attr: a, is_ask: false, text, pre, post });
+        }
+        for (_, _, text) in asks(a) {
+            pats.push(Pattern { attr: a, is_ask: true, pre: hashes(&text), post: Vec::new(), text });
+        }
+    }
+    pats.retain(|p| {
+        let keep = p.pre.len() + p.post.len() >= 3;
+        short += !keep as usize;
+        keep
+    });
+    let mut by_first: HashMap<u64, Vec<usize>> = HashMap::new();
+    for (i, p) in pats.iter().enumerate() {
+        by_first.entry(p.first()).or_default().push(i);
+    }
+    let mut hits = vec![0u64; pats.len()];
+    // A statement frame that starts inside an ask wording ("is my job" in "What is my job?")
     // is not a statement.
     let mut ask_end = 0usize;
-    let mut last_stmt = vec![usize::MAX; ATTRS_V4.len()];
+    let mut last = [vec![usize::MAX; ATTRS_V4.len()], vec![usize::MAX; ATTRS_V4.len()]];
     let mut paired = vec![0u64; ATTRS_V4.len()];
-    let mut paired_now = vec![false; ATTRS_V4.len()];
     for t in 0..stream.len() {
-        if let Some(c) = by_first.get(&stream[t]) {
-            paired_now.fill(false);
-            for &i in c {
-                let (attr, is_ask, _, s) = &seqs[i];
-                if t + s.len() <= stream.len() && stream[t..t + s.len()] == s[..] {
-                    hits[i] += 1;
-                    if *is_ask {
-                        ask_end = ask_end.max(t + s.len());
-                        paired_now[*attr] |= last_stmt[*attr] != usize::MAX && t - last_stmt[*attr] <= 512;
-                    }
+        let Some(c) = by_first.get(&stream[t]) else { continue };
+        let mut now = [vec![false; ATTRS_V4.len()], vec![false; ATTRS_V4.len()]];
+        for is_ask in [true, false] {
+            for &i in c.iter().filter(|&&i| pats[i].is_ask == is_ask) {
+                let Some(end) = pats[i].end(stream, t) else { continue };
+                if is_ask {
+                    ask_end = ask_end.max(end);
+                } else if t < ask_end {
+                    continue;
+                }
+                hits[i] += 1;
+                now[is_ask as usize][pats[i].attr] = true;
+            }
+        }
+        for a in 0..ATTRS_V4.len() {
+            for side in 0..2 {
+                if now[side][a] {
+                    let other = last[1 - side][a];
+                    paired[a] += (other != usize::MAX && t - other <= 512) as u64;
                 }
             }
-            for &i in c {
-                let (attr, is_ask, _, s) = &seqs[i];
-                if !*is_ask && t >= ask_end && t + s.len() <= stream.len() && stream[t..t + s.len()] == s[..] {
-                    last_stmt[*attr] = t;
+            for side in 0..2 {
+                if now[side][a] {
+                    last[side][a] = t;
                 }
-            }
-            for a in 0..ATTRS_V4.len() {
-                paired[a] += paired_now[a] as u64;
             }
         }
     }
-    // The same text can be a wording of several attributes; report per (attribute, text).
-    let mut out = format!("{{\"kind\":\"leak\",{head},\"wordings_checked\":{}", seqs.len());
+    let mut out = format!("{{\"kind\":\"leak\",{head},\"patterns_checked\":{},\"patterns_under_three_words\":{short}", pats.len());
     for (name, is_ask) in [("statements", false), ("asks", true)] {
         for (pool, lo, hi) in [("dev", 0usize, 12usize), ("rec", 12, usize::MAX)] {
-            let sel: Vec<usize> = (0..seqs.len()).filter(|&i| seqs[i].1 == is_ask && seqs[i].0 >= lo && seqs[i].0 < hi).collect();
+            let sel: Vec<usize> = (0..pats.len()).filter(|&i| pats[i].is_ask == is_ask && pats[i].attr >= lo && pats[i].attr < hi).collect();
             let found = sel.iter().filter(|&&i| hits[i] > 0).count();
             let total: u64 = sel.iter().map(|&i| hits[i]).sum();
             let _ = write!(out, ",\"{name}_{pool}\":{{\"checked\":{},\"found\":{found},\"occurrences\":{total}}}", sel.len());
         }
     }
     let _ = write!(out, ",\"paired_dev\":{},\"paired_rec\":{},\"paired_by_attr\":{paired:?}", paired[..12].iter().sum::<u64>(), paired[12..].iter().sum::<u64>());
-    let mut top: Vec<usize> = (0..seqs.len()).filter(|&i| hits[i] > 0).collect();
+    let mut top: Vec<usize> = (0..pats.len()).filter(|&i| hits[i] > 0).collect();
     top.sort_unstable_by(|&a, &b| hits[b].cmp(&hits[a]).then(a.cmp(&b)));
-    let shown: Vec<String> = top.iter().take(40).map(|&i| format!("{{\"attr\":{},\"ask\":{},\"text\":\"{}\",\"n\":{}}}", seqs[i].0, seqs[i].1, seqs[i].2.replace('"', "'"), hits[i])).collect();
+    let shown: Vec<String> = top.iter().take(40).map(|&i| format!("{{\"attr\":{},\"ask\":{},\"text\":\"{}\",\"n\":{}}}", pats[i].attr, pats[i].is_ask, pats[i].text.replace('"', "'"), hits[i])).collect();
     let _ = write!(out, ",\"top\":[{}]}}", shown.join(","));
     out
 }
@@ -503,25 +561,29 @@ pub fn selftest() -> Res<()> {
     let setup = build_setup();
     let cfg = Config { window: 1, top: 256, words: 16, min_cell: 300, ks: vec![8], seeds: vec![7], pool: (0..12).collect() };
     let mut results = Vec::new();
-    for shuffled in [false, true] {
+    for (shuffled, softmax) in [(false, false), (true, false), (false, true)] {
         let mut stream = paired_stream(11, 3_000_000);
         if shuffled {
             shuffle(&mut stream, 99);
         }
         // The 256 fillers are the most frequent words; the 64 values come next.
-        let p = Params { dim: 64, epochs: 3, threads: 2, min_count: 8, content: 256, ..Params::defaults() };
+        let p = Params { dim: 64, epochs: 3, threads: 2, min_count: 8, content: 256, softmax, ..Params::defaults() };
         let tr = train(&stream, &p);
-        let external: External = vec![("M".to_owned(), tr.vectors(&setup.words, p.dim))];
+        let external: External = vec![("M".to_owned(), tr.vectors(&setup.words, p.dim, p.top))];
         results.push((census(&stream, &cfg, "\"selftest\":true", &external, &mut std::io::sink())?, tr.held_before, tr.held_after));
     }
     let (planted, before, after) = &results[0];
     let (shuf, _, shuf_after) = &results[1];
+    let reference = &results[2].0;
     println!("pairing: held-out first {before:.3} -> {after:.3}; shuffled stream {shuf_after:.3}");
     for cell in ["C2", "C3"] {
-        let (k0, k2, m, ms) = (rate(planted, "K0", cell), rate(planted, "K2", cell), rate(planted, "M", cell), rate(shuf, "M", cell));
-        println!("{cell}: K0 {k0:.3}  K2 {k2:.3}  M {m:.3}  M shuffled {ms:.3}");
+        let (k0, k2, m, ms, sm) = (rate(planted, "K0", cell), rate(planted, "K2", cell), rate(planted, "M", cell), rate(shuf, "M", cell), rate(reference, "M", cell));
+        println!("{cell}: K0 {k0:.3}  K2 {k2:.3}  M {m:.3}  M shuffled {ms:.3}  softmax reference {sm:.3}");
         if m < 0.9 {
             return Err(format!("pairing not learned on {cell}: M {m:.3}"));
+        }
+        if sm < 0.9 {
+            return Err(format!("the softmax reference does not learn the pairing on {cell}: {sm:.3}"));
         }
         if k2 > k0 + 0.1 {
             return Err(format!("counting sees the planted pairing on {cell}: K2 {k2:.3} against K0 {k0:.3}"));
@@ -540,7 +602,7 @@ mod tests {
 
     #[test]
     fn pointer_pairs_respect_gaps_and_content_rank() {
-        let p = Params { content: 2, min_gap: 2, max_gap: 4, ..Params::defaults() };
+        let p = Params { content: 2, window: 0, min_gap: 2, max_gap: 4, ..Params::defaults() };
         //        t: 0  1  2  3  4  5  6  7  8  9
         let ids = [5, 0, 5, 1, 1, 5, 9, 0, 0, 9];
         // 5@2: gap 2 from 0 (pair). 5@5: gap 3 from 2 (pair). 9@9: gap 3 (pair). 1 and 0 are not content.
@@ -548,14 +610,17 @@ mod tests {
     }
 
     #[test]
-    fn leak_report_counts_exact_wordings() {
-        let text = "x y What is my job? z What is my job w";
-        let stream = hash_words(text.bytes());
-        let r = leak_report(&stream, "\"t\":1");
+    fn leak_report_finds_wordings_frames_and_pairs_in_both_orders() {
+        let run = |t: &str| leak_report(&hash_words(t.bytes()), "\"t\":1");
+        let r = run("x y What is my job? z What is my job w");
         assert!(r.contains("\"text\":\"What is my job?\",\"n\":2"), "{r}");
         assert!(r.contains("\"paired_dev\":0,\"paired_rec\":0"), "{r}");
-        let stream = hash_words("My job is nurse. filler filler What is my job? and my career is x".bytes());
-        let r = leak_report(&stream, "\"t\":1");
+        // Statement first, value at the end.
+        let r = run("My job is nurse. filler filler What is my job? and so on");
         assert!(r.contains("\"paired_dev\":1,\"paired_rec\":0"), "{r}");
+        // Ask first; the statement frame has its value in the middle.
+        let frame = raw_statements(0).into_iter().find(|f| !f.starts_with("{V}") && !f.trim_end_matches('.').ends_with("{V}")).expect("a mid-value frame");
+        let r = run(&format!("What is my job? filler filler {} and so on", frame.replace("{V}", "head nurse")));
+        assert!(r.contains(&format!("\"text\":\"{frame}\",\"n\":1")) && !r.contains("\"paired_dev\":0") && r.contains("\"paired_rec\":0"), "{frame}: {r}");
     }
 }
