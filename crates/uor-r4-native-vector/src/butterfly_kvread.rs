@@ -1328,6 +1328,7 @@ fn kv_backward_step_with_trace(
 
             }
             let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
+            let score_gradient_shift=KV_SCORE_SHIFT+research_native_score_shift();
             for i in 0..k {
                 let e = picked[i];
                 let dz = dp[i] - mean;
@@ -1355,8 +1356,8 @@ fn kv_backward_step_with_trace(
                             rec.raw_dz_times_query_nonzero+=usize::from(raw_k!=0);
                             rec.raw_query_adjoint_L1+=raw_q.abs();
                             rec.raw_writer_adjoint_L1+=raw_k.abs();
-                            let q_shift=round_shift_i64(dz*i64::from(key[d]),KV_SCORE_SHIFT);
-                            let k_shift=round_shift_i64(dz*i64::from(q_h[d]),KV_SCORE_SHIFT);
+                            let q_shift=round_shift_i64(dz*i64::from(key[d]),score_gradient_shift);
+                            let k_shift=round_shift_i64(dz*i64::from(q_h[d]),score_gradient_shift);
                             rec.shifted_query_adjoint_nonzero+=usize::from(q_shift!=0);
                             rec.shifted_writer_adjoint_nonzero+=usize::from(k_shift!=0);
                             rec.shifted_query_adjoint_L1+=q_shift.abs();
@@ -1373,8 +1374,8 @@ fn kv_backward_step_with_trace(
                 for d in 0..KV_KEY_DIM {
                     let raw_q=dz*i64::from(key[d]);
                     let raw_k=dz*i64::from(q_h[d]);
-                    let adj_q=round_shift_i64(raw_q,KV_SCORE_SHIFT);
-                    let adj_k=round_shift_i64(raw_k,KV_SCORE_SHIFT);
+                    let adj_q=round_shift_i64(raw_q,score_gradient_shift);
+                    let adj_k=round_shift_i64(raw_k,score_gradient_shift);
                     #[cfg(feature = "butterfly-research")]
                     if let Some(ref mut ev)=trace {
                         ev.q_product_pre_nonzero+=usize::from(raw_q!=0);

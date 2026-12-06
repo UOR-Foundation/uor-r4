@@ -1,0 +1,7 @@
+[v4 build] attn_layers=[2, 4, 6, 8] exit_head=Some("kv-ptr-adv") kv_trunk_grad=true max_steps=None smoke=true params=10298625
+[v4 stage 0] chat-v0-p2=4338326 E1_all=5997682 E1_nov=4298509 params=10298625 bytes=20605530 D=512 L=10 ReGLU=4 H=8 sk=32
+  [v4 stage 1/1 (pretrain_stage_1_all_non_bos) 7/7 gstep=7] win_loss_q15=1829377 st_loss_q15=1829377 tok/s=18736 lr_q8=8192
+[v4 stage 1 DONE in 49s] chat-v0-p2=4046917 top1=30‰ E1_all=5508220 E1_nov=4130042 shuf_delta=60323 gold_eos=0/82 win_mid=1829377 win_last=1829377
+[v4 stage 1] givens_table_stale=0
+[v4 save] stage 1 /workspace/c513/srSH/H-pair-1/snap/stage1.uorbfy04 sha256=df9794699900300daddb4617e4815dd44c380522e7c758cf2f565c2448feeb8a
+Saved /workspace/c513/srSH/H-pair-1/model.uorbfy04 (20605530 B, sha256=df9794699900) & /workspace/c513/srSH/H-pair-1/report.json
