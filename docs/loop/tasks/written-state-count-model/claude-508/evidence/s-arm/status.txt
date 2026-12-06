@@ -1,0 +1,7 @@
+build rc=0
+test rc=0
+test result: ok. 44 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.53s
+finite rc=0
+negative rc=0
+scan rc=0
+S2_DONE

@@ -1,0 +1,3 @@
+Cuda compilation tools, release 13.1, V13.1.115
+Build cuda_13.1.r13.1/compiler.37061995_0
+NVIDIA GeForce RTX 4090, 595.99.02
