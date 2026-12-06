@@ -914,6 +914,14 @@ pub struct KvOriginalCreditStep {
     pub read_dp_nonzero: usize,
     pub combined_dp_nonzero: usize,
     pub dz_nonzero: usize,
+    /// AR027f.1 observational selected-memory derivative diagnostic.
+    pub score_groups_processed: usize,
+    pub score_groups_singleton: usize,
+    pub score_groups_nonzero_dp: usize,
+    pub score_groups_uniform_dp: usize,
+    pub score_groups_nonzero_dp_zero_dz: usize,
+    pub score_groups_nonuniform_dp_zero_dz: usize,
+    pub score_groups_positive_sparse: usize,
     pub q_product_pre_nonzero: usize,
     pub q_product_post_nonzero: usize,
     pub k_product_pre_nonzero: usize,
@@ -1020,6 +1028,19 @@ fn kv_backward_step_with_trace(
                 if let Some(ref mut e)=trace {e.combined_dp_nonzero+=usize::from(*dpi!=0);}
             }
             let mean = kv_floor_div(dp.iter().sum::<i64>(), k as i64);
+            #[cfg(feature = "butterfly-research")]
+            if let Some(ref mut ev)=trace {
+                ev.score_groups_processed+=1;
+                ev.score_groups_singleton+=usize::from(k==1);
+                let nonzero_dp=dp.iter().any(|&v|v!=0);
+                ev.score_groups_nonzero_dp+=usize::from(nonzero_dp);
+                let uniform=dp.iter().all(|&v|v==dp[0]);
+                ev.score_groups_uniform_dp+=usize::from(uniform);
+                let zero_dz=dp.iter().all(|&v|v==mean);
+                ev.score_groups_nonzero_dp_zero_dz+=usize::from(nonzero_dp && zero_dz);
+                ev.score_groups_nonuniform_dp_zero_dz+=usize::from(!uniform && zero_dz);
+                ev.score_groups_positive_sparse+=usize::from(p.iter().any(|&v|v>0));
+            }
             let q_h = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
             for i in 0..k {
                 let e = picked[i];

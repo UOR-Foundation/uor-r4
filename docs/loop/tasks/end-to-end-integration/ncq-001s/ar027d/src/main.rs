@@ -301,6 +301,57 @@ fn conditioners(m:&ButterflyV4Model)->Vec<[i16;2]> {
 }
 fn train_angles(m: &mut ButterflyV4Model, training: &[Case], arm: &str, wrong: bool) {
     assert_eq!(training.len(), 24);
+    if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
+        for c in training.iter() {
+            let mut grad = ButterflyV4Grad::zeros_for(m);
+            let mut ids = c.ids.clone();
+            ids.push(c.target);
+            let mut mask = vec![0u8; ids.len()];
+            *mask.last_mut().unwrap() = 1;
+            let (loss, count, rows) = m.research_original_gradient_support_trace(&ids,&mask,&mut grad).unwrap();
+            assert_eq!(count,1);
+            let mut support = Vec::new();
+            for x in rows {
+                support.push(json!({
+                    "step":x.step, "final_supervised":x.final_supervised,
+                    "picked":x.picked,"sparse_support":x.sparse_support,
+                    "copy_grad_present":x.copy_grad_present,
+                    "copy_dp_nonzero":x.copy_dp_nonzero,"copy_dg_nonzero":x.copy_dg_nonzero,
+                    "gate_q15":x.gate_q15,"cursor_nonempty":x.cursor_nonempty,
+                    "dx_nonzero":x.dx_nonzero,"dr_nonzero":x.dr_nonzero,
+                    "read_dp_nonzero":x.read_dp_nonzero,"combined_dp_nonzero":x.combined_dp_nonzero,
+                    "dz_nonzero":x.dz_nonzero,
+                    "score_groups_processed":x.score_groups_processed,
+                    "score_groups_singleton":x.score_groups_singleton,
+                    "score_groups_nonzero_dp":x.score_groups_nonzero_dp,
+                    "score_groups_uniform_dp":x.score_groups_uniform_dp,
+                    "score_groups_nonzero_dp_zero_dz":x.score_groups_nonzero_dp_zero_dz,
+                    "score_groups_nonuniform_dp_zero_dz":x.score_groups_nonuniform_dp_zero_dz,
+                    "score_groups_positive_sparse":x.score_groups_positive_sparse,
+                    "q_product_pre_nonzero":x.q_product_pre_nonzero,
+                    "q_product_post_nonzero":x.q_product_post_nonzero,
+                    "k_product_pre_nonzero":x.k_product_pre_nonzero,
+                    "k_product_post_nonzero":x.k_product_post_nonzero,
+                    "dq_full_nonzero":x.dq_full_nonzero,"dc_full_nonzero":x.dc_full_nonzero,
+                    "wq_param_nonzero_after":x.wq_param_nonzero_after,
+                    "wk_param_nonzero_after":x.wk_param_nonzero_after
+                }));
+            }
+            emit(json!({"stage":"AR027F_ORIGINAL_NATIVE_CREDIT_TRACE","arm":arm,
+                "article":c.article,"side":c.side,"reverse":c.reverse,"swap":c.swap,
+                "actual_original_BPE_loss":loss,
+                "trace_rows":support,
+                "wq_group_nonzero":grad.g_kv.as_ref().unwrap().wq.b_in.iter()
+                    .chain(&grad.g_kv.as_ref().unwrap().wq.diag_q12)
+                    .chain(&grad.g_kv.as_ref().unwrap().wq.b_out)
+                    .filter(|&&x|x!=0).count(),
+                "wk_group_nonzero":grad.g_kv.as_ref().unwrap().wk.b_in.iter()
+                    .chain(&grad.g_kv.as_ref().unwrap().wk.diag_q12)
+                    .chain(&grad.g_kv.as_ref().unwrap().wk.b_out)
+                    .filter(|&&x|x!=0).count()}));
+        }
+        return;
+    }
     let upstream = matches!(arm,
         "conditioned_upstream_original_BPE_train" | "conditioned_upstream_wrong_BPE_control");
     let mut moments = KvAdamStateV4::zeros(m.cfg.dim);
@@ -533,6 +584,14 @@ fn main() {
     train_angles(&mut local_control, &train, "conditioned_transport_only_original_BPE", false);
     train_angles(&mut correct, &train, "conditioned_upstream_original_BPE_train", false);
     train_angles(&mut wrong, &train, "conditioned_upstream_wrong_BPE_control", true);
+    if std::env::var_os("AR027F_TRACE_ONLY").is_some() {
+        emit(json!({"stage":"AR027F_TRACE_COMPLETE",
+            "trace_source":"native KvOriginalCreditStep original masked BPE",
+            "no_model_promotion":true,
+            "frozen_model_unchanged":sha(&model.to_bytes())==MODEL,
+            "no_S21_TEST_access":true}));
+        return;
+    }
     let arms = [
         ("baseline", &model),
         ("identity", &identity),
