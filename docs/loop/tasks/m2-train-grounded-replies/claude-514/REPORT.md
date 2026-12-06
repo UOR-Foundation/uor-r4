@@ -34,7 +34,7 @@ What the unit did establish, for the spec:
 - The existing trained single-frame read already wins this election on its own training distribution at 91 to 92%. The blind gap of that family is therefore a transfer gap (new wordings, new identities), not a failure to elect on seen wordings. That points at the trunk's representation of unseen text, which is trunk quality (plan units P0 and P4), and is consistent with claude-479, claude-488 and claude-499.
 
 ## Decision for the program
-Recommendation recorded in the ORDER for a KILL: no further read on frozen frames; M2 waits on trunk quality. This goes to the coordinator and to the owner as a choice.
+Recommendation recorded in the ORDER for a KILL: no further read on frozen frames; M2 waits on trunk quality. The program manager took it as sequencing on 6 Dec 06:15Z: the M2 read line is paused, and the transfer question is first in line once a context-row trunk is frozen. The owner was told and has not ruled.
 
 ## Lessons for the next ORDER
 - A swapped-input control needs a baseline fit without that input, not 1/n chance.
