@@ -1,0 +1,24 @@
+start 2026-12-06T09:25:26Z NVIDIA GeForce RTX 4090, 3105 MHz
+d512-off-main-1 rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=4384 2026-12-06T09:29:12Z
+d512-off-new-1 rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=5409 2026-12-06T09:32:28Z
+d512-off-main-2 rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=4355 2026-12-06T09:36:23Z
+d512-off-new-2 rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=5731 2026-12-06T09:39:38Z
+d512-off-main-3 rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=4441 2026-12-06T09:43:28Z
+d512-off-new-3 rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=5954 2026-12-06T09:49:25Z
+d512-pair-main rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=8665 2026-12-06T09:52:24Z
+d512-pair-new rc=0 sha=b54e0ce51e0c9627 steplog=8002d607e4bebbbf tok/s=10944 2026-12-06T09:55:02Z
+sk64-off-main-1 rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=4472 2026-12-06T09:57:52Z
+sk64-off-new-1 rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=6581 2026-12-06T10:00:04Z
+sk64-off-main-2 rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=4829 2026-12-06T10:02:47Z
+sk64-off-new-2 rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=10801 2026-12-06T10:04:14Z
+sk64-off-main-3 rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=4460 2026-12-06T10:07:01Z
+sk64-off-new-3 rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=6000 2026-12-06T10:09:19Z
+sk64-pair-main rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=8688 2026-12-06T10:11:09Z
+sk64-pair-new rc=0 sha=f4e20fb83406a9a4 steplog=5331d0dcdc7dbbf1 tok/s=12740 2026-12-06T10:12:38Z
+sk16-off-main-1 rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=4793 2026-12-06T10:15:11Z
+sk16-off-new-1 rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=6950 2026-12-06T10:17:09Z
+sk16-off-main-2 rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=6917 2026-12-06T10:19:07Z
+sk16-off-new-2 rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=7251 2026-12-06T10:21:02Z
+sk16-off-main-3 rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=4991 2026-12-06T10:23:28Z
+sk16-off-new-3 rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=7566 2026-12-06T10:25:19Z
+sk16-pair-main rc=0 sha=5bff0a660382f17a steplog=4b037241eec3cb20 tok/s=9571 2026-12-06T10:26:51Z
