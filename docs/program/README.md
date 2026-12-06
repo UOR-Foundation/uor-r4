@@ -10,6 +10,7 @@ How UOR-R4 is run as a research lab: roles, portfolio, cadence. Written 5 Dec 20
 | [POSTMORTEM-M2.md](POSTMORTEM-M2.md) | Independent skeptic post-mortem of the M2 effort |
 | [../ops/STEWARDSHIP.md](../ops/STEWARDSHIP.md) | Repo stewardship charter (front door, contributors, hygiene) |
 | [TRUNK-SPEC.md](TRUNK-SPEC.md) | What the trunk must be, each criterion tied to a measured result (6 Dec) |
+| [READ-SURVEY.md](READ-SURVEY.md) | Long-range read: what attention computes, published softmax-free mixers with their recall numbers, four harness-ready designs (6 Dec) |
 | [TRUNK-PLAN.md](TRUNK-PLAN.md) | Ordered units that execute the trunk spec, with headline, kill and cost |
 | [STATUS.md](STATUS.md) | One-table live status, updated by the PM |
 | [DECISION-LOG.md](DECISION-LOG.md) | Append-only program decisions |
