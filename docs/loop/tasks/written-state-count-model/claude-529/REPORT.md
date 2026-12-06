@@ -51,7 +51,7 @@ The fitted weights behave as the basis note says: in the bucket with a match of 
 - Scorer gate before any mixed tape: T3 2,222,007 and Z22 2,298,257, equal to claude-506 and claude-521.
 - Every input hash matched (list in AMENDMENTS.md and below). Frozen read `dev2.read` `3b42ee52…`; untrained 128-wide read `d0w128.read` `d8e97fdb…`, held-out copy rate 32.82% equal to dev2's start.
 - Tool: 6 tests, among them `true_token_never_reaches_a_vote` (fails when the target's own position is let in as a candidate). Fresh-context red team before any run; its blocker (ED could beat E with no training at all) is why the bar includes ED with D0.
-- The tool's own float totals agree with the integer scorer to within 60 micro-BPB on every tape.
+- The tool's own float totals agree with the integer scorer to about 60 micro-BPB on the tapes compared (the base tapes and the 4,096 tapes).
 
 ## Deviations
 - Scorer binary: claude-500's `fa0f32b4…` in place of claude-506's rebuild, which is gone from Wick (amendment 1, before the run, with the gate above).
