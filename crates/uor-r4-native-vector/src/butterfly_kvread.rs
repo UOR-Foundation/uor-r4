@@ -976,6 +976,9 @@ pub struct KvOriginalCreditStep {
     pub cursor_nonempty: bool,
     pub dx_nonzero: usize,
     pub dr_nonzero: usize,
+    /// AR027t: exact original supervised native 1024D dr, research-only
+    /// observation. No source-address input, change to BPTT or optimizer.
+    pub t_original_supervised_dr: Vec<i32>,
     pub read_dp_nonzero: usize,
     pub combined_dp_nonzero: usize,
     pub dz_nonzero: usize,
@@ -1089,7 +1092,12 @@ fn kv_backward_step_with_trace(
             dr[d] = rs_clamp(i64::from(dx[d]) * i64::from(kv.o_gain_q12[d]), 12);
         }
         #[cfg(feature = "butterfly-research")]
-        if let Some(ref mut e)=trace {e.dr_nonzero=dr.iter().filter(|&&v|v!=0).count();}
+        if let Some(ref mut e)=trace {
+            e.dr_nonzero=dr.iter().filter(|&&v|v!=0).count();
+            if final_supervised {
+                e.t_original_supervised_dr=dr.clone();
+            }
+        }
         // `r = clamp(sum_h r_h)`, so every head's `r_h` gets the same `dr`.
         for (h, dq_h) in dq.iter_mut().enumerate() {
             let (picked, p, k, _, _, cursor) = cache.head(h);

@@ -366,6 +366,161 @@ fn ar027j_actor_rank(
 /// AR027s deterministic TRAIN-only cross-lexical actor/value source roster.
 /// AR027s preregistered cheap first-gradient falsifier across original TRAIN
 /// lexical pairs. Original next-BPE only, no source-address gradient or update.
+/// AR027t full original TRAIN cross-lexical pairs, with only ORIGINAL masked
+/// next-BPE gradients, and posthoc source-value assessment in original native
+/// prepared forward. No gold physical source address enters model BPTT.
+fn ar027t_full_original_lexical_credit(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
+    topology:&str) {
+    let protocol=DialogueProtocol::literal_roles_v2(tok).unwrap();
+    let encoder=protocol.bind(tok).unwrap();
+    let prepared=ButterflyV4Prepared::from_model(model).unwrap();
+    let mut roster_hash=Sha256::new();
+    let mut input_count=0usize;
+    let mut gradient_count=0usize;
+    for ap in [0usize,2,3] {
+      for vp in [0usize,2,3] {
+        for flip_actor in [false,true] {
+          for flip_value in [false,true] {
+            for reverse in [false,true] {
+              for swap in [false,true] {
+                let actors=[ACTORS[ap*2+usize::from(flip_actor)],
+                    ACTORS[ap*2+usize::from(!flip_actor)]];
+                let values=[VALUES[vp*2+usize::from(flip_value)],
+                    VALUES[vp*2+usize::from(!flip_value)]];
+                assert_ne!(actors[0],actors[1]);
+                assert_ne!(values[0],values[1]);
+                let fact=|ix:usize|format!("{} carried the {}.",
+                    actors[ix],values[ix^usize::from(swap)]);
+                let passage=if reverse {
+                    format!("{} {}",fact(1),fact(0))
+                } else {
+                    format!("{} {}",fact(0),fact(1))
+                };
+                for side in [0usize,1] {
+                    let txt=format!("{} What did {} carry?",passage,actors[side]);
+                    let encoded=encoder.encode_assistant_prefix(&[Message {
+                        role:"user",content:&txt
+                    }]);
+                    assert_eq!(encoded.special_token_occurrences,0);
+                    let ids=encoded.tokens.iter()
+                        .map(|&x|u16::try_from(x).unwrap()).collect::<Vec<_>>();
+                    assert_eq!(&ids[..4],&[0,55,2728,28]);
+                    let targets=[seq(tok,&format!(" {}",values[usize::from(swap)])),
+                        seq(tok,&format!(" {}",values[1^usize::from(swap)]))];
+                    assert!(targets.iter().all(|t|t.len()==1));
+                    assert_ne!(targets[0][0],targets[1][0]);
+                    let mut source_steps=[0usize;2];
+                    for j in 0..2 {
+                      let positions=ids.iter().enumerate()
+                          .filter_map(|(i,&x)|(x==targets[j][0]).then_some(i))
+                          .collect::<Vec<_>>();
+                      assert_eq!(positions.len(),1,"true source token unique");
+                      source_steps[j]=positions[0];
+                      assert!(source_steps[j]>=4);
+                    }
+                    roster_hash.update(txt.as_bytes());
+                    roster_hash.update([0]);
+                    let mut sess=prepared.new_session();
+                    for &token in &ids {prepared.step_greedy(token,&mut sess).unwrap();}
+                    let mem=&sess.kv_mem;
+                    let last=sess.kv_last.as_ref().unwrap();
+                    let query64:[i32;KV_KEY_DIM]=last.q_out[..KV_KEY_DIM]
+                        .try_into().unwrap();
+                    let mut actor_keys=[[0i32;KV_KEY_DIM];2];
+                    let mut actor_values:Vec<Vec<i32>>=Vec::with_capacity(2);
+                    for j in 0..2 {
+                      let e=(mem.start..mem.keys.len())
+                        .find(|&e|mem.entry_step[e]==source_steps[j]).unwrap();
+                      assert_eq!(mem.tokens[e],targets[j][0]);
+                      actor_keys[j]=mem.keys[e];
+                      actor_values.push(mem.values[e].clone());
+                      assert_eq!(actor_values[j].len(),model.cfg.dim);
+                    }
+                    let scored=[kv_score(&query64,&actor_keys[0]),
+                        kv_score(&query64,&actor_keys[1])];
+                    let selected_writers=last.picked.iter()
+                        .map(|&e|mem.entry_step[e]-1).collect::<Vec<_>>();
+                    assert_eq!(last.picked.len(),last.p.len());
+                    let selected_weights=last.p.clone();
+                    let positive_support=selected_weights.iter()
+                        .filter(|&&p|p>0).count();
+                    input_count+=1;
+                    for wrong in [false,true] {
+                        let actual_target=targets[side^usize::from(wrong)][0];
+                        let mut grad=ButterflyV4Grad::zeros_for(model);
+                        let mut tokens=ids.clone();
+                        tokens.push(actual_target);
+                        let mut mask=vec![0u8;tokens.len()];
+                        *mask.last_mut().unwrap()=1;
+                        let (loss,n,trace)=model.research_original_gradient_support_trace(
+                            &tokens,&mask,&mut grad).unwrap();
+                        assert_eq!(n,1);
+                        let supervised=trace.iter()
+                            .find(|t|t.final_supervised).unwrap();
+                        let dr=&supervised.t_original_supervised_dr;
+                        assert_eq!(dr.len(),model.cfg.dim);
+                        let mut read_raw=[0i64;2];
+                        for j in 0..2 {
+                            for (&dx,&uv) in dr.iter().zip(&actor_values[j]) {
+                                read_raw[j]+=i64::from(dx)*i64::from(uv);
+                            }
+                        }
+                        gradient_count+=1;
+                        emit(json!({"stage":"AR027T_FULL_NATIVE_BPE_CREDIT",
+                            "topology":topology,
+                            "actor_pair_article":ap,"value_pair_article":vp,
+                            "actor_flip":flip_actor,"value_flip":flip_value,
+                            "reverse":reverse,"swap":swap,"side":side,
+                            "wrong_target":wrong,
+                            "prompt_sha256":sha(txt.as_bytes()),
+                            "prefix_sha256":sha(&ids.iter()
+                                .flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+                            "original_prefix_token_count":ids.len(),
+                            "source_value_steps":source_steps,
+                            "source_writer_steps":[source_steps[0]-1,source_steps[1]-1],
+                            "true_target_BPE":targets[side][0],
+                            "wrong_actor_BPE":targets[1-side][0],
+                            "actual_target_BPE":actual_target,
+                            "original_native_masked_BPE_loss":loss,
+                            "original_supervised_step":supervised.step,
+                            "original_dr1024":dr,
+                            "original_physical_actor0_value":actor_values[0],
+                            "original_physical_actor1_value":actor_values[1],
+                            "original_query64":query64.to_vec(),
+                            "original_actor0_key64":actor_keys[0].to_vec(),
+                            "original_actor1_key64":actor_keys[1].to_vec(),
+                            "original_actor_QK_scores":scored,
+                            "native_selected_writer_steps":selected_writers,
+                            "native_selected_weights_q15":selected_weights,
+                            "native_positive_support":positive_support,
+                            "native_nonzero_centered_dz":supervised.dz_nonzero,
+                            "original_readout_dot_raw":read_raw,
+                            "original_readout_dot_rounded":[
+                                (read_raw[0]+(1<<14))>>15,
+                                (read_raw[1]+(1<<14))>>15
+                            ],
+                            "posthoc_source_address_grade_only":true,
+                            "no_native_forward_or_BPTT_changes":true}));
+                    }
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+    assert_eq!(input_count,288);
+    assert_eq!(gradient_count,576);
+    let rost=format!("{:x}",roster_hash.finalize());
+    assert_eq!(rost,"c9e1909b1865877c0c3c535334fefa2e6f0343861e8ef5d71247fb77725155cc");
+    emit(json!({"stage":"AR027T_FULL_COMPLETE","topology":topology,
+        "inputs":input_count,"original_native_BPE_gradients":gradient_count,
+        "roster_sha256":rost,
+        "checkpoint_frozen_sha256":MODEL,
+        "original_model_unchanged":true,
+        "no_source_address_gradient":true,
+        "S21_TEST_unopened":true,"no_model_promotion":true}));
+}
 fn ar027s_pilot_original_BPE(tok:&ByteBpeTokenizer,model:&ButterflyV4Model) {
     let protocol=DialogueProtocol::literal_roles_v2(tok).unwrap();
     let encoder=protocol.bind(tok).unwrap();
@@ -955,6 +1110,10 @@ fn main() {
             "topology":coupling,"frozen_original_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
             "source_labels_only_posthoc_grading":true,
             "no_model_promotion":true,"S21_TEST_unopened":true}));
+        return;
+    }
+    if std::env::var_os("AR027T_FULL_LEXICAL_CREDIT").is_some() {
+        ar027t_full_original_lexical_credit(&tok,&identity,coupling);
         return;
     }
     if std::env::var_os("AR027S_PILOT_ORIGINAL_BPE").is_some() {
