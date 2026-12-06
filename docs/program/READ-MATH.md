@@ -109,6 +109,8 @@ n ≥ 2 ln(N/ε) / δ²   bits suffice.
 
 *Proof.* The agreement difference between gold and one distractor is a sum of n independent terms in [−1, 1] with mean δ; Hoeffding gives `exp(−nδ²/2)`; union over N−1 distractors. ∎
 
+*Machine check.* [`formal/ReadMath/BitLaw.lean`](../../formal/ReadMath/BitLaw.lean) proves the pairwise tail bound in a Chernoff form with a rational parameter and no exponential, for identically distributed bits, and the union step in counting form. The step from that form to `exp(−nδ²/2)` (Hoeffding's lemma) is not machine-checked.
+
 The bound is loose by a factor of 3 to 5. Exact values (smallest n with at least 95% top-1 accuracy, ties counted wrong, `p₋ = 1/2`) [checked]:
 
 | `p₊` | meaning | N = 64 | N = 512 | N = 4,096 | bound at 4,096 |
@@ -190,7 +192,7 @@ A multi-token key can be bundled (sum the token codes, take signs) or kept as a 
 - entmax15: the same with threshold 2; its Jacobian `diag(g) − g gᵀ/Σg`, `g_j = √p_j`, is 0 on a singleton support (Peters et al. 2019).
 - top-k: piecewise constant, gradient 0 almost everywhere.
 
-*Proof for sparsemax.* With `τ = z_g − 1`, `(z_j − τ)₊ = (z_j − z_g + 1)₊ = 0` for `j ≠ g` and the weights sum to 1; this is the unique projection. ∎
+*Proof for sparsemax.* With `τ = z_g − 1`, `(z_j − τ)₊ = (z_j − z_g + 1)₊ = 0` for `j ≠ g` and the weights sum to 1; this is the unique projection. ∎ Machine-checked for integer fixed-point scores in [`formal/ReadMath/Sparsemax.lean`](../../formal/ReadMath/Sparsemax.lean): the threshold is forced, the output is one-hot, and it is constant on the margin region. The entmax15 and top-k lines are not machine-checked.
 
 A read that works picks one entry, so a read that works receives no gradient through any lawful weight, and a read that does not yet work receives gradient only among the entries it already supports. The in-house record (zero WQ/WK gradient on 22,528 coordinates, TRUNK-SPEC E3; "zero with one pick", claude-459/462/468) is this proposition. Softmax differs in exactly one respect: its Jacobian `diag(p) − ppᵀ` is nonzero on every entry, so every wrong candidate is pushed down. That full-support push is what must be supplied separately.
 
@@ -224,6 +226,8 @@ The read's maps act on trunk features `h`. For the allowed read family (per-coor
 ```
 (N−1)·exp(−J/2),      J = Σ_i δ_i².
 ```
+
+*Machine check.* [`formal/ReadMath/Separation.lean`](../../formal/ReadMath/Separation.lean) proves the weighting step, `(Σ w_i δ_i)² ≤ (Σ w_i²)·J` with equality at `w = δ`, over integers. The tail bound itself is not machine-checked.
 
 J is the exponent of a bound, not an information measure, and `w ∝ δ` minimises the bound, not the error (the error-optimal weights are log-likelihood ratios). It is still the right summary for a gate: it is additive over independent coordinates, zero for coordinates that do not distinguish paraphrase from non-paraphrase, and no weighting in the family raises it. For many coordinates with small gaps the 4.1 table calibrates what is needed for 95%: J of about 4.3, 5.8 and 7.2 at N = 64, 512 and 4,096.
 
