@@ -1,0 +1,41 @@
+# AR-028j: Original combined 1024D memory read is active but wrong-actor routed
+
+**Scientific disposition: optimized original native forward actual 1024D memory read and Q12 output gain experiments completed for ring1/ring7. All 24 factual TRAIN questions per ring independently audited at every 1024D read/gain coordinate and original 64-way hierarchical true/wrong BPE loss; PASS. No original correct greedy BPE, no model promotion, retained research only.**
+
+## Frozen original experiment
+
+Original frozen UORBFY04 checkpoint SHA256 672d5f377e30943fea68277b8f37ad6841151a1bcabf973d4d0cc2c4c1f38e1e and ByteBPE tokenizer SHA256 a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377. Original TRAIN articles0/2/3, 24 actor questions in 12 reciprocal same-passage actor pairs, both presentation orders and factual value swaps; original strict articles1/4/5 used only for pre-existing reference/prepared parity, sealed S21 TEST unopened. No new BPTT/AdamW updates, new source-index learning oracle, model bytes change or candidate checkpoint promotion.
+
+Actual original native butterfly_kvread implements r[d] = clamp_act(round_shift15(sum_i p_i * native physical memory VALUE_i[d])), head0 Q15 sparsemax, with extra heads combined via clamped addition. It then computes x_after[d]=clamp_act(x_trunk[d]+round_shift12(o_gain_q12[d]*r[d])) before original final RMSNorm and the learned projected coarse/fine hierarchy. AR028j records ALL native positive/zero Q15 picked source entries, real full 1024D selected memory VALUE vectors, full combined native read, original Q12 output gain, full pre/post read residual, original projected 1024D coarse/fine hidden, actual greedy next BPE, and original true/wrong target 64-way conditional loss. Native original source labels are POSTHOC GRADING ONLY; original learned Q/K scores, source selection and copy slots are unchanged across the experiment.
+
+Controlled *source-independent* intervention: Clone original frozen native model and set ALL original 1024D o_gain_q12 values either to ZERO (readout residual disabled) or 2x original clipped to signed i16. This leaves the ACTUAL combined native read and original physically selected source values exactly unchanged, as verified by identical selected entry indices, weights, 1024D read vectors and copy slots for all 24 prompts. It changes only the delivered value-to-projected-output gain; this does NOT constitute a new learned model or successful source address teacher. Original model remains immutable and is compared to the two explicit diagnostic copies.
+
+## Native original TRAIN results
+
+| Actual original native metric (24 prompts per ring) | Ring1 original | Ring1 gain zero | Ring1 gain double | Ring7 original | Ring7 gain zero | Ring7 gain double |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: |
+| Native combined 1024D read nonzero | **24/24** | 24/24 | 24/24 | **24/24** | 24/24 | 24/24 |
+| Actual combined VALUE contributes to pre-head residual | **24/24** | 0/24 | 24/24 | **24/24** | 0/24 | 24/24 |
+| Requested actor in positive native Q15 source selection | **2/24** | 2/24 | 2/24 | **0/24** | 0/24 | 0/24 |
+| Requested actor is actual first selected physical writer | **0/24** | 0/24 | 0/24 | **0/24** | 0/24 | 0/24 |
+| Actual correct greedy original next BPE | **0/24** | 0/24 | 0/24 | **0/24** | 0/24 | 0/24 |
+| Actual original correct next BPE TRAIN loss sum | 49,551,202 | 49,549,769 | 49,552,642 | 50,434,738 | 50,433,118 | 50,436,157 |
+| Deliberately wrong BPE TRAIN loss sum | 50,332,931 | 50,331,367 | 50,333,943 | 50,492,243 | 50,490,458 | 50,493,382 |
+
+Compared with the original nonperturbed native model, ZEROING or DOUBLING the 1024D residual gain modifies full projected coarse/fine hidden states and original true BPE losses in **ALL 24/24 actor prompts in BOTH topologies**. In both rings, neither perturbation changes even ONE native greedy BPE. The original actor-value read has a real nonzero effect on original learned projected output scores, but **it almost never contains the QUESTION-REQUESTED actor's stored value**. A functioning sensitivity to generic delivered memory is not actor-conditioned reasoning or correct generation.
+
+This resolves an ambiguity in AR028h/i: the small 2/24 or 3/24 effects from removing/swapping specific actor VALUEs do NOT mean the combined memory read is generally dead. The actual native 1024D read and Q12 weighted residual are ALWAYS active on these original TRAIN prompts; they are just dominated by other selected source entries rather than the requested actor. The separately measured AR028h copy-slot path can also be active but cannot salvage actor-specific next-BPE generation under this frozen model. Correct-vs-WRONG target loss differences are present in original score space but never cross to correct native greedy BPE.
+
+## Verification, numerical rigor and scope
+
+AR028j ORDER.md was frozen and pushed BEFORE original native implementation and data execution. Focused offline Cargo check and optimized release build PASS. Real original native ring1 and ring7 runs each exited zero with 27 JSONL records: frozen model and tokenizer seal, original strict reference/prepared identity parity only, 24 native original/source-independent gain variants (original, zero, doubled), and no-promotion exit. Original source index was used ONLY to compute posthoc asked-actor selected/source TOP1 grading; actual native Q15 combining and output gain contain no source address teacher.
+
+Independent saved-only Python audit.py reconstructs EXACT original full 1024-dimensional per-source weighted Q15 read from selected actual native VALUE vectors, all clamped head sums, original Q12 per-dimension gain and residual addition to pre-head trunk with activation clipping. It verifies original and BOTH gain interventions select the exact same physical source keys and source Q15 weights and produce bit-identical 1024D combined reads and copy slots. It recalculates the original true and deliberately wrong 64-way hierarchical HuiBelkin positive weight64 coarse and conditional fine losses from actual native 64 score vectors and target permuted coarse/fine indices (from pinned original AR027v), including parity with original frozen AR028i/v source output on all 24 cases per ring. Independent audit PASS and second run byte-identical. The auditor does not rerun the original model's 1024D learned projection/RMSNorm or native inference independently; actual optimized Rust performed those projections.
+
+Both raw optimized native ring1/ring7 JSONL and stderr SHA256 verified and bit-mirrored to Plexpool with older AR028i and AR027v original source receipts. Full independent audit JSON SHA256 archive and identical Plexpool mirror. GitHub evidence includes original-native-144-combined-read-cases.csv, compact-native-combined-read-audit.json, full-independent-audit.sha256 and native-binary-source-inputs.sha256. Full original selected 1024D VALUE read and hidden vectors retained in immutable native raw JSONL, not abbreviated to fabricated results. No optimizer, source-address supervised training, checkpoint promotion, strict-gradient evaluation or GPU rental.
+
+**Hard disposition: RETAIN / NO PROMOTION.** Nonzero geometric memory read and responsive projected output are established, but correct actor source TOP1=0/24 and correct next BPE=0/24. No original reciprocal generated episode or ordinary4 nondegradation from this gain-scaling diagnostic is claimed.
+
+## Next falsifier
+
+Inspect the ORIGINAL actual selected source distribution (protocol/prefix source vs both actor source positions), Q15 read mass by physical causal writer, and source-query vector decomposition. A source-independent learned geometric source-competition change should be evaluated only with original next-BPE supervision and deliberately WRONG BPE controls, actual physical actor top1, full reciprocal generated episodes and original ordinary4 nondegradation. More speculative source-label routing tricks are not justified. A bounded frozen-coarse/fine output projection sensitivity intervention at a truly selected physical actor VALUE could help distinguish whether information would decode correctly once delivery succeeds, without turning the known source address into runtime training labels.

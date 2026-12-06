@@ -832,6 +832,168 @@ fn ar027s_validate_permutation_roster(tok:&ByteBpeTokenizer,model:&ButterflyV4Mo
 /// The same physically selected K64, causal writer steps and copied token IDs
 /// remain unchanged. Original and explicitly copy-disabled model branches
 /// are separated, and all original true/wrong hierarchical losses are native.
+/// AR028j original native frozen combined-memory read and residual diagnostic.
+/// Recreates ACTUAL native Q15 weighted 1024D source read from selected writers,
+/// then tests a source-INDEPENDENT gain perturbation on a model clone. This
+/// never chooses or rewards a correct source physical address in training.
+fn ar028j_original_combined_read(tok:&ByteBpeTokenizer,
+    model:&ButterflyV4Model,topology:&str) {
+    use uor_r4_native_vector::butterfly_kvread::{kv_combine,kv_residual_add};
+    assert!(matches!(topology,"ring1"|"ring7"));
+    let roster=cases(tok,&[0,2,3]);
+    assert_eq!(roster.len(),24);
+    let kv=model.kv.as_ref().unwrap();
+    assert_eq!(kv.o_gain_q12.len(),1024);
+    let gain_nonzero=kv.o_gain_q12.iter().filter(|&&g|g!=0).count();
+    assert_eq!(gain_nonzero,1024);
+    let mut zero_gain=model.clone();
+    zero_gain.kv.as_mut().unwrap().o_gain_q12.fill(0);
+    let mut doubled_gain=model.clone();
+    for g in &mut doubled_gain.kv.as_mut().unwrap().o_gain_q12 {
+        *g=(2i32*i32::from(*g)).clamp(i32::from(i16::MIN),i32::from(i16::MAX)) as i16;
+    }
+    let configurations=[
+        ("original",model),("zero_gain",&zero_gain),("doubled_gain",&doubled_gain)
+    ];
+    let mut completed=0usize;
+    for pair in roster.chunks_exact(2) {
+      for (idx,c) in pair.iter().enumerate() {
+        let wrong=pair[1-idx].target;
+        let last=*c.ids.last().unwrap();
+        let source=if c.side==0{c.source0_step}else{c.source1_step};
+        let other=if c.side==0{c.source1_step}else{c.source0_step};
+        let mut variants=Vec::new();
+        for (name,m) in configurations {
+            let prepared=ButterflyV4Prepared::from_model(m).unwrap();
+            let mut fast=prepared.new_session();
+            for &token in &c.ids {prepared.step_greedy(token,&mut fast).unwrap();}
+            let cache=fast.kv_last.as_ref().unwrap();
+            let mem=&fast.kv_mem;
+            assert_eq!(cache.r.len(),1024);
+            let original_gain=&m.kv.as_ref().unwrap().o_gain_q12;
+            let picked=cache.picked.clone();
+            let weights=cache.p.clone();
+            assert_eq!(picked.len(),weights.len());
+            let mut read=vec![0i32;1024];
+            if !picked.is_empty() {
+                let selected=picked.iter().map(|&e|mem.values[e].as_slice()).collect::<Vec<_>>();
+                kv_combine(&weights,&selected,&mut read);
+                let mut tmp=vec![0i32;1024];
+                for head in &cache.extra {
+                    let values=head.picked.iter().map(|&e|mem.values[e].as_slice()).collect::<Vec<_>>();
+                    kv_combine(&head.p,&values,&mut tmp);
+                    for (r,&v) in read.iter_mut().zip(&tmp){
+                        *r=(i64::from(*r)+i64::from(v)).clamp(-(1<<22),1<<22) as i32;
+                    }
+                }
+            }
+            assert_eq!(read,cache.r);
+            let mut residual_native=cache.x_trunk.clone();
+            if cache.residual && !picked.is_empty(){
+                kv_residual_add(&mut residual_native,original_gain,&read);
+            }
+            let source_entries=(mem.start..mem.keys.len())
+                .filter(|&e|mem.entry_step[e]==source).collect::<Vec<_>>();
+            let other_entries=(mem.start..mem.keys.len())
+                .filter(|&e|mem.entry_step[e]==other).collect::<Vec<_>>();
+            assert_eq!(source_entries.len(),1);
+            assert_eq!(other_entries.len(),1);
+            let source_entry=source_entries[0];
+            let other_entry=other_entries[0];
+            let source_positive=picked.iter().zip(&weights)
+                .any(|(&e,&w)|e==source_entry&&w>0);
+            let other_positive=picked.iter().zip(&weights)
+                .any(|(&e,&w)|e==other_entry&&w>0);
+            let gain_l1=original_gain.iter().map(|&g|i64::from(g).abs()).sum::<i64>();
+            let residual_l1=residual_native.iter().zip(&cache.x_trunk)
+                .map(|(&a,&b)|i64::from(a-b).abs()).sum::<i64>();
+            let read_l1=read.iter().map(|&x|i64::from(x).abs()).sum::<i64>();
+            let selected_source_steps=picked.iter().map(|&e|mem.entry_step[e]).collect::<Vec<_>>();
+            let selected_values=picked.iter().map(|&e|mem.values[e].clone()).collect::<Vec<_>>();
+            let original_source_top1=picked.first().map(|&e|e==source_entry).unwrap_or(false);
+            let mut causal=m.new_session();
+            for &t in &c.ids[..c.ids.len()-1] {m.step(t,&mut causal).unwrap();}
+            let baseline_causal=causal.clone();
+            let probe_true=m.research_native_target_loss_probe(last,c.target,&mut causal).unwrap();
+            let probe_wrong=m.research_native_target_loss_probe(last,wrong,&mut baseline_causal.clone()).unwrap();
+            let mut greedy=m.new_session();
+            let mut predicted=0u16;
+            for &t in &c.ids {predicted=m.step(t,&mut greedy).unwrap().greedy_token;}
+            assert_eq!(probe_true.v_original_projected_h_coarse,fast.last_hidden_coarse_q15());
+            assert_eq!(probe_true.v_original_projected_h_fine,fast.last_hidden_fine_q15());
+            assert_eq!(probe_true.loss,probe_true.coarse_loss+probe_true.fine_loss);
+            assert_eq!(probe_wrong.loss,probe_wrong.coarse_loss+probe_wrong.fine_loss);
+            variants.push(json!({
+                "variant":name,
+                "original_gain_L1":gain_l1,
+                "original_gain_nonzero":original_gain.iter().filter(|&&x|x!=0).count(),
+                "original_gain_q12":original_gain,
+                "read_residual_enabled":cache.residual,
+                "selected_value_entry_indices":picked,
+                "selected_source_value_steps":selected_source_steps,
+                "selected_weight_Q15":weights,
+                "selected_actual_1024D_values":selected_values,
+                "native_combined_read_1024D":read,
+                "native_cache_combined_read_matches_reconstruction":true,
+                "pre_residual_trunk_1024D":cache.x_trunk,
+                "post_residual_trunk_1024D":residual_native,
+                "combined_read_L1":read_l1,
+                "weighted_residual_L1":residual_l1,
+                "requested_actor_source_step":source,
+                "other_actor_source_step":other,
+                "requested_actor_source_positive":source_positive,
+                "other_actor_source_positive":other_positive,
+                "requested_actor_source_TOP1":original_source_top1,
+                "original_greedy_BPE":predicted,
+                "original_true_NTP_loss":probe_true.loss,
+                "original_wrong_NTP_loss":probe_wrong.loss,
+                "original_true_coarse_loss":probe_true.coarse_loss,
+                "original_true_fine_loss":probe_true.fine_loss,
+                "original_wrong_coarse_loss":probe_wrong.coarse_loss,
+                "original_wrong_fine_loss":probe_wrong.fine_loss,
+                "original_true_full_coarse_scores":probe_true.v_original_mixed_coarse_scores,
+                "original_wrong_full_coarse_scores":probe_wrong.v_original_mixed_coarse_scores,
+                "original_true_conditional_fine_scores":probe_true.v_original_mixed_fine_scores_for_target_cell,
+                "original_wrong_conditional_fine_scores":probe_wrong.v_original_mixed_fine_scores_for_target_cell,
+                "original_hidden_coarse_1024D":probe_true.v_original_projected_h_coarse,
+                "original_hidden_fine_1024D":probe_true.v_original_projected_h_fine,
+                "native_copy_coarse_gates":probe_true.v_copy_coarse_gates,
+                "native_copy_fine_gates":probe_true.v_copy_fine_gates,
+                "native_copy_slots":probe_true.v_copy_slots_by_head,
+                "no_source_address_training_teacher":true
+            }));
+        }
+        assert_eq!(variants.len(),3);
+        let original=&variants[0];let disabled=&variants[1];let doubled=&variants[2];
+        for branch in [disabled,doubled] {
+            assert_eq!(original["selected_value_entry_indices"],branch["selected_value_entry_indices"]);
+            assert_eq!(original["selected_weight_Q15"],branch["selected_weight_Q15"]);
+            assert_eq!(original["selected_source_value_steps"],branch["selected_source_value_steps"]);
+            assert_eq!(original["native_combined_read_1024D"],branch["native_combined_read_1024D"]);
+            assert_eq!(original["native_copy_slots"],branch["native_copy_slots"]);
+        }
+        completed+=1;
+        emit(json!({"stage":"AR028J_ORIGINAL_NATIVE_COMBINED_READ",
+            "topology":topology,"article":c.article,
+            "reverse":c.reverse,"swap":c.swap,"side":c.side,
+            "true_BPE":c.target,"wrong_BPE":wrong,
+            "prefix_sha256":sha(&c.ids.iter().flat_map(|&x|x.to_le_bytes()).collect::<Vec<_>>()),
+            "actual_original_native_model_unchanged":true,
+            "variants":variants
+        }));
+      }
+    }
+    assert_eq!(completed,24);
+    emit(json!({"stage":"AR028J_NATIVE_COMBINED_READ_COMPLETE",
+        "topology":topology,
+        "TRAIN_24_original_questions":completed,
+        "source_address_training_oracle":false,
+        "no_original_BPTT_or_optimizer":true,
+        "frozen_original_input_checkpoint_unchanged":true,
+        "no_candidate_promotion":true,
+        "S21_TEST_unopened":true
+    }));
+}
 fn ar028i_original_physical_value_swap(
     tok:&ByteBpeTokenizer, model:&ButterflyV4Model,topology:&str) {
     assert!(matches!(topology,"ring1"|"ring7"));
@@ -2550,6 +2712,10 @@ fn main() {
     }
     if std::env::var_os("AR027U_EMBEDDING_DUALITY_ONLY").is_some() {
         ar027u_original_output_duality(&tok,&identity,coupling);
+        return;
+    }
+    if std::env::var_os("AR028J_NATIVE_COMBINED_READ").is_some() {
+        ar028j_original_combined_read(&tok,&identity,coupling);
         return;
     }
     if std::env::var_os("AR028I_NATIVE_ACTOR_VALUE_SWAP").is_some() {
