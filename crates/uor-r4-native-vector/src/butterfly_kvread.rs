@@ -16,6 +16,28 @@ pub const KV_ONE_Q15: i64 = 1 << 15;
 /// Total right shift of a score: Q15 plus 3.
 pub const KV_SCORE_SHIFT: u32 = 15 + 3;
 
+/// AR028b research-only per-thread source-score competition shift.
+/// Production/nonresearch builds always use 0.
+#[cfg(feature = "butterfly-research")]
+thread_local! {
+    static AR028B_NATIVE_SCORE_SHIFT: std::cell::Cell<u32> =
+        const { std::cell::Cell::new(0) };
+}
+
+#[cfg(feature = "butterfly-research")]
+pub fn research_set_native_score_shift(shift: u32) {
+    assert!(matches!(shift, 0 | 8), "AR028b frozen score arms");
+    AR028B_NATIVE_SCORE_SHIFT.with(|s| s.set(shift));
+}
+
+#[inline(always)]
+fn research_native_score_shift() -> u32 {
+    #[cfg(feature = "butterfly-research")]
+    { return AR028B_NATIVE_SCORE_SHIFT.with(|s| s.get()); }
+    #[cfg(not(feature = "butterfly-research"))]
+    { 0 }
+}
+
 #[inline(always)]
 fn round_shift_i64(acc: i64, shift: u32) -> i64 {
     (acc + (1i64 << (shift - 1))) >> shift
@@ -40,6 +62,16 @@ pub fn kv_score(q: &[i32; KV_KEY_DIM], c: &[i32; KV_KEY_DIM]) -> i32 {
         acc += i64::from(q[d]) * i64::from(c[d]);
     }
     round_shift_i64(acc, KV_SCORE_SHIFT).clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
+}
+
+/// Research-only competition score, the original public kv_score is
+/// unchanged and its native Q18 oracle remains valid.
+#[inline(always)]
+fn native_competition_score(q: &[i32; KV_KEY_DIM], k: &[i32; KV_KEY_DIM]) -> i32 {
+    let score=kv_score(q,k);
+    let shift=research_native_score_shift();
+    if shift==0 {score}
+    else {round_shift_i64(i64::from(score),shift) as i32}
 }
 
 /// The top `min(K, scores.len())` entries by score, descending; ties go to the lower index.
@@ -756,7 +788,7 @@ pub fn kv_forward_rows(
             None => (mem.start..keys.len()).collect(),
             Some(f) => (mem.start..keys.len()).filter(|&e| f.admits(mem, e)).collect(),
         };
-        let scores: Vec<i32> = cand.iter().map(|&e| kv_score(&q, &keys[e])).collect();
+        let scores: Vec<i32> = cand.iter().map(|&e| native_competition_score(&q, &keys[e])).collect();
         let top = kv_top_k(&scores);
         let picked: Vec<usize> = top.iter().map(|&(i, _)| cand[i]).collect();
         let z: Vec<i32> = top.iter().map(|&(_, s)| s).collect();
