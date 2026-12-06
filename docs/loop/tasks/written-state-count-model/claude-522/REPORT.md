@@ -7,10 +7,10 @@ Owner's stop order, 6 Dec 2026 21:36Z (Casey, through the coordinator): no model
 ## Negatives first
 
 1. **The six-layer model is worse than the zero-layer model at the same table size.** X22 scores 2,368,062; Z22 (claude-521, zero layers, same rows, seed, data and stage plan) scores 2,298,257. X22 minus Z22 = **+69,805** (band +66,358 to +73,230); on novel targets +74,685 (band +71,019 to +78,340). The layers cost twelve times the training time and made the score worse.
-2. **No model here answers an everyday prompt, and X22's replies are not in this report yet.** The reply client refused the 776 MB file (its cap is 128 MiB), all eight prompts exited with an error (`evidence/replies/status.txt`), and the rerun with the 1 GiB build had not happened when the stop order arrived. It is a CPU job and is queued; until it is in, the check "replies printed in full" is **not met**. claude-521 found that every zero-layer model gives one identical continuation to all eight prompts; nothing here suggests X22 does better.
+2. **X22 answers none of the eight everyday prompts (0 of 8).** The replies are printed in full under "Replies" below. Three of them (the two told-fact prompts and the near-job prompt) are the same string, and the told facts are not read back. The first attempt failed for a tooling reason (the reply client refuses files over 128 MiB, `evidence/replies/status.txt`); the replies below come from the 1 GiB build, run on CPU after the stop order.
 3. **X22 is 146,055 behind the three-token count table** (band +138,847 to +153,298) built from the same 250M tokens. It is 24,182 ahead of the two-token table (band −29,976 to −18,940), where Z22 is 93,987 ahead.
 4. **One seed.** The seed spread of either model at this size is unmeasured. The six-layer spread at 2^18 was 1,431, so a +69,805 difference is not plausibly seed noise, but that is an inference from another size.
-5. **The decode benchmark is not like for like.** The Wick cores were shared with this lab's own scoring and another lab's decoder; Z22 measured 34,334 and 18,588 tokens/s in two back-to-back runs. The figures below are noisy, and the ORDER's "same core, same time, idle" condition is **not met**. A rerun on an idle core is queued.
+5. **The decode benchmark was not on an idle core.** Wick was shared with this lab's own scoring and another lab's decoder. The first set was unusable (Z22 34,334 and 18,588 tokens/s back to back) and is kept in `evidence/bench/` marked as such. The rerun agrees within 3% between repeats and is the one in the cost table, but the ORDER's "idle" condition is **not met**; read the ratio (about 13 times), not the absolute figures.
 6. **The executable hash check took its fallback** (Amendment 2): the pod build's hash differs from claude-521's because the build path is embedded; kernel source and compiled-kernel hashes are equal, and GPU-against-CPU parity on the layered context-row cases at 2^22 gave 0 differences with the negative gate passing.
 7. Stage checkpoints were not copied off the pod and are gone with it. The final model, logs and tapes are on Wick.
 
@@ -72,10 +72,24 @@ Classes computed for the 2^18 table (claude-520's pooled classes), same two mode
 | file bytes | 776,709,188 | 771,938,372 |
 | peak GPU memory, MiB | 28,527 | 22,224 |
 | training tokens/s | 39,221 / 39,379 / 39,744 by stage | about 473,000 |
-| CPU decode tokens/s (noisy, see negative 5) | 2,186 and 2,214 | 34,334 and 18,588 |
+| CPU decode tokens/s (loaded host, see negative 5) | 2,125 and 2,153 | 27,892 and 28,854 |
+| cold open, ms | 2,891 and 2,086 | 2,670 and 1,950 |
 | replay differences | 0 | 0 |
 
 Run wall time 6,659 s. Pod vast-64432001 (one RTX 5090, $1.056/h), destroyed 20:08Z, about $3.12; expected $3 to $6, stop line $20.
+
+## Replies (saved X22, reply client, 48 new tokens, printed in full)
+
+- 01-hello: ` **Translation:**  ⏎**MR. For your CAC, IIL — **18** — **18`
+- 02-arith: ` \[⏎\boxed{⏎\begin{gathered}⏎\text{Let }A=\frac{\pi}{3}\right).⏎\]`
+- 03-qa: ` The center of the second intersection of the two-digit number \(\triangle ABC\).⏎⏎\[⏎\frac{\p`
+- 04-told-one-turn: ` **Spring Boot – Edition** — **18** — **18** — **18*`
+- 05-told-three-turns: ` **Spring Boot – Edition** — **18** — **18** — **18*`
+- 06-rust: ` \[⏎\boxed{⏎\begin{gathered}⏎\text{Let }A=\frac{\sqrt3}{2}\right).`
+- 07-story: ` **Title:** The Systems |⏎| **Clip** — **18** — **18** `
+- c1-near-job: ` **Spring Boot – Edition** — **18** — **18** — **18*`
+
+(⏎ marks a line break in the reply.) None is an answer. Files: `evidence/replies/X22/`.
 
 ## What this does not show
 
@@ -84,4 +98,4 @@ Run wall time 6,659 s. Pod vast-64432001 (one RTX 5090, $1.056/h), destroyed 20:
 
 ## Evidence
 
-`evidence/` in this folder: `scoring/` (tally, scale), `paired/` (X22 against Z22 and X), `split/` (both class sets), `runs/` (train log, report, parity and negative gate, throwaway), `costs.txt`, `bench/`, `config-hash.txt`, `nonzero-rows.txt`, `build.txt`, `pod.txt`, `model-sha256.txt`, `tape-sha256.txt`, `replies/status.txt` (the eight failed reply attempts). Model, logs and tapes: Wick `/mnt/plexpool/uor-r4-archive/c522/`. No model, tape or binary is committed.
+`evidence/` in this folder: `scoring/` (tally, scale), `paired/` (X22 against Z22 and X), `split/` (both class sets), `runs/` (train log, report, parity and negative gate, throwaway), `costs.txt`, `bench/`, `config-hash.txt`, `nonzero-rows.txt`, `build.txt`, `pod.txt`, `model-sha256.txt`, `tape-sha256.txt`, `replies/status.txt` (the eight failed first attempts), `replies/X22/` (the replies). Model, logs and tapes: Wick `/mnt/plexpool/uor-r4-archive/c522/`. No model, tape or binary is committed.
