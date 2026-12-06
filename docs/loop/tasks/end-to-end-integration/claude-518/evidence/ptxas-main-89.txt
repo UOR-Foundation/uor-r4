@@ -1,0 +1,26 @@
+ptxas info    : 32 bytes gmem, 8 bytes cmem[4]
+ptxas info    : Compiling entry function 'bfy_v4_eval_records_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_eval_records_kernel
+    880 bytes stack frame, 82 bytes spill stores, 276 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 880 bytes cumulative stack size, 34356 bytes smem, 576 bytes cmem[0], 96 bytes cmem[2]
+ptxas info    : Compile time = 12065.110 ms
+ptxas info    : Compiling entry function 'bfy_v4_adamw_update_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_adamw_update_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 36 registers, used 0 barriers, 456 bytes cmem[0]
+ptxas info    : Compile time = 20.304 ms
+ptxas info    : Compiling entry function 'bfy_v4_batch_fwd_bwd_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_batch_fwd_bwd_kernel
+    1568 bytes stack frame, 1954 bytes spill stores, 2404 bytes spill loads
+ptxas info    : Used 255 registers, used 1 barriers, 1568 bytes cumulative stack size, 46528 bytes smem, 624 bytes cmem[0], 88 bytes cmem[2]
+ptxas info    : Compile time = 37067.434 ms
+ptxas info    : Compiling entry function 'bfy_v4_givens_table_check_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_givens_table_check_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 29 registers, used 0 barriers, 392 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 16.951 ms
+ptxas info    : Compiling entry function 'bfy_v4_givens_table_kernel' for 'sm_89'
+ptxas info    : Function properties for bfy_v4_givens_table_kernel
+    0 bytes stack frame, 0 bytes spill stores, 0 bytes spill loads
+ptxas info    : Used 21 registers, used 0 barriers, 384 bytes cmem[0], 8 bytes cmem[2]
+ptxas info    : Compile time = 17.492 ms

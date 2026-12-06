@@ -72,3 +72,6 @@ synthetic-stack.lut
 /book/
 /mermaid.min.js
 /mermaid-init.js
+
+# Cargo build output of standalone task crates (no committed binaries)
+docs/loop/tasks/**/target/

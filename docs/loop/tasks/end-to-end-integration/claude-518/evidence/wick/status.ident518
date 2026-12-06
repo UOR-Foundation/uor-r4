@@ -1,0 +1,10 @@
+start 2026-12-06T10:30:05Z
+i512b8-main-pair rc=0 sha=bab0de21d4c87b07 steplog=2c5f40d535fb50ac 2026-12-06T10:32:45Z
+i512b8-new-pair rc=0 sha=bab0de21d4c87b07 steplog=2c5f40d535fb50ac 2026-12-06T10:35:11Z
+i512b8-new-off rc=0 sha=bab0de21d4c87b07 steplog=2c5f40d535fb50ac 2026-12-06T10:38:16Z
+RESULT i512b8 ok steps=55
+isftb8-main-pair rc=0 sha=fa02af819c5eca17 steplog=b4cd39baa1173de2 2026-12-06T10:42:31Z
+isftb8-new-pair rc=0 sha=fa02af819c5eca17 steplog=b4cd39baa1173de2 2026-12-06T10:48:10Z
+isftb8-new-off rc=0 sha=fa02af819c5eca17 steplog=b4cd39baa1173de2 2026-12-06T10:55:02Z
+RESULT isftb8 ok steps=62
+done 2026-12-06T10:55:02Z

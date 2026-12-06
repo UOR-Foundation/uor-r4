@@ -1,0 +1,7 @@
+VAR=0 cases=72 elements=4848 mismatch_s_buf2=0 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=1872
+exit=0
+VAR=1 cases=72 elements=4848 mismatch_s_buf2=1872 mismatch_grads=0 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=1872
+exit=1
+VAR=2 cases=72 elements=4848 mismatch_s_buf2=2929 mismatch_grads=5509 old_loop_vs_cpu_mismatch=0 cpu_forward_vs_reversed_differ=1872
+exit=1
+DEVTEST PASS
