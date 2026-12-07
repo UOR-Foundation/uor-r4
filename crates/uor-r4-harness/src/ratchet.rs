@@ -1093,9 +1093,15 @@ mod tests {
 
     #[test]
     fn d97_training_only_module_is_not_counted() {
-        assert!(is_d97_training_scope("crates/uor-r4-ste-train/src/model.rs"));
-        assert!(!is_d97_training_scope("crates/uor-r4-ternary-serve/src/lib.rs"));
-        assert!(!is_d97_training_scope("crates/uor-r4-float-train/src/lib.rs"));
+        assert!(is_d97_training_scope(
+            "crates/uor-r4-ste-train/src/model.rs"
+        ));
+        assert!(!is_d97_training_scope(
+            "crates/uor-r4-ternary-serve/src/lib.rs"
+        ));
+        assert!(!is_d97_training_scope(
+            "crates/uor-r4-float-train/src/lib.rs"
+        ));
     }
 
     /// CHARTER 3.14: nothing may compile or link a training-only module. Every manifest of the
@@ -1103,10 +1109,17 @@ mod tests {
     #[test]
     fn no_crate_depends_on_a_d97_training_only_module() {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
-        let mut stack = vec![repo.join("crates"), repo.join("tools"), repo.join("xtask"), repo.join("src-tauri")];
+        let mut stack = vec![
+            repo.join("crates"),
+            repo.join("tools"),
+            repo.join("xtask"),
+            repo.join("src-tauri"),
+        ];
         let mut seen = 0usize;
         while let Some(dir) = stack.pop() {
-            let Ok(entries) = fs::read_dir(&dir) else { continue };
+            let Ok(entries) = fs::read_dir(&dir) else {
+                continue;
+            };
             for entry in entries.flatten() {
                 let path = entry.path();
                 let name = entry.file_name().to_string_lossy().into_owned();
@@ -1115,15 +1128,26 @@ mod tests {
                         stack.push(path);
                     }
                 } else if name == "Cargo.toml" {
-                    let rel = path.strip_prefix(&repo).expect("under repo").to_string_lossy().replace('\\', "/");
+                    let rel = path
+                        .strip_prefix(&repo)
+                        .expect("under repo")
+                        .to_string_lossy()
+                        .replace('\\', "/");
                     if is_d97_training_scope(&rel) {
                         continue;
                     }
                     seen += 1;
                     let text = fs::read_to_string(&path).expect("manifest");
                     for module in D97_TRAINING_ONLY_CRATES {
-                        let crate_name = module.trim_end_matches('/').rsplit('/').next().expect("name");
-                        assert!(!text.contains(crate_name), "{rel} names the training-only module {crate_name}");
+                        let crate_name = module
+                            .trim_end_matches('/')
+                            .rsplit('/')
+                            .next()
+                            .expect("name");
+                        assert!(
+                            !text.contains(crate_name),
+                            "{rel} names the training-only module {crate_name}"
+                        );
                     }
                 }
             }
