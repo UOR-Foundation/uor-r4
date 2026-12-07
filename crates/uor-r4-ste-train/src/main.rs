@@ -212,6 +212,11 @@ fn reply_gap(m: &Model, held: &[u16], starts: &[u32], seq: usize, rec: Rec, dev:
     Ok((own / n.max(1) as f64, swp / n.max(1) as f64, n))
 }
 
+/// The read's score gain and shift as the model constructor takes them from the environment.
+fn env_read() -> (f64, bool) {
+    (std::env::var("UOR_READ_GAIN").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0), std::env::var("UOR_READ_SHIFT").map_or(false, |v| v == "1"))
+}
+
 fn cmd_train(a: &Args) -> Res<()> {
     let dev = a.device()?;
     let (corpus, out) = (a.s("corpus-dir")?, a.s("out")?);
@@ -261,7 +266,7 @@ fn cmd_train(a: &Args) -> Res<()> {
         "grad_clip": opt.clip, "warmup_steps": warm, "schedule": "cosine to 0.1 of lr over the run",
         "loss": "entmax15 Fenchel-Young", "dtype": "f32", "recurrence": format!("{rec:?}"), "minutes": minutes,
         "max_steps": max_steps, "seed": seed, "corpus_dir": corpus, "init": init, "train_tokens": train.len(), "heldout_tokens": held.len(),
-        "read": read, "reply_only": reply_only, "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(),
+        "read": read, "read_gain": env_read().0, "read_shift": env_read().1, "reply_only": reply_only, "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(),
     });
     std::fs::write(format!("{out}/settings.json"), serde_json::to_string_pretty(&settings)?)?;
     println!("{}", serde_json::json!({"event": "start", "settings": settings}));
@@ -339,6 +344,12 @@ fn model_from_settings(a: &Args, dt: DType, dev: &Device) -> Res<Model> {
     let dir = a.s("run")?;
     let s: serde_json::Value = serde_json::from_str(&std::fs::read_to_string(format!("{dir}/settings.json"))?)?;
     let g = |k: &str| s[k].as_u64().map(|v| v as usize).ok_or_else(|| format!("settings.json: no {k}"));
+    if let Some(g) = s["read_gain"].as_f64() {
+        std::env::set_var("UOR_READ_GAIN", g.to_string());
+    }
+    if let Some(sh) = s["read_shift"].as_bool() {
+        std::env::set_var("UOR_READ_SHIFT", if sh { "1" } else { "0" });
+    }
     let m = Model::new_read(g("vocab")?, g("d")?, g("layers")?, 0, dt, dev, s["read"].as_bool().unwrap_or(false))?;
     load(&m, &format!("{dir}/model.safetensors"), dt, dev)?;
     Ok(m)
@@ -781,6 +792,12 @@ fn cmd_synth(a: &Args) -> Res<()> {
             println!("{}", serde_json::json!({"event": "eval", "step": step, "loss": scalar(&loss)?, "grad_norm": gn, "acc": eval(&m)?, "sec": t0.elapsed().as_secs_f64()}));
         }
     }
+    if let Some(dir) = a.0.get("save") {
+        std::fs::create_dir_all(dir)?;
+        save(&m, &format!("{dir}/model.safetensors"))?;
+        let (rg, rs) = env_read();
+        std::fs::write(format!("{dir}/settings.json"), serde_json::to_string_pretty(&serde_json::json!({"vocab": 1026, "d": d, "layers": layers, "read": read, "read_gain": rg, "read_shift": rs}))?)?;
+    }
     Ok(())
 }
 
@@ -793,7 +810,12 @@ fn main() -> Res<()> {
         "decode" => cmd_decode(&rest),
         "parity" => cmd_parity(&rest),
         "port-loss" => cmd_port_loss(&rest),
-        "export" => export::export(&rest.s("ckpt")?, rest.num("vocab", 4096usize)?, rest.num("d", 512usize)?, rest.num("layers", 8usize)?, &rest.s("out")?),
+        "export" => {
+            // `--read 1 --read-gain G --read-shift 0|1`: the checkpoint has the causal read (as trained with the
+            // same UOR_READ_GAIN and UOR_READ_SHIFT); the file is then UORTRN02.
+            let read = (rest.num("read", 0usize)? != 0).then(|| -> Res<(f64, bool)> { Ok((rest.num("read-gain", 1.0f64)?, rest.num("read-shift", 0usize)? != 0)) }).transpose()?;
+            export::export(&rest.s("ckpt")?, rest.num("vocab", 4096usize)?, rest.num("d", 512usize)?, rest.num("layers", 8usize)?, read, &rest.s("out")?)
+        }
         "compare" => export::compare(&rest.s("float")?, &rest.s("int")?, rest.num("vocab", 4096usize)?),
         "logits" => cmd_logits(&rest),
         "profile" => cmd_profile(&rest),
