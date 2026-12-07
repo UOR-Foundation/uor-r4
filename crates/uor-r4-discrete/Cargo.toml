@@ -12,6 +12,11 @@ cuda = ["dep:cudarc"]
 qualification = []
 # Independent raw-count reference for the P1 GPU-to-D11 replay instrument.
 count-oracle = []
+# Not a working feature. It marks two targets whose library support (the kin, told and
+# follows reads of `conjunction`, and the bind training of `native_vector`) is not in this
+# crate since #4139. The sources stay in place unchanged; without this gate a host
+# `cargo test -p uor-r4-discrete` cannot build. Enabling it does not make them compile.
+needs-code-absent-since-4139 = []
 
 [dependencies]
 cudarc = { version = "=0.19.10", default-features = false, features = ["std", "driver", "cuda-12080", "dynamic-linking"], optional = true }
@@ -133,3 +138,18 @@ uor-r4-integer = { path = "../uor-r4-integer" }
 [[bin]]
 name = "kin-probe"
 path = "src/bin/kin-probe.rs"
+required-features = ["needs-code-absent-since-4139"]
+
+[[example]]
+name = "native_bind_train"
+required-features = ["needs-code-absent-since-4139"]
+
+# These two examples drive `native_vector_device`, which exists only with
+# `cuda`. Without this, a host `cargo test -p uor-r4-discrete` fails to build.
+[[example]]
+name = "first_pick_read_parity"
+required-features = ["cuda"]
+
+[[example]]
+name = "native_vector_qualify"
+required-features = ["cuda"]

@@ -305,25 +305,31 @@ impl DriverConfig {
             ));
         }
         // K = 1 keeps the 64-row lanes/baseline bound; the rows_v1 block path
-        // (K > 1) scores and commits up to `corpus::MAX_BATCH_ROWS` rows.
+        // (K > 1) scores and commits up to `corpus::MAX_BATCH_ROWS` rows. At
+        // K = 1 a count outside 1..=MAX_BATCH_ROWS falls to the shared refusal below.
         let max_rows = if self.coordinate_block.is_one() {
             64
         } else {
             corpus::MAX_BATCH_ROWS
         };
-        if !(1..=max_rows).contains(&self.batch_rows) {
+        let in_range = (1..=corpus::MAX_BATCH_ROWS).contains(&self.batch_rows);
+        if (in_range || !self.coordinate_block.is_one())
+            && !(1..=max_rows).contains(&self.batch_rows)
+        {
             return Err(invalid(format!(
                 "batch_rows must be 1..={max_rows} at coordinate_block {}",
                 self.coordinate_block.get()
             )));
         }
         if self.schema != DRIVER_SCHEMA
+            || !in_range
             || self.train.split != Split::Train
             || self.dev.split != Split::Dev
         {
-            return Err(invalid(
-                "driver needs current schema and separate declared TRAIN/DEV roles",
-            ));
+            return Err(invalid(format!(
+                "driver needs current schema, rows1..{} and separate declared TRAIN/DEV roles",
+                corpus::MAX_BATCH_ROWS
+            )));
         }
         for pin in [
             &self.train.tokens,
@@ -3722,7 +3728,15 @@ impl PreparedDriver {
             })
             .collect::<Result<Vec<_>>>()?;
         let phase_started = std::time::Instant::now();
-        let batch = self.batch(cursor)?;
+        let batch = match source_event_order {
+            Some(order) => self.train.batch_in_order(
+                cursor.next_target,
+                self.config.spec.context,
+                self.config.batch_rows,
+                order,
+            )?,
+            None => self.batch(cursor)?,
+        };
         let host_done = phase_started.elapsed();
         let carried = model.carry_windows(&batch.windows)?;
         let carry_done = phase_started.elapsed();
@@ -3738,10 +3752,22 @@ impl PreparedDriver {
         let propose_done = phase_started.elapsed();
         let commit = model.apply_block(&proposal)?;
         let apply_done = phase_started.elapsed();
-        BLOCK_PHASE_MICROS[0].fetch_add(host_done.as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
-        BLOCK_PHASE_MICROS[1].fetch_add((carry_done - host_done).as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
-        BLOCK_PHASE_MICROS[2].fetch_add((propose_done - carry_done).as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
-        BLOCK_PHASE_MICROS[3].fetch_add((apply_done - propose_done).as_micros() as u64, std::sync::atomic::Ordering::Relaxed);
+        BLOCK_PHASE_MICROS[0].fetch_add(
+            host_done.as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[1].fetch_add(
+            (carry_done - host_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[2].fetch_add(
+            (propose_done - carry_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
+        BLOCK_PHASE_MICROS[3].fetch_add(
+            (apply_done - propose_done).as_micros() as u64,
+            std::sync::atomic::Ordering::Relaxed,
+        );
         // The device commit must agree with its own record before the cursor
         // moves: a disagreement is a loud refusal, never a silent drift.
         if commit.moves as usize != record.commit_ordinals.len() || commit.joint != record.joint {
