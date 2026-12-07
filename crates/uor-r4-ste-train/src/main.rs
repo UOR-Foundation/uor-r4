@@ -74,11 +74,30 @@ fn tokens_of(b: &[u8], path: &str) -> Res<Vec<u16>> {
     Ok(b.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect())
 }
 
-/// `bs` random windows of `seq + 1` tokens: inputs `[bs, seq]` and next-token targets `[bs * seq]`.
-fn batch(src: &[u16], bs: usize, seq: usize, rng: &mut Rng, dev: &Device) -> Res<(Tensor, Tensor)> {
+/// Offsets of the record starts (BOS, id 0) that leave room for one window of `seq + 1` tokens.
+fn record_starts(src: &[u16], seq: usize) -> Vec<u32> {
+    let end = src.len().saturating_sub(seq + 1);
+    src[..end].iter().enumerate().filter(|(_, &t)| t == 0).map(|(i, _)| i as u32).collect()
+}
+
+/// Where each of `bs` windows starts: with chance `permille` in 1000 at a record start drawn from
+/// `starts`, otherwise anywhere in the stream. With `permille` 0 the draws are the earlier ones.
+fn offsets(n: usize, bs: usize, seq: usize, starts: &[u32], permille: usize, rng: &mut Rng) -> Vec<usize> {
+    (0..bs)
+        .map(|_| {
+            if permille > 0 && !starts.is_empty() && rng.below(1000) < permille {
+                starts[rng.below(starts.len())] as usize
+            } else {
+                rng.below(n - seq - 1)
+            }
+        })
+        .collect()
+}
+
+/// `bs` windows of `seq + 1` tokens (see `offsets`): inputs `[bs, seq]` and next-token targets `[bs * seq]`.
+fn batch(src: &[u16], bs: usize, seq: usize, starts: &[u32], permille: usize, rng: &mut Rng, dev: &Device) -> Res<(Tensor, Tensor)> {
     let (mut x, mut y) = (Vec::with_capacity(bs * seq), Vec::with_capacity(bs * seq));
-    for _ in 0..bs {
-        let i = rng.below(src.len() - seq - 1);
+    for i in offsets(src.len(), bs, seq, starts, permille, rng) {
         x.extend(src[i..i + seq].iter().map(|&t| u32::from(t)));
         y.extend(src[i + 1..i + seq + 1].iter().map(|&t| u32::from(t)));
     }
@@ -121,6 +140,16 @@ fn cmd_train(a: &Args) -> Res<()> {
     std::fs::create_dir_all(&out)?;
     let train = read_u16(&format!("{corpus}/train.tokens.u16"))?;
     let held = read_u16(&format!("{corpus}/heldout.u16"))?;
+    // `--record-starts PERMILLE`: that share of each batch's windows begins at a record start (BOS).
+    let permille = a.num("record-starts", 0usize)?;
+    if permille > 1000 {
+        return Err("--record-starts is a share in 1000".into());
+    }
+    let starts = if permille > 0 { record_starts(&train, seq) } else { Vec::new() };
+    let held_starts = record_starts(&held, seq);
+    if permille > 0 && starts.is_empty() {
+        return Err("--record-starts: the train stream has no BOS token".into());
+    }
     let m = Model::new(vocab, d, layers, seed, DType::F32, &dev)?;
     // `--init CKPT`: start from saved weights; the optimizer state is fresh and the warmup is kept.
     let init = a.0.get("init").cloned();
@@ -135,15 +164,18 @@ fn cmd_train(a: &Args) -> Res<()> {
         "grad_clip": opt.clip, "warmup_steps": warm, "schedule": "cosine to 0.1 of lr over the run",
         "loss": "entmax15 Fenchel-Young", "dtype": "f32", "recurrence": format!("{rec:?}"), "minutes": minutes,
         "max_steps": max_steps, "seed": seed, "corpus_dir": corpus, "init": init, "train_tokens": train.len(), "heldout_tokens": held.len(),
+        "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(),
     });
     std::fs::write(format!("{out}/settings.json"), serde_json::to_string_pretty(&settings)?)?;
     println!("{}", serde_json::json!({"event": "start", "settings": settings}));
-    let evaluate = |m: &Model| -> Res<(f64, f64)> {
+    // `at_starts`: only windows that begin at a held-out record start; otherwise anywhere in the held-out stream.
+    let evaluate = |m: &Model, at_starts: bool| -> Res<(f64, f64)> {
+        let (hs, hp): (&[u32], usize) = if at_starts { (&held_starts, 1000) } else { (&[], 0) };
         let mut rng = Rng(0xE7A1);
         let (mut ls, mut acc) = (0.0, 0.0);
         // 512 held-out windows in 64 batches of 8: the forward keeps its graph, so 64 at once does not fit.
         for _ in 0..64 {
-            let (x, y) = batch(&held, 8, seq, &mut rng, &dev)?;
+            let (x, y) = batch(&held, 8, seq, hs, hp, &mut rng, &dev)?;
             let (l, z) = loss_of(m, &x, &y, Mode::Ste, rec)?;
             ls += scalar(&l.detach())?;
             acc += scalar(&z.detach().argmax(D::Minus1)?.eq(&y)?.to_dtype(DType::F32)?.mean_all()?)?;
@@ -160,7 +192,7 @@ fn cmd_train(a: &Args) -> Res<()> {
             break;
         }
         let lr = lr0 * ((step + 1) as f64 / warm as f64).min(1.0) * (0.1 + 0.9 * 0.5 * (1.0 + (std::f64::consts::PI * frac).cos()));
-        let (x, y) = batch(&train, bs, seq, &mut rng, &dev)?;
+        let (x, y) = batch(&train, bs, seq, &starts, permille, &mut rng, &dev)?;
         let (loss, _) = loss_of(&m, &x, &y, Mode::Ste, rec)?;
         let gn = opt.step(&m.params, &loss, lr)?;
         step += 1;
@@ -176,14 +208,18 @@ fn cmd_train(a: &Args) -> Res<()> {
         drop((loss, x, y));
         if eval_every > 0 && step % eval_every == 0 {
             save(&m, &format!("{out}/model.safetensors"))?;
-            let (vl, va) = evaluate(&m)?;
+            let (vl, va) = evaluate(&m, false)?;
             println!("{}", serde_json::json!({"event": "val", "step": step, "val_loss": vl, "val_top1": va, "sec": t0.elapsed().as_secs_f64()}));
             (last_sec, last_step) = (t0.elapsed().as_secs_f64(), step);
         }
     }
     let train_sec = t0.elapsed().as_secs_f64();
-    let (vl, va) = evaluate(&m)?;
     save(&m, &format!("{out}/model.safetensors"))?;
+    let (vl, va) = evaluate(&m, false)?;
+    if !held_starts.is_empty() {
+        let (sl, sa) = evaluate(&m, true)?;
+        println!("{}", serde_json::json!({"event": "val_record_starts", "step": step, "val_loss": sl, "val_top1": sa, "windows": 512}));
+    }
     println!("{}", serde_json::json!({"event": "final", "step": step, "val_loss": vl, "val_top1": va, "train_sec": train_sec,
         "tokens": step * bs * seq, "mean_tok_per_s": (step * bs * seq) as f64 / train_sec}));
     Ok(())
@@ -470,7 +506,7 @@ fn cmd_parity(a: &Args) -> Res<()> {
         let (od, ol, seq, bsz) = (a.num("d", 256usize)?, a.num("layers", 4usize)?, 256usize, 16usize);
         let m = Model::new(4096, od, ol, 3, DType::F32, &dev)?;
         let mut opt = AdamW::new(&m.params)?;
-        let (x, yy) = batch(&train[..2_000_000], bsz, seq, &mut Rng(5), &dev)?;
+        let (x, yy) = batch(&train[..2_000_000], bsz, seq, &[], 0, &mut Rng(5), &dev)?;
         let (mut first, mut last, t0) = (0.0, 0.0, Instant::now());
         for s in 0..steps {
             let (l, _) = loss_of(&m, &x, &yy, Mode::Ste, a.rec()?)?;
@@ -581,7 +617,26 @@ fn main() -> Res<()> {
 
 #[cfg(test)]
 mod tests {
-    use super::tokens_of;
+    use super::{offsets, record_starts, tokens_of};
+    use crate::model::Rng;
+
+    #[test]
+    fn record_start_windows_begin_with_bos() {
+        // Records of 7 tokens: BOS then six others.
+        let src: Vec<u16> = (0..700u16).map(|i| if i % 7 == 0 { 0 } else { 5 + i % 7 }).collect();
+        let starts = record_starts(&src, 16);
+        assert!(!starts.is_empty() && starts.iter().all(|&s| src[s as usize] == 0 && s as usize + 17 <= src.len()));
+        let all = offsets(src.len(), 400, 16, &starts, 1000, &mut Rng(3));
+        assert!(all.iter().all(|&o| src[o] == 0));
+        let half = offsets(src.len(), 4000, 16, &starts, 500, &mut Rng(3));
+        let at_bos = half.iter().filter(|&&o| src[o] == 0).count();
+        // Half by choice plus a seventh of the rest by chance: about 2,290 of 4,000.
+        assert!((2100..2500).contains(&at_bos), "{at_bos}");
+        // Share 0 draws exactly what the trainer drew before the option existed.
+        let mut r = Rng(9);
+        let want: Vec<usize> = (0..8).map(|_| r.below(src.len() - 17)).collect();
+        assert_eq!(offsets(src.len(), 8, 16, &starts, 0, &mut Rng(9)), want);
+    }
 
     fn file(count: u64, tokens: &[u16]) -> Vec<u8> {
         let mut b = vec![0u8; 64];
