@@ -3,7 +3,7 @@
 //! lines and DEV evaluation. It adds no model operation: every update is
 //! `PreparedDriver::run_block_transitions`.
 #![forbid(unsafe_code)]
-use crate::{Error, Result};
+use crate::{corpus::FilePin, Error, Result};
 use std::{
     fs,
     io::Write,
@@ -23,10 +23,12 @@ pub struct Options {
     pub checkpoint_every: u64,
     pub progress_every: u64,
     pub resume: bool,
+    pub parent: Option<FilePin>,
 }
 
 /// Parses `<config.json> <out_dir> --batches N [--eval-every E]
-/// [--checkpoint-every C] [--progress-every P] [--resume]`.
+/// [--checkpoint-every C] [--progress-every P] [--resume]
+/// [--from-checkpoint PATH SHA256]`.
 pub fn parse(args: &[String]) -> Result<(PathBuf, PathBuf, Options)> {
     if args.len() < 2 {
         return Err(invalid("needs <config.json> <out_dir> --batches N"));
@@ -37,6 +39,7 @@ pub fn parse(args: &[String]) -> Result<(PathBuf, PathBuf, Options)> {
         checkpoint_every: 256,
         progress_every: 32,
         resume: false,
+        parent: None,
     };
     let mut rest = args[2..].iter();
     while let Some(flag) = rest.next() {
@@ -52,6 +55,19 @@ pub fn parse(args: &[String]) -> Result<(PathBuf, PathBuf, Options)> {
             "--checkpoint-every" => options.checkpoint_every = number("--checkpoint-every")?,
             "--progress-every" => options.progress_every = number("--progress-every")?,
             "--resume" => options.resume = true,
+            "--from-checkpoint" if options.parent.is_none() => {
+                let path = rest
+                    .next()
+                    .ok_or_else(|| invalid("missing parent checkpoint path"))?;
+                let sha256 = rest
+                    .next()
+                    .ok_or_else(|| invalid("missing parent checkpoint SHA-256"))?;
+                crate::corpus::validate_sha256(sha256)?;
+                options.parent = Some(FilePin {
+                    path: path.into(),
+                    sha256: sha256.clone(),
+                });
+            }
             other => return Err(invalid(format!("unknown argument {other}"))),
         }
     }
@@ -116,6 +132,24 @@ pub fn next_chunk(completed: u64, remaining: u64, cadences: &[u64]) -> u64 {
         .fold(remaining, u64::min)
 }
 
+/// Host-only admission preview. Materializes the new lineage and batch-zero
+/// snapshot for inspection without issuing a training capability.
+pub fn preview_continuation(
+    config: crate::training::DriverConfig,
+    parent: &FilePin,
+    out: &Path,
+) -> Result<()> {
+    let mut driver = crate::training::PreparedDriver::load(config)?;
+    let checkpoint = driver.continue_from(parent)?;
+    let mut file = fs::OpenOptions::new()
+        .write(true)
+        .create_new(true)
+        .open(out)
+        .map_err(|e| invalid(format!("{}: {e}", out.display())))?;
+    serde_json::to_writer(&mut file, &checkpoint).map_err(|e| invalid(e.to_string()))?;
+    file.sync_all().map_err(|e| invalid(e.to_string()))
+}
+
 /// The per-batch row lists are megabytes per evaluation; the aggregate is kept.
 fn without_rows(mut dev: serde_json::Value) -> serde_json::Value {
     if let Some(fields) = dev.as_object_mut() {
@@ -163,7 +197,12 @@ pub fn run(
     let config_sha256 =
         crate::corpus::sha256(&serde_json::to_vec(&config).map_err(|e| invalid(e.to_string()))?);
     let load_started = Instant::now();
-    let driver = PreparedDriver::load(config)?;
+    let mut driver = PreparedDriver::load(config)?;
+    let parent = options
+        .parent
+        .as_ref()
+        .map(|pin| driver.continue_from(pin))
+        .transpose()?;
     let lineage_sha256 = driver.lineage_sha256()?;
     let (mut model, mut cursor) = match &resume_from {
         Some((_, path)) => {
@@ -172,7 +211,10 @@ pub fn run(
                 serde_json::from_slice(&bytes).map_err(|e| invalid(e.to_string()))?;
             driver.restore(checkpoint, 0)?
         }
-        None => (driver.new_model(0)?, driver.initial_cursor()),
+        None => match parent {
+            Some(initial) => driver.restore(initial, 0)?,
+            None => (driver.new_model(0)?, driver.initial_cursor()),
+        },
     };
     let start_batches = cursor.completed_batches;
     let end_batches = start_batches
@@ -185,6 +227,7 @@ pub fn run(
             "schema": "uor-r4.discrete-corpus-train/1",
             "config_sha256": config_sha256,
             "lineage_sha256": lineage_sha256,
+            "parent_checkpoint_sha256": driver.lineage().parent_checkpoint_sha256,
             "driver_source_sha256": crate::training::driver_source_sha256(),
             "compiled": crate::device::compiled_identity(),
             "rows_per_batch": rows,
@@ -294,27 +337,49 @@ pub fn run(
 
 /// `corpus-export`: writes a checkpoint's model as the D11 integer artifact
 /// the reply client loads. Host only: the stored snapshot is re-hashed against
-/// the checkpoint, then passed to `export_d11` unchanged.
+/// the checkpoint and exported unchanged with the training tokenizer pin.
 pub fn export(checkpoint_path: &Path, out: &Path) -> Result<serde_json::Value> {
-    use crate::training::DriverCheckpoint;
+    export_with_checkpoint_pin(checkpoint_path, out, None)
+}
+
+/// Export a checkpoint admitted against an independently recorded file digest
+/// when one is available. The model hash alone covers only the snapshot words.
+pub fn export_with_checkpoint_pin(
+    checkpoint_path: &Path,
+    out: &Path,
+    expected_checkpoint_sha256: Option<&str>,
+) -> Result<serde_json::Value> {
+    use crate::training::{DriverCheckpoint, CHECKPOINT_SCHEMA};
     if out.exists() {
         return Err(invalid("the artifact path already exists"));
     }
     let bytes = fs::read(checkpoint_path).map_err(|e| invalid(e.to_string()))?;
+    let checkpoint_sha256 = crate::corpus::sha256(&bytes);
+    if let Some(expected) = expected_checkpoint_sha256 {
+        crate::corpus::validate_sha256(expected)?;
+        if checkpoint_sha256 != expected {
+            return Err(invalid("checkpoint file differs from its pinned SHA-256"));
+        }
+    }
     let checkpoint: DriverCheckpoint =
         serde_json::from_slice(&bytes).map_err(|e| invalid(e.to_string()))?;
+    if checkpoint.schema != CHECKPOINT_SCHEMA {
+        return Err(invalid("unsupported checkpoint schema"));
+    }
     let stored = serde_json::to_vec(&checkpoint.model).map_err(|e| invalid(e.to_string()))?;
     if crate::corpus::sha256(&stored) != checkpoint.model_sha256 {
         return Err(invalid("the checkpoint's model differs from its hash"));
     }
     let snapshot: crate::snapshot::Snapshot =
         serde_json::from_value(checkpoint.model).map_err(|e| invalid(e.to_string()))?;
-    let artifact = crate::d11_export::export_d11(&snapshot)?;
+    let tokenizer_sha256 = &checkpoint.lineage.config.tokenizer.sha256;
+    let artifact = crate::d11_export::export_with_tokenizer(&snapshot, Some(tokenizer_sha256))?;
     write_atomic(out, &artifact)?;
     Ok(serde_json::json!({
         "schema": "uor-r4.discrete-corpus-export/1",
-        "checkpoint_sha256": crate::corpus::sha256(&bytes),
+        "checkpoint_sha256": checkpoint_sha256,
         "model_sha256": checkpoint.model_sha256,
+        "tokenizer_sha256": tokenizer_sha256,
         "completed_batches": checkpoint.cursor.completed_batches,
         "accepted_updates": checkpoint.cursor.accepted_updates,
         "artifact_bytes": artifact.len(),
@@ -361,7 +426,8 @@ mod tests {
                 eval_every: 8,
                 checkpoint_every: 256,
                 progress_every: 32,
-                resume: true
+                resume: true,
+                parent: None,
             }
         );
         assert!(parse(&args(&["c.json", "out"])).is_err());
@@ -376,6 +442,20 @@ mod tests {
         ]))
         .is_err());
         assert!(parse(&args(&["c.json", "out", "--batches", "4", "--what"])).is_err());
+        let digest = "ab".repeat(32);
+        let input = [
+            "c.json",
+            "out",
+            "--batches",
+            "4",
+            "--from-checkpoint",
+            "parent.json",
+            &digest,
+        ];
+        let parent = parse(&args(&input)).unwrap().2.parent.unwrap();
+        assert_eq!(parent.path, PathBuf::from("parent.json"));
+        assert_eq!(parent.sha256, digest);
+        assert!(parse(&args(&input[..input.len() - 1])).is_err());
     }
 
     #[test]

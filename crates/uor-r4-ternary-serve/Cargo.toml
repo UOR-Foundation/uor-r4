@@ -1,0 +1,13 @@
+[package]
+name = "uor-r4-ternary-serve"
+license = "MIT"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Integer server for a float-trained ternary MatMul-free LM (D97): ternary layers as AND/popcount over activation bit planes, fixed-point Q16 state, no float, no softmax, no matmul"
+
+[dependencies]
+
+[[bin]]
+name = "ternary-serve"
+path = "src/main.rs"
