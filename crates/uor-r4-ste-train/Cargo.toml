@@ -1,0 +1,25 @@
+[package]
+name = "uor-r4-ste-train"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "D97 training-only module: float straight-through trainer for the MatMul-free LM (arXiv 2406.02528) with the forced CHARTER 3.2 substitutions; no serving crate may depend on it"
+
+[features]
+default = []
+cuda = ["candle-core/cuda"]
+
+[dependencies]
+candle-core = "=0.9.2"
+serde_json = "1.0"
+# Decodes generated ids to text for the story files; this crate is not a dependency of it.
+uor-r4-tokenizer = { path = "../uor-r4-tokenizer" }
+
+[[bin]]
+name = "ste-train"
+path = "src/main.rs"
+
+# Own workspace: the root workspace patches candle-core to a vendored copy whose CPU arithmetic and
+# CUDA matrix product return errors (third_party/candle-core-0.9.2/UOR-PATCH.md), so a float trainer
+# cannot run on it. This crate resolves the published candle-core 0.9.2 instead.
+[workspace]
