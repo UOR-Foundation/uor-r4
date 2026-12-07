@@ -707,4 +707,65 @@ mod tests {
         assert_eq!(chat.reply(&p_other, 6)?, fresh.reply(&p_other, 6)?);
         Ok(())
     }
+
+    #[test]
+    fn a_cancelled_or_replaced_stream_leaves_the_next_reply_unchanged() -> Result<()> {
+        let tokenizer = fixture_tokenizer();
+        let mut model = ButterflyV4Model::new(ButterflyV4Config {
+            vocab: 259,
+            dim: 16,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 2,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 4 },
+            seed: 43,
+        })
+        .map_err(|e| e.to_string())?;
+        for (i, v) in model.readout_emb.iter_mut().enumerate() {
+            *v = ((i % 19) as i16 - 9) * 16;
+        }
+        let artifact = model.to_bytes();
+        let chat = bound(&artifact, &tokenizer)?;
+        let (first, second) = (
+            br#"[{"role":"user","content":"One"}]"#,
+            br#"[{"role":"user","content":"Two, longer"}]"#,
+        );
+        let want = {
+            let fresh = bound(&artifact, &tokenizer)?;
+            fresh.reply(&fresh.encode(second)?, 6)?
+        };
+        let drain = |chat: &ChatModel| -> Result<Reply> {
+            let mut ids = Vec::new();
+            loop {
+                let batch = chat.step_reply_batch(2)?;
+                ids.extend(batch.ids);
+                if let Some(stop) = batch.stop {
+                    return Ok(Reply { ids, stop });
+                }
+            }
+        };
+
+        assert!(chat.step_reply_batch(1).is_err(), "no stream was started");
+        chat.start_reply(first, 6)?;
+        chat.step_reply_batch(1)?;
+        chat.cancel_reply();
+        assert!(chat.step_reply_batch(1).is_err(), "the stream was cancelled");
+        chat.start_reply(second, 6)?;
+        assert_eq!(drain(&chat)?, want);
+        assert!(chat.step_reply_batch(1).is_err(), "the stream was finished");
+
+        chat.start_reply(first, 6)?;
+        chat.step_reply_batch(1)?;
+        chat.start_reply(second, 6)?;
+        assert_eq!(drain(&chat)?, want);
+
+        // A refused start, and a prompt shorter than a cached one, change nothing either.
+        assert!(chat.start_reply(second, 0).is_err());
+        let prompt = chat.encode(second)?;
+        let short = &prompt[..prompt.len() - 2];
+        assert_eq!(chat.reply(short, 4)?, bound(&artifact, &tokenizer)?.reply(short, 4)?);
+        assert_eq!(chat.reply(&prompt, 6)?, want);
+        Ok(())
+    }
 }

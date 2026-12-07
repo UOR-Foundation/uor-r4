@@ -38,6 +38,7 @@ import {
     tokenizerLabel,
     validateTokenizerArtifact,
 } from './uor_tokenizer_artifact.js';
+import { loadIntegerEngine } from './uor_engine_kernel.js';
 
 const ENGINE_TAG = 'uor-r4-integer/serving-wasm';
 const LUT_MAGIC = 'UORLUT01';
@@ -91,12 +92,7 @@ function bumpSessionEpoch(conversationId) {
 async function ensureWasmLoaded() {
     if (!wasmInitPromise) {
         wasmInitPromise = (async () => {
-            const mod = await import('../../pkg/uor_r4_integer.js');
-            if (globalThis.__UOR_WASM_BYTES__) {
-                await mod.default({ module_or_path: globalThis.__UOR_WASM_BYTES__ });
-            } else {
-                await mod.default();
-            }
+            const mod = await loadIntegerEngine();
             wasmModule = mod;
             return mod;
         })().catch((error) => {
@@ -1049,7 +1045,8 @@ self.onmessage = async ({ data }) => {
 
             const allocAfter = wasmModule.allocEvents();
             const allocDelta = Number(allocAfter - allocBefore);
-            if (!hasTurnMemory && !job.cancelled && (sessionEpochs.get(convId) || 0) === startEpoch && sessions.has(convId)) {
+            // A stopped reply is saved too, so the conversation keeps what the user saw.
+            if (!hasTurnMemory && (sessionEpochs.get(convId) || 0) === startEpoch && sessions.has(convId)) {
                 const savedBytes = wasmModule.saveSession(activeHandle);
                 sessions.set(convId, {
                     bytes: new Uint8Array(savedBytes),

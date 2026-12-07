@@ -17,9 +17,11 @@ name: serving
 # shows on the PR but does not block the merge queue. Merge groups are not run,
 # because a check no ruleset requires blocks nothing there.
 #
-# It compiles and runs host unit tests only. It does not run wasm-pack, the Studio
-# build, or any model, so it adds no model or benchmark claim; the browser parity
-# check stays web/studio/verify_butterfly_v4_parity.mjs.
+# It compiles, runs host unit tests and the Studio's engine-worker tests, and checks in
+# Node that the SIMD128 engine build is bit-identical to the scalar one. It does not
+# run wasm-pack, the Studio build, or any trained model, so it adds no model or
+# benchmark claim; the browser parity check stays
+# web/studio/verify_butterfly_v4_parity.mjs.
 on:
   pull_request:
     paths:
@@ -33,6 +35,13 @@ on:
       - 'Cargo.toml'
       - 'third_party/arrayref/**'
       - 'web/studio/build_serve_wasm.sh'
+      - 'web/studio/verify_wasm_simd_parity.mjs'
+      - 'web/studio/assets/js/**'
+      - 'web/studio/foundry/studio/shell/uor-r4-runtime.mjs'
+      - 'web/studio/foundry/studio/tools/butterfly_v4_worker.test.mjs'
+      - 'web/studio/foundry/studio/tools/butterfly_catalog_entry.test.mjs'
+      - 'web/studio/foundry/studio/tools/reader_model_entry.test.mjs'
+      - 'scripts/audit_zero_matmul_wasm.py'
       - 'Cargo.lock'
       - 'rust-toolchain.toml'
       - '.github/workflows/serving.yml'
@@ -85,17 +94,38 @@ jobs:
           cargo build --release --locked -p uor-r4-integer
           --features chat-client,butterfly-v4-client --bin uor-chat
 
-      - name: Build the Studio WASM library (wasm32, reader-serving,butterfly-v4-serving)
+      - name: Build the Studio WASM library, SIMD128 and scalar (wasm32, reader-serving,butterfly-v4-serving)
         env:
           CARGO_TARGET_DIR: local/serving-target
-          # The same flag build_serve_wasm.sh passes to wasm-pack. It replaces the
-          # wasm32 rustflags in .cargo/config.toml (+simd128, stack size), exactly as
-          # in that script; do not drop it, or CI builds a different binary.
-          RUSTFLAGS: '-C target-feature=-simd128'
+          # As build_serve_wasm.sh passes to wasm-pack; do not drop it, or CI builds
+          # a different binary.
+          CARGO_PROFILE_RELEASE_LTO: thin
+        shell: bash
+        run: |
+          set -euo pipefail
+          for simd in + -; do
+            # RUSTFLAGS replaces the wasm32 rustflags in .cargo/config.toml, exactly
+            # as in that script.
+            RUSTFLAGS="-C target-feature=${simd}simd128 -C link-arg=-zstack-size=8388608" \
+              cargo build --release --locked --lib -p uor-r4-integer \
+              --target wasm32-unknown-unknown \
+              --features reader-serving,butterfly-v4-serving
+          done
+
+      - name: SIMD128 and scalar engine kernels are bit-identical
+        env:
+          CARGO_TARGET_DIR: local/serving-target
+        run: node web/studio/verify_wasm_simd_parity.mjs
+
+      - name: Studio engine-worker and runtime tests
         run: >
-          cargo build --release --locked --lib -p uor-r4-integer
-          --target wasm32-unknown-unknown
-          --features reader-serving,butterfly-v4-serving
+          node --test
+          web/studio/foundry/studio/tools/butterfly_v4_worker.test.mjs
+          web/studio/foundry/studio/tools/butterfly_catalog_entry.test.mjs
+          web/studio/foundry/studio/tools/reader_model_entry.test.mjs
+
+      - name: WASM instruction auditor self-test
+        run: python3 scripts/audit_zero_matmul_wasm.py --self-test
 
       - name: Check each listed serving and client feature (library and binaries)
         env:

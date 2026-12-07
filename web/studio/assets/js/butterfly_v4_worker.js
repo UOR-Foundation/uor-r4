@@ -17,8 +17,13 @@
 //   generate    payload { messages: [{ role, content }], cap }
 //               -> { action: 'generate_complete', id, promptIds, ids, stop, bytes, fullText,
 //                    tokenCount, durationSec, tps, checkpointSha256, tokenizerSha256 }
+//               With `stream: true`, `stream_token` messages come first; a stopped or replaced reply
+//               completes with `stop: 'cancelled'` and what it had.
+//   stop        payload { targetId? } -> { action: 'stopped', id }
 //   release     -> { action: 'released', id }
 // A failure answers `<action>_error` with `error`.
+
+import { loadIntegerEngine } from './uor_engine_kernel.js';
 
 let wasmModule = null;
 let wasmInitPromise = null;
@@ -29,12 +34,7 @@ let activeJob = null;
 async function ensureWasmLoaded() {
     if (!wasmInitPromise) {
         wasmInitPromise = (async () => {
-            const mod = await import('../../pkg/uor_r4_integer.js');
-            if (globalThis.__UOR_WASM_BYTES__) {
-                await mod.default({ module_or_path: globalThis.__UOR_WASM_BYTES__ });
-            } else {
-                await mod.default();
-            }
+            const mod = await loadIntegerEngine();
             if (typeof mod.loadButterflyV4 !== 'function' || typeof mod.replyButterflyV4 !== 'function') {
                 throw new Error('this engine build has no Butterfly V4 exports (build with --features butterfly-v4-serving)');
             }
@@ -64,6 +64,16 @@ function release() {
     bound = null;
 }
 
+// Ends the streamed reply in progress, if any. The engine holds one stream per model, so the stream
+// is cleared here, before anything else can use the engine, and never later by the ended job: by
+// then the stream may be another reply's, or the model gone.
+function endActiveJob() {
+    if (!activeJob) return;
+    activeJob.cancelled = true;
+    activeJob = null;
+    wasmModule.cancelButterflyV4?.(handle);
+}
+
 const now = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
 
 async function onMessage(data) {
@@ -75,6 +85,7 @@ async function onMessage(data) {
             const tokenizer = toBytes(payload.tokenizer, 'tokenizer');
             const checkpointSha256 = String(payload.checkpointSha256 || '');
             const tokenizerSha256 = String(payload.tokenizerSha256 || '');
+            endActiveJob();
             release();
             // The engine refuses either file when its SHA-256 is not the pin.
             handle = mod.loadButterflyV4(checkpoint, checkpointSha256, tokenizer, tokenizerSha256);
@@ -98,14 +109,14 @@ async function onMessage(data) {
         }
         if (action === 'stop') {
             if (activeJob && (!payload?.targetId || activeJob.id === payload.targetId)) {
-                activeJob.cancelled = true;
+                endActiveJob();
             }
             self.postMessage({ action: 'stopped', id });
             return;
         }
         if (action === 'generate') {
             if (handle === null) throw new Error('no Butterfly V4 model is loaded');
-            if (activeJob) activeJob.cancelled = true;
+            endActiveJob();
             const messages = Array.isArray(payload.messages) ? payload.messages : [];
             const json = new TextEncoder().encode(
                 JSON.stringify(messages.map((m) => ({ role: String(m.role), content: String(m.content) }))),
@@ -184,9 +195,6 @@ async function onMessage(data) {
                     await new Promise((r) => setTimeout(r, 0));
                 }
 
-                if (job.cancelled && typeof wasmModule.cancelButterflyV4 === 'function') {
-                    wasmModule.cancelButterflyV4(handle);
-                }
                 fullText += streamDecoder.decode();
                 const bytes = new Uint8Array(totalBytes);
                 let offset = 0;
@@ -211,12 +219,13 @@ async function onMessage(data) {
                     tokenizerSha256: started.tokenizer_sha256,
                 });
             } finally {
-                if (activeJob === job) activeJob = null;
+                // Still this job's engine stream: finished, or failed partway. Clearing it is safe.
+                if (activeJob === job) endActiveJob();
             }
             return;
         }
         if (action === 'release') {
-            if (activeJob) activeJob.cancelled = true;
+            endActiveJob();
             release();
             self.postMessage({ action: 'released', id });
             return;

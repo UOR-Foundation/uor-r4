@@ -93,7 +93,8 @@ Labels: **proof**, **measurement**, **hypothesis**. See [`docs/formal_vocabulary
 
 1. **Load the static Studio.** The charter places it at `/studio` on the documentation site.
 2. **Download one `UORLUT01` file, verify its SHA-256, and cache it in browser storage.** A release pin identifies the model; explicit loads verify both artifact and tokenizer digests and store them in OPFS/IndexedDB for offline reuse.
-3. **Start the integer engine in a Web Worker.** The worker loads `pkg/uor_r4_integer.js` and calls
+3. **Start the integer engine in a Web Worker.** The worker loads `pkg/uor_r4_integer.js` (or
+   `pkg/uor_r4_integer_scalar.js` in a browser without WASM SIMD128) and calls
    `init` and `loadStack` on the model bytes.
 4. **Generate.** Each token calls `step`. The D11 engine uses integer arithmetic; integer multiply
    and divide are allowed, while floats, transcendentals and dense matmul stay banned. Accepted-model

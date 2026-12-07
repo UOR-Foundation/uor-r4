@@ -431,7 +431,7 @@ async function handleLoadV13(id, payload) {
       }
     }
 
-    // Fast path: when pack_seal.json covers every pack and zero-read OPFS stat matches sizes,
+    // Fast path: when pack_seal.json covers every pack (each size is checked as it is read),
     // mount all packs in a single OPFS read pass (~50% less I/O, no redundant SHA-256 hashing).
     const sealCoversAll =
       sealMap &&
@@ -441,6 +441,7 @@ async function handleLoadV13(id, payload) {
         return sealed && sealed.byte_length === pack.byte_length && sealed.sha256 === pack.sha256;
       });
     if (sealCoversAll) {
+      let nextHitPromise = null;
       try {
         mountedContainerSha = null;
         mountedModelId = null;
@@ -450,7 +451,7 @@ async function handleLoadV13(id, payload) {
         }
         emitProgress('mounting');
         let pushedSealed = 0;
-        let nextHitPromise = orderedPacks.length > 0 ? cacheRead(containerSha, orderedPacks[0].file) : null;
+        nextHitPromise = orderedPacks.length > 0 ? cacheRead(containerSha, orderedPacks[0].file) : null;
         for (let packIdx = 0; packIdx < orderedPacks.length; packIdx += 1) {
           throwIfCancelled();
           const pack = orderedPacks[packIdx];
@@ -521,6 +522,8 @@ async function handleLoadV13(id, payload) {
         });
         return;
       } catch (sealedErr) {
+        // Let the read-ahead close its exclusive OPFS handle before the pack is opened again below.
+        await nextHitPromise;
         if (sealedErr?.name === 'AbortError' || loadCtrl.signal.aborted) {
           throw sealedErr;
         }
@@ -927,6 +930,7 @@ async function handleGenerateV13(id, payload) {
   let lastTtftMs = null;
   let lastTps = null;
   let decodeStartMs = null;
+  let lastProgressEmitted = 0;
   let turnEndedInWasm = false;
   const runPromise = (async () => {
     try {
@@ -982,7 +986,9 @@ async function handleGenerateV13(id, payload) {
             ttftMs: lastTtftMs,
             tokensPerSec: lastTps,
           });
-          if (emitted % 8 === 0 || last.status === 'done') {
+          // A slice can emit several tokens, so count from the last report, not by multiples.
+          if (emitted - lastProgressEmitted >= 8 || last.status === 'done') {
+            lastProgressEmitted = emitted;
             self.postMessage({
               id,
               action: 'v13_progress',

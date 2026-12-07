@@ -373,7 +373,11 @@ test('parsePrismTags supports <prism-search-replace> XML/git-style hunks, blocks
 
 test('Stage 4 single-pass mount, prefill/TPS telemetry, 1.7B non-eviction prewarm guard, dynamic home budget, and zero python build script', () => {
   const workerSrc = fs.readFileSync(join(shellDir, 'uor-v13-worker.mjs'), 'utf8');
-  assert.match(workerSrc, /async function cacheStat\(/);
+  // One OPFS open per pack: the size is checked on the bytes read, and a failed sealed mount waits
+  // for its read-ahead before the packs are opened again.
+  assert.doesNotMatch(workerSrc, /cacheStat/);
+  assert.match(workerSrc, /hit\.bytes\.byteLength !== pack\.byte_length/);
+  assert.match(workerSrc, /catch \(sealedErr\) \{[\s\S]{0,160}?await nextHitPromise;/);
   assert.match(workerSrc, /const sealCoversAll =/);
   assert.match(workerSrc, /const MAX_STREAM_MOUNT_BUFFERED_PACKS = 3;/);
   assert.match(workerSrc, /const pendingMountPacks = new Map\(\);/);
@@ -1166,6 +1170,7 @@ test('Stage A5 detectWasmCapabilities probes pure-integer WASM SIMD128 safely an
   assert.equal(caps.wasmSupported, true);
   assert.equal(caps.simd128IntegerSupported, true);
   assert.equal(caps.activeIntegerKernel, 'wasm-scalar-integer');
+  assert.equal(caps.integerEngineKernel, 'wasm-simd128-integer');
   assert.equal(caps.plannedSimdKernel, 'wasm-simd128-integer-b4');
   assert.equal(caps.vtensorQuarantined, true);
   assert.deepEqual(uorR4.getStatus().wasmCapabilities, caps);
@@ -1173,6 +1178,7 @@ test('Stage A5 detectWasmCapabilities probes pure-integer WASM SIMD128 safely an
   const noWasm = uorR4.detectWasmCapabilities({ webAssembly: null, globalScope: {} });
   assert.equal(noWasm.wasmSupported, false);
   assert.equal(noWasm.simd128IntegerSupported, false);
+  assert.equal(noWasm.integerEngineKernel, 'wasm-scalar-integer');
   assert.equal(noWasm.vtensorQuarantined, true);
 
   const throwingWasm = uorR4.detectWasmCapabilities({

@@ -285,6 +285,15 @@ pub(super) mod tests {
             vec![8, 9, 61, 3, 1]
         );
         assert!(model.question_reply(&[0, 64], 8).is_err());
+        // The one-pass reply gives the same tokens, the reader's own form flag and the same refusals.
+        let reader = model.question_reader().unwrap();
+        for (asked, limit) in [(&prompt[..], 8), (&prompt[..], 2), (&prompt[..3], 8)] {
+            let (tokens, form_held) = model.question_reply_with_form(asked, limit).unwrap();
+            assert_eq!(tokens, model.question_reply(asked, limit).unwrap());
+            assert_eq!(form_held, reader.asked.reply(&reader.ladder, asked, limit).1);
+        }
+        assert!(model.question_reply_with_form(&[0, 64], 8).is_err());
+        assert!(plain.question_reply_with_form(&prompt, 8).is_err());
         // The parent's own tables are the parent's.
         assert_eq!(model.shape().vocabulary, plain.shape().vocabulary);
 

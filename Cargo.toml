@@ -115,7 +115,3 @@ opt-level = 3
 [profile.test.package.uor-r4-native-vector]
 opt-level = 3
 
-[profile.release]
-lto = "thin"
-
-

@@ -5112,7 +5112,7 @@ pub struct ButterflyV4Prepared {
 }
 
 #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-mod wasm_simd {
+pub(crate) mod wasm_simd {
     use core::arch::wasm32::*;
     use super::{ACT_CLAMP, Q12_SHIFT, Q15_HALF, Q15_SHIFT};
 
@@ -5142,7 +5142,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn norm2_and_max_abs(x: &[i32]) -> (u64, u32) {
+    pub(crate) fn norm2_and_max_abs(x: &[i32]) -> (u64, u32) {
         let mut norm2_v = i64x2_splat(0);
         let mut max_v = u32x4_splat(0);
         let mut chunks = x.chunks_exact(4);
@@ -5171,7 +5171,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn max_abs_i32(x: &[i32]) -> u32 {
+    pub(crate) fn max_abs_i32(x: &[i32]) -> u32 {
         let mut max_v = u32x4_splat(0);
         let mut chunks = x.chunks_exact(4);
         for c in &mut chunks {
@@ -5191,7 +5191,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn butterfly_stage_noclamp(
+    pub(crate) fn butterfly_stage_noclamp(
         s: usize,
         x: &mut [i32],
         shears: &[i16],
@@ -5302,7 +5302,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn butterfly_forward_noclamp(
+    pub(crate) fn butterfly_forward_noclamp(
         x: &mut [i32],
         shears: &[i16],
         betas: &[i16],
@@ -5322,7 +5322,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn diag_scale_q12_inplace(out: &mut [i32], diag_q12: &[i16]) {
+    pub(crate) fn diag_scale_q12_inplace(out: &mut [i32], diag_q12: &[i16]) {
         let half = i64x2_splat(1i64 << (Q12_SHIFT - 1));
         let lo_clamp = i32x4_splat(-ACT_CLAMP);
         let hi_clamp = i32x4_splat(ACT_CLAMP);
@@ -5342,7 +5342,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn shift_mix_finalize(acc: &[i64], dst: &mut [i32]) {
+    pub(crate) fn shift_mix_finalize(acc: &[i64], dst: &mut [i32]) {
         let half = i64x2_splat(Q15_HALF);
         let lo64 = i64x2_splat(-i64::from(ACT_CLAMP));
         let hi64 = i64x2_splat(i64::from(ACT_CLAMP));
@@ -5367,7 +5367,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn reglu_forward_slice(u: &mut [i32], g: &[i32]) {
+    pub(crate) fn reglu_forward_slice(u: &mut [i32], g: &[i32]) {
         let zero = i32x4_splat(0);
         let half = i64x2_splat(Q15_HALF);
         let lo64 = i64x2_splat(-i64::from(ACT_CLAMP));
@@ -5395,7 +5395,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn add_clamp_slice(dst: &mut [i32], src: &[i32]) {
+    pub(crate) fn add_clamp_slice(dst: &mut [i32], src: &[i32]) {
         let lo = i32x4_splat(-ACT_CLAMP);
         let hi = i32x4_splat(ACT_CLAMP);
         let mut dc = dst.chunks_exact_mut(4);
@@ -5410,7 +5410,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn diag_scale_q12_norm2(shared: &[i32], diag_q12: &[i16], out: &mut [i32]) -> u64 {
+    pub(crate) fn diag_scale_q12_norm2(shared: &[i32], diag_q12: &[i16], out: &mut [i32]) -> u64 {
         let half = i64x2_splat(1i64 << (Q12_SHIFT - 1));
         let lo_clamp = i32x4_splat(-ACT_CLAMP);
         let hi_clamp = i32x4_splat(ACT_CLAMP);
@@ -5446,7 +5446,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn rmsnorm_scale_i64(x: &[i32], gain_q12: &[i16], y: &mut [i32], inv_rms_i64: i64) {
+    pub(crate) fn rmsnorm_scale_i64(x: &[i32], gain_q12: &[i16], y: &mut [i32], inv_rms_i64: i64) {
         let inv_v = i64x2_splat(inv_rms_i64);
         let half_37 = i64x2_splat(1i64 << 36);
         let lo_clamp = i32x4_splat(-ACT_CLAMP);
@@ -5472,7 +5472,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn dot_i32_i16_raw(h: &[i32], row: &[i16]) -> i64 {
+    pub(crate) fn dot_i32_i16_raw(h: &[i32], row: &[i16]) -> i64 {
         let mut acc = i64x2_splat(0);
         let mut hc = h.chunks_exact(8);
         let mut rc = row.chunks_exact(8);
@@ -5496,7 +5496,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn dot_4_rows_i32_i16_raw(h: &[i32], rows4: &[i16], dim: usize) -> [i64; 4] {
+    pub(crate) fn dot_4_rows_i32_i16_raw(h: &[i32], rows4: &[i16], dim: usize) -> [i64; 4] {
         let r0 = &rows4[0..dim];
         let r1 = &rows4[dim..2 * dim];
         let r2 = &rows4[2 * dim..3 * dim];
@@ -5559,7 +5559,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn pkm_accumulate_row(dst_slice: &mut [i32], row: &[i16], w: i32) {
+    pub(crate) fn pkm_accumulate_row(dst_slice: &mut [i32], row: &[i16], w: i32) {
         let w_v = i32x4_splat(w);
         let half_v = i32x4_splat(Q15_HALF as i32);
         let lo_clamp = i32x4_splat(-ACT_CLAMP);
@@ -5580,7 +5580,7 @@ mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(super) fn shift_mix_accum(acc: &mut [i64], w_slice: &[i16], v_slice: &[i32], init: bool) {
+    pub(crate) fn shift_mix_accum(acc: &mut [i64], w_slice: &[i16], v_slice: &[i32], init: bool) {
         let mut ac = acc.chunks_exact_mut(4);
         let mut wc = w_slice.chunks_exact(4);
         let mut vc = v_slice.chunks_exact(4);

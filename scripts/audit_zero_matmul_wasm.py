@@ -29,8 +29,10 @@ checked-out HEAD is not evidence of the commit that built the artifact.
 
 Since D80 and D81 (CHARTER §3.6) the stack's serving surface
 (`SERVING_WASM_SYMBOLS`) may use Class I and Class II: they are counted and
-reported, and its symbols fail only on Class III, unclassified (SIMD included)
-or decode findings. Every other symbol keeps the zero-multiply rule.
+reported, and its symbols fail only on Class III, unclassified or decode
+findings. The same holds for `BUTTERFLY_V4_WASM_SYMBOLS` (`--butterfly-v4`).
+SIMD128 is classified by sub-opcode: integer multiplies are Class I, float lanes
+Class III, other integer ones allowed, and an unknown one is unclassified. Every other symbol keeps the zero-multiply rule.
 
 A passing result is a scoped static measurement of the named symbols in one
 artifact. It is not a serving-runtime qualification.
@@ -578,9 +580,9 @@ BUTTERFLY_V4_WASM_SYMBOLS = [
 
 MANDATORY_WASM_SYMBOLS = LEGACY_WASM_SYMBOLS + SERVING_WASM_SYMBOLS
 
-# D80 and D81 (CHARTER §3.6): the stack's served step may use the integer multiply and divide.
+# D80 and D81 (CHARTER §3.6): the served step may use the integer multiply and divide.
 # Only its serving surface gets the allowance; the legacy symbols keep the zero-multiply rule,
-# and float, unclassified (SIMD included) and decode findings fail every symbol.
+# and float, unclassified (unknown SIMD included) and decode findings fail every symbol.
 INTEGER_MUL_DIV_ALLOWED = {name for name, _ in SERVING_WASM_SYMBOLS + BUTTERFLY_V4_WASM_SYMBOLS}
 
 

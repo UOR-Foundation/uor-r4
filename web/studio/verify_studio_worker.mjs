@@ -30,9 +30,14 @@ function assert(cond, msg) {
     }
 }
 
+// UOR_INTEGER_KERNEL=scalar checks the build that browsers without SIMD128 get.
+const scalar = process.env.UOR_INTEGER_KERNEL === 'scalar';
+const engineName = scalar ? 'uor_r4_integer_scalar' : 'uor_r4_integer';
+if (scalar) WebAssembly.validate = () => false;
+
 function ensureWasmAndSyntheticStack() {
-    const wasmFile = process.env.UOR_WASM_PATH || resolve(pkgDir, 'uor_r4_integer_bg.wasm');
-    const jsFile = resolve(dirname(wasmFile), 'uor_r4_integer.js');
+    const wasmFile = process.env.UOR_WASM_PATH || resolve(pkgDir, `${engineName}_bg.wasm`);
+    const jsFile = resolve(dirname(wasmFile), `${engineName}.js`);
     const stackFile = process.env.UOR_STACK_PATH || resolve(pkgDir, 'synthetic-stack.lut');
     const cargoBin = existsSync(`${process.env.HOME}/.cargo/bin/cargo`) ? `${process.env.HOME}/.cargo/bin/cargo` : 'cargo';
     const wasmPackBin = existsSync(`${process.env.HOME}/.cargo/bin/wasm-pack`) ? `${process.env.HOME}/.cargo/bin/wasm-pack` : 'wasm-pack';
@@ -41,8 +46,8 @@ function ensureWasmAndSyntheticStack() {
         mkdirSync(dirname(wasmFile), { recursive: true });
         execFileSync(
             wasmPackBin,
-            ['build', resolve(repoRoot, 'crates/uor-r4-integer'), '--target', 'web', '--no-opt', '--out-dir', dirname(wasmFile), '--', '--features', 'reader-serving,butterfly-v4-serving'],
-            { env: { ...process.env, CARGO_TARGET_DIR: targetDir, RUSTFLAGS: '-C target-feature=+simd128 -C link-arg=-zstack-size=8388608' }, stdio: 'inherit' },
+            ['build', resolve(repoRoot, 'crates/uor-r4-integer'), '--target', 'web', '--no-opt', '--out-dir', dirname(wasmFile), '--out-name', engineName, '--', '--features', 'reader-serving,butterfly-v4-serving'],
+            { env: { ...process.env, CARGO_TARGET_DIR: targetDir, CARGO_PROFILE_RELEASE_LTO: 'thin', RUSTFLAGS: `-C target-feature=${scalar ? '-' : '+'}simd128 -C link-arg=-zstack-size=8388608` }, stdio: 'inherit' },
         );
     }
     if (!existsSync(stackFile)) {
@@ -1189,6 +1194,45 @@ assert(
     `mid-generation close/reset corrupted stream: ${JSON.stringify(genRaceDone.tokenIds)}`,
 );
 
+// 5a. A prompt fed through `prefillStack` ends in the state its tokens give one `step` at a time,
+// and the conversation that stays in the engine between turns gives what a restored one gives.
+const engineModule = await import(pathToFileURL(resolve(__dirname, `pkg/${engineName}.js`)).href);
+const stepped = engineModule.loadStack(new Uint8Array(stackBytes));
+const prefilled = engineModule.loadStack(new Uint8Array(stackBytes));
+const longPrompt = Uint32Array.from({ length: 24 }, (_, i) => (i * 7 + 3) % 40);
+let lastStep;
+for (const tok of longPrompt) lastStep = engineModule.step(stepped, tok);
+assert(
+    JSON.stringify([...engineModule.prefillStack(prefilled, longPrompt, false)]) === JSON.stringify([...lastStep])
+        && Buffer.from(engineModule.saveSession(prefilled)).equals(Buffer.from(engineModule.saveSession(stepped))),
+    'prefillStack must leave the state and the last output that step gives',
+);
+const runTurn = async (conversationId, id, tokenIds, max) => {
+    await sendToWorker({ action: 'generate', id, payload: { conversationId, tokenIds, options: { max_new_tokens: max } } });
+    return (await waitForMessage((m) => m.action === 'generate_complete' && m.id === id)).tokenIds;
+};
+const turnA = await runTurn('conv_elide', 'elide_1', [...longPrompt], 8);
+const turnB = await runTurn('conv_elide', 'elide_2', [5, 6, 7], 8);
+await runTurn('conv_restore', 'restore_1', [...longPrompt], 8);
+await runTurn('conv_between', 'restore_between', [9, 9], 4);
+const turnBRestored = await runTurn('conv_restore', 'restore_2', [5, 6, 7], 8);
+assert(turnA.length === 8 && JSON.stringify(turnB) === JSON.stringify(turnBRestored), 'a turn continued in the engine differs from one restored');
+
+// 5a'. A stopped reply stays in its conversation.
+const stopRun = sendToWorker({
+    action: 'generate', id: 'gen_stop', payload: { conversationId: 'conv_stop', tokenIds: PROMPT, options: { max_new_tokens: 32 } },
+});
+await waitForMessage((m) => m.action === 'stream_token' && m.id === 'gen_stop' && m.tokenCount === 8);
+await sendToWorker({ action: 'cancel', id: 'stop_it' });
+await stopRun;
+const stopped = await waitForMessage((m) => m.action === 'generate_complete' && m.id === 'gen_stop');
+assert(stopped.stoppedBy === 'cancelled' && stopped.tokenCount < 32, `the reply was not stopped: ${JSON.stringify(stopped)}`);
+await sendToWorker({ action: 'export_session', payload: { conversationId: 'conv_stop' } });
+const stopSaved = await waitForMessage((m) => m.action === 'session_exported' && m.conversationId === 'conv_stop');
+assert(stopSaved.lastToken === stopped.tokenIds.at(-1), 'a stopped reply must be saved in its conversation');
+const resumed = await runTurn('conv_stop', 'gen_resume', [stopped.tokenIds.at(-1)], 32 - stopped.tokenCount);
+assert(JSON.stringify([...stopped.tokenIds, ...resumed]) === JSON.stringify(EXPECTED_32), 'a stopped reply must continue where it ended');
+
 // 5b. Verify worker reload re-binding: reloading with `tokenizerArtifact: false`
 // drops to the explicit unbound stand-in label without stale per-worker cache,
 // and reloading again restores the bound `byte-bpe` tokenizer label.
@@ -1270,7 +1314,7 @@ assert(
 // 7. Discrete models are owned by their WASM slot and freed on reload (#4372).
 // The worker's glue module is the same instance imported here, so its exports
 // and linear memory are the ones the worker uses.
-const glue = await import(pathToFileURL(resolve(__dirname, 'pkg/uor_r4_integer.js')).href);
+const glue = await import(pathToFileURL(resolve(__dirname, `pkg/${engineName}.js`)).href);
 const glueWasm = await glue.default({ module_or_path: wasmBytes });
 let unknownUnloadRefused = false;
 try {
@@ -1314,6 +1358,7 @@ assert(remoteRequests.length === 0, `expected 0 remote requests, got ${JSON.stri
 console.log(JSON.stringify({
     verdict: 'ALL STUDIO WORKER CHECKS PASSED',
     engine: runtimeMsg.engine,
+    integerKernel: scalar ? 'scalar' : 'simd128',
     statusChip: 'pre-alpha / M1 complete / 1 of 8 milestones',
     modelSourceOptions: ['UOR-R4 Qwen3-0.6B Foundry (WASM)', 'Custom AI API Endpoint'],
     studioReadyMarker: 'Foundry uor-r4-runtime + uor-v13-worker',
@@ -1325,6 +1370,8 @@ console.log(JSON.stringify({
     checkpointBytes16: exportedMsg.bytes.byteLength,
     saveRestoreBitIdentical: true,
     midGenCloseResetGuarded: true,
+    batchedPrefillMatchesSteps: true,
+    stoppedReplyKept: true,
     trapSelfTestHits: 6,
     remoteRequests: remoteRequests.length,
     unknownDiscreteUnloadRefused: unknownUnloadRefused,
