@@ -5,11 +5,15 @@
 //! ids after the given prefix ids.
 
 use std::io::Write;
-use uor_r4_ternary_serve::{decode, Model};
+use uor_r4_ternary_serve::{decode, decode_with, Model, THREADS};
 
 fn main() -> Result<(), String> {
     let a: Vec<String> = std::env::args().collect();
     let usage = "usage: ternary-serve logits MODEL IDS.u32 OUT.i64 | decode MODEL CAP greedy|norep3 ID...";
+    // TERNARY_SERVE_THREADS=N: split each ternary layer's rows over N threads (same integers).
+    if let Some(n) = std::env::var("TERNARY_SERVE_THREADS").ok().and_then(|v| v.parse::<usize>().ok()) {
+        THREADS.store(n, std::sync::atomic::Ordering::Relaxed);
+    }
     let model = |p: &String| Model::from_bytes(&std::fs::read(p).map_err(|e| format!("{p}: {e}"))?);
     match a.get(1).map(String::as_str) {
         Some("logits") if a.len() == 5 => {
@@ -35,7 +39,12 @@ fn main() -> Result<(), String> {
             };
             let prefix: Vec<u32> = a[5..].iter().map(|s| s.parse().map_err(|_| format!("{s} is not an id"))).collect::<Result<_, _>>()?;
             let t0 = std::time::Instant::now();
-            let (ids, stop) = decode(&m, &prefix, cap, norep3)?;
+            // TERNARY_SERVE_EOS=N: a vocabulary whose end token is N and that has no BOS id to skip.
+            let (ids, stop) = match std::env::var("TERNARY_SERVE_EOS").ok().map(|v| v.parse::<u32>()) {
+                None => decode(&m, &prefix, cap, norep3)?,
+                Some(Ok(eos)) => decode_with(&m, &prefix, cap, norep3, eos, None)?,
+                Some(Err(_)) => return Err("TERNARY_SERVE_EOS is not an id".to_owned()),
+            };
             let ms = t0.elapsed().as_millis().max(1);
             println!("STOP: {stop}; NEW TOKENS: {}; MS: {ms}; TOKENS_PER_S: {}", ids.len(), (prefix.len() + ids.len()) as u128 * 1000 / ms);
             println!("NEW IDS: {ids:?}");

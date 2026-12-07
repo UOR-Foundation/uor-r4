@@ -56,6 +56,9 @@ pub fn rswish(x: i64) -> i64 {
     (x * rgate(x) + (1 << 15)) >> 16
 }
 
+/// Threads a ternary layer may split its rows over (1 = none). Set once by the binary.
+pub static THREADS: std::sync::atomic::AtomicUsize = std::sync::atomic::AtomicUsize::new(1);
+
 pub struct Ternary {
     pub n_in: usize,
     pub n_out: usize,
@@ -85,7 +88,25 @@ impl Ternary {
             }
         }
         let k = i128::from(m) * i128::from(self.scale_q32);
-        for (r, o) in out.iter_mut().enumerate() {
+        let threads = THREADS.load(std::sync::atomic::Ordering::Relaxed).max(1);
+        if threads > 1 && self.n_out >= 2 * threads {
+            // Rows are independent, so any split gives the same integers as the single-thread loop.
+            let per = self.n_out.div_ceil(threads);
+            let planes = &planes;
+            std::thread::scope(|sc| {
+                for (c, chunk) in out.chunks_mut(per).enumerate() {
+                    sc.spawn(move || self.rows(c * per, planes, k, chunk));
+                }
+            });
+        } else {
+            self.rows(0, &planes, k, out);
+        }
+    }
+
+    /// Rows `first..first + out.len()` of the product against the eight activation bit planes.
+    fn rows(&self, first: usize, planes: &[u64], k: i128, out: &mut [i64]) {
+        for (i, o) in out.iter_mut().enumerate() {
+            let r = first + i;
             let (p, n) = (&self.pos[r * self.words..(r + 1) * self.words], &self.neg[r * self.words..(r + 1) * self.words]);
             let mut s = 0i64;
             for b in 0..8 {
@@ -259,6 +280,13 @@ impl Model {
 /// would complete an already written trigram is skipped. Ties go to the lower id. Returns the new ids
 /// and why it stopped (`eos`, `cap` or `no_candidate`).
 pub fn decode(m: &Model, prefix: &[u32], cap: usize, norep3: bool) -> Result<(Vec<u32>, &'static str), String> {
+    decode_with(m, prefix, cap, norep3, 1, Some(0))
+}
+
+/// `decode` for another vocabulary layout: `eos` ends the reply and `never`, if given, is an id that is
+/// never written (a BOS). With `never` absent every id is a candidate, as in a vocabulary whose only
+/// special id is its end token.
+pub fn decode_with(m: &Model, prefix: &[u32], cap: usize, norep3: bool, eos: u32, never: Option<u32>) -> Result<(Vec<u32>, &'static str), String> {
     let mut st = m.new_state();
     let mut z = vec![0i64; m.vocab];
     for &t in prefix {
@@ -268,17 +296,17 @@ pub fn decode(m: &Model, prefix: &[u32], cap: usize, norep3: bool) -> Result<(Ve
     for _ in 0..cap {
         let n = out.len();
         let banned = |t: u32| norep3 && n >= 2 && out.windows(3).any(|w| w[0] == out[n - 2] && w[1] == out[n - 1] && w[2] == t);
-        let mut next = 0u32;
-        for t in 1..m.vocab as u32 {
-            if !banned(t) && (next == 0 || z[t as usize] > z[next as usize]) {
-                next = t;
+        let mut best: Option<u32> = None;
+        for t in 0..m.vocab as u32 {
+            if Some(t) != never && !banned(t) && best.map_or(true, |b| z[t as usize] > z[b as usize]) {
+                best = Some(t);
             }
         }
-        if next == 1 {
-            return Ok((out, "eos"));
-        }
-        if next == 0 {
+        let Some(next) = best else {
             return Ok((out, "no_candidate"));
+        };
+        if next == eos {
+            return Ok((out, "eos"));
         }
         out.push(next);
         m.step(next, &mut st, &mut z)?;

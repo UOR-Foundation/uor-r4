@@ -121,13 +121,14 @@ fn cmd_train(a: &Args) -> Res<()> {
     let evaluate = |m: &Model| -> Res<(f64, f64)> {
         let mut rng = Rng(0xE7A1);
         let (mut ls, mut acc) = (0.0, 0.0);
-        for _ in 0..8 {
-            let (x, y) = batch(&held, 64, seq, &mut rng, &dev)?;
+        // 512 held-out windows in 64 batches of 8: the forward keeps its graph, so 64 at once does not fit.
+        for _ in 0..64 {
+            let (x, y) = batch(&held, 8, seq, &mut rng, &dev)?;
             let (l, z) = loss_of(m, &x, &y, Mode::Ste, rec)?;
             ls += scalar(&l.detach())?;
             acc += scalar(&z.detach().argmax(D::Minus1)?.eq(&y)?.to_dtype(DType::F32)?.mean_all()?)?;
         }
-        Ok((ls / 8.0, acc / 8.0))
+        Ok((ls / 64.0, acc / 64.0))
     };
     let mut rng = Rng(seed ^ 0xDA7A);
     let (t0, budget) = (Instant::now(), minutes * 60.0);
@@ -150,9 +151,12 @@ fn cmd_train(a: &Args) -> Res<()> {
             println!("{}", serde_json::json!({"event": "train", "step": step, "loss": scalar(&loss)?, "grad_norm": gn, "lr": lr,
                 "sec": sec, "tokens": step * bs * seq, "tok_per_s": tps}));
         }
+        // Free this step's graph before anything else is allocated: with it alive the evaluation ran
+        // out of GPU memory at step 3000 of run1 (batch 32).
+        drop((loss, x, y));
         if eval_every > 0 && step % eval_every == 0 {
-            let (vl, va) = evaluate(&m)?;
             save(&m, &format!("{out}/model.safetensors"))?;
+            let (vl, va) = evaluate(&m)?;
             println!("{}", serde_json::json!({"event": "val", "step": step, "val_loss": vl, "val_top1": va, "sec": t0.elapsed().as_secs_f64()}));
             (last_sec, last_step) = (t0.elapsed().as_secs_f64(), step);
         }
@@ -454,6 +458,70 @@ fn cmd_parity(a: &Args) -> Res<()> {
     Ok(())
 }
 
+/// `tok-encode --tokenizer T --file F`: one line of ids per text line of F (a literal `\\n` in a line is a
+/// line break). `tok-decode --tokenizer T --file F`: one text block per line of space-separated ids.
+fn cmd_tok(a: &Args, encode: bool) -> Res<()> {
+    let tok = uor_r4_tokenizer::ByteBpeTokenizer::from_tokenizer_json_bytes(&std::fs::read(a.s("tokenizer")?)?)
+        .ok_or("tokenizer json did not load")?;
+    for line in std::fs::read_to_string(a.s("file")?)?.lines() {
+        if encode {
+            let ids: Vec<String> = tok.encode(&line.replace("\\n", "\n")).iter().map(u32::to_string).collect();
+            println!("{}", ids.join(" "));
+        } else {
+            let ids: Vec<u32> = line.split_whitespace().map(str::parse).collect::<Result<_, _>>()?;
+            println!("{}\n<<END>>", tok.decode(&ids));
+        }
+    }
+    Ok(())
+}
+
+/// `profile --device D --batch B [--steps N]`: wall time of one training step split into forward, loss,
+/// backward and optimizer, on random ids. Each phase ends by reading a scalar, which makes a GPU finish.
+fn cmd_profile(a: &Args) -> Res<()> {
+    let dev = a.device()?;
+    let (d, layers, seq, bs) = (a.num("d", 512usize)?, a.num("layers", 8usize)?, a.num("seq", 256usize)?, a.num("batch", 32usize)?);
+    let (steps, vocab, rec) = (a.num("steps", 10usize)?, a.num("vocab", 4096usize)?, a.rec()?);
+    let m = Model::new(vocab, d, layers, 1, DType::F32, &dev)?;
+    let mut opt = AdamW::new(&m.params)?;
+    let mut rng = Rng(7);
+    let mut t = [0.0f64; 6];
+    for step in 0..steps + 2 {
+        let x = Tensor::from_vec((0..bs * seq).map(|_| rng.below(vocab) as u32).collect::<Vec<_>>(), (bs, seq), &dev)?;
+        let y = Tensor::from_vec((0..bs * seq).map(|_| rng.below(vocab) as u32).collect::<Vec<_>>(), bs * seq, &dev)?;
+        let t0 = Instant::now();
+        let z = m.forward(&x, Mode::Ste, rec)?.reshape(((), vocab))?;
+        scalar(&z.detach().sum_all()?)?;
+        let t1 = Instant::now();
+        let root = entmax15_root(&z.detach())?;
+        scalar(&root.sum_all()?)?;
+        drop(root);
+        let t2 = Instant::now();
+        let l = entmax15_loss(&z, &y, 8192)?;
+        scalar(&l.detach())?;
+        let t3 = Instant::now();
+        let g = l.backward()?;
+        scalar(&g.get(&m.params[0].1).ok_or("no gradient")?.sum_all()?)?;
+        let t4 = Instant::now();
+        drop(g);
+        opt.step(&m.params, &l, 1e-4)?;
+        scalar(&m.params[0].1.as_tensor().sum_all()?)?;
+        let t5 = Instant::now();
+        if step >= 2 {
+            let p = [t1 - t0, t2 - t1, t3 - t2, t4 - t3, t5 - t4, t5 - t0].map(|v| v.as_secs_f64());
+            for (acc, v) in t.iter_mut().zip(p) {
+                *acc += v;
+            }
+        }
+    }
+    let ms = t.map(|v| v / steps as f64 * 1e3);
+    // The optimizer call repeats the backward pass, so its own share is the call minus one backward.
+    println!("{}", serde_json::json!({"event": "profile", "batch": bs, "seq": seq, "d": d, "layers": layers, "recurrence": format!("{rec:?}"),
+        "steps": steps, "ms_forward": ms[0], "ms_entmax_root_alone": ms[1], "ms_loss": ms[2], "ms_backward": ms[3],
+        "ms_optimizer_call_with_its_backward": ms[4], "ms_optimizer_minus_backward": ms[4] - ms[3],
+        "ms_train_step_estimate": ms[0] + ms[2] + ms[4], "tok_per_s_estimate": (bs * seq) as f64 / ((ms[0] + ms[2] + ms[4]) / 1e3)}));
+    Ok(())
+}
+
 fn main() -> Res<()> {
     let argv: Vec<String> = std::env::args().collect();
     let cmd = argv.get(1).map(String::as_str).unwrap_or("");
@@ -466,6 +534,9 @@ fn main() -> Res<()> {
         "export" => export::export(&rest.s("ckpt")?, rest.num("vocab", 4096usize)?, rest.num("d", 512usize)?, rest.num("layers", 8usize)?, &rest.s("out")?),
         "compare" => export::compare(&rest.s("float")?, &rest.s("int")?, rest.num("vocab", 4096usize)?),
         "logits" => cmd_logits(&rest),
+        "profile" => cmd_profile(&rest),
+        "tok-encode" => cmd_tok(&rest, true),
+        "tok-decode" => cmd_tok(&rest, false),
         _ => Err("usage: ste-train train|decode|parity|port-loss|export|logits|compare --flag value ...".into()),
     }
 }
