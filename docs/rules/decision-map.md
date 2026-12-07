@@ -50,14 +50,14 @@ flowchart LR
 | D20 | Geometry stays first; the no-loss rule is suspended only after exhaustion. | Merged | 3.1 and 4.1 (with no terminal status, no suspension procedure is needed) |
 | D21 | Three non-moving results on one line force a pivot; one-off lab orders of 9 October. | Merged | 4.4 (pivot note); the lab orders are retired as executed or overtaken. |
 | D22 | A negative closes a configuration, never a mechanism; power and transfer rules; five closures reopened. | Kept | 4.1 and 4.3 |
-| D23 | No softmax anywhere, including losses, sampling, teachers and equivalent forms. | Kept | 3.2 |
+| D23 | No softmax anywhere, including losses, sampling, teachers and equivalent forms. | Kept | 3.2 (training-only code exempt since D97, 3.14) |
 | D24 | No CPU model compute, and no GPU on work that cannot change a decision. | Kept and amended by D84 | 3.5, now GPU-first; the owner-authorized CPU development program is the named exception and GPU remains the qualification authority. Serving on client devices is allowed (3.6). |
 | D25 | Geometric operator phase: squash and matmul bans, GPU-only compute, rule freeze. | Retired | Superseded by D32/D37; its bans live on in 3.2 and 3.3. |
 | D26 | Vast.ai is the default pod provider; Runpod is the emergency backup; caps of 4 pods and $8 per hour. | Kept | 5.4 |
 | D27 | Rust first, with the uor-foundation crates as the shared floor. | Kept | 3.11 |
 | D28 | No transformer or neural comparisons until the native system works end to end. | Kept | 3.10 |
 | D29 | No banned mechanism in any compiled or loaded module, vendor content included. | Kept | 3.4 |
-| D30 | No matmul or softmax anywhere without wrapper laundering; Rust only; GPU-only heavy compute; pod kernel builds. | Merged | 3.2, 3.3, 3.4, 3.5 and 3.11 |
+| D30 | No matmul or softmax anywhere without wrapper laundering; Rust only; GPU-only heavy compute; pod kernel builds. | Merged | 3.2, 3.3, 3.4, 3.5 and 3.11 (training-only code exempt from 3.2 to 3.4 since D97, 3.14) |
 | D31 | No result is ruled out on an instrument technicality. | Kept | 4.2 |
 | D32 | Discrete ternary, Hamming and quaternion substrate; no float in model computation; zeta-phase exception. | Merged | 3.7 (discrete path stays active; the float ban was revised by D37), 3.8, 3.12 and 3.1 |
 | D33 | Delegated owner release for the first A2 pilot. | Retired | One-off; superseded by D40. |
