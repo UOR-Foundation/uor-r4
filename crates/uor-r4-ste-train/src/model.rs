@@ -222,6 +222,9 @@ pub struct ReadHead {
     d: usize,
     /// Scale of the scores before the square (`UOR_READ_GAIN`, default 1): a small start keeps the read soft.
     gain: f64,
+    /// `UOR_READ_SHIFT=1`: the key is computed from the previous position's input (induction-style, Olsson et al.
+    /// arXiv 2209.11895), so the key at a value position is the token before it.
+    shift: bool,
 }
 
 impl ReadHead {
@@ -229,7 +232,13 @@ impl ReadHead {
         let (_, t, _) = x.dims3()?;
         let xn = self.norm.forward(x)?;
         let q = self.q.forward(&xn, mode)?;
-        let k = self.k.forward(&xn, mode)?;
+        let kin = if self.shift {
+            let (b, _, d) = xn.dims3()?;
+            Tensor::cat(&[&Tensor::zeros((b, 1, d), xn.dtype(), xn.device())?, &xn.narrow(1, 0, t - 1)?], 1)?
+        } else {
+            xn.clone()
+        };
+        let k = self.k.forward(&kin, mode)?;
         let v = self.v.forward(&xn, mode)?;
         let s = (q.matmul(&k.transpose(1, 2)?.contiguous()?)? * (self.gain / (self.d as f64).sqrt()))?;
         let mut m = vec![0f32; t * t];
@@ -314,6 +323,7 @@ impl Model {
                     o: BitLinear::new(&format!("{p}.read.o_proj"), d, d, wo, dt, dev, &mut ps)?,
                     d,
                     gain: std::env::var("UOR_READ_GAIN").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0),
+                    shift: std::env::var("UOR_READ_SHIFT").map_or(false, |v| v == "1"),
                 })
             } else {
                 None
