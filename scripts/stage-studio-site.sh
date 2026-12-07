@@ -7,7 +7,8 @@
 #
 # <studio-src> is the built web/studio tree; it must already contain the wasm-pack output and the
 # generated demo artifacts (none of these are committed; see web/studio/README.md):
-#   pkg/uor_r4_integer.js, pkg/uor_r4_integer_bg.wasm, pkg/synthetic-stack.lut, pkg/tokenizer.json
+#   pkg/uor_r4_integer.js, pkg/uor_r4_integer_bg.wasm (SIMD128), the same two named
+#   uor_r4_integer_scalar (scalar fallback), pkg/synthetic-stack.lut, pkg/tokenizer.json
 #
 # --typed selects <studio-src>/dist and the typed runtime allowlist instead of the legacy source.
 #
@@ -102,6 +103,8 @@ fi
 for required in \
     pkg/uor_r4_integer.js \
     pkg/uor_r4_integer_bg.wasm \
+    pkg/uor_r4_integer_scalar.js \
+    pkg/uor_r4_integer_scalar_bg.wasm \
     pkg/synthetic-stack.lut \
     pkg/tokenizer.json; do
     if [ ! -f "$src/$required" ]; then

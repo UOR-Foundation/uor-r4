@@ -35,12 +35,15 @@ class TypedRuntimeContractTests(unittest.TestCase):
                 'kernel/kernel.holo',
                 'pkg/uor_r4_integer.js',
                 'pkg/uor_r4_integer_bg.wasm',
+                'pkg/uor_r4_integer_scalar.js',
+                'pkg/uor_r4_integer_scalar_bg.wasm',
                 'pkg/synthetic-stack.lut',
                 'pkg/tokenizer.json',
                 'pkg-mvm/uor_r4_mvm.js',
                 'pkg-mvm/uor_r4_mvm_bg.wasm',
                 'uor/js/uor_model_worker.js',
                 'uor/js/uor_tokenizer_artifact.js',
+                'uor/js/uor_engine_kernel.js',
                 'app.json',
                 'scaffold/files.json',
                 'scaffold/src/vite-env.d.ts',
@@ -66,7 +69,7 @@ class TypedRuntimeContractTests(unittest.TestCase):
             self.assertTrue((typed_dest / 'core.wasm').is_file())
             self.assertTrue((typed_dest / 'assets/index.js').is_file())
             self.assertTrue((typed_dest / 'assets/index.css').is_file())
-            for name in ['uor_r4_integer.js', 'uor_r4_integer_bg.wasm', 'synthetic-stack.lut', 'tokenizer.json']:
+            for name in ['uor_r4_integer.js', 'uor_r4_integer_bg.wasm', 'uor_r4_integer_scalar.js', 'uor_r4_integer_scalar_bg.wasm', 'synthetic-stack.lut', 'tokenizer.json']:
                 self.assertTrue((typed_dest / 'pkg' / name).is_file(), name)
             for name in ['uor_r4_mvm.js', 'uor_r4_mvm_bg.wasm']:
                 self.assertTrue((typed_dest / 'pkg-mvm' / name).is_file(), name)

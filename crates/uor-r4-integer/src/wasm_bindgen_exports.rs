@@ -49,6 +49,19 @@ pub fn step(handle: u32, token: u32) -> Result<Vec<i32>, JsError> {
     Ok(vec![out.next as i32, out.margin_q16, out.position as i32])
 }
 
+/// Prefill prompt tokens in one call, optionally marking reply start before the final token;
+/// returns `[next_token, margin_q16, position]` for the final token.
+#[wasm_bindgen(js_name = prefillStack)]
+pub fn prefill_stack(
+    handle: u32,
+    tokens: &[u32],
+    mark_reply_start_on_last: bool,
+) -> Result<Vec<i32>, JsError> {
+    let out = crate::wasm_serve::wasm_prefill_stack(handle, tokens, mark_reply_start_on_last)
+        .map_err(|e| JsError::new(&e))?;
+    Ok(vec![out.next as i32, out.margin_q16, out.position as i32])
+}
+
 /// Serialize the session state.
 #[wasm_bindgen(js_name = saveSession)]
 pub fn save_session(handle: u32) -> Result<Vec<u8>, JsError> {
@@ -175,4 +188,25 @@ pub fn release_butterfly_v4(handle: u32) -> Result<(), JsError> {
 #[wasm_bindgen(js_name = replyButterflyV4)]
 pub fn reply_butterfly_v4(handle: u32, messages: &[u8], cap: u32) -> Result<String, JsError> {
     crate::wasm_serve::wasm_bfy4_reply(handle, messages, cap).map_err(|e| JsError::new(&e))
+}
+
+/// Prefill chat messages (JSON bytes) and start a streamed reply on `handle`.
+#[cfg(feature = "butterfly-v4-serving")]
+#[wasm_bindgen(js_name = startButterflyV4)]
+pub fn start_butterfly_v4(handle: u32, messages: &[u8], cap: u32) -> Result<String, JsError> {
+    crate::wasm_serve::wasm_bfy4_start(handle, messages, cap).map_err(|e| JsError::new(&e))
+}
+
+/// Advance the active Butterfly V4 streamed reply by up to `max_steps` tokens.
+#[cfg(feature = "butterfly-v4-serving")]
+#[wasm_bindgen(js_name = stepButterflyV4Batch)]
+pub fn step_butterfly_v4_batch(handle: u32, max_steps: u32) -> Result<String, JsError> {
+    crate::wasm_serve::wasm_bfy4_step_batch(handle, max_steps).map_err(|e| JsError::new(&e))
+}
+
+/// Cancel any active Butterfly V4 streamed reply on `handle`.
+#[cfg(feature = "butterfly-v4-serving")]
+#[wasm_bindgen(js_name = cancelButterflyV4)]
+pub fn cancel_butterfly_v4(handle: u32) -> Result<(), JsError> {
+    crate::wasm_serve::wasm_bfy4_cancel(handle).map_err(|e| JsError::new(&e))
 }

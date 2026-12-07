@@ -43,12 +43,15 @@ verify_required_files() {
         'kernel/kernel.holo' \
         'pkg/uor_r4_integer.js' \
         'pkg/uor_r4_integer_bg.wasm' \
+        'pkg/uor_r4_integer_scalar.js' \
+        'pkg/uor_r4_integer_scalar_bg.wasm' \
         'pkg/synthetic-stack.lut' \
         'pkg/tokenizer.json' \
         'pkg-mvm/uor_r4_mvm.js' \
         'pkg-mvm/uor_r4_mvm_bg.wasm' \
         'uor/js/uor_model_worker.js' \
-        'uor/js/uor_tokenizer_artifact.js'; do
+        'uor/js/uor_tokenizer_artifact.js' \
+        'uor/js/uor_engine_kernel.js'; do
         if [ ! -f "$root/$req" ]; then
             printf 'Required Foundry runtime file is missing: %s\n' "$root/$req" >&2
             exit 1

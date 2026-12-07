@@ -154,7 +154,7 @@ else
     [ -f "$pkg_mvm/uor_r4_mvm_bg.wasm" ] || die "--no-build but $pkg_mvm/uor_r4_mvm_bg.wasm is missing"
     [ -f "web/studio/dist/index.html" ] || die "--no-build but web/studio/dist/index.html is missing"
 fi
-for f in uor_r4_integer.js uor_r4_integer_bg.wasm synthetic-stack.lut tokenizer.json; do
+for f in uor_r4_integer.js uor_r4_integer_bg.wasm uor_r4_integer_scalar.js uor_r4_integer_scalar_bg.wasm synthetic-stack.lut tokenizer.json; do
     [ -f "$pkg/$f" ] || die "missing build output $pkg/$f"
 done
 for f in uor_r4_mvm.js uor_r4_mvm_bg.wasm; do
@@ -168,6 +168,7 @@ if [ "$verify" = 1 ]; then
     say ""
     say "== verify: worker engine traps =="
     "$node_bin" web/studio/verify_studio_worker.mjs
+    UOR_INTEGER_KERNEL=scalar "$node_bin" web/studio/verify_studio_worker.mjs
     chrome=${CHROME:-}
     if [ -z "$chrome" ]; then
         for c in \
@@ -184,8 +185,10 @@ if [ "$verify" = 1 ]; then
         say "== verify: Foundry Studio Chrome CDP E2E SKIPPED (no Chrome/Chromium found; set CHROME=...)"
     fi
     say "== verify: wasm instruction audit (D11 serving classes) =="
-    python3 scripts/audit_zero_matmul_wasm.py "$pkg/uor_r4_integer_bg.wasm" \
-        --serving --call-graph --tap --build-commit "$(git rev-parse HEAD)"
+    for wasm in uor_r4_integer_bg.wasm uor_r4_integer_scalar_bg.wasm; do
+        python3 scripts/audit_zero_matmul_wasm.py "$pkg/$wasm" \
+            --serving --butterfly-v4 --call-graph --tap --build-commit "$(git rev-parse HEAD)"
+    done
 else
     say "== verify skipped (--skip-verify)"
 fi
@@ -248,9 +251,11 @@ for f in index.html 404.html holo.html manifest.json sw.js models.json host.bund
          assets/index.js assets/index.css kernel/kernel.holo \
          scaffold/files.json scaffold/src/vite-env.d.ts \
          q/pkg/holospaces_web.js q/pkg/holospaces_web_bg.wasm \
-         pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm pkg/synthetic-stack.lut pkg/tokenizer.json \
+         pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm \
+         pkg/uor_r4_integer_scalar.js pkg/uor_r4_integer_scalar_bg.wasm pkg/synthetic-stack.lut pkg/tokenizer.json \
          pkg-mvm/uor_r4_mvm.js pkg-mvm/uor_r4_mvm_bg.wasm \
-         uor/js/uor_model_worker.js uor/js/uor_tokenizer_artifact.js uor/js/butterfly_v4_worker.js; do
+         uor/js/uor_model_worker.js uor/js/uor_tokenizer_artifact.js uor/js/butterfly_v4_worker.js \
+         uor/js/uor_engine_kernel.js; do
     [ -f "$site_wt/studio/$f" ] || die "staged $site_wt/studio/$f is missing"
 done
 if [ -e "$site_wt/studio/pkg/uor_r4_wasm_router_bg.wasm" ]; then

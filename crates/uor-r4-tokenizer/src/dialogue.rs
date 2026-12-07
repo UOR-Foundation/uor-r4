@@ -176,14 +176,23 @@ impl DialogueProtocol {
     }
 
     pub fn bind<'a>(&self, tokenizer: &'a ByteBpeTokenizer) -> Result<DialogueEncoder<'a>> {
+        let actual = tokenizer.address();
+        self.bind_with_address(tokenizer, &actual)
+    }
+
+    /// Bind using an already-verified `tokenizer.address()` CID (avoids re-hashing on hot paths).
+    pub fn bind_with_address<'a>(
+        &self,
+        tokenizer: &'a ByteBpeTokenizer,
+        actual_cid: &str,
+    ) -> Result<DialogueEncoder<'a>> {
         if self.schema != SCHEMA && self.schema != SCHEMA_V2 {
             return Err(DialogueError::UnsupportedSchema(self.schema.clone()));
         }
-        let actual = tokenizer.address();
-        if self.tokenizer_cid != actual {
+        if self.tokenizer_cid != actual_cid {
             return Err(DialogueError::TokenizerMismatch {
                 expected: self.tokenizer_cid.clone(),
-                actual,
+                actual: actual_cid.to_string(),
             });
         }
         for (surface, expected) in [(BOS, self.bos_id), (EOS, self.eos_id), (UNK, self.unk_id)] {

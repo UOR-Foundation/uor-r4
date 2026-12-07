@@ -76,7 +76,12 @@ def studio_source(root):
     )
     (source / "pkg").mkdir(parents=True, exist_ok=True)
     (source / "index.html").write_text("<!doctype html>\n", encoding="utf-8")
-    for name in ("uor_r4_integer.js", "uor_r4_integer_bg.wasm"):
+    for name in (
+        "uor_r4_integer.js",
+        "uor_r4_integer_bg.wasm",
+        "uor_r4_integer_scalar.js",
+        "uor_r4_integer_scalar_bg.wasm",
+    ):
         (source / "pkg" / name).write_bytes(name.encode())
     (source / "pkg/synthetic-stack.lut").write_bytes(uorlut_header())
     (source / "pkg/tokenizer.json").write_text("{}\n", encoding="utf-8")

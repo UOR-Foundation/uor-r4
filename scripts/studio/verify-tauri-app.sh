@@ -44,7 +44,7 @@ for rel in index.html; do
     cmp -s "$repo_root/src-tauri/runtime/studio/$rel" "$repo_root/web/studio/dist/$rel" || { printf 'Staged typed frontend differs from current dist: %s\n' "$rel" >&2; exit 1; }
 done
 [ -f "$repo_root/src-tauri/runtime/studio/assets/js/lifecycle_persistence.js" ] || { printf 'Missing staged migration runtime\n' >&2; exit 1; }
-for rel in pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm; do
+for rel in pkg/uor_r4_integer.js pkg/uor_r4_integer_bg.wasm pkg/uor_r4_integer_scalar.js pkg/uor_r4_integer_scalar_bg.wasm; do
     cmp -s "$repo_root/src-tauri/runtime/studio/$rel" "$repo_root/web/studio/dist/$rel" || { printf 'Staged WASM/JS differs from current dist: %s\n' "$rel" >&2; exit 1; }
     cmp -s "$contents/Resources/$rel" "$repo_root/src-tauri/runtime/studio/$rel" || { printf 'Packaged WASM/JS differs from staged dist: %s\n' "$rel" >&2; exit 1; }
 done
