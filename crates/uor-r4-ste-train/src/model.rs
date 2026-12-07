@@ -357,10 +357,22 @@ impl Model {
             let bound = if l > 0 { Some(lb.narrow(0, l, 1)?.squeeze(0)?) } else { None };
             let a = blk.attn.forward(&blk.attn_norm.forward(&h)?, bound.as_ref(), mode, rec)?;
             let mut res = (a + &h)?;
+            let res0 = res.clone();
             if let Some(r) = &blk.read {
                 res = (&res + r.forward(&res, mode)?)?;
             }
             h = (&res + blk.mlp.forward(&blk.mlp_norm.forward(&res)?, mode)?)?;
+            if let Ok(dp) = std::env::var("UOR_DUMP") {
+                // Debug: `res` (tag layer*10+1) and the block output (layer*10+2) as u32 tag + [T, d] f32, appended.
+                use std::io::Write;
+                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&dp)?;
+                for (tag, t) in [(l * 10, &res0), (l * 10 + 1, &res), (l * 10 + 2, &h)] {
+                    f.write_all(&(tag as u32).to_le_bytes())?;
+                    for v in t.flatten_all()?.to_dtype(DType::F32)?.to_vec1::<f32>()? {
+                        f.write_all(&v.to_le_bytes())?;
+                    }
+                }
+            }
         }
         self.lm_head.forward(&self.norm.forward(&h)?, mode)
     }

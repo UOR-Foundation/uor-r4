@@ -1,0 +1,6 @@
+0 rel-rms-err mean 0.0741 max 0.1794 at pos 10; pos0 0.0543 pos1 0.0707
+1 rel-rms-err mean 0.2118 max 1.0022 at pos 5; pos0 0.0543 pos1 0.0707
+2 rel-rms-err mean 0.2721 max 1.1784 at pos 36; pos0 0.0703 pos1 0.1331
+10 rel-rms-err mean 0.2827 max 1.2476 at pos 36; pos0 0.0666 pos1 0.1124
+11 rel-rms-err mean 0.3034 max 1.1698 at pos 36; pos0 0.0666 pos1 0.4874
+12 rel-rms-err mean 0.3364 max 1.4257 at pos 75; pos0 0.0587 pos1 0.4043
