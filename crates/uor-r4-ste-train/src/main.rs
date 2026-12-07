@@ -55,7 +55,22 @@ impl Args {
 }
 
 fn read_u16(path: &str) -> Res<Vec<u16>> {
-    let b = std::fs::read(path).map_err(|e| format!("{path}: {e}"))?;
+    tokens_of(&std::fs::read(path).map_err(|e| format!("{path}: {e}"))?, path)
+}
+
+fn tokens_of(b: &[u8], path: &str) -> Res<Vec<u16>> {
+    // Project token files start with a 64-byte header: "UORT", then the token count as a u64 at byte 8.
+    // Runs 1 and 2 of claude-534 read that header as 32 tokens; skip it when it is there.
+    let b = match b.get(..64) {
+        Some(h) if &h[..4] == b"UORT" => {
+            let n = u64::from_le_bytes(h[8..16].try_into().expect("8 bytes")) as usize;
+            if b.len() != 64 + 2 * n {
+                return Err(format!("{path}: header says {n} tokens, file has {} bytes", b.len()).into());
+            }
+            &b[64..]
+        }
+        _ => b,
+    };
     Ok(b.chunks_exact(2).map(|c| u16::from_le_bytes([c[0], c[1]])).collect())
 }
 
@@ -107,6 +122,11 @@ fn cmd_train(a: &Args) -> Res<()> {
     let train = read_u16(&format!("{corpus}/train.tokens.u16"))?;
     let held = read_u16(&format!("{corpus}/heldout.u16"))?;
     let m = Model::new(vocab, d, layers, seed, DType::F32, &dev)?;
+    // `--init CKPT`: start from saved weights; the optimizer state is fresh and the warmup is kept.
+    let init = a.0.get("init").cloned();
+    if let Some(p) = &init {
+        load(&m, p, DType::F32, &dev)?;
+    }
     let mut opt = AdamW::new(&m.params)?;
     let settings = serde_json::json!({
         "schema": "uor-r4.ste-train/1", "architecture": "matmul-free-lm (arXiv 2406.02528), claude-533 substitutions",
@@ -114,7 +134,7 @@ fn cmd_train(a: &Args) -> Res<()> {
         "seq": seq, "batch": bs, "lr": lr0, "betas": [opt.b1, opt.b2], "adam_eps": opt.eps, "weight_decay": 0.0,
         "grad_clip": opt.clip, "warmup_steps": warm, "schedule": "cosine to 0.1 of lr over the run",
         "loss": "entmax15 Fenchel-Young", "dtype": "f32", "recurrence": format!("{rec:?}"), "minutes": minutes,
-        "max_steps": max_steps, "seed": seed, "corpus_dir": corpus, "train_tokens": train.len(), "heldout_tokens": held.len(),
+        "max_steps": max_steps, "seed": seed, "corpus_dir": corpus, "init": init, "train_tokens": train.len(), "heldout_tokens": held.len(),
     });
     std::fs::write(format!("{out}/settings.json"), serde_json::to_string_pretty(&settings)?)?;
     println!("{}", serde_json::json!({"event": "start", "settings": settings}));
@@ -189,10 +209,29 @@ fn cmd_decode(a: &Args) -> Res<()> {
     base.extend(tok.encode(" Tell me a story."));
     base.extend([201u32, 35, 560, 652, 714, 28]);
     let starts = ["", " Once upon a time", " One day, a little girl named Lily", " Tom and his dog went to the park.", " The sun was shining and"];
-    for mode in ["greedy", "norep3"] {
+    // (heading, prefix ids before the forced start, forced reply start ids)
+    let mut jobs: Vec<(String, Vec<u32>, Vec<u32>)> = Vec::new();
+    if let Some(p) = a.0.get("prefixes") {
+        // `--prefixes FILE`: one prompt per line, a name then its prefix token ids, space separated.
+        for line in std::fs::read_to_string(p).map_err(|e| format!("{p}: {e}"))?.lines().filter(|l| !l.trim().is_empty()) {
+            let mut w = line.split_whitespace();
+            let name = w.next().ok_or("empty prefix line")?;
+            let ids: Vec<u32> = w.map(|s| s.parse().map_err(|_| format!("{p}: {s} is not an id"))).collect::<Result<_, _>>()?;
+            if ids.is_empty() || ids.iter().any(|&t| t as usize >= m.vocab) {
+                return Err(format!("{p}: prompt {name} has no ids or an id outside the vocabulary").into());
+            }
+            jobs.push((format!("prompt {name}"), ids, Vec::new()));
+        }
+    } else {
         for (k, st) in starts.iter().enumerate() {
-            let forced: Vec<u32> = if st.is_empty() { Vec::new() } else { tok.encode(st) };
-            let mut seq: Vec<u32> = base.iter().chain(&forced).copied().collect();
+            let tag = if k == 0 { "(a)".to_owned() } else { format!("(b{k})") };
+            let forced = if st.is_empty() { Vec::new() } else { tok.encode(st) };
+            jobs.push((format!("prompt {tag}: user \"Tell me a story.\"; forced reply start {st:?}"), base.clone(), forced));
+        }
+    }
+    for mode in ["greedy", "norep3"] {
+        for (head, pre, forced) in &jobs {
+            let mut seq: Vec<u32> = pre.iter().chain(forced).copied().collect();
             let prefix_len = seq.len();
             let mut out: Vec<u32> = Vec::new();
             let mut stop = "cap";
@@ -220,8 +259,7 @@ fn cmd_decode(a: &Args) -> Res<()> {
                 seq.push(next);
             }
             let all: Vec<u32> = forced.iter().chain(&out).copied().collect();
-            let tag = if k == 0 { "(a)".to_owned() } else { format!("(b{k})") };
-            println!("=== {label} {mode} prompt {tag}: user \"Tell me a story.\"; forced reply start {st:?}");
+            println!("=== {label} {mode} {head}");
             println!("PREFIX IDS ({prefix_len}): {:?}", &seq[..prefix_len]);
             println!("STOP: {stop}; NEW TOKENS: {}", out.len());
             println!("NEW IDS: {out:?}");
@@ -538,5 +576,31 @@ fn main() -> Res<()> {
         "tok-encode" => cmd_tok(&rest, true),
         "tok-decode" => cmd_tok(&rest, false),
         _ => Err("usage: ste-train train|decode|parity|port-loss|export|logits|compare --flag value ...".into()),
+    }
+}
+
+#[cfg(test)]
+mod tests {
+    use super::tokens_of;
+
+    fn file(count: u64, tokens: &[u16]) -> Vec<u8> {
+        let mut b = vec![0u8; 64];
+        b[..4].copy_from_slice(b"UORT");
+        b[8..16].copy_from_slice(&count.to_le_bytes());
+        b.extend(tokens.iter().flat_map(|t| t.to_le_bytes()));
+        b
+    }
+
+    #[test]
+    fn token_file_header_is_skipped() {
+        assert_eq!(tokens_of(&file(3, &[7, 8, 9]), "t").unwrap(), vec![7, 8, 9]);
+        // No magic: every byte pair is a token, as for the port's files.
+        assert_eq!(tokens_of(&[7, 0, 8, 0], "t").unwrap(), vec![7, 8]);
+    }
+
+    #[test]
+    fn token_file_with_wrong_count_is_refused() {
+        assert!(tokens_of(&file(4, &[7, 8, 9]), "t").is_err());
+        assert!(tokens_of(&file(2, &[7, 8, 9]), "t").is_err());
     }
 }
