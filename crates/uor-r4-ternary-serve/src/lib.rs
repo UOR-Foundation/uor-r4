@@ -1,6 +1,6 @@
 //! Integer server for a ternary MatMul-free LM trained in float (D97, CHARTER 3.14).
 //!
-//! The model is the one `crates/uor-r4-ste-train` trains (arXiv 2406.02528 with the project's rational
+//! The model is the one the D97 training-only crate trains (arXiv 2406.02528 with the project's rational
 //! gates). Here every value is a Q16 fixed-point integer held in an `i64`. A ternary layer never
 //! multiplies a weight by an activation: the 8-bit activations are split into eight bit planes, each
 //! output row keeps a mask of its `+1` weights and a mask of its `-1` weights, and the row sum is
@@ -41,19 +41,20 @@ pub fn rms_norm(x: &[i64], w: &[i32], eps_q32: i128, out: &mut [i64]) {
     let ms = ss / x.len() as i128 + eps_q32;
     let rms = (isqrt(ms as u128) as i64).max(1);
     for ((o, &v), &g) in out.iter_mut().zip(x).zip(w) {
-        *o = ((((v << 20) / rms) * i64::from(g)) + (1 << 19)) >> 20;
+        let q = (i128::from(v) << 20) / i128::from(rms);
+        *o = ((q * i128::from(g) + (1 << 19)) >> 20) as i64;
     }
 }
 
 /// `z^2 / (1 + z^2)` in Q16.
 pub fn rgate(z: i64) -> i64 {
-    let z2 = z * z;
-    ((i128::from(z2) << 16) / (i128::from(z2) + (1i128 << 32))) as i64
+    let z2 = i128::from(z) * i128::from(z);
+    ((z2 << 16) / (z2 + (1i128 << 32))) as i64
 }
 
 /// `x * rgate(x)` in Q16.
 pub fn rswish(x: i64) -> i64 {
-    (x * rgate(x) + (1 << 15)) >> 16
+    ((i128::from(x) * i128::from(rgate(x)) + (1 << 15)) >> 16) as i64
 }
 
 /// Threads a ternary layer may split its rows over (1 = none). Set once by the binary.
@@ -172,7 +173,7 @@ impl<'a> Reader<'a> {
     fn ternary(&mut self, n_in: usize, n_out: usize) -> Result<Ternary, String> {
         let words = n_in.div_ceil(64);
         let norm_w = self.i32s(n_in)?;
-        let scale_q32 = self.u64s(1)?[0] as i64;
+        let scale_q32 = i64::try_from(self.u64s(1)?[0]).ok().filter(|&s| s <= 1 << 40).ok_or("a weight scale is out of range")?;
         let pos = self.u64s(n_out * words)?;
         let neg = self.u64s(n_out * words)?;
         let mut offset = Vec::with_capacity(n_out);
@@ -180,6 +181,10 @@ impl<'a> Reader<'a> {
             let (p, n) = (&pos[r * words..(r + 1) * words], &neg[r * words..(r + 1) * words]);
             if p.iter().zip(n).any(|(a, b)| a & b != 0) {
                 return Err("a weight is marked +1 and -1".to_owned());
+            }
+            let stray = if n_in % 64 == 0 { 0 } else { !0u64 << (n_in % 64) };
+            if (p[words - 1] | n[words - 1]) & stray != 0 {
+                return Err("a weight mask has bits past the row's inputs".to_owned());
             }
             let cnt = |m: &[u64]| m.iter().map(|w| i64::from(w.count_ones())).sum::<i64>();
             offset.push(128 * (cnt(p) - cnt(n)));

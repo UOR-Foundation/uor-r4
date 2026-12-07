@@ -20,6 +20,9 @@ fn main() -> Result<(), String> {
             let m = model(&a[2])?;
             let ids = std::fs::read(&a[3]).map_err(|e| format!("{}: {e}", a[3]))?;
             let mut out = std::io::BufWriter::new(std::fs::File::create(&a[4]).map_err(|e| format!("{}: {e}", a[4]))?);
+            if ids.len() % 4 != 0 {
+                return Err(format!("{}: length is not a multiple of 4", a[3]));
+            }
             let (mut st, mut z) = (m.new_state(), vec![0i64; m.vocab]);
             for c in ids.chunks_exact(4) {
                 m.step(u32::from_le_bytes([c[0], c[1], c[2], c[3]]), &mut st, &mut z)?;
@@ -46,7 +49,8 @@ fn main() -> Result<(), String> {
                 Some(Err(_)) => return Err("TERNARY_SERVE_EOS is not an id".to_owned()),
             };
             let ms = t0.elapsed().as_millis().max(1);
-            println!("STOP: {stop}; NEW TOKENS: {}; MS: {ms}; TOKENS_PER_S: {}", ids.len(), (prefix.len() + ids.len()) as u128 * 1000 / ms);
+            // The time covers the prefix as well as the new tokens, so the rate counts both.
+            println!("STOP: {stop}; NEW TOKENS: {}; PREFIX TOKENS: {}; MS: {ms}; TOKENS_PER_S: {}", ids.len(), prefix.len(), (prefix.len() + ids.len()) as u128 * 1000 / ms);
             println!("NEW IDS: {ids:?}");
             Ok(())
         }

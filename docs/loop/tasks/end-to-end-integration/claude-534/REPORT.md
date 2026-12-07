@@ -10,7 +10,7 @@
 4. **Runs 1 and 2 read the token files' 64-byte header as 32 tokens** (first id 20309, outside the vocabulary). Whether a training window covered them is not known; the logs show no error. Fixed with two tests in eb8cf2be; chat1 ran with the fix.
 5. **Run 1 died** of GPU out-of-memory at the step-3000 evaluation; fixed in 9cc51e4a (free the step's tensors and save before evaluating). GPU memory also creeps upward during a run (18.0 GB to 23.4 GB in chat1, `runs/chat1/gpumem.log`); cause not found.
 6. **The Rust trainer is slower than the PyTorch port and needs more memory:** about 20,600 tokens per second at batch 24 against the port's about 28,300 at batch 48 (76,394,496 tokens in 2,702 s, port log). f32 only; candle has no mixed precision.
-7. **Speed is measured on Wick's desktop CPU only.** The 1,014 to 1,094 tokens per second of the server are with `-C target-cpu=native` on a Ryzen 9 9950X, one thread; the default build gives 309 to 313. No laptop and no browser (WebAssembly) measurement exists.
+7. **Speed is measured on Wick's desktop CPU only.** The 1,014 to 1,094 tokens per second of the server are with `-C target-cpu=native` on a Ryzen 9 9950X, one thread; the default build gives 309 to 313. The printed rate is prefix plus new tokens over the whole decode time. No laptop and no browser (WebAssembly) measurement exists.
 8. The tests for the header fix and for record-start windows were not run with the fix set aside. The held-out numbers below use the project tokenizer and are not comparable one to one with the port's (own tokenizer).
 9. This unit's first code was written before its ORDER file.
 
@@ -55,8 +55,11 @@ Shown: a model trained in float with straight-through ternary weights, served wi
 
 ## Also in this pull request
 
-- One comment in `crates/uor-r4-native-vector/src/butterfly_relation_transport.rs` reworded so the D23 scan on main is clean again (red since #4558).
-- `crates/uor-r4-discrete` builds and passes its tests again: code that #4136 and #4139 dropped from `corpus_train.rs` and `training.rs` is restored from the commits before them; `kin-probe` and the `native_bind_train` example, whose library code is absent since #4139, are gated behind a named feature and left in place; the driver source pin is recomputed.
+- `crates/uor-r4-discrete` builds and passes its tests again: code that #4136 and #4139 dropped from `corpus_train.rs` and `training.rs` is restored from the commits before them; `kin-probe` and the `native_bind_train` example, whose library code is absent since #4139, are gated behind a named feature and left in place; the driver source pin is recomputed. The restored hunks are the reverse of those two commits' diffs for these files; they bring back the 4,096-row validation message and the `batch_in_order` path that the crate's own tests expect.
+
+## Review
+
+One fresh-context review of the diff: CHANGES NEEDED, applied. The dependency guard now also reads every Rust source (so `include!` and `#[path]` uses are caught) and checks that the root manifest names the trainer only under `exclude`; a probe file naming the trainer in another crate makes the test fail. The server computes its norm, gate and gated product in 128-bit integers, refuses a weight scale out of range and mask bits past a row's inputs, and refuses an id file of the wrong length.
 
 ## Next
 

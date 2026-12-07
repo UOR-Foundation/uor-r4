@@ -552,12 +552,12 @@ pub fn is_d37_float_scope(rel: &str) -> bool {
         .any(|prefix| rel.starts_with(prefix))
 }
 
-/// Whether `rel` belongs to the D32 discrete-model and standalone-instrument scope.
 /// True if `rel` lies in a D97 training-only module ([`D97_TRAINING_ONLY_CRATES`]).
 pub fn is_d97_training_scope(rel: &str) -> bool {
     D97_TRAINING_ONLY_CRATES.iter().any(|c| rel.starts_with(c))
 }
 
+/// Whether `rel` belongs to the D32 discrete-model and standalone-instrument scope.
 fn is_discrete_scope(rel: &str) -> bool {
     !is_d37_float_scope(rel)
         && (rel.starts_with("crates/uor-r4-discrete/") || rel.starts_with("docs/labs/"))
@@ -1104,18 +1104,34 @@ mod tests {
         ));
     }
 
-    /// CHARTER 3.14: nothing may compile or link a training-only module. Every manifest of the
-    /// repository outside the module itself is read; none may name it.
+    /// CHARTER 3.14: nothing may compile or link a training-only module. Every manifest and
+    /// every Rust source of the repository outside the module itself is read. No manifest may
+    /// carry a dependency line on it, no source may name it (which covers `include!` and
+    /// `#[path]` as well as `use`), and the root manifest may name it only under `exclude`.
     #[test]
     fn no_crate_depends_on_a_d97_training_only_module() {
         let repo = Path::new(env!("CARGO_MANIFEST_DIR")).join("../..");
+        let names: Vec<(String, String)> = D97_TRAINING_ONLY_CRATES
+            .iter()
+            .map(|module| {
+                let dashed = module
+                    .trim_end_matches('/')
+                    .rsplit('/')
+                    .next()
+                    .expect("name")
+                    .to_owned();
+                let snake = dashed.replace('-', "_");
+                (dashed, snake)
+            })
+            .collect();
+        let this_file = "crates/uor-r4-harness/src/ratchet.rs";
         let mut stack = vec![
             repo.join("crates"),
             repo.join("tools"),
             repo.join("xtask"),
             repo.join("src-tauri"),
         ];
-        let mut seen = 0usize;
+        let (mut manifests, mut sources) = (0usize, 0usize);
         while let Some(dir) = stack.pop() {
             let Ok(entries) = fs::read_dir(&dir) else {
                 continue;
@@ -1127,32 +1143,63 @@ mod tests {
                     if name != "target" && name != "node_modules" && !name.starts_with('.') {
                         stack.push(path);
                     }
-                } else if name == "Cargo.toml" {
-                    let rel = path
-                        .strip_prefix(&repo)
-                        .expect("under repo")
-                        .to_string_lossy()
-                        .replace('\\', "/");
-                    if is_d97_training_scope(&rel) {
-                        continue;
-                    }
-                    seen += 1;
+                    continue;
+                }
+                let rel = path
+                    .strip_prefix(&repo)
+                    .expect("under repo")
+                    .to_string_lossy()
+                    .replace('\\', "/");
+                if is_d97_training_scope(&rel) || rel == this_file {
+                    continue;
+                }
+                if name == "Cargo.toml" {
+                    manifests += 1;
                     let text = fs::read_to_string(&path).expect("manifest");
-                    for module in D97_TRAINING_ONLY_CRATES {
-                        let crate_name = module
-                            .trim_end_matches('/')
-                            .rsplit('/')
-                            .next()
-                            .expect("name");
+                    for line in text.lines() {
+                        let code = line.split('#').next().unwrap_or("");
+                        for (dashed, _) in &names {
+                            assert!(
+                                !code.contains(dashed.as_str()),
+                                "{rel} names the training-only module {dashed}: {line}"
+                            );
+                        }
+                    }
+                } else if name.ends_with(".rs") {
+                    sources += 1;
+                    let Ok(text) = fs::read_to_string(&path) else {
+                        continue;
+                    };
+                    for (dashed, snake) in &names {
                         assert!(
-                            !text.contains(crate_name),
-                            "{rel} names the training-only module {crate_name}"
+                            !text.contains(dashed.as_str()) && !text.contains(snake.as_str()),
+                            "{rel} names the training-only module {dashed}"
                         );
                     }
                 }
             }
         }
-        assert!(seen > 20, "only {seen} manifests were read");
+        assert!(manifests > 20, "only {manifests} manifests were read");
+        assert!(sources > 200, "only {sources} sources were read");
+
+        // The root manifest: named under `exclude` and nowhere else.
+        let root = fs::read_to_string(repo.join("Cargo.toml")).expect("root manifest");
+        let exclude_at = root
+            .find("exclude")
+            .expect("root manifest has an exclude list");
+        let exclude_end = exclude_at + root[exclude_at..].find(']').expect("exclude list closes");
+        for module in D97_TRAINING_ONLY_CRATES {
+            let path = module.trim_end_matches('/');
+            let hits: Vec<usize> = root.match_indices(path).map(|(i, _)| i).collect();
+            assert!(
+                !hits.is_empty(),
+                "the root manifest does not exclude {path}"
+            );
+            assert!(
+                hits.iter().all(|&i| i > exclude_at && i < exclude_end),
+                "the root manifest names {path} outside its exclude list"
+            );
+        }
     }
 
     #[test]
