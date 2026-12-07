@@ -10,9 +10,9 @@ Owner, 6 Dec 2026, verbatim (only Casey sets it): "a frontier geometric language
 
 ## Direction lock (Casey's words win over written acceptance text)
 - "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix comes from the project's geometry.
-- No softmax anywhere, not even for training. No dense MLP (the geometric Hamilton-gate FF is fine). No matmul/GEMM.
+- The served model: no softmax, no dense MLP (the geometric Hamilton-gate FF is fine), no matmul/GEMM. Since D95 (7 Dec 2026) training may use float math, float matmul, straight-through ternary quantization and standard losses; nothing served may link that code (CHARTER §3.14).
 - D94 (30 Nov) amends §3.3 (recorded in DECISIONS.md; the CHARTER.md text itself is not yet updated): bounded integer dot products are allowed in routing, in-context KV reads and hierarchical heads. Tensor-core/MMA stays banned.
-- D85: one native integer state; training and serving use the same operators and replay bit-identically.
+- D85: one native integer state; training and serving use the same operators and replay bit-identically. D95 allows the float-trained, ternary-rounded path beside it.
 - GPU first; headline metric is tokens per second. CPU numbers never stand in for a GPU milestone.
 - No neural comparators (D28). Do not propose a transformer baseline to "check" the geometry.
 

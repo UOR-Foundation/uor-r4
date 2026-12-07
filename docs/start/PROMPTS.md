@@ -18,8 +18,9 @@ the harness. Numbers come from STATE.md and docs/harness/milestones.json, never 
 Rules that never bend (details and current wording in docs/BRIEF.md):
 - Owner's words: "USE GEOMETRY. THAT IS THE END OF IT." Every mechanism, training signal and fix
   comes from the project's geometry.
-- No softmax or squashing (full list in AGENTS.md rule 2), including training. No matmul/GEMM or
-  tensor-core/MMA. No dense MLP. Top-K and integer sparsemax/entmax15 are the allowed replacements;
+- In the served model: no softmax or squashing (full list in AGENTS.md rule 2), no matmul/GEMM or
+  tensor-core/MMA, no dense MLP. Since D95, training-only code may use float math, float matmul,
+  straight-through ternary quantization and standard losses (CHARTER §3.14). Top-K and integer sparsemax/entmax15 are the allowed replacements;
   D94 allows bounded integer dot products only in routing, in-context KV reads and hierarchical
   heads. No neural comparators, and no transformer baseline to "check" the geometry.
 - GPU first. Research compute runs on Wick (RTX 4090, $0, shared: check nvidia-smi). A CPU number
