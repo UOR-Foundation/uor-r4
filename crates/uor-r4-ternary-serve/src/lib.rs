@@ -41,19 +41,19 @@ pub fn rms_norm(x: &[i64], w: &[i32], eps_q32: i128, out: &mut [i64]) {
     let ms = ss / x.len() as i128 + eps_q32;
     let rms = (isqrt(ms as u128) as i64).max(1);
     for ((o, &v), &g) in out.iter_mut().zip(x).zip(w) {
-        *o = (((v << 16) / rms) * i64::from(g)) >> 16;
+        *o = ((((v << 20) / rms) * i64::from(g)) + (1 << 19)) >> 20;
     }
 }
 
 /// `z^2 / (1 + z^2)` in Q16.
 pub fn rgate(z: i64) -> i64 {
-    let z2 = (z * z) >> 16;
-    (z2 << 16) / (z2 + ONE)
+    let z2 = z * z;
+    ((i128::from(z2) << 16) / (i128::from(z2) + (1i128 << 32))) as i64
 }
 
 /// `x * rgate(x)` in Q16.
 pub fn rswish(x: i64) -> i64 {
-    (x * rgate(x)) >> 16
+    (x * rgate(x) + (1 << 15)) >> 16
 }
 
 pub struct Ternary {
