@@ -234,7 +234,10 @@ export function detectWasmCapabilities(opts) {
     sharedArrayBufferSupported: typeof scope?.SharedArrayBuffer === 'function',
     atomicsSupported: Boolean(scope?.Atomics && typeof scope.Atomics.wait === 'function'),
     crossOriginIsolated: Boolean(scope?.crossOriginIsolated),
+    // The locked V13 engine, which has no SIMD build.
     activeIntegerKernel: 'wasm-scalar-integer',
+    // The `uor-r4-integer` engine (reader, stack, Butterfly V4): the build `uor_engine_kernel.js` picks.
+    integerEngineKernel: simd128IntegerSupported ? 'wasm-simd128-integer' : 'wasm-scalar-integer',
     plannedSimdKernel: 'wasm-simd128-integer-b4',
     vtensorQuarantined: true,
   });
@@ -740,6 +743,7 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
   const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
   notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
   try {
+    // The small tokenizer is checked before the 122 MB artifact is asked for.
     const tokenizerBytes = await fetchReaderBytes(source.tokenizerUrl, { signal });
     // A different tokenizer would turn the same words into different prompt ids without any error.
     if ((await sha256HexOf(tokenizerBytes)) !== entry.tokenizer_sha256) {
@@ -902,6 +906,10 @@ function ensureButterflyV4Worker() {
   w.addEventListener('message', ({ data }) => {
     const entry = data && typeof data === 'object' ? w.pending.get(data.id) : null;
     if (!entry) return;
+    if (data.action === 'stream_token') {
+      entry.onToken?.(data);
+      return;
+    }
     w.pending.delete(data.id);
     if (String(data.action).endsWith('_error')) {
       entry.reject(new Error(data.error || 'UOR-R4 Butterfly V4 operation failed'));
@@ -938,13 +946,16 @@ function releaseButterflyV4Worker() {
   if (butterflyV4Worker) stopButterflyV4Worker(butterflyV4Worker, 'UOR-R4 Butterfly V4 was released');
 }
 
-function callButterflyV4Worker(action, payload, expectAction, transfer = []) {
+function callButterflyV4Worker(action, payload, expectAction, transfer = [], { onToken, signal } = {}) {
   const w = ensureButterflyV4Worker();
   const id = `bfy4-${nextMsgId++}`;
+  // The worker answers a stop by completing the reply; its `stopped` message has no one waiting.
+  const onAbort = () => w.postMessage({ action: 'stop', id: `${id}-stop`, payload: { targetId: id } });
   return new Promise((resolve, reject) => {
-    w.pending.set(id, { expectAction, resolve, reject });
+    w.pending.set(id, { expectAction, resolve, reject, onToken });
+    signal?.addEventListener('abort', onAbort, { once: true });
     w.postMessage({ action, id, payload }, transfer);
-  });
+  }).finally(() => signal?.removeEventListener('abort', onAbort));
 }
 
 async function fetchButterflyV4Bytes(url, { signal, size } = {}) {
@@ -981,8 +992,16 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
   const progress = { modelId: fullModelId, packsTotal: 1, piecesTotal: 1, bytesTotal: entry.size_bytes, cacheBackend: 'network', recoveredPieces: [], error: null };
   notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
   try {
-    const tokenizer = await fetchButterflyV4Bytes(source.tokenizerUrl, { signal });
-    const checkpoint = await fetchButterflyV4Bytes(source.artifactUrl, { signal, size: entry.size_bytes });
+    const fetches = new AbortController();
+    const fetchSignal = signal ? AbortSignal.any([signal, fetches.signal]) : fetches.signal;
+    const [tokenizer, checkpoint] = await Promise.all([
+      fetchButterflyV4Bytes(source.tokenizerUrl, { signal: fetchSignal }),
+      fetchButterflyV4Bytes(source.artifactUrl, { signal: fetchSignal, size: entry.size_bytes }),
+    ]).catch((err) => {
+      // One file failed: do not go on downloading the other.
+      fetches.abort();
+      throw err;
+    });
     // The engine binds both files to these pins and refuses either one on a mismatch.
     const resp = await callButterflyV4Worker(
       'load_model',
@@ -1057,7 +1076,9 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
 
 // One reply from the loaded Butterfly V4 entry. The whole conversation goes in, the model's own
 // earlier replies included, as the command line reads a messages file.
-async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
+async function generateWithButterflyV4({ prompt, messages, maxNewTokens, onToken, signal }) {
+  const cancelled = () => Object.assign(new Error('Generation cancelled'), { name: 'AbortError' });
+  if (signal?.aborted) throw cancelled();
   const turns = (Array.isArray(messages) ? messages : [])
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant'))
     .map((m) => ({ role: m.role, content: String(m.content ?? '') }));
@@ -1065,7 +1086,16 @@ async function generateWithButterflyV4({ prompt, messages, maxNewTokens }) {
   const entry = loadedButterflyV4Entry;
   if (!entry) throw new Error('no UOR-R4 Butterfly V4 model is loaded');
   const cap = Math.max(1, Math.min(Number.isInteger(maxNewTokens) ? maxNewTokens : entry.reply_limit, entry.reply_limit));
-  const result = await callButterflyV4Worker('generate', { messages: turns, cap }, 'generate_complete');
+  // A reply that is not streamed runs in one engine call and cannot be stopped.
+  const genPayload = typeof onToken === 'function' || signal ? { messages: turns, cap, stream: true } : { messages: turns, cap };
+  const result = await callButterflyV4Worker(
+    'generate',
+    genPayload,
+    'generate_complete',
+    [],
+    { onToken, signal },
+  );
+  if (signal?.aborted) throw cancelled();
   return {
     fullText: result.fullText,
     tokenCount: result.tokenCount,
@@ -1440,7 +1470,7 @@ export async function generate({
       return reply;
     }
     if (loadedButterflyV4Entry && shortId === loadedButterflyV4Entry.id) {
-      const reply = await generateWithButterflyV4({ prompt, messages, maxNewTokens });
+      const reply = await generateWithButterflyV4({ prompt, messages, maxNewTokens, onToken, signal });
       onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
       return reply;
     }

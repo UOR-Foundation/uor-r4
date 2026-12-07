@@ -29,8 +29,10 @@ checked-out HEAD is not evidence of the commit that built the artifact.
 
 Since D80 and D81 (CHARTER §3.6) the stack's serving surface
 (`SERVING_WASM_SYMBOLS`) may use Class I and Class II: they are counted and
-reported, and its symbols fail only on Class III, unclassified (SIMD included)
-or decode findings. Every other symbol keeps the zero-multiply rule.
+reported, and its symbols fail only on Class III, unclassified or decode
+findings. The same holds for `BUTTERFLY_V4_WASM_SYMBOLS` (`--butterfly-v4`).
+SIMD128 is classified by sub-opcode: integer multiplies are Class I, float lanes
+Class III, other integer ones allowed, and an unknown one is unclassified. Every other symbol keeps the zero-multiply rule.
 
 A passing result is a scoped static measurement of the named symbols in one
 artifact. It is not a serving-runtime qualification.
@@ -75,6 +77,50 @@ CLASS_III_OPS = (
 )
 # 0xFC 0..7: i32/i64.trunc_sat_f32/f64_s/u (float to integer conversions).
 FC_FLOAT_SUBOPS = set(range(0, 8))
+
+# 0xFD WASM SIMD128 sub-opcodes (W3C Fixed-Width SIMD specification).
+# Float SIMD lanes and float<->int SIMD conversions are Class III (banned everywhere).
+FD_FLOAT_SUBOPS = (
+    {19, 20, 31, 32, 33, 34}  # f32x4/f64x2 splat, extract_lane, replace_lane
+    | set(range(65, 77))  # f32x4 (65..70) and f64x2 (71..76) comparisons
+    | {94, 95}  # f32x4.demote_f64x2_zero, f64x2.promote_low_f32x4
+    | set(range(103, 107))  # f32x4.ceil, floor, trunc, nearest
+    | {116, 117, 122, 148}  # f64x2.ceil, floor, trunc, nearest
+    | set(range(224, 256))  # f32x4/f64x2 arithmetic and trunc_sat/convert
+)
+# Integer SIMD multiply instructions are Class I (`mul`), allowed only on D80/D81 serving surfaces.
+FD_INT_MUL_SUBOPS = {
+    130,  # i16x8.q15mulr_sat_s
+    149,  # i16x8.mul
+    156, 157, 158, 159,  # i16x8.extmul_{low,high}_i8x16_{s,u}
+    181,  # i32x4.mul
+    186,  # i32x4.dot_i16x8_s
+    188, 189, 190, 191,  # i32x4.extmul_{low,high}_i16x8_{s,u}
+    213,  # i64x2.mul
+    220, 221, 222, 223,  # i64x2.extmul_{low,high}_i32x4_{s,u}
+}
+# Pure-integer non-multiply SIMD128 instructions (memory, shuffle/swizzle, bitwise, add/sub/shift/cmp/extend/narrow).
+FD_INT_NONMUL_SUBOPS = (
+    set(range(0, 19))  # v128.load*, v128.store, v128.const, shuffle, swizzle, integer splats
+    | set(range(21, 31))  # i8x16/i16x8/i32x4/i64x2 extract_lane, replace_lane
+    | set(range(35, 65))  # i8x16, i16x8, i32x4 comparisons
+    | set(range(77, 94))  # v128 bitwise/any_true, load/store_lane, load*_zero
+    | set(range(96, 103))  # i8x16 abs/neg/popcnt/all_true/bitmask/narrow
+    | set(range(107, 116))  # i8x16 shift/add/sub
+    | set(range(118, 122))  # i8x16 min/max
+    | set(range(123, 130))  # i8x16.avgr_u, extadd_pairwise, i16x8 abs/neg
+    | set(range(131, 148))  # i16x8 all_true/bitmask/narrow/extend/shift/add/sub
+    | set(range(150, 154))  # i16x8 min/max
+    | {155}  # i16x8.avgr_u
+    | {160, 161, 163, 164}  # i32x4 abs/neg/all_true/bitmask
+    | set(range(167, 175))  # i32x4 extend/shift/add
+    | {177}  # i32x4.sub
+    | set(range(182, 186))  # i32x4 min/max
+    | {192, 193, 195, 196}  # i64x2 abs/neg/all_true/bitmask
+    | set(range(199, 207))  # i64x2 extend/shift/add
+    | {209}  # i64x2.sub
+    | set(range(214, 220))  # i64x2 comparisons
+)
 
 # Opcodes whose instruction has no immediate operand.
 NO_IMMEDIATE_OPS = {0x00, 0x01, 0x05, 0x0B, 0x0F, 0x1A, 0x1B, 0xD1} | set(
@@ -266,6 +312,12 @@ def scan_function(data, start, end):
             scan.class_iii += 1
         elif op == 0xFC and 8 <= sub <= 17:
             # Standard Wasm bulk-memory and table operations (memory.copy, memory.fill, etc.)
+            pass
+        elif op == 0xFD and sub in FD_FLOAT_SUBOPS:
+            scan.class_iii += 1
+        elif op == 0xFD and sub in FD_INT_MUL_SUBOPS:
+            scan.class_i += 1
+        elif op == 0xFD and sub in FD_INT_NONMUL_SUBOPS:
             pass
         elif op in (0xFC, 0xFD, 0xFE):
             scan.unclassified[f"0x{op:02X} {sub}"] += 1
@@ -511,7 +563,8 @@ LEGACY_WASM_SYMBOLS = [
 # session and step entry points the old module lacked.
 SERVING_WASM_SYMBOLS = [
     ("loadStack", "loadStack"),
-    ("step", "step"),
+    ("step", "=step|wasm_step"),
+    ("prefillStack", "=prefillStack|wasm_prefill_stack"),
     ("saveSession", "saveSession"),
     ("restoreSession", "restoreSession"),
     ("weightsPerToken", "weightsPerToken"),
@@ -519,12 +572,28 @@ SERVING_WASM_SYMBOLS = [
     ("stack::stack_argmax", "stack_argmax"),
 ]
 
+BUTTERFLY_V4_WASM_SYMBOLS = [
+    ("butterfly_v4::ButterflyV4Prepared::step_greedy", "ButterflyV4Prepared>::step_greedy"),
+    ("startButterflyV4", "=startButterflyV4|wasm_bfy4_start"),
+    ("stepButterflyV4Batch", "=stepButterflyV4Batch|wasm_bfy4_step_batch"),
+]
+
 MANDATORY_WASM_SYMBOLS = LEGACY_WASM_SYMBOLS + SERVING_WASM_SYMBOLS
 
-# D80 and D81 (CHARTER §3.6): the stack's served step may use the integer multiply and divide.
+# D80 and D81 (CHARTER §3.6): the served step may use the integer multiply and divide.
 # Only its serving surface gets the allowance; the legacy symbols keep the zero-multiply rule,
-# and float, unclassified (SIMD included) and decode findings fail every symbol.
-INTEGER_MUL_DIV_ALLOWED = {name for name, _ in SERVING_WASM_SYMBOLS}
+# and float, unclassified (unknown SIMD included) and decode findings fail every symbol.
+INTEGER_MUL_DIV_ALLOWED = {name for name, _ in SERVING_WASM_SYMBOLS + BUTTERFLY_V4_WASM_SYMBOLS}
+
+
+def matches_pattern(name, alternatives):
+    for alt in alternatives:
+        if alt.startswith("="):
+            if name == alt[1:]:
+                return True
+        elif alt in name:
+            return True
+    return False
 
 
 def audit_symbol(module, name, pattern, follow_calls, allow_integer_mul_div=False):
@@ -532,7 +601,7 @@ def audit_symbol(module, name, pattern, follow_calls, allow_integer_mul_div=Fals
     roots = [
         index
         for index, names in sorted(module.names.items())
-        if module.is_defined(index) and any(alt in n for alt in alternatives for n in names)
+        if module.is_defined(index) and any(matches_pattern(n, alternatives) for n in names)
     ]
     result = {
         "name": name,
@@ -743,18 +812,31 @@ def run_self_test():
             if got[key] != value:
                 failures.append(f"{label}: {key}={got[key]}, expected {value}")
 
+    # Disjointness check on 0xFD SIMD128 opcode classification sets.
+    if (FD_FLOAT_SUBOPS & FD_INT_MUL_SUBOPS) or (FD_FLOAT_SUBOPS & FD_INT_NONMUL_SUBOPS) or (FD_INT_MUL_SUBOPS & FD_INT_NONMUL_SUBOPS):
+        failures.append("0xFD SIMD128 classification sets are not disjoint")
+
     none = {"mul": 0, "div": 0, "float": 0, "unclassified": 0}
     # memory.fill has one memory-index immediate; the following i32.mul must be seen.
     check("memory.fill then i32.mul", [0, 0xFC, 11, 0, 0x6C, 0x0B], {**none, "mul": 1})
     check("memory.copy then i64.mul", [0, 0xFC, 10, 0, 0, 0x7E, 0x0B], {**none, "mul": 1})
-    # A SIMD splat has no immediate; the following i64.mul must be seen.
-    check("i32x4.splat then i64.mul", [0, 0xFD, 17, 0x7E, 0x0B], {**none, "mul": 1, "unclassified": 1})
+    # Pure-integer non-multiply SIMD128 ops are allowed; following instructions must still be seen.
+    check("i32x4.splat then i64.mul", [0, 0xFD, 17, 0x7E, 0x0B], {**none, "mul": 1})
     # extract_lane has one lane byte and no memarg.
-    check("i32x4.extract_lane then i32.div_s", [0, 0xFD, 27, 0, 0x6D, 0x0B], {**none, "div": 1, "unclassified": 1})
-    # A multi-byte SIMD sub-opcode (i32x4.mul = 181) is an unclassified finding.
-    check("i32x4.mul", [0, 0xFD, 0xB5, 0x01, 0x0B], {**none, "unclassified": 1})
+    check("i32x4.extract_lane then i32.div_s", [0, 0xFD, 27, 0, 0x6D, 0x0B], {**none, "div": 1})
+    # Integer SIMD multiply ops count as Class I (mul).
+    check("i32x4.mul", [0, 0xFD, 0xB5, 0x01, 0x0B], {**none, "mul": 1})
+    check("i32x4.dot_i16x8_s", [0, 0xFD, 0xBA, 0x01, 0x0B], {**none, "mul": 1})
+    check("i64x2.extmul_low_i32x4_s", [0, 0xFD, 0xDC, 0x01, 0x0B], {**none, "mul": 1})
+    # Float SIMD ops fail everywhere as Class III (float).
+    check("f32x4.add", [0, 0xFD, 0xE4, 0x01, 0x0B], {**none, "float": 1})
+    check("f64x2.mul", [0, 0xFD, 0xF5, 0x01, 0x0B], {**none, "float": 1})
+    check("f64x2.nearest", [0, 0xFD, 0x94, 0x01, 0x0B], {**none, "float": 1})
+    check("i32x4.trunc_sat_f32x4_s", [0, 0xFD, 0xF8, 0x01, 0x0B], {**none, "float": 1})
+    # Reserved / unknown 0xFD sub-opcodes fail closed as unclassified.
+    check("unknown 0xFD 154 fails closed", [0, 0xFD, 0x9A, 0x01, 0x0B], {**none, "unclassified": 1})
     # v128.const immediates contain mul/div bytes that are not instructions.
-    check("v128.const payload", [0, 0xFD, 12] + [0x6C] * 16 + [0x1A, 0x0B], {**none, "unclassified": 1})
+    check("v128.const payload", [0, 0xFD, 12] + [0x6C] * 16 + [0x1A, 0x0B], none)
     check("i32.trunc_sat_f32_s", [0, 0xFC, 0, 0x0B], {**none, "float": 1})
     check("f64.const payload", [0, 0x44] + [0x7E] * 8 + [0x1A, 0x0B], {**none, "float": 1})
     check("i64.const LEB payload", [0, 0x42, 0xFE, 0x00, 0x1A, 0x0B], none)
@@ -838,6 +920,11 @@ def main():
         action="store_true",
         help="Audit only the #1172 serving-wasm entry points (cdylib build without legacy C-ABI helpers)",
     )
+    parser.add_argument(
+        "--butterfly-v4",
+        action="store_true",
+        help="Also audit ButterflyV4Prepared::step_greedy (when built with butterfly-v4-serving)",
+    )
     parser.add_argument("--self-test", action="store_true", help="Run decoder sentinels only")
     args = parser.parse_args()
 
@@ -873,7 +960,9 @@ def main():
         "build_commit": args.build_commit,
         "scope": scope_text(args.call_graph),
     }
-    symbols = SERVING_WASM_SYMBOLS if args.serving else MANDATORY_WASM_SYMBOLS
+    symbols = list(SERVING_WASM_SYMBOLS if args.serving else MANDATORY_WASM_SYMBOLS)
+    if args.butterfly_v4:
+        symbols.extend(BUTTERFLY_V4_WASM_SYMBOLS)
     results = [
         audit_symbol(
             module, name, pattern, args.call_graph, allow_integer_mul_div=name in INTEGER_MUL_DIV_ALLOWED

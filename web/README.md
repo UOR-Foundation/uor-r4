@@ -6,15 +6,21 @@ The WASM bundle, the demo stack, the tokenizer, the page-load/worker/parity chec
 
 ## Build the WASM bundle and verify the Studio worker locally
 
-Build the `crates/uor-r4-integer` WebAssembly bundle (feature `reader-serving`, which includes `serving-wasm` and adds the question reader's reply) into the gitignored `web/studio/pkg/` directory, generate the deterministic synthetic stack fixture (`synthetic-stack.lut`), and run the automated Studio worker verification and D11 instruction audit:
+Build the `crates/uor-r4-integer` WebAssembly bundle (features `reader-serving,butterfly-v4-serving`, which include `serving-wasm` and add the question reader's reply plus Butterfly V4 chat serving) into the gitignored `web/studio/pkg/` directory, generate the deterministic synthetic stack fixture (`synthetic-stack.lut`), and run the automated Studio worker verification and D11 instruction audit:
 
 ```sh
-RUSTFLAGS="-C target-feature=-simd128" wasm-pack build crates/uor-r4-integer --target web --no-opt --out-dir ../../web/studio/pkg -- --features reader-serving
+export CARGO_PROFILE_RELEASE_LTO=thin
+# The scalar build, for browsers without WASM SIMD128, then the SIMD128 build.
+RUSTFLAGS="-C target-feature=-simd128 -C link-arg=-zstack-size=8388608" wasm-pack build crates/uor-r4-integer --target web --no-opt --out-dir ../../web/studio/pkg --out-name uor_r4_integer_scalar -- --features reader-serving,butterfly-v4-serving
+RUSTFLAGS="-C target-feature=+simd128 -C link-arg=-zstack-size=8388608" wasm-pack build crates/uor-r4-integer --target web --no-opt --out-dir ../../web/studio/pkg -- --features reader-serving,butterfly-v4-serving
+unset CARGO_PROFILE_RELEASE_LTO
 ~/.cargo/bin/cargo run -p uor-r4-integer --features serving-wasm --bin mk-synthetic-stack -- 5 web/studio/pkg/synthetic-stack.lut
 node web/studio/verify_studio_worker.mjs
+UOR_INTEGER_KERNEL=scalar node web/studio/verify_studio_worker.mjs   # the same checks on the scalar build
+node web/studio/verify_wasm_simd_parity.mjs   # SIMD128 and scalar kernels are bit-identical
 node web/studio/verify_studio_page.mjs   # static page-load references; --strict-router also covers the demo page
 node web/studio/verify_studio_page_load.mjs   # runtime page-load trap in headless Chrome; --strict-router also requires the demo page clean
-python3 scripts/audit_zero_matmul_wasm.py web/studio/pkg/uor_r4_integer_bg.wasm --serving --call-graph --tap
+python3 scripts/audit_zero_matmul_wasm.py web/studio/pkg/uor_r4_integer_bg.wasm --serving --butterfly-v4 --call-graph --tap
 ```
 
 Then serve `web/studio/` with any static file server and open it in a browser:

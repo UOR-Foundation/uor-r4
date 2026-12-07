@@ -93,19 +93,22 @@ Labels: **proof**, **measurement**, **hypothesis**. See [`docs/formal_vocabulary
 
 1. **Load the static Studio.** The charter places it at `/studio` on the documentation site.
 2. **Download one `UORLUT01` file, verify its SHA-256, and cache it in browser storage.** A release pin identifies the model; explicit loads verify both artifact and tokenizer digests and store them in OPFS/IndexedDB for offline reuse.
-3. **Start the integer engine in a Web Worker.** The worker loads `pkg/uor_r4_integer.js` and calls
+3. **Start the integer engine in a Web Worker.** The worker loads `pkg/uor_r4_integer.js` (or
+   `pkg/uor_r4_integer_scalar.js` in a browser without WASM SIMD128) and calls
    `init` and `loadStack` on the model bytes.
 4. **Generate.** Each token calls `step`. The D11 engine uses integer arithmetic; integer multiply
    and divide are allowed, while floats, transcendentals and dense matmul stay banned. Accepted-model
    cross-browser parity is an M7 measurement, not an assumption.
 5. **Save and resume.** `saveSession` emits a `UR4SESS1` snapshot and `restoreSession` loads it.
 
-The real exports are `init`, `tickClock`, `loadStack`, `step`, `saveSession`, `restoreSession`,
-`memoryInfo`, `markReplyStart`, `clearReplyStart`, `weightsPerToken`, `allocEvents` and
-`leakedModels` for the stack engine; `loadDiscrete`, `predictDiscrete`, `discreteInfo` and
-`unloadDiscrete` (which frees a discrete model before the next load) for discrete next-token
-prediction; and `exactArithmetic`, which answers a strict decimal expression
-without a model
+The real exports are `init`, `tickClock`, `loadStack`, `step`, `prefillStack`, `saveSession`,
+`restoreSession`, `memoryInfo`, `markReplyStart`, `clearReplyStart`, `weightsPerToken`,
+`allocEvents` and `leakedModels` for the stack engine; `loadDiscrete`, `predictDiscrete`,
+`discreteInfo`, `replyDiscrete` (when built with `reader-serving`), and `unloadDiscrete` (which
+frees a discrete model before the next load) for discrete next-token prediction;
+`loadButterflyV4`, `releaseButterflyV4`, `replyButterflyV4`, `startButterflyV4`,
+`stepButterflyV4Batch` and `cancelButterflyV4` (when built with `butterfly-v4-serving`) for
+Butterfly V4 chat; and `exactArithmetic`, which answers a strict decimal expression without a model
 ([`wasm_bindgen_exports.rs`](../../crates/uor-r4-integer/src/wasm_bindgen_exports.rs)). Serving an
 exported D11 artifact on a client device is allowed; the GPU-first research-compute rule does not
 apply to product serving ([charter](../../CHARTER.md), section 3.6). D84's CPU training program is

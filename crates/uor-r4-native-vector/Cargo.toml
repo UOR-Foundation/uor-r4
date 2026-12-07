@@ -21,6 +21,14 @@ butterfly-zero-layer-control = []
 # ordinary model file, and no served model uses it. 2p22 wins if both are on.
 butterfly-context-rows-2p22 = []
 butterfly-context-rows-2p21 = []
+# The checks behind `web/studio/verify_wasm_simd_parity.mjs`: the wasm32 SIMD128 kernels and the
+# served step against scalar code. Off by default; no served build uses it.
+wasm-simd-parity = ["butterfly-research"]
+
+[[example]]
+name = "wasm_simd_parity"
+crate-type = ["cdylib"]
+required-features = ["wasm-simd-parity"]
 
 [dev-dependencies]
 hex = "0.4"

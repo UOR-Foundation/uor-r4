@@ -43,6 +43,8 @@ Before Stage B4 ships any SIMD128 WASM binary, Stage B4 MUST update the auditor 
 - **Classify every float SIMD lane sub-opcode as `float > 0`** (hard failure): `f32x4.*`, `f64x2.*`, SIMD float comparisons, `f32x4.convert_i32x4_*`, `i32x4.trunc_sat_f32x4_*`, `i32x4.trunc_sat_f64x2_*_zero`, and relaxed-SIMD FMA/float opcodes.
 - Preserve fail-closed behavior for unknown `0xFD` sub-opcodes (`unclassified > 0`).
 
+**Status (#4620):** done for the `uor-r4-integer` engine. It ships as a SIMD128 and a scalar build chosen by the probe in [`uor_engine_kernel.js`](../../web/studio/assets/js/uor_engine_kernel.js); `web/studio/verify_wasm_simd_parity.mjs` is its differential suite. `uor-foundry-v13-wasm` and `core.wasm` below have no SIMD build, so `activeIntegerKernel` still reports scalar, and `integerEngineKernel` reports the `uor-r4-integer` build.
+
 ### 3.2 Pure-Integer Kernel Targets (Stage B4)
 
 1. **`uor-foundry-v13-wasm` (`UORR4V13` / native `UORLUT01`):** Vectorize quantized integer vector products (`i32x4.dot_i16x8_s`, `i16x8` / `i32x4` widen-accumulate), integer RMS/norm scaling (pure integer reciprocal/shift), and LUT/carry scans using `core::arch::wasm32` integer intrinsics — zero `f32x4`/`f64x2` lanes.

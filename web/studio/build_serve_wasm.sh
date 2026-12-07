@@ -5,7 +5,8 @@
 #   web/studio/build_serve_wasm.sh [--no-verify] [SEED]
 #
 # Writes into the gitignored web/studio/pkg/:
-#   uor_r4_integer.js + uor_r4_integer_bg.wasm   crates/uor-r4-integer (reader-serving, butterfly-v4-serving)
+#   uor_r4_integer.js + uor_r4_integer_bg.wasm   crates/uor-r4-integer (reader-serving, butterfly-v4-serving), SIMD128
+#   uor_r4_integer_scalar.js + ..._bg.wasm       the same without SIMD128, for browsers that lack it
 #   synthetic-stack.lut                          seed <SEED> mk-synthetic-stack demo artifact
 #   tokenizer.json                               stack-bound byte-bpe tokenizer artifact
 #
@@ -36,10 +37,15 @@ done
 
 mkdir -p "$pkg_dir"
 
-echo "== wasm bundle (crates/uor-r4-integer, --features reader-serving,butterfly-v4-serving) =="
+echo "== wasm bundle (crates/uor-r4-integer, --features reader-serving,butterfly-v4-serving; +simd128, then scalar) =="
 cd "$repo_root/crates/uor-r4-integer"
-RUSTFLAGS='-C target-feature=-simd128' "$wasm_pack_bin" build --target web --no-opt \
-    --out-dir "$pkg_dir" -- --features reader-serving,butterfly-v4-serving
+# Thin LTO for these two builds only; the workspace release profile is shared with every native tool.
+export CARGO_PROFILE_RELEASE_LTO=thin
+RUSTFLAGS='-C target-feature=-simd128 -C link-arg=-zstack-size=8388608' "$wasm_pack_bin" build --target web --no-opt \
+    --out-dir "$pkg_dir" --out-name uor_r4_integer_scalar -- --features reader-serving,butterfly-v4-serving
+RUSTFLAGS='-C target-feature=+simd128 -C link-arg=-zstack-size=8388608' "$wasm_pack_bin" build --target web --no-opt \
+    --out-dir "$pkg_dir" --out-name uor_r4_integer -- --features reader-serving,butterfly-v4-serving
+unset CARGO_PROFILE_RELEASE_LTO
 
 echo "== synthetic stack fixture (seed $seed) =="
 cd "$repo_root"
@@ -61,5 +67,8 @@ if [ "$verify" = 1 ]; then
     echo "== Studio worker verification =="
     UOR_WASM_PATH="$pkg_dir/uor_r4_integer_bg.wasm" \
     UOR_STACK_PATH="$pkg_dir/synthetic-stack.lut" \
+        node "$repo_root/web/studio/verify_studio_worker.mjs"
+    echo "== Studio worker verification, scalar engine =="
+    UOR_INTEGER_KERNEL=scalar UOR_STACK_PATH="$pkg_dir/synthetic-stack.lut" \
         node "$repo_root/web/studio/verify_studio_worker.mjs"
 fi

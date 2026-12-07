@@ -60,6 +60,13 @@ class StandInWorker {
     if (action === 'load_model') {
       this.pins = { c: payload.checkpointSha256, t: payload.tokenizerSha256 };
       this.emit({ action: 'model_loaded', id, capabilities: { engine: 'uor-r4-integer/wasm', schema: 'uor-r4.butterfly-v4-chat/1', can_reply: true, checkpoint_sha256: this.pins.c, tokenizer_sha256: this.pins.t } });
+    } else if (action === 'generate' && payload.messages.at(-1).content === 'until stopped') {
+      this.emit({ action: 'stream_token', id, fullText: ' o', tokensEmitted: 1 });
+      this.running = id;
+    } else if (action === 'stop') {
+      this.emit({ action: 'stopped', id });
+      assert.equal(payload.targetId, this.running);
+      this.emit({ action: 'generate_complete', id: this.running, promptIds: [0], ids: [7], stop: 'cancelled', bytes: new Uint8Array(0), fullText: ' o', tokenCount: 1, durationSec: 0.001, tps: 1, checkpointSha256: this.pins.c, tokenizerSha256: this.pins.t });
     } else if (action === 'generate') {
       const bytes = new TextEncoder().encode(' ok');
       this.emit({ action: 'generate_complete', id, promptIds: [0, 5, 6], ids: [7], stop: 'eos', bytes, fullText: ' ok', tokenCount: 1, durationSec: 0.001, tps: 4000, checkpointSha256: this.pins.c, tokenizerSha256: this.pins.t });
@@ -127,6 +134,52 @@ test('a pinned entry is listed only with a source, loads its files from the mirr
     assert.equal(reply.weightsMatched, true);
     assert.deepEqual(StandInWorker.posted.at(-1).message.payload, { messages: [{ role: 'user', content: 'hi' }], cap: 48 });
   });
+});
+
+test('aborting a Butterfly reply stops the worker, rejects as AbortError, and leaves the model usable', async () => {
+  await withCatalog([PINNED], MIRROR, async () => {
+    const modelId = `uor-r4:${PINNED.id}`;
+    await uorR4.ensureModelLoaded(modelId);
+    StandInWorker.posted.length = 0;
+    const abort = new AbortController();
+    const seen = [];
+    await assert.rejects(
+      uorR4.generate({ modelId, prompt: 'until stopped', messages: [], signal: abort.signal, onToken: (t) => { seen.push(t.fullText); abort.abort(); } }),
+      { name: 'AbortError' },
+    );
+    assert.deepEqual(seen, [' o']);
+    const [generate, stop] = StandInWorker.posted.map((p) => p.message);
+    assert.equal(generate.payload.stream, true);
+    assert.deepEqual([stop.action, stop.payload.targetId], ['stop', generate.id]);
+    // Already aborted: nothing is asked of the worker.
+    StandInWorker.posted.length = 0;
+    await assert.rejects(uorR4.generate({ modelId, prompt: 'hi', messages: [], signal: abort.signal }), { name: 'AbortError' });
+    assert.equal(StandInWorker.posted.length, 0);
+    // A finished reply leaves no listener that would stop a later one.
+    const later = new AbortController();
+    assert.equal((await uorR4.generate({ modelId, prompt: 'hi', messages: [], signal: later.signal })).fullText, ' ok');
+    later.abort();
+    assert.deepEqual(StandInWorker.posted.map((p) => p.message.action), ['generate']);
+  });
+});
+
+test('when one file fails to arrive the other download is given up', async () => {
+  const realFetch = globalThis.fetch;
+  let given = false;
+  globalThis.fetch = async (input, init) => {
+    if (String(input) === `${MIRROR}tokenizer.json`) return new Response('', { status: 404 });
+    if (String(input) === `${MIRROR}t1.uorbfy04`) {
+      return new Promise((_, reject) => init.signal.addEventListener('abort', () => { given = true; reject(init.signal.reason); }));
+    }
+    return realFetch(input, init);
+  };
+  try {
+    await withCatalog([{ ...PINNED, id: 'butterfly-v4-t2' }], MIRROR, () =>
+      assert.rejects(uorR4.ensureModelLoaded('uor-r4:butterfly-v4-t2'), /HTTP 404/));
+    assert.equal(given, true);
+  } finally {
+    globalThis.fetch = realFetch;
+  }
 });
 
 test('a public address is not read without consent', async () => {

@@ -12,6 +12,8 @@ on:
       - 'projects/**'
       - 'book.toml'
       - 'xtask/**'
+      - '.github/workflows/docs-site.yml'
+      - '.github/tools/mdbook-mermaid-0.17.1/**'
   workflow_dispatch:
     inputs:
       target:
@@ -60,13 +62,32 @@ jobs:
           path: |
             ~/.cargo/bin/mdbook
             ~/.cargo/bin/mdbook-mermaid
-          key: mdbook-0.5.4-mermaid-0.17.1-${{ runner.os }}
+          key: mdbook-0.5.4-mermaid-0.17.1-${{ runner.os }}-${{ hashFiles('.github/tools/mdbook-mermaid-0.17.1/Cargo.lock') }}
 
+      # mdbook-mermaid 0.17.1's published Cargo.lock pins mdbook-preprocessor
+      # 0.5.0, and the preprocessor warns when that string differs from the
+      # calling mdbook's. It is built --locked from the published crate (SHA-256
+      # pinned to the crates.io index) with the lockfile kept beside this
+      # workflow: upstream's, with mdbook-preprocessor at 0.5.4 and the 18 crates
+      # that moved with it pinned to the exact versions in mdbook 0.5.4's own
+      # Cargo.lock, so no crate version enters this job that mdbook does not
+      # already bring (#3972).
       - name: Install mdBook and mdbook-mermaid
+        env:
+          MERMAID_CRATE_SHA256: 0ec93e117067b77f03a0d906908e92243074bfbed73c4b0f18a9ae39b180e9ea
         run: |
           set -euo pipefail
           command -v mdbook >/dev/null || cargo install --locked mdbook --version 0.5.4
-          command -v mdbook-mermaid >/dev/null || cargo install --locked mdbook-mermaid --version 0.17.1
+          if ! command -v mdbook-mermaid >/dev/null; then
+            src="$RUNNER_TEMP/mdbook-mermaid"
+            mkdir -p "$src"
+            curl --proto '=https' --tlsv1.2 --fail --silent --show-error --location \
+              -o "$src/crate.tar.gz" https://static.crates.io/crates/mdbook-mermaid/mdbook-mermaid-0.17.1.crate
+            echo "$MERMAID_CRATE_SHA256  $src/crate.tar.gz" | sha256sum --check --strict
+            tar -xzf "$src/crate.tar.gz" -C "$src"
+            cp .github/tools/mdbook-mermaid-0.17.1/Cargo.lock "$src/mdbook-mermaid-0.17.1/Cargo.lock"
+            cargo install --locked --path "$src/mdbook-mermaid-0.17.1"
+          fi
 
       - name: Stage the book source
         run: |
@@ -81,6 +102,10 @@ jobs:
           mdbook build 2>&1 | tee build.log
           if grep -q ERROR build.log; then
             echo "::error::mdbook reported ERROR"
+            exit 1
+          fi
+          if grep -q 'was built against version' build.log; then
+            echo "::error::a preprocessor was built against a different mdbook version"
             exit 1
           fi
 
