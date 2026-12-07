@@ -1,6 +1,6 @@
-# claude-535 recall ladder on Wick: after priority stage K=32 shifted read
+# claude-535 recall ladder on Wick: K=64 shifted read finished
 
-Written by publish.sh at 2026-12-07T23:07:32Z. Arms: A = trunk, B = trunk + read, C = trunk + read with shifted key.
+Written by publish.sh at 2026-12-07T23:23:41Z. Arms: A = trunk, B = trunk + read, C = trunk + read with shifted key.
 d128, 2 layers, batch 64, eval every 100 steps on 2000 samples; UOR_READ_GAIN=0.01 on B and C. Synthetic test, one binary: commit f31774dcf.
 status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpool/uor-r4-archive/c535/runs/<run>.jsonl
 
@@ -27,19 +27,13 @@ status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpo
 | C-recall-k4-a512-lr4.6e-4-s1 | rc=0 | 30000 | 1.0 | 0.0 | 200 | 400 |
 | C-recall-k4-a512-lr4.6e-4-s2 | rc=0 | 30000 | 1.0 | 0.0 | 200 | 400 |
 | C-recall-k4-a512-lr4.6e-4-s3 | rc=0 | 30000 | 1.0 | 0.0 | 200 | 400 |
+| C-recall-k64-a512-lr4.6e-4-s1 | rc=1 | 9100 | 1.0 | 8.742063073441386E-7 | 600 | 900 |
+| C-recall-k64-a512-lr4.6e-4-s2 | rc=1 | 8900 | 1.0 | 0.000001430511474609375 | 500 | 700 |
+| C-recall-k64-a512-lr4.6e-4-s3 | rc=1 | 9100 | 0.9995 | 0.0 | 500 | 700 |
 
 ## Last 30 lines of chain.log
 
 ```
-2026-12-07T21:48:31Z RUN_START B-recall-k4-a512-lr1e-4-s1
-2026-12-07T21:48:46Z RUN_START B-recall-k4-a512-lr1e-4-s2
-2026-12-07T21:49:01Z RUN_START B-recall-k4-a512-lr1e-4-s3
-2026-12-07T21:51:17Z PRIORITY_START pid=1663121 chain.sh 1321111 paused with SIGSTOP
-2026-12-07T21:51:17Z RUN_START C-recall-k16-a512-lr4.6e-4-s1
-2026-12-07T21:51:32Z RUN_START C-recall-k16-a512-lr4.6e-4-s2
-2026-12-07T21:51:47Z RUN_START C-recall-k16-a512-lr4.6e-4-s3
-2026-12-07T22:18:31Z RUN_DONE B-recall-k4-a512-lr1e-4-s1 rc=124 sec=1800 last_step=28800 acc=0.9815 loss=0.05958962440490723 first50=8000
-2026-12-07T22:18:31Z RUN_ERR B-recall-k4-a512-lr1e-4-s1: 
 2026-12-07T22:18:46Z RUN_DONE B-recall-k4-a512-lr1e-4-s2 rc=124 sec=1800 last_step=27900 acc=0.4385 loss=0.680700957775116 first50=none
 2026-12-07T22:18:46Z RUN_ERR B-recall-k4-a512-lr1e-4-s2: 
 2026-12-07T22:19:01Z RUN_DONE B-recall-k4-a512-lr1e-4-s3 rc=124 sec=1800 last_step=27600 acc=0.2315 loss=0.7479161024093628 first50=none
@@ -61,4 +55,13 @@ status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpo
 2026-12-07T22:55:51Z RUN_START C-recall-k32-a512-lr4.6e-4-s3
 2026-12-07T23:07:30Z RUN_DONE C-recall-k32-a512-lr4.6e-4-s3 rc=0 sec=699 last_step=30000 acc=1.0 loss=0.0 first50=400
 2026-12-07T23:07:30Z STAGE_DONE priority-k32
+2026-12-07T23:07:35Z RUN_START C-recall-k64-a512-lr4.6e-4-s1
+2026-12-07T23:12:58Z RUN_DONE C-recall-k64-a512-lr4.6e-4-s1 rc=1 sec=323 last_step=9100 acc=1.0 loss=8.742063073441386E-7 first50=600
+2026-12-07T23:12:58Z RUN_ERR C-recall-k64-a512-lr4.6e-4-s1: Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory") 
+2026-12-07T23:12:58Z RUN_START C-recall-k64-a512-lr4.6e-4-s2
+2026-12-07T23:18:09Z RUN_DONE C-recall-k64-a512-lr4.6e-4-s2 rc=1 sec=311 last_step=8900 acc=1.0 loss=0.000001430511474609375 first50=500
+2026-12-07T23:18:09Z RUN_ERR C-recall-k64-a512-lr4.6e-4-s2: Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory") 
+2026-12-07T23:18:09Z RUN_START C-recall-k64-a512-lr4.6e-4-s3
+2026-12-07T23:23:27Z RUN_DONE C-recall-k64-a512-lr4.6e-4-s3 rc=1 sec=318 last_step=9100 acc=0.9995 loss=0.0 first50=500
+2026-12-07T23:23:27Z RUN_ERR C-recall-k64-a512-lr4.6e-4-s3: Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory") 
 ```
