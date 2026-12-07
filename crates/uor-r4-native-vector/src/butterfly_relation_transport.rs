@@ -129,7 +129,7 @@ impl RelationTransport {
         Self::coefficients_for_q15_angle(self.half_angles_q15[pair], direction)
     }
 
-    /// No coordinate drops, no softmax, no dense matrix multiplication.
+    /// No coordinate drops, no normalized exponential, no dense matrix multiplication.
     pub fn apply_head(&self, raw: &[i32; 64], direction: i32) -> [i32; 64] {
         let coupled;
         let raw = if let Some(stride) = self.cross_plane_stride {
