@@ -166,6 +166,11 @@ pub struct Model {
 
 /// The state: one Q16 recurrent vector of width `d` per layer; with a read also, per layer, the previous
 /// position's normed input and every earlier position's key and value.
+thread_local! {
+    /// Debug: residual stream after the mixer+read (tag layer*10+1) and after the block (layer*10+2), per token.
+    pub static DUMP: std::cell::RefCell<Vec<(usize, Vec<i64>)>> = const { std::cell::RefCell::new(Vec::new()) };
+}
+
 pub struct State {
     h: Vec<Vec<i64>>,
     prev: Vec<Vec<i64>>,
@@ -305,6 +310,7 @@ impl Model {
             for j in 0..d {
                 h[j] += c[j];
             }
+            DUMP.with(|dd| dd.borrow_mut().push((li * 10, h.clone())));
             if let (Some(rd), Some((scale, shift))) = (&layer.read, self.read) {
                 rms_norm(&h, &rd.norm, EPS_BLOCK_Q32, &mut x);
                 let (mut q, mut k, mut v) = (vec![0i64; d], vec![0i64; d], vec![0i64; d]);
@@ -330,6 +336,7 @@ impl Model {
                     h[j] += c[j];
                 }
             }
+            DUMP.with(|dd| dd.borrow_mut().push((li * 10 + 1, h.clone())));
             rms_norm(&h, &layer.mlp_norm, EPS_BLOCK_Q32, &mut x);
             layer.gate_proj.forward(&x, &mut scratch, &mut gy);
             for j in 0..self.inter {
@@ -339,6 +346,7 @@ impl Model {
             for j in 0..d {
                 h[j] += c[j];
             }
+            DUMP.with(|dd| dd.borrow_mut().push((li * 10 + 2, h.clone())));
         }
         rms_norm(&h, &self.norm, EPS_BLOCK_Q32, &mut x);
         self.head.forward(&x, &mut scratch, logits);

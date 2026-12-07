@@ -30,6 +30,21 @@ fn main() -> Result<(), String> {
                     out.write_all(&v.to_le_bytes()).map_err(|e| e.to_string())?;
                 }
             }
+            if let Ok(dp) = std::env::var("UOR_DUMP") {
+                // Debug: residual stream after the mixer+read (tag layer*10+1) and after the block (layer*10+2), token-major:
+                // u32 tag, then d i64 values (Q16), repeated.
+                let mut f = std::io::BufWriter::new(std::fs::File::create(&dp).map_err(|e| format!("{dp}: {e}"))?);
+                uor_r4_ternary_serve::DUMP.with(|dd| -> Result<(), String> {
+                    for (tag, v) in dd.borrow().iter() {
+                        f.write_all(&(*tag as u32).to_le_bytes()).map_err(|e| e.to_string())?;
+                        for x in v {
+                            f.write_all(&x.to_le_bytes()).map_err(|e| e.to_string())?;
+                        }
+                    }
+                    Ok(())
+                })?;
+                f.flush().map_err(|e| e.to_string())?;
+            }
             out.flush().map_err(|e| e.to_string())
         }
         Some("decode") if a.len() >= 6 => {

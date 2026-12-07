@@ -252,6 +252,25 @@ fn cmd_train(a: &Args) -> Res<()> {
         }
     }
     let mut pos = 0usize;
+    // Records whose reply does not fit in `seq` (no marker, or no end token inside the window), sampled.
+    let cut_stats = if reply_only {
+        let (mut total, mut no_marker, mut cut) = (0usize, 0usize, 0usize);
+        for &i in order.iter().take(20000) {
+            let w = &train[i as usize..i as usize + seq + 1];
+            total += 1;
+            match marker_end(w) {
+                None => no_marker += 1,
+                Some(e) => {
+                    if !w[e + 1..].contains(&1) {
+                        cut += 1;
+                    }
+                }
+            }
+        }
+        serde_json::json!({"sampled": total, "no_marker_in_window": no_marker, "reply_cut_at_seq": cut})
+    } else {
+        serde_json::Value::Null
+    };
     let m = Model::new_read(vocab, d, layers, seed, DType::F32, &dev, read)?;
     // `--init CKPT`: start from saved weights; the optimizer state is fresh and the warmup is kept.
     let init = a.0.get("init").cloned();
@@ -266,7 +285,7 @@ fn cmd_train(a: &Args) -> Res<()> {
         "grad_clip": opt.clip, "warmup_steps": warm, "schedule": "cosine to 0.1 of lr over the run",
         "loss": "entmax15 Fenchel-Young", "dtype": "f32", "recurrence": format!("{rec:?}"), "minutes": minutes,
         "max_steps": max_steps, "seed": seed, "corpus_dir": corpus, "init": init, "train_tokens": train.len(), "heldout_tokens": held.len(),
-        "read": read, "read_gain": env_read().0, "read_shift": env_read().1, "reply_only": reply_only, "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(),
+        "read": read, "read_gain": env_read().0, "read_shift": env_read().1, "reply_only": reply_only, "record_starts_permille": permille, "train_record_starts": starts.len(), "heldout_record_starts": held_starts.len(), "reply_cut_stats": cut_stats,
     });
     std::fs::write(format!("{out}/settings.json"), serde_json::to_string_pretty(&settings)?)?;
     println!("{}", serde_json::json!({"event": "start", "settings": settings}));
