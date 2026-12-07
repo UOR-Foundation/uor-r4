@@ -1,6 +1,6 @@
-# claude-535 recall ladder on Wick: after priority stage K=16 shifted read
+# claude-535 recall ladder on Wick: after priority stage K=32 shifted read
 
-Written by publish.sh at 2026-12-07T22:21:48Z. Arms: A = trunk, B = trunk + read, C = trunk + read with shifted key.
+Written by publish.sh at 2026-12-07T23:07:32Z. Arms: A = trunk, B = trunk + read, C = trunk + read with shifted key.
 d128, 2 layers, batch 64, eval every 100 steps on 2000 samples; UOR_READ_GAIN=0.01 on B and C. Synthetic test, one binary: commit f31774dcf.
 status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpool/uor-r4-archive/c535/runs/<run>.jsonl
 
@@ -12,6 +12,9 @@ status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpo
 | C-recall-k16-a512-lr4.6e-4-s1 | rc=124 | 20500 | 1.0 | 4.76837158203125E-7 | 300 | 600 |
 | C-recall-k16-a512-lr4.6e-4-s2 | rc=124 | 20700 | 1.0 | 0.0 | 400 | 700 |
 | C-recall-k16-a512-lr4.6e-4-s3 | rc=124 | 21400 | 1.0 | 4.76837158203125E-7 | 300 | 600 |
+| C-recall-k32-a512-lr4.6e-4-s1 | rc=124 | 23000 | 1.0 | 4.76837158203125E-7 | 400 | 600 |
+| C-recall-k32-a512-lr4.6e-4-s2 | rc=124 | 22800 | 1.0 | 0.0 | 400 | 600 |
+| C-recall-k32-a512-lr4.6e-4-s3 | rc=0 | 30000 | 1.0 | 0.0 | 400 | 600 |
 | C-recall-k4-a512-lr1e-2-s1 | rc=0 | 30000 | 1.0 | 0.0 | 300 | 2400 |
 | C-recall-k4-a512-lr1e-2-s2 | rc=0 | 30000 | 1.0 | 0.0 | 300 | 2500 |
 | C-recall-k4-a512-lr1e-2-s3 | rc=0 | 30000 | 1.0 | 0.0000019073486328125 | 300 | 3000 |
@@ -28,16 +31,6 @@ status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpo
 ## Last 30 lines of chain.log
 
 ```
-2026-12-07T21:21:32Z RUN_DONE C-recall-k4-a512-lr2.2e-3-s1 rc=0 sec=1361 last_step=30000 acc=1.0 loss=0.0 first50=300
-2026-12-07T21:21:32Z RUN_START C-recall-k4-a512-lr1e-2-s1
-2026-12-07T21:31:39Z RUN_DONE C-recall-k4-a512-lr2.2e-3-s2 rc=0 sec=1353 last_step=30000 acc=1.0 loss=9.5367431640625E-7 first50=400
-2026-12-07T21:31:39Z RUN_START C-recall-k4-a512-lr1e-2-s2
-2026-12-07T21:38:17Z RUN_DONE C-recall-k4-a512-lr2.2e-3-s3 rc=0 sec=1040 last_step=30000 acc=1.0 loss=0.0 first50=400
-2026-12-07T21:38:17Z RUN_START C-recall-k4-a512-lr1e-2-s3
-2026-12-07T21:38:52Z RUN_DONE C-recall-k4-a512-lr1e-2-s1 rc=0 sec=1040 last_step=30000 acc=1.0 loss=0.0 first50=300
-2026-12-07T21:45:37Z RUN_DONE C-recall-k4-a512-lr1e-2-s2 rc=0 sec=838 last_step=30000 acc=1.0 loss=0.0 first50=300
-2026-12-07T21:48:31Z RUN_DONE C-recall-k4-a512-lr1e-2-s3 rc=0 sec=614 last_step=30000 acc=1.0 loss=0.0000019073486328125 first50=300
-2026-12-07T21:48:31Z STAGE_DONE a-C
 2026-12-07T21:48:31Z RUN_START B-recall-k4-a512-lr1e-4-s1
 2026-12-07T21:48:46Z RUN_START B-recall-k4-a512-lr1e-4-s2
 2026-12-07T21:49:01Z RUN_START B-recall-k4-a512-lr1e-4-s3
@@ -58,4 +51,14 @@ status is the exit code from chain.log, or 'running'. Raw logs: wick:/mnt/plexpo
 2026-12-07T22:21:48Z RUN_DONE C-recall-k16-a512-lr4.6e-4-s3 rc=124 sec=1801 last_step=21400 acc=1.0 loss=4.76837158203125E-7 first50=300
 2026-12-07T22:21:48Z RUN_ERR C-recall-k16-a512-lr4.6e-4-s3: 
 2026-12-07T22:21:48Z STAGE_DONE priority-k16
+2026-12-07T22:21:51Z RUN_START C-recall-k32-a512-lr4.6e-4-s1
+2026-12-07T22:22:06Z RUN_START C-recall-k32-a512-lr4.6e-4-s2
+2026-12-07T22:51:51Z RUN_DONE C-recall-k32-a512-lr4.6e-4-s1 rc=124 sec=1800 last_step=23000 acc=1.0 loss=4.76837158203125E-7 first50=400
+2026-12-07T22:51:51Z RUN_ERR C-recall-k32-a512-lr4.6e-4-s1: 
+2026-12-07T22:51:51Z WAIT before priority k=32 s=3: other_gpu_pids=[1853880 ] free_mib=18609
+2026-12-07T22:52:06Z RUN_DONE C-recall-k32-a512-lr4.6e-4-s2 rc=124 sec=1800 last_step=22800 acc=1.0 loss=0.0 first50=400
+2026-12-07T22:52:06Z RUN_ERR C-recall-k32-a512-lr4.6e-4-s2: 
+2026-12-07T22:55:51Z RUN_START C-recall-k32-a512-lr4.6e-4-s3
+2026-12-07T23:07:30Z RUN_DONE C-recall-k32-a512-lr4.6e-4-s3 rc=0 sec=699 last_step=30000 acc=1.0 loss=0.0 first50=400
+2026-12-07T23:07:30Z STAGE_DONE priority-k32
 ```
