@@ -39,7 +39,7 @@ Three operations carry most of the cost:
 2. **Attention.** To decide what matters, the newest token is compared with every earlier token. The work grows with the length of the text, and the model keeps a stored copy of every earlier position.
 3. **Softmax.** Scores are turned into probabilities with exponentials and a sum over everything, once inside attention and once over the whole vocabulary to choose the next word.
 
-The project bans two of the three outright, softmax-like squashing functions and matrix multiplication, anywhere: training, evaluation, tools and serving ([charter](../../CHARTER.md), sections 3.2 and 3.3). All-pairs attention is not banned as an idea; it is replaced by bounded reads of a few nearby tokens. The reason, in the owner's words: "my goal with all of these bans is to ban expensive operations" ([charter](../../CHARTER.md), section 1).
+The project bans two of the three outright, softmax-like squashing functions and matrix multiplication, in the model that is served ([charter](../../CHARTER.md), sections 3.2 and 3.3). Since 7 December 2026 (D97), training may use ordinary float math, float matmul and standard losses, and the trained weights may be rounded to ternary or integer values for serving (section 3.14). All-pairs attention is not banned as an idea; it is replaced by bounded reads of a few nearby tokens. The reason, in the owner's words: "my goal with all of these bans is to ban expensive operations" ([charter](../../CHARTER.md), section 1).
 
 ## The bet: geometry and exact memory instead
 

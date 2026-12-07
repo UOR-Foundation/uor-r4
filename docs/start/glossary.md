@@ -175,7 +175,7 @@ flowchart LR
 
 Source: [language model](../products/language-model.md) and [where we're going](./where-were-going.md).
 
-**Matmul (matrix multiplication, GEMM).** Multiplying a long list of numbers by a large grid of learned numbers. It is nearly all the arithmetic of a transformer, and the project bans it everywhere: training, tests, tools and serving. A geometric feed-forward block is allowed. A dense one is not. See [charter](../../CHARTER.md), section 3.3.
+**Matmul (matrix multiplication, GEMM).** Multiplying a long list of numbers by a large grid of learned numbers. It is nearly all the arithmetic of a transformer, and the project bans it in the model that is served. A geometric feed-forward block is allowed. A dense one is not. Since D97 (7 Dec 2026), training-only code may use float matmul (section 3.14). See [charter](../../CHARTER.md), section 3.3.
 
 **Mechanism.** One geometric replacement for one part of a transformer, such as the read, the loss or the optimiser. The project tracks 28 board entries, with the Hopf observation's two states sharing one page. See the [mechanism board](../mechanisms/README.md).
 
@@ -253,7 +253,7 @@ There is no "retired" status, by [D22](#d22). Source: [mechanism board](../mecha
 
 **SiLU.** A smooth squashing curve used as an activation in the older decimal stack. It is built from a sigmoid, so it falls under the ban on squashing functions.
 
-**Softmax.** A function that turns a list of scores into probabilities with exponentials and a sum over everything. Transformers use it inside attention and again to pick the next word. The project bans it, and every softmax-like squashing function, anywhere in the model, its training or its comparators. See [charter](../../CHARTER.md), section 3.2.
+**Softmax.** A function that turns a list of scores into probabilities with exponentials and a sum over everything. Transformers use it inside attention and again to pick the next word. The project bans it, and every softmax-like squashing function, anywhere in the served model, its sampling or its comparators. Since D97 (7 Dec 2026), training-only code may use standard losses, softmax cross-entropy included. See [charter](../../CHARTER.md), sections 3.2 and 3.14.
 
 <a id="spiralcore"></a>**SpiralCore.** An exact-geometry source credited to Matthew. From the octonion multiplication table it yields moves that shuffle the eight coordinates and flip some signs. Each move can be undone exactly. The integer form is the core of the current model. See [SpiralCore](../geometry/spiralcore.md).
 

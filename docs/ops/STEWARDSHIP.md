@@ -15,7 +15,7 @@ Stewardship is the standing function that keeps this repository a professional, 
 
 ## Limits
 
-1. The direction lock and the CHARTER core technical rules are Casey's: no softmax, no matmul, bounded integer dot products only (D94), native integer train and serve state (D85), geometry as the only source of mechanisms. The steward does not waive or reinterpret them; it files the question for Casey.
+1. The direction lock and the CHARTER core technical rules are Casey's: no softmax, no matmul, bounded integer dot products only (D94), native integer train and serve state (D85), geometry as the only source of mechanisms; since D97, training-only code may use float math, float matmul and standard losses while the served model keeps every one of these rules (CHARTER §3.14). The steward does not waive or reinterpret them; it files the question for Casey.
 2. Nothing is deleted. Negatives and other labs' work move byte-identical to `archive/` with a catalog entry.
 3. Owner-only paths (`docs/harness/owner-paths.json`) may be changed by the steward under Casey's 5 Dec 2026 authorization, and the PR says so.
 4. A lab's code is fixed by that lab unless the fix is small, obvious and explained in the PR.

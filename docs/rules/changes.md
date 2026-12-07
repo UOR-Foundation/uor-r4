@@ -14,6 +14,17 @@ flowchart LR
 
 An entry gives the date, what changed, which charter clauses it touches, and who decided. The owner's own words are recorded verbatim when they are the reason. Old text is never edited or deleted: it moves unchanged to the `archive/` folder, and the live decision index keeps one line saying where each decision went (see the [decision map](decision-map.md)).
 
+## 7 December 2026: training may use float; the served model may not (D97)
+
+Owner Casey Allard, in the Claude project chat, at `2026-12-07T04:13:22Z` (11:13 PM ET, 6 December). Charter clauses changed: §3.14 added; one "Since D97" sentence added to each of §1, §3.1, §3.2, §3.3, §3.4 and §3.7. [D97](../integration/DECISIONS.md#decisions-after-the-charter-from-d43) records it.
+
+- **In the owner's words:** "I feel like this is giving up, but sure yes lets do it".
+- **What he answered,** as the coordinator session relayed it (its own elision marked "..."): "Let training use ordinary float math, and keep geometry for the model you run. Every published ternary, matmul-free model that works (MatMul-free LM arXiv 2406.02528, BitNet) trains in float and rounds to ternary, then runs with no matmul ... The laptop model would still run on XOR/popcount ternary ops."
+- **The lab's reading, not the owner's words, from here to the end of this entry.** What changed: training-only code may use floating point, float matrix multiplication, straight-through ternary or integer quantization, and standard losses and optimizers, softmax cross-entropy included.
+- What did not change: the served model has no softmax or other §3.2 form, no dense matmul or GEMM and no dense float MLP, in its forward pass or its sampling; §3.6 integer serving; §3.10; §3.11; the d23 and d25 ratchets and the vendor checks on everything that is not a named training-only module.
+- Further: on a GPU, training-only float matmul may use the vendor's GEMM and tensor-core instructions, while D94's ban holds for served and native-path kernels; the number is D97 because D95 and D96 are already proposed for two 5 December decisions in `docs/decisions/owner-decisions.json`; this is a second allowed path beside the one persistent native train/serve state (D85), which stays allowed; a claim rests on the served integer artifact with the gap to the float model reported (D73); D74's caveat that a dense ternary sum is still dense no longer binds training, and in serving a ternary layer run as XOR/popcount or integer add and subtract is not a matmul; no ratchet, scan or audit is changed here, so the first unit that lands float training code names its module and adjusts the scan in its own PR; nothing merged is reverted or deleted (§4.7).
+- Not measured: no model has been trained on this path in this repository under D97.
+
 ## 5 December 2026: a program manager seat for the research program
 
 Owner Casey Allard, in the project thread, received at `2026-12-05T12:21Z` and `12:24Z`, and confirmed on a decision card at `12:42Z`. Charter clause changed: §5.2 (one sentence added). Made by the Claude PM thread under that direction.

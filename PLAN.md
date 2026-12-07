@@ -45,6 +45,7 @@ Directions from the owner, recorded verbatim with the time (the same day). Statu
 
 | Direction | Status | Date | Note |
 |---|---|---|---|
+| "I feel like this is giving up, but sure yes lets do it" | open | 2026-12-07 | D97. Casey, `2026-12-07T04:13:22Z` (11:13 PM ET, 6 Dec), in the Claude project chat, to the proposal "Let training use ordinary float math, and keep geometry for the model you run." The lab's reading, not the owner's words: training-only code may use float math, float matmul, straight-through ternary quantization and standard losses; the served model keeps every serving rule (CHARTER §3.14). [claude] |
 | "ok can we please structure our project this way?" | open | 2026-12-06 | Casey, `2026-12-06T18:25:44Z`, in the Claude project chat, on the working pattern he named: a human directs, the model proves an idea on a simplified case and extends it, and a formal checker verifies each step. The lab's reading, not the owner's words: the ladder and the four ORDER lines under "Goal", [docs/program/OPERATING-MODEL.md](docs/program/OPERATING-MODEL.md) v2, the `formal/` Lean package, and the lines paused or archived there. CHARTER is unchanged. [claude] |
 | "yes this is what we keep running into because we are not doing our research and we are not considering the math we need" | open | 2026-12-06 | Casey, `2026-12-06T18:21:20Z`, in the Claude project chat. The lab's reading: every design cites published work with numbers and carries a derivation (kernel, error and capacity bounds) before code. [claude] |
 | "have you even looked at other research" | open | 2026-12-06 | Casey, about `2026-12-06T18:02Z`. The lab's reading: the published-research survey for the long-range read (PR #4614). [claude] |
@@ -202,10 +203,10 @@ A [26 November model and Omega integration review](docs/loop/tasks/end-to-end-in
 
 ## Not doing
 
-- No softmax, squashing or normalized exponential anywhere, including renamed or table forms (D23).
-- No dense matrix multiplication or GEMM in training or serving, including wrappers and hand loops (D25/D30). Since D94, bounded integer dot products are allowed only in routing, in-context KV reads and hierarchical output heads, never with tensor-core or MMA instructions.
+- No softmax, squashing or normalized exponential in the served model, its sampling or any grader, including renamed or table forms (D23). Since D97, training-only code is exempt (CHARTER §3.14).
+- No dense matrix multiplication or GEMM in the served model, including wrappers and hand loops (D25/D30). Since D97, training-only code may use float matmul, straight-through ternary quantization and standard losses (CHARTER §3.14). Since D94, bounded integer dot products are allowed only in routing, in-context KV reads and hierarchical output heads, never with tensor-core or MMA instructions.
 - No transformer comparators (D28); no mesh as a coordination concept (L-021); codex keeps full access (P-5 dropped).
-- Research compute is GPU-first (D24/§3.5). GPU results qualify training and evaluation; the owner-authorized CPU program (D84) runs development research only. The default model path uses one persistent native state with shared training/serving operators (D85); an F32 master plus export gap is historical/reference work. Serving stays D11 integer (D11).
+- Research compute is GPU-first (D24/§3.5). GPU results qualify training and evaluation; the owner-authorized CPU program (D84) runs development research only. The default model path uses one persistent native state with shared training/serving operators (D85); an F32 master plus export gap is historical/reference work. Since D97 a float-trained model rounded to ternary or integer weights is a second allowed path (CHARTER §3.14). Serving stays D11 integer (D11).
 - The pooled-ranking loss (banned forms) does not return; a reply rerun needs a compliant objective.
 - Nothing is deleted: negatives, unique source and other labs' work move byte-identical to archive/ (§4.7, L-015).
 - No new infrastructure, documentation-clarification or record-hygiene unit unless a milestone item depends on it (D77). The loop's own fixes ride inside the unit that needs them.
