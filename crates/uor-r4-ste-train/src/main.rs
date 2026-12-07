@@ -5,6 +5,7 @@
 //! against finite differences in f64 and an overfit test), `port-loss` (Gate F: forward loss of a
 //! reference checkpoint on one fixed batch).
 
+mod export;
 mod model;
 
 use candle_core::{DType, Device, Tensor, D};
@@ -223,6 +224,20 @@ fn cmd_decode(a: &Args) -> Res<()> {
             println!("TEXT (forced start + new tokens):\n{}\n<<END>>", tok.decode(&all));
         }
     }
+    Ok(())
+}
+
+/// `logits --run DIR --ids IDS.u32 --out F.f32`: float logits after every token of one id sequence,
+/// for the comparison with the integer server (`export::compare`).
+fn cmd_logits(a: &Args) -> Res<()> {
+    let dev = a.device()?;
+    let m = model_from_settings(a, DType::F32, &dev)?;
+    let ids: Vec<u32> = std::fs::read(a.s("ids")?)?.chunks_exact(4).map(|c| u32::from_le_bytes([c[0], c[1], c[2], c[3]])).collect();
+    let n = ids.len();
+    let z = m.forward(&Tensor::from_vec(ids, (1, n), &dev)?, Mode::Ste, a.rec()?)?.flatten_all()?.to_vec1::<f32>()?;
+    let bytes: Vec<u8> = z.iter().flat_map(|v| v.to_le_bytes()).collect();
+    std::fs::write(a.s("out")?, bytes)?;
+    println!("{}", serde_json::json!({"event": "logits", "positions": n, "vocab": m.vocab}));
     Ok(())
 }
 
@@ -448,6 +463,9 @@ fn main() -> Res<()> {
         "decode" => cmd_decode(&rest),
         "parity" => cmd_parity(&rest),
         "port-loss" => cmd_port_loss(&rest),
-        _ => Err("usage: ste-train train|decode|parity|port-loss --flag value ...".into()),
+        "export" => export::export(&rest.s("ckpt")?, rest.num("vocab", 4096usize)?, rest.num("d", 512usize)?, rest.num("layers", 8usize)?, &rest.s("out")?),
+        "compare" => export::compare(&rest.s("float")?, &rest.s("int")?, rest.num("vocab", 4096usize)?),
+        "logits" => cmd_logits(&rest),
+        _ => Err("usage: ste-train train|decode|parity|port-loss|export|logits|compare --flag value ...".into()),
     }
 }

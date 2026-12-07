@@ -36,6 +36,7 @@ members = [
     "xtask",
     "tools/lab-runner",
     "crates/uor-r4-wasm-router",
+    "crates/uor-r4-ternary-serve",
 ]
 default-members = [
     "crates/uor-r4-wasm-router",
