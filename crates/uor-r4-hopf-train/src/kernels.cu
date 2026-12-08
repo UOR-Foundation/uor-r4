@@ -130,6 +130,8 @@ extern "C" __global__ void w1x6_matmul(
     out[(unsigned long long)t * m_out + m] = acc;
 }
 
+#include "attn.cu"
+
 // The integer block sums alone, for the exactness test: sums[t][m][b].
 extern "C" __global__ void w1x6_block_sums(
     const u32* __restrict__ wbits, const u32* __restrict__ xplanes,

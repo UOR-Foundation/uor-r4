@@ -49,10 +49,133 @@ fn g3(args: &[String]) -> ExitCode {
     ExitCode::from(1)
 }
 
+/// Reference run parameters from g2.json.
+#[cfg(feature = "cuda")]
+fn run_meta(dir: &std::path::Path) -> serde_json::Value {
+    serde_json::from_slice(&std::fs::read(dir.join("g2.json")).expect("read g2.json")).expect("parse g2.json")
+}
+
+#[cfg(feature = "cuda")]
+fn tokens(dir: &std::path::Path) -> Vec<u32> {
+    let t = candle_core::Tensor::read_npy(dir.join("tokens.npy")).expect("read tokens.npy");
+    t.to_vec1::<i64>().expect("tokens i64").into_iter().map(|x| x as u32).collect()
+}
+
+#[cfg(feature = "cuda")]
+fn micro_batch(tokens: &[u32], k: usize, b: usize, t: usize) -> (Vec<u32>, Vec<u32>) {
+    let need = b * (t + 1);
+    let chunk = &tokens[k * need..(k + 1) * need];
+    let (mut x, mut y) = (Vec::with_capacity(b * t), Vec::with_capacity(b * t));
+    for r in 0..b {
+        x.extend_from_slice(&chunk[r * (t + 1)..r * (t + 1) + t]);
+        y.extend_from_slice(&chunk[r * (t + 1) + 1..(r + 1) * (t + 1)]);
+    }
+    (x, y)
+}
+
+/// (max |a-b|, ||a-b|| / ||b||)
+fn diff(a: &[f32], b: &[f32]) -> (f64, f64) {
+    assert_eq!(a.len(), b.len());
+    let (mut mx, mut d2, mut b2) = (0f64, 0f64, 0f64);
+    for (x, y) in a.iter().zip(b) {
+        let d = (*x as f64 - *y as f64).abs();
+        mx = mx.max(d);
+        d2 += d * d;
+        b2 += (*y as f64) * (*y as f64);
+    }
+    (mx, if b2 > 0.0 { (d2 / b2).sqrt() } else if d2 == 0.0 { 0.0 } else { f64::INFINITY })
+}
+
+#[cfg(feature = "cuda")]
+fn g1(args: &[String]) -> ExitCode {
+    use candle_core::Device;
+    use uor_r4_hopf_train::model::{cross_entropy, Model};
+    let dir = PathBuf::from(need(args, "--dir"));
+    let meta = run_meta(&dir);
+    let (b, t) = (meta["batch"].as_u64().unwrap() as usize, meta["seq"].as_u64().unwrap() as usize);
+    let vocab = meta["vocab"].as_u64().unwrap() as usize;
+    let b3 = meta["b3"].as_bool().unwrap();
+    let aux_coef = meta["aux_coef"].as_f64().unwrap();
+    let cfg = Cfg::preset(&need(args, "--preset"), vocab).expect("preset");
+    let dev = Device::new_cuda(0).expect("cuda");
+    let model = Model::new(cfg.clone(), &read_npz(&dir.join("init.npz")).expect("init.npz"), b3, &dev).expect("model");
+    let reference = read_npz(&dir.join("g1.npz")).expect("g1.npz");
+    let r = |k: &str| &reference.get(k).unwrap_or_else(|| panic!("g1.npz lacks {k}")).data;
+    let (x, y) = micro_batch(&tokens(&dir), 0, b, t);
+    let f = model.forward(&x, b, t, true).expect("forward");
+    let ce = cross_entropy(&f.logits, &y).expect("ce");
+    let loss = (&ce + (&f.aux * aux_coef).unwrap()).unwrap();
+    let grads = loss.backward().expect("backward");
+    let host = |t: &candle_core::Tensor| t.flatten_all().unwrap().to_vec1::<f32>().unwrap();
+    let mut fails = 0;
+    let mut report = |name: &str, (mx, rel): (f64, f64), ok: bool| {
+        if !ok {
+            fails += 1;
+        }
+        println!("{} {name:48} max|d| {mx:.3e}  rel {rel:.3e}", if ok { "ok  " } else { "FAIL" });
+    };
+    // Logits (amended 8 Dec, PARITY-SPEC "G1 tie rule"): with B3 the head input is 6-bit quantized,
+    // and a row whose |x|/scale sits within TIE levels of a rounding half-point can round one level
+    // differently in torch and here from float noise alone. Such tie rows are listed, at most
+    // MAX_TIES of them may differ, and every other row must still meet 1e-4.
+    const TIE: f32 = 1e-5;
+    const MAX_TIES: usize = 2;
+    let lg = host(&f.logits);
+    let rl = r("logits");
+    let hi = host(&f.head_in);
+    let c = hi.len() / (b * t);
+    let margin = |row: usize| -> f32 {
+        let mut best = f32::MAX;
+        for blk in (0..c).step_by(32) {
+            let xs = &hi[row * c + blk..row * c + (blk + 32).min(c)];
+            let s = xs.iter().fold(0f32, |m, v| m.max(v.abs())) / 63.0;
+            if s > 0.0 {
+                for v in xs {
+                    let q = v.abs() / s;
+                    best = best.min((q - q.floor() - 0.5).abs());
+                }
+            }
+        }
+        best
+    };
+    let rows = b * t;
+    let ties: Vec<usize> = if b3 { (0..rows).filter(|&row| margin(row) < TIE).collect() } else { Vec::new() };
+    let keep: Vec<usize> = (0..rows).filter(|row| !ties.contains(row)).collect();
+    let pick = |v: &[f32], rs: &[usize]| -> Vec<f32> { rs.iter().flat_map(|&row| v[row * vocab..(row + 1) * vocab].to_vec()).collect() };
+    let d = diff(&pick(&lg, &keep), &pick(rl, &keep));
+    report(&format!("logits ({} rows, {} tie rows excluded)", keep.len(), ties.len()), d, d.0 <= 1e-4 && ties.len() <= MAX_TIES);
+    for &row in &ties {
+        let dt = diff(&pick(&lg, &[row]), &pick(rl, &[row]));
+        println!("     tie row {row}: margin {:.3e} levels, logits max|d| {:.3e} (listed, not gated)", margin(row), dt.0);
+    }
+    for (i, h) in f.hidden.iter().enumerate() {
+        let d = diff(&host(h), r(&format!("hidden.{i}")));
+        report(&format!("hidden.{i}"), d, d.0 <= 1e-4);
+    }
+    for (name, v) in [("ce", &ce), ("aux", &f.aux), ("loss", &loss)] {
+        let d = diff(&[v.to_scalar::<f32>().unwrap()], r(name));
+        report(name, d, d.0 <= 1e-4);
+    }
+    for (k, var) in &model.vars {
+        let g = grads.get(var.as_tensor()).map(host).unwrap_or_else(|| vec![0.0; var.as_tensor().elem_count()]);
+        let d = diff(&g, r(&format!("grad.{k}")));
+        report(&format!("grad.{k}"), d, d.1 <= 1e-3);
+    }
+    if fails == 0 {
+        println!("G1 PASS ({}; b3={b3})", dir.display());
+        ExitCode::SUCCESS
+    } else {
+        println!("G1 FAIL: {fails} checks ({}; b3={b3})", dir.display());
+        ExitCode::from(1)
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
         Some("g3") => g3(&args),
+        #[cfg(feature = "cuda")]
+        Some("g1") => g1(&args),
         _ => {
             eprintln!("usage: hopf-parity g3 --dir DIR --preset NAME --vocab N --model-id ID --tokenizer PATH");
             ExitCode::from(2)

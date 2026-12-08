@@ -10,3 +10,7 @@ pub mod studio;
 
 #[cfg(feature = "cuda")]
 pub mod gpu;
+#[cfg(feature = "cuda")]
+pub mod model;
+#[cfg(feature = "cuda")]
+pub mod ops;
