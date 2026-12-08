@@ -686,6 +686,34 @@ struct LayerV4StepCache {
     attn: Option<AttnStepCache>,
 }
 
+/// AR-003 diagnostic state produced from the genuine reference forward cache,
+/// outside production compilation and without modifying the source model/session.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4OperatorLayerTrace {
+    pub x_in: Vec<i32>,
+    pub n1: Vec<i32>,
+    pub shared: Vec<i32>,
+    pub h_prev: Vec<i32>,
+    pub rotated: Vec<i32>,
+    pub bound: Vec<i32>,
+    pub gates: Vec<i32>,
+    pub h_new: Vec<i32>,
+    pub observed: Vec<i32>,
+    pub x_after_rotor: Vec<i32>,
+    pub n2: Vec<i32>,
+    pub ffn_sum: Vec<i32>,
+    pub pkm_output: Vec<i32>,
+    /// Genuine next-layer input, absent for last layer where KV modifies output.
+    pub x_next: Option<Vec<i32>>,
+}
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4OperatorTrace {
+    pub layers: Vec<V4OperatorLayerTrace>,
+}
+
+
 #[derive(Clone, Debug)]
 struct TokenV4StepCache {
     inp_slot: usize,
@@ -2209,6 +2237,132 @@ impl ButterflyV4Model {
             kv,
         })
     }
+
+    /// Read-only trace for a copy of the reference session, preserving original serving.
+    /// This code is excluded from production builds without butterfly-research.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_operator_trace(
+        &self,
+        token: u16,
+        session: &ButterflyV4Session,
+    ) -> Result<V4OperatorTrace> {
+        let mut snapshot = session.clone();
+        let lb_row = self.observe_lookback_row(token, &mut snapshot.lookback);
+        let ctx_rows =
+            self.observe_context_rows(token, &mut snapshot.context_rows, &snapshot.carry);
+        let cache = self.forward_token_internal(
+            token,
+            lb_row,
+            ctx_rows,
+            &mut snapshot.carry,
+            &mut snapshot.shift_hist,
+            &mut snapshot.kv_mem,
+            &mut snapshot.attn_mem,
+            snapshot.rows.as_mut(),
+        )?;
+        let mut layers = Vec::with_capacity(cache.layer_caches.len());
+        let band = self.carry_band_nibbles()?;
+        for (index, layer) in cache.layer_caches.iter().enumerate() {
+            let dim = layer.x_in.len();
+            let mut rotated = vec![0i32; dim];
+            let mut bound = vec![0i32; dim];
+            let mut observed = vec![0i32; dim];
+            let mut gates = Vec::with_capacity(dim / 4);
+            for qi in 0..(dim / 4) {
+                let b = qi * 4;
+                let u =
+                    unit_quat_wide_q15(layer.rot_y[b + 1], layer.rot_y[b + 2], layer.rot_y[b + 3]);
+                let k =
+                    unit_quat_wide_q15(layer.key_y[b + 1], layer.key_y[b + 2], layer.key_y[b + 3]);
+                let q =
+                    unit_quat_wide_q15(layer.qry_y[b + 1], layer.qry_y[b + 2], layer.qry_y[b + 3]);
+                let g_input = clamp_act(
+                    layer.rot_y[b].saturating_add(i32::from(self.layers[index].gate_bias_q15[qi])),
+                );
+                let g = carry_gate_forward_q15(g_input, carry_band_shift(band, qi));
+                let h = [
+                    layer.h_prev[b],
+                    layer.h_prev[b + 1],
+                    layer.h_prev[b + 2],
+                    layer.h_prev[b + 3],
+                ];
+                let v = [
+                    layer.val_y[b],
+                    layer.val_y[b + 1],
+                    layer.val_y[b + 2],
+                    layer.val_y[b + 3],
+                ];
+                let r = quat_mul_q15(u, h);
+                let bv = quat_mul_q15(k, v);
+                let hn = [
+                    layer.h_new[b],
+                    layer.h_new[b + 1],
+                    layer.h_new[b + 2],
+                    layer.h_new[b + 3],
+                ];
+                let ob = quat_mul_q15(quat_conj_q15(q), hn);
+                rotated[b..b + 4].copy_from_slice(&r);
+                bound[b..b + 4].copy_from_slice(&bv);
+                observed[b..b + 4].copy_from_slice(&ob);
+                gates.push(g);
+                for c in 0..4 {
+                    let expected = round_shift_q15(
+                        i64::from(Q15_ONE - g) * i64::from(r[c]) + i64::from(g) * i64::from(bv[c]),
+                    );
+                    if expected != hn[c] {
+                        return Err(invalid("research operator gate reconstruction differs"));
+                    }
+                    if clamp_act(layer.x_in[b + c] + ob[c]) != layer.x_after_rotor[b + c] {
+                        return Err(invalid("research operator observer reconstruction differs"));
+                    }
+                }
+            }
+            let mut ff = vec![0i32; dim];
+            for branch in &layer.ffn_out_y {
+                for (out, &v) in ff.iter_mut().zip(branch) {
+                    *out = clamp_act(*out + v);
+                }
+            }
+            let next = if index + 1 < cache.layer_caches.len() {
+                &cache.layer_caches[index + 1].x_in
+            } else {
+                &cache.x_pre_final
+            };
+            // On the last layer the KV read changes x_pre_final; only verify
+            // the completed inter-layer value where it is unambiguous.
+            if index + 1 < cache.layer_caches.len() {
+                for j in 0..dim {
+                    if clamp_act(layer.x_after_rotor[j] + ff[j] + layer.pkm_read.output[j])
+                        != next[j]
+                    {
+                        return Err(invalid("research operator PKM/FFN reconstruction differs"));
+                    }
+                }
+            }
+            layers.push(V4OperatorLayerTrace {
+                x_in: layer.x_in.clone(),
+                n1: layer.n1.clone(),
+                shared: layer.attn_shared.clone(),
+                h_prev: layer.h_prev.clone(),
+                rotated,
+                bound,
+                gates,
+                h_new: layer.h_new.clone(),
+                observed,
+                x_after_rotor: layer.x_after_rotor.clone(),
+                n2: layer.n2.clone(),
+                ffn_sum: ff,
+                pkm_output: layer.pkm_read.output.clone(),
+                x_next: if index + 1 < cache.layer_caches.len() {
+                    Some(next.to_vec())
+                } else {
+                    None
+                },
+            });
+        }
+        Ok(V4OperatorTrace { layers })
+    }
+
 
     /// S42 research-only original loss probe for mutable causal session.
     /// The candidate key may have been perturbed by caller in ephemeral memory.
@@ -9615,5 +9769,35 @@ mod s39_fractional_optimizer_tests {
         }
         assert_eq!(om, nm);
         assert_eq!(ov, nv);
+    }
+}
+
+#[cfg(all(test, feature = "butterfly-research"))]
+mod ar003_operator_trace_tests {
+    use super::*;
+
+    #[test]
+    fn operator_trace_reconstructs_every_layer_and_leaves_session_unchanged() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 32,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261203,
+        };
+        let model = ButterflyV4Model::new(cfg).unwrap();
+        let mut session = model.new_session();
+        for token in [3u16, 41, 7, 200] {
+            model.step(token, &mut session).unwrap();
+        }
+        let before = (session.carry.clone(), session.shift_hist.clone());
+        let trace = model.research_operator_trace(9, &session).unwrap();
+        assert_eq!(trace.layers.len(), 2);
+        assert!(trace.layers[0].x_next.is_some());
+        assert!(trace.layers[1].x_next.is_none());
+        assert_eq!((session.carry, session.shift_hist), before);
     }
 }
