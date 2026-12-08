@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use candle_core::{Result, Tensor};
+use candle_core::{Result, Tensor, Var};
 use serde::{Deserialize, Serialize};
 
 use crate::model::{cross_entropy, Model};
@@ -21,8 +21,8 @@ pub fn lr_at(step: u64, steps: u64, base: f64) -> f64 {
 }
 
 struct Moments {
-    m: Tensor,
-    v: Tensor,
+    m: Var,
+    v: Var,
     step: u64,
 }
 
@@ -35,6 +35,9 @@ pub struct AdamW {
     pub eps: f64,
     pub weight_decay: f64,
     state: BTreeMap<String, Moments>,
+    /// Gradient accumulators, one fixed buffer per parameter (not checkpointed: empty between
+    /// steps in meaning, reset by the first micro-batch of each step).
+    acc: BTreeMap<String, Var>,
 }
 
 impl Default for AdamW {
@@ -45,6 +48,7 @@ impl Default for AdamW {
             eps: 1e-8,
             weight_decay: 0.1,
             state: BTreeMap::new(),
+            acc: BTreeMap::new(),
         }
     }
 }
@@ -55,8 +59,8 @@ impl AdamW {
     pub fn save(&self, path: &std::path::Path) -> Result<BTreeMap<String, u64>> {
         let mut map = std::collections::HashMap::new();
         for (k, s) in &self.state {
-            map.insert(format!("m.{k}"), s.m.clone());
-            map.insert(format!("v.{k}"), s.v.clone());
+            map.insert(format!("m.{k}"), s.m.as_tensor().clone());
+            map.insert(format!("v.{k}"), s.v.as_tensor().clone());
         }
         candle_core::safetensors::save(&map, path)?;
         Ok(self
@@ -81,38 +85,61 @@ impl AdamW {
             let v = map
                 .remove(&format!("v.{k}"))
                 .ok_or_else(|| candle_core::Error::Msg(format!("checkpoint lacks v.{k}")))?;
-            self.state.insert(k.clone(), Moments { m, v, step });
+            self.state.insert(
+                k.clone(),
+                Moments {
+                    m: Var::from_tensor(&m)?,
+                    v: Var::from_tensor(&v)?,
+                    step,
+                },
+            );
         }
         Ok(())
     }
 
     pub fn step(&mut self, model: &Model, grads: &BTreeMap<String, Tensor>, lr: f64) -> Result<()> {
+        // Moments for every parameter up front (zero, step 0): allocated lazily, an expert's first
+        // gradient put long-lived buffers among the step's temporaries and the pool kept growing.
+        // A parameter with no gradient is still skipped below, so the numbers are unchanged.
+        for (name, var) in &model.vars {
+            if !self.state.contains_key(name) {
+                let z = || Var::zeros(var.shape(), var.dtype(), var.device());
+                self.state.insert(
+                    name.clone(),
+                    Moments {
+                        m: z()?,
+                        v: z()?,
+                        step: 0,
+                    },
+                );
+            }
+        }
         for (name, g) in grads {
             let p = &model.vars[name];
             let st = match self.state.get_mut(name) {
                 Some(s) => s,
-                None => {
-                    let z = g.zeros_like()?;
-                    self.state.entry(name.clone()).or_insert(Moments {
-                        m: z.clone(),
-                        v: z,
-                        step: 0,
-                    })
-                }
+                None => self.state.entry(name.clone()).or_insert(Moments {
+                    m: Var::zeros(g.shape(), g.dtype(), g.device())?,
+                    v: Var::zeros(g.shape(), g.dtype(), g.device())?,
+                    step: 0,
+                }),
             };
             st.step += 1;
-            let decayed = (p.as_tensor() * (1.0 - lr * self.weight_decay))?;
-            st.m = (&st.m + ((g - &st.m)? * (1.0 - self.beta1))?)?.detach(); // lerp, weight < 0.5 branch
-            st.v = ((&st.v * self.beta2)? + (g.sqr()? * (1.0 - self.beta2))?)?.detach();
-            // Guard: a moment that tracked ops would keep past steps' graphs alive. candle's backward
-            // returns detached gradients today (checked 8 Dec: removing every detach still passes G2).
-            if st.m.track_op() || st.v.track_op() || g.track_op() {
-                candle_core::bail!("optimizer state for {name} still tracks a graph");
+            // The moments are updated in place (Var::set copies into the same buffer), as the
+            // parameters are. Rebinding them to freshly allocated tensors every step grew GPU memory
+            // ~0.7 GB per step at 380M and ran out of memory (8 Dec): the long-lived state landed at a
+            // new address each step and the stream-ordered pool could not reclaim its chunks.
+            if g.track_op() {
+                candle_core::bail!("gradient for {name} still tracks a graph");
             }
+            let decayed = (p.as_tensor() * (1.0 - lr * self.weight_decay))?;
+            let (m, v) = (st.m.as_tensor(), st.v.as_tensor());
+            st.m.set(&(m + ((g - m)? * (1.0 - self.beta1))?)?)?; // lerp, weight < 0.5 branch
+            st.v.set(&((v * self.beta2)? + (g.sqr()? * (1.0 - self.beta2))?)?)?;
             let bc1 = 1.0 - self.beta1.powi(st.step as i32);
             let bc2 = 1.0 - self.beta2.powi(st.step as i32);
-            let denom = ((st.v.sqrt()? / bc2.sqrt())? + self.eps)?;
-            let upd = ((&st.m / &denom)? * (lr / bc1))?;
+            let denom = ((st.v.as_tensor().sqrt()? / bc2.sqrt())? + self.eps)?;
+            let upd = ((st.m.as_tensor() / &denom)? * (lr / bc1))?;
             p.set(&(decayed - upd)?)?;
         }
         Ok(())
@@ -121,10 +148,11 @@ impl AdamW {
 
 /// `clip_grad_norm_(params, max_norm)`: the 2-norm of the per-tensor 2-norms; every gradient is
 /// scaled by `min(1, max_norm / (norm + 1e-6))`. Returns the norm before clipping.
-pub fn clip_grad_norm(grads: &mut BTreeMap<String, Tensor>, max_norm: f64) -> Result<f64> {
+/// The gradients are scaled in place in their accumulator buffers.
+fn clip_grad_norm(grads: &[&Var], max_norm: f64) -> Result<f64> {
     let mut sq = Vec::with_capacity(grads.len());
-    for g in grads.values() {
-        sq.push(g.sqr()?.sum_all()?.sqrt()?);
+    for g in grads {
+        sq.push(g.as_tensor().sqr()?.sum_all()?.sqrt()?);
     }
     let total = Tensor::stack(&sq, 0)?
         .sqr()?
@@ -132,8 +160,8 @@ pub fn clip_grad_norm(grads: &mut BTreeMap<String, Tensor>, max_norm: f64) -> Re
         .sqrt()?
         .to_scalar::<f32>()? as f64;
     let coef = (max_norm / (total + 1e-6)).min(1.0);
-    for g in grads.values_mut() {
-        *g = (&*g * coef)?.detach();
+    for g in grads {
+        g.set(&(g.as_tensor() * coef)?)?;
     }
     Ok(total)
 }
@@ -145,6 +173,42 @@ pub struct StepStats {
     pub ce: f64,
     pub aux: f64,
     pub grad_norm: f64,
+}
+
+/// Hands the CUDA stream-ordered pool's free memory back to the device. Called between
+/// micro-batches, when only long-lived state (parameters, moments, accumulators) is allocated.
+/// Without it the pool's reserved memory grew ~0.7 GB per micro-batch on real text while its used
+/// memory stayed flat at ~7.8 GB (fragmentation from the micro-batch's changing expert row
+/// counts), and a 32-micro-batch step at 380M ran out of 24 GB (8 Dec). With it, reserved holds
+/// at ~11.5 GB; 380M at batch 2 peaks at 15.9 GB.
+fn trim_pool(model: &Model) -> Result<()> {
+    use candle_core::backend::BackendDevice;
+    use candle_core::cuda::cudarc::driver::sys;
+    let Some(var) = model.vars.values().next() else {
+        return Ok(());
+    };
+    let candle_core::Device::Cuda(dev) = var.device() else {
+        return Ok(());
+    };
+    dev.synchronize()?;
+    // Keep up to 14 GiB reserved so the next micro-batch reuses warm memory (2,700 tok/s at 380M,
+    // batch 2, against 2,590 trimming to zero); only the excess goes back.
+    let keep: usize = 14 << 30;
+    let mut pool = std::ptr::null_mut();
+    // SAFETY: plain driver calls on the context candle made current; the pool handle is the
+    // device's default pool, which the driver owns.
+    let r = unsafe {
+        let r = sys::cuDeviceGetDefaultMemPool(&mut pool, dev.cuda_stream().context().cu_device());
+        if r != sys::CUresult::CUDA_SUCCESS {
+            r
+        } else {
+            sys::cuMemPoolTrimTo(pool, keep)
+        }
+    };
+    if r != sys::CUresult::CUDA_SUCCESS {
+        candle_core::bail!("trimming the CUDA memory pool: {r:?}");
+    }
+    Ok(())
 }
 
 /// One optimizer step over `micro` = [(inputs, targets)] of shape b×t each.
@@ -159,26 +223,45 @@ pub fn train_step(
     step: u64,
 ) -> Result<StepStats> {
     let accum = micro.len() as f64;
-    let mut grads: BTreeMap<String, Tensor> = BTreeMap::new();
+    // Fixed accumulator buffers, allocated once for every parameter and written in place.
+    // Rebinding each parameter's sum to a new tensor on every micro-batch put long-lived buffers
+    // among that micro-batch's activations; the stream-ordered pool kept growing and a 32-step
+    // accumulation ran out of memory at 380M (8 Dec).
+    for (name, var) in &model.vars {
+        if !opt.acc.contains_key(name) {
+            opt.acc.insert(
+                name.clone(),
+                Var::zeros(var.shape(), var.dtype(), var.device())?,
+            );
+        }
+    }
+    let mut have = std::collections::BTreeSet::new();
     let (mut ce_s, mut aux_s) = (0.0, 0.0);
     for (x, y) in micro {
+        trim_pool(model)?;
         let f = model.forward(x, b, t, false)?;
         let ce = cross_entropy(&f.logits, y)?;
         let loss = ((&ce + (&f.aux * aux_coef)?)? / accum)?;
         let gs = loss.backward()?;
         for (name, var) in &model.vars {
             if let Some(g) = gs.get(var) {
-                let acc = match grads.remove(name) {
-                    Some(a) => (a + g.detach())?.detach(),
-                    None => g.detach(),
-                };
-                grads.insert(name.clone(), acc);
+                let buf = &opt.acc[name];
+                if have.insert(name.clone()) {
+                    buf.set(g)?;
+                } else {
+                    buf.set(&(buf.as_tensor() + g)?)?;
+                }
             }
         }
         ce_s += ce.to_scalar::<f32>()? as f64 / accum;
         aux_s += f.aux.to_scalar::<f32>()? as f64 / accum;
     }
-    let grad_norm = clip_grad_norm(&mut grads, 1.0)?;
+    let bufs: Vec<&Var> = have.iter().map(|n| &opt.acc[n]).collect();
+    let grad_norm = clip_grad_norm(&bufs, 1.0)?;
+    let grads: BTreeMap<String, Tensor> = have
+        .iter()
+        .map(|n| (n.clone(), opt.acc[n].as_tensor().detach()))
+        .collect();
     opt.step(model, &grads, lr)?;
     Ok(StepStats {
         step,

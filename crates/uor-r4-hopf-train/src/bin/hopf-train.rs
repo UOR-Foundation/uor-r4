@@ -5,7 +5,11 @@
 //!   hopf-train --data DIR --tokenizer tokenizer.json --init init.npz --out model.uor-r4.bin
 //!              [--preset exp-hopf-moe-380m] [--seq-len 1024] [--batch-size 4] [--grad-accum 8]
 //!              [--lr 5e-4] [--aux-loss-coef 0.01] [--mix-studio-tools 0.05] [--steps 30000]
-//!              [--save-every 2000] [--log-every 50] [--b3] [--resume] [--stop-after N]
+//!              [--save-every 2000] [--log-every 50] [--b3] [--resume] [--stop-after N] [--no-tf32]
+//!
+//! cuBLAS matrix products run on TF32 tensor cores (10-bit mantissa) unless `--no-tf32`: the
+//! reference run trains under bf16 autocast (8-bit mantissa), so TF32 is no coarser than it. The
+//! parity gates (hopf-parity) keep full f32.
 //!
 //! The checkpoint lives in `<out>.ckpt/` (params.safetensors, opt.safetensors, state.json) and
 //! carries the corpus position, so `--resume` continues the same token sequence.
@@ -126,6 +130,8 @@ fn main() -> ExitCode {
     let mut cfg = Cfg::preset(&preset, vocab).expect("unknown preset");
     cfg.max_seq = cfg.max_seq.max(seq);
     let dev = Device::new_cuda(0).expect("cuda");
+    let tf32 = !args.iter().any(|a| a == "--no-tf32");
+    candle_core::cuda::set_gemm_reduced_precision_f32(tf32);
     let ckpt = Ckpt {
         dir: out.with_extension("ckpt"),
     };
