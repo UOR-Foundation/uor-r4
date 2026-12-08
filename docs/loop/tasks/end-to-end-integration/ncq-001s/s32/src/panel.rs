@@ -8,7 +8,7 @@ use uor_r4_tokenizer::ByteBpeTokenizer;
 type Result<T> = std::result::Result<T, Box<dyn Error>>;
 
 // Ranges below partition whole pairs. All names are coined for this fixture.
-const ROSTER: [([&str; 2], [&str; 2]); 24] = [
+const ROSTER: [([&str; 2], [&str; 2]); 32] = [
     (["Meravelle", "Melovelle"], ["blueberries", "boots"]),
     (["Tavothan", "Davithan"], ["carrots", "coins"]),
     (["Dalilis", "Dorulis"], ["dolls", "buttons"]),
@@ -33,6 +33,15 @@ const ROSTER: [([&str; 2], [&str; 2]); 24] = [
     (["Lumamire", "Ronumire"], ["trucks", "eggs"]),
     (["Bivulune", "Berolune"], ["tools", "wheels"]),
     (["Jelorin", "Vorurin"], ["berries", "yarn"]),
+    // S32B tokenizer-preselected prospective fixtures; no model outcomes used.
+    (["Zivavelle", "Nolavelle"], ["pencil", "marble"]),
+    (["Zivothan", "Nolothan"], ["blanket", "ladder"]),
+    (["Zivilis", "Nolilis"], ["helmet", "candle"]),
+    (["Zivolan", "Nololan"], ["mirror", "guitar"]),
+    (["Zivamir", "Nolamir"], ["pillow", "wallet"]),
+    (["Zivodis", "Nolodis"], ["ticket", "bicycle"]),
+    (["Zivamer", "Nolamer"], ["jacket", "clock"]),
+    (["Zivorit", "Nolorit"], ["puzzle", "whistle"]),
 ];
 
 #[derive(Debug, Clone)]
@@ -84,6 +93,24 @@ fn question(actor: &str, long: bool) -> String {
     }
 }
 
+fn fresh_fact(actor: &str, value: &str, template: usize) -> String {
+    match template {
+        0 => format!("Earlier, {actor} held the {value}."),
+        1 => format!("At noon, {actor} picked up the {value}."),
+        2 => format!("In the courtyard, {actor} kept the {value}."),
+        3 => format!("Before sunset, {actor} took the {value}."),
+        _ => panic!("unregistered S32B source wording"),
+    }
+}
+fn fresh_question(actor: &str, template: usize) -> String {
+    match template {
+        0 => format!("Which object did {actor} hold?"),
+        1 => format!("What did {actor} pick up?"),
+        2 => format!("What item did {actor} keep?"),
+        3 => format!("Which thing did {actor} take?"),
+        _ => panic!("unregistered S32B question wording"),
+    }
+}
 /// Source and question wording vary independently in the same four cells in each split.
 /// All eight permutations of each pair stay together. Pair numbers are global to the manifest.
 pub fn panel(tok: &ByteBpeTokenizer, split: &str) -> Result<Vec<Row>> {
@@ -91,6 +118,7 @@ pub fn panel(tok: &ByteBpeTokenizer, split: &str) -> Result<Vec<Row>> {
         "train" => 0..12,
         "dev" => 12..16,
         "test" | "holdout" | "transfer" => 16..24,
+        "fresh" => 24..32,
         _ => return Err(format!("unknown latch split {split}").into()),
     };
     let protocol = DialogueProtocol::literal_roles_v2(tok)?;
@@ -119,15 +147,27 @@ pub fn panel(tok: &ByteBpeTokenizer, split: &str) -> Result<Vec<Row>> {
             for order in 0..2 {
                 for assignment in 0..2 {
                     for ask in 0..2 {
-                        let fragments = [
-                            fact(names[order], words[order ^ assignment], template & 2 != 0),
-                            fact(
-                                names[1 ^ order],
-                                words[1 ^ order ^ assignment],
-                                template & 2 != 0,
-                            ),
-                            question(names[ask], template & 1 != 0),
-                        ];
+                        let fragments = if pair >= 24 {
+                            [
+                                fresh_fact(names[order], words[order ^ assignment], template),
+                                fresh_fact(
+                                    names[1 ^ order],
+                                    words[1 ^ order ^ assignment],
+                                    template,
+                                ),
+                                fresh_question(names[ask], template),
+                            ]
+                        } else {
+                            [
+                                fact(names[order], words[order ^ assignment], template & 2 != 0),
+                                fact(
+                                    names[1 ^ order],
+                                    words[1 ^ order ^ assignment],
+                                    template & 2 != 0,
+                                ),
+                                question(names[ask], template & 1 != 0),
+                            ]
+                        };
                         let input = encoder
                             .encode_single_user_opening(&fragments.join(" "))
                             .ok_or("invalid framed fixture")?;

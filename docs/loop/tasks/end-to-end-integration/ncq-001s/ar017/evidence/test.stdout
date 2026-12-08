@@ -1,0 +1,14 @@
+
+running 0 tests
+
+test result: ok. 0 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s
+
+
+running 5 tests
+test tests::baseline_normalizer_mass ... ok
+test coverage::tests::full_support_exact_mass_offset_and_monotonicity ... ok
+test coverage::tests::identical_scores_and_strict_bounds ... ok
+test coverage::tests::refuse_invalid_context_length - should panic ... ok
+test tests::duplicate_actor_refusal - should panic ... ok
+
+test result: ok. 5 passed; 0 failed; 0 ignored; 0 measured; 0 filtered out; finished in 0.00s

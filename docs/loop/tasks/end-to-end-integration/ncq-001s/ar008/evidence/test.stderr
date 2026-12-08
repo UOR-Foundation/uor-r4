@@ -1,0 +1,13 @@
+   Compiling ncq-ar008-predictive-gradient-frame v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar008)
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ncq-ar008-predictive-gradient-frame` (bin "ncq-ar008-predictive-gradient-frame" test) generated 1 warning
+    Finished `test` profile [unoptimized] target(s) in 0.64s
+     Running unittests src/bin/audit.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/audit-e2de28093e3423b0)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar008_predictive_gradient_frame-ce76d42cab5b2676)

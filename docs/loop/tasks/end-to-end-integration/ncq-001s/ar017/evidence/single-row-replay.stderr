@@ -1,0 +1,13 @@
+warning: function `perturb` is never used
+  --> src/coverage.rs:43:8
+   |
+43 | pub fn perturb(scores: &[i32], index: usize, delta: i32) -> Vec<i32> {
+   |        ^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^

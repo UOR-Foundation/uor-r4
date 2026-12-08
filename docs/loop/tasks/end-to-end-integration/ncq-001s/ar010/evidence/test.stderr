@@ -1,0 +1,3 @@
+    Finished `test` profile [unoptimized] target(s) in 0.12s
+     Running unittests src/bin/audit.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/audit-25b7f96aea0112d2)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar010_inferred_frame_design-f68057cb62f46795)

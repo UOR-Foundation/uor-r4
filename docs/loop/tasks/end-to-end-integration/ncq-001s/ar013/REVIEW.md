@@ -1,0 +1,30 @@
+# AR-013 internal adversarial review | Native copy versus hierarchical output
+
+**Review class:** Authoring-session internal design/receipt adversarial inspection, NOT a fresh-context independent exact-head PR review or model qualification. Separate saved-only Rust auditor independently recomputes arithmetic copy mixtures; original model learned projections and native greedy are grounded by original frozen native reference/prepared parity. A separate non-author reviewer must still inspect this branch before merge.
+
+| Gate | Finding | Evidence / limitation |
+|---|---|---|
+| Frozen model and data | **PASS** | Original pinned UORBFY04 and tokenizer SHA, one lossless model codec roundtrip, no S21 TEST or new blind actor access, historical TRAIN0/2/3 and gradient-unseen-but-previously-exposed1/4/5 only |
+| Native serving authenticity | **PASS** | Every prefix token is checked between `ButterflyV4Prepared::step_greedy` and original `ButterflyV4Model::step`: greedy, coarse/fine hidden, carries and KV memory. The trace independently reruns the copied final reference state and requires actual mixed coarse scores and greedy to match target-free original step decoder |
+| All-head / copy observability | **PASS limited by frozen checkpoint** | Full trace code enumerates head0 and all `cache.kv.extra` heads, raw picks, sparse weights, gate pre/post, cursor entries, physical voted token/vocab slot; current frozen artifact has **one head in all 96**. Multi-head and long-context cursor claims remain NOT RUN |
+| Copy-gate null | **PASS** | Offline no-copy g=0 recomputes raw coarse/fine greedy on the same hidden state, with original source keys unchanged. This null suppresses only the final lexical copy-score mix, NOT the earlier KV value residual; do not call it a KV-disabled model. Not a trained or production code change |
+| Copy actually influences generation | **PASS** | Original copy gate nonzero 96/96, raw-vs-copy generated tokens differ 47/96, selected coarse cell differs 41/96. Copy is not uniformly absent |
+| Correct source fully arrives at target output | **FAIL** | Exactly 21/96 traces contain positive correct actor source and target-slot copy votes; all 21 still choose wrong coarse cell and emit wrong BPE. No correct target coarse selected in any of 96 original traces |
+| Target score boost interpretation | **PASS after adversarial correction** | 76/96 target-coarse scores improve, but **55/76 have zero actual target-token vote**; blending negative raw score toward zero is not proof that the target was retrieved. Report distinguishes actual source votes from score-only boost |
+| True bottleneck localization | **PASS, limited** | Raw native coarse winner cell3 in 96/96; 0/96 correct target coarse winner after copy; median winner-target gap 18,457, minimum 4,682. Cannot conclude fine-target behavior because the correct coarse cell was never chosen |
+| Cursor path cause | **NOT OBSERVED** | 0/96 final-token cursors active. Original code supports advancing copy but those particular histories never trigger it; no general cursor mechanism disproof |
+| Independent arithmetic verification | **PASS** | Separate Rust saved-data auditor uses original native `kv_copy_coarse`, `kv_copy_fine`, `kv_mix_heads`, verifies 18,432 coarse/fine integer mixtures, voted entry slots and Q15 weights, selected coarse maxima and output comparison. It does not reconstruct learned WQ/WK/output weights or full vocabulary map from model |
+| Causal attribution versus training | **DIAGNOSTIC ONLY** | No gold actor source used in native scoring or emitted BPE; source-step and expected BPE used only in offline grading. No source-address gradient, no optimizer, no frame learner, no retrained hierarchical model, no model promotion |
+| Independent fresh-context PR review | **OPEN** | An exact-head adversarial reviewer must independently inspect the large native diff, all original logs and claims. This review is author-session only; retained PR remains draft until checks and reviewer decision |
+
+## Rejection of three seductive but incorrect conclusions
+
+1. **“Attention never works.”** False on these measurements. Correct source receives native positive sparse+copy weight in 21 examples, and copy mixing changes token selection in 47. Source election still fails in 75, but a distinct later coarse-cell failure is also real.
+2. **“The target coarse score went up, therefore it copied the right value.”** False in 55 cases that show target-score improvement with no target-token vote. The model's negative raw score can approach zero due to mixing with an empty target copy bin.
+3. **“If we choose the correct source, language will work.”** Not established. Even with a correct source copy vote, correct coarse output remained unselected in all 21 observed conditions. A semantic source latch alone would not guarantee that the coarse output head uses that source strongly enough.
+
+## Independent reviewer instructions
+
+Inspect `src/main.rs`, `src/bin/audit.rs` and only the new research-only `butterfly_rotor_v4.rs` diff. Check the identical original-pre-final reference state, one-step pending-key append and absolute physical `entry_step` provenance; confirm no gold target reaches `research_native_copy_output_trace`, and the only frame controls are exact sham and fixed Q8 frame2. Verify original gate `g` and cursor application, slot projection via `vocab_perm`, correct coarse/fine arithmetic rounding and tie ordering, and the distinction between a copy vote and merely raising a negative raw score. Recompute at least the article0/frame2 example (correct source vote, target coarse 44 score408 versus winning cell1 score14,230) from the saved original data.
+
+**Decision:** Accept AR-013 as frozen native pipeline attribution, **not** as a trained model or as unique complete root-cause repair. Block further AR-012 selector training. The next research unit can target lawful prediction-derived coupling of actual source votes into coarse/fine output only after its own preregistered negative controls and independent review. Preserve all original evidence and sealed S21 TEST.

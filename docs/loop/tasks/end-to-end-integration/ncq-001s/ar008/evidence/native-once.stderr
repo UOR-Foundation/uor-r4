@@ -1,0 +1,15 @@
+warning: unused variable: `gs`
+   --> src/main.rs:114:9
+    |
+114 | fn pair(gs:&[G],family:&str,left:&G,right:&G){
+    |         ^^ help: if this is intentional, prefix it with an underscore: `_gs`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default

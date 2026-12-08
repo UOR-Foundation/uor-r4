@@ -1,0 +1,4 @@
+efa7cf21502a7150571faa78bbb8351bf4e1003871564d4da6437f4df3782268  evidence/native-once.jsonl
+4803b879b2ce4ab31871ab39af822f8685b01468e60a116a9cd550fb3a582479  evidence/independent-audit.json
+564ccb70ede66b27877ff8a88860d97e1bf5a18829e3968c2ca8803ad38a9bb8  src/main.rs
+dccd7fee800ce6c72ff9bd51ae36fad7cfd8309993d8f314788c5ca6327f5173  src/bin/audit.rs

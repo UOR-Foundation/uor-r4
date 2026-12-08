@@ -1,0 +1,48 @@
+{
+  "all_optimizer_moments_independently_verified": true,
+  "fit_gate": {
+    "fractional_at_least_matches_legacy": false,
+    "fractional_final_sq_loss": "1432258962148",
+    "fractional_vs_zero": true,
+    "legacy_final_sq_loss": "1432254389902",
+    "pass": false,
+    "stage": "fit_gate",
+    "zero_final_sq_loss": "1442118593694"
+  },
+  "fit_step8_loss_squared": {
+    "fractional": 1432258962148,
+    "legacy": 1432254389902,
+    "zero": 1442118593694
+  },
+  "frozen_inputs_verified": true,
+  "micro_gate": {
+    "fractional_moment_detects_one": true,
+    "large_gradient_descent_direction": true,
+    "pass": true,
+    "stage": "micro_gate",
+    "subthreshold_actual_weight_displacement": true
+  },
+  "native_gradient_math_independently_rederived": false,
+  "ntp_gate": {
+    "fit_gate": false,
+    "micro_gate": true,
+    "perform_exposed_ntp": false,
+    "reason_if_skipped": "preregistered causal or general fitting gate failed",
+    "stage": "ntp_gate"
+  },
+  "ntp_step8_outcomes": {},
+  "qualifies_semantic_generalization": false,
+  "receipt_rows": 292,
+  "receipt_sha256": "1ecebee7b9fcb6ae5caedbc097cac6e8009eac18aadb30f1f65f02a27912c6dd",
+  "schema": "ncq001s39/independent-audit/1",
+  "semantic_source_oracle_used": false,
+  "stage_counts": {
+    "fit": 24,
+    "fit_gate": 1,
+    "inputs": 1,
+    "micro": 256,
+    "micro_gate": 1,
+    "micro_zero": 8,
+    "ntp_gate": 1
+  }
+}

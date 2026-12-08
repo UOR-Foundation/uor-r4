@@ -1,0 +1,35 @@
+# AR-017 internal adversarial review | Native all-source copy loss sensitivity is not language learning
+
+**Review class: authoring-session internal code and receipt critique.** A separate Rust saved-only verifier independently reconstructs the integer loss calculations, but there is **NO authenticated separate fresh-context exact-head reviewer signoff**. This document must not authorize protected main merge or model promotion.
+
+| Gate | Result and independent trust boundary |
+|---|---|
+| Exact frozen original input and target | **PASS**: UORBFY04 and original ByteBPE SHA, native codec roundtrip, only 24 historical exposed TRAIN +24 previously exposed strict actor queries, ordinary4/16, no extra article6 or S21 TEST. No training |
+| Causal original physical source and writer lag | **PASS**: every original input token compared between reference `ButterflyV4Model::step` and optimized `ButterflyV4Prepared::step_greedy` in greedy, original coarse/fine hidden, full carry and exact KV memory. Original `entry_step`, physical keys, stored value tokens and source scores archived. Independent auditor matches original AR016 48 source snapshots |
+| Actual original target loss | **PASS**: source code computes original `head_dot_q15`, `kv_mix_heads`, `loss_and_grad_64` with original `HuiBelkinRescaledSquare(k=64)` on both true hierarchical coarse and target-cell fine. Independent auditor recomputes 3,048 source-perturbed target-loss pairs and 48 original sparse shams; original AR014 baseline NTP losses match 48/48 |
+| Original sparse-copy sham | **PASS**: 48/48 original sparse-vote readouts equal existing native `research_native_target_loss_probe` coarse/fine/total loss and unchanged native original greedy |
+| Original all-source Q15 and no oracle | **PASS within source code**: use all actual visible original native key scores, original integer B=65536 normalized Q15 weights, each actual stored source token's `vocab_perm` slot and original gate. All physical entries receive positive mass. The known future target is not used for source scores, source weighting, physical BPE token identity or entry selection |
+| Original unsupported source actual NTP credit | **PASS bounded**: 1,381/1,444 originally zero-sparse-support entries respond in true original frozen hierarchical next-BPE loss under at least one preregistered score shift ±1024; 63 do not. 660 change target-cell fine loss. Full source input score sensitivity is **not** trained Q/K parameter-gradient accessibility |
+| Original target-free modified lexical emission | **FAIL**: new target-free final-copy readout chooses coarse3 and emits token287 on all 48 actor queries, 0 correct BPE. Original frozen generated BPE also 0/48, but had greater output diversity. Raw hidden upstream `kv_forward` remains original sparse |
+| Ordinary language | **FAIL**: ordinary4 loss grows 5,223,954→6,582,619 (+26.01%); ordinary16 25,256,176→26,582,850 (+5.25%). Both fail preregistered nondegradation; no actual model success can be claimed |
+| Actor-specific relation | **FAIL unchanged**: full-source normalization remains monotone in original scores, actor-associated original preference only 23/48, no correct reciprocal pair across 24 source passages. More source coverage does not imply the queried actor relation |
+| Integer/matrix/softmax charter | **PASS native research scope**: no new exponential or dense matrix product, exact Q15 rational all-source normalization and original integer loss, no new production operator. Research method is guarded behind `butterfly-research` |
+| Source model and loss isolation | **PARTIAL by design**: native code substitutes final lexical votes only; earlier KV residual hidden vector remains original sparse read. The native output is real target-free greedy for that final-copy-only counterfactual, not an end-to-end new full-source reader |
+| Q15 and sample scope | **LIMITED**: currently original frozen single head and 30–34 sources, fails/declines longer >64 contexts; original advancing-cursor semantics used only for sham, all-source candidate does not model actual cursor advancement. No 4-head, long-context GPU/WASM, new blind identities, prose or reasoning qualification |
+| Full independent design and code review | **OPEN**: separate audit does not independently regenerate model weights, original native hidden states, true BPTT or future production decoder. Request actual independent expert exact-commit review |
+
+## Red-team challenges that remain open
+
+First, **do not confuse changing a source score in a test with learning a source**. AR017 operates on the original frozen true source scores as independent integer inputs to the proposed full-source copy normalization, and the user-provided future answer only appears in the lawful loss. It does not show that an original WQ/WK parameter update could create the observed source perturbation, and current actor-source order is still wrong half the time. If an optimizer directly increases the score of the *gold actor source* using the offline source address, it would violate this track.
+
+Second, **the original hidden-state KV residual is not full source**. AR017 keeps it frozen/sparse and changes the final vote-to-lexical projection. Thus the measured score-to-loss sensitivity is genuine through the modified final-copy readout but not a proof of a trainable end-to-end geometric memory reader or a usable language model.
+
+Third, **lower loss is inadequate**. On previously excluded sources, measurable native loss differences and 2.83–4.53% aggregate improvements coexist with all 48 outputs collapsing to coarse cell 3/token 287 and ordinary4/16 loss worsening. Every proposal to train a multiscale or fractal hierarchy must pass native generated-BPE and ordinary language gates in addition to loss credit.
+
+Fourth, the finite perturbation scale `±1024` and base support `B=65536` are explicitly registered. No larger posthoc dose or target-specific candidate is substituted. The 63 zero-loss cases must remain in the archive, and source-score-to-loss responsiveness is not universally continuous across integer rounding boundaries.
+
+## Verdict and next independent review
+
+**Accept AR-017 only as a narrow original-native score-to-real-next-BPE-loss sensitivity instrument; reject the full-source final-copy readout as an output model.** The correct next work is AR018 **fractal/metrology with independent statistical controls**, which can investigate whether the actor-source language structure has lost necessary multiscale information. The original native credit path, source/lexical representation and ordinary controls become comparative baselines. Do not implement a recursive triangle architecture merely because an embedding-dimension paper suggests fractal statistics.
+
+Request a fresh-context review of every scalar in `LAW.md`, original source key lag, the target-free coarse/fine greedy separation, native BPTT/sham parity, the scope of independent arithmetic reconstruction and the absence of future answer in source weights. Protected main and original Wick checkpoints remain unchanged pending review and CI.

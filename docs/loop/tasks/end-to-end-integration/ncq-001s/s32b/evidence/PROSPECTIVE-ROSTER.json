@@ -1,0 +1,290 @@
+{
+  "new_actor_names_disjoint_from_codex4432": true,
+  "new_values_disjoint_from_codex4432": true,
+  "no_original_v4_forward_or_scoring": true,
+  "pair_count": 8,
+  "pairs": [
+    {
+      "actor_bpe_length": 5,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          605,
+          296,
+          71
+        ],
+        [
+          2990,
+          78,
+          605,
+          296,
+          71
+        ]
+      ],
+      "actors": [
+        "Zivavelle",
+        "Nolavelle"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        3199,
+        3815
+      ],
+      "values": [
+        "pencil",
+        "marble"
+      ]
+    },
+    {
+      "actor_bpe_length": 4,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          650,
+          304
+        ],
+        [
+          2990,
+          78,
+          650,
+          304
+        ]
+      ],
+      "actors": [
+        "Zivothan",
+        "Nolothan"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        1701,
+        2332
+      ],
+      "values": [
+        "blanket",
+        "ladder"
+      ]
+    },
+    {
+      "actor_bpe_length": 4,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          316,
+          289
+        ],
+        [
+          2990,
+          78,
+          316,
+          289
+        ]
+      ],
+      "actors": [
+        "Zivilis",
+        "Nolilis"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        3095,
+        3358
+      ],
+      "values": [
+        "helmet",
+        "candle"
+      ]
+    },
+    {
+      "actor_bpe_length": 4,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          1976,
+          304
+        ],
+        [
+          2990,
+          78,
+          1976,
+          304
+        ]
+      ],
+      "actors": [
+        "Zivolan",
+        "Nololan"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        2663,
+        3169
+      ],
+      "values": [
+        "mirror",
+        "guitar"
+      ]
+    },
+    {
+      "actor_bpe_length": 4,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          308,
+          307
+        ],
+        [
+          2990,
+          78,
+          308,
+          307
+        ]
+      ],
+      "actors": [
+        "Zivamir",
+        "Nolamir"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        2120,
+        3747
+      ],
+      "values": [
+        "pillow",
+        "wallet"
+      ]
+    },
+    {
+      "actor_bpe_length": 5,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          81,
+          70,
+          289
+        ],
+        [
+          2990,
+          78,
+          81,
+          70,
+          289
+        ]
+      ],
+      "actors": [
+        "Zivodis",
+        "Nolodis"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        3637,
+        3541
+      ],
+      "values": [
+        "ticket",
+        "bicycle"
+      ]
+    },
+    {
+      "actor_bpe_length": 4,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          308,
+          284
+        ],
+        [
+          2990,
+          78,
+          308,
+          284
+        ]
+      ],
+      "actors": [
+        "Zivamer",
+        "Nolamer"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        3653,
+        2692
+      ],
+      "values": [
+        "jacket",
+        "clock"
+      ]
+    },
+    {
+      "actor_bpe_length": 4,
+      "actor_token_ids": [
+        [
+          1856,
+          3032,
+          306,
+          276
+        ],
+        [
+          2990,
+          78,
+          306,
+          276
+        ]
+      ],
+      "actors": [
+        "Zivorit",
+        "Nolorit"
+      ],
+      "prior_actor_name_overlap": false,
+      "prior_value_name_overlap": false,
+      "same_final_actor_subtoken": true,
+      "value_token_ids": [
+        2327,
+        2167
+      ],
+      "values": [
+        "puzzle",
+        "whistle"
+      ]
+    }
+  ],
+  "registered_protocol": "S32B-ORDER.md",
+  "schema": "ncq001s32b-tokenizer-only-fixture-v1",
+  "source_and_question_templates": [
+    {
+      "fact": "Earlier, ACTOR held the VALUE.",
+      "question": "Which object did ACTOR hold?"
+    },
+    {
+      "fact": "At noon, ACTOR picked up the VALUE.",
+      "question": "What did ACTOR pick up?"
+    },
+    {
+      "fact": "In the courtyard, ACTOR kept the VALUE.",
+      "question": "What item did ACTOR keep?"
+    },
+    {
+      "fact": "Before sunset, ACTOR took the VALUE.",
+      "question": "Which thing did ACTOR take?"
+    }
+  ],
+  "tokenizer_sha256": "a9fb13f70c69ffe5afed40c8251a8e702adf0b00732d35ccff9457a3309ee377",
+  "value_count": 16
+}
