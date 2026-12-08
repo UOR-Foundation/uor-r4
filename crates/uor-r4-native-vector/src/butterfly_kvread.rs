@@ -1122,6 +1122,27 @@ impl Default for KvOriginalWriterCredit {
     }
 }
 
+/// AR027o original-read/copy backward credit timing; observational only.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvOriginalCopyTiming {
+    pub read_step: usize,
+    pub head: usize,
+    pub selected_count: usize,
+    pub positive_support: usize,
+    pub writer_steps: Vec<usize>,
+    pub selected_weights_q15: Vec<i32>,
+    pub copy_gate_q15: i32,
+    pub copy_cursor_nonempty: bool,
+    pub copy_grad_present: bool,
+    pub copy_dg_nonzero: bool,
+    pub dr_nonzero: usize,
+    pub read_dp: Vec<i64>,
+    pub copy_dp: Vec<i64>,
+    pub combined_dp: Vec<i64>,
+    pub centered_dz: Vec<i64>,
+}
+
 /// AR024b original-native gradient support trace; observations only.
 #[cfg(feature = "butterfly-research")]
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -1143,6 +1164,8 @@ pub struct KvOriginalCreditStep {
     pub read_dp_nonzero: usize,
     pub combined_dp_nonzero: usize,
     pub dz_nonzero: usize,
+    /// AR027o exact original selected read/copy derivative timing.
+    pub o_copy_read_timing: Vec<KvOriginalCopyTiming>,
     /// AR027n original score credit to immutable earlier physical writer steps.
     pub n_nonzero_writer_score_credit: Vec<KvOriginalWriterCredit>,
     /// AR027f.1 observational selected-memory derivative diagnostic.
@@ -1313,6 +1336,23 @@ fn kv_backward_step_with_trace(
                 let nonzero_dp=dp.iter().any(|&v|v!=0);
                 ev.score_groups_nonzero_dp+=usize::from(nonzero_dp);
                 let uniform=dp.iter().all(|&v|v==dp[0]);
+                ev.o_copy_read_timing.push(KvOriginalCopyTiming {
+                    read_step: t,
+                    head: h,
+                    selected_count: picked.len(),
+                    positive_support: k,
+                    writer_steps: picked.iter().map(|&e| mem.entry_step[e] - 1).collect(),
+                    selected_weights_q15: p.to_vec(),
+                    copy_gate_q15: cache.head(h).3,
+                    copy_cursor_nonempty: !cursor.is_empty(),
+                    copy_grad_present: copy_h.is_some(),
+                    copy_dg_nonzero: copy_h.is_some_and(|g| g.dg != 0),
+                    dr_nonzero: dr.iter().filter(|&&v| v != 0).count(),
+                    read_dp: read_dp_after_rounding.clone(),
+                    copy_dp: copy_dp_values.clone(),
+                    combined_dp: dp.clone(),
+                    centered_dz: dp.iter().map(|&v| v - mean).collect(),
+                });
                 ev.score_groups_uniform_dp+=usize::from(uniform);
                 let zero_dz=dp.iter().all(|&v|v==mean);
                 ev.score_groups_nonzero_dp_zero_dz+=usize::from(nonzero_dp && zero_dz);
