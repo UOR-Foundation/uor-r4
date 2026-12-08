@@ -51,3 +51,7 @@
 2026-12-08T00:51:32Z DECODE_DONE 1
 2026-12-08T00:51:32Z FLOAT_LOGITS_FAIL 1
 2026-12-08T00:51:32Z PARITY_DONE 1 tokens=200
+2026-12-08T00:51:36Z PUBLISHED 1 a07aa513173d9d7a92664460f8beba7c8fcb6094
+2026-12-08T00:51:36Z WAIT segment 2: GPU held by 2249052 
+2026-12-08T00:52:58Z BINARY ste-train f3f785e8a was built without --features cuda (piece 3 died of it); restored 552259668 while rebuilding
+2026-12-08T00:53:03Z BINARY ste-train f3f785e8a rebuilt with cuda, GPU logits ran, swapped in
