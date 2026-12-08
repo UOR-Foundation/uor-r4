@@ -1,0 +1,30 @@
+   Compiling ncq-ar013-copy-output-attribution v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar013)
+warning: unused variable: `i`
+   --> src/main.rs:101:10
+    |
+101 |     for (i, &token) in r.ids.iter().enumerate().take(r.ids.len() - 1) {
+    |          ^ help: if this is intentional, prefix it with an underscore: `_i`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: unused variable: `copy_enabled`
+   --> src/bin/audit.rs:234:14
+    |
+234 |         for (copy_enabled, choice) in [(false, raw_c.clone()), (true, copied.clone())] {
+    |              ^^^^^^^^^^^^ help: if this is intentional, prefix it with an underscore: `_copy_enabled`
+    |
+    = note: `#[warn(unused_variables)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+  |
+  = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: `ncq-ar013-copy-output-attribution` (bin "ncq-ar013-copy-output-attribution" test) generated 2 warnings (run `cargo fix --bin "ncq-ar013-copy-output-attribution" -p ncq-ar013-copy-output-attribution --tests` to apply 1 suggestion)
+warning: `ncq-ar013-copy-output-attribution` (bin "audit" test) generated 1 warning (run `cargo fix --bin "audit" -p ncq-ar013-copy-output-attribution --tests` to apply 1 suggestion)
+    Finished `test` profile [unoptimized] target(s) in 0.72s
+     Running unittests src/bin/audit.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/audit-8d36356e983e07cc)
+     Running unittests src/main.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar013_copy_output_attribution-e144265c8668ca10)

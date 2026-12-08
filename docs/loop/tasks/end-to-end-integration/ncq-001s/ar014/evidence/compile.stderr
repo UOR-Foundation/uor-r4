@@ -1,0 +1,32 @@
+warning: unused import: `collections::BTreeMap`
+ --> src/main.rs:7:11
+  |
+7 | use std::{collections::BTreeMap, env, fs};
+  |           ^^^^^^^^^^^^^^^^^^^^^
+  |
+  = note: `#[warn(unused_imports)]` (part of `#[warn(unused)]`) on by default
+
+warning: fields `a`, `swap`, `rev`, and `side` are never read
+  --> src/main.rs:62:5
+   |
+61 | struct Row {
+   |        --- fields in this struct
+62 |     a: usize,
+   |     ^
+63 |     swap: bool,
+   |     ^^^^
+64 |     rev: bool,
+   |     ^^^
+65 |     side: usize,
+   |     ^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: constant `ARTICLES` is never used
+ --> src/roster.rs:3:11
+  |
+3 | pub const ARTICLES: usize = 7;
+  |           ^^^^^^^^
+
+warning: `ncq-ar014-native-coarse-copy-credit` (bin "ncq-ar014-native-coarse-copy-credit") generated 3 warnings (run `cargo fix --bin "ncq-ar014-native-coarse-copy-credit" -p ncq-ar014-native-coarse-copy-credit` to apply 1 suggestion)
+    Finished `dev` profile [unoptimized] target(s) in 0.02s

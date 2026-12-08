@@ -1,0 +1,17 @@
+    Checking ncq-ar010-inferred-frame-design v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar010)
+warning: function `coherent` is never used
+  --> src/main.rs:63:4
+   |
+63 | fn coherent(q0: &[i32], k0: &[i32], fq: usize, fk: usize) -> i32 {
+   |    ^^^^^^^^
+   |
+   = note: `#[warn(dead_code)]` (part of `#[warn(unused)]`) on by default
+
+warning: function `dishonest_same_frame` is never used
+  --> src/main.rs:68:4
+   |
+68 | fn dishonest_same_frame(q0: &[i32], k0: &[i32], fq: usize, fk: usize, wrong_fk: usize) -> i32 {
+   |    ^^^^^^^^^^^^^^^^^^^^
+
+warning: `ncq-ar010-inferred-frame-design` (bin "ncq-ar010-inferred-frame-design") generated 2 warnings
+    Finished `dev` profile [unoptimized] target(s) in 0.51s

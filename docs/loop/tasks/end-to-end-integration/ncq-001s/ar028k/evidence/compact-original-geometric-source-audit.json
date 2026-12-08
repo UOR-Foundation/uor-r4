@@ -1,0 +1,215 @@
+{
+  "runs": {
+    "ring1": {
+      "actual_raw_native_sha256": "bd76905b4fde9f1b934aa2b75ca68582643bff4b841b8066bcd66c9e6f094844",
+      "disposition": "RETAIN_ONLY_NO_PROMOTION",
+      "frozen_research_gates": {
+        "1": {
+          "any_correct_original_BPE": false,
+          "complete_reciprocal_generated_BPE": false,
+          "ordinary4_nondegradation": false,
+          "reciprocal_asked_actor_TOP1_at_least_two": false
+        },
+        "2": {
+          "any_correct_original_BPE": false,
+          "complete_reciprocal_generated_BPE": false,
+          "ordinary4_nondegradation": false,
+          "reciprocal_asked_actor_TOP1_at_least_two": false
+        },
+        "3": {
+          "any_correct_original_BPE": false,
+          "complete_reciprocal_generated_BPE": false,
+          "ordinary4_nondegradation": false,
+          "reciprocal_asked_actor_TOP1_at_least_two": false
+        }
+      },
+      "native_score_summaries": {
+        "0": {
+          "Q15_mass_asked": 12290,
+          "Q15_mass_other_actor": 2064,
+          "Q15_mass_other_prefix": 1429,
+          "Q15_mass_protocol": 770650,
+          "asked_TOP1": 0,
+          "asked_positive": 2,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 49551202,
+          "native_wrong_NTP_sum": 50332931,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 5223808,
+          "protocol_TOP1": 24,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        },
+        "1": {
+          "Q15_mass_asked": 69306,
+          "Q15_mass_other_actor": 65263,
+          "Q15_mass_other_prefix": 545468,
+          "Q15_mass_protocol": 106463,
+          "asked_TOP1": 0,
+          "asked_positive": 17,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 45110765,
+          "native_wrong_NTP_sum": 45463049,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 6643031,
+          "protocol_TOP1": 24,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        },
+        "2": {
+          "Q15_mass_asked": 65474,
+          "Q15_mass_other_actor": 65466,
+          "Q15_mass_other_prefix": 556553,
+          "Q15_mass_protocol": 99015,
+          "asked_TOP1": 0,
+          "asked_positive": 16,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 45400395,
+          "native_wrong_NTP_sum": 45447658,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 6684186,
+          "protocol_TOP1": 24,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        },
+        "3": {
+          "Q15_mass_asked": 77804,
+          "Q15_mass_other_actor": 65823,
+          "Q15_mass_other_prefix": 540955,
+          "Q15_mass_protocol": 101924,
+          "asked_TOP1": 1,
+          "asked_positive": 19,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 44468279,
+          "native_wrong_NTP_sum": 45442173,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 6406391,
+          "protocol_TOP1": 15,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        }
+      },
+      "original_frozen_source_head_count_frequency": {
+        "1": 96
+      },
+      "original_prior_AR028j_sha256": "fc6776220a541c32302f139d08ec373acab07987e916bde083732f9350d29734",
+      "record_count": 119,
+      "topology": "ring1"
+    },
+    "ring7": {
+      "actual_raw_native_sha256": "7d119f756e0bb195ca0b481a8ecee1c84306c8e4c772c24e7188c40e905a3002",
+      "disposition": "RETAIN_ONLY_NO_PROMOTION",
+      "frozen_research_gates": {
+        "1": {
+          "any_correct_original_BPE": false,
+          "complete_reciprocal_generated_BPE": false,
+          "ordinary4_nondegradation": false,
+          "reciprocal_asked_actor_TOP1_at_least_two": false
+        },
+        "2": {
+          "any_correct_original_BPE": false,
+          "complete_reciprocal_generated_BPE": false,
+          "ordinary4_nondegradation": false,
+          "reciprocal_asked_actor_TOP1_at_least_two": false
+        },
+        "3": {
+          "any_correct_original_BPE": false,
+          "complete_reciprocal_generated_BPE": false,
+          "ordinary4_nondegradation": false,
+          "reciprocal_asked_actor_TOP1_at_least_two": false
+        }
+      },
+      "native_score_summaries": {
+        "0": {
+          "Q15_mass_asked": 0,
+          "Q15_mass_other_actor": 0,
+          "Q15_mass_other_prefix": 0,
+          "Q15_mass_protocol": 786432,
+          "asked_TOP1": 0,
+          "asked_positive": 0,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 50434738,
+          "native_wrong_NTP_sum": 50492243,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 5226209,
+          "protocol_TOP1": 24,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        },
+        "1": {
+          "Q15_mass_asked": 56431,
+          "Q15_mass_other_actor": 56119,
+          "Q15_mass_other_prefix": 567142,
+          "Q15_mass_protocol": 106814,
+          "asked_TOP1": 0,
+          "asked_positive": 14,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 46063347,
+          "native_wrong_NTP_sum": 46137677,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 6532708,
+          "protocol_TOP1": 24,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        },
+        "2": {
+          "Q15_mass_asked": 53149,
+          "Q15_mass_other_actor": 49031,
+          "Q15_mass_other_prefix": 585269,
+          "Q15_mass_protocol": 99048,
+          "asked_TOP1": 0,
+          "asked_positive": 13,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 46326707,
+          "native_wrong_NTP_sum": 46671027,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 6559644,
+          "protocol_TOP1": 24,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        },
+        "3": {
+          "Q15_mass_asked": 77476,
+          "Q15_mass_other_actor": 69322,
+          "Q15_mass_other_prefix": 537948,
+          "Q15_mass_protocol": 101776,
+          "asked_TOP1": 0,
+          "asked_positive": 19,
+          "cases": 24,
+          "native_correct_greedy_BPE": 0,
+          "native_true_NTP_sum": 44496066,
+          "native_wrong_NTP_sum": 45140560,
+          "ordinary4_correct": 0,
+          "ordinary4_loss": 6527951,
+          "protocol_TOP1": 13,
+          "reciprocal_asked_TOP1": 0,
+          "reciprocal_correct_greedy_BPE": 0,
+          "reciprocal_pairs": 12
+        }
+      },
+      "original_frozen_source_head_count_frequency": {
+        "1": 96
+      },
+      "original_prior_AR028j_sha256": "d87d310e26f83c531ff7d027100244d9b33383e0524e56a9d8358de5f286aa25",
+      "record_count": 119,
+      "topology": "ring7"
+    }
+  },
+  "schema": "ar028k/native-geometric-source-competition-full-integer-audit/1",
+  "scope": "native original 64D all source Q18, keynorm, causal displacement, deterministic top8, Q15 sparsemax, projected 64-way BPE loss and original greedy parity. No independent full forward",
+  "status": "PASS"
+}

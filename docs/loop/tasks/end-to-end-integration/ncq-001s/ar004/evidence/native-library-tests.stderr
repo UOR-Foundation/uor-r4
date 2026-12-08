@@ -1,0 +1,17 @@
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling libc v0.2.186
+   Compiling serde_core v1.0.228
+   Compiling syn v2.0.119
+   Compiling serde_json v1.0.150
+   Compiling serde v1.0.228
+   Compiling serde_derive v1.0.228
+   Compiling cpufeatures v0.2.17
+   Compiling itoa v1.0.18
+   Compiling cfg-if v1.0.4
+   Compiling sha2 v0.10.9
+   Compiling hex v0.4.3
+   Compiling uor-r4-native-vector v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/crates/uor-r4-native-vector)
+    Finished `test` profile [unoptimized] target(s) in 16.95s
+     Running unittests src/lib.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/uor_r4_native_vector-49967718c237c937)

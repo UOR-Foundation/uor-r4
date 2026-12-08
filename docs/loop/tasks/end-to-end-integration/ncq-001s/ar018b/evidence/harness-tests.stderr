@@ -1,0 +1,5 @@
+   Compiling ncq-ar018b-native-corpus-fractal v0.1.0 (/Users/casey.allard/uor-r4/.worktrees/ncq-ar002-distinction-transport/docs/loop/tasks/end-to-end-integration/ncq-001s/ar018b)
+    Finished `test` profile [unoptimized] target(s) in 1.10s
+     Running unittests src/lib.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/ncq_ar018b_native_corpus_fractal-b415dba74953a57c)
+     Running unittests src/bin/manifest.rs (/Users/casey.allard/uor-r4-ncq-001s59/docs/loop/tasks/end-to-end-integration/ncq-001s/s59/target/debug/deps/manifest-53fb5f0a45e7577e)
+   Doc-tests ncq_ar018b_native_corpus_fractal

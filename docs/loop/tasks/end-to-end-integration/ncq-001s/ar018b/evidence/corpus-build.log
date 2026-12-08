@@ -1,0 +1,9 @@
+corpus id=11 source=174311 window=12000 tokens=3950 first_ids=[82, 942, 14, 269, 265, 972, 3978, 14]
+corpus id=84 source=448885 window=12000 tokens=4075 first_ids=[85, 1138, 450, 868, 671, 714, 71, 468]
+corpus id=98 source=807197 window=12000 tokens=4209 first_ids=[444, 14, 1295, 16, 204, 201, 38, 596]
+corpus id=345 source=890348 window=12000 tokens=4043 first_ids=[73, 365, 353, 89, 1674, 16, 287, 204]
+corpus id=1342 source=772386 window=12000 tokens=4200 first_ids=[382, 380, 266, 33, 340, 377, 367, 1203]
+corpus id=1661 source=607606 window=12000 tokens=4183 first_ids=[201, 204, 201, 1108, 51, 87, 718, 423]
+corpus id=1952 source=52571 window=12000 tokens=4068 first_ids=[264, 403, 14, 269, 730, 972, 1585, 1034]
+corpus id=2701 source=1276315 window=12000 tokens=4487 first_ids=[89, 1618, 15, 78, 1326, 14, 634, 14]
+manifest_sha256=a2415cbc458f487f3aa7be4a3875cbc26bdb8efb3d84b679f2615946bb5bc43d bytes=30755 docs=8

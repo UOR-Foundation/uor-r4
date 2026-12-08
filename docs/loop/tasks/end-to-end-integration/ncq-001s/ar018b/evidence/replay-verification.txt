@@ -1,0 +1,9 @@
+Full frozen native Mac 6144-state source gzip SHA256: 2f3eb3f271a2ebf0b8cc7d43efd5cafc11625a06d4141ed81535f243092335ec
+Gutenberg original token manifest SHA256: a2415cbc458f487f3aa7be4a3875cbc26bdb8efb3d84b679f2615946bb5bc43d
+Offline metrology 196-record JSONL SHA256: 3a2ae3a3e9113f8f5696fe153a161a5c4449d35687075851ce04023318cc1ded
+Original AR018b ORDER preregistration SHA256: c7f972df35240d7bd68f97200ddc6e6057d2bdd2ffc69e8583180800b3febcf1
+The eight individually compressed native parts reconstructed the original gzip BYTE-IDENTICALLY.
+A separate native Mac run of book11 (768 steps) gave byte-identical 768 original representation rows to those extracted from full 6144-state run.
+Standalone pilot metrology's 28 result records (24 book11 + 4 synthetic) were identical, every field, to the full metrology result records.
+Separate Python saved-only verifier checks all 8 Gutenberg source SHAs, 8 selected windows, 6144 exact input IDs and writer lags, 43008 vector shapes, exact static embedding invariance, Kruskal MST and independent writer TwoNN controls.
+No original model checkpoint, tokenizer, user main worktree, sealed S21 TEST or production serving code was changed.
