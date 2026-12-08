@@ -651,6 +651,20 @@ pub struct V4ResearchNativeProbe {
     pub v_original_loss_target_slot: usize,
 }
 
+/// AR-004 read-only-on-caller diagnostic for a single token and recurrent layer
+/// (#4463). Inference uses the original integer geometry and lexical readout.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, PartialEq, Eq)]
+pub struct V4ResearchGateCounterfactual {
+    pub query_head0: [i32; crate::butterfly_kvread::KV_KEY_DIM],
+    pub head0_scores: Vec<(usize, i32)>,
+    pub positive_entries: Vec<usize>,
+    pub greedy_token: u16,
+    pub hidden_coarse_q15: Vec<i32>,
+    pub hidden_fine_q15: Vec<i32>,
+    pub resulting_carry: Vec<Vec<i32>>,
+}
+
 #[derive(Clone, Debug, PartialEq, Eq)]
 pub struct ButterflyV4StepOutput {
     pub hidden_coarse_q15: Vec<i32>,
@@ -2034,6 +2048,7 @@ impl ButterflyV4Model {
         tok_id < self.cfg.vocab && (self.cfg.vocab == 1 || tok_id != 0)
     }
 
+    #[allow(clippy::too_many_arguments)]
     fn forward_token_internal(
         &self,
         token: u16,
@@ -2044,6 +2059,27 @@ impl ButterflyV4Model {
         kv_mem: &mut KvMemory,
         attn_mem: &mut AttnStackMemory,
         rows: Option<&mut SessionRowsState>,
+    ) -> Result<TokenV4StepCache> {
+        self.forward_token_internal_impl(
+            token, lb_row, ctx_rows, carry, shift_hist, kv_mem, attn_mem, rows,
+            #[cfg(feature = "butterfly-research")]
+            None,
+        )
+    }
+
+    // The optional AR-004 research-only gate cut (#4463); `None` is the forward pass.
+    #[allow(clippy::too_many_arguments)]
+    fn forward_token_internal_impl(
+        &self,
+        token: u16,
+        lb_row: u16,
+        ctx_rows: [u32; CONTEXT_ROWS_PER_POSITION],
+        carry: &mut [Vec<i32>],
+        shift_hist: &mut [Vec<i32>],
+        kv_mem: &mut KvMemory,
+        attn_mem: &mut AttnStackMemory,
+        rows: Option<&mut SessionRowsState>,
+        #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
     ) -> Result<TokenV4StepCache> {
         if attn_mem.mems.len() != self.attn.as_ref().map_or(0, |s| s.blocks.len()) {
             return Err(invalid("trunk attention memory does not match the model"));
@@ -2110,6 +2146,16 @@ impl ButterflyV4Model {
                 let qq = unit_quat_wide_q15(qry_y[b + 1], qry_y[b + 2], qry_y[b + 3]);
                 let z_g = clamp_act(rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
                 let (g, _) = carry_gate_q15(z_g, carry_band_shift(band, q));
+                #[cfg(feature = "butterfly-research")]
+                let g = match gate_cut {
+                    Some((selected_layer, mode)) if selected_layer == l_idx => match mode {
+                        0 => g,      // exact sham
+                        1 => 0,      // hold rotated previous carry
+                        2 => g >> 1, // half native write gate
+                        _ => return Err(invalid("research gate mode outside 0..=2")),
+                    },
+                    _ => g,
+                };
                 let keep = i64::from(Q15_ONE - g);
                 let g64 = i64::from(g);
 
@@ -2364,6 +2410,73 @@ impl ButterflyV4Model {
     }
 
 
+    /// AR-004 copied-session single-token gate cut (#4463); no caller, checkpoint or
+    /// production-serving state is mutated. Mode 0=sham, 1=zero, 2=half.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_gate_counterfactual(
+        &self,
+        token: u16,
+        session: &ButterflyV4Session,
+        layer: usize,
+        mode: u8,
+    ) -> Result<V4ResearchGateCounterfactual> {
+        if layer >= self.cfg.layers || mode > 2 {
+            return Err(invalid("AR-004 layer/mode outside registered range"));
+        }
+        let mut serving_session = session.clone();
+        let output = self.step_internal(token, &mut serving_session, Some((layer, mode)))?;
+        let mut trace_session = session.clone();
+        let lb_row = self.observe_lookback_row(token, &mut trace_session.lookback);
+        let ctx_rows = self.observe_context_rows(
+            token,
+            &mut trace_session.context_rows,
+            &trace_session.carry,
+        );
+        let cache = self.forward_token_internal_impl(
+            token,
+            lb_row,
+            ctx_rows,
+            &mut trace_session.carry,
+            &mut trace_session.shift_hist,
+            &mut trace_session.kv_mem,
+            &mut trace_session.attn_mem,
+            trace_session.rows.as_mut(),
+            Some((layer, mode)),
+        )?;
+        if serving_session.carry != trace_session.carry
+            || serving_session.shift_hist != trace_session.shift_hist
+            || serving_session.kv_mem != trace_session.kv_mem
+            || output.hidden_coarse_q15 != cache.h_coarse
+            || output.hidden_fine_q15 != cache.h_fine
+        {
+            return Err(invalid("AR-004 independent native forward replay differs"));
+        }
+        let kv = cache.kv.as_ref().ok_or_else(|| invalid("AR-004 missing KV"))?;
+        let mut query = [0i32; crate::butterfly_kvread::KV_KEY_DIM];
+        query.copy_from_slice(&kv.q_out[..crate::butterfly_kvread::KV_KEY_DIM]);
+        let scores = (trace_session.kv_mem.start..trace_session.kv_mem.keys.len())
+            .map(|e| {
+                (e, crate::butterfly_kvread::kv_score(&query, &trace_session.kv_mem.keys[e]))
+            })
+            .collect();
+        let positive_entries = kv
+            .picked
+            .iter()
+            .zip(&kv.p)
+            .filter(|&(_, &weight)| weight > 0)
+            .map(|(&entry, _)| entry)
+            .collect();
+        Ok(V4ResearchGateCounterfactual {
+            query_head0: query,
+            head0_scores: scores,
+            positive_entries,
+            greedy_token: output.greedy_token,
+            hidden_coarse_q15: output.hidden_coarse_q15,
+            hidden_fine_q15: output.hidden_fine_q15,
+            resulting_carry: serving_session.carry,
+        })
+    }
+
     /// S42 research-only original loss probe for mutable causal session.
     /// The candidate key may have been perturbed by caller in ephemeral memory.
     /// Target is an ordinary next token, never a supervised source address.
@@ -2510,12 +2623,26 @@ impl ButterflyV4Model {
     }
 
     pub fn step(&self, token: u16, session: &mut ButterflyV4Session) -> Result<ButterflyV4StepOutput> {
+        self.step_internal(
+            token,
+            session,
+            #[cfg(feature = "butterfly-research")]
+            None,
+        )
+    }
+
+    fn step_internal(
+        &self,
+        token: u16,
+        session: &mut ButterflyV4Session,
+        #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
+    ) -> Result<ButterflyV4StepOutput> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
         let lb_row = self.observe_lookback_row(token, &mut session.lookback);
         let ctx_rows = self.observe_context_rows(token, &mut session.context_rows, &session.carry);
-        let cache = self.forward_token_internal(
+        let cache = self.forward_token_internal_impl(
             token,
             lb_row,
             ctx_rows,
@@ -2524,6 +2651,8 @@ impl ButterflyV4Model {
             &mut session.kv_mem,
             &mut session.attn_mem,
             session.rows.as_mut(),
+            #[cfg(feature = "butterfly-research")]
+            gate_cut,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -9799,5 +9928,41 @@ mod ar003_operator_trace_tests {
         assert!(trace.layers[0].x_next.is_some());
         assert!(trace.layers[1].x_next.is_none());
         assert_eq!((session.carry, session.shift_hist), before);
+    }
+}
+
+#[cfg(all(test, feature = "butterfly-research"))]
+mod ar004_gate_counterfactual_tests {
+    use super::*;
+    use crate::butterfly_kvread::KvRead;
+
+    #[test]
+    fn sham_gate_cut_matches_plain_step_and_cuts_change_the_carry() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261203,
+        };
+        let mut model = ButterflyV4Model::new(cfg).unwrap();
+        model.kv = Some(KvRead::new_seeded(cfg.dim, 23).unwrap());
+        let mut session = model.new_session();
+        for token in [3u16, 41, 7, 200, 41] {
+            model.step(token, &mut session).unwrap();
+        }
+        let mut plain = session.clone();
+        let out = model.step(9, &mut plain).unwrap();
+        let sham = model.research_gate_counterfactual(9, &session, 1, 0).unwrap();
+        assert_eq!(sham.greedy_token, out.greedy_token);
+        assert_eq!(sham.hidden_coarse_q15, out.hidden_coarse_q15);
+        assert_eq!(sham.resulting_carry, plain.carry);
+        let zero = model.research_gate_counterfactual(9, &session, 1, 1).unwrap();
+        assert_ne!(zero.resulting_carry, plain.carry);
+        assert!(model.research_gate_counterfactual(9, &session, 2, 0).is_err());
+        assert!(model.research_gate_counterfactual(9, &session, 0, 3).is_err());
     }
 }
