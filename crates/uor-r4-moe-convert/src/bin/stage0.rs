@@ -114,6 +114,16 @@ fn g0(m: &HashMap<String, String>, store: &Store, tok: &Tokenizer) -> Result<ser
     );
     let steps: usize = num(m, "steps", "400");
     let lr: f64 = num(m, "lr", "1e-4");
+    // Which replacements the distilled block carries: `all` (the G0 configuration) or `tern`
+    // (ternary weights alone, to separate the weight error from the rest).
+    let train_repl = match arg(m, "train-repl", "all") {
+        "all" => Repl::all(),
+        "tern" => Repl {
+            tern: true,
+            ..Repl::default()
+        },
+        o => panic!("--train-repl all|tern, not {o}"),
+    };
     let mut targets: Vec<usize> = arg(m, "layers", "2,3")
         .split(',')
         .map(|s| s.parse().expect("--layers"))
@@ -177,7 +187,7 @@ fn g0(m: &HashMap<String, String>, store: &Store, tok: &Tokenizer) -> Result<ser
             attrib.insert(name.into(), json!(e));
         }
 
-        let mut b = store.block(l, Repl::all())?;
+        let mut b = store.block(l, train_repl)?;
         let (wv, sv) = b.make_trainable()?;
         let p = |lr| ParamsAdamW {
             lr,
@@ -228,7 +238,8 @@ fn g0(m: &HashMap<String, String>, store: &Store, tok: &Tokenizer) -> Result<ser
     }
     Ok(
         json!({"len": len, "train_seqs": ntr, "val_seqs": nva, "eval_seqs": nev,
-              "steps": steps, "lr": lr, "layers": layers}),
+              "steps": steps, "lr": lr, "train_repl": format!("{train_repl:?}"),
+              "layers": layers}),
     )
 }
 
