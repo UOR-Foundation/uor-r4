@@ -92,7 +92,7 @@ Labels: **proof**, **measurement**, **hypothesis**. See [`docs/formal_vocabulary
 ## How it is meant to work
 
 1. **Load the static Studio.** The charter places it at `/studio` on the documentation site.
-2. **Download one `UORLUT01` file, verify its SHA-256, and cache it in browser storage.** A release pin identifies the model; explicit loads verify both artifact and tokenizer digests and store them in OPFS/IndexedDB for offline reuse.
+2. **Download one `UORLUT01` file, verify its SHA-256, and cache it in browser storage.** A release pin identifies the model; explicit loads verify both artifact and tokenizer digests and store them in browser storage (OPFS/IndexedDB for Qwen3, Cache Storage for the question reader and catalog Butterfly V4 models) for offline reuse.
 3. **Start the integer engine in a Web Worker.** The worker loads `pkg/uor_r4_integer.js` (or
    `pkg/uor_r4_integer_scalar.js` in a browser without WASM SIMD128) and calls
    `init` and `loadStack` on the model bytes.

@@ -147,7 +147,7 @@ function statusLabelFor(schema, synthetic) {
 
 // The carrier is header + reader file + parent artifact. The engine checks both
 // SHA-256 bindings when it loads the file; here the parent's header is read for
-// the shape, and `parent_offset` says where the parent bytes start.
+// the shape.
 function parseQuestionReaderCarrier(bytes, envelope, headerEnd, allowCarrier) {
     if (!allowCarrier) {
         throw new Error('A question-reader carrier cannot hold another carrier.');
@@ -171,7 +171,6 @@ function parseQuestionReaderCarrier(bytes, envelope, headerEnd, allowCarrier) {
         schema: QUESTION_READER_SCHEMA,
         parent_schema: parent.schema,
         parent_sha256: envelope.parent_sha256,
-        parent_offset: parentOffset,
         question_reader: { sha256: envelope.reader_sha256, bytes: readerBytes },
         status_label: 'trained question reader carried by the M1 model (answers a prompt)',
         mode: 'discrete-reply',
@@ -429,14 +428,10 @@ function readerChatIds(payload, asShown) {
     return encodeTextWithArtifact(text, capabilities.shape.vocab, tokenizerArtifact);
 }
 
-// A carrier's tokenizer is its parent's: the parent bytes sit unchanged at the
-// end of the file, so the tokenizer artifact is checked against their SHA-256.
-async function loadTokenizerArtifact(stackBytes, headerInfo, payloadArtifact, fullBytesSha256 = null) {
-    const hasParentOffset = Number.isInteger(headerInfo.parent_offset);
-    const bound = hasParentOffset
-        ? stackBytes.subarray(headerInfo.parent_offset)
-        : stackBytes;
-    const sha = (!hasParentOffset && fullBytesSha256) ? fullBytesSha256 : await sha256Hex(bound);
+// A carrier's tokenizer is its parent's, so the tokenizer artifact is checked against the parent's
+// SHA-256. The header names it, and the engine refuses the load when the parent bytes differ.
+async function loadTokenizerArtifact(headerInfo, payloadArtifact, artifactSha256) {
+    const sha = headerInfo.parent_sha256 || artifactSha256;
     const vocab = headerInfo.shape && headerInfo.shape.vocab;
     if (payloadArtifact === false) {
         return null;
@@ -610,7 +605,7 @@ self.onmessage = async ({ data }) => {
             const { source, source_label } = normalizeSource(payload);
             const nextTokenizerArtifact = headerInfo.token_ids_only
                 ? null
-                : await loadTokenizerArtifact(raw, headerInfo, payload.tokenizerArtifact, artifactSha256);
+                : await loadTokenizerArtifact(headerInfo, payload.tokenizerArtifact, artifactSha256);
             if (loadToken !== latestLoadToken) return;
             if (headerInfo.engine_kind === 'discrete') {
                 const carried = headerInfo.question_reader || null;

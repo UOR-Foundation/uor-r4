@@ -575,3 +575,111 @@ test('the chat loop gives the reader the user sentence alone, with no grounding,
   });
   assert.equal(qwen[0].prompt, 'hello\n\nSTANDARDS: a long grounding block');
 });
+
+// Cache Storage, as far as the runtime uses it.
+function fakeCaches() {
+  const kept = new Map();
+  const cache = {
+    match: async (key) => (kept.has(key) ? new Response(kept.get(key)) : undefined),
+    put: async (key, response) => { kept.set(key, await response.blob()); },
+    delete: async (key) => kept.delete(key),
+    keys: async () => [...kept.keys()].map((url) => ({ url })),
+  };
+  return { kept, open: async () => cache };
+}
+
+async function withCaches(caches, run) {
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+  Object.defineProperty(globalThis, 'caches', { configurable: true, value: caches });
+  try {
+    return await run();
+  } finally {
+    if (saved) Object.defineProperty(globalThis, 'caches', saved);
+    else delete globalThis.caches;
+  }
+}
+
+// Another model takes the reader's place, so the next request loads it again.
+const unloadReader = () => uorR4.ensureModelLoaded('uor-r4:qwen3-0.6b', { allowOffOriginHydration: false }).catch(() => {});
+const publicFiles = (fetched) => fetched.filter((url) => url.startsWith(PUBLIC_ORIGIN)).map((url) => PUBLIC_FILE.exec(url)[2]);
+const BOTH = ['tokenizer-seed-1.json', 'm2-question-reader.d11'];
+const KEPT = [TOKENIZER_SHA, ARTIFACT_SHA].map((sha) => `https://model-files.invalid/m2-question-reader/${sha}`);
+
+// The files are kept after the load returns.
+async function keptFiles(caches, count) {
+  for (let turn = 0; turn < 500 && caches.kept.size !== count; turn += 1) await new Promise((next) => setTimeout(next, 5));
+  return [...caches.kept.keys()];
+}
+
+test('a downloaded reader is kept, and the next load fetches nothing', async () => {
+  const caches = fakeCaches();
+  const stale = 'https://model-files.invalid/m2-question-reader/earlier';
+  const other = 'https://model-files.invalid/butterfly-v4-x/mine';
+  caches.kept.set(stale, new Blob([]));
+  caches.kept.set(other, new Blob([]));
+  await withCaches(caches, () => withBrowser({ mirror: null }, async ({ fetched }) => {
+    const first = await uorR4.ensureModelLoaded(READER);
+    assert.deepEqual([first.cached, first.cacheBackend], [false, 'network']);
+    assert.deepEqual(publicFiles(fetched), BOTH);
+    assert.deepEqual((await keptFiles(caches, 3)).sort(), [other, ...KEPT].sort(), 'an earlier version goes, another model stays');
+    await unloadReader();
+    fetched.length = 0;
+    StandInWorker.posted.length = 0;
+    const second = await uorR4.ensureModelLoaded(READER);
+    assert.deepEqual([second.cached, second.cacheBackend], [true, 'browser']);
+    assert.deepEqual(publicFiles(fetched), []);
+    // The worker still gets the pin to hold the kept bytes to.
+    const load = StandInWorker.posted.find((m) => m.action === 'load_model');
+    assert.deepEqual([load.payload.expectedSha256, load.payload.bytes.byteLength], [ARTIFACT_SHA, ARTIFACT_BYTES]);
+  }));
+});
+
+test('kept files the engine refuses are fetched again once and replaced', async () => {
+  const caches = fakeCaches();
+  for (const [key, bytes] of [[KEPT[0], new TextEncoder().encode(TOKENIZER_TEXT)], [KEPT[1], new Uint8Array(ARTIFACT_BYTES)]]) {
+    caches.kept.set(key, new Blob([bytes]));
+  }
+  const damaged = caches.kept.get(KEPT[1]);
+  await withCaches(caches, () => withBrowser({ mirror: null }, async ({ fetched }) => {
+    StandInWorker.onPost = (worker, { action, id }) => {
+      if (action !== 'load_model') return false;
+      StandInWorker.onPost = null;
+      queueMicrotask(() => worker.deliver({ id, action: 'operation_error', error: 'sha256 does not match' }));
+      return true;
+    };
+    const loaded = await uorR4.ensureModelLoaded(READER);
+    assert.equal(loaded.cached, false);
+    assert.deepEqual(publicFiles(fetched), BOTH);
+    for (let turn = 0; turn < 500 && caches.kept.get(KEPT[1]) === damaged; turn += 1) await new Promise((next) => setTimeout(next, 5));
+    assert.notEqual(caches.kept.get(KEPT[1]), damaged);
+
+    // Refused again after the fetch, the load fails; it does not go round.
+    await unloadReader();
+    fetched.length = 0;
+    StandInWorker.capabilities.sha256_verified = false;
+    await assert.rejects(() => uorR4.ensureModelLoaded(READER), /not the listed reader, parent and tokenizer/);
+    assert.deepEqual(publicFiles(fetched), BOTH);
+  }));
+});
+
+test('a refused download and a mirror\'s files are not kept, and a browser that refuses storage still loads', async () => {
+  const caches = fakeCaches();
+  const settle = () => new Promise((next) => setTimeout(next, 50));
+  await withCaches(caches, async () => {
+    await withBrowser({ mirror: null }, async () => {
+      StandInWorker.capabilities.sha256_verified = false;
+      await assert.rejects(() => uorR4.ensureModelLoaded(READER));
+      await settle();
+    });
+    await withBrowser({}, async () => {
+      await uorR4.ensureModelLoaded(READER);
+      await settle();
+    });
+  });
+  assert.equal(caches.kept.size, 0);
+  const refuse = { open: async () => { throw new Error('storage is refused'); } };
+  await withCaches(refuse, () => withBrowser({ mirror: null }, async ({ fetched }) => {
+    assert.equal((await uorR4.ensureModelLoaded(READER)).cached, false);
+    assert.deepEqual(publicFiles(fetched), BOTH);
+  }));
+});

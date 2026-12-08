@@ -205,3 +205,39 @@ test('a Butterfly-named id in another format is neither listed nor loaded on the
     assert.equal(StandInWorker.posted.length, 0, 'a worker was asked to load it');
   });
 });
+
+test('a catalog model read from its public address is kept and read from this browser the next time', async () => {
+  const kept = new Map();
+  const cache = {
+    match: async (key) => (kept.has(key) ? new Response(kept.get(key)) : undefined),
+    put: async (key, response) => { kept.set(key, await response.blob()); },
+    keys: async () => [],
+  };
+  const real = globalThis.fetch;
+  const saved = Object.getOwnPropertyDescriptor(globalThis, 'caches');
+  Object.defineProperty(globalThis, 'caches', { configurable: true, value: { open: async () => cache } });
+  globalThis.fetch = async (input) => {
+    const url = String(input);
+    if (!url.startsWith('https://example.invalid/')) return real(input);
+    fetched.push(url);
+    return new Response(url.endsWith('.json') ? '{}' : new Uint8Array(SIZE));
+  };
+  try {
+    // `t1` from the mirror takes this model's place between the two loads.
+    const load = () => withCatalog([PUBLIC], undefined, () => uorR4.ensureModelLoaded(`uor-r4:${PUBLIC.id}`, { allowOffOriginHydration: true }));
+    const replace = () => withCatalog([PINNED], MIRROR, () => uorR4.ensureModelLoaded(`uor-r4:${PINNED.id}`));
+    await replace();
+    assert.equal((await load()).cached, false);
+    for (let turn = 0; turn < 200 && kept.size < 2; turn += 1) await new Promise((next) => setTimeout(next, 5));
+    assert.deepEqual([...kept.keys()].sort(), [CKPT_SHA, TOK_SHA].map((sha) => `https://model-files.invalid/butterfly-v4-pub/${sha}`).sort());
+    await replace();
+    assert.equal(kept.size, 2, 'a mirror file was kept');
+    fetched.length = 0;
+    assert.equal((await load()).cacheBackend, 'browser');
+    assert.ok(!fetched.some((url) => url.startsWith('https://example.invalid/')));
+  } finally {
+    globalThis.fetch = real;
+    if (saved) Object.defineProperty(globalThis, 'caches', saved);
+    else delete globalThis.caches;
+  }
+});

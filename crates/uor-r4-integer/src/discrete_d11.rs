@@ -1937,6 +1937,17 @@ pub(crate) fn fbs_binder_summary(length: usize) -> Result<(usize, usize, u32)> {
     Ok((plan.nodes.len(), plan.frontier.len(), stages))
 }
 
+/// SHA-256 of a large buffer, fed to the hasher 64 KiB at a time. The digest is the same. Chrome
+/// starts a WebAssembly function in unoptimized code and does not swap it during a call, so one
+/// call over the whole buffer can stay slow to its end.
+pub(crate) fn sha256_in_pieces(bytes: &[u8]) -> [u8; 32] {
+    let mut hasher = Sha256::new();
+    for piece in bytes.chunks(64 * 1024) {
+        hasher.update(piece);
+    }
+    hasher.finalize().into()
+}
+
 fn read_role_digest(text: &str) -> Result<[u8; 32]> {
     let mut digest = [0; 32];
     hex::decode_to_slice(text, &mut digest).map_err(|_| invalid("invalid ordered-role SHA-256"))?;
@@ -3047,6 +3058,15 @@ impl IntegerDiscreteModel {
     }
 
     fn read_container(bytes: &[u8], slot: ContainerSlot) -> Result<Self> {
+        Self::read_hashed_container(bytes, slot, None)
+    }
+
+    /// As [`Self::read_container`], for a caller that has already computed the SHA-256 of `bytes`.
+    fn read_hashed_container(
+        bytes: &[u8],
+        slot: ContainerSlot,
+        digest: Option<[u8; 32]>,
+    ) -> Result<Self> {
         if bytes.len() < 16 || &bytes[..8] != MAGIC {
             return Err(invalid("missing UORLUT01 magic"));
         }
@@ -3478,7 +3498,7 @@ impl IntegerDiscreteModel {
             None
         };
 
-        let artifact_sha256 = hex::encode(Sha256::digest(bytes));
+        let artifact_sha256 = hex::encode(digest.unwrap_or_else(|| sha256_in_pieces(bytes)));
         Ok(Self {
             count_mixer: None,
             opening: None,
