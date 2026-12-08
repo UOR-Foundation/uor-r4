@@ -6,7 +6,9 @@ use std::sync::Mutex;
 
 use candle_core::backend::BackendStorage;
 use candle_core::cuda::cudarc::driver::{CudaSlice, LaunchConfig, PushKernelArg};
-use candle_core::{bail, CpuStorage, CudaStorage, CustomOp1, CustomOp3, Layout, Result, Shape, Tensor};
+use candle_core::{
+    bail, CpuStorage, CudaStorage, CustomOp1, CustomOp3, Layout, Result, Shape, Tensor,
+};
 
 use crate::gpu::PTX;
 use crate::studio::BLOCK;
@@ -23,7 +25,11 @@ fn check(layout: &Layout, what: &str) -> Result<usize> {
 
 /// One thread per item in 256-thread blocks (the packers hold a 32-float block in registers).
 fn grid256(n: usize) -> LaunchConfig {
-    LaunchConfig { grid_dim: ((n as u32).div_ceil(256), 1, 1), block_dim: (256, 1, 1), shared_mem_bytes: 0 }
+    LaunchConfig {
+        grid_dim: ((n as u32).div_ceil(256), 1, 1),
+        block_dim: (256, 1, 1),
+        shared_mem_bytes: 0,
+    }
 }
 
 fn wrap<E: std::fmt::Display>(e: E) -> candle_core::Error {
@@ -56,7 +62,13 @@ impl CustomOp1 for TernarySte {
         let f = dev.get_or_load_custom_func("w1_pack", MODULE, PTX)?;
         let (r, c, b) = (rows as u32, cols as u32, blocks as u32);
         let mut a = f.builder();
-        a.arg(&w).arg(&r).arg(&c).arg(&b).arg(&mut bits).arg(&mut scales).arg(&mut deq);
+        a.arg(&w)
+            .arg(&r)
+            .arg(&c)
+            .arg(&b)
+            .arg(&mut bits)
+            .arg(&mut scales)
+            .arg(&mut deq);
         unsafe { a.launch(grid256(rows * blocks)) }.map_err(wrap)?;
         Ok((CudaStorage::wrap_cuda_slice(deq, dev), l.shape().clone()))
     }
@@ -93,7 +105,13 @@ impl CustomOp1 for X6Ste {
         let f = dev.get_or_load_custom_func("x6_quant", MODULE, PTX)?;
         let (r, c, b) = (rows as u32, cols as u32, blocks as u32);
         let mut a = f.builder();
-        a.arg(&x).arg(&r).arg(&c).arg(&b).arg(&mut planes).arg(&mut scales).arg(&mut deq);
+        a.arg(&x)
+            .arg(&r)
+            .arg(&c)
+            .arg(&b)
+            .arg(&mut planes)
+            .arg(&mut scales)
+            .arg(&mut deq);
         unsafe { a.launch(grid256(rows * blocks)) }.map_err(wrap)?;
         Ok((CudaStorage::wrap_cuda_slice(deq, dev), l.shape().clone()))
     }
@@ -113,7 +131,13 @@ struct Dims {
 
 impl Dims {
     fn args(&self) -> (u32, u32, u32, u32, u32) {
-        (self.b as u32, self.h as u32, self.kv as u32, self.t as u32, self.d as u32)
+        (
+            self.b as u32,
+            self.h as u32,
+            self.kv as u32,
+            self.t as u32,
+            self.d as u32,
+        )
     }
     fn denom(&self) -> f32 {
         (self.d as f64).sqrt() as f32
@@ -132,18 +156,38 @@ pub fn tsallis_attn(q: &Tensor, k: &Tensor, v: &Tensor) -> Result<Tensor> {
     if h % kv != 0 || d > 4 * THREADS as usize {
         bail!("tsallis_attn: unsupported shape h={h} kv={kv} d={d}")
     }
-    let op = TsallisAttn { dims: Dims { b, h, kv, t, d }, stats: Mutex::new(None) };
-    q.contiguous()?.apply_op3(&k.contiguous()?, &v.contiguous()?, op)
+    let op = TsallisAttn {
+        dims: Dims { b, h, kv, t, d },
+        stats: Mutex::new(None),
+    };
+    q.contiguous()?
+        .apply_op3(&k.contiguous()?, &v.contiguous()?, op)
 }
 
 impl CustomOp3 for TsallisAttn {
     fn name(&self) -> &'static str {
         "tsallis-attn"
     }
-    fn cpu_fwd(&self, _: &CpuStorage, _: &Layout, _: &CpuStorage, _: &Layout, _: &CpuStorage, _: &Layout) -> Result<(CpuStorage, Shape)> {
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> Result<(CpuStorage, Shape)> {
         bail!("tsallis-attn is CUDA only")
     }
-    fn cuda_fwd(&self, qs: &CudaStorage, ql: &Layout, ks: &CudaStorage, kl: &Layout, vs: &CudaStorage, vl: &Layout) -> Result<(CudaStorage, Shape)> {
+    fn cuda_fwd(
+        &self,
+        qs: &CudaStorage,
+        ql: &Layout,
+        ks: &CudaStorage,
+        kl: &Layout,
+        vs: &CudaStorage,
+        vl: &Layout,
+    ) -> Result<(CudaStorage, Shape)> {
         let Dims { b, h, kv, t, d } = self.dims;
         let dev = qs.device().clone();
         let (qo, ko, vo) = (check(ql, "q")?, check(kl, "k")?, check(vl, "v")?);
@@ -165,15 +209,33 @@ impl CustomOp3 for TsallisAttn {
         };
         unsafe { a.launch(cfg) }.map_err(wrap)?;
         *self.stats.lock().unwrap() = Some(stats);
-        Ok((CudaStorage::wrap_cuda_slice(out, dev), Shape::from((b, h, t, d))))
+        Ok((
+            CudaStorage::wrap_cuda_slice(out, dev),
+            Shape::from((b, h, t, d)),
+        ))
     }
-    fn bwd(&self, q: &Tensor, k: &Tensor, v: &Tensor, _res: &Tensor, grad: &Tensor) -> Result<(Option<Tensor>, Option<Tensor>, Option<Tensor>)> {
+    fn bwd(
+        &self,
+        q: &Tensor,
+        k: &Tensor,
+        v: &Tensor,
+        _res: &Tensor,
+        grad: &Tensor,
+    ) -> Result<(Option<Tensor>, Option<Tensor>, Option<Tensor>)> {
         let Dims { b, h, kv, t, d } = self.dims;
-        let stats = self.stats.lock().unwrap().take().expect("tsallis-attn backward ran twice");
+        let stats = self
+            .stats
+            .lock()
+            .unwrap()
+            .take()
+            .expect("tsallis-attn backward ran twice");
         let nq = b * h * t * d;
         let nk = b * kv * t * d;
         let qd = Tensor::cat(&[q.flatten_all()?, grad.contiguous()?.flatten_all()?], 0)?;
-        let op = AttnBwd { dims: self.dims, stats: Mutex::new(Some(stats)) };
+        let op = AttnBwd {
+            dims: self.dims,
+            stats: Mutex::new(Some(stats)),
+        };
         let g = qd.apply_op3_no_bwd(&k.contiguous()?, &v.contiguous()?, &op)?;
         let dq = g.narrow(0, 0, nq)?.reshape((b, h, t, d))?;
         let dk = g.narrow(0, nq, nk)?.reshape((b, kv, t, d))?;
@@ -192,10 +254,26 @@ impl CustomOp3 for AttnBwd {
     fn name(&self) -> &'static str {
         "tsallis-attn-bwd"
     }
-    fn cpu_fwd(&self, _: &CpuStorage, _: &Layout, _: &CpuStorage, _: &Layout, _: &CpuStorage, _: &Layout) -> Result<(CpuStorage, Shape)> {
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> Result<(CpuStorage, Shape)> {
         bail!("tsallis-attn is CUDA only")
     }
-    fn cuda_fwd(&self, qs: &CudaStorage, ql: &Layout, ks: &CudaStorage, kl: &Layout, vs: &CudaStorage, vl: &Layout) -> Result<(CudaStorage, Shape)> {
+    fn cuda_fwd(
+        &self,
+        qs: &CudaStorage,
+        ql: &Layout,
+        ks: &CudaStorage,
+        kl: &Layout,
+        vs: &CudaStorage,
+        vl: &Layout,
+    ) -> Result<(CudaStorage, Shape)> {
         let Dims { b, h, kv, t, d } = self.dims;
         let dev = qs.device().clone();
         let (nq, nk) = (b * h * t * d, b * kv * t * d);
@@ -214,7 +292,13 @@ impl CustomOp3 for AttnBwd {
             let mut dq = g.slice_mut(0..nq);
             let f = dev.get_or_load_custom_func("attn_bwd_q", MODULE, PTX)?;
             let mut a = f.builder();
-            a.arg(&q).arg(&k).arg(&v).arg(&dout).arg(&stats).arg(&mut dq).arg(&mut rstats);
+            a.arg(&q)
+                .arg(&k)
+                .arg(&v)
+                .arg(&dout)
+                .arg(&stats)
+                .arg(&mut dq)
+                .arg(&mut rstats);
             a.arg(&ab).arg(&ah).arg(&akv).arg(&at).arg(&ad).arg(&denom);
             let cfg = LaunchConfig {
                 grid_dim: ((b * h * t) as u32, 1, 1),
@@ -228,7 +312,14 @@ impl CustomOp3 for AttnBwd {
             let (mut dk, mut dv) = rest.split_at_mut(nk);
             let f = dev.get_or_load_custom_func("attn_bwd_kv", MODULE, PTX)?;
             let mut a = f.builder();
-            a.arg(&q).arg(&k).arg(&v).arg(&dout).arg(&stats).arg(&rstats).arg(&mut dk).arg(&mut dv);
+            a.arg(&q)
+                .arg(&k)
+                .arg(&v)
+                .arg(&dout)
+                .arg(&stats)
+                .arg(&rstats)
+                .arg(&mut dk)
+                .arg(&mut dv);
             a.arg(&ab).arg(&ah).arg(&akv).arg(&at).arg(&ad).arg(&denom);
             let cfg = LaunchConfig {
                 grid_dim: ((b * kv * t) as u32, 1, 1),
@@ -237,6 +328,9 @@ impl CustomOp3 for AttnBwd {
             };
             unsafe { a.launch(cfg) }.map_err(wrap)?;
         }
-        Ok((CudaStorage::wrap_cuda_slice(g, dev), Shape::from(nq + 2 * nk)))
+        Ok((
+            CudaStorage::wrap_cuda_slice(g, dev),
+            Shape::from(nq + 2 * nk),
+        ))
     }
 }

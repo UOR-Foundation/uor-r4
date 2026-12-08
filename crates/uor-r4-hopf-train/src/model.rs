@@ -39,7 +39,12 @@ pub fn hopf_quat(idx: &[u32], b: usize, t: usize) -> Vec<f32> {
             let xi1 = two_pi * frac(tok * 0.38196601125f32 + pos * 0.078125f32);
             let xi2 = two_pi * frac(tok * 0.23606797750f32 + pos * 0.125f32);
             let (ce, se) = (eta.cos(), eta.sin());
-            q.extend_from_slice(&[ce * xi1.cos(), ce * xi1.sin(), se * xi2.cos(), se * xi2.sin()]);
+            q.extend_from_slice(&[
+                ce * xi1.cos(),
+                ce * xi1.sin(),
+                se * xi2.cos(),
+                se * xi2.sin(),
+            ]);
         }
     }
     q
@@ -58,12 +63,17 @@ impl Model {
     pub fn new(cfg: Cfg, weights: &Weights, b3: bool, dev: &Device) -> Result<Model> {
         let mut vars = BTreeMap::new();
         for (k, HostTensor { data, shape }) in weights {
-            vars.insert(k.clone(), Var::from_tensor(&Tensor::from_vec(data.clone(), shape.as_slice(), dev)?)?);
+            vars.insert(
+                k.clone(),
+                Var::from_tensor(&Tensor::from_vec(data.clone(), shape.as_slice(), dev)?)?,
+            );
         }
         // RoPE tables as the reference builds them (CPU f32).
         let hd = cfg.head_dim();
         let half = hd / 2;
-        let inv: Vec<f32> = (0..half).map(|i| 1.0 / 10000f32.powf(i as f32 * 2.0 / hd as f32)).collect();
+        let inv: Vec<f32> = (0..half)
+            .map(|i| 1.0 / 10000f32.powf(i as f32 * 2.0 / hd as f32))
+            .collect();
         let mut cos = Vec::with_capacity(cfg.max_seq * half);
         let mut sin = Vec::with_capacity(cfg.max_seq * half);
         for t in 0..cfg.max_seq {
@@ -75,11 +85,21 @@ impl Model {
         }
         let rope_cos = Tensor::from_vec(cos, (cfg.max_seq, half), dev)?;
         let rope_sin = Tensor::from_vec(sin, (cfg.max_seq, half), dev)?;
-        Ok(Model { cfg, b3, dev: dev.clone(), vars, rope_cos, rope_sin })
+        Ok(Model {
+            cfg,
+            b3,
+            dev: dev.clone(),
+            vars,
+            rope_cos,
+            rope_sin,
+        })
     }
 
     pub fn var(&self, k: &str) -> &Tensor {
-        self.vars.get(k).unwrap_or_else(|| panic!("no parameter {k}")).as_tensor()
+        self.vars
+            .get(k)
+            .unwrap_or_else(|| panic!("no parameter {k}"))
+            .as_tensor()
     }
 
     fn ste(&self, k: &str) -> Result<Tensor> {
@@ -100,7 +120,9 @@ impl Model {
     }
 
     fn rms(&self, x: &Tensor, k: &str) -> Result<Tensor> {
-        let r = (x.sqr()?.mean_keepdim(D::Minus1)? + 1e-5)?.sqrt()?.recip()?;
+        let r = (x.sqr()?.mean_keepdim(D::Minus1)? + 1e-5)?
+            .sqrt()?
+            .recip()?;
         x.broadcast_mul(&r)?.broadcast_mul(self.var(k))
     }
 
@@ -128,7 +150,10 @@ impl Model {
         let logits = (x.matmul(&self.var(&format!("{p}.moe.router.weight")).t()?)?
             + hq.matmul(&self.var(&format!("{p}.moe.hopf_phase_bias")).t()?)?)?;
         let full = tsallis16(&logits)?;
-        let idx = logits.arg_sort_last_dim(false)?.narrow(1, 0, k)?.contiguous()?;
+        let idx = logits
+            .arg_sort_last_dim(false)?
+            .narrow(1, 0, k)?
+            .contiguous()?;
         let topw = tsallis16(&logits.gather(&idx, 1)?)?;
         // One host read per layer for the dispatch lists (torch.where order: token, then slot).
         let idx_h = idx.to_vec2::<u32>()?;
@@ -140,7 +165,10 @@ impl Model {
                 lists[e as usize].push((t as u32, (t * k + s) as u32));
             }
         }
-        let frac: Vec<f32> = counts.iter().map(|&c| (c as f32 * (1.0 / k as f32)) / n as f32).collect();
+        let frac: Vec<f32> = counts
+            .iter()
+            .map(|&c| (c as f32 * (1.0 / k as f32)) / n as f32)
+            .collect();
         let frac = Tensor::from_vec(frac, e_n, &self.dev)?;
         let aux = ((frac * full.mean(0)?)?.sum_all()? * e_n as f64)?;
         let mut toks = Vec::with_capacity(n * k);
@@ -164,7 +192,11 @@ impl Model {
         }
         let ys = Tensor::cat(&ys, 0)?;
         let ws = topw.flatten_all()?.index_select(&flat, 0)?.unsqueeze(1)?;
-        let out = Tensor::zeros((n, c), DType::F32, &self.dev)?.index_add(&toks, &ys.broadcast_mul(&ws)?, 0)?;
+        let out = Tensor::zeros((n, c), DType::F32, &self.dev)?.index_add(
+            &toks,
+            &ys.broadcast_mul(&ws)?,
+            0,
+        )?;
         Ok((out, aux))
     }
 
@@ -182,9 +214,18 @@ impl Model {
         for i in 0..cfg.layers {
             let p = format!("layers.{i}");
             let hn = self.rms(&x, &format!("{p}.input_norm.weight"))?;
-            let q = self.lin(&hn, &format!("{p}.q_proj.weight"))?.reshape((b, t, h, hd))?.transpose(1, 2)?;
-            let k = self.lin(&hn, &format!("{p}.k_proj.weight"))?.reshape((b, t, kv, hd))?.transpose(1, 2)?;
-            let v = self.lin(&hn, &format!("{p}.v_proj.weight"))?.reshape((b, t, kv, hd))?.transpose(1, 2)?;
+            let q = self
+                .lin(&hn, &format!("{p}.q_proj.weight"))?
+                .reshape((b, t, h, hd))?
+                .transpose(1, 2)?;
+            let k = self
+                .lin(&hn, &format!("{p}.k_proj.weight"))?
+                .reshape((b, t, kv, hd))?
+                .transpose(1, 2)?;
+            let v = self
+                .lin(&hn, &format!("{p}.v_proj.weight"))?
+                .reshape((b, t, kv, hd))?
+                .transpose(1, 2)?;
             let q = self.rope(&q, t)?;
             let k = self.rope(&k, t)?;
             let a = tsallis_attn(&q, &k, &v)?.transpose(1, 2)?.reshape((n, c))?;
@@ -206,7 +247,12 @@ impl Model {
         let xf = self.rms(&x, "final_norm.weight")?;
         let logits = self.act(&xf)?.matmul(&table.t()?)?;
         let aux = (aux_total / cfg.layers.max(1) as f64)?;
-        Ok(Forward { logits, aux, hidden, head_in: xf.detach() })
+        Ok(Forward {
+            logits,
+            aux,
+            hidden,
+            head_in: xf.detach(),
+        })
     }
 }
 
