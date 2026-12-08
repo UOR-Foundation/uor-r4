@@ -9,6 +9,7 @@
 use candle_core::safetensors::MmapedSafetensors;
 use candle_core::{DType, Device, Result, Tensor, Var, D};
 
+use crate::hopf::WCode;
 use crate::pwl::Pwl;
 
 pub const HID: usize = 2048;
@@ -49,6 +50,9 @@ pub struct Repl {
     pub router: bool,
     /// Attention rows: entmax-1.5 instead of softmax.
     pub attn: bool,
+    /// Linear weights coded once at load ([`WCode`]: Hopf blocks or rotated scalar), in place of
+    /// `tern`; router, shared-expert gate and conv taps to int8 per row, as with `tern`.
+    pub wcode: Option<WCode>,
 }
 
 impl Repl {
@@ -59,7 +63,12 @@ impl Repl {
             pwl: true,
             router: true,
             attn: true,
+            wcode: None,
         }
+    }
+    /// Router, shared-expert gate and conv taps are int8.
+    fn int8_side(&self) -> bool {
+        self.tern || self.wcode.is_some()
     }
 }
 
@@ -159,24 +168,31 @@ impl Store {
     }
 
     pub fn block(&self, l: usize, repl: Repl) -> Result<Block> {
-        let p = |n: &str| self.lm(&format!("layers.{l}.{n}"));
+        let raw = |n: &str| self.lm(&format!("layers.{l}.{n}"));
+        // Linear weights pass through the weight code, if one is on.
+        let wc = |t: Tensor| match repl.wcode {
+            Some(c) => c.apply(&t),
+            None => Ok(t),
+        };
+        let p = raw;
+        let pw = |n: &str| wc(raw(n)?);
         let mixer = if l % 4 == 3 {
             Mixer::Attn(AttnW {
-                q: p("self_attn.q_proj.weight")?,
-                k: p("self_attn.k_proj.weight")?,
-                v: p("self_attn.v_proj.weight")?,
-                o: p("self_attn.o_proj.weight")?,
+                q: pw("self_attn.q_proj.weight")?,
+                k: pw("self_attn.k_proj.weight")?,
+                v: pw("self_attn.v_proj.weight")?,
+                o: pw("self_attn.o_proj.weight")?,
                 q_norm: p("self_attn.q_norm.weight")?,
                 k_norm: p("self_attn.k_norm.weight")?,
             })
         } else {
             let a_log: Vec<f32> = p("linear_attn.A_log")?.to_vec1()?;
             Mixer::Delta(DeltaW {
-                qkv: p("linear_attn.in_proj_qkv.weight")?,
-                z: p("linear_attn.in_proj_z.weight")?,
-                b: p("linear_attn.in_proj_b.weight")?,
-                a: p("linear_attn.in_proj_a.weight")?,
-                out: p("linear_attn.out_proj.weight")?,
+                qkv: pw("linear_attn.in_proj_qkv.weight")?,
+                z: pw("linear_attn.in_proj_z.weight")?,
+                b: pw("linear_attn.in_proj_b.weight")?,
+                a: pw("linear_attn.in_proj_a.weight")?,
+                out: pw("linear_attn.out_proj.weight")?,
                 conv: p("linear_attn.conv1d.weight")?.reshape((CONV, KW))?,
                 dt_bias: p("linear_attn.dt_bias")?,
                 norm: p("linear_attn.norm.weight")?,
@@ -187,11 +203,11 @@ impl Store {
         let dn = p("mlp.experts.down_proj")?;
         let moe = MoeW {
             router: p("mlp.gate.weight")?,
-            gate_up: (0..NE).map(|e| gu.get(e)).collect::<Result<_>>()?,
-            down: (0..NE).map(|e| dn.get(e)).collect::<Result<_>>()?,
-            sh_gate: p("mlp.shared_expert.gate_proj.weight")?,
-            sh_up: p("mlp.shared_expert.up_proj.weight")?,
-            sh_down: p("mlp.shared_expert.down_proj.weight")?,
+            gate_up: (0..NE).map(|e| wc(gu.get(e)?)).collect::<Result<_>>()?,
+            down: (0..NE).map(|e| wc(dn.get(e)?)).collect::<Result<_>>()?,
+            sh_gate: pw("mlp.shared_expert.gate_proj.weight")?,
+            sh_up: pw("mlp.shared_expert.up_proj.weight")?,
+            sh_down: pw("mlp.shared_expert.down_proj.weight")?,
             sh_g: p("mlp.shared_expert_gate.weight")?,
         };
         let decay = match &mixer {
@@ -372,7 +388,7 @@ impl Block {
     /// Router and shared-expert gate: int8 weights (bounded integer dot products, §3.3).
     fn lin8(&self, x: &Tensor, w: &Tensor) -> Result<Tensor> {
         let x = if self.repl.act8 { act8(x)? } else { x.clone() };
-        let w = if self.repl.tern {
+        let w = if self.repl.int8_side() {
             int8_rows(w)?
         } else {
             w.clone()
@@ -443,7 +459,7 @@ impl Block {
     fn delta(&self, x: &Tensor, w: &DeltaW) -> Result<Tensor> {
         let t = x.dim(0)?;
         let qkv = self.lin(x, &w.qkv)?;
-        let conv = if self.repl.tern {
+        let conv = if self.repl.int8_side() {
             int8_rows(&w.conv)?
         } else {
             w.conv.clone()

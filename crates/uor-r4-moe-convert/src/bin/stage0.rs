@@ -18,6 +18,7 @@ use candle_nn::{AdamW, Optimizer, ParamsAdamW};
 use serde_json::json;
 use tokenizers::Tokenizer;
 use uor_r4_moe_convert::block::{final_norm, Block, Repl, Store, LAYERS};
+use uor_r4_moe_convert::hopf::WCode;
 
 const G0_BAR: f64 = 0.05;
 const PPL_BAR: f64 = 3.0;
@@ -243,6 +244,90 @@ fn g0(m: &HashMap<String, String>, store: &Store, tok: &Tokenizer) -> Result<ser
     )
 }
 
+/// Untrained block error of each weight code on the eval book: the code alone, and the code with
+/// every other replacement on (int8 activations, piecewise-linear gates, entmax). Ternary alone is
+/// the row it is read against.
+fn codes(m: &HashMap<String, String>, store: &Store, tok: &Tokenizer) -> Result<serde_json::Value> {
+    let len: usize = num(m, "len", "512");
+    let nev: usize = num(m, "eval-seqs", "8");
+    let codes: Vec<WCode> = arg(
+        m,
+        "codes",
+        "hopf:1,1,2,4;hopf:2,2,4,4;hopf:3,3,5,5;scalar:2;scalar:3;scalar:4",
+    )
+    .split(';')
+    .map(WCode::parse)
+    .collect();
+    let mut targets: Vec<usize> = arg(m, "layers", "2,3")
+        .split(',')
+        .map(|s| s.parse().expect("--layers"))
+        .collect();
+    targets.sort();
+    let top = *targets.last().unwrap();
+    let seqs = windows(tok, arg(m, "eval", ""), len, nev);
+    let mut hs = embed(store, &seqs)?;
+    let mut layers = Vec::new();
+    for l in 0..=top {
+        let b = store.block(l, Repl::default())?;
+        let mut pairs = Vec::new();
+        for h in hs.iter_mut() {
+            let y = b.forward(h)?;
+            pairs.push((h.clone(), y.clone()));
+            *h = y;
+        }
+        drop(b);
+        if !targets.contains(&l) {
+            continue;
+        }
+        let mut rows = Vec::new();
+        let tern = rel(
+            &store.block(
+                l,
+                Repl {
+                    tern: true,
+                    ..Repl::default()
+                },
+            )?,
+            &pairs,
+        )?;
+        eprintln!("[codes] layer {l} ternary alone: {tern:.4}");
+        for c in &codes {
+            let t0 = Instant::now();
+            let alone = rel(
+                &store.block(
+                    l,
+                    Repl {
+                        wcode: Some(*c),
+                        ..Repl::default()
+                    },
+                )?,
+                &pairs,
+            )?;
+            let all = rel(
+                &store.block(
+                    l,
+                    Repl {
+                        tern: false,
+                        wcode: Some(*c),
+                        ..Repl::all()
+                    },
+                )?,
+                &pairs,
+            )?;
+            eprintln!(
+                "[codes] layer {l} {} ({:.3} b/w): alone {alone:.4}, with all replacements {all:.4} ({:.0}s)",
+                c.name(),
+                c.bits_per_weight(),
+                t0.elapsed().as_secs_f64()
+            );
+            rows.push(json!({"code": c.name(), "bits_per_weight": c.bits_per_weight(),
+                "rel_alone": alone, "rel_all": all}));
+        }
+        layers.push(json!({"layer": l, "ternary_alone": tern, "codes": rows}));
+    }
+    Ok(json!({"len": len, "eval_seqs": nev, "bar": G0_BAR, "layers": layers}))
+}
+
 fn main() -> Result<()> {
     let argv: Vec<String> = std::env::args().collect();
     let mode = argv.get(1).cloned().unwrap_or_default();
@@ -259,7 +344,8 @@ fn main() -> Result<()> {
     let out = match mode.as_str() {
         "ppl" => ppl(&m, &store, &tok)?,
         "g0" => g0(&m, &store, &tok)?,
-        _ => panic!("mode: ppl | g0"),
+        "codes" => codes(&m, &store, &tok)?,
+        _ => panic!("mode: ppl | g0 | codes"),
     };
     let s = serde_json::to_string_pretty(&out).unwrap();
     println!("{s}");

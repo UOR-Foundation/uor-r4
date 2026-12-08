@@ -7,4 +7,5 @@
 //! routing). One code path for both, so the reference check also checks the converted code.
 
 pub mod block;
+pub mod hopf;
 pub mod pwl;
