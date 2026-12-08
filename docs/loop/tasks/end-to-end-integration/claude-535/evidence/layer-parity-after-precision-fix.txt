@@ -1,0 +1,14 @@
+0 rel-rms-err mean 0.0014 max 0.0168 at pos 19; pos0 0.0011 pos1 0.0005
+1 rel-rms-err mean 0.0128 max 0.3523 at pos 5; pos0 0.0011 pos1 0.0005
+2 rel-rms-err mean 0.0173 max 0.1436 at pos 5; pos0 0.0133 pos1 0.0090
+10 rel-rms-err mean 0.0179 max 0.1311 at pos 5; pos0 0.0148 pos1 0.0075
+11 rel-rms-err mean 0.0206 max 0.1307 at pos 5; pos0 0.0148 pos1 0.0075
+12 rel-rms-err mean 0.0209 max 0.0944 at pos 5; pos0 0.0196 pos1 0.0083
+1003 rel-rms-err mean 0.0016 max 0.0052 at pos 117; pos0 0.0020 pos1 0.0017
+1004 rel-rms-err mean 0.0015 max 0.0042 at pos 18; pos0 0.0000 pos1 0.0023
+1005 rel-rms-err mean 0.0014 max 0.0046 at pos 19; pos0 0.0000 pos1 0.0034
+1006 rel-rms-err mean 0.0114 max 0.0646 at pos 35; pos0 0.0097 pos1 0.0012
+1007 rel-rms-err mean 6.2326 max 42.0129 at pos 49; pos0 3.2929 pos1 1.0293
+1008 rel-rms-err mean 0.0034 max 0.0069 at pos 117; pos0 0.0031 pos1 0.0025
+1009 rel-rms-err mean 0.0014 max 0.0043 at pos 19; pos0 0.0000 pos1 0.0034
+1010 rel-rms-err mean 4.8543 max 44.6571 at pos 35; pos0 3.8577 pos1 0.5594
