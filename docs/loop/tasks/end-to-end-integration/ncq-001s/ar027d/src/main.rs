@@ -532,6 +532,127 @@ fn ar028a_query_score_adjoint(model:&ButterflyV4Model,training:&[Case],topology:
        "original_checkpoint_unchanged":true,"source_labels_grade_only":true,
        "S21_TEST_unopened":true,"no_model_promotion":true}));
 }
+/// AR028a: true original masked next-BPE, frozen Q64 local SCORE-space
+/// adjoint. Physical source writer identities are posthoc-only metadata.
+fn ar028d_shift8_query_score_adjoint(model: &ButterflyV4Model, training: &[Case], topology: &str) {
+    assert_eq!(training.len(), 24);
+    let prepared = ButterflyV4Prepared::from_model(model).unwrap();
+    let mut count = 0usize;
+    for pair in training.chunks_exact(2) {
+        assert_eq!(pair[0].side, 0);
+        assert_eq!(pair[1].side, 1);
+        for (index, c) in pair.iter().enumerate() {
+            let mut sess = prepared.new_session();
+            for &token in &c.ids {
+                prepared.step_greedy(token, &mut sess).unwrap();
+            }
+            let mem = &sess.kv_mem;
+            let final_cache = sess.kv_last.as_ref().unwrap();
+            let query = final_cache.q_out[..KV_KEY_DIM].to_vec();
+            let locate = |value_step: usize| {
+                let matches = (mem.start..mem.keys.len())
+                    .filter(|&e| mem.entry_step[e] == value_step)
+                    .collect::<Vec<_>>();
+                assert_eq!(matches.len(), 1);
+                matches[0]
+            };
+            let protocol = locate(4);
+            let e0 = locate(c.source0_step);
+            let e1 = locate(c.source1_step);
+            assert_eq!(mem.entry_step[protocol] - 1, 3);
+            assert_eq!(mem.tokens[e0], c.ids[c.source0_step]);
+            assert_eq!(mem.tokens[e1], c.ids[c.source1_step]);
+            let protocol_key = mem.key(0, protocol).to_vec();
+            let source_keys = [mem.key(0, e0).to_vec(), mem.key(0, e1).to_vec()];
+            let selected_writer_steps = final_cache
+                .picked
+                .iter()
+                .map(|&e| mem.entry_step[e] - 1)
+                .collect::<Vec<_>>();
+            let selected_weights = final_cache.p.clone();
+            let positive_support = selected_weights.iter().filter(|&&v| v > 0).count();
+            for wrong in [false, true] {
+                let tgt = if wrong {
+                    pair[1 - index].target
+                } else {
+                    c.target
+                };
+                assert_ne!(c.target, pair[1 - index].target);
+                let mut ids = c.ids.clone();
+                ids.push(tgt);
+                let mut mask = vec![0u8; ids.len()];
+                *mask.last_mut().unwrap() = 1;
+                let mut grad = ButterflyV4Grad::zeros_for(model);
+                let (loss, n, trace) = model
+                    .research_original_gradient_support_trace(&ids, &mask, &mut grad)
+                    .unwrap();
+                assert_eq!(n, 1);
+                let supervised = trace
+                    .iter()
+                    .filter(|r| r.final_supervised)
+                    .collect::<Vec<_>>();
+                assert_eq!(supervised.len(), 1);
+                let t = supervised[0];
+                assert_eq!(t.step, c.ids.len() - 1);
+                assert_eq!(t.a_supervised_query64, query);
+                assert_eq!(t.a_supervised_dq_raw64.len(), KV_KEY_DIM);
+                assert_eq!(t.a_supervised_dq_clamped64.len(), KV_KEY_DIM);
+                let records = t
+                    .n_nonzero_writer_score_credit
+                    .iter()
+                    .map(|rec| {
+                        json!({
+                            "read_step":rec.read_step,
+                            "head":rec.head,
+                            "writer_step":rec.writer_key_step,
+                            "source_value_step":rec.source_value_step,
+                            "positive_weight_q15":rec.positive_weight_q15,
+                            "centered_dz":rec.centered_dz,
+                            "physical_key64":rec.key64.to_vec(),
+                            "original_query64":rec.query64.to_vec()
+                        })
+                    })
+                    .collect::<Vec<_>>();
+                count += 1;
+                emit(json!({"stage":"AR028D_SHIFT8_NATIVE_QUERY_CREDIT",
+                    "topology":topology,"score_shift":8,"article":c.article,
+                    "reverse":c.reverse,"swap":c.swap,"side":c.side,
+                    "wrong_target_control":wrong,
+                    "original_true_BPE":c.target,
+                    "original_wrong_BPE":pair[1-index].target,
+                    "supervision_BPE":tgt,
+                    "original_native_masked_BPE_loss":loss,
+                    "prefix_sha256":sha(&c.ids.iter()
+                        .flat_map(|v|v.to_le_bytes()).collect::<Vec<_>>()),
+                    "original_supervised_step":t.step,
+                    "physical_protocol_writer_step":3,
+                    "physical_actor0_writer_step":c.source0_step-1,
+                    "physical_actor1_writer_step":c.source1_step-1,
+                    "protocol_key64":protocol_key,
+                    "actor0_key64":source_keys[0],
+                    "actor1_key64":source_keys[1],
+                    "original_query64":query,
+                    "original_selected_writer_steps":selected_writer_steps,
+                    "original_selected_weights_q15":selected_weights,
+                    "native_positive_support":positive_support,
+                    "native_original_dq_raw64":t.a_supervised_dq_raw64,
+                    "native_original_score_gradient_shift":26,
+                    "native_original_dq_clamped64":t.a_supervised_dq_clamped64,
+                    "native_original_dz_entries":t.dz_nonzero,
+                    "original_nonzero_writer_score_credit":records,
+                    "native_original_next_BPE_BPTT":true,
+                    "posthoc_writer_identity_only":true,
+                    "original_native_inference_unchanged":true}));
+            }
+        }
+    }
+    assert_eq!(count, 48);
+    emit(json!({"stage":"AR028D_SHIFT8_NATIVE_QUERY_CREDIT_COMPLETE",
+       "topology":topology,"score_shift":8,"original_train_prefixes":24,
+       "correct_wrong_BPTT_calls":count,
+       "original_checkpoint_unchanged":true,"source_labels_grade_only":true,
+       "S21_TEST_unopened":true,"no_model_promotion":true}));
+}
 fn ar027t_full_original_lexical_credit(tok:&ByteBpeTokenizer,model:&ButterflyV4Model,
     topology:&str) {
     let protocol=DialogueProtocol::literal_roles_v2(tok).unwrap();
@@ -3754,6 +3875,17 @@ fn main() {
     }
     if std::env::var_os("AR028B_TRAIN_COMPETITION_ONLY").is_some() {
         ar028b_train_and_eval(&identity, &train, &tok, coupling);
+        return;
+    }
+    if std::env::var_os("AR028D_SHIFT8_NATIVE_QUERY_ONLY").is_some() {
+        use uor_r4_native_vector::butterfly_kvread::research_set_native_score_shift;
+        research_set_native_score_shift(8);
+        ar028d_shift8_query_score_adjoint(&identity, &train, coupling);
+        research_set_native_score_shift(0);
+        emit(json!({"stage":"AR028D_SHIFT8_RESEARCH_SHIFT_RESET",
+            "topology":coupling,"score_shift_reset":true,
+            "frozen_original_model":sha(&model.to_bytes())==MODEL,
+            "no_checkpoint_promotion":true,"S21_TEST_unopened":true}));
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
