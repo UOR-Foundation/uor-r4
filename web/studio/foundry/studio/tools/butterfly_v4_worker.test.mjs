@@ -85,6 +85,23 @@ test('a streamed reply emits its tokens and completes', async () => {
   assert.deepEqual([end.action, end.stop, end.tokenCount, end.fullText], ['generate_complete', 'cap', 10, 'a'.repeat(10)]);
 });
 
+// Browsers hold a nested timer for at least 4 ms, so a timer between batches halves the decode rate.
+test('a streamed reply sets no timer between batches', async () => {
+  const w = await startWorker();
+  await w.load('L');
+  const end = w.end('A');
+  const real = globalThis.setTimeout;
+  let timers = 0;
+  globalThis.setTimeout = (...args) => { timers += 1; return real(...args); };
+  try {
+    w.stream('A', 40);
+    assert.equal((await end).tokenCount, 40);
+  } finally {
+    globalThis.setTimeout = real;
+  }
+  assert.equal(timers, 0);
+});
+
 test('stop ends the named reply, keeps what it had, and the next reply runs', async () => {
   const w = await startWorker();
   await w.load('L');

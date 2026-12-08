@@ -74,6 +74,17 @@ function endActiveJob() {
     wasmModule.cancelButterflyV4?.(handle);
 }
 
+// Lets a waiting `stop` in between two batches. Browsers hold a nested `setTimeout(0)` for at least
+// 4 ms, about as long as a batch takes to compute; a message is not held.
+const yieldToMessages = () => new Promise((done) => {
+    const { port1, port2 } = new MessageChannel();
+    port1.onmessage = () => {
+        port1.close();
+        done();
+    };
+    port2.postMessage(null);
+});
+
 const now = () => (globalThis.performance?.now ? globalThis.performance.now() : Date.now());
 
 async function onMessage(data) {
@@ -192,7 +203,7 @@ async function onMessage(data) {
                         stop = batch.stop || 'cap';
                         break;
                     }
-                    await new Promise((r) => setTimeout(r, 0));
+                    await yieldToMessages();
                 }
 
                 fullText += streamDecoder.decode();

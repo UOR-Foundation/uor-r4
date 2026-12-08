@@ -6171,11 +6171,16 @@ pub(crate) mod wasm_simd {
         i32x4(i32::from(s[0]), i32::from(s[1]), i32::from(s[2]), i32::from(s[3]))
     }
 
+    /// `(c * v + 2^14) >> 15` in each lane, wrapped to `i32`, for an `i16` `c` and any `i32` `v`.
+    ///
+    /// With `v = h * 2^15 + l` and `0 <= l < 2^15` it is `c * h + ((c * l + 2^14) >> 15)`, so no
+    /// lane widens to 64 bits. `l` has a zero upper half, so the dot product is `c * l` alone.
     #[inline(always)]
-    fn mul_q15_4(c: v128, v: v128, half: v128) -> v128 {
-        let lo = i64x2_shr(i64x2_add(i64x2_extmul_low_i32x4(c, v), half), Q15_SHIFT as u32);
-        let hi = i64x2_shr(i64x2_add(i64x2_extmul_high_i32x4(c, v), half), Q15_SHIFT as u32);
-        i32x4_shuffle::<0, 2, 4, 6>(lo, hi)
+    fn mul_q15_4(c: v128, v: v128) -> v128 {
+        let high = i32x4_mul(c, i32x4_shr(v, Q15_SHIFT as u32));
+        let low = i32x4_dot_i16x8(c, v128_and(v, i32x4_splat((1 << Q15_SHIFT) - 1)));
+        let half = i32x4_splat(Q15_HALF as i32);
+        i32x4_add(high, i32x4_shr(i32x4_add(low, half), Q15_SHIFT as u32))
     }
 
     #[inline(always)]
@@ -6235,7 +6240,6 @@ pub(crate) mod wasm_simd {
         betas: &[i16],
         half_dim: usize,
     ) {
-        let half = i64x2_splat(Q15_HALF);
         if s == 0 {
             let a_s = &shears[..half_dim];
             let b_s = &betas[..half_dim];
@@ -6249,9 +6253,9 @@ pub(crate) mod wasm_simd {
                 let b_v = i32x4_shuffle::<1, 3, 5, 7>(v0, v1);
                 let aw = load_i16x4_as_i32x4(ac);
                 let bw = load_i16x4_as_i32x4(bc);
-                let a1 = i32x4_add(a_v, mul_q15_4(aw, b_v, half));
-                let b1 = i32x4_add(b_v, mul_q15_4(bw, a1, half));
-                let a2 = i32x4_add(a1, mul_q15_4(aw, b1, half));
+                let a1 = i32x4_add(a_v, mul_q15_4(aw, b_v));
+                let b1 = i32x4_add(b_v, mul_q15_4(bw, a1));
+                let a2 = i32x4_add(a1, mul_q15_4(aw, b1));
                 store_i32x4(&mut xc[0..4], i32x4_shuffle::<0, 4, 1, 5>(a2, b1));
                 store_i32x4(&mut xc[4..8], i32x4_shuffle::<2, 6, 3, 7>(a2, b1));
             }
@@ -6284,9 +6288,9 @@ pub(crate) mod wasm_simd {
                 let b_v = i32x4_shuffle::<2, 3, 6, 7>(v0, v1);
                 let aw = load_i16x4_as_i32x4(ac);
                 let bw = load_i16x4_as_i32x4(bc);
-                let a1 = i32x4_add(a_v, mul_q15_4(aw, b_v, half));
-                let b1 = i32x4_add(b_v, mul_q15_4(bw, a1, half));
-                let a2 = i32x4_add(a1, mul_q15_4(aw, b1, half));
+                let a1 = i32x4_add(a_v, mul_q15_4(aw, b_v));
+                let b1 = i32x4_add(b_v, mul_q15_4(bw, a1));
+                let a2 = i32x4_add(a1, mul_q15_4(aw, b1));
                 store_i32x4(&mut xc[0..4], i32x4_shuffle::<0, 1, 4, 5>(a2, b1));
                 store_i32x4(&mut xc[4..8], i32x4_shuffle::<2, 3, 6, 7>(a2, b1));
             }
@@ -6327,9 +6331,9 @@ pub(crate) mod wasm_simd {
                     let b_v = load_i32x4(hi4);
                     let aw = load_i16x4_as_i32x4(ac);
                     let bw = load_i16x4_as_i32x4(bc);
-                    let a1 = i32x4_add(a_v, mul_q15_4(aw, b_v, half));
-                    let b1 = i32x4_add(b_v, mul_q15_4(bw, a1, half));
-                    let a2 = i32x4_add(a1, mul_q15_4(aw, b1, half));
+                    let a1 = i32x4_add(a_v, mul_q15_4(aw, b_v));
+                    let b1 = i32x4_add(b_v, mul_q15_4(bw, a1));
+                    let a2 = i32x4_add(a1, mul_q15_4(aw, b1));
                     store_i32x4(lo4, a2);
                     store_i32x4(hi4, b1);
                 }
