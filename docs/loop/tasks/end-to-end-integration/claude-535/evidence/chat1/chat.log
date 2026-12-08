@@ -55,3 +55,13 @@
 2026-12-08T00:51:36Z WAIT segment 2: GPU held by 2249052 
 2026-12-08T00:52:58Z BINARY ste-train f3f785e8a was built without --features cuda (piece 3 died of it); restored 552259668 while rebuilding
 2026-12-08T00:53:03Z BINARY ste-train f3f785e8a rebuilt with cuda, GPU logits ran, swapped in
+2026-12-08T00:53:36Z SEG_START 2 d=256 layers=6 seq=2048 batch=4 pieces=3x14min init=/mnt/plexpool/uor-r4-archive/c535/chat1/seg1/model.safetensors
+2026-12-08T01:07:43Z PIECE_DONE seg=2 piece=1 rc=1 {"event":"train","grad_norm":0.0966644949487521,"loss":0.5428673028945923,"lr":0.0004001581772925141,"sec":836.912565711,"step":1850,"tok_per_s":18056.435595498107,"tokens":15155200}
+2026-12-08T01:07:43Z PIECE_GAP seg=2 piece=1 {"event":"reply_gap","other_question_loss":0.8148359049643789,"own_question_loss":0.7446314351899284,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T01:21:50Z PIECE_DONE seg=2 piece=2 rc=1 {"event":"train","grad_norm":0.07051757866384381,"loss":0.6978610754013062,"lr":0.00040511676162635336,"sec":820.314129415,"step":1850,"tok_per_s":18130.356241633355,"tokens":15155200}
+2026-12-08T01:21:50Z PIECE_GAP seg=2 piece=2 {"event":"reply_gap","other_question_loss":0.7965977990201542,"own_question_loss":0.7309301463621003,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T01:35:57Z PIECE_DONE seg=2 piece=3 rc=1 {"event":"train","grad_norm":0.16261119614321132,"loss":0.6284512877464294,"lr":0.00040080708069331297,"sec":832.433221433,"step":1850,"tok_per_s":32828.78851880297,"tokens":15155200}
+2026-12-08T01:35:57Z PIECE_GAP seg=2 piece=3 {"event":"reply_gap","other_question_loss":0.7810427727443832,"own_question_loss":0.7164395270603043,"windows":28}  Error: DriverError(CUDA_ERROR_OUT_OF_MEMORY, "out of memory")
+2026-12-08T01:35:57Z SEG_DONE 2 pieces_completed=3 of 3
+2026-12-08T01:36:04Z DECODE_DONE 2
+2026-12-08T01:36:08Z PARITY_DONE 2 tokens=200
