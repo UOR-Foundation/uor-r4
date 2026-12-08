@@ -16,7 +16,8 @@ df -h /workspace | tail -1
 python3 -m pip install -q -U "huggingface_hub[hf_transfer]" 2>/dev/null ||
   python3 -m pip install -q -U --break-system-packages "huggingface_hub[hf_transfer]"
 HF_HUB_ENABLE_HF_TRANSFER=1 hf download Qwen/Qwen3.6-35B-A3B \
-  --include "*.safetensors" "tokenizer.json" "config.json" --local-dir "$W/model" > "$W/out/download.log" 2>&1 &
+  --include "*.safetensors" --include "tokenizer.json" --include "config.json" \
+  --local-dir "$W/model" > "$W/out/download.log" 2>&1 &
 DL=$!
 
 # Text: two books to distil on, a third to score on (ORDER, reference check and G0).
@@ -37,6 +38,9 @@ echo "[pod] built $(date -u +%FT%TZ)"
 
 wait "$DL"
 du -sh "$W/model"
+# The checkpoint is 26 shards (model.safetensors.index.json); fewer means the download is incomplete.
+n=$(ls "$W"/model/*.safetensors | wc -l)
+[ "$n" -eq 26 ] || { echo "[pod] only $n of 26 weight shards"; false; }
 echo "[pod] model ready $(date -u +%FT%TZ)"
 
 B=target/release/stage0
