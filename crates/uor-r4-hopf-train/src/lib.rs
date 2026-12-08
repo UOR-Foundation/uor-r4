@@ -3,6 +3,7 @@
 //! §3.14): nothing served links this crate.
 
 pub mod config;
+pub mod data;
 pub mod export;
 pub mod numpy;
 pub mod pyjson;

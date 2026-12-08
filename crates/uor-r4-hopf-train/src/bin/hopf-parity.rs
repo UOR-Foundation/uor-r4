@@ -170,10 +170,107 @@ fn g1(args: &[String]) -> ExitCode {
     }
 }
 
+/// D0–D3: the corpus stream against `parity_ref.py --data-dump` (DIR holds rng.json,
+/// tool_texts.json, edge/, edge_texts.json, corpus_tokens.npy, corpus_meta.json).
+fn data(args: &[String]) -> ExitCode {
+    use uor_r4_hopf_train::data::{tool_texts, BatchState, Batcher, PyRandom, Stream};
+    use uor_r4_hopf_train::pyjson::float_repr;
+    let dir = PathBuf::from(need(args, "--dir"));
+    let tokenizer = PathBuf::from(need(args, "--tokenizer"));
+    let read = |n: &str| -> serde_json::Value { serde_json::from_slice(&std::fs::read(dir.join(n)).expect(n)).expect(n) };
+    let mut fails = 0;
+    let mut gate = |name: &str, ok: bool, detail: String| {
+        if !ok {
+            fails += 1;
+        }
+        println!("{} {name:28} {detail}", if ok { "ok  " } else { "FAIL" });
+    };
+
+    // D0: random.Random(42) ops in the order the dump made them.
+    let rng = read("rng.json");
+    let ints = |k: &str| -> Vec<usize> { rng[k].as_array().unwrap().iter().map(|v| v.as_u64().unwrap() as usize).collect() };
+    let mut r = PyRandom::new(42);
+    let mut o: Vec<usize> = (0..225).collect();
+    r.shuffle(&mut o);
+    gate("D0 shuffle(225)", o == ints("shuffle225"), String::new());
+    let want: Vec<String> = rng["random"].as_array().unwrap().iter().map(|v| v.as_str().unwrap().to_string()).collect();
+    let got: Vec<String> = (0..want.len()).map(|_| float_repr(r.random())).collect();
+    gate("D0 random() x1000", got == want, String::new());
+    let got: Vec<usize> = (0..200).map(|_| r.choice(9)).collect();
+    gate("D0 choice(9) x200", got == ints("choice9"), String::new());
+    let mut o: Vec<usize> = (0..7).collect();
+    r.shuffle(&mut o);
+    gate("D0 shuffle(7)", o == ints("shuffle7"), String::new());
+
+    // D2: the edge-case corpus, several epochs, 30% tool mix.
+    let tools: Vec<String> = serde_json::from_value(read("tool_texts.json")).unwrap();
+    gate("D2 tool texts embedded", tools == tool_texts(), format!("{} dialogues", tools.len()));
+    let want: Vec<String> = serde_json::from_value(read("edge_texts.json")).unwrap();
+    let mut s = Stream::new(&dir.join("edge"), 0.3).expect("edge stream");
+    let got: Vec<String> = (0..want.len()).map(|_| s.next_text().expect("edge text")).collect();
+    let first = got.iter().zip(&want).position(|(a, b)| a != b);
+    gate("D2 edge texts", first.is_none(), format!("{} texts, first difference {first:?}", want.len()));
+
+    // D3: stop at text 137, serialize, restore into a fresh stream, continue.
+    let mut s = Stream::new(&dir.join("edge"), 0.3).unwrap();
+    for _ in 0..137 {
+        s.next_text().unwrap();
+    }
+    let saved = serde_json::to_string(&s.state).unwrap();
+    let mut s2 = Stream::new(&dir.join("edge"), 0.3).unwrap();
+    s2.restore(serde_json::from_str(&saved).unwrap());
+    let resumed: Vec<String> = (137..want.len()).map(|_| s2.next_text().unwrap()).collect();
+    gate("D3 edge resume at 137", resumed == want[137..], String::new());
+
+    // D1: the real corpus head, tokenized, against the Python token ids.
+    let meta = read("corpus_meta.json");
+    let corpus = PathBuf::from(meta["data"].as_str().unwrap());
+    let want = candle_core::Tensor::read_npy(dir.join("corpus_tokens.npy")).unwrap().to_vec1::<u32>().unwrap();
+    let t0 = std::time::Instant::now();
+    let mut b = Batcher::new(Stream::new(&corpus, 0.05).expect("corpus"), &tokenizer).expect("tokenizer");
+    let got = b.take(want.len()).expect("corpus tokens");
+    let secs = t0.elapsed().as_secs_f64();
+    let first = got.iter().zip(&want).position(|(a, b)| a != b);
+    let texts = meta["texts"].as_u64().unwrap();
+    gate(
+        "D1 corpus tokens",
+        first.is_none() && got.len() == want.len() && b.stream.state.texts == texts,
+        format!(
+            "{} tokens, {} texts (python {texts}), first difference {first:?}, {:.0} tok/s",
+            got.len(),
+            b.stream.state.texts,
+            got.len() as f64 / secs
+        ),
+    );
+
+    // D3: micro-batches of 4 x 1025 with a save after 300, against one uninterrupted run.
+    let n = 4 * 1025;
+    let mut a = Batcher::new(Stream::new(&corpus, 0.05).unwrap(), &tokenizer).unwrap();
+    let whole: Vec<Vec<u32>> = (0..600).map(|_| a.take(n).unwrap()).collect();
+    let mut a = Batcher::new(Stream::new(&corpus, 0.05).unwrap(), &tokenizer).unwrap();
+    for _ in 0..300 {
+        a.take(n).unwrap();
+    }
+    let saved = serde_json::to_vec(&a.state()).unwrap();
+    let mut c = Batcher::new(Stream::new(&corpus, 0.05).unwrap(), &tokenizer).unwrap();
+    c.restore(serde_json::from_slice::<BatchState>(&saved).unwrap());
+    let rest: Vec<Vec<u32>> = (300..600).map(|_| c.take(n).unwrap()).collect();
+    gate("D3 batch resume at 300", rest == whole[300..], format!("{} bytes of state", saved.len()));
+
+    if fails == 0 {
+        println!("DATA PASS ({})", dir.display());
+        ExitCode::SUCCESS
+    } else {
+        println!("DATA FAIL: {fails} checks ({})", dir.display());
+        ExitCode::from(1)
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
         Some("g3") => g3(&args),
+        Some("data") => data(&args),
         #[cfg(feature = "cuda")]
         Some("g1") => g1(&args),
         _ => {
