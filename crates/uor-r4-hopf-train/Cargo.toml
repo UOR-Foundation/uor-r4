@@ -1,0 +1,28 @@
+[package]
+name = "uor-r4-hopf-train"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Rust/CUDA trainer for the sparse 4D Hopf-routed ternary MoE (UOR4 v2 .uor-r4.bin), parity-tested against train_uor_r4_gpu.py; training-only, no serving crate may depend on it"
+
+[[bin]]
+name = "hopf-train"
+required-features = ["cuda"]
+
+[features]
+default = []
+cuda = ["candle-core/cuda"]
+
+[dependencies]
+candle-core = "=0.9.2"
+serde_json = { version = "1.0", features = ["preserve_order", "float_roundtrip"] }
+serde = { version = "1.0", features = ["derive"] }
+flate2 = "1.0"
+tokenizers = { version = "=0.23.2", default-features = false, features = ["onig"] }
+
+[dev-dependencies]
+
+# Own workspace, as uor-r4-ste-train: the root workspace patches candle-core to a vendored copy whose
+# CUDA matrix product returns errors (third_party/candle-core-0.9.2/UOR-PATCH.md), so this trainer
+# resolves the published candle-core 0.9.2 instead.
+[workspace]
