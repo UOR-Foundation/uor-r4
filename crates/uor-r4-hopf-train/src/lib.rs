@@ -2,6 +2,10 @@
 //! `train_uor_r4_gpu.py` (docs/labs/hopf-moe-rust-trainer/PARITY-SPEC.md). Training-only (CHARTER
 //! §3.14): nothing served links this crate.
 
+pub mod config;
+pub mod export;
+pub mod numpy;
+pub mod pyjson;
 pub mod studio;
 
 #[cfg(feature = "cuda")]
