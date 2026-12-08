@@ -62,6 +62,17 @@ fn tsallis16(s: &Tensor) -> Result<Tensor> {
 
 impl Model {
     pub fn new(cfg: Cfg, weights: &Weights, b3: bool, dev: &Device) -> Result<Model> {
+        // A token id past the table would read out of bounds on the GPU; refuse a mismatched init.
+        match weights.get("embed.weight") {
+            Some(e) if e.shape == [cfg.vocab, cfg.hidden] => {}
+            Some(e) => candle_core::bail!(
+                "embed.weight is {:?}, the config needs [{}, {}] (tokenizer vocab, hidden)",
+                e.shape,
+                cfg.vocab,
+                cfg.hidden
+            ),
+            None => candle_core::bail!("weights lack embed.weight"),
+        }
         let mut vars = BTreeMap::new();
         for (k, HostTensor { data, shape }) in weights {
             vars.insert(
@@ -224,7 +235,11 @@ impl Model {
             );
             row += g_n * cap;
         }
-        let ys = if ys.len() == 1 { ys.pop().unwrap() } else { Tensor::cat(&ys, 0)? };
+        let ys = if ys.len() == 1 {
+            ys.pop().unwrap()
+        } else {
+            Tensor::cat(&ys, 0)?
+        };
         let out = ys.apply_op2(&topw.flatten_all()?, Combine(disp))?;
         Ok((out, aux))
     }

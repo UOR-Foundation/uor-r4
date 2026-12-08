@@ -122,3 +122,24 @@ fn g4_ties_round_to_even() {
     assert_eq!(q(5), 6); // 5.5 → 6
     assert_eq!(q(0), 63);
 }
+
+/// Exact ties on the GPU weight path: a block of 16 x 3.0 and 16 x ±1.0 has scale exactly 2.0, so
+/// every ±1.0 sits at q = ±0.5 and must round to even (0), as the CPU reference and the Studio do.
+/// Planted defect: `rintf` -> `roundf` in the `w1_pack` kernel quantizes those to ±1 and fails.
+#[test]
+fn g4_weight_ties_round_to_even_on_gpu() {
+    let d = dev();
+    let w: Vec<f32> = (0..32)
+        .map(|c| if c < 16 { 3.0 } else if c % 2 == 0 { 1.0 } else { -1.0 })
+        .collect();
+    let (cw, cwd) = studio::w1_pack(&w, 1, 32);
+    assert_eq!(cw.scales[0], 2.0);
+    // The ties dequantize to zero with the weight's sign (rint(-0.5) = -0.0).
+    let want: Vec<f32> = (0..32)
+        .map(|c| if c < 16 { 2.0 } else if c % 2 == 0 { 0.0 } else { -0.0 })
+        .collect();
+    bits_eq(&cwd, &want, "cpu tie dequant");
+    let (gw, gwd) = gpu::w1_pack(&d, &d.clone_htod(&w).unwrap(), 1, 32).unwrap();
+    assert_eq!(d.clone_dtoh(&gw.bits).unwrap(), cw.bits, "tie weight bits");
+    bits_eq(&d.clone_dtoh(&gwd).unwrap(), &want, "gpu tie dequant");
+}

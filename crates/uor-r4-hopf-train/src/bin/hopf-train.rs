@@ -62,6 +62,19 @@ struct Ckpt {
 }
 
 impl Ckpt {
+    /// The checkpoint to resume from: the live directory, or, if a kill landed between the two
+    /// renames of [`Ckpt::save`], the complete `.ckpt.tmp` (newer) or `.ckpt.old`. A directory
+    /// counts only if it holds `state.json`, which `save` writes and flushes last.
+    fn complete(&self) -> Option<PathBuf> {
+        [
+            self.dir.clone(),
+            self.dir.with_extension("ckpt.tmp"),
+            self.dir.with_extension("ckpt.old"),
+        ]
+        .into_iter()
+        .find(|d| d.join("state.json").is_file())
+    }
+
     fn save(
         &self,
         model: &Model,
@@ -82,12 +95,21 @@ impl Ckpt {
         let opt_steps = opt.save(&tmp.join("opt.safetensors"))?;
         let state = json!({ "step": step, "run": run, "opt_steps": opt_steps, "data": data });
         std::fs::write(tmp.join("state.json"), serde_json::to_vec(&state)?)?;
+        // Flush every file and the directory before the renames, so a host crash cannot leave a
+        // renamed checkpoint with empty or partial files.
+        for name in ["params.safetensors", "opt.safetensors", "state.json"] {
+            std::fs::File::open(tmp.join(name))?.sync_all()?;
+        }
+        std::fs::File::open(&tmp)?.sync_all()?;
         let old = self.dir.with_extension("ckpt.old");
         let _ = std::fs::remove_dir_all(&old);
         if self.dir.exists() {
             std::fs::rename(&self.dir, &old)?;
         }
         std::fs::rename(&tmp, &self.dir)?;
+        if let Some(parent) = self.dir.parent().filter(|p| !p.as_os_str().is_empty()) {
+            std::fs::File::open(parent)?.sync_all()?;
+        }
         let _ = std::fs::remove_dir_all(&old);
         Ok(())
     }
@@ -138,24 +160,46 @@ fn main() -> ExitCode {
     let model_id = format!("uor-r4-exp/{preset}-deepseek");
     let run = json!({ "preset": preset, "seq": seq, "batch": bsz, "accum": accum, "lr": lr0, "aux_coef": aux_coef,
                       "mix": mix, "steps": steps, "b3": b3, "data": data_dir, "vocab": vocab });
+    // The stream position indexes this file list, so a resume must see the same files. Checked
+    // when the checkpoint records it (checkpoints written before 8 Dec do not).
+    let files: Vec<String> = batcher
+        .stream
+        .files()
+        .iter()
+        .map(|p| p.display().to_string())
+        .collect();
+    let mut run = run;
+    run["files"] = json!(files);
 
     let mut opt = AdamW::default();
     let (model, start) = if resume {
+        let dir = ckpt.complete().unwrap_or_else(|| {
+            panic!(
+                "--resume: no complete checkpoint at {} (nor .tmp, .old)",
+                ckpt.dir.display()
+            )
+        });
         let state: serde_json::Value = serde_json::from_slice(
-            &std::fs::read(ckpt.dir.join("state.json")).expect("checkpoint state"),
+            &std::fs::read(dir.join("state.json")).expect("checkpoint state"),
         )
         .expect("state json");
         for k in [
             "preset", "seq", "batch", "accum", "lr", "aux_coef", "mix", "steps", "b3", "vocab",
+            "data",
         ] {
             assert_eq!(
                 state["run"][k], run[k],
                 "--resume with a different {k} than the checkpoint"
             );
         }
-        let params =
-            candle_core::safetensors::load(ckpt.dir.join("params.safetensors"), &Device::Cpu)
-                .expect("params");
+        if !state["run"]["files"].is_null() {
+            assert_eq!(
+                state["run"]["files"], run["files"],
+                "--resume with a different corpus file list than the checkpoint"
+            );
+        }
+        let params = candle_core::safetensors::load(dir.join("params.safetensors"), &Device::Cpu)
+            .expect("params");
         let mut w = Weights::new();
         for (k, t) in params {
             w.insert(
@@ -169,13 +213,13 @@ fn main() -> ExitCode {
         let model = Model::new(cfg.clone(), &w, b3, &dev).expect("model");
         let opt_steps: BTreeMap<String, u64> =
             serde_json::from_value(state["opt_steps"].clone()).expect("opt steps");
-        opt.load(&ckpt.dir.join("opt.safetensors"), &opt_steps, &dev)
+        opt.load(&dir.join("opt.safetensors"), &opt_steps, &dev)
             .expect("optimizer state");
         batcher.restore(serde_json::from_value(state["data"].clone()).expect("data state"));
         let step = state["step"].as_u64().unwrap();
         println!(
             "[Resumed] {} at step {step}, corpus text {}",
-            ckpt.dir.display(),
+            dir.display(),
             batcher.stream.state.texts
         );
         (model, step)
@@ -255,4 +299,39 @@ fn main() -> ExitCode {
     }
     println!("[hopf-train] done in {:.0}s", t0.elapsed().as_secs_f64());
     ExitCode::SUCCESS
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    /// A kill between the two renames of `Ckpt::save` leaves no live directory; resume must find
+    /// the complete `.ckpt.tmp` (newer) or `.ckpt.old`, and never a directory without state.json.
+    #[test]
+    fn resume_finds_a_complete_checkpoint_after_a_kill_between_renames() {
+        let base = std::env::temp_dir().join(format!("hopf-ckpt-test-{}", std::process::id()));
+        let _ = std::fs::remove_dir_all(&base);
+        std::fs::create_dir_all(&base).unwrap();
+        let ckpt = Ckpt {
+            dir: base.join("m.uor-r4.ckpt"),
+        };
+        let tmp = ckpt.dir.with_extension("ckpt.tmp");
+        let old = ckpt.dir.with_extension("ckpt.old");
+        let complete = |d: &Path| {
+            std::fs::create_dir_all(d).unwrap();
+            std::fs::write(d.join("state.json"), b"{}").unwrap();
+        };
+        assert_eq!(ckpt.complete(), None);
+        // Killed after rename(dir -> old), before rename(tmp -> dir): both are complete.
+        complete(&old);
+        complete(&tmp);
+        assert_eq!(ckpt.complete(), Some(tmp.clone()));
+        // A partial tmp (state.json not yet written) is skipped.
+        std::fs::remove_file(tmp.join("state.json")).unwrap();
+        assert_eq!(ckpt.complete(), Some(old.clone()));
+        // The live directory always wins.
+        complete(&ckpt.dir);
+        assert_eq!(ckpt.complete(), Some(ckpt.dir.clone()));
+        std::fs::remove_dir_all(&base).unwrap();
+    }
 }

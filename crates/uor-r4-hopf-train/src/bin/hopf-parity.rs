@@ -78,7 +78,9 @@ fn diff(a: &[f32], b: &[f32]) -> (f64, f64) {
     assert_eq!(a.len(), b.len());
     let (mut mx, mut d2, mut b2) = (0f64, 0f64, 0f64);
     for (x, y) in a.iter().zip(b) {
+        // NaN must fail every bar: f64::max would drop it.
         let d = (*x as f64 - *y as f64).abs();
+        let d = if d.is_nan() { f64::INFINITY } else { d };
         mx = mx.max(d);
         d2 += d * d;
         b2 += (*y as f64) * (*y as f64);
@@ -148,6 +150,8 @@ fn g1(args: &[String]) -> ExitCode {
         let dt = diff(&pick(&lg, &[row]), &pick(rl, &[row]));
         println!("     tie row {row}: margin {:.3e} levels, logits max|d| {:.3e} (listed, not gated)", margin(row), dt.0);
     }
+    let n_hidden = reference.keys().filter(|k| k.starts_with("hidden.")).count();
+    assert!(n_hidden > 0 && f.hidden.len() == n_hidden, "hidden states: rust {} vs reference {n_hidden}", f.hidden.len());
     for (i, h) in f.hidden.iter().enumerate() {
         let d = diff(&host(h), r(&format!("hidden.{i}")));
         report(&format!("hidden.{i}"), d, d.0 <= 1e-4);
@@ -219,13 +223,18 @@ fn g2(args: &[String]) -> ExitCode {
         (model, stats, t0.elapsed().as_secs_f64())
     };
     let (model, stats, secs) = run(0.0);
+    let rows = meta["rows"].as_array().unwrap();
+    assert!(stats.len() == steps as usize && rows.len() == stats.len(), "G2 compares {} rust steps with {} reference rows", stats.len(), rows.len());
+    // A non-finite ce or aux fails G2 outright; the B3 amendment cannot clear it.
+    let nonfinite = stats.iter().filter(|s| !s.ce.is_finite() || !s.aux.is_finite()).count();
+    let nan_inf = |x: f64| if x.is_nan() { f64::INFINITY } else { x };
     let mut fails = 0;
     let (mut worst_ce, mut worst_aux, mut worst_gn, mut early) = (0f64, 0f64, 0f64, 0f64);
-    for (s, row) in stats.iter().zip(meta["rows"].as_array().unwrap()) {
+    for (s, row) in stats.iter().zip(rows) {
         let step = s.step;
         let f = |key: &str| row[key].as_f64().unwrap();
-        let (dce, daux) = ((s.ce - f("ce")).abs(), (s.aux - f("aux")).abs());
-        let dgn = (s.grad_norm - f("grad_norm")).abs() / f("grad_norm").abs().max(1e-12);
+        let (dce, daux) = (nan_inf((s.ce - f("ce")).abs()), nan_inf((s.aux - f("aux")).abs()));
+        let dgn = nan_inf((s.grad_norm - f("grad_norm")).abs() / f("grad_norm").abs().max(1e-12));
         worst_ce = worst_ce.max(dce);
         worst_aux = worst_aux.max(daux);
         worst_gn = worst_gn.max(dgn);
@@ -262,7 +271,7 @@ fn g2(args: &[String]) -> ExitCode {
         // is at most 3x the worst |Δce| between this run and a run whose norm weights moved 1e-6.
         let (_, pert, _) = run(1e-6);
         let self_div = stats.iter().zip(&pert).map(|(a, p)| (a.ce - p.ce).abs()).fold(0f64, f64::max);
-        let ok = early <= 1e-4 && worst_ce <= 3.0 * self_div;
+        let ok = nonfinite == 0 && early <= 1e-4 && worst_ce <= 3.0 * self_div;
         println!(
             "     B3 amendment: steps 1-5 worst {early:.3e} (bar 1e-4); Rust-vs-Python worst |Δce| {worst_ce:.3e} vs 3 x self-divergence {:.3e} -> {}",
             3.0 * self_div,
@@ -389,7 +398,10 @@ fn data(args: &[String]) -> ExitCode {
 
 /// The matmul-based `tsallis_attn` against the fused row kernel `tsallis_attn_fused` (the one G1 was
 /// passed with) on random inputs at a training shape: outputs and q/k/v gradients, then the time of
-/// one forward+backward of each. Thresholds: out max|d| <= 1e-5, every gradient relative L2 <= 1e-4.
+/// one forward+backward of each. Thresholds: out max|d| <= 1e-5 x max(1, scale^2), every gradient
+/// relative L2 <= 1e-4. The output bar grows with `--scale` because the scores grow with it
+/// (|s| ~ 8 x scale^2) and f32 rounding of q.k in two summation orders grows with |s|; a math defect
+/// differs by O(1). `--scale 8` reaches the clamp-to-zero region that scale 1 never does.
 #[cfg(feature = "cuda")]
 fn attn(args: &[String]) -> ExitCode {
     use candle_core::{backend::BackendDevice, Device, Tensor, Var};
@@ -413,8 +425,9 @@ fn attn(args: &[String]) -> ExitCode {
         let (o_new, g_new) = eval(&tsallis_attn)?;
         let (o_old, g_old) = eval(&tsallis_attn_fused)?;
         let od = (&o_new - &o_old)?.abs()?.max_all()?.to_scalar::<f32>()?;
-        let mut ok = od <= 1e-5;
-        println!("out max|d| {od:.3e}");
+        let out_bar = 1e-5 * scale.powi(2).max(1.0) as f32;
+        let mut ok = od <= out_bar;
+        println!("out max|d| {od:.3e} (bar {out_bar:.1e})");
         for (name, (a, c)) in ["dq", "dk", "dv"].iter().zip(g_new.iter().zip(&g_old)) {
             let num = (a - c)?.sqr()?.sum_all()?.to_scalar::<f32>()?.sqrt();
             let den = c.sqr()?.sum_all()?.to_scalar::<f32>()?.sqrt().max(1e-30);

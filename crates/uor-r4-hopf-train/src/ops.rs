@@ -199,7 +199,12 @@ impl CustomOp1 for TsallisRows {
         bail!("tsallis-rows is CUDA only")
     }
     fn cuda_fwd(&self, s: &CudaStorage, l: &Layout) -> Result<(CudaStorage, Shape)> {
-        let t = *l.shape().dims().last().unwrap();
+        let dims = l.shape().dims();
+        let t = *dims.last().unwrap();
+        // The kernel takes the query index as row % T, so the scores must be square (T x T).
+        if dims.len() < 2 || dims[dims.len() - 2] != t {
+            bail!("tsallis-rows needs square causal scores, got {dims:?}");
+        }
         let n = l.shape().elem_count();
         let o = check(l, "tsallis-rows")?;
         let dev = s.device().clone();
@@ -213,9 +218,11 @@ impl CustomOp1 for TsallisRows {
         Ok((CudaStorage::wrap_cuda_slice(p, dev), l.shape().clone()))
     }
     fn bwd(&self, s: &Tensor, p: &Tensor, grad: &Tensor) -> Result<Option<Tensor>> {
-        let ds = s
-            .contiguous()?
-            .apply_op3_no_bwd(&p.contiguous()?, &grad.contiguous()?, &TsallisRowsBwd { denom: self.denom })?;
+        let ds = s.contiguous()?.apply_op3_no_bwd(
+            &p.contiguous()?,
+            &grad.contiguous()?,
+            &TsallisRowsBwd { denom: self.denom },
+        )?;
         Ok(Some(ds))
     }
 }
@@ -259,7 +266,12 @@ impl CustomOp3 for TsallisRowsBwd {
         let f = dev.get_or_load_custom_func("tsallis_rows_bwd", MODULE, PTX)?;
         let tt = t as u32;
         let mut a = f.builder();
-        a.arg(&s).arg(&p).arg(&g).arg(&mut ds).arg(&tt).arg(&self.denom);
+        a.arg(&s)
+            .arg(&p)
+            .arg(&g)
+            .arg(&mut ds)
+            .arg(&tt)
+            .arg(&self.denom);
         unsafe { a.launch(rows_cfg(n / t)) }.map_err(wrap)?;
         Ok((CudaStorage::wrap_cuda_slice(ds, dev), sl.shape().clone()))
     }

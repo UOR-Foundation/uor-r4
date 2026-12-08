@@ -87,3 +87,36 @@ changes silently.
 - **Resume:** stop at step 10, then `--resume` to step 20. ce at steps 15 and 20 is 8.5746 and 8.1800, equal to the uninterrupted run.
 - **Throughput:** the same 4090 and configuration went from 2,670 to 4,050–4,180 tok/s, with peak memory 19.1 GB.
   - What is left is host-side: about 15k kernel launches per micro-batch, each paying candle's zero-fill-and-add gradient accumulation, and one routing read per layer. The GPU is busy about half of each step.
+
+## Fresh-context review of PR 4632 (8 Dec 2026)
+
+Six reviewers, each with only the spec, one slice of the diff at `b7bd09ed7` and the original script (`train_uor_r4_gpu.orig.py`, sha256 prefix `8f5e752f7dd2bcc4`), read the attention, MoE/model, optimizer/loop/resume, data stream, export/Studio kernels and parity gates. Attention, MoE/model and export were approved. The fixes below were made, each with a check that fails without it. Every check was rerun after the last restore and a forced rebuild: G1 and G2 PASS on tiny and tiny-b3, attn A/B PASS at scale 1 and 8, lib 9/9, hopf-train 1/1, G4 5/5.
+
+| Finding | Fix | Check, and its planted defect |
+|---|---|---|
+| A kill between the two renames of a checkpoint save left no `.ckpt` directory, so `--resume` panicked. No file was flushed to disk. | `Ckpt::complete` resumes from the live directory, or from a complete `.ckpt.tmp`, then `.ckpt.old`. A directory counts only if it has `state.json`, which is written and flushed last. Every file and both directories are fsynced before the renames. | `resume_finds_a_complete_checkpoint_after_a_kill_between_renames`. Planted: search only the live directory → FAILED. |
+| The B3 G2 gate passed a run whose loss became NaN: `f64::max` drops NaN, and the B3 amendment overrode the per-step result. G1's max-difference checks also dropped NaN. | `diff` and the G2 differences map NaN to infinity. Any non-finite ce or aux fails G2, and the B3 amendment cannot clear it. | Planted: ce = NaN after step 5 in the B3 run → `G2 FAIL: 45 steps`. |
+| `g4_ties_round_to_even` checked only the CPU path, and its "tie" weights were not ties. | New test `g4_weight_ties_round_to_even_on_gpu`: a block of 16 × 3.0 and 16 × ±1.0 has scale exactly 2.0, so each ±1.0 is an exact tie. It compares GPU bits and dequantized values with the CPU. | Planted: `rintf` → `roundf` in `w1_pack` → FAILED. |
+| The attention A/B ran only at score scale 1, which never reaches the clamp-to-zero region. | `hopf-parity attn --scale 8` is now part of the record. The output bar is 1e-5 × max(1, scale²): scores grow as about 8 × scale², and f32 rounding of q·k in two summation orders grows with them. At scale 8 the difference is 8.5e-5, gradients are within 8e-6 relative, and the bar is 6.4e-4. | Planted: no lower clamp in `tsallis_rows_fwd` → scale 1 PASS (9.5e-7), scale 8 FAIL (6.2). |
+| `Model::new` accepted an init whose `embed.weight` had fewer rows than the tokenizer vocabulary. The first large token id then hit a device-side assert. | Refuse with the two shapes. | A tiny init (96 × 64) with the 49,152-token tokenizer → `embed.weight is [96, 64], the config needs [49152, 64]`. |
+| Resume did not check the corpus. | `data` joins the checked run fields. The discovered file list is saved in `run.files` and compared when the checkpoint has it; checkpoints written before this change do not. | Read, not run: the live run's checkpoint predates it. |
+| `TsallisRows` takes the query as `row % T`, but did not check that the scores are square. | Refuse non-square scores. | — |
+| G1 hidden states and G2 rows were compared over whatever the Rust side produced. | Assert equal counts: hidden states against the reference keys, G2 rows against `steps`. | — |
+
+**Kept as they are:**
+- `--stop-after` exits without saving. It is a benchmark flag, and a save would write 4.6 GB.
+- The `.bin` export was already atomic: it writes a temp file, then renames.
+
+**Recorded, not changed (decisions on the data stream; the live run already uses them):**
+- B1 pairs `messages[i]` with `turns[i]` using `zip`. If one list is longer, its extra entries are dropped.
+- `--data` takes a directory or a file. Globs are not supported.
+- Parquet is refused with an error.
+- Lines holding `NaN`/`Infinity`, integers over 64 bits, lone surrogates, or nesting deeper than 128 levels are skipped, or read differently from Python's `json`.
+- `str()` of a list or dict escapes fewer unprintable characters than Python.
+
+None of these occurs in the D87 donor JSONL, as far as the D1 data gate shows.
+
+**Not covered by any gate:**
+- **The unused-expert path:** an expert with no tokens gets no gradient, so AdamW skips it, as torch does. The tiny models route tokens to every expert.
+- **The default precision:** the gates run in pure f32 with TF32 off, while `hopf-train` defaults to TF32. The reference trains under bf16 autocast (see G2).
+- **The head input under `--b3`:** it is quantized to 6 bits, as for every ternary layer's input. That matches the Studio reading of B3, but the Python head is a plain `F.linear`.
