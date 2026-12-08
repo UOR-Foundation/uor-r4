@@ -1,0 +1,449 @@
+{
+  "dev_lock_sha": "c8d4ef80b1085583c5dabd48a5d904eab9ce1243bda158e44f9a88c23af99b77",
+  "gate_dev": {
+    "left": {
+      "article_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 16
+      },
+      "query_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 8
+      },
+      "source_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 16
+      }
+    },
+    "right": {
+      "article_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 16
+      },
+      "query_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 8
+      },
+      "source_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 16
+      }
+    },
+    "wrong_lag": {
+      "article_cue": {
+        "fn": 0,
+        "fp": 0,
+        "tp": 16
+      },
+      "query_cue": {
+        "fn": 2,
+        "fp": 0,
+        "tp": 6
+      },
+      "source_cue": {
+        "fn": 4,
+        "fp": 0,
+        "tp": 12
+      }
+    }
+  },
+  "historically_exposed_actor_and_value_population": true,
+  "native_integer_event_gates_independent": true,
+  "native_integer_memory_read_independent": true,
+  "native_integer_quaternion_and_unit_normalization_independent": true,
+  "original_S21_TEST_unopened": true,
+  "original_v4_states_unmodified": true,
+  "prior_absolute_sha": "020519769e9a8e24220e54917d45aa3c0995586affd12ea7c6198d60ada4e1ed",
+  "prior_delta_sha": "803baf43e4bec1eb86d6f40da61320005d99d0f7b2464d242471fa18bbe1206a",
+  "results": {
+    "absolute_locked": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 5,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 1,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 24,
+        "correct": 4,
+        "event_exact": 4,
+        "query_found": 4,
+        "questions": 16,
+        "reciprocal": 2,
+        "stored_two": 4
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 46,
+        "correct": 10,
+        "event_exact": 10,
+        "query_found": 10,
+        "questions": 32,
+        "reciprocal": 5,
+        "stored_two": 10
+      }
+    },
+    "blind": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 4,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 8,
+        "event_exact": 16,
+        "query_found": 16,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 16,
+        "event_exact": 32,
+        "query_found": 32,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    },
+    "delta_locked": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 6,
+        "correct": 2,
+        "event_exact": 2,
+        "query_found": 2,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 4
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 30,
+        "correct": 0,
+        "event_exact": 0,
+        "query_found": 0,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 0
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 68,
+        "correct": 1,
+        "event_exact": 0,
+        "query_found": 6,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 6
+      }
+    },
+    "left": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 5,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 1,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 16,
+        "correct": 4,
+        "event_exact": 4,
+        "query_found": 4,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 22,
+        "correct": 10,
+        "event_exact": 10,
+        "query_found": 24,
+        "questions": 32,
+        "reciprocal": 4,
+        "stored_two": 24
+      }
+    },
+    "no_latch": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 0,
+        "event_exact": 8,
+        "query_found": 0,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 0,
+        "event_exact": 16,
+        "query_found": 0,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 0,
+        "event_exact": 32,
+        "query_found": 0,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    },
+    "original_v4_pairwise": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 4,
+        "event_exact": 8,
+        "query_found": 0,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 8,
+        "event_exact": 16,
+        "query_found": 0,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 15,
+        "event_exact": 32,
+        "query_found": 0,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    },
+    "right": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 5,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 1,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 10,
+        "correct": 4,
+        "event_exact": 4,
+        "query_found": 4,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "train": {
+        "articles": 4,
+        "complete": 1,
+        "conditions": 16,
+        "conflicts": 14,
+        "correct": 11,
+        "event_exact": 11,
+        "query_found": 22,
+        "questions": 32,
+        "reciprocal": 4,
+        "stored_two": 26
+      }
+    },
+    "symbolic": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 5,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 1,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 1,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 14,
+        "event_exact": 16,
+        "query_found": 16,
+        "questions": 16,
+        "reciprocal": 6,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 4,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 32,
+        "event_exact": 32,
+        "query_found": 32,
+        "questions": 32,
+        "reciprocal": 16,
+        "stored_two": 32
+      }
+    },
+    "wrong_lag": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 8,
+        "correct": 1,
+        "event_exact": 2,
+        "query_found": 2,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 4
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 26,
+        "correct": 1,
+        "event_exact": 1,
+        "query_found": 2,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 4
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 35,
+        "correct": 12,
+        "event_exact": 12,
+        "query_found": 14,
+        "questions": 32,
+        "reciprocal": 5,
+        "stored_two": 14
+      }
+    },
+    "wrong_timing": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 6,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 2,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 8,
+        "event_exact": 16,
+        "query_found": 16,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 16,
+        "event_exact": 32,
+        "query_found": 32,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    }
+  },
+  "schema": "ncq001s31-independent/1",
+  "trace_sha": "08d56080fd3827fc2dc10a6a007255f40ad264f79e918e6f12a74eaad39e8c06",
+  "transfer_once_sha": "df62b168dd467ba3ca3f02c15fe6b33f85dfd81e1dc6bbaada3dc5a8130b7003"
+}

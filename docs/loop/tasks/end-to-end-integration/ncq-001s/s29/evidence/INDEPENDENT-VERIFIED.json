@@ -1,0 +1,258 @@
+{
+  "dev_lock_sha": "020519769e9a8e24220e54917d45aa3c0995586affd12ea7c6198d60ada4e1ed",
+  "gate_training_independent": true,
+  "historical_actor_and_value_roster": true,
+  "learned_gate_dev_confusion": {
+    "article_cue": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 16
+    },
+    "query_cue": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 8
+    },
+    "source_cue": {
+      "fn": 0,
+      "fp": 0,
+      "tp": 16
+    }
+  },
+  "native_integer_scores_independent": true,
+  "native_trace_sha": "08d56080fd3827fc2dc10a6a007255f40ad264f79e918e6f12a74eaad39e8c06",
+  "one_open_posthoc_transfer_sha": "23a135e7a4306c6ae3d017b65601c69dc9eda29fd269237a3f1c1b983084401d",
+  "original_S21_TEST_unopened": true,
+  "results": {
+    "blind": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 4,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 8,
+        "event_exact": 16,
+        "query_found": 16,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 16,
+        "event_exact": 32,
+        "query_found": 32,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    },
+    "learned": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 5,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 1,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 24,
+        "correct": 4,
+        "event_exact": 4,
+        "query_found": 4,
+        "questions": 16,
+        "reciprocal": 2,
+        "stored_two": 4
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 46,
+        "correct": 10,
+        "event_exact": 10,
+        "query_found": 10,
+        "questions": 32,
+        "reciprocal": 5,
+        "stored_two": 10
+      }
+    },
+    "no_latch": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 0,
+        "event_exact": 8,
+        "query_found": 0,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 0,
+        "event_exact": 16,
+        "query_found": 0,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 0,
+        "event_exact": 32,
+        "query_found": 0,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    },
+    "original_v4_pairwise": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 4,
+        "event_exact": 8,
+        "query_found": 0,
+        "questions": 8,
+        "reciprocal": 0,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 8,
+        "event_exact": 16,
+        "query_found": 0,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 15,
+        "event_exact": 32,
+        "query_found": 0,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    },
+    "symbolic": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 5,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 1,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 1,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 14,
+        "event_exact": 16,
+        "query_found": 16,
+        "questions": 16,
+        "reciprocal": 6,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 4,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 32,
+        "event_exact": 32,
+        "query_found": 32,
+        "questions": 32,
+        "reciprocal": 16,
+        "stored_two": 32
+      }
+    },
+    "wrong_timing": {
+      "dev": {
+        "articles": 1,
+        "complete": 0,
+        "conditions": 4,
+        "conflicts": 0,
+        "correct": 6,
+        "event_exact": 8,
+        "query_found": 8,
+        "questions": 8,
+        "reciprocal": 2,
+        "stored_two": 8
+      },
+      "posthoc_transfer": {
+        "articles": 2,
+        "complete": 0,
+        "conditions": 8,
+        "conflicts": 0,
+        "correct": 8,
+        "event_exact": 16,
+        "query_found": 16,
+        "questions": 16,
+        "reciprocal": 0,
+        "stored_two": 16
+      },
+      "train": {
+        "articles": 4,
+        "complete": 0,
+        "conditions": 16,
+        "conflicts": 0,
+        "correct": 16,
+        "event_exact": 32,
+        "query_found": 32,
+        "questions": 32,
+        "reciprocal": 0,
+        "stored_two": 32
+      }
+    }
+  },
+  "schema": "ncq001s29-independent/1",
+  "stream_latching_independent": true
+}

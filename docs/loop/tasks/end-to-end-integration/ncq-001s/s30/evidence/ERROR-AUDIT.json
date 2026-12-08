@@ -1,0 +1,496 @@
+{
+  "DEV": {
+    "absolute_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 240,
+          "TP": 8,
+          "by_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 8,
+      "prompts": 8
+    },
+    "delta": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 240,
+          "TP": 4,
+          "by_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 2
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 2
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 232,
+          "TP": 12,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 4
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 2,
+      "prompts": 8
+    },
+    "lag2": {
+      "classes": {
+        "article_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 232,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 240,
+          "TP": 8,
+          "by_order": {
+            "forward": {
+              "positive": 4,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 4,
+              "recognized": 4
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 232,
+          "TP": 12,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 4
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 4,
+      "prompts": 8
+    }
+  },
+  "POSTHOC_TRANSFER": {
+    "absolute_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 488,
+          "TP": 28,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 504,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 16,
+          "FP": 0,
+          "TN": 488,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 4,
+      "prompts": 16
+    },
+    "delta": {
+      "classes": {
+        "article_cue": {
+          "FN": 8,
+          "FP": 0,
+          "TN": 488,
+          "TP": 24,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 12
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 0,
+          "TN": 504,
+          "TP": 12,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 6
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 6
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 28,
+          "FP": 4,
+          "TN": 484,
+          "TP": 4,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 0
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 0,
+      "prompts": 16
+    },
+    "lag2": {
+      "classes": {
+        "article_cue": {
+          "FN": 16,
+          "FP": 0,
+          "TN": 488,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 4
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 12
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 22,
+          "TN": 482,
+          "TP": 16,
+          "by_order": {
+            "forward": {
+              "positive": 8,
+              "recognized": 8
+            },
+            "reversed": {
+              "positive": 8,
+              "recognized": 8
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 22,
+          "FP": 10,
+          "TN": 478,
+          "TP": 10,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 6
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 4
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 0,
+      "prompts": 16
+    }
+  },
+  "TRAIN": {
+    "absolute_locked": {
+      "classes": {
+        "article_cue": {
+          "FN": 6,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 58,
+          "by_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 26
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 32
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 0,
+          "TN": 1044,
+          "TP": 32,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 28,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 36,
+          "by_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 20
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 10,
+      "prompts": 32
+    },
+    "delta": {
+      "classes": {
+        "article_cue": {
+          "FN": 18,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 46,
+          "by_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 18
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 28
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 0,
+          "FP": 14,
+          "TN": 1030,
+          "TP": 32,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 16
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 16
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 20,
+          "FP": 16,
+          "TN": 996,
+          "TP": 44,
+          "by_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 24
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 20
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 0,
+      "prompts": 32
+    },
+    "lag2": {
+      "classes": {
+        "article_cue": {
+          "FN": 14,
+          "FP": 0,
+          "TN": 1012,
+          "TP": 50,
+          "by_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 22
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 28
+            }
+          }
+        },
+        "query_cue": {
+          "FN": 4,
+          "FP": 42,
+          "TN": 1002,
+          "TP": 28,
+          "by_order": {
+            "forward": {
+              "positive": 16,
+              "recognized": 14
+            },
+            "reversed": {
+              "positive": 16,
+              "recognized": 14
+            }
+          }
+        },
+        "source_cue": {
+          "FN": 28,
+          "FP": 21,
+          "TN": 991,
+          "TP": 36,
+          "by_order": {
+            "forward": {
+              "positive": 32,
+              "recognized": 20
+            },
+            "reversed": {
+              "positive": 32,
+              "recognized": 16
+            }
+          }
+        }
+      },
+      "full_event_sequence_count": 0,
+      "prompts": 32
+    }
+  },
+  "interpretation": "Posthoc error audit only; locked parameters unchanged; not fresh held-out evidence.",
+  "original_S21_TEST_unopened": true
+}
