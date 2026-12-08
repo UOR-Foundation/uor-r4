@@ -4501,6 +4501,95 @@ impl ButterflyV4Model {
         }
     }
 
+    /// AR-014 research-only original integer AdamW slice (#4475) restricted to either
+    /// coarse lexical centroids (mode 0) or copy gate (mode 1).
+    /// All other original weights remain bit-identical. No gold source address.
+    #[cfg(feature = "butterfly-research")]
+    pub fn apply_research_coarse_copy_credit_step(
+        &mut self,
+        grad: &ButterflyV4Grad,
+        adam: &mut ButterflyV4AdamState,
+        mode: u8,
+        lr_q8: i32,
+        wd_shift: u32,
+        eps: u64,
+        step_seed: u64,
+    ) -> Result<()> {
+        if mode > 1 || self.kv.is_none() || grad.g_kv.is_none() || adam.kv.is_none() {
+            return Err(invalid("AR-014 invalid mode or no original KV/copy state"));
+        }
+        if lr_q8 <= 0 || eps == 0 {
+            return Err(invalid("AR-014 requires positive native optimizer rate and epsilon"));
+        }
+        let next=self.step.checked_add(1).ok_or_else(||invalid("AR-014 step overflow"))?;
+        let cap=i32::from(Q15_MAX_I16);
+        if mode == 0 {
+            if grad.g_coarse_centroids.len()!=self.coarse_centroids.len()
+                || adam.m_coarse_centroids.len()!=self.coarse_centroids.len()
+                || adam.v_coarse_centroids.len()!=self.coarse_centroids.len() {
+                return Err(invalid("AR-014 coarse slice shape mismatch"));
+            }
+            let mut cursor=(self.embeddings.len()+self.readout_emb.len()) as u64;
+            adamw_update_slice_v4(
+                &mut self.coarse_centroids,&grad.g_coarse_centroids,
+                &mut adam.m_coarse_centroids,&mut adam.v_coarse_centroids,
+                lr_q8,cap,false,false,true,wd_shift,eps,step_seed,&mut cursor,
+            );
+        } else {
+            let total_params=self.param_count();
+            // On main the trunk attention blocks and then the context-row table follow the
+            // copy gate in the native walk (claude-485, claude-508).
+            let after_gate=self.attn.as_ref().map_or(0,|a|a.param_count())+self.context_rows.len();
+            let kv=self.kv.as_mut().unwrap();
+            let gkv=grad.g_kv.as_ref().unwrap();
+            let moments=adam.kv.as_mut().unwrap();
+            let gate=kv.copy.as_mut().ok_or_else(||invalid("AR-014 original copy gate missing"))?;
+            if gate.w.len()!=gkv.copy_w.len() || gate.b_q14.len()!=gkv.copy_b.len()
+                || moments.m_copy_w.len()!=gate.w.len()
+                || moments.v_copy_w.len()!=gate.w.len()
+                || moments.m_copy_b.len()!=gate.b_q14.len()
+                || moments.v_copy_b.len()!=gate.b_q14.len()
+                || gate.extra.len()!=gkv.copy_w_x.len()
+                || gate.extra.len()!=gkv.copy_b_x.len()
+                || gate.extra.len()!=moments.copy_x.len() {
+                return Err(invalid("AR-014 copy-gate slice shape mismatch"));
+            }
+            let total_copy=gate.w.len()+gate.b_q14.len()+gate.extra.iter()
+                .map(|x|x.w.len()+x.b_q14.len()).sum::<usize>();
+            // The original native optimizer walks slices in the exact order of native
+            // serialized parameters; the gate is the last KV block.
+            let mut cursor=(total_params-after_gate-total_copy) as u64;
+            adamw_update_slice_v4(
+                &mut gate.w,&gkv.copy_w,&mut moments.m_copy_w,&mut moments.v_copy_w,
+                lr_q8,cap,false,false,true,wd_shift,eps,step_seed,&mut cursor,
+            );
+            adamw_update_slice_v4(
+                &mut gate.b_q14,&gkv.copy_b,&mut moments.m_copy_b,&mut moments.v_copy_b,
+                lr_q8,cap,false,false,true,wd_shift,eps,step_seed,&mut cursor,
+            );
+            for h in 0..gate.extra.len() {
+                let x=&mut gate.extra[h];
+                let (mw,vw,mb,vb)=&mut moments.copy_x[h];
+                if x.w.len()!=gkv.copy_w_x[h].len() || x.b_q14.len()!=gkv.copy_b_x[h].len()
+                    || mw.len()!=x.w.len() || vw.len()!=x.w.len()
+                    || mb.len()!=x.b_q14.len() || vb.len()!=x.b_q14.len() {
+                    return Err(invalid("AR-014 extra-head copy slice shape mismatch"));
+                }
+                adamw_update_slice_v4(
+                    &mut x.w,&gkv.copy_w_x[h],mw,vw,
+                    lr_q8,cap,false,false,true,wd_shift,eps,step_seed,&mut cursor,
+                );
+                adamw_update_slice_v4(
+                    &mut x.b_q14,&gkv.copy_b_x[h],mb,vb,
+                    lr_q8,cap,false,false,true,wd_shift,eps,step_seed,&mut cursor,
+                );
+            }
+        }
+        self.step=next;
+        Ok(())
+    }
+
+
     /// S21b: research-only exactly-native AdamW update of WQ/WK, with no updates
     /// or decay of any other model parameter. The moment math, rounding and
     /// upper/lower limits are the original native AdamW implementation.
@@ -10350,5 +10439,57 @@ mod ar013_copy_output_trace_tests {
         assert_eq!(trace.actual_greedy, plain.greedy_token);
         assert_eq!(trace.read_head_count, trace.heads.len());
         assert_eq!(trace.choices.len(), 2);
+    }
+}
+
+#[cfg(all(test, feature = "butterfly-research"))]
+mod ar014_coarse_copy_credit_tests {
+    use super::*;
+
+    fn model() -> ButterflyV4Model {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261204,
+        };
+        let mut m = ButterflyV4Model::new(cfg).unwrap();
+        m.enable_kv_read(41).unwrap();
+        m.enable_copy_pointer().unwrap();
+        // A slice after the copy gate in the native walk, so the gate's cursor is not the end.
+        m.enable_context_rows();
+        m
+    }
+
+    #[test]
+    fn copy_gate_credit_matches_the_full_native_step_on_the_gate() {
+        let base = model();
+        let mut grad = ButterflyV4Grad::zeros_for(&base);
+        let gkv = grad.g_kv.as_mut().unwrap();
+        for (i, g) in gkv.copy_w.iter_mut().enumerate() {
+            *g = (i as i64 % 7 - 3) * 1_000;
+        }
+        for (i, g) in gkv.copy_b.iter_mut().enumerate() {
+            *g = (i as i64 % 5 - 2) * 777;
+        }
+        let mut full = base.clone();
+        let mut full_adam = ButterflyV4AdamState::zeros_for(&full);
+        full.apply_adamw_step(&grad, &mut full_adam, 256, 0, 16, true, false, 99);
+        let mut part = base.clone();
+        let mut part_adam = ButterflyV4AdamState::zeros_for(&part);
+        part.apply_research_coarse_copy_credit_step(&grad, &mut part_adam, 1, 256, 0, 16, 99)
+            .unwrap();
+        let gate = |m: &ButterflyV4Model| {
+            let g = m.kv.as_ref().unwrap().copy.as_ref().unwrap();
+            (g.w.clone(), g.b_q14.clone())
+        };
+        assert_ne!(gate(&part), gate(&base), "the credit step must move the gate");
+        assert_eq!(gate(&part), gate(&full));
+        assert_eq!(part.coarse_centroids, base.coarse_centroids);
+        assert_eq!(part.context_rows, base.context_rows);
     }
 }
