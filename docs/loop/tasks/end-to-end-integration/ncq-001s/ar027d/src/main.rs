@@ -287,6 +287,65 @@ fn original_case_eval(
         ordinary_probe_valid: true,
     }
 }
+/// AR027l: research-only TRUE native Q64/K64 vectors from the original
+/// prepared KV read. Known actor source steps are grading metadata ONLY.
+fn ar027l_vector_readout(model: &ButterflyV4Model, cases: &[Case], topology: &str) {
+    assert_eq!(cases.len(), 24);
+    let prepared = ButterflyV4Prepared::from_model(model).unwrap();
+    for c in cases {
+        let mut session = prepared.new_session();
+        let mut prev: Option<[i32; KV_KEY_DIM]> = None;
+        for (step, &token) in c.ids.iter().enumerate() {
+            prepared.step_greedy(token, &mut session).unwrap();
+            let last = session.kv_last.as_ref().unwrap();
+            assert_eq!(session.kv_mem.keys.len(), step);
+            if let Some(key) = prev {
+                assert_eq!(
+                    session.kv_mem.keys[step - 1],
+                    key,
+                    "original physical one-step key writer lag"
+                );
+            }
+            prev = Some(last.c_out[..KV_KEY_DIM].try_into().unwrap());
+        }
+        let memory = &session.kv_mem;
+        let head = session.kv_last.as_ref().unwrap();
+        let q: [i32; KV_KEY_DIM] = head.q_out[..KV_KEY_DIM].try_into().unwrap();
+        let locate = |source_step: usize| {
+            let ids = (memory.start..memory.keys.len())
+                .filter(|&i| memory.entry_step[i] == source_step)
+                .collect::<Vec<_>>();
+            assert_eq!(ids.len(), 1);
+            let id = ids[0];
+            assert_eq!(memory.tokens[id], c.ids[source_step]);
+            assert!(source_step > 0);
+            (id, memory.keys[id])
+        };
+        let (e0, k0) = locate(c.source0_step);
+        let (e1, k1) = locate(c.source1_step);
+        let (ep, kp) = locate(4); // Physical K written at protocol-prefix step 3.
+        assert_eq!(memory.entry_step[ep], 4);
+        let score0 = kv_score(&q, &k0);
+        let score1 = kv_score(&q, &k1);
+        let protocol_score = kv_score(&q, &kp);
+        emit(json!({"stage":"AR027L_ORIGINAL_NATIVE_VECTOR",
+            "topology":topology,"article":c.article,"reverse":c.reverse,
+            "swap":c.swap,"side":c.side,
+            "query_token_count":c.ids.len(),"query64":q.to_vec(),
+            "actor_source_value_steps":[c.source0_step,c.source1_step],
+            "actor_source_writer_steps":[c.source0_step-1,c.source1_step-1],
+            "actor_source_absolute_memory_indices":[e0,e1],
+            "actor0_key64":k0.to_vec(),"actor1_key64":k1.to_vec(),
+            "protocol_key64":kp.to_vec(),"protocol_key_writer_step":3,
+            "native_original_actor0_score":score0,"native_original_actor1_score":score1,
+            "native_original_protocol_score":protocol_score,
+            "native_original_actor0_minus_actor1":i64::from(score0)-i64::from(score1),
+            "source_positions_posthoc_grading_only":true,
+            "reference_prepared_native_forward":true,
+            "frozen_original_native_inputs":true,
+            "no_model_promotion":true}));
+    }
+}
 /// AR027j: read-only original forward source ranking and score-rescale
 /// counterfactual. Strict actor addresses are used *only for auditing*.
 fn ar027j_actor_rank(
@@ -3105,6 +3164,15 @@ fn main() {
     if let Ok(saved)=std::env::var("AR028G_FROZEN_GRADIENT_NATIVE_PAIRING") {
         ar028g_frozen_gradient_native_pairing(&identity,&train,&tok,coupling,&saved);
         assert_eq!(sha(&model.to_bytes()),MODEL);
+        return;
+    }
+    if std::env::var_os("AR027L_VECTOR_ONLY").is_some() {
+        ar027l_vector_readout(&identity, &train, coupling);
+        emit(json!({"stage":"AR027L_VECTOR_COMPLETE",
+            "topology":coupling,"train_cases":24,
+            "frozen_original_checkpoint_unchanged":sha(&model.to_bytes())==MODEL,
+            "source_positions_posthoc_grading_only":true,
+            "no_model_promotion":true,"S21_TEST_unopened":true}));
         return;
     }
     // This diagnostic proves the derivative is an original NTP-based surrogate,
