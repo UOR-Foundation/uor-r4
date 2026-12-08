@@ -1143,6 +1143,48 @@ pub struct KvOriginalCopyTiming {
     pub centered_dz: Vec<i64>,
 }
 
+#[cfg(feature = "butterfly-research")]
+thread_local! {
+    static AR027Q_RESEARCH_SOURCE_STEPS: std::cell::Cell<Option<(usize, usize)>> =
+        const { std::cell::Cell::new(None) };
+}
+
+/// ONLY opt-in research harness sets these steps, with automatic cleanup before
+/// any unrelated native call; source addresses are NEVER gradients or rankings.
+#[cfg(feature = "butterfly-research")]
+pub fn research_set_actor_probe_steps(steps: Option<(usize, usize)>) {
+    AR027Q_RESEARCH_SOURCE_STEPS.with(|s| s.set(steps));
+}
+
+/// AR027q full original native precenter readout/value contrast. Native K64
+/// geometry and gradient source addresses are RESEARCH-ONLY measurements.
+#[cfg(feature = "butterfly-research")]
+#[derive(Clone, Debug, Default, PartialEq, Eq)]
+pub struct KvOriginalPrecenterProbe {
+    pub read_step: usize,
+    pub head: usize,
+    pub model_dim: usize,
+    pub dr: Vec<i32>,
+    pub original_query64: Vec<i32>,
+    pub original_positive_support: usize,
+    pub original_selected_writer_steps: Vec<usize>,
+    pub original_selected_weights_q15: Vec<i32>,
+    pub actor0_value_step: usize,
+    pub actor1_value_step: usize,
+    pub actor0_writer_step: usize,
+    pub actor1_writer_step: usize,
+    pub actor0_key64: Vec<i32>,
+    pub actor1_key64: Vec<i32>,
+    pub actor0_value: Vec<i32>,
+    pub actor1_value: Vec<i32>,
+    pub actor0_raw_dr_dot_value: i64,
+    pub actor1_raw_dr_dot_value: i64,
+    pub actor0_rounded_read_dp: i64,
+    pub actor1_rounded_read_dp: i64,
+    pub original_actor0_qk_score: i32,
+    pub original_actor1_qk_score: i32,
+}
+
 /// AR024b original-native gradient support trace; observations only.
 #[cfg(feature = "butterfly-research")]
 #[derive(Clone, Debug, Default, PartialEq, Eq)]
@@ -1166,6 +1208,8 @@ pub struct KvOriginalCreditStep {
     pub dz_nonzero: usize,
     /// AR027o exact original selected read/copy derivative timing.
     pub o_copy_read_timing: Vec<KvOriginalCopyTiming>,
+    /// AR027q read-only positive and nonpositive actor-value precenter analysis.
+    pub q_precenter_actor_value_probe: Vec<KvOriginalPrecenterProbe>,
     /// AR027n original score credit to immutable earlier physical writer steps.
     pub n_nonzero_writer_score_credit: Vec<KvOriginalWriterCredit>,
     /// AR027f.1 observational selected-memory derivative diagnostic.
@@ -1294,6 +1338,62 @@ fn kv_backward_step_with_trace(
         // `r = clamp(sum_h r_h)`, so every head's `r_h` gets the same `dr`.
         for (h, dq_h) in dq.iter_mut().enumerate() {
             let (picked, p, k, _, _, cursor) = cache.head(h);
+            #[cfg(feature = "butterfly-research")]
+            if final_supervised && trace.is_some() && dr.iter().any(|&x| x != 0) {
+                AR027Q_RESEARCH_SOURCE_STEPS.with(|source_steps| {
+                    if let Some((src0, src1)) = source_steps.get() {
+                        let find = |wanted: usize| {
+                            (mem.start..mem.keys.len()).find(|&id| mem.entry_step[id] == wanted)
+                        };
+                        let e0 = find(src0).expect("actor source0 native physical memory");
+                        let e1 = find(src1).expect("actor source1 native physical memory");
+                        assert!(mem.entry_step[e0] > 0 && mem.entry_step[e1] > 0);
+                        let q = &cache.q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM];
+                        let mut raw = [0i64; 2];
+                        for (j, &e) in [e0, e1].iter().enumerate() {
+                            for d in 0..dim {
+                                raw[j] += i64::from(dr[d]) * i64::from(mem.values[e][d]);
+                            }
+                        }
+                        let rec = KvOriginalPrecenterProbe {
+                            read_step: t,
+                            head: h,
+                            model_dim: dim,
+                            dr: dr.clone(),
+                            original_query64: q.to_vec(),
+                            original_positive_support: k,
+                            original_selected_writer_steps: picked
+                                .iter()
+                                .map(|&e| mem.entry_step[e] - 1)
+                                .collect(),
+                            original_selected_weights_q15: p.to_vec(),
+                            actor0_value_step: src0,
+                            actor1_value_step: src1,
+                            actor0_writer_step: src0 - 1,
+                            actor1_writer_step: src1 - 1,
+                            actor0_key64: mem.key(h, e0).to_vec(),
+                            actor1_key64: mem.key(h, e1).to_vec(),
+                            actor0_value: mem.values[e0].clone(),
+                            actor1_value: mem.values[e1].clone(),
+                            actor0_raw_dr_dot_value: raw[0],
+                            actor1_raw_dr_dot_value: raw[1],
+                            actor0_rounded_read_dp: round_shift_i64(raw[0], 15),
+                            actor1_rounded_read_dp: round_shift_i64(raw[1], 15),
+                            original_actor0_qk_score: kv_score(
+                                q.try_into().unwrap(),
+                                mem.key(h, e0),
+                            ),
+                            original_actor1_qk_score: kv_score(
+                                q.try_into().unwrap(),
+                                mem.key(h, e1),
+                            ),
+                        };
+                        if let Some(ev) = trace.as_mut() {
+                            ev.q_precenter_actor_value_probe.push(rec);
+                        }
+                    }
+                });
+            }
             let copy_h = copy.map(|c| c.head(h));
             let mut dp = vec![0i64; k];
             #[cfg(feature = "butterfly-research")]
