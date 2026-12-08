@@ -1,0 +1,8 @@
+//! Rust/CUDA trainer for the sparse 4D Hopf-routed ternary MoE, parity-tested against
+//! `train_uor_r4_gpu.py` (docs/labs/hopf-moe-rust-trainer/PARITY-SPEC.md). Training-only (CHARTER
+//! §3.14): nothing served links this crate.
+
+pub mod studio;
+
+#[cfg(feature = "cuda")]
+pub mod gpu;

@@ -27,10 +27,10 @@ changes silently.
 - Router: `router(x) + hopf_bias . q(token, pos)`, top-2 on logits, Tsallis-16 over the chosen values.
 - Export: UOR4 v2, tensor order `embed, final_norm, l{i}.in_norm, post_norm, q, k, v, o, router, hopf_bias, e{e}.gate/up/down`, tied head (no `lm_head`).
 
-## Open against the Studio (must be confirmed before a long run)
+## Answered by the owner (8 Dec 2026)
 
-- Q1: the Studio's per-token quaternion `[qa, qb, qc, qd]` must be `compute_token_hopf_s3` (l.280: token id `& 4095`, position, golden-ratio phases). If the Studio computes the "live" quaternion any other way, the trained `hopf_bias` reads a different input at serving time.
-- Q2: the Studio's attention: do q, k and v pass through the 6-bit quantizer, is the score scaled by `1/sqrt(head_dim)`, and are scores Tsallis-16 over the causal prefix as in l.416-419?
+- Q1: the Studio's `computeHopfRouterQuat(tokenId, pos)` now computes `compute_token_hopf_s3` exactly (`tok = id & 4095`; `eta = π/2·frac(tok·0.61803398875 + pos·0.03125)`, `xi1 = 2π·frac(tok·0.38196601125 + pos·0.078125)`, `xi2 = 2π·frac(tok·0.23606797750 + pos·0.125)`; `[cos eta·cos xi1, cos eta·sin xi1, sin eta·cos xi2, sin eta·sin xi2]` rounded to f32). No sequential quaternion scan.
+- Q2: only the inputs to the q/k/v projections and to `oProj` are 6-bit quantized. Q, K, V, half-split RoPE (theta 10000), the KV cache, the score dot products and the weighted V sum are FP32. Scores are `dot(q,k)/sqrt(head_dim)` over the causal prefix, then Q15 integer Tsallis-16 (`d = s - max`; when `d > -16`, `v = clamp(32768 + round(d·2048), ·, 32768)`, squared four times with `>>15`).
 
 ## Parity gates
 
@@ -38,3 +38,5 @@ changes silently.
 - G2: 50 steps on the same token stream: loss curves agree to 1e-3 per step.
 - G3: the Rust exporter and the Python exporter on the same weights: byte-identical `.uor-r4.bin`.
 - G4: the CUDA popcount kernel reproduces the Studio's integer block sums exactly (planted defect: a wrong plane shift must fail it).
+  - **Result, 8 Dec 2026, wick RTX 4090, CUDA 13.1 nvcc (`--fmad=false`, IEEE div):** `cargo test --release --features cuda` in `crates/uor-r4-hopf-train` → `g4_popcount` 4 passed, 0 failed. Bit-equal against the CPU reference `src/studio.rs`: weight bits, weight scales, dequantized weights, activation planes, activation scales, dequantized activations, every integer block sum, and the f32 outputs. The cases cover 64×256, 37×80 (ragged tail), 2048×1024, all-zero blocks, `-0.0`, rint ties, and a `1e30` activation. The CPU reference is itself checked against an f64 dot product of the dequantized values (`studio::tests`, 2 passed).
+  - **Planted defect:** `block_dot` plane shift `<< j` → `<< (j + 1)` in `src/kernels.cu`. Command: the same command. Diagnostic: `block sum t0 m0 b1` assertion; 3 failed, 1 passed (the CPU-only ties test). After the restore, `touch src/kernels.cu` was needed: rsync kept the old mtime, so `rerun-if-changed` reused the defective PTX. Once rebuilt: 4 passed.
