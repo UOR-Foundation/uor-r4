@@ -654,6 +654,51 @@ pub struct V4ResearchNativeProbe {
     pub visible_keys_head0: Vec<(usize, [i32; crate::butterfly_kvread::KV_KEY_DIM])>,
 }
 
+/// AR-013 original multi-head sparse-to-copy-to-lexical evidence only (#4474).
+#[cfg(feature="butterfly-research")]
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct V4ResearchCopyHead {
+    pub head:usize,
+    pub original_picks:Vec<(usize,i32,i32)>,
+    pub cursor:Vec<(usize,i32)>,
+    pub gate_q15:i32,
+    pub gate_pre:i64,
+    pub actual_voted_entries:Vec<(usize,usize,u16,usize,i32)>,
+    pub actual_voted_slots:Vec<(usize,i32)>,
+}
+#[cfg(feature="butterfly-research")]
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct V4ResearchCopyChoice {
+    pub condition:String,
+    pub coarse:usize,
+    pub fine:usize,
+    pub generated:u16,
+    pub raw_fine:[i32;HIER_FINE],
+    pub mixed_fine:[i32;HIER_FINE],
+}
+#[cfg(feature="butterfly-research")]
+#[derive(Clone,Debug,PartialEq,Eq)]
+pub struct V4ResearchCopyOutputTrace {
+    pub frame:[i32;4],
+    pub original_kv_step:usize,
+    pub read_head_count:usize,
+    pub copy_present:bool,
+    pub gates:Vec<i32>,
+    pub heads:Vec<V4ResearchCopyHead>,
+    pub raw_coarse:[i32;HIER_COARSE],
+    pub mixed_coarse:[i32;HIER_COARSE],
+    pub no_gate_coarse:[i32;HIER_COARSE],
+    pub coarse_admissible:Vec<bool>,
+    pub choices:Vec<V4ResearchCopyChoice>,
+    pub actual_greedy:u16,
+    pub all_gates_zero:bool,
+    pub visible_source_entries:usize,
+    pub memory_tokens:Vec<u16>,
+    pub memory_steps:Vec<usize>,
+    pub memory_start:usize,
+}
+
+
 /// AR-004 read-only-on-caller diagnostic for a single token and recurrent layer
 /// (#4463). Inference uses the original integer geometry and lexical readout.
 #[cfg(feature = "butterfly-research")]
@@ -2424,6 +2469,139 @@ impl ButterflyV4Model {
             });
         }
         Ok(V4OperatorTrace { layers })
+    }
+
+
+    /// AR-013 all-head exact native source-to-copy-to-lexical-output trace (#4474).
+    /// Research-only, no target-dependent operation, no model or caller mutation.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_copy_output_trace(
+        &self,
+        token: u16,
+        session: &ButterflyV4Session,
+        reader_frame: Option<[i32;4]>,
+    ) -> Result<V4ResearchCopyOutputTrace> {
+        if usize::from(token)>=self.cfg.vocab {
+            return Err(invalid("AR-013 input token outside original vocabulary"));
+        }
+        let mut scratch=session.clone();
+        let lb_row=self.observe_lookback_row(token,&mut scratch.lookback);
+        let ctx_rows=self.observe_context_rows(token,&mut scratch.context_rows,&scratch.carry);
+        let cache=self.forward_token_internal_impl(
+            token,lb_row,ctx_rows,&mut scratch.carry,&mut scratch.shift_hist,
+            &mut scratch.kv_mem,&mut scratch.attn_mem,scratch.rows.as_mut(),
+            None,reader_frame,
+        )?;
+        scratch.tokens_seen+=1;
+        let dim=self.cfg.dim;
+        let votes=copy_votes(
+            self.kv.as_ref(),cache.kv.as_ref(),&scratch.kv_mem,&self.vocab_perm,
+        );
+        let gates=votes.as_ref().map(|v|v.gates()).unwrap_or_default();
+        let mut heads=Vec::new();
+        let actual_kv=cache.kv.as_ref().ok_or_else(||invalid("AR-013 original KV missing"))?;
+        for h in 0..(1+actual_kv.extra.len()) {
+            let (picked,z,p,g,g_pre,cursor)=if h==0 {
+                (&actual_kv.picked,&actual_kv.z,&actual_kv.p,actual_kv.g,actual_kv.g_pre,&actual_kv.cursor)
+            }else{
+                let x=&actual_kv.extra[h-1];
+                (&x.picked,&x.z,&x.p,x.g,x.g_pre,&x.cursor)
+            };
+            let pairs=picked.iter().zip(z).zip(p)
+                .map(|((&entry,&score),&weight)| (entry,score,weight))
+                .collect::<Vec<_>>();
+            let slots=crate::butterfly_kvread::kv_head_slots(
+                picked,p,cursor,&scratch.kv_mem,&self.vocab_perm,
+            );
+            let chosen=if cursor.is_empty() {
+                picked.iter().zip(p).map(|(&e,&w)|(e,w)).collect::<Vec<_>>()
+            }else{cursor.clone()};
+            let tokens=chosen.iter().map(|&(e,w)|(
+                e,scratch.kv_mem.entry_step[e],scratch.kv_mem.tokens[e],
+                usize::from(self.vocab_perm[usize::from(scratch.kv_mem.tokens[e])]),w
+            )).collect::<Vec<_>>();
+            heads.push(V4ResearchCopyHead {
+                head:h,original_picks:pairs,cursor:cursor.clone(),
+                gate_q15:g,gate_pre:g_pre,
+                actual_voted_entries:tokens,actual_voted_slots:slots,
+            });
+        }
+        let copy_present=votes.is_some();
+        let all_gates_zero=gates.iter().all(|&g|g==0);
+        let mut raw_coarse=[0i32;HIER_COARSE];
+        let mut mixed_coarse=[0i32;HIER_COARSE];
+        let mut no_gate_coarse=[0i32;HIER_COARSE];
+        for c in 0..HIER_COARSE{
+            let raw=Self::head_dot_q15(
+                &cache.h_coarse,&self.coarse_centroids[c*dim..(c+1)*dim],
+            );
+            raw_coarse[c]=raw;
+            mixed_coarse[c]=votes.as_ref().map_or(raw,|v|v.mix_coarse(raw,c));
+            no_gate_coarse[c]=raw;
+        }
+        let admissible=(0..HIER_COARSE).map(|c|
+            (0..HIER_FINE).any(|f|
+                self.is_admissible_output_token(usize::from(self.vocab_inv[c*HIER_FINE+f]))
+            )
+        ).collect::<Vec<_>>();
+        let best_c=|cs:&[i32;HIER_COARSE]|->Result<usize>{
+            (0..HIER_COARSE).filter(|&c|admissible[c])
+                .max_by(|&a,&b|cs[a].cmp(&cs[b]).then_with(||b.cmp(&a)))
+                .ok_or_else(||invalid("AR-013 no coarse admissible output"))
+        };
+        let raw_c=best_c(&raw_coarse)?;
+        let mixed_c=best_c(&mixed_coarse)?;
+        let mut coarse_choice=Vec::new();
+        for (kind,c) in [("raw_no_copy",raw_c),("actual_copy",mixed_c)]{
+            let mut raw_fine=[0i32;HIER_FINE];
+            let mut mixed_fine=[0i32;HIER_FINE];
+            let fc=votes.as_ref().map(|v|v.fine(c));
+            for f in 0..HIER_FINE {
+                let slot=c*HIER_FINE+f;
+                let raw=Self::head_dot_q15(
+                    &cache.h_fine,&self.readout_emb[slot*dim..(slot+1)*dim],
+                );
+                raw_fine[f]=raw;
+                mixed_fine[f]=if kind=="actual_copy" {
+                    match (&votes,&fc){
+                        (Some(v),Some(fc))=>v.mix_fine(raw,fc,f),
+                        _=>raw,
+                    }
+                }else{raw};
+            }
+            let fbest=(0..HIER_FINE).filter(|&f|
+                self.is_admissible_output_token(usize::from(self.vocab_inv[c*HIER_FINE+f]))
+            ).max_by(|&a,&b|mixed_fine[a].cmp(&mixed_fine[b]).then_with(||b.cmp(&a)))
+                .ok_or_else(||invalid("AR-013 no fine admissible output"))?;
+            coarse_choice.push(V4ResearchCopyChoice {
+                condition:kind.to_owned(),coarse:c,fine:fbest,
+                generated:self.vocab_inv[c*HIER_FINE+fbest],
+                raw_fine,mixed_fine,
+            });
+        }
+        let actual=coarse_choice[1].generated;
+        let greedy=self.research_native_frame_greedy(
+            token,session,reader_frame.unwrap_or([Q15_ONE,0,0,0])
+        )?;
+        if actual!=greedy.greedy_token||mixed_c!=greedy.selected_coarse
+          ||mixed_coarse!=greedy.coarse_scores {
+            return Err(invalid("AR-013 original greedy/mixed coarse mismatch"));
+        }
+        Ok(V4ResearchCopyOutputTrace{
+            frame:reader_frame.unwrap_or([Q15_ONE,0,0,0]),
+            original_kv_step:actual_kv.step,
+            read_head_count:heads.len(),copy_present,
+            gates,heads,
+            raw_coarse,mixed_coarse,no_gate_coarse,
+            coarse_admissible:admissible,
+            choices:coarse_choice,
+            actual_greedy:actual,
+            all_gates_zero,
+            visible_source_entries:scratch.kv_mem.keys.len()-scratch.kv_mem.start,
+            memory_tokens:scratch.kv_mem.tokens.clone(),
+            memory_steps:scratch.kv_mem.entry_step.clone(),
+            memory_start:scratch.kv_mem.start,
+        })
     }
 
 
@@ -10139,5 +10317,38 @@ mod ar012_frame_greedy_tests {
         assert_eq!(session.carry, carry);
         let plain = m.step(90, &mut session.clone()).unwrap();
         assert_eq!(framed, plain);
+    }
+}
+
+#[cfg(all(test, feature = "butterfly-research"))]
+mod ar013_copy_output_trace_tests {
+    use super::*;
+    use crate::butterfly_kvread::KvRead;
+
+    #[test]
+    fn copy_output_trace_agrees_with_greedy_and_leaves_session_unchanged() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261204,
+        };
+        let mut m = ButterflyV4Model::new(cfg).unwrap();
+        m.kv = Some(KvRead::new_seeded(cfg.dim, 37).unwrap());
+        let mut session = m.new_session();
+        for t in [2u16, 60, 18, 2, 99, 60] {
+            m.step(t, &mut session).unwrap();
+        }
+        let carry = session.carry.clone();
+        let trace = m.research_native_copy_output_trace(18, &session, None).unwrap();
+        assert_eq!(session.carry, carry);
+        let plain = m.step(18, &mut session.clone()).unwrap();
+        assert_eq!(trace.actual_greedy, plain.greedy_token);
+        assert_eq!(trace.read_head_count, trace.heads.len());
+        assert_eq!(trace.choices.len(), 2);
     }
 }
