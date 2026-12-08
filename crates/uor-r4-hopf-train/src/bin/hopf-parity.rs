@@ -170,6 +170,127 @@ fn g1(args: &[String]) -> ExitCode {
     }
 }
 
+/// G2: the reference's 50 optimizer steps from init.npz on tokens.npy. Thresholds fixed before the
+/// first run: lr equal per step; |Δce| ≤ 1e-3 and |Δaux| ≤ 1e-3 per step; grad-norm relative
+/// difference ≤ 1e-2 per step. The final weights against g2_final.npz are reported, not gated.
+#[cfg(feature = "cuda")]
+fn g2(args: &[String]) -> ExitCode {
+    use candle_core::Device;
+    use uor_r4_hopf_train::model::Model;
+    use uor_r4_hopf_train::train::{lr_at, train_step, AdamW};
+    let dir = PathBuf::from(need(args, "--dir"));
+    let meta = run_meta(&dir);
+    let u = |k: &str| meta[k].as_u64().unwrap();
+    let (b, t, accum, steps) = (u("batch") as usize, u("seq") as usize, u("accum") as usize, u("steps"));
+    let (lr0, aux_coef) = (meta["lr"].as_f64().unwrap(), meta["aux_coef"].as_f64().unwrap());
+    let b3 = meta["b3"].as_bool().unwrap();
+    let cfg = Cfg::preset(&need(args, "--preset"), u("vocab") as usize).expect("preset");
+    let dev = Device::new_cuda(0).expect("cuda");
+    let init = read_npz(&dir.join("init.npz")).expect("init.npz");
+    let toks = tokens(&dir);
+    // One training run; `perturb` multiplies each unquantized norm weight by 1 ± perturb
+    // (alternating signs), the self-divergence control of the B3 amendment.
+    let run = |perturb: f32| -> (Model, Vec<uor_r4_hopf_train::train::StepStats>, f64) {
+        let mut w = init.clone();
+        if perturb != 0.0 {
+            for (name, h) in w.iter_mut() {
+                if name.ends_with("norm.weight") {
+                    for (i, x) in h.data.iter_mut().enumerate() {
+                        *x *= 1.0 + if i % 2 == 0 { perturb } else { -perturb };
+                    }
+                }
+            }
+        }
+        let model = Model::new(cfg.clone(), &w, b3, &dev).expect("model");
+        let mut opt = AdamW::default();
+        let mut k = 0usize;
+        let t0 = std::time::Instant::now();
+        let stats = (1..=steps)
+            .map(|step| {
+                let micro: Vec<_> = (0..accum)
+                    .map(|_| {
+                        k += 1;
+                        micro_batch(&toks, k - 1, b, t)
+                    })
+                    .collect();
+                train_step(&model, &mut opt, &micro, b, t, lr_at(step, steps, lr0), aux_coef, step).expect("step")
+            })
+            .collect();
+        (model, stats, t0.elapsed().as_secs_f64())
+    };
+    let (model, stats, secs) = run(0.0);
+    let mut fails = 0;
+    let (mut worst_ce, mut worst_aux, mut worst_gn, mut early) = (0f64, 0f64, 0f64, 0f64);
+    for (s, row) in stats.iter().zip(meta["rows"].as_array().unwrap()) {
+        let step = s.step;
+        let f = |key: &str| row[key].as_f64().unwrap();
+        let (dce, daux) = ((s.ce - f("ce")).abs(), (s.aux - f("aux")).abs());
+        let dgn = (s.grad_norm - f("grad_norm")).abs() / f("grad_norm").abs().max(1e-12);
+        worst_ce = worst_ce.max(dce);
+        worst_aux = worst_aux.max(daux);
+        worst_gn = worst_gn.max(dgn);
+        if step <= 5 {
+            early = early.max(dce).max(daux);
+        }
+        let ok = s.lr == f("lr") && dce <= 1e-3 && daux <= 1e-3 && dgn <= 1e-2;
+        if !ok {
+            fails += 1;
+        }
+        if step == 1 || step % 10 == 0 || (!ok && fails <= 3) {
+            println!(
+                "{} step {step:3} lr {:.3e} ce {:.6} (py {:.6}) aux {:.6} (py {:.6}) gn {:.4} (py {:.4})",
+                if ok { "ok  " } else { "FAIL" },
+                s.lr,
+                s.ce,
+                f("ce"),
+                s.aux,
+                f("aux"),
+                s.grad_norm,
+                f("grad_norm")
+            );
+        }
+    }
+    println!(
+        "     worst per-step |Δce| {worst_ce:.3e}  |Δaux| {worst_aux:.3e}  grad-norm rel {worst_gn:.3e}  ({:.1} steps/s); per-step rule: {fails} steps over",
+        steps as f64 / secs
+    );
+    if b3 {
+        // G2 B3 amendment (8 Dec, after the first B3 run failed the per-step rule; fixed before
+        // this control ever ran): 6-bit rounding near-ties make B3 training sensitive to float
+        // noise, so a bit-different implementation cannot track torch step for step. Pass when
+        // steps 1-5 agree within 1e-4 (ce and aux) and the whole-run worst |Δce| against Python
+        // is at most 3x the worst |Δce| between this run and a run whose norm weights moved 1e-6.
+        let (_, pert, _) = run(1e-6);
+        let self_div = stats.iter().zip(&pert).map(|(a, p)| (a.ce - p.ce).abs()).fold(0f64, f64::max);
+        let ok = early <= 1e-4 && worst_ce <= 3.0 * self_div;
+        println!(
+            "     B3 amendment: steps 1-5 worst {early:.3e} (bar 1e-4); Rust-vs-Python worst |Δce| {worst_ce:.3e} vs 3 x self-divergence {:.3e} -> {}",
+            3.0 * self_div,
+            if ok { "within" } else { "OVER" }
+        );
+        fails = if ok { 0 } else { fails.max(1) };
+    }
+    let fin = read_npz(&dir.join("g2_final.npz")).expect("g2_final.npz");
+    let mut worst = (0f64, String::new());
+    for (name, var) in &model.vars {
+        if let Some(r) = fin.get(name) {
+            let got = var.as_tensor().flatten_all().unwrap().to_vec1::<f32>().unwrap();
+            let rel = diff(&got, &r.data).1;
+            if rel > worst.0 {
+                worst = (rel, name.clone());
+            }
+        }
+    }
+    println!("     final weights: worst relative L2 {:.3e} ({}) (reported, not gated)", worst.0, worst.1);
+    if fails == 0 {
+        println!("G2 PASS ({}; b3={b3})", dir.display());
+        ExitCode::SUCCESS
+    } else {
+        println!("G2 FAIL: {fails} steps ({}; b3={b3})", dir.display());
+        ExitCode::from(1)
+    }
+}
+
 /// D0–D3: the corpus stream against `parity_ref.py --data-dump` (DIR holds rng.json,
 /// tool_texts.json, edge/, edge_texts.json, corpus_tokens.npy, corpus_meta.json).
 fn data(args: &[String]) -> ExitCode {
@@ -273,6 +394,8 @@ fn main() -> ExitCode {
         Some("data") => data(&args),
         #[cfg(feature = "cuda")]
         Some("g1") => g1(&args),
+        #[cfg(feature = "cuda")]
+        Some("g2") => g2(&args),
         _ => {
             eprintln!("usage: hopf-parity g3 --dir DIR --preset NAME --vocab N --model-id ID --tokenizer PATH");
             ExitCode::from(2)

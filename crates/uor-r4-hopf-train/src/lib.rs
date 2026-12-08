@@ -15,3 +15,5 @@ pub mod gpu;
 pub mod model;
 #[cfg(feature = "cuda")]
 pub mod ops;
+#[cfg(feature = "cuda")]
+pub mod train;
