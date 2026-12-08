@@ -2427,6 +2427,20 @@ impl ButterflyV4Model {
     }
 
 
+    /// AR-012 exact next-BPE greedy under a causal Q8 reader-frame choice (#4473).
+    /// Never accepts a target or gold source address. Research-only, on a copied
+    /// original native session, with the same ordinary original token decoder.
+    #[cfg(feature = "butterfly-research")]
+    pub fn research_native_frame_greedy(
+        &self,
+        token: u16,
+        session: &ButterflyV4Session,
+        frame: [i32; 4],
+    ) -> Result<ButterflyV4StepOutput> {
+        let mut scratch = session.clone();
+        self.step_internal(token, &mut scratch, None, Some(frame))
+    }
+
     /// AR-004 copied-session single-token gate cut (#4463); no caller, checkpoint or
     /// production-serving state is mutated. Mode 0=sham, 1=zero, 2=half.
     #[cfg(feature = "butterfly-research")]
@@ -2441,7 +2455,7 @@ impl ButterflyV4Model {
             return Err(invalid("AR-004 layer/mode outside registered range"));
         }
         let mut serving_session = session.clone();
-        let output = self.step_internal(token, &mut serving_session, Some((layer, mode)))?;
+        let output = self.step_internal(token, &mut serving_session, Some((layer, mode)), None)?;
         let mut trace_session = session.clone();
         let lb_row = self.observe_lookback_row(token, &mut trace_session.lookback);
         let ctx_rows = self.observe_context_rows(
@@ -2707,6 +2721,8 @@ impl ButterflyV4Model {
             session,
             #[cfg(feature = "butterfly-research")]
             None,
+            #[cfg(feature = "butterfly-research")]
+            None,
         )
     }
 
@@ -2715,6 +2731,7 @@ impl ButterflyV4Model {
         token: u16,
         session: &mut ButterflyV4Session,
         #[cfg(feature = "butterfly-research")] gate_cut: Option<(usize, u8)>,
+        #[cfg(feature = "butterfly-research")] frame_cut: Option<[i32; 4]>,
     ) -> Result<ButterflyV4StepOutput> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
@@ -2733,7 +2750,7 @@ impl ButterflyV4Model {
             #[cfg(feature = "butterfly-research")]
             gate_cut,
             #[cfg(feature = "butterfly-research")]
-            None,
+            frame_cut,
         )?;
         session.tokens_seen += 1;
         let dim = self.cfg.dim;
@@ -10090,5 +10107,37 @@ mod ar011_reader_frame_tests {
             .research_native_frame_loss_probe(12, 200, &session, [0, Q15_ONE, 0, 0])
             .unwrap();
         assert_ne!(turned.query_head0, framed.query_head0);
+    }
+}
+
+#[cfg(all(test, feature = "butterfly-research"))]
+mod ar012_frame_greedy_tests {
+    use super::*;
+    use crate::butterfly_kvread::KvRead;
+    use crate::butterfly_rotor::Q15_ONE;
+
+    #[test]
+    fn identity_frame_greedy_equals_plain_step_without_touching_session() {
+        let cfg = ButterflyV4Config {
+            vocab: 256,
+            dim: 64,
+            layers: 2,
+            reglu_branches: 2,
+            pkm_heads: 4,
+            pkm_sub_keys: 4,
+            loss_kind: LossKind::HuiBelkinRescaledSquare { pos_weight_k: 64 },
+            seed: 20261204,
+        };
+        let mut m = ButterflyV4Model::new(cfg).unwrap();
+        m.kv = Some(KvRead::new_seeded(cfg.dim, 31).unwrap());
+        let mut session = m.new_session();
+        for t in [8u16, 90, 14, 8, 33] {
+            m.step(t, &mut session).unwrap();
+        }
+        let carry = session.carry.clone();
+        let framed = m.research_native_frame_greedy(90, &session, [Q15_ONE, 0, 0, 0]).unwrap();
+        assert_eq!(session.carry, carry);
+        let plain = m.step(90, &mut session.clone()).unwrap();
+        assert_eq!(framed, plain);
     }
 }
