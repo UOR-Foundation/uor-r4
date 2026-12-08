@@ -131,6 +131,7 @@ extern "C" __global__ void w1x6_matmul(
 }
 
 #include "attn.cu"
+#include "moe.cu"
 
 // The integer block sums alone, for the exactness test: sums[t][m][b].
 extern "C" __global__ void w1x6_block_sums(

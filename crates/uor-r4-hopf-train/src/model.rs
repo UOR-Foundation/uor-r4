@@ -7,6 +7,7 @@ use std::collections::BTreeMap;
 use candle_core::{DType, Device, Result, Tensor, Var, D};
 
 use crate::config::{Cfg, HostTensor, Weights};
+use crate::moe_ops::{Combine, Dispatch, Gather};
 use crate::ops::{tsallis_attn, TernarySte, X6Ste};
 
 pub struct Model {
@@ -137,12 +138,6 @@ impl Model {
         Tensor::cat(&[a, b], D::Minus1)
     }
 
-    fn expert(&self, x: &Tensor, p: &str) -> Result<Tensor> {
-        let g = self.lin(x, &format!("{p}.gate_proj.weight"))?.silu()?;
-        let u = self.lin(x, &format!("{p}.up_proj.weight"))?;
-        self.lin(&(g * u)?, &format!("{p}.down_proj.weight"))
-    }
-
     /// HopfSparseMoe: x [N, C], hq [N, 4] → (out [N, C], aux).
     fn moe(&self, x: &Tensor, hq: &Tensor, p: &str) -> Result<(Tensor, Tensor)> {
         let (n, c) = x.dims2()?;
@@ -171,32 +166,66 @@ impl Model {
             .collect();
         let frac = Tensor::from_vec(frac, e_n, &self.dev)?;
         let aux = ((frac * full.mean(0)?)?.sum_all()? * e_n as f64)?;
-        let mut toks = Vec::with_capacity(n * k);
-        let mut flat = Vec::with_capacity(n * k);
-        let mut spans = Vec::new();
-        for (e, l) in lists.iter().enumerate() {
-            if !l.is_empty() {
-                spans.push((e, toks.len(), l.len()));
+        // Grouped experts. Only experts that received tokens take part (an unused expert keeps no
+        // gradient, as in torch). Experts are sorted by load and cut into groups whose padding to
+        // the group's busiest expert stays within PAD_SLACK of the real rows; each group runs one
+        // batched product per projection over its stacked weights.
+        const PAD_SLACK: f64 = 0.15; // 0.35 and 0.7 measured no faster (8 Dec, 4090), and use more memory
+        let mut active: Vec<usize> = (0..e_n).filter(|&e| !lists[e].is_empty()).collect();
+        active.sort_by_key(|&e| std::cmp::Reverse(lists[e].len()));
+        let mut groups: Vec<(Vec<usize>, usize)> = Vec::new(); // (experts, cap)
+        for &e in &active {
+            let len = lists[e].len();
+            if let Some((members, cap)) = groups.last_mut() {
+                let real: usize = members.iter().map(|&m| lists[m].len()).sum::<usize>() + len;
+                if ((members.len() + 1) * *cap) as f64 <= (1.0 + PAD_SLACK) * real as f64 {
+                    members.push(e);
+                    continue;
+                }
             }
-            for &(t, f) in l {
-                toks.push(t);
-                flat.push(f);
+            groups.push((vec![e], len));
+        }
+        let mut slots: Vec<Vec<u32>> = Vec::with_capacity(active.len());
+        let mut caps = Vec::with_capacity(active.len());
+        for (members, cap) in &groups {
+            for &e in members {
+                slots.push(lists[e].iter().map(|&(_, f)| f).collect());
+                caps.push(*cap);
             }
         }
-        let toks = Tensor::from_vec(toks, n * k, &self.dev)?;
-        let flat = Tensor::from_vec(flat, n * k, &self.dev)?;
-        let xs = x.index_select(&toks, 0)?;
-        let mut ys = Vec::with_capacity(spans.len());
-        for &(e, off, cnt) in &spans {
-            ys.push(self.expert(&xs.narrow(0, off, cnt)?, &format!("{p}.moe.experts.{e}"))?);
+        let Device::Cuda(cd) = &self.dev else {
+            candle_core::bail!("moe: CUDA only")
+        };
+        let disp = Dispatch::new(cd, n, k, &slots, &caps)?;
+        let xs = x.contiguous()?.apply_op1(Gather(disp.clone()))?;
+        let mut ys = Vec::with_capacity(groups.len());
+        let mut row = 0;
+        for (members, cap) in &groups {
+            let g_n = members.len();
+            let stack = |proj: &str| -> Result<Tensor> {
+                let ws: Vec<&Tensor> = members
+                    .iter()
+                    .map(|&e| self.var(&format!("{p}.moe.experts.{e}.{proj}.weight")))
+                    .collect();
+                let (rows, cols) = ws[0].dims2()?;
+                // The ternary quantizer works per row and 32-column block, so quantizing the
+                // stack equals quantizing each expert on its own.
+                Tensor::cat(&ws, 0)?
+                    .apply_op1(TernarySte)?
+                    .reshape((g_n, rows, cols))
+            };
+            let xa = self.act(&xs.narrow(0, row, g_n * cap)?.reshape((g_n, *cap, c))?)?;
+            let g = xa.matmul(&stack("gate_proj")?.transpose(1, 2)?)?.silu()?;
+            let u = xa.matmul(&stack("up_proj")?.transpose(1, 2)?)?;
+            ys.push(
+                self.act(&(g * u)?)?
+                    .matmul(&stack("down_proj")?.transpose(1, 2)?)?
+                    .reshape((g_n * cap, c))?,
+            );
+            row += g_n * cap;
         }
-        let ys = Tensor::cat(&ys, 0)?;
-        let ws = topw.flatten_all()?.index_select(&flat, 0)?.unsqueeze(1)?;
-        let out = Tensor::zeros((n, c), DType::F32, &self.dev)?.index_add(
-            &toks,
-            &ys.broadcast_mul(&ws)?,
-            0,
-        )?;
+        let ys = if ys.len() == 1 { ys.pop().unwrap() } else { Tensor::cat(&ys, 0)? };
+        let out = ys.apply_op2(&topw.flatten_all()?, Combine(disp))?;
         Ok((out, aux))
     }
 

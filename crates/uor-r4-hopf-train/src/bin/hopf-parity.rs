@@ -387,9 +387,74 @@ fn data(args: &[String]) -> ExitCode {
     }
 }
 
+/// The matmul-based `tsallis_attn` against the fused row kernel `tsallis_attn_fused` (the one G1 was
+/// passed with) on random inputs at a training shape: outputs and q/k/v gradients, then the time of
+/// one forward+backward of each. Thresholds: out max|d| <= 1e-5, every gradient relative L2 <= 1e-4.
+#[cfg(feature = "cuda")]
+fn attn(args: &[String]) -> ExitCode {
+    use candle_core::{backend::BackendDevice, Device, Tensor, Var};
+    use uor_r4_hopf_train::ops::{tsallis_attn, tsallis_attn_fused};
+    let num = |n: &str, d: usize| arg(args, n).map(|v| v.parse().unwrap()).unwrap_or(d);
+    let (b, h, kv, t, d) = (num("--b", 2), num("--h", 12), num("--kv", 4), num("--t", 1024), num("--d", 64));
+    let scale: f64 = arg(args, "--scale").map(|v| v.parse().unwrap()).unwrap_or(1.0);
+    let run = || -> candle_core::Result<bool> {
+        let dev = Device::new_cuda(0)?;
+        let Device::Cuda(cd) = &dev else { unreachable!() };
+        let q = Var::from_tensor(&(Tensor::randn(0f32, 1.0, (b, h, t, d), &dev)? * scale)?)?;
+        let k = Var::from_tensor(&(Tensor::randn(0f32, 1.0, (b, kv, t, d), &dev)? * scale)?)?;
+        let v = Var::from_tensor(&Tensor::randn(0f32, 1.0, (b, kv, t, d), &dev)?)?;
+        let r = Tensor::randn(0f32, 1.0, (b, h, t, d), &dev)?;
+        let eval = |f: &dyn Fn(&Tensor, &Tensor, &Tensor) -> candle_core::Result<Tensor>| {
+            let o = f(q.as_tensor(), k.as_tensor(), v.as_tensor())?;
+            let g = (&o * &r)?.sum_all()?.backward()?;
+            let gs: Vec<Tensor> = [&q, &k, &v].iter().map(|x| g.get(x.as_tensor()).unwrap().clone()).collect();
+            Ok::<_, candle_core::Error>((o, gs))
+        };
+        let (o_new, g_new) = eval(&tsallis_attn)?;
+        let (o_old, g_old) = eval(&tsallis_attn_fused)?;
+        let od = (&o_new - &o_old)?.abs()?.max_all()?.to_scalar::<f32>()?;
+        let mut ok = od <= 1e-5;
+        println!("out max|d| {od:.3e}");
+        for (name, (a, c)) in ["dq", "dk", "dv"].iter().zip(g_new.iter().zip(&g_old)) {
+            let num = (a - c)?.sqr()?.sum_all()?.to_scalar::<f32>()?.sqrt();
+            let den = c.sqr()?.sum_all()?.to_scalar::<f32>()?.sqrt().max(1e-30);
+            let rel = num / den;
+            ok &= rel <= 1e-4;
+            println!("{name} rel L2 {rel:.3e}");
+        }
+        for (label, f) in [("matmul", &tsallis_attn as &dyn Fn(&Tensor, &Tensor, &Tensor) -> _), ("fused", &tsallis_attn_fused)] {
+            eval(f)?;
+            cd.synchronize()?;
+            let t0 = std::time::Instant::now();
+            for _ in 0..5 {
+                eval(f)?;
+            }
+            cd.synchronize()?;
+            println!("{label}: {:.2} ms fwd+bwd", t0.elapsed().as_secs_f64() * 1e3 / 5.0);
+        }
+        Ok(ok)
+    };
+    match run() {
+        Ok(true) => {
+            println!("ATTN PASS");
+            ExitCode::SUCCESS
+        }
+        Ok(false) => {
+            println!("ATTN FAIL");
+            ExitCode::from(1)
+        }
+        Err(e) => {
+            eprintln!("attn: {e}");
+            ExitCode::from(1)
+        }
+    }
+}
+
 fn main() -> ExitCode {
     let args: Vec<String> = std::env::args().collect();
     match args.get(1).map(String::as_str) {
+        #[cfg(feature = "cuda")]
+        Some("attn") => attn(&args),
         Some("g3") => g3(&args),
         Some("data") => data(&args),
         #[cfg(feature = "cuda")]

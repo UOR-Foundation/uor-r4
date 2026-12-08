@@ -153,6 +153,123 @@ pub struct TsallisAttn {
 pub fn tsallis_attn(q: &Tensor, k: &Tensor, v: &Tensor) -> Result<Tensor> {
     let (b, h, t, d) = q.dims4()?;
     let (_, kv, _, _) = k.dims4()?;
+    if h % kv != 0 {
+        bail!("tsallis_attn: unsupported shape h={h} kv={kv}")
+    }
+    // GQA: head h reads kv head h / (H / KV), the torch repeat_interleave order.
+    let rep = |x: &Tensor| -> Result<Tensor> {
+        if kv == h {
+            return x.contiguous();
+        }
+        x.unsqueeze(2)?
+            .broadcast_as((b, kv, h / kv, t, d))?
+            .reshape((b, h, t, d))
+    };
+    let (k, v) = (rep(k)?, rep(v)?);
+    // The kernel divides by sqrt(D) itself, so no separate scaled copy of the scores is kept.
+    let raw = q.contiguous()?.matmul(&k.t()?)?;
+    let p = raw.apply_op1(TsallisRows {
+        denom: (d as f64).sqrt() as f32,
+    })?;
+    p.matmul(&v)
+}
+
+/// The Tsallis-16 step over causal rows of raw scores q·k [.., T, T] (divided by `denom` inside) → p,
+/// with the exact backward of the
+/// reference's clamp, power, normalisation and amax.
+pub struct TsallisRows {
+    pub denom: f32,
+}
+
+const ROW_THREADS: u32 = 256;
+
+fn rows_cfg(rows: usize) -> LaunchConfig {
+    LaunchConfig {
+        grid_dim: (rows as u32, 1, 1),
+        block_dim: (ROW_THREADS, 1, 1),
+        shared_mem_bytes: 0,
+    }
+}
+
+impl CustomOp1 for TsallisRows {
+    fn name(&self) -> &'static str {
+        "tsallis-rows"
+    }
+    fn cpu_fwd(&self, _: &CpuStorage, _: &Layout) -> Result<(CpuStorage, Shape)> {
+        bail!("tsallis-rows is CUDA only")
+    }
+    fn cuda_fwd(&self, s: &CudaStorage, l: &Layout) -> Result<(CudaStorage, Shape)> {
+        let t = *l.shape().dims().last().unwrap();
+        let n = l.shape().elem_count();
+        let o = check(l, "tsallis-rows")?;
+        let dev = s.device().clone();
+        let s = s.as_cuda_slice::<f32>()?.slice(o..o + n);
+        let mut p = unsafe { dev.alloc::<f32>(n)? };
+        let f = dev.get_or_load_custom_func("tsallis_rows_fwd", MODULE, PTX)?;
+        let tt = t as u32;
+        let mut a = f.builder();
+        a.arg(&s).arg(&mut p).arg(&tt).arg(&self.denom);
+        unsafe { a.launch(rows_cfg(n / t)) }.map_err(wrap)?;
+        Ok((CudaStorage::wrap_cuda_slice(p, dev), l.shape().clone()))
+    }
+    fn bwd(&self, s: &Tensor, p: &Tensor, grad: &Tensor) -> Result<Option<Tensor>> {
+        let ds = s
+            .contiguous()?
+            .apply_op3_no_bwd(&p.contiguous()?, &grad.contiguous()?, &TsallisRowsBwd { denom: self.denom })?;
+        Ok(Some(ds))
+    }
+}
+
+struct TsallisRowsBwd {
+    denom: f32,
+}
+
+impl CustomOp3 for TsallisRowsBwd {
+    fn name(&self) -> &'static str {
+        "tsallis-rows-bwd"
+    }
+    fn cpu_fwd(
+        &self,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+        _: &CpuStorage,
+        _: &Layout,
+    ) -> Result<(CpuStorage, Shape)> {
+        bail!("tsallis-rows is CUDA only")
+    }
+    fn cuda_fwd(
+        &self,
+        ss: &CudaStorage,
+        sl: &Layout,
+        ps: &CudaStorage,
+        pl: &Layout,
+        gs: &CudaStorage,
+        gl: &Layout,
+    ) -> Result<(CudaStorage, Shape)> {
+        let t = *sl.shape().dims().last().unwrap();
+        let n = sl.shape().elem_count();
+        let (so, po, go) = (check(sl, "s")?, check(pl, "p")?, check(gl, "dp")?);
+        let dev = ss.device().clone();
+        let s = ss.as_cuda_slice::<f32>()?.slice(so..so + n);
+        let p = ps.as_cuda_slice::<f32>()?.slice(po..po + n);
+        let g = gs.as_cuda_slice::<f32>()?.slice(go..go + n);
+        let mut ds = unsafe { dev.alloc::<f32>(n)? };
+        let f = dev.get_or_load_custom_func("tsallis_rows_bwd", MODULE, PTX)?;
+        let tt = t as u32;
+        let mut a = f.builder();
+        a.arg(&s).arg(&p).arg(&g).arg(&mut ds).arg(&tt).arg(&self.denom);
+        unsafe { a.launch(rows_cfg(n / t)) }.map_err(wrap)?;
+        Ok((CudaStorage::wrap_cuda_slice(ds, dev), sl.shape().clone()))
+    }
+}
+
+/// The original fused kernel (one block per query row, scores recomputed in the backward). Kept for
+/// A/B against `tsallis_attn` in `hopf-parity attn`.
+pub fn tsallis_attn_fused(q: &Tensor, k: &Tensor, v: &Tensor) -> Result<Tensor> {
+    let (b, h, t, d) = q.dims4()?;
+    let (_, kv, _, _) = k.dims4()?;
     if h % kv != 0 || d > 4 * THREADS as usize {
         bail!("tsallis_attn: unsupported shape h={h} kv={kv} d={d}")
     }

@@ -4,7 +4,7 @@
 
 use std::collections::BTreeMap;
 
-use candle_core::{Result, Tensor, Var};
+use candle_core::{Result, Tensor, Var, D};
 use serde::{Deserialize, Serialize};
 
 use crate::model::{cross_entropy, Model};
@@ -152,7 +152,10 @@ impl AdamW {
 fn clip_grad_norm(grads: &[&Var], max_norm: f64) -> Result<f64> {
     let mut sq = Vec::with_capacity(grads.len());
     for g in grads {
-        sq.push(g.as_tensor().sqr()?.sum_all()?.sqrt()?);
+        // Rows first: candle's sum_all reduces a whole tensor in one block, which is slow on large ones.
+        let s = g.as_tensor().sqr()?;
+        let s = if s.rank() > 1 { s.sum(D::Minus1)? } else { s };
+        sq.push(s.sum_all()?.sqrt()?);
     }
     let total = Tensor::stack(&sq, 0)?
         .sqr()?

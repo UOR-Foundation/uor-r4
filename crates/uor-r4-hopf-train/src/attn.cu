@@ -47,6 +47,70 @@ __device__ __forceinline__ float u15(float x) {
     return __fmul_rn(__fmul_rn(u8, u4), __fmul_rn(u2, x));
 }
 
+// ---- Row form: the scores come from a batched matmul, these kernels do only the Tsallis-16 step. ----
+// raw, p, dp, ds: [R, T] row-major, row r is query i = r % T (causal: j <= i); the score is
+// s = raw / denom (raw = q·k from the matmul), and the backward returns the gradient of raw. One
+// 256-thread block per row, coalesced over j. Same formulas as attn_fwd / attn_bwd_q above; only the
+// summation order of the row reductions differs.
+#define ROW_THREADS 256
+
+extern "C" __global__ void tsallis_rows_fwd(const float* __restrict__ raw, float* __restrict__ p, u32 T, float denom) {
+    __shared__ float red[ROW_THREADS];
+    const unsigned long long base = (unsigned long long)blockIdx.x * T;
+    const u32 i = blockIdx.x % T;
+    float m = -INFINITY;
+    for (u32 j = threadIdx.x; j <= i; j += blockDim.x) m = fmaxf(m, __fdiv_rn(raw[base + j], denom));
+    m = block_reduce(m, red, true);
+    float z = 0.0f;
+    for (u32 j = threadIdx.x; j <= i; j += blockDim.x)
+        z = __fadd_rn(z, pow16(fminf(fmaxf(pre_clamp(__fdiv_rn(raw[base + j], denom), m), 0.0f), 1.0f)));
+    z = block_reduce(z, red, false);
+    for (u32 j = threadIdx.x; j < T; j += blockDim.x)
+        p[base + j] = j <= i ? __fdiv_rn(pow16(fminf(fmaxf(pre_clamp(__fdiv_rn(raw[base + j], denom), m), 0.0f), 1.0f)), z) : 0.0f;
+}
+
+extern "C" __global__ void tsallis_rows_bwd(
+    const float* __restrict__ raw, const float* __restrict__ p, const float* __restrict__ dp,
+    float* __restrict__ ds, u32 T, float denom
+) {
+    __shared__ float red[ROW_THREADS];
+    const unsigned long long base = (unsigned long long)blockIdx.x * T;
+    const u32 i = blockIdx.x % T;
+    float m = -INFINITY;
+    for (u32 j = threadIdx.x; j <= i; j += blockDim.x) m = fmaxf(m, __fdiv_rn(raw[base + j], denom));
+    m = block_reduce(m, red, true);
+    float z = 0.0f, g = 0.0f;
+    for (u32 j = threadIdx.x; j <= i; j += blockDim.x) {
+        z = __fadd_rn(z, pow16(fminf(fmaxf(pre_clamp(__fdiv_rn(raw[base + j], denom), m), 0.0f), 1.0f)));
+        g = __fadd_rn(g, __fmul_rn(dp[base + j], p[base + j]));
+    }
+    z = block_reduce(z, red, false);
+    g = block_reduce(g, red, false);
+    float dmax = 0.0f, cnt = 0.0f;
+    for (u32 j = threadIdx.x; j <= i; j += blockDim.x) {
+        const float sj = __fdiv_rn(raw[base + j], denom);
+        const float x = pre_clamp(sj, m);
+        const float dw = __fdiv_rn(__fsub_rn(dp[base + j], g), z);
+        const float dd = (x >= 0.0f && x <= 1.0f) ? __fmul_rn(dw, u15(x)) : 0.0f;
+        ds[base + j] = dd;
+        dmax = __fsub_rn(dmax, dd);
+        if (sj == m) cnt = __fadd_rn(cnt, 1.0f);
+    }
+    dmax = block_reduce(dmax, red, false);
+    cnt = block_reduce(cnt, red, false);
+    const float c = __fdiv_rn(dmax, cnt);
+    // Each thread revisits only the j it wrote above, so no barrier is needed before the share.
+    // The output is the gradient of raw: d(raw) = d(s) / denom.
+    for (u32 j = threadIdx.x; j < T; j += blockDim.x) {
+        if (j > i) {
+            ds[base + j] = 0.0f;
+        } else {
+            const float d = __fdiv_rn(raw[base + j], denom) == m ? __fadd_rn(ds[base + j], c) : ds[base + j];
+            ds[base + j] = __fdiv_rn(d, denom);
+        }
+    }
+}
+
 // shared: s[T] | red[blockDim] | qi[D]
 extern "C" __global__ void attn_fwd(
     const float* __restrict__ q, const float* __restrict__ k, const float* __restrict__ v,

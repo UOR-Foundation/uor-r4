@@ -14,6 +14,8 @@ pub mod gpu;
 #[cfg(feature = "cuda")]
 pub mod model;
 #[cfg(feature = "cuda")]
+pub mod moe_ops;
+#[cfg(feature = "cuda")]
 pub mod ops;
 #[cfg(feature = "cuda")]
 pub mod train;

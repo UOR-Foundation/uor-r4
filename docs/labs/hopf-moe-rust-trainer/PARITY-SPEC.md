@@ -72,3 +72,18 @@ changes silently.
 - `hopf-train` (`src/bin/hopf-train.rs`) runs the script's loop on the gated parts: corpus stream (D), model and step (G1, G2), exporter (G3). B1, B2, B4 and B5 are fixed; B3 is `--b3`. The first run starts from the reference's own full-size init (`parity_ref.py --full`, `torch.manual_seed(1234)`). Checkpoints go to `<out>.ckpt/` (params, AdamW moments and step counts, corpus position), are swapped in atomically, and are checked against the run arguments on `--resume`. The `.uor-r4.bin` is exported at every save.
 - **Probe, wick 4090, sharing the GPU with the running Python job (11 GB in use):** exp-hopf-moe-380m (403.0M parameters), f32, micro-batch 1x1024, accumulation 4. Steps 1 and 2 ran at 1,777 and 1,855 tok/s with ce 10.89 (ln 49152 = 10.80). Step 3 stopped with `CUDA_ERROR_OUT_OF_MEMORY`. Weights, gradients and Adam moments take about 8 GB, the per-pass ternary weight copies 1.6 GB, plus activations and logits, inside the roughly 13.5 GB left. A leak was ruled out: `backward()` returns detached gradients, and removing every detach still passes G2. The trainer now refuses an optimizer state that tracks a graph.
 - Not measured yet: throughput on a GPU of its own, and the reference configuration (4x1024, accumulation 8). Python does that configuration in 11 GB with bf16 autocast and activation checkpointing; this trainer has neither yet (B6 and the bf16 note under G2).
+
+## Speed work (8 Dec 2026)
+
+- **Measured first** (nsys on a rented RTX 4090, the wick configuration 2x1024, B3, TF32): the three fused attention kernels took 65% of GPU time (`attn_bwd_q` alone 36%, 12.8 ms a call). An H100 ran the old code at 2,630–2,790 tok/s, the same as the 4090.
+- **Attention.** `tsallis_attn` now computes q·kᵀ and p·V as batched matrix products. A row kernel (`tsallis_rows_fwd`/`_bwd` in `src/attn.cu`) does the Tsallis-16 step, its exact backward and the division by √D. The old fused op stays as `tsallis_attn_fused`.
+  - **Gate:** `hopf-parity attn` (2x12x1024x64, GQA 12/4) gives out max|d| 9.5e-7 (bar 1e-5) and dq/dk/dv relative L2 4.2e-7/1.1e-6/1.1e-6 (bar 1e-4). Forward plus backward takes 8.0 ms, against 24.4 ms fused.
+- **MoE.** Experts that received tokens are sorted by load and cut into groups padded within 15% of their real rows. Each group runs one batched product per projection over its stacked ternary weights. Gather and combine are deterministic kernels (`src/moe.cu`, `src/moe_ops.rs`) replacing `index_select`/`index_add`. Unused experts stay out of the graph, so AdamW still skips them, as torch does.
+  - Looser padding (35%, 70%) measured no faster and used more memory.
+- **Gates after the change:** G1 PASS and G2 PASS on tiny and tiny-b3. Tiny G2 worst per-step |Δce| is 2.4e-7.
+  - **Planted defect A:** drop `− g` in `tsallis_rows_bwd` → `G1 FAIL` (`grad.layers.0.k_proj.weight` rel 7.1e-1).
+  - **Planted defect B:** write `dw = 0` in `moe_combine_bwd_w` → `G1 FAIL` (`grad.embed.weight` rel 2.5e-3, every expert).
+  - After both restores and a rebuild: `G1 PASS`.
+- **Resume:** stop at step 10, then `--resume` to step 20. ce at steps 15 and 20 is 8.5746 and 8.1800, equal to the uninterrupted run.
+- **Throughput:** the same 4090 and configuration went from 2,670 to 4,050–4,180 tok/s, with peak memory 19.1 GB.
+  - What is left is host-side: about 15k kernel launches per micro-batch, each paying candle's zero-fill-and-add gradient accumulation, and one routing read per layer. The GPU is busy about half of each step.
