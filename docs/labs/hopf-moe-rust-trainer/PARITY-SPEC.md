@@ -90,11 +90,13 @@ changes silently.
 
 ## Fresh-context review of PR 4632 (8 Dec 2026)
 
-Six reviewers, each with only the spec, one slice of the diff at `b7bd09ed7` and the original script (`train_uor_r4_gpu.orig.py`, sha256 prefix `8f5e752f7dd2bcc4`), read the attention, MoE/model, optimizer/loop/resume, data stream, export/Studio kernels and parity gates. Attention, MoE/model and export were approved. The fixes below were made, each with a check that fails without it. Every check was rerun after the last restore and a forced rebuild: G1 and G2 PASS on tiny and tiny-b3, attn A/B PASS at scale 1 and 8, lib 9/9, hopf-train 1/1, G4 5/5.
+Six reviewers, each with only the spec, one slice of the diff at `b7bd09ed7` and the original script (`train_uor_r4_gpu.orig.py`, sha256 prefix `8f5e752f7dd2bcc4`), read the attention, MoE/model, optimizer/loop/resume, data stream, export/Studio kernels and parity gates. Attention, MoE/model and export were approved. The fixes below were made, each with a check that fails without it. Every check was rerun after the last restore and a forced rebuild: G1 and G2 PASS on tiny and tiny-b3, attn A/B PASS at scale 1 and 8, lib 9/9, hopf-train 1/1, G4 5/5. A second fresh-context round read the fixes and found the two marked "Second round"; the same checks were rerun after those fixes.
 
 | Finding | Fix | Check, and its planted defect |
 |---|---|---|
-| A kill between the two renames of a checkpoint save left no `.ckpt` directory, so `--resume` panicked. No file was flushed to disk. | `Ckpt::complete` resumes from the live directory, or from a complete `.ckpt.tmp`, then `.ckpt.old`. A directory counts only if it has `state.json`, which is written and flushed last. Every file and both directories are fsynced before the renames. | `resume_finds_a_complete_checkpoint_after_a_kill_between_renames`. Planted: search only the live directory → FAILED. |
+| A kill between the two renames of a checkpoint save left no `.ckpt` directory, so `--resume` panicked. No file was flushed to disk. | `Ckpt::complete` resumes from the live directory, or from a complete `.ckpt.tmp`, then `.ckpt.old`. A directory counts only if it has `state.json`, which is written last, as `state.json.part` renamed into place once flushed. Every file and both directories are fsynced before the renames. | `resume_finds_a_complete_checkpoint_after_a_kill_between_renames`. Planted: search only the live directory → FAILED. |
+| Second round: resuming from a fallback did not move it back to the live path, so the next save's first step (deleting `.ckpt.tmp`) deleted the state the run had resumed from. | Resume promotes the fallback to the live path by rename. It refuses if a live directory exists without `state.json`, and leaves the fallback in place. | The same test, extended. Planted: promotion as a no-op → FAILED at the promote assertion. |
+| Second round: G2 counted a non-finite ce or aux, but not a non-finite gradient norm. | `grad_norm` joins the non-finite count. | — |
 | The B3 G2 gate passed a run whose loss became NaN: `f64::max` drops NaN, and the B3 amendment overrode the per-step result. G1's max-difference checks also dropped NaN. | `diff` and the G2 differences map NaN to infinity. Any non-finite ce or aux fails G2, and the B3 amendment cannot clear it. | Planted: ce = NaN after step 5 in the B3 run → `G2 FAIL: 45 steps`. |
 | `g4_ties_round_to_even` checked only the CPU path, and its "tie" weights were not ties. | New test `g4_weight_ties_round_to_even_on_gpu`: a block of 16 × 3.0 and 16 × ±1.0 has scale exactly 2.0, so each ±1.0 is an exact tie. It compares GPU bits and dequantized values with the CPU. | Planted: `rintf` → `roundf` in `w1_pack` → FAILED. |
 | The attention A/B ran only at score scale 1, which never reaches the clamp-to-zero region. | `hopf-parity attn --scale 8` is now part of the record. The output bar is 1e-5 × max(1, scale²): scores grow as about 8 × scale², and f32 rounding of q·k in two summation orders grows with them. At scale 8 the difference is 8.5e-5, gradients are within 8e-6 relative, and the bar is 6.4e-4. | Planted: no lower clamp in `tsallis_rows_fwd` → scale 1 PASS (9.5e-7), scale 8 FAIL (6.2). |
@@ -106,6 +108,8 @@ Six reviewers, each with only the spec, one slice of the diff at `b7bd09ed7` and
 **Kept as they are:**
 - `--stop-after` exits without saving. It is a benchmark flag, and a save would write 4.6 GB.
 - The `.bin` export was already atomic: it writes a temp file, then renames.
+- The live run's checkpoint has `embed.weight` of shape [49152, 768], so the new shape check accepts it.
+- Resume compares `data` as given. Pass `--data` exactly as the run that wrote the checkpoint did.
 
 **Recorded, not changed (decisions on the data stream; the live run already uses them):**
 - B1 pairs `messages[i]` with `turns[i]` using `zip`. If one list is longer, its extra entries are dropped.

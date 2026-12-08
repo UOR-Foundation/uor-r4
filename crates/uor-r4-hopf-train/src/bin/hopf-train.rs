@@ -75,6 +75,22 @@ impl Ckpt {
         .find(|d| d.join("state.json").is_file())
     }
 
+    /// Make a fallback checkpoint the live one before training resumes, so the next save (which
+    /// first deletes `.ckpt.tmp`) cannot delete the state the run resumed from.
+    fn promote(&self, from: &Path) -> std::io::Result<()> {
+        if from == self.dir {
+            return Ok(());
+        }
+        if self.dir.exists() {
+            return Err(std::io::Error::other(format!(
+                "{} exists without state.json; move it aside before --resume",
+                self.dir.display()
+            )));
+        }
+        std::fs::rename(from, &self.dir)?;
+        sync_parent(&self.dir)
+    }
+
     fn save(
         &self,
         model: &Model,
@@ -94,12 +110,16 @@ impl Ckpt {
         candle_core::safetensors::save(&params, tmp.join("params.safetensors"))?;
         let opt_steps = opt.save(&tmp.join("opt.safetensors"))?;
         let state = json!({ "step": step, "run": run, "opt_steps": opt_steps, "data": data });
-        std::fs::write(tmp.join("state.json"), serde_json::to_vec(&state)?)?;
-        // Flush every file and the directory before the renames, so a host crash cannot leave a
-        // renamed checkpoint with empty or partial files.
-        for name in ["params.safetensors", "opt.safetensors", "state.json"] {
+        // Flush every file before the renames, so a host crash cannot leave a renamed checkpoint
+        // with empty or partial files. state.json goes in last, by rename, so its presence means
+        // the directory is complete (what `complete` relies on).
+        for name in ["params.safetensors", "opt.safetensors"] {
             std::fs::File::open(tmp.join(name))?.sync_all()?;
         }
+        let part = tmp.join("state.json.part");
+        std::fs::write(&part, serde_json::to_vec(&state)?)?;
+        std::fs::File::open(&part)?.sync_all()?;
+        std::fs::rename(&part, tmp.join("state.json"))?;
         std::fs::File::open(&tmp)?.sync_all()?;
         let old = self.dir.with_extension("ckpt.old");
         let _ = std::fs::remove_dir_all(&old);
@@ -107,11 +127,16 @@ impl Ckpt {
             std::fs::rename(&self.dir, &old)?;
         }
         std::fs::rename(&tmp, &self.dir)?;
-        if let Some(parent) = self.dir.parent().filter(|p| !p.as_os_str().is_empty()) {
-            std::fs::File::open(parent)?.sync_all()?;
-        }
+        sync_parent(&self.dir)?;
         let _ = std::fs::remove_dir_all(&old);
         Ok(())
+    }
+}
+
+fn sync_parent(path: &Path) -> std::io::Result<()> {
+    match path.parent().filter(|p| !p.as_os_str().is_empty()) {
+        Some(parent) => std::fs::File::open(parent)?.sync_all(),
+        None => Ok(()),
     }
 }
 
@@ -179,6 +204,15 @@ fn main() -> ExitCode {
                 ckpt.dir.display()
             )
         });
+        if dir != ckpt.dir {
+            println!(
+                "[Resume] promoting {} to {}",
+                dir.display(),
+                ckpt.dir.display()
+            );
+            ckpt.promote(&dir).expect("promote checkpoint");
+        }
+        let dir = ckpt.dir.clone();
         let state: serde_json::Value = serde_json::from_slice(
             &std::fs::read(dir.join("state.json")).expect("checkpoint state"),
         )
@@ -329,9 +363,16 @@ mod tests {
         // A partial tmp (state.json not yet written) is skipped.
         std::fs::remove_file(tmp.join("state.json")).unwrap();
         assert_eq!(ckpt.complete(), Some(old.clone()));
-        // The live directory always wins.
-        complete(&ckpt.dir);
+        // Resuming from a fallback promotes it to the live path, so the next save's first step
+        // (deleting .ckpt.tmp) cannot delete the state the run resumed from.
+        complete(&tmp);
+        ckpt.promote(&tmp).unwrap();
+        assert!(ckpt.dir.join("state.json").is_file() && !tmp.exists());
         assert_eq!(ckpt.complete(), Some(ckpt.dir.clone()));
+        // A live directory without state.json is never overwritten by a promotion.
+        std::fs::remove_file(ckpt.dir.join("state.json")).unwrap();
+        assert_eq!(ckpt.complete(), Some(old.clone()));
+        assert!(ckpt.promote(&old).is_err() && old.join("state.json").is_file());
         std::fs::remove_dir_all(&base).unwrap();
     }
 }

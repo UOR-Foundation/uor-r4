@@ -225,8 +225,8 @@ fn g2(args: &[String]) -> ExitCode {
     let (model, stats, secs) = run(0.0);
     let rows = meta["rows"].as_array().unwrap();
     assert!(stats.len() == steps as usize && rows.len() == stats.len(), "G2 compares {} rust steps with {} reference rows", stats.len(), rows.len());
-    // A non-finite ce or aux fails G2 outright; the B3 amendment cannot clear it.
-    let nonfinite = stats.iter().filter(|s| !s.ce.is_finite() || !s.aux.is_finite()).count();
+    // A non-finite ce, aux or grad norm fails G2 outright; the B3 amendment cannot clear it.
+    let nonfinite = stats.iter().filter(|s| !s.ce.is_finite() || !s.aux.is_finite() || !s.grad_norm.is_finite()).count();
     let nan_inf = |x: f64| if x.is_nan() { f64::INFINITY } else { x };
     let mut fails = 0;
     let (mut worst_ce, mut worst_aux, mut worst_gn, mut early) = (0f64, 0f64, 0f64, 0f64);
