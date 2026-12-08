@@ -5,6 +5,10 @@ edition = "2021"
 publish = false
 description = "Rust/CUDA trainer for the sparse 4D Hopf-routed ternary MoE (UOR4 v2 .uor-r4.bin), parity-tested against train_uor_r4_gpu.py; training-only, no serving crate may depend on it"
 
+[[bin]]
+name = "hopf-train"
+required-features = ["cuda"]
+
 [features]
 default = []
 cuda = ["candle-core/cuda"]

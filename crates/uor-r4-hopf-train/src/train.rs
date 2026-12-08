@@ -50,6 +50,42 @@ impl Default for AdamW {
 }
 
 impl AdamW {
+    /// Writes the moments to `path` (safetensors, keys `m.<name>` and `v.<name>`); returns the
+    /// per-parameter step counts, which go in the checkpoint's JSON.
+    pub fn save(&self, path: &std::path::Path) -> Result<BTreeMap<String, u64>> {
+        let mut map = std::collections::HashMap::new();
+        for (k, s) in &self.state {
+            map.insert(format!("m.{k}"), s.m.clone());
+            map.insert(format!("v.{k}"), s.v.clone());
+        }
+        candle_core::safetensors::save(&map, path)?;
+        Ok(self
+            .state
+            .iter()
+            .map(|(k, s)| (k.clone(), s.step))
+            .collect())
+    }
+
+    pub fn load(
+        &mut self,
+        path: &std::path::Path,
+        steps: &BTreeMap<String, u64>,
+        dev: &candle_core::Device,
+    ) -> Result<()> {
+        let mut map = candle_core::safetensors::load(path, dev)?;
+        self.state.clear();
+        for (k, &step) in steps {
+            let m = map
+                .remove(&format!("m.{k}"))
+                .ok_or_else(|| candle_core::Error::Msg(format!("checkpoint lacks m.{k}")))?;
+            let v = map
+                .remove(&format!("v.{k}"))
+                .ok_or_else(|| candle_core::Error::Msg(format!("checkpoint lacks v.{k}")))?;
+            self.state.insert(k.clone(), Moments { m, v, step });
+        }
+        Ok(())
+    }
+
     pub fn step(&mut self, model: &Model, grads: &BTreeMap<String, Tensor>, lr: f64) -> Result<()> {
         for (name, g) in grads {
             let p = &model.vars[name];
@@ -66,8 +102,13 @@ impl AdamW {
             };
             st.step += 1;
             let decayed = (p.as_tensor() * (1.0 - lr * self.weight_decay))?;
-            st.m = (&st.m + ((g - &st.m)? * (1.0 - self.beta1))?)?; // lerp, weight < 0.5 branch
-            st.v = ((&st.v * self.beta2)? + (g.sqr()? * (1.0 - self.beta2))?)?;
+            st.m = (&st.m + ((g - &st.m)? * (1.0 - self.beta1))?)?.detach(); // lerp, weight < 0.5 branch
+            st.v = ((&st.v * self.beta2)? + (g.sqr()? * (1.0 - self.beta2))?)?.detach();
+            // Guard: a moment that tracked ops would keep past steps' graphs alive. candle's backward
+            // returns detached gradients today (checked 8 Dec: removing every detach still passes G2).
+            if st.m.track_op() || st.v.track_op() || g.track_op() {
+                candle_core::bail!("optimizer state for {name} still tracks a graph");
+            }
             let bc1 = 1.0 - self.beta1.powi(st.step as i32);
             let bc2 = 1.0 - self.beta2.powi(st.step as i32);
             let denom = ((st.v.sqrt()? / bc2.sqrt())? + self.eps)?;
@@ -92,7 +133,7 @@ pub fn clip_grad_norm(grads: &mut BTreeMap<String, Tensor>, max_norm: f64) -> Re
         .to_scalar::<f32>()? as f64;
     let coef = (max_norm / (total + 1e-6)).min(1.0);
     for g in grads.values_mut() {
-        *g = (&*g * coef)?;
+        *g = (&*g * coef)?.detach();
     }
     Ok(total)
 }
@@ -128,8 +169,8 @@ pub fn train_step(
         for (name, var) in &model.vars {
             if let Some(g) = gs.get(var) {
                 let acc = match grads.remove(name) {
-                    Some(a) => (a + g)?,
-                    None => g.clone(),
+                    Some(a) => (a + g.detach())?.detach(),
+                    None => g.detach(),
                 };
                 grads.insert(name.clone(), acc);
             }
