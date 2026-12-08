@@ -41,8 +41,14 @@ fn isqrt(n: u128) -> u128 {
 
 /// `x / sqrt(mean(x^2) + eps) * w`, all Q16.
 pub fn rms_norm(x: &[i64], w: &[i32], eps_q32: i128, out: &mut [i64]) {
+    rms_norm_sh(x, w, eps_q32, 0, out);
+}
+
+/// As `rms_norm` for an input held with `sh` extra fraction bits (Q(16+sh)); the output is Q16. The ratio
+/// `x / rms` does not depend on the input scale, so only `eps` moves.
+pub fn rms_norm_sh(x: &[i64], w: &[i32], eps_q32: i128, sh: u32, out: &mut [i64]) {
     let ss: i128 = x.iter().map(|&v| i128::from(v) * i128::from(v)).sum();
-    let ms = ss / x.len() as i128 + eps_q32;
+    let ms = ss / x.len() as i128 + (eps_q32 << (2 * sh));
     let rms = (isqrt(ms as u128) as i64).max(1);
     for ((o, &v), &g) in out.iter_mut().zip(x).zip(w) {
         let q = (i128::from(v) << 20) / i128::from(rms);
@@ -59,6 +65,14 @@ pub fn rgate(z: i64) -> i64 {
 /// `x * rgate(x)` in Q16.
 pub fn rswish(x: i64) -> i64 {
     ((i128::from(x) * i128::from(rgate(x)) + (1 << 15)) >> 16) as i64
+}
+
+/// `x * rgate(x)` as a Q32 value from a Q16 `x`. `rswish` is close to `x^3` for small `x`, so the Q16 result of
+/// `rswish` rounds most of the signal away (a measured 44% error on a trained model); the products that follow
+/// keep these extra 16 bits.
+pub fn rswish_hi(x: i64) -> i128 {
+    let z2 = i128::from(x) * i128::from(x);
+    ((i128::from(x) << 16) * z2) / (z2 + (1i128 << 32))
 }
 
 /// Threads a ternary layer may split its rows over (1 = none). Set once by the binary.
@@ -79,8 +93,13 @@ pub struct Ternary {
 impl Ternary {
     /// `out = W_ternary * quant8(norm(x)) * scale`, Q16 in and out. `scratch` holds the normed input.
     pub fn forward(&self, x: &[i64], scratch: &mut Vec<i64>, out: &mut [i64]) {
+        self.forward_sh(x, 0, scratch, out);
+    }
+
+    /// As `forward` for an input with `sh` extra fraction bits (the input norm absorbs the scale).
+    pub fn forward_sh(&self, x: &[i64], sh: u32, scratch: &mut Vec<i64>, out: &mut [i64]) {
         scratch.resize(self.n_in, 0);
-        rms_norm(x, &self.norm_w, EPS_LAYER_Q32, scratch);
+        rms_norm_sh(x, &self.norm_w, EPS_LAYER_Q32, sh, scratch);
         let m = scratch.iter().map(|v| v.abs()).max().unwrap_or(0).max(1);
         let mut planes = vec![0u64; 8 * self.words];
         for (j, &v) in scratch.iter().enumerate() {
@@ -293,20 +312,44 @@ impl Model {
             layer.i_proj.forward(&x, &mut scratch, &mut a);
             layer.f_proj.forward(&x, &mut scratch, &mut b);
             layer.g_proj.forward(&x, &mut scratch, &mut c);
+            if li == 0 {
+                DUMP.with(|dd| {
+                    let mut dd = dd.borrow_mut();
+                    dd.push((1003, a.clone()));
+                    dd.push((1004, b.clone()));
+                    dd.push((1005, c.clone()));
+                });
+            }
             for j in 0..d {
                 let mut f = rgate(b[j]);
                 if let Some(lb) = &layer.lb {
                     let lo = i64::from(lb[j]);
                     f = lo + (((ONE - lo) * f) >> 16);
                 }
-                let i = (rswish(a[j]) * (ONE - f)) >> 16;
+                let i = ((rswish_hi(a[j]) * i128::from(ONE - f) + (1 << 31)) >> 32) as i64;
                 hs[j] = ((f * hs[j]) >> 16) + i;
             }
-            rms_norm(&c, &layer.g_norm, EPS_BLOCK_Q32, &mut a);
-            for j in 0..d {
-                b[j] = (a[j] * rswish(hs[j])) >> 16;
+            if li == 0 {
+                DUMP.with(|dd| dd.borrow_mut().push((1008, hs.clone())));
             }
-            layer.o_proj.forward(&b, &mut scratch, &mut c);
+            rms_norm(&c, &layer.g_norm, EPS_BLOCK_Q32, &mut a);
+            if li == 0 {
+                DUMP.with(|dd| {
+                    let mut dd = dd.borrow_mut();
+                    dd.push((1009, a.clone()));
+                    dd.push((1010, hs.iter().map(|&x| (rswish_hi(x) >> 16) as i64).collect()));
+                });
+            }
+            for j in 0..d {
+                b[j] = ((i128::from(a[j]) * rswish_hi(hs[j]) + (1 << 15)) >> 16) as i64;
+            }
+            if li == 0 {
+                DUMP.with(|dd| dd.borrow_mut().push((1007, b.iter().map(|&v| v >> 16).collect())));
+            }
+            layer.o_proj.forward_sh(&b, 16, &mut scratch, &mut c);
+            if li == 0 {
+                DUMP.with(|dd| dd.borrow_mut().push((1006, c.clone())));
+            }
             for j in 0..d {
                 h[j] += c[j];
             }
@@ -319,14 +362,15 @@ impl Model {
                 rd.k.forward(if shift { &st.prev[li] } else { &x }, &mut scratch, &mut k);
                 st.prev[li].clone_from(&x);
                 st.kv[li].push((k, v));
-                // Scores in Q16: (q . k) is Q32, times the Q32 multiplier is Q64, shifted down to Q16.
+                // Scores: (q . k) is Q32, times the Q32 multiplier is Q64, shifted down to Q24 below (squares are Q48).
                 let mut w2: Vec<i128> = Vec::with_capacity(st.kv[li].len());
                 for (kj, _) in &st.kv[li] {
                     let dot: i128 = q.iter().zip(kj).map(|(&a, &b)| i128::from(a) * i128::from(b)).sum();
-                    let s = (dot * i128::from(scale)) >> 48;
+                    // Q24 scores (not Q16): with a small gain the scores are far below one Q16 step.
+                    let s = (dot * i128::from(scale)) >> 40;
                     w2.push(if s > 0 { s * s } else { 0 });
                 }
-                let den: i128 = w2.iter().sum::<i128>() + EPS_BLOCK_Q32;
+                let den: i128 = w2.iter().sum::<i128>() + (EPS_BLOCK_Q32 << 16);
                 for j in 0..d {
                     let num: i128 = w2.iter().zip(&st.kv[li]).map(|(&w, (_, vj))| w * i128::from(vj[j])).sum();
                     b[j] = (num / den) as i64;
@@ -340,9 +384,9 @@ impl Model {
             rms_norm(&h, &layer.mlp_norm, EPS_BLOCK_Q32, &mut x);
             layer.gate_proj.forward(&x, &mut scratch, &mut gy);
             for j in 0..self.inter {
-                z[j] = (rswish(gy[j]) * gy[self.inter + j]) >> 16;
+                z[j] = ((rswish_hi(gy[j]) * i128::from(gy[self.inter + j]) + (1 << 15)) >> 16) as i64;
             }
-            layer.down_proj.forward(&z, &mut scratch, &mut c);
+            layer.down_proj.forward_sh(&z, 16, &mut scratch, &mut c);
             for j in 0..d {
                 h[j] += c[j];
             }

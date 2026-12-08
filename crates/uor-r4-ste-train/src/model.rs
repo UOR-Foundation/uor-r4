@@ -58,6 +58,29 @@ impl Rng {
 
 pub type Params = Vec<(String, Var)>;
 
+thread_local! {
+    static CUR_LAYER: std::cell::Cell<usize> = const { std::cell::Cell::new(0) };
+}
+
+/// `UOR_DUMP` path, read once.
+fn dump_path() -> Option<&'static str> {
+    static P: std::sync::OnceLock<Option<String>> = std::sync::OnceLock::new();
+    P.get_or_init(|| std::env::var("UOR_DUMP").ok()).as_deref()
+}
+
+/// Debug (`UOR_DUMP`): append `tag` (u32) and the tensor as f32 to the dump file.
+fn dump(tag: usize, t: &Tensor) -> Result<()> {
+    if let Some(dp) = dump_path() {
+        use std::io::Write;
+        let mut f = std::fs::OpenOptions::new().create(true).append(true).open(dp)?;
+        f.write_all(&(tag as u32).to_le_bytes())?;
+        for v in t.flatten_all()?.to_dtype(DType::F32)?.to_vec1::<f32>()? {
+            f.write_all(&v.to_le_bytes())?;
+        }
+    }
+    Ok(())
+}
+
 fn new_var(name: &str, data: Vec<f64>, shape: &[usize], dt: DType, dev: &Device, ps: &mut Params) -> Result<Var> {
     let t = Tensor::from_vec(data, shape, &Device::Cpu)?.to_dtype(dt)?.to_device(dev)?;
     let v = Var::from_tensor(&t)?;
@@ -187,14 +210,39 @@ struct Mixer {
 impl Mixer {
     fn forward(&self, x: &Tensor, lb: Option<&Tensor>, mode: Mode, rec: Rec) -> Result<Tensor> {
         let i = self.i_proj.forward(x, mode)?;
-        let mut f = rgate(&self.f_proj.forward(x, mode)?)?;
+        let f_raw = self.f_proj.forward(x, mode)?;
+        let dbg = dump_path().is_some() && CUR_LAYER.with(|c| c.get()) == 0;
+        if dbg {
+            dump(1003, &i)?;
+            dump(1004, &f_raw)?;
+        }
+        let mut f = rgate(&f_raw)?;
         if let Some(lb) = lb {
             f = f.broadcast_mul(&lb.affine(-1.0, 1.0)?)?.broadcast_add(lb)?;
         }
         let i = (rswish(&i)? * f.affine(-1.0, 1.0)?)?;
         let o = recurrence(&f, &i, rec)?;
-        let o = (self.g_norm.forward(&self.g_proj.forward(x, mode)?)? * rswish(&o)?)?;
-        self.o_proj.forward(&o, mode)
+        if dbg {
+            dump(1008, &o)?;
+        }
+        let g_raw = self.g_proj.forward(x, mode)?;
+        if dbg {
+            dump(1005, &g_raw)?;
+        }
+        let gn = self.g_norm.forward(&g_raw)?;
+        if dbg {
+            dump(1009, &gn)?;
+            dump(1010, &rswish(&o)?)?;
+        }
+        let o = (gn * rswish(&o)?)?;
+        if dbg {
+            dump(1007, &o)?;
+        }
+        let out = self.o_proj.forward(&o, mode)?;
+        if dbg {
+            dump(1006, &out)?;
+        }
+        Ok(out)
     }
 }
 
@@ -225,6 +273,8 @@ pub struct ReadHead {
     /// `UOR_READ_SHIFT=1`: the key is computed from the previous position's input (induction-style, Olsson et al.
     /// arXiv 2209.11895), so the key at a value position is the token before it.
     shift: bool,
+    /// The causal 0/1 mask for the last window length, built once instead of every layer every step.
+    mask: RefCell<Option<(usize, Tensor)>>,
 }
 
 impl ReadHead {
@@ -241,13 +291,21 @@ impl ReadHead {
         let k = self.k.forward(&kin, mode)?;
         let v = self.v.forward(&xn, mode)?;
         let s = (q.matmul(&k.transpose(1, 2)?.contiguous()?)? * (self.gain / (self.d as f64).sqrt()))?;
-        let mut m = vec![0f32; t * t];
-        for i in 0..t {
-            for j in 0..=i {
-                m[i * t + j] = 1.0;
+        let cached = self.mask.borrow().as_ref().filter(|(n, _)| *n == t).map(|(_, m)| m.clone());
+        let mask = match cached {
+            Some(m) => m,
+            None => {
+                let mut m = vec![0f32; t * t];
+                for i in 0..t {
+                    for j in 0..=i {
+                        m[i * t + j] = 1.0;
+                    }
+                }
+                let m = Tensor::from_vec(m, (t, t), x.device())?.to_dtype(x.dtype())?;
+                *self.mask.borrow_mut() = Some((t, m.clone()));
+                m
             }
-        }
-        let mask = Tensor::from_vec(m, (t, t), x.device())?.to_dtype(x.dtype())?;
+        };
         let w = s.relu()?.sqr()?.broadcast_mul(&mask)?;
         let den = (w.sum_keepdim(D::Minus1)? + 1e-6)?;
         self.o.forward(&w.broadcast_div(&den)?.matmul(&v)?, mode)
@@ -324,6 +382,7 @@ impl Model {
                     d,
                     gain: std::env::var("UOR_READ_GAIN").ok().and_then(|v| v.parse().ok()).unwrap_or(1.0),
                     shift: std::env::var("UOR_READ_SHIFT").map_or(false, |v| v == "1"),
+                    mask: RefCell::new(None),
                 })
             } else {
                 None
@@ -354,6 +413,7 @@ impl Model {
         let lb = p2.broadcast_div(&p2.sum_keepdim(0)?)?;
         let lb = lb.cumsum(0)?.broadcast_sub(&lb.narrow(0, 0, 1)?)?;
         for (l, blk) in self.blocks.iter().enumerate() {
+            CUR_LAYER.with(|c| c.set(l));
             let bound = if l > 0 { Some(lb.narrow(0, l, 1)?.squeeze(0)?) } else { None };
             let a = blk.attn.forward(&blk.attn_norm.forward(&h)?, bound.as_ref(), mode, rec)?;
             let mut res = (a + &h)?;
@@ -362,16 +422,11 @@ impl Model {
                 res = (&res + r.forward(&res, mode)?)?;
             }
             h = (&res + blk.mlp.forward(&blk.mlp_norm.forward(&res)?, mode)?)?;
-            if let Ok(dp) = std::env::var("UOR_DUMP") {
-                // Debug: `res` (tag layer*10+1) and the block output (layer*10+2) as u32 tag + [T, d] f32, appended.
-                use std::io::Write;
-                let mut f = std::fs::OpenOptions::new().create(true).append(true).open(&dp)?;
-                for (tag, t) in [(l * 10, &res0), (l * 10 + 1, &res), (l * 10 + 2, &h)] {
-                    f.write_all(&(tag as u32).to_le_bytes())?;
-                    for v in t.flatten_all()?.to_dtype(DType::F32)?.to_vec1::<f32>()? {
-                        f.write_all(&v.to_le_bytes())?;
-                    }
-                }
+            if dump_path().is_some() {
+                // Debug: after the mixer (layer*10), after the read (+1), after the block (+2).
+                dump(l * 10, &res0)?;
+                dump(l * 10 + 1, &res)?;
+                dump(l * 10 + 2, &h)?;
             }
         }
         self.lm_head.forward(&self.norm.forward(&h)?, mode)
