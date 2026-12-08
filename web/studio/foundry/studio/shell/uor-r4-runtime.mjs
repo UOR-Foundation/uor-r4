@@ -637,6 +637,53 @@ function readerSource(entry = NATIVE_READER_MODEL) {
   return null;
 }
 
+// The files of one model load. Those from another origin are kept in this browser's Cache Storage
+// once the engine has accepted them, under their SHA-256, and read from there the next time. Files
+// on this origin or on loopback are not kept. Without Cache Storage every file is fetched.
+const MODEL_FILE_CACHE = 'uor-r4-model-files';
+
+function openModelFiles(entry, { remote, reuseKept }) {
+  const prefix = `https://model-files.invalid/${entry.id}/`;
+  const usable = remote && Boolean(globalThis.caches);
+  const toKeep = new Map();
+  let reused = 0;
+  return {
+    reusedAny: () => reused > 0,
+    reusedAll: () => reused > 0 && toKeep.size === 0,
+    async open(url, sha256, signal) {
+      if (usable && reuseKept) {
+        try {
+          const kept = await (await globalThis.caches.open(MODEL_FILE_CACHE)).match(prefix + sha256);
+          if (kept) {
+            reused += 1;
+            return kept;
+          }
+        } catch {}
+      }
+      if (usable) toKeep.set(sha256, null);
+      return fetch(url, { signal });
+    },
+    // Copies a fetched file, because loading hands its buffer to the worker.
+    copy(sha256, bytes) {
+      if (toKeep.has(sha256)) toKeep.set(sha256, new Blob([bytes]));
+    },
+    // Called once the engine has accepted the files. Drops what an earlier version of the model left.
+    async keep() {
+      try {
+        if (!toKeep.size) return;
+        const cache = await globalThis.caches.open(MODEL_FILE_CACHE);
+        for (const { url } of await cache.keys()) {
+          const sha256 = url.startsWith(prefix) ? url.slice(prefix.length) : null;
+          if (sha256 && sha256 !== entry.artifact_sha256 && sha256 !== entry.tokenizer_sha256) await cache.delete(url);
+        }
+        for (const [sha256, blob] of toKeep) await cache.put(prefix + sha256, new Response(blob));
+      } catch {
+        // No room, or storage is refused: the next load fetches the files again.
+      }
+    },
+  };
+}
+
 function ensureReaderWorker() {
   if (readerWorker) return readerWorker;
   const w = new Worker(new URL('./uor/js/uor_model_worker.js', BASE), { type: 'module' });
@@ -696,8 +743,8 @@ function callReaderWorker(action, payload, expectAction, transfer = []) {
 
 // Reads one file. With `size` given, the body fills one buffer of that size as it arrives, so a
 // 122 MB artifact is held once, and a body of any other length is refused.
-async function fetchReaderBytes(url, { signal, size, onBytes } = {}) {
-  const resp = await fetch(url, { signal });
+async function fetchReaderBytes(files, url, sha256, { signal, size, onBytes } = {}) {
+  const resp = await files.open(url, sha256, signal);
   if (!resp.ok) throw new Error(`UOR-R4 question reader: HTTP ${resp.status} for ${url}`);
   if (!size || !resp.body?.getReader) return new Uint8Array(await resp.arrayBuffer());
   const bytes = new Uint8Array(size);
@@ -723,7 +770,7 @@ async function sha256HexOf(bytes) {
   return Array.from(digest, (b) => b.toString(16).padStart(2, '0')).join('');
 }
 
-async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false } = {}) {
+async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false, reuseKept = true } = {}) {
   const fullModelId = toFullModelId(entry.id);
   const source = readerSource(entry);
   if (!source) {
@@ -737,6 +784,7 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
     mirrorBaseUrl: source.mirrorBaseUrl,
     allowOffOriginHydration,
   });
+  const files = openModelFiles(entry, { remote: !isLocalSource, reuseKept });
   loadedModelId = null;
   loadedCapabilities = null;
   loadedHydrationProvenance = null;
@@ -744,13 +792,13 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
   notifyProgress({ ...progress, phase: 'hydrating', percent: 0, packsDone: 0, piecesDone: 0, bytesLoaded: 0, cached: false });
   try {
     // The small tokenizer is checked before the 122 MB artifact is asked for.
-    const tokenizerBytes = await fetchReaderBytes(source.tokenizerUrl, { signal });
+    const tokenizerBytes = await fetchReaderBytes(files, source.tokenizerUrl, entry.tokenizer_sha256, { signal });
     // A different tokenizer would turn the same words into different prompt ids without any error.
     if ((await sha256HexOf(tokenizerBytes)) !== entry.tokenizer_sha256) {
       throw new Error('UOR-R4 question reader: the tokenizer file is not the listed one');
     }
     const tokenizerArtifact = JSON.parse(new TextDecoder().decode(tokenizerBytes));
-    const bytes = await fetchReaderBytes(source.artifactUrl, {
+    const bytes = await fetchReaderBytes(files, source.artifactUrl, entry.artifact_sha256, {
       signal,
       size: entry.size_bytes,
       onBytes: (loaded) =>
@@ -759,6 +807,8 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
     if (bytes.byteLength !== entry.size_bytes) {
       throw new Error(`UOR-R4 question reader: read ${bytes.byteLength} bytes, the artifact has ${entry.size_bytes}`);
     }
+    files.copy(entry.tokenizer_sha256, tokenizerBytes);
+    files.copy(entry.artifact_sha256, bytes);
     // The worker hashes the bytes and refuses any artifact but this one; the engine then checks
     // the reader and parent bindings in the header.
     const resp = await callReaderWorker(
@@ -804,6 +854,9 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
         }
       }
     }
+    const cached = files.reusedAll();
+    const cacheBackend = cached ? 'browser' : 'network';
+    files.keep();
     loadedHydrationProvenance = {
       modelId: fullModelId,
       manifestUrl: source.artifactUrl,
@@ -812,22 +865,22 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
       sourceOrigin: new URL(source.artifactUrl, globalThis.location?.href || 'http://127.0.0.1/').origin,
       sameOriginOrLoopback: isLocalSource,
       offOriginConsentGranted: isLocalSource ? null : offOriginUrls.every((u) => hasOffOriginConsent(u, fullModelId)),
-      cacheBackend: 'network',
+      cacheBackend,
       reusedMount: false,
       containerSha256: entry.artifact_sha256,
       sha256Verified: true,
       recoveredPieces: [],
       loadedAt: new Date().toISOString(),
     };
-    notifyProgress({ ...progress, phase: 'ready', percent: 100, packsDone: 1, piecesDone: 1, bytesLoaded: entry.size_bytes, cached: false });
+    notifyProgress({ ...progress, phase: 'ready', percent: 100, packsDone: 1, piecesDone: 1, bytesLoaded: entry.size_bytes, cacheBackend, cached });
     return {
       modelId: fullModelId,
       capabilities: loadedCapabilities,
       sha256: entry.artifact_sha256,
       bytes: entry.size_bytes,
-      cacheBackend: 'network',
+      cacheBackend,
       recoveredPieces: [],
-      cached: false,
+      cached,
       hydrationProvenance: loadedHydrationProvenance,
     };
   } catch (err) {
@@ -837,6 +890,10 @@ async function loadReaderEntry(entry, { signal, allowOffOriginHydration = false 
     loadedModelId = null;
     loadedCapabilities = null;
     loadedHydrationProvenance = null;
+    if (files.reusedAny() && err?.name !== 'AbortError') {
+      // A kept file may be damaged: fetch them all once.
+      return loadReaderEntry(entry, { signal, allowOffOriginHydration, reuseKept: false });
+    }
     notifyProgress({ modelId: fullModelId, phase: 'error', error: String(err?.message || err) });
     throw err;
   }
@@ -958,8 +1015,8 @@ function callButterflyV4Worker(action, payload, expectAction, transfer = [], { o
   }).finally(() => signal?.removeEventListener('abort', onAbort));
 }
 
-async function fetchButterflyV4Bytes(url, { signal, size } = {}) {
-  const resp = await fetch(url, { signal });
+async function fetchButterflyV4Bytes(files, url, sha256, { signal, size } = {}) {
+  const resp = await files.open(url, sha256, signal);
   if (!resp.ok) throw new Error(`UOR-R4 Butterfly V4: HTTP ${resp.status} for ${url}`);
   const bytes = new Uint8Array(await resp.arrayBuffer());
   if (size && bytes.byteLength !== size) {
@@ -968,7 +1025,7 @@ async function fetchButterflyV4Bytes(url, { signal, size } = {}) {
   return bytes;
 }
 
-async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = false } = {}) {
+async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = false, reuseKept = true } = {}) {
   // Whatever Butterfly model was loaded goes first, so a refusal below leaves no stale worker or entry.
   releaseButterflyV4Worker();
   const fullModelId = toFullModelId(entry.id);
@@ -985,6 +1042,7 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
     mirrorBaseUrl: source.mirrorBaseUrl,
     allowOffOriginHydration,
   });
+  const files = openModelFiles(entry, { remote: !isLocalSource, reuseKept });
   loadedModelId = null;
   loadedCapabilities = null;
   loadedHydrationProvenance = null;
@@ -995,13 +1053,15 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
     const fetches = new AbortController();
     const fetchSignal = signal ? AbortSignal.any([signal, fetches.signal]) : fetches.signal;
     const [tokenizer, checkpoint] = await Promise.all([
-      fetchButterflyV4Bytes(source.tokenizerUrl, { signal: fetchSignal }),
-      fetchButterflyV4Bytes(source.artifactUrl, { signal: fetchSignal, size: entry.size_bytes }),
+      fetchButterflyV4Bytes(files, source.tokenizerUrl, entry.tokenizer_sha256, { signal: fetchSignal }),
+      fetchButterflyV4Bytes(files, source.artifactUrl, entry.artifact_sha256, { signal: fetchSignal, size: entry.size_bytes }),
     ]).catch((err) => {
       // One file failed: do not go on downloading the other.
       fetches.abort();
       throw err;
     });
+    files.copy(entry.tokenizer_sha256, tokenizer);
+    files.copy(entry.artifact_sha256, checkpoint);
     // The engine binds both files to these pins and refuses either one on a mismatch.
     const resp = await callButterflyV4Worker(
       'load_model',
@@ -1037,6 +1097,9 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
         }
       }
     }
+    const cached = files.reusedAll();
+    const cacheBackend = cached ? 'browser' : 'network';
+    files.keep();
     loadedHydrationProvenance = {
       modelId: fullModelId,
       manifestUrl: source.artifactUrl,
@@ -1045,22 +1108,22 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
       sourceOrigin: new URL(source.artifactUrl, globalThis.location?.href || 'http://127.0.0.1/').origin,
       sameOriginOrLoopback: isLocalSource,
       offOriginConsentGranted: isLocalSource ? null : offOriginUrls.every((u) => hasOffOriginConsent(u, fullModelId)),
-      cacheBackend: 'network',
+      cacheBackend,
       reusedMount: false,
       containerSha256: entry.artifact_sha256,
       sha256Verified: true,
       recoveredPieces: [],
       loadedAt: new Date().toISOString(),
     };
-    notifyProgress({ ...progress, phase: 'ready', percent: 100, packsDone: 1, piecesDone: 1, bytesLoaded: entry.size_bytes, cached: false });
+    notifyProgress({ ...progress, phase: 'ready', percent: 100, packsDone: 1, piecesDone: 1, bytesLoaded: entry.size_bytes, cacheBackend, cached });
     return {
       modelId: fullModelId,
       capabilities: loadedCapabilities,
       sha256: entry.artifact_sha256,
       bytes: entry.size_bytes,
-      cacheBackend: 'network',
+      cacheBackend,
       recoveredPieces: [],
-      cached: false,
+      cached,
       hydrationProvenance: loadedHydrationProvenance,
     };
   } catch (err) {
@@ -1069,6 +1132,10 @@ async function loadButterflyV4Entry(entry, { signal, allowOffOriginHydration = f
     loadedCapabilities = null;
     loadedHydrationProvenance = null;
     loadedButterflyV4Entry = null;
+    if (files.reusedAny() && err?.name !== 'AbortError') {
+      // A kept file may be damaged: fetch them all once.
+      return loadButterflyV4Entry(entry, { signal, allowOffOriginHydration, reuseKept: false });
+    }
     notifyProgress({ modelId: fullModelId, phase: 'error', error: String(err?.message || err) });
     throw err;
   }

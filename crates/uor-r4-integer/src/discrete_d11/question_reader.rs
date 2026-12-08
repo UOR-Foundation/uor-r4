@@ -65,15 +65,19 @@ pub(super) fn read(
     let (reader_file, parent) = bytes[header_end..]
         .split_at_checked(reader_len)
         .ok_or_else(|| invalid("truncated question reader"))?;
-    if Sha256::digest(reader_file).as_slice() != read_role_digest(&envelope.reader_sha256)?
-        || Sha256::digest(parent).as_slice() != read_role_digest(&envelope.parent_sha256)?
+    let parent_digest = sha256_in_pieces(parent);
+    if sha256_in_pieces(reader_file) != read_role_digest(&envelope.reader_sha256)?
+        || parent_digest != read_role_digest(&envelope.parent_sha256)?
     {
         return Err(invalid("question reader or parent binding mismatch"));
     }
     let reader = Reader::from_bytes(reader_file)
         .map_err(|error| invalid(format!("question reader file: {error}")))?;
-    let mut model =
-        IntegerDiscreteModel::read_container(parent, ContainerSlot::QuestionReaderParent)?;
+    let mut model = IntegerDiscreteModel::read_hashed_container(
+        parent,
+        ContainerSlot::QuestionReaderParent,
+        Some(parent_digest),
+    )?;
     if reader.vocabulary != model.shape.vocabulary {
         return Err(invalid(
             "question reader and parent are over different vocabularies",
@@ -86,7 +90,7 @@ pub(super) fn read(
         reader: Arc::new(reader),
         sha256: envelope.reader_sha256,
     });
-    model.artifact_sha256 = hex::encode(Sha256::digest(bytes));
+    model.artifact_sha256 = hex::encode(sha256_in_pieces(bytes));
     Ok(model)
 }
 
@@ -254,6 +258,15 @@ pub(super) mod tests {
             ContainerSlot::QuestionReaderParent
         )
         .is_err());
+    }
+
+    #[test]
+    fn hashing_in_pieces_gives_the_sha256_of_the_whole() {
+        let bytes: Vec<u8> = (0..200_000u32).map(|i| ((i * 31) >> 3) as u8).collect();
+        for len in [0, 1, 65_535, 65_536, 65_537, 131_072, bytes.len()] {
+            let whole: [u8; 32] = Sha256::digest(&bytes[..len]).into();
+            assert_eq!(sha256_in_pieces(&bytes[..len]), whole, "{len} bytes");
+        }
     }
 
     #[test]

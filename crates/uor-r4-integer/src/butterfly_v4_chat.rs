@@ -10,7 +10,6 @@
 //! checked against.
 
 use crate::ordinary_p4::encode_discrete_messages_with_source;
-use sha2::{Digest, Sha256};
 use std::cell::RefCell;
 use uor_r4_native_vector::butterfly_rotor_v4::{
     ButterflyV4FastSession, ButterflyV4Model, ButterflyV4Prepared,
@@ -107,7 +106,7 @@ pub struct ChatModel {
 }
 
 fn sha256_hex(bytes: &[u8]) -> String {
-    hex::encode(Sha256::digest(bytes))
+    hex::encode(crate::discrete_d11::sha256_in_pieces(bytes))
 }
 
 impl ChatModel {
