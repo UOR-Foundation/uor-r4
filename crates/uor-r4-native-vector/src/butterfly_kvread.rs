@@ -727,6 +727,56 @@ pub fn kv_forward_rows(
     tok: u16,
     rows: Option<KvRowFilter<'_>>,
 ) -> Result<KvStepCache> {
+    kv_forward_internal(
+        kv,
+        mem,
+        x,
+        emb_row,
+        tok,
+        rows,
+        #[cfg(feature = "butterfly-research")]
+        None,
+    )
+}
+
+/// AR-011 research-only Q8 head-0 query-frame intervention (#4472): the genuine read
+/// (full visible-key scan, top-k, sparsemax, value combination, cursor and copy-vote
+/// bookkeeping) with head 0's query rotated by `frame`; every writer key stays fixed.
+#[cfg(feature = "butterfly-research")]
+pub fn kv_forward_reader_frame(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    frame: [i32; 4],
+) -> Result<KvStepCache> {
+    kv_forward_internal(kv, mem, x, emb_row, tok, None, Some(frame))
+}
+
+/// [`kv_forward_reader_frame`] with the session-row filter of [`kv_forward_rows`].
+#[cfg(feature = "butterfly-research")]
+pub fn kv_forward_rows_reader_frame(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    rows: Option<KvRowFilter<'_>>,
+    frame: [i32; 4],
+) -> Result<KvStepCache> {
+    kv_forward_internal(kv, mem, x, emb_row, tok, rows, Some(frame))
+}
+
+fn kv_forward_internal(
+    kv: &KvRead,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    rows: Option<KvRowFilter<'_>>,
+    #[cfg(feature = "butterfly-research")] reader_frame: Option<[i32; 4]>,
+) -> Result<KvStepCache> {
     let step = mem.steps;
     mem.steps += 1;
     let x_trunk = x.to_vec();
@@ -777,6 +827,15 @@ pub fn kv_forward_rows(
     let select = |h: usize, mem: &KvMemory| {
         let mut q = [0i32; KV_KEY_DIM];
         q.copy_from_slice(&q_out[h * KV_KEY_DIM..(h + 1) * KV_KEY_DIM]);
+        #[cfg(feature = "butterfly-research")]
+        if let Some(g) = reader_frame {
+            if h == 0 {
+                for lane in q.chunks_exact_mut(4) {
+                    let v = crate::butterfly_rotor::quat_mul_q15(g, [lane[0], lane[1], lane[2], lane[3]]);
+                    lane.copy_from_slice(&v);
+                }
+            }
+        }
         let keys = if h == 0 {
             &mem.keys
         } else {
