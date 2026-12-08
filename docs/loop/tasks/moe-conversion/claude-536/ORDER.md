@@ -59,7 +59,8 @@ Take one full-attention block and one DeltaNet block of the base. In each, repla
 
 Then round the weights to ternary with per-group scales, and repair each block by local distillation against the original block's output on real hidden states.
 
-- **G0 (can fail):** on 4,096 held-out hidden states, each converted block's output has relative L2 error ≤ 0.05 against the original.
+- **G0 (can fail):** on 4,096 held-out hidden states, each converted block's residual update has relative L2 error ≤ 0.05 against the original: ‖Δ_conv − Δ_ref‖₂ / ‖Δ_ref‖₂ ≤ 0.05, where Δ = block output − block input. The residual update is used instead of the full output, because the unchanged residual stream would make the full-output error look small. This is the stricter measure, fixed before any data was seen.
+- **Reference check, before G0 counts:** the unit's own bf16-weight reference forward of all 40 layers must reach a mean next-token cross-entropy ≤ 3.0 nats on held-out English text. The text is plain Project Gutenberg books: distillation trains on two books and is scored on a third. The base model has likely seen these books. For a check of the implementation that does not matter, since a wrong forward still lands far above the bar. A wrong implementation lands far above it; ln(248,320) ≈ 12.4 is chance.
   - Derivation: if each of 40 blocks adds independent relative error ε, the residual stream drifts by about ε√40 ≈ 6.3ε. At ε = 0.05 that is about 0.3. In the basis, ternary conversions with that much drift still recover after a short end-to-end repair. This derivation is a heuristic, and it is recorded as one.
 - **If G0 fails:** the report says which replacement holds the error up, and by how much. If no replacement form passes, the report says direct conversion under §3.2 may not work.
 
