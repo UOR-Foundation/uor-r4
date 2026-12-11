@@ -1,3 +1,8 @@
+<picture>
+  <source srcset="assets/readme-banner.webp" type="image/webp">
+  <img src="assets/readme-banner.png" alt="UOR-R4: Geometric language research, UOR Foundation" width="100%">
+</picture>
+
 <p align="center">
   <img src="docs/figures/start/hero-how-it-thinks.svg" alt="How UOR-R4 predicts the next word: text is cut into numbered pieces, placed as points on a geometric object, and read by rotating a few neighbours into one frame." width="100%">
 </p>
@@ -16,6 +21,10 @@ UOR-R4 is an open research project testing whether geometry and exact memory can
 [![Hugging Face](https://img.shields.io/badge/%F0%9F%A4%97-Hugging%20Face-ffcc4d)](https://huggingface.co/caseyallard/uor-r4-m1-model)
 
 [Documentation](docs/README.md) · [Research journal](docs/research/JOURNAL.md) · [Where we are](docs/start/where-we-are.md) · [Studio](https://uor-foundation.github.io/uor-r4/studio/) · [Research book](https://uor-foundation.github.io/uor-r4/)
+
+**Start here:** [Try the next-token predictor](#quick-start) to see the qualified M1 model in action, or [read the research status](#current-state) to understand what remains unproven.
+
+**Contents:** [At a glance](#at-a-glance) · [What this is](#what-this-is) · [Current state](#current-state) · [Quick start](#quick-start) · [How it works](#how-it-works) · [Repository map](#repository-map) · [Contributing](#contributing) · [Citation and license](#citation-and-license) · [Contributors](#contributors)
 
 ## At a glance
 
