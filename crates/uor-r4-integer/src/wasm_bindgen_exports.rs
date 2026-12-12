@@ -190,7 +190,7 @@ pub fn reply_butterfly_v4(handle: u32, messages: &[u8], cap: u32) -> Result<Stri
     crate::wasm_serve::wasm_bfy4_reply(handle, messages, cap).map_err(|e| JsError::new(&e))
 }
 
-/// Prefill chat messages (JSON bytes) and start a streamed reply on `handle`.
+/// Start a streamed reply to chat messages (JSON bytes) on `handle`; its batches feed the prompt.
 #[cfg(feature = "butterfly-v4-serving")]
 #[wasm_bindgen(js_name = startButterflyV4)]
 pub fn start_butterfly_v4(handle: u32, messages: &[u8], cap: u32) -> Result<String, JsError> {

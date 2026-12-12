@@ -27,6 +27,10 @@ export const stepButterflyV4Batch = (h, steps) => {
   need(h);
   if (!stream) throw new Error('no active Butterfly V4 streaming reply');
   if (globalThis.__failAt && stream.n >= globalThis.__failAt) throw new Error('step failed');
+  if (globalThis.__promptSteps > 0) {
+    globalThis.__promptSteps -= steps;
+    return JSON.stringify({ ids: [], bytes: [], done: false, stop: null });
+  }
   const k = Math.min(steps, stream.cap - stream.n);
   stream.n += k;
   const done = stream.n >= stream.cap;
@@ -49,6 +53,7 @@ async function startWorker() {
   let waiting = [];
   let receive;
   globalThis.__failAt = 0;
+  globalThis.__promptSteps = 0;
   globalThis.self = {
     addEventListener: (_type, fn) => { receive = fn; },
     postMessage: (message) => {
@@ -115,6 +120,21 @@ test('stop ends the named reply, keeps what it had, and the next reply runs', as
   assert.deepEqual([end.action, end.stop], ['generate_complete', 'cancelled']);
   assert.ok(end.tokenCount > 0 && end.tokenCount < 4000);
   assert.equal((await w.stub()).streaming(), false);
+  w.stream('B', 12);
+  assert.equal((await w.end('B')).tokenCount, 12);
+});
+
+// The engine feeds the prompt inside the batches, so a stop is read before the first token.
+test('stop during a long prompt ends the reply before any token', async () => {
+  const w = await startWorker();
+  await w.load('L');
+  globalThis.__promptSteps = 1e9;
+  w.stream('A');
+  await new Promise((done) => setTimeout(done, 5));
+  w.send('stop', 'S', { targetId: 'A' });
+  const end = await w.end('A');
+  assert.deepEqual([end.action, end.stop, end.tokenCount, end.fullText], ['generate_complete', 'cancelled', 0, '']);
+  globalThis.__promptSteps = 20;
   w.stream('B', 12);
   assert.equal((await w.end('B')).tokenCount, 12);
 });
