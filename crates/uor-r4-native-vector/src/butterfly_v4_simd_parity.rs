@@ -9,7 +9,7 @@ use crate::butterfly_rotor_v4::{ButterflyV4Config, ButterflyV4Model, ButterflyV4
 use crate::{Error, Result};
 
 /// How many kernels [`kernel_mismatch`] numbers, from 1.
-pub const KERNELS: u32 = 13;
+pub const KERNELS: u32 = 14;
 
 struct Rng(u64);
 
@@ -92,7 +92,7 @@ mod kernels {
             let n = lengths[round as usize % lengths.len()];
             // A butterfly over a clamped vector reaches 33 * ACT_CLAMP.
             let (x, y) = (rng.i32s(n, 33 * C), rng.i32s(n, 33 * C));
-            let (w, w2) = (rng.i16s(n), rng.i16s(n));
+            let w = rng.i16s(n);
             let max_abs = x.iter().map(|v| v.unsigned_abs()).max().unwrap_or(0);
             macro_rules! same {
                 ($number:expr, $got:expr, $want:expr) => {
@@ -102,7 +102,10 @@ mod kernels {
                 };
             }
 
-            same!(1, simd::norm2_and_max_abs(&x), (square_sum(&x), max_abs));
+            // The callers read the sum only when the maximum is at most ACT_CLAMP.
+            let held = rng.i32s(n, C);
+            let held_max = held.iter().map(|v| v.unsigned_abs()).max().unwrap_or(0);
+            same!(1, (simd::norm2_and_max_abs(&held), simd::norm2_and_max_abs(&x).1), ((square_sum(&held), held_max), max_abs));
             same!(2, simd::max_abs_i32(&x), max_abs);
 
             let scaled: Vec<i32> =
@@ -129,12 +132,13 @@ mod kernels {
                 x.iter().zip(&y).map(|(&a, &b)| narrow_clamp(i64::from(a) + i64::from(b))).collect();
             same!(6, out, want);
 
-            same!(7, simd::dot_i32_i16_raw(&x, &w), products(&x, &w).iter().sum::<i64>());
-            let rows = rng.i16s(4 * n);
-            let want: Vec<i64> = rows.chunks_exact(n).map(|r| products(&x, r).iter().sum()).collect();
-            same!(8, simd::dot_4_rows_i32_i16_raw(&x, &rows, n).to_vec(), want);
+            let mut halves = vec![0i16; 2 * n];
+            let want: i64 = products(&held, &w).iter().sum();
+            same!(7, simd::Split::new(&held, &mut halves).dot(&w), want);
+            let from = rng.next() as usize % n;
+            let want: i64 = products(&held[from..], &w[from..]).iter().sum();
+            same!(8, simd::Split::new(&held, &mut halves).slice(from..n).dot(&w[from..]), want);
 
-            let held = rng.i32s(n, C);
             let weight = (rng.next() % 32_769) as i32;
             let mut out = held.clone();
             simd::pkm_accumulate_row(&mut out, &w, weight);
@@ -145,17 +149,20 @@ mod kernels {
                 .collect();
             same!(9, out, want);
 
-            let mut acc = vec![7i64; n];
-            simd::shift_mix_accum(&mut acc, &w, &x, true);
-            simd::shift_mix_accum(&mut acc, &w2, &y, false);
-            let mixed: Vec<i64> =
-                products(&x, &w).iter().zip(products(&y, &w2)).map(|(a, b)| a + b).collect();
-            same!(10, acc, mixed);
+            // Eight taps of clamped values: the newest row, then seven of history.
+            let (hist, taps) = (rng.i32s(7 * n, C), rng.i16s(8 * n));
             let mut out = vec![0; n];
-            simd::shift_mix_finalize(&acc, &mut out);
-            let want: Vec<i32> =
-                mixed.iter().map(|&a| round_shift(a, 15).clamp(-C, C) as i32).collect();
-            same!(11, out, want);
+            simd::shift_mix(&held, &hist, &taps, &mut out);
+            let rows = [&held[..], &hist[..]].concat();
+            let want: Vec<i32> = (0..n)
+                .map(|d| {
+                    let acc: i64 = (0..8)
+                        .map(|t| i64::from(rows[t * n + d]) * i64::from(taps[t * n + d]))
+                        .sum();
+                    round_shift(acc, 15).clamp(-C, C) as i32
+                })
+                .collect();
+            same!(10, out, want);
 
             // The caller uses this kernel only under `max_abs * inv_rms < 2^47`.
             let limit = ((1u64 << 47) - 1) / u64::from(max_abs.max(1));
@@ -164,7 +171,26 @@ mod kernels {
             simd::rmsnorm_scale_i64(&x, &w, &mut out, inv_rms);
             let want: Vec<i32> =
                 products(&x, &w).iter().map(|&p| narrow_clamp(round_shift(p * inv_rms, 37))).collect();
-            same!(12, out, want);
+            same!(11, out, want);
+
+            // Rotor tangents: past the clamp, at it, and small enough for norms near 2^15.
+            let reach = [33 * C, 1 << 18, 1 << 15, 300][round as usize % 4];
+            let tangents = rng.i32s(16 * (n / 16 + 1), reach);
+            let mut norms = vec![0; tangents.len() / 4];
+            simd::unit_quat_norms(&tangents, &mut norms);
+            let want: Vec<i32> = tangents
+                .chunks_exact(4)
+                .map(|q| {
+                    let squares = q[1..].iter().map(|&v| i64::from(v.clamp(-(1 << 18), 1 << 18)).pow(2));
+                    ((1i64 << 30) + squares.sum::<i64>()).isqrt() as i32
+                })
+                .collect();
+            same!(13, norms, want);
+
+            let (q, key) = (rng.i32s(64, C), rng.i32s(64, C));
+            let (q, key): (&[i32; 64], &[i32; 64]) = ((&q[..]).try_into().unwrap(), (&key[..]).try_into().unwrap());
+            let want: i64 = q.iter().zip(key).map(|(&a, &b)| i64::from(a) * i64::from(b)).sum();
+            same!(14, simd::KeyQuery::new(q).dot(key), want);
 
             if n >= 2 && n.is_power_of_two() {
                 let stages = n.trailing_zeros() as usize;
@@ -173,7 +199,7 @@ mod kernels {
                 lifting(&mut want, &shears, &betas);
                 let mut out = held;
                 simd::butterfly_forward_noclamp(&mut out, &shears, &betas, n, stages);
-                same!(13, out, want);
+                same!(12, out, want);
             }
         }
         0
@@ -192,7 +218,8 @@ impl Fnv {
 
 /// Runs the served step ([`ButterflyV4Prepared::step_greedy`]) beside the scalar reference step
 /// ([`ButterflyV4Model::step`]) and fails at the first difference in the token, the hidden states,
-/// the carry, the shift history or the read memories. Returns a digest of the same state, for
+/// the carry, the shift history or the read memories. A third session takes every token through
+/// the prompt step ([`ButterflyV4Prepared::step_prompt`]) and must hold the same state. Returns a digest of the same state, for
 /// comparison between builds. From `dim` 256 the model has trunk attention, from 64 a memory read.
 pub fn model_digest(dim: usize, steps: usize, seed: u64) -> Result<u64> {
     let mut model = ButterflyV4Model::new(ButterflyV4Config {
@@ -220,6 +247,7 @@ pub fn model_digest(dim: usize, steps: usize, seed: u64) -> Result<u64> {
     }
     let served = ButterflyV4Prepared::from_model(&model)?;
     let (mut reference, mut fast) = (model.new_session(), served.new_session());
+    let mut prompt = served.new_session();
     let mut rng = Rng(seed | 1);
     let mut digest = Fnv(0xCBF2_9CE4_8422_2325);
     for step in 0..steps {
@@ -239,6 +267,15 @@ pub fn model_digest(dim: usize, steps: usize, seed: u64) -> Result<u64> {
             || fast.kv_mem != reference.kv_mem
         {
             return Err(Error::Invalid(format!("dim {dim}: step {step} differs from the reference")));
+        }
+        served.step_prompt(token, &mut prompt)?;
+        if prompt.carry != fast.carry
+            || prompt.shift_hist != fast.shift_hist
+            || prompt.attn_mem != fast.attn_mem
+            || prompt.kv_mem != fast.kv_mem
+            || prompt.tokens_seen != fast.tokens_seen
+        {
+            return Err(Error::Invalid(format!("dim {dim}: prompt step {step} differs from the served step")));
         }
         digest.i32s(&[i32::from(got)]);
         digest.i32s(fast.last_hidden_fine_q15());
