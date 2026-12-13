@@ -20,8 +20,8 @@ UOR-R4 is an open research project testing whether geometry and exact memory can
 > **Where the active work is (13 Dec 2026).** Since 8 December the live model line runs in
 > [`Casey-allard/R4`](https://github.com/Casey-allard/R4): a Rust + CUDA + browser rebuild whose
 > trained models (UORL v7 and v8, on the owner's RTX 4090 machine) beat a bigram on held-out text but do not
-> yet hold a conversation, and whose next format, UORL v9 with the Hopf S³ → S² × S¹ weight code,
-> is built but untrained. The owner plans to merge R4 back into this repository. Until then this
+> yet hold a conversation, and whose next format, UORL v9, is built but untrained. The owner's Hopf S³ → S² × S¹ weight
+> code exists as tested primitives and is planned for v10; no file uses it yet. The owner plans to merge R4 back into this repository. Until then this
 > repository is the record to 12 December, and the sections below describe that record. Current
 > status, dated and pinned to commits: **[the R4 line](docs/r4-line/README.md)**. Corrections to
 > the 13 December thesis: **[errata](docs/r4-line/thesis-errata.md)**.
@@ -32,7 +32,7 @@ UOR-R4 is an open research project testing whether geometry and exact memory can
 |---|---|
 | **Status** | Pre-alpha · **1 of 8 milestones** complete (M1, 30 Oct 2026) |
 | **Qualified model** | M1: a saved discrete model exported as two integer artifacts, two seeds, six bars |
-| **Active line (since 8 Dec)** | [R4](docs/r4-line/README.md): UORL v7/v8 trained on one RTX 4090; v9 and the Hopf weight code built, untrained |
+| **Active line (since 8 Dec)** | [R4](docs/r4-line/README.md): UORL v7/v8 trained on one RTX 4090; v9 forward pass built, untrained; Hopf weight-code primitives built, not wired |
 | **Last uor-r4 model line** | A 44.2 M-parameter dense ternary core on a 941 M-token reasoning corpus (late Nov; superseded) |
 | **Best measured backend result** | **5.4984 bits** at 12,288 steps and 256 rivals, against the 86k sheet core's 5.6238 |
 | **Best measured geometric stack** | **0.292 bits** behind a matched transformer of the same core size |

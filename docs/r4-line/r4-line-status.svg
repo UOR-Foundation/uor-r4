@@ -19,7 +19,7 @@ text { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Ar
 </style>
 <rect class="bg" x="0" y="0" width="960" height="470"/>
 <text class="title" x="24" y="34">The R4 line on 13 December 2026</text>
-<text class="sub" x="24" y="56">R4 main @ dabab73 and wick-p0-diag @ 3d556d1. The middle column is code that runs and passes tests, never trained.</text>
+<text class="sub" x="24" y="56">R4 main @ dabab73 and wick-p0-diag @ bcdfcf9. The middle column is code that runs and passes tests, never trained.</text>
 <rect class="card" x="24" y="78" width="296" height="372" rx="8"/>
 <rect class="green" x="24" y="78" width="6" height="372" rx="3"/>
 <text class="head" x="42" y="104">Trained</text>

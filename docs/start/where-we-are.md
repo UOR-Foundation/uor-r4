@@ -21,7 +21,8 @@ The live model work now runs in [`Casey-allard/R4`](https://github.com/Casey-all
 owner plans to merge back here. As of 13 December 2026: its best trained model, UORL v7 "v18.1" at
 the 1.5m tier, estimates 2.160 bits per byte against the bigram's 3.117 on its own validation text,
 and still does not answer chat prompts; the 6m v8 line collapsed after step 4,000; the next format,
-UORL v9 with the owner's Hopf S³ → S² × S¹ weight code, is built but untrained. Everything below
+UORL v9, is built but untrained, and the owner's Hopf S³ → S² × S¹ weight code exists as tested
+primitives planned for v10. Everything below
 this section is this repository's record to 12 December and does not describe R4. Dated detail,
 pinned to commits: [the R4 line](../r4-line/README.md).
 

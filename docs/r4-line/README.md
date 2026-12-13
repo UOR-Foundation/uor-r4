@@ -7,8 +7,8 @@ browser codebase. The owner plans to merge R4 (and `Casey-allard/lexlean-r4`) ba
 `UOR-Foundation/uor-r4`; until then this repository holds the record up to 12 December and R4 holds
 the live line. This page says what R4 is, what is built and trained, what is built but untrained,
 and what is still only planned, each claim dated and pinned to a commit. Every status here is as of
-**13 December 2026, 18:10 UTC**, read at R4 `main` @ [`dabab73`](https://github.com/Casey-allard/R4/commit/dabab73b6ca92757a8ec9a2497b6780d247b86cf)
-and the trainer branch `wick-p0-diag` @ [`3d556d1`](https://github.com/Casey-allard/R4/commit/3d556d11aa6806884183f141d3a4889eec65a381).
+**13 December 2026, 18:15 UTC**, read at R4 `main` @ [`dabab73`](https://github.com/Casey-allard/R4/commit/dabab73b6ca92757a8ec9a2497b6780d247b86cf)
+and the trainer branch `wick-p0-diag` @ [`bcdfcf9`](https://github.com/Casey-allard/R4/commit/bcdfcf944c01042d3767dde4dbb10fe67959b0f2).
 Nothing on this page is a milestone result for M1–M8; those bars belong to this repository's own
 record ([ROADMAP](../../ROADMAP.md)).
 
@@ -42,7 +42,7 @@ still store an interim 2-bit bit-plane format, and this page names it that way.
 | Place | What happens there | Pinned state |
 |---|---|---|
 | R4 `main` | The R4 build agent (Google AI Studio, Gemini) writes the Studio, the browser engine, the Rust core and the UORL file formats, and pushes continuously | [`dabab73`](https://github.com/Casey-allard/R4/commit/dabab73b6ca92757a8ec9a2497b6780d247b86cf), 13 Dec 13:03 ET |
-| wick (RTX 4090) | A Claude Code session on the owner's laptop trains over SSH and runs diagnostics | trainer and logs pushed to branch `wick-p0-diag` @ [`3d556d1`](https://github.com/Casey-allard/R4/commit/3d556d11aa6806884183f141d3a4889eec65a381), 13 Dec 13:09 ET; checkpoints stay on wick |
+| wick (RTX 4090) | A Claude Code session on the owner's laptop trains over SSH and runs diagnostics | trainer and logs pushed to branch `wick-p0-diag` @ [`bcdfcf9`](https://github.com/Casey-allard/R4/commit/bcdfcf944c01042d3767dde4dbb10fe67959b0f2), 13 Dec 13:12 ET; checkpoints stay on wick |
 | Hugging Face | Hosted native files and the Studio's quantized transformer lanes | newest native file seen on 13 Dec: `caseyallard/uor-r4-native-gate1-v12` (UORL v4) |
 | this repository | The record to 12 December, the charter, the milestone bars; the merge target | `main` @ `55cbc3b` |
 
@@ -60,8 +60,8 @@ activations are integers; serving uses no floating point.
 | Version | Dates | What it added | Trained? |
 |---|---|---|---|
 | UORL v2–v4 (Gate 0–1) | 11–12 Dec | Integer carrier, per-block S³ state and Hopf point, 25 S² harmonic values per head, 120 experts top-2, exact object store; v4 SplitMix64 init and exact RMSNorm | Yes. Gate 1 files on Hugging Face (gate1-v12, UORL v4) |
-| UORL v5–v6 | 12 Dec | Hyperspherical residuals; integer-gated delta-rule associative memory | Superseded by v7 the same day |
-| UORL v7 (Gate 2D, "v18.1") | 12 Dec | Bounded-shift delta rule; 1.5m tier | **Yes**: val NLL 2.7808 at 16k steps, GPU = CPU = disk bit-exact ([wick STATUS](https://github.com/Casey-allard/R4/blob/3d556d11aa6806884183f141d3a4889eec65a381/experiments/wick-logs/STATUS.md)) |
+| UORL v5–v6 | 12 Dec | Per R4's commit messages: hyperspherical residuals (v5), integer-gated delta-rule Hopf associative memory (v6) | Superseded by v7 the same day |
+| UORL v7 (Gate 2D, "v18.1") | 12 Dec | Bounded-shift delta rule; 1.5m tier | **Yes**: val NLL 2.7808 at 16k steps, GPU = CPU = disk bit-exact ([wick STATUS](https://github.com/Casey-allard/R4/blob/bcdfcf944c01042d3767dde4dbb10fe67959b0f2/experiments/wick-logs/STATUS.md)) |
 | UORL v8 (Gate 2E, "v19") | 12 Dec | Learned value projection, learned content router; 6m tier | **Yes**, then collapsed: best val NLL 2.7862 at step 4,000 (same record) |
 | UORL v9 | 12–13 Dec | One file with embedded tokenizer and SHA-256 manifest; Kuramoto clock; integer Epanechnikov sparsemax; a 64-frame Cl⁺(0,6) table; three coupled S³ rotors; a sub-1 GB tier | **No.** Forward pass only, random weights; no trainer writes v9 |
 | UORL v10 (Hopf weight code) | planned | Linear projections stored in the Hopf 2I code | Not built |
@@ -120,7 +120,7 @@ per block, so that earlier negative applies to it until the bake-off says otherw
 | Nested S³ with structured Lie growth | Stub. Three quaternion rotors coupled by fixed blends; S² harmonics per base point; the fibre only scales amplitude; growth is a fixed header setting | deep review, `v9.rs:454-508` |
 | Trained rotor | Open. `w_rotor` is read by the forward and backward kernels but has no gradient or optimizer update in either trainer (`main` and `wick-p0-diag`) | measurement: `gate1.rs` at both commits |
 | Kuramoto clock, "extra bit for free" | Built in v9 (integer phases, octave frequencies, the sign bit enters scores as ±2048); untrained | `v9.rs:325-391`, `:1091` |
-| Cayley–Dickson or SpiralCore attention | No Cayley–Dickson read anywhere in R4; v9 attention is integer sparsemax over a 64-slot window per block | measurement: `grep` at `dabab73`; `v9.rs:40` |
+| Cayley–Dickson or SpiralCore attention | No Cayley–Dickson read in R4's code (an AI Studio plan document records an earlier Cayley–Dickson attention as tried and dropped); v9 attention is integer sparsemax over a 64-slot window per block | measurement: `grep` of R4's code at `dabab73`; `v9.rs:40` |
 | No matmul, no softmax | Serving: no float matmul and no softmax (integer multiply-accumulates remain in attention dots and rotor projections). Training: the v19 trainer uses softmax cross-entropy, as CHARTER §3.14 (D97) allows for training-only code | deep review |
 | Over 10k tokens/s in the browser | Not met at current shapes. Random-weight v9 measured 132 tok/s in the browser engine (one thread, Bun) at the 6m shape; the sub-1 GB tier reads about 55 MB of weights per token. v8 6m measured 4.6–6k tok/s natively on wick | deep review |
 | DeepSeek V4.1 Flash-level ability | Not met. The best trained line does not yet answer chat prompts; 4,096-token vocabulary; 64-token attention window in v9 | wick logs; deep review |
@@ -130,17 +130,17 @@ per block, so that earlier negative applies to it until the bake-off says otherw
 ## Training on wick: what the logs show
 
 All results below are measurements from the logs on `wick-p0-diag`
-([STATUS](https://github.com/Casey-allard/R4/blob/3d556d11aa6806884183f141d3a4889eec65a381/experiments/wick-logs/STATUS.md)).
+([STATUS](https://github.com/Casey-allard/R4/blob/bcdfcf944c01042d3767dde4dbb10fe67959b0f2/experiments/wick-logs/STATUS.md)).
 Validation NLL is in nats per token on the `clean_direct` corpus; lower is better.
 
 | Run | Result |
 |---|---|
-| Gate 2D v18.1 (UORL v7, 1.5m) | Val NLL 2.7808 at 16k steps, an estimated **2.160 bits per byte against the bigram's 3.117**, top-1 42.35% against the bigram's 21.01% ([log](https://github.com/Casey-allard/R4/blob/3d556d11aa6806884183f141d3a4889eec65a381/experiments/wick-logs/gate-runs/gate2d.log)); GPU = CPU = disk bit-exact. Rung 1 recall is 100% only with the external exact store on; with it off, 0% (the R4 rules record the same). It does not yet answer chat prompts (Rung 3); no chat-panel score is recorded on the branch |
+| Gate 2D v18.1 (UORL v7, 1.5m) | Val NLL 2.7808 at 16k steps, an estimated **2.160 bits per byte against the bigram's 3.117**, top-1 42.35% against the bigram's 21.01% ([log](https://github.com/Casey-allard/R4/blob/bcdfcf944c01042d3767dde4dbb10fe67959b0f2/experiments/wick-logs/gate-runs/gate2d.log)); GPU = CPU = disk bit-exact. Rung 1 recall is 100% only with the external exact store on; with it off, 0% (the R4 rules record the same). It does not yet answer chat prompts (Rung 3); no chat-panel score is recorded on the branch |
 | Gate 2E v19 (UORL v8, 6m, 20k schedule) | Best 2.7862 at step 4,000; 3.0690 at 5,000; 3.2010 at 6,000: **collapsed** |
 | P0 (all four fixes on, 16k steps) | **Failed**: best 4.3306 at step 2,000, worse than the bigram; gradient norm grew about 1,000× |
 | Six-arm ablation, 1,000 steps | Turn-aligned batching alone causes the blow-up (val 4.127 against base 3.709); the EMA router alone is healthy (3.704); clip 1.0 costs about 0.19 (3.898) |
 | Paired v19 control to step 7,000 | **Collapsed.** Order: the carrier-gradient clamp saturates first (from step 3,600), then the gradient norm climbs, then the router collapses (one block sends 38.9% of tokens to one expert at step 4,400), and router saturation comes last |
-| Paired `--router-ema` arm | Running on 13 Dec; result not yet recorded |
+| Paired `--router-ema` arm (interim) | **Also collapses**: val NLL 2.7881 at step 4,000, then 3.0979 at 5,000; still running to step 7,000 |
 
 The trained v7 and v8 checkpoints are on wick only; none are on GitHub or Hugging Face.
 
@@ -154,15 +154,18 @@ The trained v7 and v8 checkpoints are on wick only; none are on GitHub or Huggin
   speaker signs (deep review, `uorLutLoader.ts`, unchanged since `6a5eaef`).
 - **The Studio API's native model is the untrained v9 package**, built from random weights at
   start-up (`server.ts:355`) and now labelled `trained: false` in its manifest.
-- **The trainer/Studio contract test** (rule 5) checks a SHA-256 manifest and, since `dabab73`,
-  reads the same 64-byte-header, 16-bit token files that the trainer writes. Its default greedy
-  check compares the Studio with itself; it catches a trainer/Studio mismatch only when given the
-  trainer's own greedy log.
+- **The trainer/Studio contract test fails on the trained v19 file.** Run on wick against
+  `v19_control.uor-lut` with Studio `dabab73` (13 Dec): the tokenizer **passes** (all 4,284 held-out
+  ids match), the parity checksum **fails**, and greedy replies **fail in 5 of 5 cases**; the first
+  token matches, and the Studio diverges at the first or second Assistant-phase token
+  ([STATUS](https://github.com/Casey-allard/R4/blob/bcdfcf944c01042d3767dde4dbb10fe67959b0f2/experiments/wick-logs/STATUS.md)).
+  The test itself (rule 5) now reads the same 64-byte-header, 16-bit token files the trainer writes.
 
 ## What R4 has fixed, by its own account
 
 The R4 engineering rules (13 December) record what went wrong in v14–v19 and set seven rules
-against it: named primitives must run their real equations, receive gradient and carry an ablation
+against it. Rule 4 is the weight-code rule above (no softmax, `exp()` or dense float matmul when
+serving; Hopf-coded projections). The other six: named primitives must run their real equations, receive gradient and carry an ablation
 null; every hand-written backward kernel needs a numerical gradient check; recall must pass with the
 external exact store switched off (it was 0% with the store off); one package must carry tokenizer,
 template and stop rule under a checksum; batches must be clean and turn-aligned with signed eval
@@ -184,6 +187,6 @@ settle, none decided yet:
 ## Sources
 
 - R4 `main` @ [`dabab73`](https://github.com/Casey-allard/R4/tree/dabab73b6ca92757a8ec9a2497b6780d247b86cf): `uor-r4-native/README.md`, `uor-r4-native/ENGINEERING_RULES.md`, `crates/uor-r4-core/src/{v9.rs,weight_codes.rs,model.rs}`, `crates/uor-r4-cuda-train/{src/gate1.rs,cuda/weight_codes_ste.cuh}`, `src/engine/`, `server.ts`
-- R4 `wick-p0-diag` @ [`3d556d1`](https://github.com/Casey-allard/R4/tree/3d556d11aa6806884183f141d3a4889eec65a381): `experiments/wick-logs/STATUS.md` and the logs beside it
+- R4 `wick-p0-diag` @ [`bcdfcf9`](https://github.com/Casey-allard/R4/tree/bcdfcf944c01042d3767dde4dbb10fe67959b0f2): `experiments/wick-logs/STATUS.md` and the logs beside it
 - [The 13 Dec deep review of R4 (record)](records/2026-12-13-deep-review/README.md), at `f8a0db3` and `dd958c2`
 - [Errata to the 13 Dec programme thesis](thesis-errata.md)

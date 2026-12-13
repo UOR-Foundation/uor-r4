@@ -11,7 +11,7 @@
 |---|---|
 | **Milestones** | **1 of 8** complete (M1, 30 Oct 2026) |
 | **Qualified model** | M1 discrete pair, two integer artifacts, two seeds, six bars |
-| **Active line (since 8 Dec)** | [R4](r4-line/README.md), in `Casey-allard/R4`: UORL v7/v8 trained; v9 and the Hopf weight code built, untrained; to merge back here |
+| **Active line (since 8 Dec)** | [R4](r4-line/README.md), in `Casey-allard/R4`: UORL v7/v8 trained; v9 forward pass built, untrained; Hopf weight-code primitives built, not wired; to merge back here |
 | **Last uor-r4 model line** | 44.2 M-parameter dense ternary core on a 941 M-token reasoning corpus (late Nov; superseded) |
 | **Best measured backend** | **5.4984 bits** at 12,288 steps and 256 rivals, against the 86k sheet core's 5.6238 |
 | **Best measured geometric stack** | **0.292 bits** behind a matched transformer of the same core size |
