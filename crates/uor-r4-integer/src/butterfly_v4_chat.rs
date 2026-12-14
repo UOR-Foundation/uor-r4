@@ -84,10 +84,17 @@ impl PrefixCache {
     }
 }
 
+/// A prompt on its way through the model: `session` has taken the first `fed` tokens of it.
+struct Prefill {
+    session: ButterflyV4FastSession,
+    fed: usize,
+    /// The proposal after the last prompt token; known once the whole prompt is fed.
+    next: Option<u16>,
+}
+
 struct ActiveStream {
     prefix: Vec<u16>,
-    session: ButterflyV4FastSession,
-    next: u16,
+    prefill: Prefill,
     cap: usize,
     emitted: Vec<u16>,
 }
@@ -206,54 +213,54 @@ impl ChatModel {
             .collect()
     }
 
-    fn prefill_prefix(&self, prefix: &[u16]) -> Result<(ButterflyV4FastSession, u16)> {
+    /// Start a prompt from the longest cached prefix of it, or from nothing.
+    fn begin_prefill(&self, prefix: &[u16]) -> Result<Prefill> {
         if prefix.is_empty() {
             return Err("empty encoded prompt".to_string());
         }
         if prefix.iter().any(|&id| usize::from(id) >= self.vocab) {
             return Err("prompt token outside the bound vocabulary".into());
         }
-        let step = |id, session: &mut _| {
-            self.model
-                .step_greedy(id, session)
-                .map_err(|e| e.to_string())
-        };
+        let cache = self.prefix_cache.borrow();
+        Ok(match cache.best_match(prefix) {
+            Some(snap) => Prefill {
+                session: snap.session.clone(),
+                fed: snap.tokens.len(),
+                next: (snap.tokens.len() == prefix.len()).then_some(snap.next),
+            },
+            None => Prefill {
+                session: self.model.new_session(),
+                fed: 0,
+                next: None,
+            },
+        })
+    }
 
-        let cached = self
-            .prefix_cache
-            .borrow()
-            .best_match(prefix)
-            .map(|snap| (snap.tokens.len(), snap.session.clone(), snap.next));
-
-        let (session, next) = match cached {
-            Some((matched, snap_session, snap_next)) if matched == prefix.len() => {
-                (snap_session, snap_next)
+    /// Feed up to `max_steps` more prompt tokens and return how many were fed. Only the last
+    /// token's proposal is read, so only that token runs the output head.
+    fn feed_prefill(&self, prefix: &[u16], at: &mut Prefill, max_steps: usize) -> Result<usize> {
+        let todo = &prefix[at.fed..];
+        let todo = &todo[..todo.len().min(max_steps)];
+        for &id in todo {
+            if at.fed + 1 < prefix.len() {
+                self.model
+                    .step_prompt(id, &mut at.session)
+                    .map_err(|e| e.to_string())?;
+            } else {
+                let next = self
+                    .model
+                    .step_greedy(id, &mut at.session)
+                    .map_err(|e| e.to_string())?;
+                at.next = Some(next);
+                self.prefix_cache.borrow_mut().prompt = Some(PrefixSnapshot {
+                    tokens: prefix.to_vec(),
+                    session: at.session.clone(),
+                    next,
+                });
             }
-            Some((matched, mut snap_session, _)) => {
-                let tail = &prefix[matched..];
-                let (&last, rest) = tail.split_last().ok_or("empty encoded prompt")?;
-                for &id in rest {
-                    step(id, &mut snap_session)?;
-                }
-                let next = step(last, &mut snap_session)?;
-                (snap_session, next)
-            }
-            None => {
-                let (&last, head) = prefix.split_last().ok_or("empty encoded prompt")?;
-                let mut fresh = self.model.new_session();
-                for &id in head {
-                    step(id, &mut fresh)?;
-                }
-                let next = step(last, &mut fresh)?;
-                (fresh, next)
-            }
-        };
-        self.prefix_cache.borrow_mut().prompt = Some(PrefixSnapshot {
-            tokens: prefix.to_vec(),
-            session: session.clone(),
-            next,
-        });
-        Ok((session, next))
+            at.fed += 1;
+        }
+        Ok(todo.len())
     }
 
     fn record_reply_end(
@@ -283,7 +290,10 @@ impl ChatModel {
                 .step_greedy(id, session)
                 .map_err(|e| e.to_string())
         };
-        let (mut session, mut next) = self.prefill_prefix(prefix)?;
+        let mut prefill = self.begin_prefill(prefix)?;
+        self.feed_prefill(prefix, &mut prefill, usize::MAX)?;
+        let mut next = prefill.next.ok_or("the prompt has no proposal")?;
+        let mut session = prefill.session;
         let mut ids = Vec::with_capacity(cap);
         for _ in 0..cap {
             match next {
@@ -314,24 +324,25 @@ impl ChatModel {
         })
     }
 
-    /// Prefill `messages` and start an incremental reply session returning the encoded prompt ids.
+    /// Encode `messages` and start an incremental reply to them, returning the encoded prompt ids.
+    /// The prompt is fed by [`Self::step_reply_batch`], so a caller can stop during a long one.
     pub fn start_reply(&self, messages: &[u8], cap: usize) -> Result<Vec<u16>> {
         if !(1..=MAX_OUTPUT_TOKENS).contains(&cap) {
             return Err(format!("MAX_TOKENS must be in 1..={MAX_OUTPUT_TOKENS}"));
         }
         let prefix = self.encode(messages)?;
-        let (session, next) = self.prefill_prefix(&prefix)?;
+        let prefill = self.begin_prefill(&prefix)?;
         *self.stream.borrow_mut() = Some(ActiveStream {
             prefix: prefix.clone(),
-            session,
-            next,
+            prefill,
             cap,
             emitted: Vec::with_capacity(cap),
         });
         Ok(prefix)
     }
 
-    /// Advance the active streaming reply by up to `max_steps` tokens.
+    /// Advance the active streaming reply by up to `max_steps` tokens, prompt tokens included: a
+    /// batch spent on the prompt returns no ids and is not done.
     pub fn step_reply_batch(&self, max_steps: usize) -> Result<StreamBatch> {
         let mut guard = self.stream.borrow_mut();
         let active = guard
@@ -341,12 +352,21 @@ impl ChatModel {
         let mut batch_ids = Vec::new();
         let mut stop = None;
 
-        for _ in 0..batch_cap {
+        let fed = self.feed_prefill(&active.prefix, &mut active.prefill, batch_cap)?;
+        let Some(mut next) = active.prefill.next else {
+            return Ok(StreamBatch {
+                ids: batch_ids,
+                bytes: Vec::new(),
+                done: false,
+                stop: None,
+            });
+        };
+        for _ in fed..batch_cap {
             if active.emitted.len() >= active.cap {
                 stop = Some(Stop::Cap);
                 break;
             }
-            match active.next {
+            match next {
                 EOS => {
                     stop = Some(Stop::Eos);
                     break;
@@ -360,10 +380,11 @@ impl ChatModel {
                     batch_ids.push(id);
                 }
             }
-            active.next = self
+            next = self
                 .model
-                .step_greedy(active.next, &mut active.session)
+                .step_greedy(next, &mut active.prefill.session)
                 .map_err(|e| e.to_string())?;
+            active.prefill.next = Some(next);
         }
         if stop.is_none() && active.emitted.len() >= active.cap {
             stop = Some(Stop::Cap);
@@ -377,8 +398,8 @@ impl ChatModel {
                 self.record_reply_end(
                     &finished.prefix,
                     &finished.emitted,
-                    finished.session,
-                    finished.next,
+                    finished.prefill.session,
+                    next,
                 );
             }
         }
@@ -683,6 +704,25 @@ mod tests {
         let r2_fresh = fresh.reply(&p2, 8)?;
         assert_eq!(r2_cached, r2_fresh);
 
+        // A prompt with nothing cached is fed batch by batch before the first id.
+        let cold = bound(&artifact, &tokenizer)?;
+        assert_eq!(cold.start_reply(&turn2, 8)?, p2);
+        let mut fed = 0;
+        let mut cold_ids = Vec::new();
+        loop {
+            let batch = cold.step_reply_batch(5)?;
+            if fed + 5 <= p2.len() {
+                assert_eq!((batch.ids.len(), batch.done), (0, false), "{fed} prompt tokens fed");
+            }
+            fed += 5;
+            cold_ids.extend(batch.ids);
+            if batch.done {
+                assert_eq!(batch.stop, Some(r2_fresh.stop));
+                break;
+            }
+        }
+        assert_eq!(cold_ids, r2_fresh.ids);
+
         let stream_prompt = chat.start_reply(&turn2, 8)?;
         assert_eq!(stream_prompt, p2);
         let mut streamed_ids = Vec::new();
@@ -758,6 +798,15 @@ mod tests {
         chat.step_reply_batch(1)?;
         chat.start_reply(second, 6)?;
         assert_eq!(drain(&chat)?, want);
+
+        // Cancelled partway through its prompt: nothing of it is kept for the next reply.
+        let cut = bound(&artifact, &tokenizer)?;
+        let long = cut.start_reply(second, 6)?;
+        assert!(cut.step_reply_batch(long.len() - 1)?.ids.is_empty());
+        cut.cancel_reply();
+        assert!(cut.step_reply_batch(1).is_err(), "the prompt was cancelled");
+        cut.start_reply(second, 6)?;
+        assert_eq!(drain(&cut)?, want);
 
         // A refused start, and a prompt shorter than a cached one, change nothing either.
         assert!(chat.start_reply(second, 0).is_err());

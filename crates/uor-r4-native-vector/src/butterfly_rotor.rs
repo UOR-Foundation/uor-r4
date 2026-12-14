@@ -477,7 +477,7 @@ impl ButterflyLinear {
     pub(crate) fn prepare(&self) -> PreparedButterflyLinear {
         PreparedButterflyLinear {
             b_in: PreparedLifting::new(&self.b_in),
-            diag_q12: self.diag_q12.iter().map(|&g| i64::from(g)).collect(),
+            diag_q12: self.diag_q12.clone(),
             b_out: PreparedLifting::new(&self.b_out),
         }
     }
@@ -535,13 +535,19 @@ impl PreparedLifting {
         // is below `ACT_CLAMP` (`|alpha| < 2^15`), so the clamp is a no-op, and `|a| + |shear| <
         // 2^23` cannot wrap. `max_abs <= ACT_CLAMP` and `len <= 2^16` keep `norm2` exact in `u64`.
         const SAFE_NORM2: u64 = ((ACT_CLAMP as u64) >> 1) * ((ACT_CLAMP as u64) >> 1);
-        let mut norm2 = 0u64;
-        let mut max_abs = 0u32;
-        for &v in x.iter() {
-            max_abs = max_abs.max(v.unsigned_abs());
-            let a = i64::from(v);
-            norm2 = norm2.wrapping_add((a * a) as u64);
-        }
+        #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+        let (norm2, max_abs) = crate::butterfly_rotor_v4::wasm_simd::norm2_and_max_abs(x);
+        #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+        let (norm2, max_abs) = {
+            let mut norm2 = 0u64;
+            let mut max_abs = 0u32;
+            for &v in x.iter() {
+                max_abs = max_abs.max(v.unsigned_abs());
+                let a = i64::from(v);
+                norm2 = norm2.wrapping_add((a * a) as u64);
+            }
+            (norm2, max_abs)
+        };
         if self.stages <= 12
             && x.len() <= 65_536
             && max_abs <= ACT_CLAMP as u32
@@ -554,6 +560,14 @@ impl PreparedLifting {
         Ok(())
     }
 
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    fn forward_noclamp(&self, x: &mut [i32]) {
+        crate::butterfly_rotor_v4::wasm_simd::butterfly_forward_noclamp(
+            x, &self.alphas, &self.betas, self.dim, self.stages,
+        );
+    }
+
+    #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
     #[inline(always)]
     fn forward_noclamp(&self, x: &mut [i32]) {
         let half_dim = self.dim / 2;
@@ -619,7 +633,7 @@ impl PreparedLifting {
 #[derive(Clone, Debug)]
 pub(crate) struct PreparedButterflyLinear {
     b_in: PreparedLifting,
-    diag_q12: Vec<i64>,
+    diag_q12: Vec<i16>,
     b_out: PreparedLifting,
 }
 
@@ -628,11 +642,29 @@ impl PreparedButterflyLinear {
     pub(crate) fn forward(&self, x: &[i32]) -> Result<Vec<i32>> {
         let mut h = x.to_vec();
         self.b_in.forward_inplace(&mut h)?;
-        for (val, &g) in h.iter_mut().zip(&self.diag_q12) {
-            *val = round_shift_q12(i64::from(*val) * g);
-        }
+        self.scale(&mut h);
         self.b_out.forward_inplace(&mut h)?;
         Ok(h)
+    }
+
+    /// Both values of `ButterflyLinear::forward`.
+    pub(crate) fn forward_with_mid(&self, x: &[i32]) -> Result<(Vec<i32>, Vec<i32>)> {
+        let mut h = x.to_vec();
+        self.b_in.forward_inplace(&mut h)?;
+        let z_mid = h.clone();
+        self.scale(&mut h);
+        self.b_out.forward_inplace(&mut h)?;
+        Ok((h, z_mid))
+    }
+
+    #[inline(always)]
+    fn scale(&self, h: &mut [i32]) {
+        #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+        crate::butterfly_rotor_v4::wasm_simd::diag_scale_q12_inplace(h, &self.diag_q12);
+        #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+        for (val, &g) in h.iter_mut().zip(&self.diag_q12) {
+            *val = round_shift_q12(i64::from(*val) * i64::from(g));
+        }
     }
 }
 

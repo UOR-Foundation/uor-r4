@@ -296,6 +296,12 @@ pub fn attn_step_serve(
 pub(crate) trait AttnProjections {
     fn attn(&self) -> &TrunkAttn;
     fn project(&self, which: AttnProj, x: &[i32]) -> Result<Vec<i32>>;
+    /// Whether this is the prepared serve path, which may use its faster kernels.
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    const PREPARED: bool = false;
+    fn norm(&self, x: &[i32], gain_q12: &[i16]) -> Vec<i32> {
+        rmsnorm_forward_fast_q15(x, gain_q12).0
+    }
 }
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
@@ -345,6 +351,8 @@ impl PreparedAttn {
 }
 
 impl AttnProjections for PreparedAttn {
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    const PREPARED: bool = true;
     fn attn(&self) -> &TrunkAttn {
         &self.attn
     }
@@ -356,6 +364,12 @@ impl AttnProjections for PreparedAttn {
             AttnProj::V => self.v.forward(x),
             AttnProj::O => self.o.forward(x),
         }
+    }
+    #[inline(always)]
+    fn norm(&self, x: &[i32], gain_q12: &[i16]) -> Vec<i32> {
+        let mut y = vec![0i32; x.len()];
+        crate::butterfly_rotor_v4::rmsnorm_fast_into_v4(x, gain_q12, &mut y);
+        y
     }
 }
 
@@ -408,7 +422,7 @@ fn attn_step_serve_body<P: AttnProjections>(
     step: usize,
 ) -> Result<()> {
     let a = proj.attn();
-    let (n, _) = rmsnorm_forward_fast_q15(x, &a.norm_q12);
+    let n = proj.norm(x, &a.norm_q12);
     let q_out = proj.project(AttnProj::Q, &n)?;
     let k_out = proj.project(AttnProj::K, &n)?;
     let v_out = proj.project(AttnProj::V, &n)?;
@@ -420,8 +434,8 @@ fn attn_step_serve_body<P: AttnProjections>(
     let mut q_hat = [[0i32; KV_KEY_DIM]; ATTN_HEADS];
     for h in 0..ATTN_HEADS {
         let r = head_range(h);
-        let (qn, _) = rmsnorm_forward_fast_q15(&q_out[r.clone()], &a.gq_q12[r.clone()]);
-        let (kn, _) = rmsnorm_forward_fast_q15(&k_out[r.clone()], &a.gk_q12[r.clone()]);
+        let qn = proj.norm(&q_out[r.clone()], &a.gq_q12[r.clone()]);
+        let kn = proj.norm(&k_out[r.clone()], &a.gk_q12[r.clone()]);
         q_hat[h].copy_from_slice(&qn);
         entry.k[h].copy_from_slice(&kn);
         entry.v[h].copy_from_slice(&v_out[r]);
@@ -436,7 +450,16 @@ fn attn_step_serve_body<P: AttnProjections>(
         let mut top: [(usize, i32); crate::butterfly_kvread::KV_TOP_K] =
             [(0, 0); crate::butterfly_kvread::KV_TOP_K];
         let mut len = 0usize;
+        #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+        let query = crate::butterfly_rotor_v4::wasm_simd::KeyQuery::new(&q_hat[h]);
         for (j, e) in mem.entries.iter().enumerate() {
+            #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+            let sc = if P::PREPARED {
+                crate::butterfly_kvread::kv_score_of_sum(query.dot(&e.k[h]))
+            } else {
+                kv_score(&q_hat[h], &e.k[h])
+            };
+            #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
             let sc = kv_score(&q_hat[h], &e.k[h]);
             let mut pos = len;
             while pos > 0 && top[pos - 1].1 < sc {

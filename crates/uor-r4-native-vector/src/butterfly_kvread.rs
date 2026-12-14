@@ -61,6 +61,12 @@ pub fn kv_score(q: &[i32; KV_KEY_DIM], c: &[i32; KV_KEY_DIM]) -> i32 {
     for d in 0..KV_KEY_DIM {
         acc += i64::from(q[d]) * i64::from(c[d]);
     }
+    kv_score_of_sum(acc)
+}
+
+/// [`kv_score`] from its sum.
+#[inline(always)]
+pub(crate) fn kv_score_of_sum(acc: i64) -> i32 {
     round_shift_i64(acc, KV_SCORE_SHIFT).clamp(i64::from(i32::MIN), i64::from(i32::MAX)) as i32
 }
 
@@ -212,7 +218,7 @@ pub fn kv_residual_add(x: &mut [i32], o_gain_q12: &[i16], r: &[i32]) {
 // The read as a model component: parameters, per-sequence memory, forward, backward.
 // ---------------------------------------------------------------------------
 
-use crate::butterfly_rotor::{ButterflyLinear, ButterflyLinearGrad, Q12_ONE};
+use crate::butterfly_rotor::{ButterflyLinear, ButterflyLinearGrad, PreparedButterflyLinear, Q12_ONE};
 use crate::butterfly_rotor_v3::{rmsnorm_backward_fast_q15, rmsnorm_forward_fast_q15};
 use crate::Result;
 
@@ -797,6 +803,7 @@ pub fn kv_forward_rows(
 ) -> Result<KvStepCache> {
     kv_forward_internal(
         kv,
+        None,
         mem,
         x,
         emb_row,
@@ -819,7 +826,7 @@ pub fn kv_forward_reader_frame(
     tok: u16,
     frame: [i32; 4],
 ) -> Result<KvStepCache> {
-    kv_forward_internal(kv, mem, x, emb_row, tok, None, Some(frame))
+    kv_forward_internal(kv, None, mem, x, emb_row, tok, None, Some(frame))
 }
 
 /// [`kv_forward_reader_frame`] with the session-row filter of [`kv_forward_rows`].
@@ -833,11 +840,50 @@ pub fn kv_forward_rows_reader_frame(
     rows: Option<KvRowFilter<'_>>,
     frame: [i32; 4],
 ) -> Result<KvStepCache> {
-    kv_forward_internal(kv, mem, x, emb_row, tok, rows, Some(frame))
+    kv_forward_internal(kv, None, mem, x, emb_row, tok, rows, Some(frame))
+}
+
+/// The read's three projections prepared for serving. Built from an immutable [`KvRead`]; rebuild it
+/// after any change to the weights.
+#[derive(Clone, Debug)]
+pub(crate) struct PreparedKv {
+    q: PreparedButterflyLinear,
+    k: PreparedButterflyLinear,
+    v: PreparedButterflyLinear,
+}
+
+impl PreparedKv {
+    pub(crate) fn new(kv: &KvRead) -> Self {
+        Self { q: kv.wq.prepare(), k: kv.wk.prepare(), v: kv.wv.prepare() }
+    }
+}
+
+/// [`kv_forward_rows`] with the projections of `kv` prepared; the same cache, memory and `x`.
+pub(crate) fn kv_forward_rows_prepared(
+    kv: &KvRead,
+    prepared: &PreparedKv,
+    mem: &mut KvMemory,
+    x: &mut [i32],
+    emb_row: &[i16],
+    tok: u16,
+    rows: Option<KvRowFilter<'_>>,
+) -> Result<KvStepCache> {
+    kv_forward_internal(
+        kv,
+        Some(prepared),
+        mem,
+        x,
+        emb_row,
+        tok,
+        rows,
+        #[cfg(feature = "butterfly-research")]
+        None,
+    )
 }
 
 fn kv_forward_internal(
     kv: &KvRead,
+    prepared: Option<&PreparedKv>,
     mem: &mut KvMemory,
     x: &mut [i32],
     emb_row: &[i16],
@@ -849,8 +895,10 @@ fn kv_forward_internal(
     mem.steps += 1;
     let x_trunk = x.to_vec();
     let (n, rms) = rmsnorm_forward_fast_q15(&x_trunk, &kv.norm_q12);
-    let (mut q_out, q_zmid) = kv.wq.forward(&n)?;
-    let (mut c_out, c_zmid) = kv.wk.forward(&n)?;
+    let ((mut q_out, q_zmid), (mut c_out, c_zmid)) = match prepared {
+        Some(p) => (p.q.forward_with_mid(&n)?, p.k.forward_with_mid(&n)?),
+        None => (kv.wq.forward(&n)?, kv.wk.forward(&n)?),
+    };
     // Actual original native Q/K forward and physically lagged writer-key
     // transport, shared exactly by reference and prepared inference.
     let relation_raw_q = kv.relation_transport.as_ref().map(|_| q_out.clone());
@@ -860,7 +908,10 @@ fn kv_forward_internal(
         transport.apply_heads(&mut c_out, -1);
     }
     let e_in: Vec<i32> = emb_row.iter().map(|&v| i32::from(v)).collect();
-    let (u_out, u_zmid) = kv.wv.forward(&e_in)?;
+    let (u_out, u_zmid) = match prepared {
+        Some(p) => p.v.forward_with_mid(&e_in)?,
+        None => kv.wv.forward(&e_in)?,
+    };
 
     let heads = kv.copy.as_ref().map_or(1, |g| g.heads());
     if heads > KV_MAX_HEADS || heads * KV_KEY_DIM > q_out.len().min(c_out.len()) {

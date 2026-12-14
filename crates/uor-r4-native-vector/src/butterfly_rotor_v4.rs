@@ -40,6 +40,7 @@ use crate::butterfly_rotor_v3::{
 };
 use crate::butterfly_kvread::{
     kv_backward_step, kv_copy_coarse, kv_copy_fine, kv_copy_slots, kv_forward_rows, kv_head_slots, KvRowFilter,
+    kv_forward_rows_prepared, PreparedKv,
     kv_mix, kv_mix_heads, KvGateHead, KV_GATE_BIAS_INIT_MULTI_Q14, KV_MAX_HEADS,
     KvBackState, KvCopyGate, KvCopyGrad, KvMemory, KvRead, KvReadGrad, KvStepCache,
 };
@@ -6063,6 +6064,11 @@ pub struct ButterflyV4FastSession {
     pub context_rows: ContextRowHistory,
     fwht_work: Vec<i64>,
     shift_acc: Vec<i64>,
+    /// Scratch for [`HeadQuery`]; empty in a build without wasm SIMD128.
+    split: Vec<i16>,
+    /// The rotor, key and query norms of one layer.
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    norms: Vec<i32>,
     x: Vec<i32>,
     n1: Vec<i32>,
     n1_mix: Vec<i32>,
@@ -6142,6 +6148,8 @@ pub struct ButterflyV4Prepared {
     head_proj_fine: PreparedLinearV4,
     layers: Vec<PreparedLayerV4>,
     kv: Option<KvRead>,
+    /// `kv` with its projections prepared.
+    kv_prep: Option<PreparedKv>,
     session_rows: Option<SessionRowsConfig>,
     attn: Option<TrunkAttnStack>,
     /// `attn.blocks` with their projections prepared (claude-497), one per block.
@@ -6184,32 +6192,90 @@ pub(crate) mod wasm_simd {
     }
 
     #[inline(always)]
-    pub(crate) fn norm2_and_max_abs(x: &[i32]) -> (u64, u32) {
-        let mut norm2_v = i64x2_splat(0);
-        let mut max_v = u32x4_splat(0);
-        let mut chunks = x.chunks_exact(4);
-        for c in &mut chunks {
-            let v = load_i32x4(c);
-            max_v = u32x4_max(max_v, i32x4_abs(v));
-            let sq_lo = i64x2_extmul_low_i32x4(v, v);
-            let sq_hi = i64x2_extmul_high_i32x4(v, v);
-            norm2_v = i64x2_add(norm2_v, i64x2_add(sq_lo, sq_hi));
+    fn load_i16x8(s: &[i16]) -> v128 {
+        i16x8(s[0], s[1], s[2], s[3], s[4], s[5], s[6], s[7])
+    }
+
+    #[inline(always)]
+    fn sum_i32x4(v: v128) -> i64 {
+        i64::from(i32x4_extract_lane::<0>(v))
+            + i64::from(i32x4_extract_lane::<1>(v))
+            + i64::from(i32x4_extract_lane::<2>(v))
+            + i64::from(i32x4_extract_lane::<3>(v))
+    }
+
+    // Activations are clamped to `ACT_CLAMP = 2^22`. `v = hi * 2^11 + lo` with `0 <= lo < 2^11` and
+    // `|hi| <= 2^11` puts both halves in 16 bits, so `i32x4.dot_i16x8_s` can do the work that would
+    // otherwise need 64-bit lane products, which baseline x86 has no instruction for.
+    const SPLIT: u32 = 11;
+    const SPLIT_MASK: i32 = (1 << SPLIT) - 1;
+    const _: () = assert!(ACT_CLAMP == 1 << (2 * SPLIT));
+
+    /// `sum v^2` of vectors with `|v| <= ACT_CLAMP`.
+    struct SquareSum {
+        lanes: [v128; 3],
+        pushed: u32,
+        total: u64,
+    }
+
+    impl SquareSum {
+        #[inline(always)]
+        fn new() -> Self {
+            Self { lanes: [i32x4_splat(0); 3], pushed: 0, total: 0 }
         }
-        let mut norm2 = (i64x2_extract_lane::<0>(norm2_v) as u64)
-            .wrapping_add(i64x2_extract_lane::<1>(norm2_v) as u64);
-        let mut max_abs = (i32x4_extract_lane::<0>(max_v) as u32)
+
+        #[inline(always)]
+        fn push(&mut self, v0: v128, v1: v128) {
+            let (a0, a1) = (i32x4_abs(v0), i32x4_abs(v1));
+            let mask = i32x4_splat(SPLIT_MASK);
+            let hi = i16x8_narrow_i32x4(i32x4_shr(a0, SPLIT), i32x4_shr(a1, SPLIT));
+            let lo = i16x8_narrow_i32x4(v128_and(a0, mask), v128_and(a1, mask));
+            self.lanes[0] = i32x4_add(self.lanes[0], i32x4_dot_i16x8(hi, hi));
+            self.lanes[1] = i32x4_add(self.lanes[1], i32x4_dot_i16x8(hi, lo));
+            self.lanes[2] = i32x4_add(self.lanes[2], i32x4_dot_i16x8(lo, lo));
+            // A push adds at most `2 * 2^22` to a lane, so 128 of them stay within `2^30`.
+            self.pushed += 1;
+            if self.pushed == 128 {
+                self.flush();
+            }
+        }
+
+        #[inline(always)]
+        fn flush(&mut self) {
+            let [hh, hl, ll] = self.lanes.map(|v| sum_i32x4(v) as u64);
+            let sum = (hh << (2 * SPLIT)).wrapping_add(hl << (SPLIT + 1)).wrapping_add(ll);
+            self.total = self.total.wrapping_add(sum);
+            self.lanes = [i32x4_splat(0); 3];
+            self.pushed = 0;
+        }
+
+        #[inline(always)]
+        fn finish(mut self, rest: &[i32]) -> u64 {
+            self.flush();
+            rest.iter().fold(self.total, |s, &v| {
+                s.wrapping_add((i64::from(v) * i64::from(v)) as u64)
+            })
+        }
+    }
+
+    /// `(sum v^2, max |v|)`. The sum is meaningful only when the maximum is at most `ACT_CLAMP`.
+    #[inline(always)]
+    pub(crate) fn norm2_and_max_abs(x: &[i32]) -> (u64, u32) {
+        let mut sum = SquareSum::new();
+        let mut max_v = u32x4_splat(0);
+        let mut chunks = x.chunks_exact(8);
+        for c in &mut chunks {
+            let (v0, v1) = (load_i32x4(&c[0..4]), load_i32x4(&c[4..8]));
+            max_v = u32x4_max(max_v, u32x4_max(i32x4_abs(v0), i32x4_abs(v1)));
+            sum.push(v0, v1);
+        }
+        let rest = chunks.remainder();
+        let max_abs = (i32x4_extract_lane::<0>(max_v) as u32)
             .max(i32x4_extract_lane::<1>(max_v) as u32)
             .max(i32x4_extract_lane::<2>(max_v) as u32)
             .max(i32x4_extract_lane::<3>(max_v) as u32);
-        for &v in chunks.remainder() {
-            let ua = v.unsigned_abs();
-            if ua > max_abs {
-                max_abs = ua;
-            }
-            let a = i64::from(v);
-            norm2 = norm2.wrapping_add((a * a) as u64);
-        }
-        (norm2, max_abs)
+        let max_abs = rest.iter().fold(max_abs, |m, v| m.max(v.unsigned_abs()));
+        (sum.finish(rest), max_abs)
     }
 
     #[inline(always)]
@@ -6362,19 +6428,23 @@ pub(crate) mod wasm_simd {
         v128_bitselect(hi64, v_lo, i64x2_gt(v_lo, hi64))
     }
 
+    /// `(g * v + 2^11) >> 12` in each lane, wrapped to `i32` and clamped, for an `i16` `g` and any
+    /// `i32` `v`: the split of [`mul_q15_4`], at bit 12.
+    #[inline(always)]
+    fn scale_q12_4(v: v128, g: v128) -> v128 {
+        let high = i32x4_mul(g, i32x4_shr(v, Q12_SHIFT as u32));
+        let low = i32x4_dot_i16x8(g, v128_and(v, i32x4_splat((1 << Q12_SHIFT) - 1)));
+        let half = i32x4_splat(1 << (Q12_SHIFT - 1));
+        let p = i32x4_add(high, i32x4_shr(i32x4_add(low, half), Q12_SHIFT as u32));
+        i32x4_min(i32x4_max(p, i32x4_splat(-ACT_CLAMP)), i32x4_splat(ACT_CLAMP))
+    }
+
     #[inline(always)]
     pub(crate) fn diag_scale_q12_inplace(out: &mut [i32], diag_q12: &[i16]) {
-        let half = i64x2_splat(1i64 << (Q12_SHIFT - 1));
-        let lo_clamp = i32x4_splat(-ACT_CLAMP);
-        let hi_clamp = i32x4_splat(ACT_CLAMP);
         let mut oc = out.chunks_exact_mut(4);
         let mut gc = diag_q12.chunks_exact(4);
         for (o4, g4) in (&mut oc).zip(&mut gc) {
-            let sv = load_i32x4(o4);
-            let gv = load_i16x4_as_i32x4(g4);
-            let p0 = i64x2_shr(i64x2_add(i64x2_extmul_low_i32x4(sv, gv), half), Q12_SHIFT as u32);
-            let p1 = i64x2_shr(i64x2_add(i64x2_extmul_high_i32x4(sv, gv), half), Q12_SHIFT as u32);
-            let v = i32x4_min(i32x4_max(i32x4_shuffle::<0, 2, 4, 6>(p0, p1), lo_clamp), hi_clamp);
+            let v = scale_q12_4(load_i32x4(o4), load_i16x4_as_i32x4(g4));
             store_i32x4(o4, v);
         }
         for (val, &g) in oc.into_remainder().iter_mut().zip(gc.remainder()) {
@@ -6382,28 +6452,58 @@ pub(crate) mod wasm_simd {
         }
     }
 
+    /// The causal shift-mix: `out[d] = clamp((sum_t w[t][d] * v[t][d] + 2^14) >> 15)`, where `v[0]`
+    /// is `now`, the rows of `hist` follow, and every `|v| <= ACT_CLAMP`.
+    ///
+    /// With the sum `hi * 2^11 + lo` the result is `(hi + ((lo + 2^14) >> 11)) >> 4`; over 8 taps
+    /// `|hi|` and `lo` are at most `2^29`, so nothing leaves 32 bits.
     #[inline(always)]
-    pub(crate) fn shift_mix_finalize(acc: &[i64], dst: &mut [i32]) {
-        let half = i64x2_splat(Q15_HALF);
-        let lo64 = i64x2_splat(-i64::from(ACT_CLAMP));
-        let hi64 = i64x2_splat(i64::from(ACT_CLAMP));
-        let mut ac = acc.chunks_exact(4);
-        let mut dc = dst.chunks_exact_mut(4);
-        for (a4, d4) in (&mut ac).zip(&mut dc) {
-            let s0 = clamp_i64x2_act(
-                i64x2_shr(i64x2_add(i64x2(a4[0], a4[1]), half), Q15_SHIFT as u32),
-                lo64,
-                hi64,
-            );
-            let s1 = clamp_i64x2_act(
-                i64x2_shr(i64x2_add(i64x2(a4[2], a4[3]), half), Q15_SHIFT as u32),
-                lo64,
-                hi64,
-            );
-            store_i32x4(d4, i32x4_shuffle::<0, 2, 4, 6>(s0, s1));
+    pub(crate) fn shift_mix(now: &[i32], hist: &[i32], w: &[i16], out: &mut [i32]) {
+        const TAPS: usize = super::SHIFT_MIX_TAPS_V4;
+        const _: () = assert!(TAPS == 8 && Q15_SHIFT as u32 == SPLIT + 4);
+        let dim = out.len();
+        let v: [&[i32]; TAPS] =
+            core::array::from_fn(|t| if t == 0 { &now[..dim] } else { &hist[(t - 1) * dim..t * dim] });
+        let w: [&[i16]; TAPS] = core::array::from_fn(|t| &w[t * dim..(t + 1) * dim]);
+        let mask = i32x4_splat(SPLIT_MASK);
+        let low16 = i32x4_splat(0xFFFF);
+        let half = i32x4_splat(Q15_HALF as i32);
+        let mut oc = out.chunks_exact_mut(8);
+        let mut d = 0;
+        for o8 in &mut oc {
+            let mut lo = [i32x4_splat(0); 2];
+            let mut hi = [i32x4_splat(0); 2];
+            for t in 0..TAPS / 2 {
+                // Two taps per dot: tap `2t` in the lower 16 bits of a lane, `2t + 1` in the upper.
+                let (wa, wb) = (load_i16x8(&w[2 * t][d..d + 8]), load_i16x8(&w[2 * t + 1][d..d + 8]));
+                let pairs = [
+                    i16x8_shuffle::<0, 8, 1, 9, 2, 10, 3, 11>(wa, wb),
+                    i16x8_shuffle::<4, 12, 5, 13, 6, 14, 7, 15>(wa, wb),
+                ];
+                for (k, &wv) in pairs.iter().enumerate() {
+                    let at = d + 4 * k;
+                    let va = load_i32x4(&v[2 * t][at..at + 4]);
+                    let vb = load_i32x4(&v[2 * t + 1][at..at + 4]);
+                    let l = v128_or(v128_and(va, mask), i32x4_shl(v128_and(vb, mask), 16));
+                    let h = v128_or(
+                        v128_and(i32x4_shr(va, SPLIT), low16),
+                        i32x4_shl(i32x4_shr(vb, SPLIT), 16),
+                    );
+                    lo[k] = i32x4_add(lo[k], i32x4_dot_i16x8(wv, l));
+                    hi[k] = i32x4_add(hi[k], i32x4_dot_i16x8(wv, h));
+                }
+            }
+            for k in 0..2 {
+                let y = i32x4_shr(i32x4_add(hi[k], i32x4_shr(i32x4_add(lo[k], half), SPLIT)), 4);
+                let y = i32x4_min(i32x4_max(y, i32x4_splat(-ACT_CLAMP)), i32x4_splat(ACT_CLAMP));
+                store_i32x4(&mut o8[4 * k..4 * k + 4], y);
+            }
+            d += 8;
         }
-        for (out, &a) in dc.into_remainder().iter_mut().zip(ac.remainder()) {
-            *out = super::round_shift_q15_i32_clamp(a);
+        for o in oc.into_remainder() {
+            let acc = (0..TAPS).map(|t| i64::from(w[t][d]) * i64::from(v[t][d])).sum();
+            *o = super::round_shift_q15_i32_clamp(acc);
+            d += 1;
         }
     }
 
@@ -6452,38 +6552,22 @@ pub(crate) mod wasm_simd {
 
     #[inline(always)]
     pub(crate) fn diag_scale_q12_norm2(shared: &[i32], diag_q12: &[i16], out: &mut [i32]) -> u64 {
-        let half = i64x2_splat(1i64 << (Q12_SHIFT - 1));
-        let lo_clamp = i32x4_splat(-ACT_CLAMP);
-        let hi_clamp = i32x4_splat(ACT_CLAMP);
-        let mut norm2_v = i64x2_splat(0);
-        let mut s_chunks = shared.chunks_exact(4);
-        let mut g_chunks = diag_q12.chunks_exact(4);
-        let mut o_chunks = out.chunks_exact_mut(4);
-        for ((sc, gc), oc) in (&mut s_chunks).zip(&mut g_chunks).zip(&mut o_chunks) {
-            let sv = load_i32x4(sc);
-            let gv = load_i16x4_as_i32x4(gc);
-            let p0 = i64x2_shr(i64x2_add(i64x2_extmul_low_i32x4(sv, gv), half), Q12_SHIFT as u32);
-            let p1 = i64x2_shr(i64x2_add(i64x2_extmul_high_i32x4(sv, gv), half), Q12_SHIFT as u32);
-            let v = i32x4_min(i32x4_max(i32x4_shuffle::<0, 2, 4, 6>(p0, p1), lo_clamp), hi_clamp);
-            store_i32x4(oc, v);
-            let sq0 = i64x2_extmul_low_i32x4(v, v);
-            let sq1 = i64x2_extmul_high_i32x4(v, v);
-            norm2_v = i64x2_add(norm2_v, i64x2_add(sq0, sq1));
+        let mut sum = SquareSum::new();
+        let mut sc = shared.chunks_exact(8);
+        let mut gc = diag_q12.chunks_exact(8);
+        let mut oc = out.chunks_exact_mut(8);
+        for ((s8, g8), o8) in (&mut sc).zip(&mut gc).zip(&mut oc) {
+            let v0 = scale_q12_4(load_i32x4(&s8[0..4]), load_i16x4_as_i32x4(&g8[0..4]));
+            let v1 = scale_q12_4(load_i32x4(&s8[4..8]), load_i16x4_as_i32x4(&g8[4..8]));
+            store_i32x4(&mut o8[0..4], v0);
+            store_i32x4(&mut o8[4..8], v1);
+            sum.push(v0, v1);
         }
-        let mut norm2 = (i64x2_extract_lane::<0>(norm2_v) as u64)
-            .wrapping_add(i64x2_extract_lane::<1>(norm2_v) as u64);
-        for ((dst, &sv), &gv) in o_chunks
-            .into_remainder()
-            .iter_mut()
-            .zip(s_chunks.remainder())
-            .zip(g_chunks.remainder())
-        {
-            let v = super::round_shift_q12_i32_clamp(i64::from(sv) * i64::from(gv));
-            *dst = v;
-            let a = i64::from(v);
-            norm2 = norm2.wrapping_add((a * a) as u64);
+        let rest = oc.into_remainder();
+        for ((dst, &sv), &gv) in rest.iter_mut().zip(sc.remainder()).zip(gc.remainder()) {
+            *dst = super::round_shift_q12_i32_clamp(i64::from(sv) * i64::from(gv));
         }
-        norm2
+        sum.finish(rest)
     }
 
     #[inline(always)]
@@ -6512,91 +6596,132 @@ pub(crate) mod wasm_simd {
         }
     }
 
-    #[inline(always)]
-    pub(crate) fn dot_i32_i16_raw(h: &[i32], row: &[i16]) -> i64 {
-        let mut acc = i64x2_splat(0);
-        let mut hc = h.chunks_exact(8);
-        let mut rc = row.chunks_exact(8);
-        for (h8, r8) in (&mut hc).zip(&mut rc) {
-            let h_lo = load_i32x4(&h8[0..4]);
-            let h_hi = load_i32x4(&h8[4..8]);
-            let r_v = i16x8(r8[0], r8[1], r8[2], r8[3], r8[4], r8[5], r8[6], r8[7]);
-            let w_lo = i32x4_extend_low_i16x8(r_v);
-            let w_hi = i32x4_extend_high_i16x8(r_v);
-            let p0 = i64x2_extmul_low_i32x4(h_lo, w_lo);
-            let p1 = i64x2_extmul_high_i32x4(h_lo, w_lo);
-            let p2 = i64x2_extmul_low_i32x4(h_hi, w_hi);
-            let p3 = i64x2_extmul_high_i32x4(h_hi, w_hi);
-            acc = i64x2_add(acc, i64x2_add(i64x2_add(p0, p1), i64x2_add(p2, p3)));
-        }
-        let mut sum = i64x2_extract_lane::<0>(acc).wrapping_add(i64x2_extract_lane::<1>(acc));
-        for (&hv, &wv) in hc.remainder().iter().zip(rc.remainder()) {
-            sum += i64::from(hv) * i64::from(wv);
-        }
-        sum
+    /// A clamped vector (`|v| <= ACT_CLAMP`) split once for many dot products.
+    #[derive(Clone, Copy)]
+    pub(crate) struct Split<'a> {
+        lo: &'a [i16],
+        hi: &'a [i16],
     }
 
-    #[inline(always)]
-    pub(crate) fn dot_4_rows_i32_i16_raw(h: &[i32], rows4: &[i16], dim: usize) -> [i64; 4] {
-        let r0 = &rows4[0..dim];
-        let r1 = &rows4[dim..2 * dim];
-        let r2 = &rows4[2 * dim..3 * dim];
-        let r3 = &rows4[3 * dim..4 * dim];
-        let (mut a0, mut a1, mut a2, mut a3) = (
-            i64x2_splat(0),
-            i64x2_splat(0),
-            i64x2_splat(0),
-            i64x2_splat(0),
-        );
-        let mut hc = h.chunks_exact(8);
-        let mut c0 = r0.chunks_exact(8);
-        let mut c1 = r1.chunks_exact(8);
-        let mut c2 = r2.chunks_exact(8);
-        let mut c3 = r3.chunks_exact(8);
-        for ((((h8, w0), w1), w2), w3) in (&mut hc)
-            .zip(&mut c0)
-            .zip(&mut c1)
-            .zip(&mut c2)
-            .zip(&mut c3)
-        {
-            let h_lo = load_i32x4(&h8[0..4]);
-            let h_hi = load_i32x4(&h8[4..8]);
-            macro_rules! acc_row {
-                ($acc:expr, $w:expr) => {{
-                    let rv = i16x8($w[0], $w[1], $w[2], $w[3], $w[4], $w[5], $w[6], $w[7]);
-                    let w_lo = i32x4_extend_low_i16x8(rv);
-                    let w_hi = i32x4_extend_high_i16x8(rv);
-                    let p0 = i64x2_extmul_low_i32x4(h_lo, w_lo);
-                    let p1 = i64x2_extmul_high_i32x4(h_lo, w_lo);
-                    let p2 = i64x2_extmul_low_i32x4(h_hi, w_hi);
-                    let p3 = i64x2_extmul_high_i32x4(h_hi, w_hi);
-                    $acc = i64x2_add($acc, i64x2_add(i64x2_add(p0, p1), i64x2_add(p2, p3)));
-                }};
+    impl<'a> Split<'a> {
+        /// `buf` holds at least `2 * x.len()`.
+        #[inline(always)]
+        pub(crate) fn new(x: &[i32], buf: &'a mut [i16]) -> Self {
+            let (lo, hi) = buf[..2 * x.len()].split_at_mut(x.len());
+            for ((&v, l), h) in x.iter().zip(lo.iter_mut()).zip(hi.iter_mut()) {
+                *l = (v & SPLIT_MASK) as i16;
+                *h = (v >> SPLIT) as i16;
             }
-            acc_row!(a0, w0);
-            acc_row!(a1, w1);
-            acc_row!(a2, w2);
-            acc_row!(a3, w3);
+            Self { lo, hi }
         }
-        let mut s0 = i64x2_extract_lane::<0>(a0).wrapping_add(i64x2_extract_lane::<1>(a0));
-        let mut s1 = i64x2_extract_lane::<0>(a1).wrapping_add(i64x2_extract_lane::<1>(a1));
-        let mut s2 = i64x2_extract_lane::<0>(a2).wrapping_add(i64x2_extract_lane::<1>(a2));
-        let mut s3 = i64x2_extract_lane::<0>(a3).wrapping_add(i64x2_extract_lane::<1>(a3));
-        for ((((&hv, &w0), &w1), &w2), &w3) in hc
-            .remainder()
-            .iter()
-            .zip(c0.remainder())
-            .zip(c1.remainder())
-            .zip(c2.remainder())
-            .zip(c3.remainder())
-        {
-            let h64 = i64::from(hv);
-            s0 += h64 * i64::from(w0);
-            s1 += h64 * i64::from(w1);
-            s2 += h64 * i64::from(w2);
-            s3 += h64 * i64::from(w3);
+
+        #[inline(always)]
+        pub(crate) fn slice(self, r: core::ops::Range<usize>) -> Self {
+            Self { lo: &self.lo[r.clone()], hi: &self.hi[r] }
         }
-        [s0, s1, s2, s3]
+
+        /// `sum x[i] * row[i]`, exact.
+        #[inline(always)]
+        pub(crate) fn dot(self, row: &[i16]) -> i64 {
+            let (mut lo_sum, mut hi_sum) = (0i64, 0i64);
+            // A lane gains at most `2 * 2^11 * 2^15 = 2^27` per 8 elements: `2^30` per block of 64.
+            for ((l, h), r) in self.lo.chunks(64).zip(self.hi.chunks(64)).zip(row.chunks(64)) {
+                let (mut la, mut ha) = (i32x4_splat(0), i32x4_splat(0));
+                let (mut lc, mut hc, mut rc) = (l.chunks_exact(8), h.chunks_exact(8), r.chunks_exact(8));
+                for ((l8, h8), r8) in (&mut lc).zip(&mut hc).zip(&mut rc) {
+                    let rv = load_i16x8(r8);
+                    la = i32x4_add(la, i32x4_dot_i16x8(load_i16x8(l8), rv));
+                    ha = i32x4_add(ha, i32x4_dot_i16x8(load_i16x8(h8), rv));
+                }
+                lo_sum += sum_i32x4(la);
+                hi_sum += sum_i32x4(ha);
+                for ((&lv, &hv), &rv) in lc.remainder().iter().zip(hc.remainder()).zip(rc.remainder()) {
+                    lo_sum += i64::from(lv) * i64::from(rv);
+                    hi_sum += i64::from(hv) * i64::from(rv);
+                }
+            }
+            (hi_sum << SPLIT) + lo_sum
+        }
+    }
+
+    /// The norms [`super::unit_quat_wide_fast_v4`] divides by: for each 4 values `[_, x, y, z]` of
+    /// `y`, `floor(sqrt(2^30 + x^2 + y^2 + z^2))` with `x, y, z` clamped to `TANGENT_CLAMP_V3`.
+    #[inline(always)]
+    pub(crate) fn unit_quat_norms(y: &[i32], norms: &mut [i32]) {
+        const MAX: i32 = super::TANGENT_CLAMP_V3;
+        const _: () = assert!(MAX == 1 << 18 && super::Q15_ONE == 1 << 15);
+        let even_sum = |a: v128, b: v128| {
+            i32x4_add(i32x4_shuffle::<0, 2, 4, 6>(a, b), i32x4_shuffle::<1, 3, 5, 7>(a, b))
+        };
+        for (q16, n4) in y.chunks_exact(16).zip(norms.chunks_exact_mut(4)) {
+            // `|v| = h * 2^9 + l` with `h <= 2^9`; the sums of the four squares are then
+            // `hh * 2^18 + hl * 2^10 + ll`, a 38-bit number kept as 20 high and 18 low bits.
+            let split = |q: &[i32]| {
+                let v = i32x4_max(i32x4_min(load_i32x4(q), i32x4_splat(MAX)), i32x4_splat(-MAX));
+                let a = i32x4_abs(i32x4_replace_lane::<0>(v, super::Q15_ONE));
+                (i32x4_shr(a, 9), v128_and(a, i32x4_splat(511)))
+            };
+            let [(h0, l0), (h1, l1)] = [split(&q16[0..4]), split(&q16[4..8])];
+            let [(h2, l2), (h3, l3)] = [split(&q16[8..12]), split(&q16[12..16])];
+            let (ha, hb) = (i16x8_narrow_i32x4(h0, h1), i16x8_narrow_i32x4(h2, h3));
+            let (la, lb) = (i16x8_narrow_i32x4(l0, l1), i16x8_narrow_i32x4(l2, l3));
+            let hh = even_sum(i32x4_dot_i16x8(ha, ha), i32x4_dot_i16x8(hb, hb));
+            let hl = even_sum(i32x4_dot_i16x8(ha, la), i32x4_dot_i16x8(hb, lb));
+            let ll = even_sum(i32x4_dot_i16x8(la, la), i32x4_dot_i16x8(lb, lb));
+            let low = i32x4_add(i32x4_shl(hl, 10), ll);
+            let mut digits = [
+                i32x4_shl(i32x4_add(hh, i32x4_shr(low, 18)), 12),
+                i32x4_shl(low, 14),
+            ];
+            // Schoolbook square root, two bits of the argument per bit of the root. The remainder
+            // stays at most twice the root, so everything fits 32 bits.
+            let (mut root, mut rem) = (i32x4_splat(0), i32x4_splat(0));
+            for (part, steps) in digits.iter_mut().zip([10, 9]) {
+                for _ in 0..steps {
+                    rem = v128_or(i32x4_shl(rem, 2), u32x4_shr(*part, 30));
+                    *part = i32x4_shl(*part, 2);
+                    let trial = v128_or(i32x4_shl(root, 2), i32x4_splat(1));
+                    let too_big = i32x4_gt(trial, rem);
+                    rem = i32x4_sub(rem, v128_andnot(trial, too_big));
+                    root = i32x4_add(i32x4_add(i32x4_shl(root, 1), i32x4_splat(1)), too_big);
+                }
+            }
+            store_i32x4(n4, root);
+        }
+    }
+
+    /// `sum q[i] * c[i]` of two clamped vectors, with `q` split once for many `c`.
+    pub(crate) struct KeyQuery<const N: usize> {
+        lo: [i16; N],
+        hi: [i16; N],
+    }
+
+    impl<const N: usize> KeyQuery<N> {
+        #[inline(always)]
+        pub(crate) fn new(q: &[i32; N]) -> Self {
+            // 8 products a lane: at most `2^26`.
+            const { assert!(N % 8 == 0 && N <= 64) };
+            Self {
+                lo: q.map(|v| (v & SPLIT_MASK) as i16),
+                hi: q.map(|v| (v >> SPLIT) as i16),
+            }
+        }
+
+        #[inline(always)]
+        pub(crate) fn dot(&self, c: &[i32; N]) -> i64 {
+            let mask = i32x4_splat(SPLIT_MASK);
+            let (mut hh, mut mid, mut ll) = (i32x4_splat(0), i32x4_splat(0), i32x4_splat(0));
+            for ((c8, l8), h8) in c.chunks_exact(8).zip(self.lo.chunks_exact(8)).zip(self.hi.chunks_exact(8)) {
+                let (c0, c1) = (load_i32x4(&c8[0..4]), load_i32x4(&c8[4..8]));
+                let cl = i16x8_narrow_i32x4(v128_and(c0, mask), v128_and(c1, mask));
+                let ch = i16x8_narrow_i32x4(i32x4_shr(c0, SPLIT), i32x4_shr(c1, SPLIT));
+                let (ql, qh) = (load_i16x8(l8), load_i16x8(h8));
+                hh = i32x4_add(hh, i32x4_dot_i16x8(qh, ch));
+                mid = i32x4_add(mid, i32x4_add(i32x4_dot_i16x8(qh, cl), i32x4_dot_i16x8(ql, ch)));
+                ll = i32x4_add(ll, i32x4_dot_i16x8(ql, cl));
+            }
+            (sum_i32x4(hh) << (2 * SPLIT)) + (sum_i32x4(mid) << SPLIT) + sum_i32x4(ll)
+        }
     }
 
     #[inline(always)]
@@ -6619,59 +6744,15 @@ pub(crate) mod wasm_simd {
             *dst = (*dst + delta).clamp(-ACT_CLAMP, ACT_CLAMP);
         }
     }
-
-    #[inline(always)]
-    pub(crate) fn shift_mix_accum(acc: &mut [i64], w_slice: &[i16], v_slice: &[i32], init: bool) {
-        let mut ac = acc.chunks_exact_mut(4);
-        let mut wc = w_slice.chunks_exact(4);
-        let mut vc = v_slice.chunks_exact(4);
-        for ((a4, w4), v4) in (&mut ac).zip(&mut wc).zip(&mut vc) {
-            let wv = load_i16x4_as_i32x4(w4);
-            let vv = load_i32x4(v4);
-            let p0 = i64x2_extmul_low_i32x4(wv, vv);
-            let p1 = i64x2_extmul_high_i32x4(wv, vv);
-            let (s0, s1) = if init {
-                (p0, p1)
-            } else {
-                (
-                    i64x2_add(i64x2(a4[0], a4[1]), p0),
-                    i64x2_add(i64x2(a4[2], a4[3]), p1),
-                )
-            };
-            a4[0] = i64x2_extract_lane::<0>(s0);
-            a4[1] = i64x2_extract_lane::<1>(s0);
-            a4[2] = i64x2_extract_lane::<0>(s1);
-            a4[3] = i64x2_extract_lane::<1>(s1);
-        }
-        if init {
-            for ((slot, &w), &v) in ac
-                .into_remainder()
-                .iter_mut()
-                .zip(wc.remainder())
-                .zip(vc.remainder())
-            {
-                *slot = i64::from(w) * i64::from(v);
-            }
-        } else {
-            for ((slot, &w), &v) in ac
-                .into_remainder()
-                .iter_mut()
-                .zip(wc.remainder())
-                .zip(vc.remainder())
-            {
-                *slot += i64::from(w) * i64::from(v);
-            }
-        }
-    }
 }
 
 #[inline(always)]
-fn rmsnorm_fast_into_v4(x: &[i32], gain_q12: &[i16], y: &mut [i32]) {
+pub(crate) fn rmsnorm_fast_into_v4(x: &[i32], gain_q12: &[i16], y: &mut [i32]) {
     let stages = x.len().max(1).trailing_zeros();
     #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
     let (sum_sq, max_abs) = if x.len() <= 65_536 {
         let (norm2, max_abs) = wasm_simd::norm2_and_max_abs(x);
-        if max_abs <= (1u32 << 23) {
+        if max_abs <= ACT_CLAMP as u32 {
             (u128::from(norm2), max_abs)
         } else {
             let mut s = 0u128;
@@ -6738,13 +6819,18 @@ fn rmsnorm_fast_into_v4(x: &[i32], gain_q12: &[i16], y: &mut [i32]) {
     }
 }
 
+/// `norm` is the norm itself when it is already known ([`wasm_simd::unit_quat_norms`]).
 #[inline(always)]
-fn unit_quat_wide_fast_v4(vx: i32, vy: i32, vz: i32) -> [i32; 4] {
+fn unit_quat_wide_fast_v4(vx: i32, vy: i32, vz: i32, norm: Option<i32>) -> [i32; 4] {
     let w = i64::from(Q15_ONE);
     let x = i64::from(vx.clamp(-TANGENT_CLAMP_V3, TANGENT_CLAMP_V3));
     let y = i64::from(vy.clamp(-TANGENT_CLAMP_V3, TANGENT_CLAMP_V3));
     let z = i64::from(vz.clamp(-TANGENT_CLAMP_V3, TANGENT_CLAMP_V3));
-    let norm = ((w * w + x * x + y * y + z * z) as u64).isqrt().max(1);
+    let norm = match norm {
+        Some(n) => n as u64,
+        None => ((w * w + x * x + y * y + z * z) as u64).isqrt(),
+    }
+    .max(1);
     let inv_norm_q40 = ((1u64 << 40) / norm) as i64;
     let half_25 = 1i64 << 24;
     [
@@ -6771,27 +6857,19 @@ fn quat_mul_unit_fast_v4(u: [i32; 4], x: [i32; 4]) -> [i32; 4] {
     ]
 }
 
+#[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
 #[inline(always)]
 fn head_dot_q15_unrolled_v4(h: &[i32], row: &[i16], total_shift: u32) -> i32 {
-    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-    let acc = wasm_simd::dot_i32_i16_raw(h, row);
-    #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
-    let acc = {
-        let mut acc = 0i64;
-        for (&hv, &wv) in h.iter().zip(row) {
-            acc += i64::from(hv) * i64::from(wv);
-        }
-        acc
-    };
+    let mut acc = 0i64;
+    for (&hv, &wv) in h.iter().zip(row) {
+        acc += i64::from(hv) * i64::from(wv);
+    }
     let half = 1i64 << (total_shift - 1);
     clamp_act(((acc + half) >> total_shift) as i32)
 }
 
 #[inline(always)]
 fn head_dot_4_rows_q15_v4(h: &[i32], rows4: &[i16], dim: usize, total_shift: u32) -> [i32; 4] {
-    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-    let [s0, s1, s2, s3] = wasm_simd::dot_4_rows_i32_i16_raw(h, rows4, dim);
-    #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
     let [s0, s1, s2, s3] = {
         let r0 = &rows4[0..dim];
         let r1 = &rows4[dim..2 * dim];
@@ -6814,6 +6892,44 @@ fn head_dot_4_rows_q15_v4(h: &[i32], rows4: &[i16], dim: usize, total_shift: u32
         clamp_act(((s2 + half) >> total_shift) as i32),
         clamp_act(((s3 + half) >> total_shift) as i32),
     ]
+}
+
+/// A clamped hidden vector (`|v| <= ACT_CLAMP`) as the served head scores rows against it.
+#[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+type HeadQuery<'a> = &'a [i32];
+#[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+type HeadQuery<'a> = wasm_simd::Split<'a>;
+
+#[inline(always)]
+fn head_query<'a>(h: &'a [i32], split: &'a mut [i16]) -> HeadQuery<'a> {
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    return wasm_simd::Split::new(h, split);
+    #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+    {
+        let _ = split;
+        h
+    }
+}
+
+#[inline(always)]
+fn head_score(q: HeadQuery<'_>, row: &[i16], total_shift: u32) -> i32 {
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    return clamp_act(((q.dot(row) + (1i64 << (total_shift - 1))) >> total_shift) as i32);
+    #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+    head_dot_q15_unrolled_v4(q, row, total_shift)
+}
+
+#[inline(always)]
+fn head_score_4_rows(q: HeadQuery<'_>, rows4: &[i16], dim: usize, total_shift: u32) -> [i32; 4] {
+    #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+    return [
+        head_score(q, &rows4[..dim], total_shift),
+        head_score(q, &rows4[dim..2 * dim], total_shift),
+        head_score(q, &rows4[2 * dim..3 * dim], total_shift),
+        head_score(q, &rows4[3 * dim..4 * dim], total_shift),
+    ];
+    #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+    head_dot_4_rows_q15_v4(q, rows4, dim, total_shift)
 }
 
 impl ButterflyV4Prepared {
@@ -6875,6 +6991,7 @@ impl ButterflyV4Prepared {
             head_proj_fine: PreparedLinearV4::from_lin(&m.head_proj_fine),
             layers,
             kv: m.kv.clone(),
+            kv_prep: m.kv.as_ref().map(PreparedKv::new),
             session_rows: m.session_rows.clone(),
             attn: m.attn.clone(),
             attn_prep: m
@@ -6895,6 +7012,9 @@ impl ButterflyV4Prepared {
             context_rows: ContextRowHistory::new(),
             fwht_work: vec![0i64; d],
             shift_acc: vec![0i64; d],
+            split: vec![0i16; if cfg!(all(target_arch = "wasm32", target_feature = "simd128")) { 2 * d } else { 0 }],
+            #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+            norms: vec![0i32; 3 * (d / 4)],
             x: vec![0i32; d],
             n1: vec![0i32; d],
             n1_mix: vec![0i32; d],
@@ -6932,8 +7052,29 @@ impl ButterflyV4Prepared {
             -> Result<u16> => step_greedy_body
     );
 
+    /// [`Self::step_greedy`] for a token whose proposal is not read (every prompt token but the
+    /// last): the same session state, without the output head. The session's last hidden states
+    /// are left as they were.
+    pub fn step_prompt(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<()> {
+        crate::simd_level::simd_dispatch!(
+            call3; Self::step_trunk_body, Self::step_prompt_v3, Self::step_prompt_v4; self, token, s
+        )
+    }
+
+    crate::simd_level::simd_level_methods!(
+        fn step_prompt_v3, step_prompt_v4(&self, token: u16, s: &mut ButterflyV4FastSession)
+            -> Result<()> => step_trunk_body
+    );
+
     #[inline(always)]
     fn step_greedy_body(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<u16> {
+        self.step_trunk_body(token, s)?;
+        self.head_greedy_body(s)
+    }
+
+    /// Everything a step leaves in the session except the head's hidden states.
+    #[inline(always)]
+    fn step_trunk_body(&self, token: u16, s: &mut ButterflyV4FastSession) -> Result<()> {
         if usize::from(token) >= self.cfg.vocab {
             return Err(invalid("token id out of vocab"));
         }
@@ -6979,14 +7120,7 @@ impl ButterflyV4Prepared {
             let hist = &mut s.shift_hist[l_idx];
             let sm = &layer.shift_mix_q15;
             #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-            {
-                wasm_simd::shift_mix_accum(&mut s.shift_acc, &sm[..dim], &s.n1, true);
-                for tap in 1..SHIFT_MIX_TAPS_V4 {
-                    let w_tap = &sm[tap * dim..(tap + 1) * dim];
-                    let h_tap = &hist[(tap - 1) * dim..tap * dim];
-                    wasm_simd::shift_mix_accum(&mut s.shift_acc, w_tap, h_tap, false);
-                }
-            }
+            wasm_simd::shift_mix(&s.n1, hist, sm, &mut s.n1_mix);
             #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
             {
                 for ((acc, &w), &xv) in s.shift_acc.iter_mut().zip(&sm[..dim]).zip(&s.n1) {
@@ -6999,12 +7133,9 @@ impl ButterflyV4Prepared {
                         *acc += i64::from(w) * i64::from(hv);
                     }
                 }
-            }
-            #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-            wasm_simd::shift_mix_finalize(&s.shift_acc, &mut s.n1_mix);
-            #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
-            for (dst, &acc) in s.n1_mix.iter_mut().zip(&s.shift_acc) {
-                *dst = round_shift_q15_i32_clamp(acc);
+                for (dst, &acc) in s.n1_mix.iter_mut().zip(&s.shift_acc) {
+                    *dst = round_shift_q15_i32_clamp(acc);
+                }
             }
             hist.copy_within(0..(SHIFT_MIX_TAPS_V4 - 2) * dim, dim);
             hist[0..dim].copy_from_slice(&s.n1);
@@ -7016,12 +7147,20 @@ impl ButterflyV4Prepared {
             layer.value_out.forward_into(&s.shared, &mut s.val_y);
             layer.query_out.forward_into(&s.shared, &mut s.qry_y);
 
+            #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+            for (y, norms) in [&s.rot_y, &s.key_y, &s.qry_y].into_iter().zip(s.norms.chunks_exact_mut(n_quats)) {
+                wasm_simd::unit_quat_norms(y, norms);
+            }
             let carry = &mut s.carry[l_idx];
             for q in 0..n_quats {
                 let b = q * 4;
-                let u = unit_quat_wide_fast_v4(s.rot_y[b + 1], s.rot_y[b + 2], s.rot_y[b + 3]);
-                let kq = unit_quat_wide_fast_v4(s.key_y[b + 1], s.key_y[b + 2], s.key_y[b + 3]);
-                let qq = unit_quat_wide_fast_v4(s.qry_y[b + 1], s.qry_y[b + 2], s.qry_y[b + 3]);
+                #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+                let norms = [0, 1, 2].map(|i| Some(s.norms[i * n_quats + q]));
+                #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+                let norms = [None; 3];
+                let u = unit_quat_wide_fast_v4(s.rot_y[b + 1], s.rot_y[b + 2], s.rot_y[b + 3], norms[0]);
+                let kq = unit_quat_wide_fast_v4(s.key_y[b + 1], s.key_y[b + 2], s.key_y[b + 3], norms[1]);
+                let qq = unit_quat_wide_fast_v4(s.qry_y[b + 1], s.qry_y[b + 2], s.qry_y[b + 3], norms[2]);
                 let z_g =
                     clamp_act(s.rot_y[b].saturating_add(i32::from(layer.gate_bias_q15[q])));
                 let g = carry_gate_forward_q15(z_g, carry_band_shift(self.carry_band, q));
@@ -7079,22 +7218,25 @@ impl ButterflyV4Prepared {
             let sk = layer.pkm_sub_keys;
             let hd = layer.pkm_head_dim;
             let kd = layer.pkm_key_dim;
+            #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+            let n2 = wasm_simd::Split::new(&s.n2, &mut s.split);
+            #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+            let n2 = &s.n2;
             for mh in 0..layer.pkm_heads {
                 let h_off = mh * hd;
                 let k_base = mh * sk * kd;
                 let mut top_a = [(i32::MIN, 0usize); 2];
                 let mut top_b = [(i32::MIN, 0usize); 2];
-                let na = &s.n2[h_off..h_off + kd];
-                let nb = &s.n2[h_off + kd..h_off + 2 * kd];
+                #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
+                let (na, nb) = (n2.slice(h_off..h_off + kd), n2.slice(h_off + kd..h_off + 2 * kd));
+                #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
+                let (na, nb) = (&n2[h_off..h_off + kd], &n2[h_off + kd..h_off + 2 * kd]);
                 for k in 0..sk {
                     let o = k_base + k * kd;
                     let ka_s = &layer.pkm_key_a[o..o + kd];
                     let kb_s = &layer.pkm_key_b[o..o + kd];
                     #[cfg(all(target_arch = "wasm32", target_feature = "simd128"))]
-                    let (sa, sb) = (
-                        wasm_simd::dot_i32_i16_raw(na, ka_s),
-                        wasm_simd::dot_i32_i16_raw(nb, kb_s),
-                    );
+                    let (sa, sb) = (na.dot(ka_s), nb.dot(kb_s));
                     #[cfg(not(all(target_arch = "wasm32", target_feature = "simd128")))]
                     let (sa, sb) = {
                         let mut sa = 0i64;
@@ -7155,14 +7297,22 @@ impl ButterflyV4Prepared {
         }
 
         s.attn_mem.next_step += 1;
-        if let Some(kv) = &self.kv {
+        if let (Some(kv), Some(prepared)) = (&self.kv, &self.kv_prep) {
             // The read allocates its cache; the trunk above stays allocation-free.
             let filter = match &mut s.rows {
                 Some(st) => Some(st.observe(token, s.kv_mem.steps, SESSION_ROWS_BOS)?),
                 None => None,
             };
-            s.kv_last = Some(kv_forward_rows(kv, &mut s.kv_mem, &mut s.x, emb, token, filter)?);
+            s.kv_last = Some(kv_forward_rows_prepared(kv, prepared, &mut s.kv_mem, &mut s.x, emb, token, filter)?);
         }
+        s.tokens_seen += 1;
+        Ok(())
+    }
+
+    /// The greedy token of the state [`Self::step_trunk_body`] left.
+    #[inline(always)]
+    fn head_greedy_body(&self, s: &mut ButterflyV4FastSession) -> Result<u16> {
+        let dim = self.cfg.dim;
         rmsnorm_fast_into_v4(&s.x, &self.final_norm_q12, &mut s.h_norm);
         self.head_proj_coarse.forward_into(&s.h_norm, &mut s.h_coarse);
         self.head_proj_fine.forward_into(&s.h_norm, &mut s.h_fine);
@@ -7170,13 +7320,13 @@ impl ButterflyV4Prepared {
             s.h_coarse[d] = clamp_act(s.h_norm[d] + s.h_coarse[d]);
             s.h_fine[d] = clamp_act(s.h_norm[d] + s.h_fine[d]);
         }
-        s.tokens_seen += 1;
         let copy = copy_votes(self.kv.as_ref(), s.kv_last.as_ref(), &s.kv_mem, &self.vocab_perm);
         let mix_c = |c: usize, sc: i32| match &copy {
             Some(v) => v.mix_coarse(sc, c),
             None => sc,
         };
 
+        let query = head_query(&s.h_coarse, &mut s.split);
         let mut best_c: Option<usize> = None;
         let mut best_c_score = i32::MIN;
         for cg in 0..(HIER_COARSE / 4) {
@@ -7186,8 +7336,8 @@ impl ButterflyV4Prepared {
                 && self.coarse_admissible[c0 + 2]
                 && self.coarse_admissible[c0 + 3]
             {
-                let sc4 = head_dot_4_rows_q15_v4(
-                    &s.h_coarse,
+                let sc4 = head_score_4_rows(
+                    query,
                     &self.coarse_centroids[c0 * dim..(c0 + 4) * dim],
                     dim,
                     self.head_shift,
@@ -7205,8 +7355,8 @@ impl ButterflyV4Prepared {
                     if !self.coarse_admissible[c] {
                         continue;
                     }
-                    let sc = head_dot_q15_unrolled_v4(
-                        &s.h_coarse,
+                    let sc = head_score(
+                        query,
                         &self.coarse_centroids[c * dim..(c + 1) * dim],
                         self.head_shift,
                     );
@@ -7219,6 +7369,7 @@ impl ButterflyV4Prepared {
             }
         }
         let best_c = best_c.ok_or_else(|| invalid("no admissible coarse cell in vocab"))?;
+        let query = head_query(&s.h_fine, &mut s.split);
         let mut best_f: Option<usize> = None;
         let mut best_f_score = i32::MIN;
         let cell_base = best_c * HIER_FINE;
@@ -7235,8 +7386,8 @@ impl ButterflyV4Prepared {
                 && self.token_admissible[usize::from(self.vocab_inv[s0 + 2])]
                 && self.token_admissible[usize::from(self.vocab_inv[s0 + 3])]
             {
-                let sc4 = head_dot_4_rows_q15_v4(
-                    &s.h_fine,
+                let sc4 = head_score_4_rows(
+                    query,
                     &self.readout_emb[s0 * dim..(s0 + 4) * dim],
                     dim,
                     self.head_shift,
@@ -7256,8 +7407,8 @@ impl ButterflyV4Prepared {
                     if !self.token_admissible[tok_id] {
                         continue;
                     }
-                    let sc = head_dot_q15_unrolled_v4(
-                        &s.h_fine,
+                    let sc = head_score(
+                        query,
                         &self.readout_emb[slot * dim..(slot + 1) * dim],
                         self.head_shift,
                     );

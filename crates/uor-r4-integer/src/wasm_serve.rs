@@ -518,7 +518,7 @@ pub fn wasm_bfy4_reply(handle: u32, messages: &[u8], cap: u32) -> Result<String,
     })
 }
 
-/// Encode and prefill `messages` on a Butterfly V4 handle for streamed batch decoding.
+/// Encode `messages` on a Butterfly V4 handle; the batches that follow feed the prompt, then reply.
 #[cfg(feature = "butterfly-v4-serving")]
 #[inline(never)]
 pub fn wasm_bfy4_start(handle: u32, messages: &[u8], cap: u32) -> Result<String, String> {
