@@ -698,6 +698,7 @@ import { HomeChatThread, HomeModeToggle, useHomeChat, type HomeMode } from "../.
           {homeMode === "chat" && (
             <HomeChatThread
               messages={homeChat.messages}
+              trace={homeChat.trace}
               sending={homeChat.sending}
               promoting={homeChat.promoting}
               error={homeChat.error}

@@ -16,7 +16,8 @@ import {
   isUorR4ReaderModel,
   normalizeUorR4ModelName,
 } from '../shell/chat-model-route.mjs';
-import { runUorR4AgentTurn } from '../shell/r4-agent-loop.mjs';
+import { newTokenTrace, runUorR4AgentTurn } from '../shell/r4-agent-loop.mjs';
+import { exportTokenTrace, tokenTotal } from '../vendor/prism/hologram.token-trace.mjs';
 import * as uorR4 from '../shell/uor-r4-runtime.mjs';
 
 const READER = 'uor-r4:m2-question-reader';
@@ -468,7 +469,7 @@ test('the reader loads from the mirror and answers through its own worker', asyn
     assert.equal(asked.fallbackText, null);
     assert.equal(asked.weightsMatched, true);
     assert.equal(asked.tokensPerSec, 2000);
-    assert.deepEqual(seen, [{ fullText: ' Your job is azure orchard.', tokensEmitted: 4 }]);
+    assert.deepEqual(seen, [{ fullText: ' Your job is azure orchard.', tokensEmitted: 4, ids: [11, 12, 13, 2], chunk: ' Your job is azure orchard.' }]);
     // No float-operation or matmul count is claimed for the reader.
     assert.ok(!('float_ops' in asked) && !('dense_matmul_ops' in asked));
 
@@ -574,6 +575,49 @@ test('the chat loop gives the reader the user sentence alone, with no grounding,
     onText: async () => {},
   });
   assert.equal(qwen[0].prompt, 'hello\n\nSTANDARDS: a long grounding block');
+});
+
+test('the token trace records what the worker reported, and exports no content unless asked', async () => {
+  const trace = newTokenTrace({ modelId: 'uor-r4:butterfly-v4-c0', artifactSha256: ARTIFACT_SHA });
+  const calls = [
+    [{ fullText: '', tokensEmitted: 1, ids: [7], chunk: '' }, { fullText: 'sec ret', tokensEmitted: 3, ids: [8, 9], chunk: 'sec ret' }],
+    // V13 sends text and a running count, and no ids.
+    [{ fullText: 'x', tokensEmitted: 2, chunk: 'x' }],
+  ];
+  const tool = '<tool_call>{"name":"workspace_list","arguments":{}}</tool_call>';
+  await runUorR4AgentTurn({
+    chatId: 'c3',
+    modelId: 'uor-r4:qwen3-0.6b',
+    messages: [],
+    userPrompt: 'list my files',
+    chatMode: 'build',
+    uorR4Runtime: {
+      generate: async ({ onToken }) => {
+        const events = calls.shift();
+        events.forEach((event) => onToken(event));
+        onToken({ fullText: events.at(-1).fullText, tokensEmitted: events.at(-1).tokensEmitted });
+        return { fullText: calls.length ? tool : 'done', stopReason: calls.length ? 'tool' : 'eos', weightsMatched: true };
+      },
+    },
+    mvmHost: {},
+    tools: { workspace_list: async () => ({ ok: true }) },
+    trace,
+    onText: async () => {},
+  });
+  assert.deepEqual(trace.events.map(({ round, count, ids, text }) => [round, count, ids, text]), [
+    [0, 1, [7], ''],
+    [0, 2, [8, 9], 'sec ret'],
+    [1, 2, null, 'x'],
+  ]);
+  assert.equal(trace.stopReason, 'eos');
+  assert.equal(tokenTotal(trace), 5);
+
+  const plain = exportTokenTrace(trace);
+  assert.deepEqual([plain.includesContent, plain.tokenCount, plain.artifactSha256], [false, 5, ARTIFACT_SHA]);
+  for (const event of plain.events) assert.deepEqual(Object.keys(event), ['round', 'count', 'atMs']);
+  assert.doesNotMatch(JSON.stringify(plain), /sec ret/);
+  assert.deepEqual(exportTokenTrace(trace, { includeContent: true }).events[1].ids, [8, 9]);
+  assert.notEqual(newTokenTrace({ modelId: 'a' }).id, newTokenTrace({ modelId: 'a' }).id);
 });
 
 // Cache Storage, as far as the runtime uses it.
