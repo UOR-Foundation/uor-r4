@@ -179,8 +179,9 @@ async function onMessage(data) {
                     if (batch.ids && batch.ids.length > 0) {
                         for (let i = 0; i < batch.ids.length; i += 1) ids.push(batch.ids[i]);
                     }
-                    if (batch.bytes && batch.bytes.length > 0) {
-                        const chunkBytes = Uint8Array.from(batch.bytes);
+                    // Ids whose bytes are empty are reported too, so the events add up to the reply.
+                    if (batch.ids && batch.ids.length > 0) {
+                        const chunkBytes = Uint8Array.from(batch.bytes || []);
                         byteChunks.push(chunkBytes);
                         totalBytes += chunkBytes.byteLength;
                         const textChunk = streamDecoder.decode(chunkBytes, { stream: true });

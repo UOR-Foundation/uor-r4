@@ -10,6 +10,7 @@ import {createSpiralCoreRelayClient} from './spiralcore-relay.mjs';
 import {createVramStore} from './vram-store.mjs';
 import {VERDANT_3D_TEMPLATE_ID,VERDANT_3D_TEMPLATE_META,VERDANT_3D_PRISM_CONSTANTS,buildVerdant3dProjectFiles} from './verdant-3d-template.mjs';
 import {runUorR4AgentTurn,FOUNDRY_SYSTEM_PROMPT,FOUNDRY_CHAT_SYSTEM_PROMPT,FOUNDRY_BUILD_SYSTEM_PROMPT} from './r4-agent-loop.mjs';
+import {newTokenTrace} from './r4-agent-loop.mjs';
 import {createThemeLibrary} from "./theme-library.mjs";
 import {themesData} from "./builtin-themes.mjs";
 import {changeUserSettings} from "./settings-transactions.mjs";
@@ -3933,6 +3934,8 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
 
   let error = null;
   let latest = "";
+  let trace = null;
+  const shownTrace = () => trace && { ...trace, events: [...trace.events] };
   let lastSave = 0;
   let homeTextWork = Promise.resolve();
   const enqueueHomeText = (partial) => {
@@ -3940,7 +3943,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
       if (myEpoch !== homeChatEpoch) return;
       latest = prism.withoutThinking(partial);
       messages[messages.length - 1] = { ...messages[messages.length - 1], content: latest };
-      emit("home-chat:chunk", { messages: [...messages] });
+      emit("home-chat:chunk", { messages: [...messages], trace: shownTrace() });
       if (Date.now() - lastSave > 200) {
         lastSave = Date.now();
         await put("refs", "home-chat:history", messages).catch(() => {});
@@ -3955,6 +3958,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
     if (homeRoute.provider === UOR_R4_PROVIDER) {
       await uorR4.ensureModelLoaded(activeModel, { signal: abort.signal });
       statusBefore = uorR4.getStatus();
+      trace = newTokenTrace({ modelId: activeModel, artifactSha256: statusBefore?.capabilities?.artifact_sha256 });
     } else if (homeRoute.provider === CUSTOM_API_PROVIDER && !customEndpoint) {
       throw new Error("Selected custom AI API endpoint no longer exists. Pick UOR-R4 or configure an endpoint in Settings.");
     }
@@ -3986,6 +3990,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
       generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
       mvmHost,
       tools: createFoundryTools({ appId: null, chatMode: "chat", signal: abort.signal }),
+      trace,
       onText: enqueueHomeText,
     });
     await homeTextWork;
@@ -4031,7 +4036,8 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
   }
   await put("refs", "home-chat:history", messages);
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
-  emit("home-chat:chunk", { messages });
+  if (trace && outcome !== "completed") trace.stopReason = outcome;
+  emit("home-chat:chunk", { messages, trace: shownTrace() });
   emit("home-chat:end", { outcome, messages, ...(error ? { error } : {}) });
   return { outcome, messages, ...(error ? { error } : {}) };
 });
