@@ -1,0 +1,82 @@
+// The tokens the local model's worker reported for the latest Home chat reply, one row per event.
+import { useState } from "react";
+import { Button } from "@/components/ui/button";
+import { exportTokenTrace, tokenTotal, type TokenTrace } from "../hologram.token-trace.mjs";
+
+const NOT_REPORTED = "not reported";
+
+export function TokenTimeline({ trace }: { trace: TokenTrace }) {
+  const [includeContent, setIncludeContent] = useState(false);
+  const total = tokenTotal(trace);
+
+  const download = () => {
+    const json = JSON.stringify(exportTokenTrace(trace, { includeContent }), null, 2);
+    const url = URL.createObjectURL(new Blob([json], { type: "application/json" }));
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = `token-trace-${trace.id}.json`;
+    a.click();
+    URL.revokeObjectURL(url);
+  };
+
+  let shown = 0;
+  return (
+    <details className="mt-2 border-t border-border/60 pt-2 text-xs" data-testid="token-timeline">
+      <summary className="cursor-pointer text-muted-foreground">
+        Token timeline of the latest reply ({total} {total === 1 ? "token" : "tokens"})
+      </summary>
+      <dl className="my-2 grid grid-cols-[auto_1fr] gap-x-3 gap-y-0.5">
+        <dt className="text-muted-foreground">Model</dt>
+        <dd className="break-all">{trace.modelId}</dd>
+        <dt className="text-muted-foreground">Artifact SHA-256</dt>
+        <dd className="break-all font-mono">{trace.artifactSha256 ?? NOT_REPORTED}</dd>
+        <dt className="text-muted-foreground">Stopped by</dt>
+        <dd>{trace.stopReason ?? NOT_REPORTED}</dd>
+      </dl>
+      <div
+        className="max-h-56 overflow-auto rounded-lg border border-border/60"
+        role="region"
+        aria-label="Token events"
+        tabIndex={0}
+      >
+        <table className="w-full text-left">
+          <caption className="sr-only">Token events in the order the model worker sent them</caption>
+          <thead className="sticky top-0 bg-background text-muted-foreground">
+            <tr>
+              {["Tokens", "Received", "Ids", "Text"].map((name) => (
+                <th key={name} scope="col" className="px-2 py-1 font-medium">{name}</th>
+              ))}
+            </tr>
+          </thead>
+          <tbody>
+            {trace.events.map((event, i) => {
+              const first = shown + 1;
+              shown += event.count;
+              return (
+                <tr key={i} className="border-t border-border/40 align-top">
+                  <th scope="row" className="whitespace-nowrap px-2 py-1 font-normal tabular-nums">
+                    {event.count === 1 ? first : `${first}–${shown}`}
+                  </th>
+                  <td className="whitespace-nowrap px-2 py-1 tabular-nums">{event.atMs} ms</td>
+                  <td className="px-2 py-1 font-mono">{event.ids ? event.ids.join(" ") : NOT_REPORTED}</td>
+                  <td className="whitespace-pre-wrap break-words px-2 py-1 font-mono">
+                    {event.text === null ? NOT_REPORTED : JSON.stringify(event.text)}
+                  </td>
+                </tr>
+              );
+            })}
+          </tbody>
+        </table>
+      </div>
+      <div className="mt-2 flex flex-wrap items-center gap-3">
+        <Button type="button" variant="outline" size="sm" onClick={download} data-testid="token-timeline-export">
+          Export JSON
+        </Button>
+        <label className="inline-flex items-center gap-1.5">
+          <input type="checkbox" checked={includeContent} onChange={(e) => setIncludeContent(e.target.checked)} />
+          Include token ids and text
+        </label>
+      </div>
+    </details>
+  );
+}

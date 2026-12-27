@@ -243,6 +243,12 @@ export function sanitizeCasualChatHistory(messages) {
   return sanitized;
 }
 
+// What the model worker reported about one reply, kept in memory only. Its id is random: an id
+// made from the content would identify the content.
+export function newTokenTrace({ modelId, artifactSha256 = null }) {
+  return { id: crypto.randomUUID(), modelId, artifactSha256, startedAt: new Date().toISOString(), stopReason: null, events: [] };
+}
+
 export async function runUorR4AgentTurn({
   appId = null,
   chatId,
@@ -259,6 +265,7 @@ export async function runUorR4AgentTurn({
   generateFn,
   mvmHost,
   tools = {},
+  trace = null,
   onText,
 }) {
   const prompt = String(userPrompt || '').trim();
@@ -338,8 +345,10 @@ export async function runUorR4AgentTurn({
       ? maxToolRounds
       : MAX_TOOL_ROUNDS;
 
+  const traceStart = performance.now();
   for (let round = 0; round <= maxRounds; round += 1) {
     const roundPrefix = transcript;
+    let emitted = 0;
     const genReq = {
       modelId,
       chatId: `${chatId}-r${round}`,
@@ -350,13 +359,19 @@ export async function runUorR4AgentTurn({
       ...(useFoundryPrompt && typeof speculative === 'boolean' ? { speculative } : {}),
       stopSequences: useFoundryPrompt ? (chatMode === 'build' || wantsToolPrompt ? ['</tool_call>'] : []) : undefined,
       signal,
-      onToken: ({ fullText }) => {
+      onToken: ({ fullText, tokensEmitted = 0, ids = null, chunk = null }) => {
+        // The runtime repeats the whole text at the end; only an event with new tokens is recorded.
+        if (trace && tokensEmitted > emitted) {
+          trace.events.push({ round, count: tokensEmitted - emitted, ids, text: chunk, atMs: Math.round(performance.now() - traceStart) });
+          emitted = tokensEmitted;
+        }
         void onText(roundPrefix + fullText);
       },
     };
     const gen = hasCustomGenerate
       ? await generateFn(genReq)
       : await uorR4Runtime.generate(genReq);
+    if (trace) trace.stopReason = gen.stopReason ?? null;
     if (!gen.weightsMatched) {
       weightsMatched = false;
     }

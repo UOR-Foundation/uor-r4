@@ -913,6 +913,7 @@ async function generateWithReader({ prompt, messages, maxNewTokens }) {
   return {
     fullText: unasked ? READER_NO_QUESTION_NOTE : result.fullText,
     tokenCount: result.tokenCount,
+    replyIds: result.tokenIds,
     stopReason: result.stoppedBy,
     formHeld: result.formHeld,
     fallbackText: result.fallbackText ?? null,
@@ -1533,7 +1534,7 @@ export async function generate({
     await ensureModelLoadedQueued(shortId, { signal, allowOffOriginHydration });
     if (shortId === NATIVE_READER_MODEL.id) {
       const reply = await generateWithReader({ prompt, messages, maxNewTokens });
-      onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount });
+      onToken?.({ fullText: reply.fullText, tokensEmitted: reply.tokenCount, ids: reply.replyIds, chunk: reply.fullText });
       return reply;
     }
     if (loadedButterflyV4Entry && shortId === loadedButterflyV4Entry.id) {

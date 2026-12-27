@@ -7,7 +7,7 @@ status: ready
 open_to: lab
 needs_gpu: false
 depends_on: []
-scope: [web/studio/assets/js/uor_model_worker.js, web/studio/assets/js/studio_ui.js, web/studio/verify_studio_worker.mjs, web/studio/src/adapters/generation*, web/studio/src/components/TaskTimeline*, web/studio/src/components/TimelineEvent.tsx, web/studio/src/components/TokenActivity*, web/studio/src/studio.css, web/studio/tests/e2e/cursor-tasks.spec.ts, docs/roadmap/items/studio-token-activity-trace.md, docs/loop/tasks/studio-token-activity-trace/**]
+scope: [web/studio/assets/js/uor_model_worker.js, web/studio/assets/js/butterfly_v4_worker.js, web/studio/verify_studio_worker.mjs, web/studio/foundry/studio/shell/uor-r4-runtime.mjs, web/studio/foundry/studio/shell/r4-agent-loop.mjs, web/studio/foundry/studio/shell/host.js, web/studio/foundry/studio/vendor/prism/hologram.token-trace*, web/studio/foundry/studio/vendor/prism/hologram.screens.mjs, web/studio/foundry/studio/vendor/prism/hologram.screens/TokenTimeline.tsx, web/studio/foundry/studio/vendor/prism/hologram.screens/HomeChatSurface.tsx, web/studio/foundry/studio/tools/*.test.mjs, docs/roadmap/items/studio-token-activity-trace.md, docs/loop/tasks/studio-token-activity-trace/**]
 ---
 
 ## Why it matters
@@ -15,6 +15,8 @@ scope: [web/studio/assets/js/uor_model_worker.js, web/studio/assets/js/studio_ui
 A reader should be able to inspect what the running model actually emitted.
 
 ## What is missing
+
+**December 21, 2026.** The Foundry Studio's Home chat shows a 2D token timeline under the latest reply, with a metadata-only export by default. Still open: the optional 3D activity view, margins (only the stack engine reports them, and the Foundry Studio does not list a stack model), memory fields, token ids for the V13 models, and a timeline in the Build chat. The paragraph below describes the Preact Studio, archived on 22 November.
 
 The task timeline reports browser workspace events. This item needs the tokens that the model worker emitted, their source and available margins or memory fields. A provider can expose only the fields it actually returns. [Issue 3572](https://github.com/UOR-Foundation/uor-r4/issues/3572) · [PR 3915](https://github.com/UOR-Foundation/uor-r4/pull/3915)
 

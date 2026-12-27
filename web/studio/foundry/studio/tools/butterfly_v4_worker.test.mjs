@@ -35,7 +35,7 @@ export const stepButterflyV4Batch = (h, steps) => {
   stream.n += k;
   const done = stream.n >= stream.cap;
   if (done) stream = null;
-  return JSON.stringify({ ids: Array(k).fill(97), bytes: Array(k).fill(97), done, stop: done ? 'cap' : null });
+  return JSON.stringify({ ids: Array(k).fill(97), bytes: globalThis.__noBytes ? [] : Array(k).fill(97), done, stop: done ? 'cap' : null });
 };
 export const cancelButterflyV4 = (h) => { need(h); stream = null; };
 export const streaming = () => stream !== null;
@@ -54,6 +54,7 @@ async function startWorker() {
   let receive;
   globalThis.__failAt = 0;
   globalThis.__promptSteps = 0;
+  globalThis.__noBytes = false;
   globalThis.self = {
     addEventListener: (_type, fn) => { receive = fn; },
     postMessage: (message) => {
@@ -77,6 +78,7 @@ async function startWorker() {
     send,
     stub: (name = 'uor_r4_integer') => import(pathToFileURL(join(root, `pkg/${name}.js`)).href),
     stream: (id, cap = 4000) => send('generate', id, { messages: [], cap, stream: true }),
+    posted,
     token: (id) => wait((m) => m.id === id && m.action === 'stream_token'),
     end: (id) => wait((m) => m.id === id && m.action !== 'stream_token'),
   };
@@ -88,6 +90,20 @@ test('a streamed reply emits its tokens and completes', async () => {
   w.stream('A', 10);
   const end = await w.end('A');
   assert.deepEqual([end.action, end.stop, end.tokenCount, end.fullText], ['generate_complete', 'cap', 10, 'a'.repeat(10)]);
+});
+
+test('the token events carry every id of the reply, also ids that decode to no bytes', async () => {
+  const w = await startWorker();
+  await w.load('L');
+  for (const noBytes of [false, true]) {
+    globalThis.__noBytes = noBytes;
+    const id = `A${noBytes}`;
+    w.stream(id, 10);
+    const end = await w.end(id);
+    const events = w.posted.filter((m) => m.id === id && m.action === 'stream_token');
+    assert.deepEqual(events.flatMap((m) => m.ids), end.ids);
+    assert.equal(events.at(-1).tokensEmitted, 10);
+  }
 });
 
 // Browsers hold a nested timer for at least 4 ms, so a timer between batches halves the decode rate.
