@@ -1,3 +1,4 @@
+<!-- freshness: sources=crates/uor-r4-discrete/src/discrete.cu,crates/uor-r4-discrete/src/flock_qualification.rs,crates/uor-r4-discrete/src/lib.rs,crates/uor-r4-discrete/tests/flock_coupling_controls.rs -->
 # Flock read (starling / murmuration neighbour read)
 
 **Status: ACTIVE.** The integer Flock kernel passes its finite CUDA construction controls and runs inside every Relation and control arm. It is also the M1 `FrozenZeroV1` read, with the orbit-root causal pointer and the rest of the M1 composition. No run has isolated what Flock itself contributes ([attention-state record](../labs/attention-state-2026-10-18/README.md), [M1 close](../labs/m1-close-saved-model/README.md)).

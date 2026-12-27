@@ -1,3 +1,4 @@
+<!-- freshness: sources=crates/uor-r4-discrete/src/discrete.cu,crates/uor-r4-discrete/src/lib.rs,crates/uor-r4-discrete/src/qualification.rs,crates/uor-r4-discrete/src/rows_device.rs -->
 # Routed read (address-routed context access)
 
 **Status: ACTIVE.** It is the base read of the pilot, rung-0 (the first full-length run, 16,404 updates) and four K16 runs (the Flock and Relation arms build on its tree; see [flock-read](./flock-read.md) and [relation-read](./relation-read.md)), but its own contribution has never been isolated: it received only 20 learning proposals in 16,404 updates ([attention-state record](../labs/attention-state-2026-10-18/README.md)).
