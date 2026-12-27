@@ -438,6 +438,7 @@ fn ladder_observation(ladder: &Ladder, at: &Place) -> Value {
     json!({ "rows": rows, "copy": copy, "token": ladder.next(window, true) })
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(super) fn observe_step(
     asked: &Asked,
     ladder: &Ladder,

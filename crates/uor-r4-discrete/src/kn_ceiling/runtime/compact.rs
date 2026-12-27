@@ -258,8 +258,7 @@ fn span_from_sb(
     let mut off = read_u32_le(sb, block) as usize;
     let esc_count = esc.len() / 6;
     let start_in_block = block * 64;
-    for j in start_in_block..idx {
-        let d = deg[j];
+    for (j, &d) in deg.iter().enumerate().take(idx).skip(start_in_block) {
         let val = if d < 255 {
             u32::from(d) + bias
         } else {
@@ -354,7 +353,7 @@ impl<'a> CompactV3Order<'a> {
 
     fn child_tok(&self, child_idx: usize) -> u16 {
         let base = (child_idx / 2) * 3;
-        if child_idx % 2 == 0 {
+        if child_idx.is_multiple_of(2) {
             u16::from(self.child_toks[base]) | (u16::from(self.child_toks[base + 1] & 0x0f) << 8)
         } else {
             (u16::from(self.child_toks[base + 1]) >> 4)
