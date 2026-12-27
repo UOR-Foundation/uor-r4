@@ -15,11 +15,11 @@ scope: [xtask/src/book_stage.rs, xtask/src/book_fresh.rs, xtask/src/main.rs, boo
 
 The owner, Casey, 14 Nov 2026, in claude's chat: "yes extend the current mechanism and modernize it". That answered claude's finding that a separate LLM-written docs wiki cannot live in `docs/`: `docs/` is the source of the mdBook site, and CHARTER.md is the only rule book. Asked how much to take on, Casey chose "All of it (Recommended)": freshness tracking, a per-page banner and the toolchain upgrade. That answer is the owner approval for the `.github/workflows/docs-site.yml` edit, since `.github/**` is an owner path (`docs/harness/owner-paths.json`).
 
-The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last read against the code it describes, so a page goes stale and nobody sees it. `docs-status-refresh` (#3380) refreshes the pages' content by hand; it does not cover the staging tool, `book.toml` or the workflow, and it leaves no record a later reader or tool can check.
+The book had 104 pages (`docs/SUMMARY.md`) when this item was written. Nothing records when a page was last read against the code it describes, so a page goes stale and nobody sees it. `docs-status-refresh` (#3380) refreshes the pages' content by hand; it does not cover the staging tool, `book.toml` or the workflow, and it leaves no record a later reader or tool can check.
 
 ## What is missing
 
-**December 27, 2026.** The work in done-when 1 to 5 is in place. What is left is done-when 6's fresh exact-head review.
+**December 27, 2026.** The work in done-when 1 to 5 is in place. Two things are left: done-when 6's fresh exact-head review, and Casey's code-owner review of [PR #4515](https://github.com/UOR-Foundation/uor-r4/pull/4515). That PR changed how the workflow installs mdbook-mermaid, which goes beyond the approval quoted above, and it merged on 7 December with no review recorded on GitHub.
 
 - **Records.** Every page in `docs/SUMMARY.md` has one, except the owner paths `CHARTER.md`, `AGENTS.md` and `docs/rules/changes.md`, which stay unrecorded.
 - **Version warning.** [PR #4515](https://github.com/UOR-Foundation/uor-r4/pull/4515) builds mdbook-mermaid against mdBook 0.5.4, and the site build now fails if the warning returns. The [15 December run on `main`](https://github.com/UOR-Foundation/uor-r4/actions/runs/49449941708) has no version warning and 0 broken links.
