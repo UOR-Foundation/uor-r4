@@ -263,9 +263,11 @@ mod tests {
             &docs[0], "AGENTS.md",
             "the one file every lab reads sorts first"
         );
-        assert_eq!(&docs[1], "CHARTER.md");
-        assert_eq!(&docs[2], "CONFORMANCE.md");
-        assert_eq!(&docs[3], "CONTRIBUTING.md");
+        // Present and in order, not at fixed positions: a new root doc may sort between them.
+        assert!(docs[1..].is_sorted(), "the rest are listed in order");
+        for doc in ["CHARTER.md", "CONFORMANCE.md", "CONTRIBUTING.md"] {
+            assert!(docs.iter().any(|d| d == doc), "{doc} is discovered");
+        }
         // The exclusions, on real data rather than only in a fixture.
         assert!(
             !docs.iter().any(|d| d.starts_with("docs/history/")),
