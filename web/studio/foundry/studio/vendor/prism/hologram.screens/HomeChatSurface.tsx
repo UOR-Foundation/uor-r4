@@ -394,6 +394,30 @@ export function HomeChatThread({
   );
 }
 
+/** The token timeline of a project chat's latest reply. Held here only: leaving the chat drops it. */
+export function ChatTokenTimeline({ chatId }: { chatId: number }) {
+  const [trace, setTrace] = useState<TokenTrace | null>(null);
+  useEffect(() => {
+    const ipc = getIpc();
+    if (!ipc) return;
+    const onTrace = (payload: unknown) => {
+      const data = payload as { chatId: number; trace: TokenTrace | null };
+      if (data.chatId === chatId) setTrace(data.trace);
+    };
+    const off = ipc.on?.("chat:token-trace", onTrace);
+    return () => {
+      if (typeof off === "function") off();
+      else ipc.removeListener?.("chat:token-trace", onTrace);
+    };
+  }, [chatId]);
+  if (!trace?.events.length) return null;
+  return (
+    <div className="max-h-[45vh] overflow-y-auto px-3 pb-2">
+      <TokenTimeline trace={trace} />
+    </div>
+  );
+}
+
 export function StudioModelStatusBar({
   isStreaming = false,
 }: {
