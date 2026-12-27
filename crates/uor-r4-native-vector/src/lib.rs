@@ -41,8 +41,8 @@ pub mod source_credit;
 #[cfg(feature = "butterfly-research")]
 pub mod prediction_competition;
 #[cfg(feature = "butterfly-research")]
-pub use bind_train::*;
 pub use butterfly_rotor::*;
+pub use bind_train::*;
 pub use contract::*;
 pub use read::*;
 pub use read_dump::*;
