@@ -48,8 +48,9 @@ split a permutation of all token IDs. Construction uses one temporary byte per
 token. Neither the input planes nor the permutation are copied.
 
 Both stages evaluate ((dot × scale) >> 8) + bias with a signed shift. Invalid
-shapes, overlapping signs, invalid partitions and scores outside the signed
-32-bit range return errors. Choose 1 to 16 cells. Lower IDs win ties. Scan all
+shapes, overlapping signs, invalid partitions and overflow of the signed
+32-bit shifted product or biased sum return errors. Choose 1 to 16 cells.
+Lower IDs win ties. Scan all
 tokens if the selected cells are empty. A valid recalled ID competes even when
 it lies outside the selected cells, with a saturating addition of 2048.
 The original routine's empty vocabulary sentinel is outside this interface.

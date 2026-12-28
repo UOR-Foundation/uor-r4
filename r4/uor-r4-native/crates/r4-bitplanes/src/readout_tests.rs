@@ -140,3 +140,71 @@ fn version_recall_saturation_and_higher_id_tie() {
     assert_eq!(recall_candidate(i32::MAX - 1024, 1), (Reverse(i32::MAX), 1));
     assert_eq!(recall_candidate(i32::MIN, 1), (Reverse(i32::MIN + 2048), 1));
 }
+
+#[test]
+fn cell_order_and_bias_control_admission_before_vocabulary_scores() {
+    // Cell 255 is empty. Cells 253 and 254 hold tokens 0 and 1 respectively.
+    let mut offsets = [0; 257];
+    offsets[254..].copy_from_slice(&[1, 2, 2]);
+    let mut bits = [0; 256];
+    bits[253] = 1;
+    bits[254] = 2;
+    let select = |x, bonus, k| {
+        let mut bias = [0; 256];
+        bias[255] = 32;
+        bias[254] = bonus;
+        let cells = Rows::new(64, &bits, &[0; 256], &[256; 256], &bias).unwrap();
+        let table = Readout::new(
+            1,
+            cells,
+            zeros(&[0; 2], &[100, -5]),
+            &offsets,
+            &[0, 1],
+            k,
+            &mut [0; 2],
+        )
+        .unwrap();
+        let mut input = [0; 64];
+        input[0] = x;
+        input[1] = !x;
+        let (mut p, mut n) = ([0; 3], [0; 3]);
+        let act = encode_int4(&input, &mut p, &mut n).unwrap();
+        let d = table.select(&act, None).unwrap();
+        assert_eq!(d.before_recall, d.winner);
+        (d.full_scan, d.winner.token, d.winner.score)
+    };
+    // ±7 dot scores tie at bonus 14. One more unit excludes token 0.
+    assert_eq!(select(i32::MAX, 14, 2), (false, 0, 100));
+    assert_eq!(select(i32::MAX, 15, 2), (false, 1, -5));
+    assert_eq!(select(i32::MIN, 0, 2), (false, 1, -5));
+    assert_eq!(select(i32::MAX, 15, 1), (true, 0, 100));
+}
+
+#[test]
+fn reject_malformed_width_and_scaled_overflow() {
+    assert!(matches!(
+        Rows::new(63, &[0], &[0], &[0], &[0]),
+        Err(Invalid::Shape)
+    ));
+    // 2,400,000 columns at magnitude 7 times -128 is below i32::MIN.
+    let words = 37_500;
+    let ones = std::vec![u64::MAX; words * 3];
+    let zeros = std::vec![0; words * 3];
+    let row = Rows::new(
+        words * 64,
+        &ones[..words],
+        &zeros[..words],
+        &[i16::MIN],
+        &[0],
+    )
+    .unwrap();
+    let act = Activation {
+        cols: words * 64,
+        pos: &ones,
+        neg: &zeros,
+    };
+    assert_eq!(
+        row.score(0, &act),
+        Err(Invalid::Arithmetic(Error::ScaledResultOutOfRange))
+    );
+}
