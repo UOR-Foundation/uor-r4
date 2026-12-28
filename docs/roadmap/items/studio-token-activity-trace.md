@@ -3,11 +3,11 @@ id: studio-token-activity-trace
 title: Expose a verified Studio token timeline and optional 3D activity view
 milestone: M7
 area: tooling
-status: ready
+status: done
 open_to: lab
 needs_gpu: false
 depends_on: []
-scope: [web/studio/assets/js/uor_model_worker.js, web/studio/assets/js/studio_ui.js, web/studio/verify_studio_worker.mjs, web/studio/src/adapters/generation*, web/studio/src/components/TaskTimeline*, web/studio/src/components/TimelineEvent.tsx, web/studio/src/components/TokenActivity*, web/studio/src/studio.css, web/studio/tests/e2e/cursor-tasks.spec.ts, docs/roadmap/items/studio-token-activity-trace.md, docs/loop/tasks/studio-token-activity-trace/**]
+scope: [web/studio/assets/js/uor_model_worker.js, web/studio/assets/js/butterfly_v4_worker.js, web/studio/verify_studio_worker.mjs, web/studio/foundry/studio/shell/uor-r4-runtime.mjs, web/studio/foundry/studio/shell/r4-agent-loop.mjs, web/studio/foundry/studio/shell/host.js, web/studio/foundry/studio/vendor/prism/hologram.token-trace*, web/studio/foundry/studio/vendor/prism/hologram.screens.mjs, web/studio/foundry/studio/vendor/prism/hologram.screens/TokenTimeline.tsx, web/studio/foundry/studio/vendor/prism/hologram.screens/HomeChatSurface.tsx, web/studio/foundry/studio/vendor/prism/hologram.screens/PlainChat.tsx, web/studio/foundry/studio/vendor/prism/VENDORED.md, web/studio/foundry/studio/tools/*.test.mjs, docs/roadmap/items/studio-token-activity-trace.md, docs/loop/tasks/studio-token-activity-trace/**]
 ---
 
 ## Why it matters
@@ -15,6 +15,10 @@ scope: [web/studio/assets/js/uor_model_worker.js, web/studio/assets/js/studio_ui
 A reader should be able to inspect what the running model actually emitted.
 
 ## What is missing
+
+**December 27, 2026.** Nothing is open in this item. The Foundry Studio shows the token events of the latest local reply in Home chat and in a project's Build, Ask and Plan chats: a table, a metadata-only export by default, and an activity view that stays closed until the reader opens it. The view draws three recorded values (time received, tokens so far, tokens in the event), has no animation, and starts flat under `prefers-reduced-motion`.
+
+Token ids for the V13 models and token margins read "not reported", because no engine the Foundry Studio lists sends them; no listed engine sends turn-memory fields either. The V13 models do report the prompt tokens reused from their cache, and the timeline shows that count. Sending the others changes an engine's output, so it belongs to the separate engine-trace decision named in the original report. The paragraph below describes the Preact Studio, archived on 22 November.
 
 The task timeline reports browser workspace events. This item needs the tokens that the model worker emitted, their source and available margins or memory fields. A provider can expose only the fields it actually returns. [Issue 3572](https://github.com/UOR-Foundation/uor-r4/issues/3572) · [PR 3915](https://github.com/UOR-Foundation/uor-r4/pull/3915)
 

@@ -207,7 +207,7 @@ fn first_primes(count: usize) -> Vec<u32> {
         let prime = primes
             .iter()
             .take_while(|&&p| u64::from(p) * u64::from(p) <= u64::from(candidate))
-            .all(|&p| candidate % p != 0);
+            .all(|&p| !candidate.is_multiple_of(p));
         if prime {
             primes.push(candidate);
         }
@@ -2608,6 +2608,7 @@ pub fn count_replies_by(
 /// `conjunction-probe replies`: write rows and trust from every TRAIN target
 /// with no model, then answer a panel's prompts greedily under each readout.
 #[cfg(feature = "cuda")]
+#[allow(clippy::too_many_arguments)]
 pub fn run_replies(
     config: crate::training::DriverConfig,
     panel_path: &std::path::Path,
@@ -3137,7 +3138,7 @@ mod tests {
             let mut tokens = vec![bos, job];
             tokens.extend(if changed { vec![has, to] } else { vec![is] });
             tokens.extend([v, dot, eos]);
-            tokens.extend(std::iter::repeat(fill).take(filled));
+            tokens.extend(std::iter::repeat_n(fill, filled));
             tokens.extend([eos, what, job, qm, mark, you, grew, v, dot, eos]);
             tokens
         };

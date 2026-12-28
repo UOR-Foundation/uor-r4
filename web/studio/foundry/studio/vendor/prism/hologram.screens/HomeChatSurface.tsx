@@ -13,6 +13,8 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
+import type { TokenTrace } from "../hologram.token-trace.mjs";
+import { TokenTimeline } from "./TokenTimeline";
 
 export type HomeMode = "chat" | "build";
 
@@ -62,6 +64,7 @@ export function useHomeChat({
   onPromoted?: (appId: number, chatId: number) => Promise<void> | void;
 }) {
   const [messages, setMessages] = useState<HomeChatMessage[]>([]);
+  const [trace, setTrace] = useState<TokenTrace | null>(null);
   const [sending, setSending] = useState(false);
   const [promoting, setPromoting] = useState(false);
   const promotingRef = useRef(false);
@@ -83,8 +86,9 @@ export function useHomeChat({
 
     const onChunk = (payload: unknown) => {
       if (!active || !payload || typeof payload !== "object") return;
-      const list = (payload as { messages?: HomeChatMessage[] }).messages;
-      if (Array.isArray(list)) setMessages(list);
+      const data = payload as { messages?: HomeChatMessage[]; trace?: TokenTrace | null };
+      if (Array.isArray(data.messages)) setMessages(data.messages);
+      setTrace(data.trace ?? null);
     };
     const onEnd = (payload: unknown) => {
       if (!active || !payload || typeof payload !== "object") return;
@@ -175,6 +179,7 @@ export function useHomeChat({
 
   return {
     messages,
+    trace,
     sending,
     promoting,
     error,
@@ -242,6 +247,7 @@ export function HomeModeToggle({
 
 export function HomeChatThread({
   messages,
+  trace,
   sending,
   promoting,
   error,
@@ -251,6 +257,7 @@ export function HomeChatThread({
   onPromote,
 }: {
   messages: HomeChatMessage[];
+  trace: TokenTrace | null;
   sending: boolean;
   promoting: boolean;
   error: string | null;
@@ -382,6 +389,31 @@ export function HomeChatThread({
           </div>
         ))}
       </div>
+      {trace && trace.events.length > 0 && <TokenTimeline trace={trace} />}
+    </div>
+  );
+}
+
+/** The token timeline of a project chat's latest reply. Held here only: leaving the chat drops it. */
+export function ChatTokenTimeline({ chatId }: { chatId: number }) {
+  const [trace, setTrace] = useState<TokenTrace | null>(null);
+  useEffect(() => {
+    const ipc = getIpc();
+    if (!ipc) return;
+    const onTrace = (payload: unknown) => {
+      const data = payload as { chatId: number; trace: TokenTrace | null };
+      if (data.chatId === chatId) setTrace(data.trace);
+    };
+    const off = ipc.on?.("chat:token-trace", onTrace);
+    return () => {
+      if (typeof off === "function") off();
+      else ipc.removeListener?.("chat:token-trace", onTrace);
+    };
+  }, [chatId]);
+  if (!trace?.events.length) return null;
+  return (
+    <div className="max-h-[45vh] overflow-y-auto px-3 pb-2">
+      <TokenTimeline trace={trace} />
     </div>
   );
 }

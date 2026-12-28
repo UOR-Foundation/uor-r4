@@ -8,18 +8,24 @@ open_to: lab
 needs_gpu: false
 depends_on: []
 done_class: host
-scope: [xtask/src/book_stage.rs, xtask/src/book_fresh.rs, xtask/src/main.rs, book.toml, .github/workflows/docs-site.yml, docs/README.md, docs/start/*.md, docs/products/*.md, docs/model/*.md, docs/geometry/*.md, docs/mechanisms/*.md, docs/research/*.md, docs/research/lines/*.md, docs/research/notebook/*.md, docs/rules/README.md, docs/rules/decision-map.md, docs/reference/*.md, docs/formal_vocabulary.md, docs/CONFIGURATION.md, docs/reproducibility.md, docs/minimal_client.md, docs/RELEASE_PIPELINE.md, projects/README.md, projects/*/README.md, docs/roadmap/items/docs-site-freshness.md, docs/loop/tasks/docs-site-freshness/**]
+scope: [xtask/src/book_stage.rs, xtask/src/book_fresh.rs, xtask/src/main.rs, book.toml, .github/workflows/docs-site.yml, docs/README.md, docs/start/*.md, docs/products/*.md, docs/model/*.md, docs/geometry/*.md, docs/mechanisms/*.md, docs/research/*.md, docs/research/lines/*.md, docs/research/notebook/*.md, docs/rules/README.md, docs/rules/decision-map.md, docs/reference/*.md, CONTRIBUTING.md, docs/r4-line/**, docs/formal_vocabulary.md, docs/CONFIGURATION.md, docs/reproducibility.md, docs/minimal_client.md, docs/RELEASE_PIPELINE.md, projects/README.md, projects/*/README.md, docs/roadmap/items/docs-site-freshness.md, docs/loop/tasks/docs-site-freshness/**]
 ---
 
 ## Why it matters
 
 The owner, Casey, 14 Nov 2026, in claude's chat: "yes extend the current mechanism and modernize it". That answered claude's finding that a separate LLM-written docs wiki cannot live in `docs/`: `docs/` is the source of the mdBook site, and CHARTER.md is the only rule book. Asked how much to take on, Casey chose "All of it (Recommended)": freshness tracking, a per-page banner and the toolchain upgrade. That answer is the owner approval for the `.github/workflows/docs-site.yml` edit, since `.github/**` is an owner path (`docs/harness/owner-paths.json`).
 
-The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last read against the code it describes, so a page goes stale and nobody sees it. `docs-status-refresh` (#3380) refreshes the pages' content by hand; it does not cover the staging tool, `book.toml` or the workflow, and it leaves no record a later reader or tool can check.
+The book had 104 pages (`docs/SUMMARY.md`) when this item was written. Nothing records when a page was last read against the code it describes, so a page goes stale and nobody sees it. `docs-status-refresh` (#3380) refreshes the pages' content by hand; it does not cover the staging tool, `book.toml` or the workflow, and it leaves no record a later reader or tool can check.
 
 ## What is missing
 
-**November 17, 2026.** The records, book-fresh command, staged banner and mdBook upgrade landed. Claude-379 corrected and checked 23 more pages. Its report leaves the mermaid version warning open under criterion 5. Pages with a record can still be unchecked. [PR #3975](https://github.com/UOR-Foundation/uor-r4/pull/3975) · [PR #3976](https://github.com/UOR-Foundation/uor-r4/pull/3976)
+**December 27, 2026.** The work in done-when 1 to 5 is in place. Two things are left: done-when 6's fresh exact-head review, and Casey's code-owner review of [PR #4515](https://github.com/UOR-Foundation/uor-r4/pull/4515). That PR changed how the workflow installs mdbook-mermaid, which goes beyond the approval quoted above, and it merged on 7 December with no review recorded on GitHub.
+
+- **Records.** Every page in `docs/SUMMARY.md` has one, except the owner paths `CHARTER.md`, `AGENTS.md` and `docs/rules/changes.md`, which stay unrecorded.
+- **Version warning.** [PR #4515](https://github.com/UOR-Foundation/uor-r4/pull/4515) builds mdbook-mermaid against mdBook 0.5.4, and the site build now fails if the warning returns. The [15 December run on `main`](https://github.com/UOR-Foundation/uor-r4/actions/runs/49449941708) has no version warning and 0 broken links.
+- **Counts.** `book-fresh` on the 27 December tree: 111 pages, 3 fresh, 40 stale, 62 unchecked, 3 no-sources, 3 unrecorded, 0 broken, 0 malformed. Reading the stale and unchecked pages against their sources is ongoing upkeep, which this item's bar does not ask for.
+
+Earlier units: [PR #3975](https://github.com/UOR-Foundation/uor-r4/pull/3975) · [PR #3976](https://github.com/UOR-Foundation/uor-r4/pull/3976). The gaps as first written, all since closed:
 
 - **No freshness record.** A page names no source paths and no commit it was checked against. `xtask/src/book_stage.rs` copies each page into `target/book-src` unchanged apart from links and maths.
 - **No report.** Nothing counts the commits that touched a page's sources since it was last checked, or lists the pages never checked or naming paths that no longer exist.
@@ -43,8 +49,8 @@ The book has 104 pages (`docs/SUMMARY.md`). Nothing records when a page was last
 
 ## Rules that apply
 
-- **Owner paths.** The workflow edit is approved by Casey's answer quoted above, and only for the toolchain versions and cache key. `CHARTER.md` and `docs/rules/changes.md` are owner paths: they get no record line, and `book-fresh` lists them as unrecorded.
-- **Other open orders.** PR #3969 (claude-375) edits `docs/mechanisms/README.md`, `exact-memory.md`, `flock-read.md`, `route-read.md` and `docs/model/pipeline-map.md`; this item leaves those five pages unrecorded until it merges.
+- **Owner paths.** The workflow edit is approved by Casey's answer quoted above, and only for the toolchain versions and cache key. `CHARTER.md`, `AGENTS.md` and `docs/rules/changes.md` are owner paths: they get no record line, and `book-fresh` lists them as unrecorded.
+- **Other orders.** PR #3969 (claude-375, merged) edited `docs/mechanisms/README.md`, `exact-memory.md`, `flock-read.md`, `route-read.md` and `docs/model/pipeline-map.md`; this item left those five pages unrecorded until it merged. All five have records now.
 - **Advisory, never a gate (D76).** `book-fresh` exits 0 whatever it finds; the banner reports, it does not block a build.
 - **Honest records.** `checked` names a commit the page was read against; a page with a claim its sources contradict is left unchecked and the claim listed.
 - **Rust only** (§3.11): the tool is in `xtask`; no scripts.

@@ -103,6 +103,7 @@ fn unchanged<T>(device: &Device, call: impl FnOnce() -> Result<T>) -> Result<T> 
 }
 
 /// V2 for one block: each coordinate against an independent `propose_rows`.
+#[allow(clippy::too_many_arguments)]
 fn compare_block(
     device: &Device,
     rows: &RowsCounterfactual,

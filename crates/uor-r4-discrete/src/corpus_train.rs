@@ -96,7 +96,7 @@ pub fn newest_checkpoint(dir: &Path) -> Result<Option<(u64, PathBuf)>> {
             .filter(|n| n.len() == 9)
             .and_then(|n| n.parse::<u64>().ok());
         if let Some(batches) = batches {
-            if newest.as_ref().map_or(true, |(best, _)| batches > *best) {
+            if newest.as_ref().is_none_or(|(best, _)| batches > *best) {
                 newest = Some((batches, path));
             }
         }

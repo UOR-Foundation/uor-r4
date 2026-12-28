@@ -1,3 +1,4 @@
+<!-- freshness: sources=crates/uor-r4-core/src/bin/kvar-recall.rs,crates/uor-r4-core/src/bin/realtext-sparse-recall.rs,crates/uor-r4-core/src/native_geometric/durable_memory.rs,crates/uor-r4-core/src/native_geometric/historical_read.rs,crates/uor-r4-integer/src/m6_ablation.rs,crates/uor-r4-object-store/src/address_read.rs,crates/uor-r4-object-store/src/durable_consumer.rs,crates/uor-r4-object-store/src/manifold_sketch.rs,crates/uor-r4-object-store/tests/address_read.rs,crates/uor-r4-object-store/tests/durable_consumer.rs,crates/uor-r4-object-store/tests/manifold_sketch.rs,crates/uor-r4-training/src/cache_memory.rs,crates/uor-r4-training/src/stack_aerm.rs,crates/uor-r4-training/src/stack_memory.rs,crates/uor-r4-training/src/stack_prime_route.rs,crates/uor-r4-training/src/stack_store.rs,crates/uor-r4-training/src/whole_path_learning.rs -->
 # Exact addressed memory
 
 **Status: PARKED for the trained/learned-address forms; a closed-set form now ships.** The 22 Nov 2026

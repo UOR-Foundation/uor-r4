@@ -3,11 +3,11 @@ id: discrete-clippy-k16-coverage
 title: Track discrete Clippy drift, PR coverage and the K16 timing instrument
 milestone: infra
 area: tooling
-status: ready
+status: done
 open_to: anyone
 needs_gpu: false
 depends_on: []
-scope: [crates/uor-r4-discrete/src/d11_export.rs, crates/uor-r4-discrete/src/e_means.rs, crates/uor-r4-discrete/src/kn_score.rs, crates/uor-r4-discrete/src/ngram_count.rs, crates/uor-r4-discrete/src/ngram_count_cuda.rs, crates/uor-r4-discrete/src/ngram_count_device.rs, crates/uor-r4-discrete/src/pick_read_cuda.rs, crates/uor-r4-discrete/tests/native_vector_cuda.rs, crates/uor-r4-discrete/src/training.rs, crates/uor-r4-discrete/src/kn_score_cuda.rs, docs/labs/k16-timing-2026-10-15/instrument/**, scripts/pod/uor-cuda-check-remote, .github/workflows/ci.yml, docs/roadmap/items/discrete-clippy-k16-coverage.md, docs/loop/tasks/discrete-clippy-k16-coverage/**]
+scope: [crates/uor-r4-discrete/src/d11_export.rs, crates/uor-r4-discrete/src/e_means.rs, crates/uor-r4-discrete/src/kn_score.rs, crates/uor-r4-discrete/src/ngram_count.rs, crates/uor-r4-discrete/src/ngram_count_cuda.rs, crates/uor-r4-discrete/src/ngram_count_device.rs, crates/uor-r4-discrete/src/pick_read_cuda.rs, crates/uor-r4-discrete/tests/native_vector_cuda.rs, crates/uor-r4-discrete/src/training.rs, crates/uor-r4-discrete/src/kn_score_cuda.rs, docs/labs/k16-timing-2026-10-15/instrument/**, scripts/pod/uor-cuda-check-remote, .github/workflows/ci.yml, .github/workflows/discrete.yml, scripts/lint-only-nvcc-stub.sh, crates/uor-r4-discrete/Cargo.toml, crates/uor-r4-discrete/examples/**, crates/uor-r4-discrete/src/**, crates/uor-r4-native-vector/src/lib.rs, docs/roadmap/items/discrete-clippy-k16-coverage.md, docs/loop/tasks/discrete-clippy-k16-coverage/**]
 ---
 
 ## Why it matters
@@ -15,6 +15,14 @@ scope: [crates/uor-r4-discrete/src/d11_export.rs, crates/uor-r4-discrete/src/e_m
 Drift on code paths outside PR checks can hide broken diagnostics.
 
 ## What is missing
+
+**December 27, 2026.** All three findings are resolved.
+
+- **Lint.** The `cuda` feature of `uor-r4-discrete` did not compile on `main`: two modules were declared twice, and `uor-r4-native-vector` never declared `bind_train`. Both are repaired, and strict Clippy passes on every target with the crate's working features.
+- **PR coverage.** `.github/workflows/discrete.yml` runs that command on PRs touching the crate, `uor-r4-native-vector` or `cudarc`. It is advisory and uses a stub `nvcc`, so it is not a CUDA build. `--all-features` itself cannot pass, because it turns on `needs-code-absent-since-4139`, whose `kin-probe` has no library code to build against.
+- **K16.** The instrument was retired from the compile gate on November 19, with a dated note. [Record](../../labs/k16-timing-2026-10-15/README.md)
+
+The paragraph below is the earlier state.
 
 PR #3424 handled earlier lint findings. PR #4059 addresses a subset of the next 23, leaving the training.rs source-pin lint and kn_score_cuda.rs outside its scope. K16 timing and a decision about PR check coverage remain distinct parts of the original report. [PR 3424](https://github.com/UOR-Foundation/uor-r4/pull/3424) · [PR 4059](https://github.com/UOR-Foundation/uor-r4/pull/4059) · [Issue 3168](https://github.com/UOR-Foundation/uor-r4/issues/3168#issuecomment-6953591450)
 

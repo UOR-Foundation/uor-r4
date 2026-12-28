@@ -10,6 +10,7 @@ import {createSpiralCoreRelayClient} from './spiralcore-relay.mjs';
 import {createVramStore} from './vram-store.mjs';
 import {VERDANT_3D_TEMPLATE_ID,VERDANT_3D_TEMPLATE_META,VERDANT_3D_PRISM_CONSTANTS,buildVerdant3dProjectFiles} from './verdant-3d-template.mjs';
 import {runUorR4AgentTurn,FOUNDRY_SYSTEM_PROMPT,FOUNDRY_CHAT_SYSTEM_PROMPT,FOUNDRY_BUILD_SYSTEM_PROMPT} from './r4-agent-loop.mjs';
+import {newTokenTrace} from './r4-agent-loop.mjs';
 import {createThemeLibrary} from "./theme-library.mjs";
 import {themesData} from "./builtin-themes.mjs";
 import {changeUserSettings} from "./settings-transactions.mjs";
@@ -2637,6 +2638,10 @@ async function chatTurn(chatId, intent) {
   let full = "", lastSent = "", updatedFiles = false, unclosedWrites = 0, summary, error = null;
   const abort = new AbortController(); m.abort = abort; if(m.queueSignal?.aborted){abort.abort();assertGenerationActive(abort.signal);}
   let provenance = null;
+  let trace = null;
+  // On its own channel, which is not relayed to other windows: the trace holds the reply's ids and text.
+  const emitTrace = () => emit("chat:token-trace", { chatId, trace: trace && { ...trace, events: [...trace.events] } });
+  emitTrace();
   const committed = [];
   const onCommit = (oid) => { committed.push(oid); updatedFiles = true; emit("version-created", { appId, oid }); };
   try {
@@ -2645,6 +2650,7 @@ async function chatTurn(chatId, intent) {
     if (provider === UOR_R4_PROVIDER) {
       await uorR4.ensureModelLoaded(model, { signal: abort.signal });
       uorR4StatusBefore = uorR4.getStatus();
+      trace = newTokenTrace({ modelId: model, artifactSha256: uorR4StatusBefore?.capabilities?.artifact_sha256 });
     } else if (provider === CUSTOM_API_PROVIDER) {
       customEndpoint = await customApiClient.resolveEndpoint(model);
       if (!customEndpoint) {
@@ -2676,6 +2682,7 @@ async function chatTurn(chatId, intent) {
       if (lcp < lastSent.length) { messages[messages.length - 1].content = shown; emit("chat:response:chunk", { chatId, invocationRef: ref, messages }); }
       else emit("chat:response:chunk", { chatId, invocationRef: ref, streamingMessageId: asstId, streamingPatch: { offset: lcp, content: shown.slice(lcp), ...(lcp > 0 ? { prefixHash: djb2(shown.slice(0, lcp)) } : {}) } });
       lastSent = shown;
+      if (trace) emitTrace();
       // The rules as far as the model has written them go to the live frame now, not after the turn.
       if (!isR4OrCustom && execution.sourceEffects && full.includes("<prism-spec>")) {
         const raw = live.partialSpec(full);
@@ -2716,6 +2723,7 @@ async function chatTurn(chatId, intent) {
         generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
         mvmHost,
         tools,
+        trace,
         onText: enqueueText,
       });
       await textWork;
@@ -2773,6 +2781,7 @@ async function chatTurn(chatId, intent) {
                 generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
                 mvmHost,
                 tools,
+                trace,
                 onText: () => {},
               });
               const repairTags = parsePrismTags(repairTurn.fullText || "");
@@ -2895,6 +2904,10 @@ async function chatTurn(chatId, intent) {
   }
   m.abort = null;
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
+  if (trace) {
+    if (outcome !== "completed") trace.stopReason = outcome;
+    emitTrace();
+  }
   const warningMessages = [];
   if (provenance && provenance.cut) warningMessages.push("The model ran out of room before it finished; an unfinished file was not written.");
   if (provenance && provenance.receipt) warningMessages.push((provenance.served ? V.servedLabel : V.sealedLabel) + " · " + provenance.receipt.replace(/^blake3:/, "").slice(0, 12) + "…");
@@ -3933,6 +3946,8 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
 
   let error = null;
   let latest = "";
+  let trace = null;
+  const shownTrace = () => trace && { ...trace, events: [...trace.events] };
   let lastSave = 0;
   let homeTextWork = Promise.resolve();
   const enqueueHomeText = (partial) => {
@@ -3940,7 +3955,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
       if (myEpoch !== homeChatEpoch) return;
       latest = prism.withoutThinking(partial);
       messages[messages.length - 1] = { ...messages[messages.length - 1], content: latest };
-      emit("home-chat:chunk", { messages: [...messages] });
+      emit("home-chat:chunk", { messages: [...messages], trace: shownTrace() });
       if (Date.now() - lastSave > 200) {
         lastSave = Date.now();
         await put("refs", "home-chat:history", messages).catch(() => {});
@@ -3955,6 +3970,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
     if (homeRoute.provider === UOR_R4_PROVIDER) {
       await uorR4.ensureModelLoaded(activeModel, { signal: abort.signal });
       statusBefore = uorR4.getStatus();
+      trace = newTokenTrace({ modelId: activeModel, artifactSha256: statusBefore?.capabilities?.artifact_sha256 });
     } else if (homeRoute.provider === CUSTOM_API_PROVIDER && !customEndpoint) {
       throw new Error("Selected custom AI API endpoint no longer exists. Pick UOR-R4 or configure an endpoint in Settings.");
     }
@@ -3986,6 +4002,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
       generateFn: customEndpoint ? (opts) => customApiClient.generateChatCompletion({ endpoint: customEndpoint, ...opts }) : undefined,
       mvmHost,
       tools: createFoundryTools({ appId: null, chatMode: "chat", signal: abort.signal }),
+      trace,
       onText: enqueueHomeText,
     });
     await homeTextWork;
@@ -4031,7 +4048,8 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
   }
   await put("refs", "home-chat:history", messages);
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
-  emit("home-chat:chunk", { messages });
+  if (trace && outcome !== "completed") trace.stopReason = outcome;
+  emit("home-chat:chunk", { messages, trace: shownTrace() });
   emit("home-chat:end", { outcome, messages, ...(error ? { error } : {}) });
   return { outcome, messages, ...(error ? { error } : {}) };
 });

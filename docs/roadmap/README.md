@@ -20,10 +20,10 @@ Each item's GitHub issue is generated from its file by `cargo xtask roadmap sync
 
 | Status | Items |
 |---|---|
-| ready | 26 |
+| ready | 23 |
 | held | 15 |
 | decision | 0 |
-| done | 115 |
+| done | 118 |
 | total | 156 |
 
 ## Start here
@@ -32,8 +32,6 @@ These items are ready and open to anyone.
 
 | Item | Milestone | Issue |
 |---|---|---|
-| [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | M5 | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
-| [Track discrete Clippy drift, PR coverage and the K16 timing instrument](items/discrete-clippy-k16-coverage.md) | infra | [#3168](https://github.com/UOR-Foundation/uor-r4/issues/3168) |
 | [Build a lawful GPU comparator for the historical S1.4 icosian snap replay](items/icosian-snap-parity.md) | research | [#2655](https://github.com/UOR-Foundation/uor-r4/issues/2655) |
 | [Measure M1-class laptop cost on the accepted served model](items/m5-laptop-full-path-measurement.md) | M5 | [#2862](https://github.com/UOR-Foundation/uor-r4/issues/2862) |
 | [Build the library, CLI and browser bit-identity parity harness](items/m7-parity-library-cli-browser.md) | M7 | [#2867](https://github.com/UOR-Foundation/uor-r4/issues/2867) |
@@ -108,8 +106,8 @@ These items are ready and open to anyone.
 
 | Item | Status | Who can take it | GPU | Depends on | Issue |
 |---|---|---|---|---|---|
-| [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | ready | anyone | no | none | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
 | [Measure M1-class laptop cost on the accepted served model](items/m5-laptop-full-path-measurement.md) | ready | anyone | no | [m4-export-uorlut01-cli](items/m4-export-uorlut01-cli.md) | [#2862](https://github.com/UOR-Foundation/uor-r4/issues/2862) |
+| [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | done | anyone | no | none | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
 
 ## M6
 
@@ -128,7 +126,6 @@ These items are ready and open to anyone.
 | [Build the library, CLI and browser bit-identity parity harness](items/m7-parity-library-cli-browser.md) | ready | anyone | no | [m7-studio-connect-wasm-engine](items/m7-studio-connect-wasm-engine.md), [m4-export-uorlut01-cli](items/m4-export-uorlut01-cli.md) | [#2867](https://github.com/UOR-Foundation/uor-r4/issues/2867) |
 | [Deliver the native-style Studio IDE harness and real connection workflows](items/studio-ide-harness.md) | ready | a lab | no | [studio-typed-shell-upgrade](items/studio-typed-shell-upgrade.md) | [#3569](https://github.com/UOR-Foundation/uor-r4/issues/3569) |
 | [Import the LexLean MVM workbench and approved GitHub workflow](items/studio-lexlean-mvm-workbench.md) | ready | a lab | no | [studio-cursor-hosted](items/studio-cursor-hosted.md) | [#3939](https://github.com/UOR-Foundation/uor-r4/issues/3939) |
-| [Expose a verified Studio token timeline and optional 3D activity view](items/studio-token-activity-trace.md) | ready | a lab | no | none | [#3572](https://github.com/UOR-Foundation/uor-r4/issues/3572) |
 | [Migrate the Studio to a typed lifecycle shell without changing its engine](items/studio-typed-shell-upgrade.md) | ready | a lab | no | [m7-studio-live-model-sources](items/m7-studio-live-model-sources.md) | [#3500](https://github.com/UOR-Foundation/uor-r4/issues/3500) |
 | [Decompose images into bounded integer R4 patches for native Studio input](items/geometric-image-input.md) | done | a lab | no | [studio-conversational-composer](items/studio-conversational-composer.md) | [#3619](https://github.com/UOR-Foundation/uor-r4/issues/3619) |
 | [Repair Studio model identity and share exact geometric arithmetic](items/m7-lexlean-studio-tools.md) | done | a lab | no | [m7-studio-live-model-sources](items/m7-studio-live-model-sources.md), [infra-desktop-client-tauri](items/infra-desktop-client-tauri.md) | [#3704](https://github.com/UOR-Foundation/uor-r4/issues/3704) |
@@ -137,6 +134,7 @@ These items are ready and open to anyone.
 | [Verify the Studio's offline claim, retire the demo CDNs, bundle tokenizer](items/m7-studio-self-host-page-assets.md) | done | anyone | no | none | [#3075](https://github.com/UOR-Foundation/uor-r4/issues/3075) |
 | [Give Studio a conversational composer, text attachments, and native metrics](items/studio-conversational-composer.md) | done | a lab | no | [uor-chat-openai-loopback](items/uor-chat-openai-loopback.md) | [#3608](https://github.com/UOR-Foundation/uor-r4/issues/3608) |
 | [Deliver the Cursor-style browser-owned Studio task workspace](items/studio-cursor-hosted.md) | done | a lab | no | none | [#3917](https://github.com/UOR-Foundation/uor-r4/issues/3917) |
+| [Expose a verified Studio token timeline and optional 3D activity view](items/studio-token-activity-trace.md) | done | a lab | no | none | [#3572](https://github.com/UOR-Foundation/uor-r4/issues/3572) |
 | [Serve the native uor-chat engine through a secure OpenAI-compatible loopback API](items/uor-chat-openai-loopback.md) | done | a lab | no | none | [#3595](https://github.com/UOR-Foundation/uor-r4/issues/3595) |
 
 ## M8
@@ -222,9 +220,9 @@ These items are ready and open to anyone.
 
 | Item | Status | Who can take it | GPU | Depends on | Issue |
 |---|---|---|---|---|---|
-| [Track discrete Clippy drift, PR coverage and the K16 timing instrument](items/discrete-clippy-k16-coverage.md) | ready | anyone | no | none | [#3168](https://github.com/UOR-Foundation/uor-r4/issues/3168) |
 | [Maintain the loop harness and shared roadmap registration](items/infra-loop-harness.md) | ready | a lab | no | none | [#2904](https://github.com/UOR-Foundation/uor-r4/issues/2904) |
 | [Preserve RunPod pod cleanup across the API migration](items/runpod-reaper-api.md) | ready | anyone | no | none | [#3957](https://github.com/UOR-Foundation/uor-r4/issues/3957) |
+| [Track discrete Clippy drift, PR coverage and the K16 timing instrument](items/discrete-clippy-k16-coverage.md) | done | anyone | no | none | [#3168](https://github.com/UOR-Foundation/uor-r4/issues/3168) |
 | [Create the separate scanned D37 float training module](items/float-training-module.md) | done | a lab | no | [owner-decision-float-path-scope](items/owner-decision-float-path-scope.md) | [#2823](https://github.com/UOR-Foundation/uor-r4/issues/2823) |
 | [Bench inbox rule: each lab reads the bench messages addressed to it](items/infra-bench-inbox-rule.md) | done | a lab | no | none | [#2955](https://github.com/UOR-Foundation/uor-r4/issues/2955) |
 | [Build the Tauri desktop client against the synthetic stand-in](items/infra-desktop-client-tauri.md) | done | anyone | no | [m7-studio-connect-wasm-engine](items/m7-studio-connect-wasm-engine.md) | [#2826](https://github.com/UOR-Foundation/uor-r4/issues/2826) |

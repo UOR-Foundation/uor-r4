@@ -29,6 +29,7 @@ pub mod butterfly_rotor_v4;
 pub mod butterfly_session_rows;
 #[cfg(feature = "wasm-simd-parity")]
 pub mod butterfly_v4_simd_parity;
+pub mod bind_train;
 pub mod contract;
 pub mod read;
 pub mod read_dump;
@@ -41,6 +42,7 @@ pub mod source_credit;
 pub mod prediction_competition;
 #[cfg(feature = "butterfly-research")]
 pub use butterfly_rotor::*;
+pub use bind_train::*;
 pub use contract::*;
 pub use read::*;
 pub use read_dump::*;

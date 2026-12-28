@@ -144,6 +144,7 @@ impl Handoff {
         }
     }
 
+    #[allow(clippy::too_many_arguments)]
     pub(super) fn step(
         &mut self,
         cursor: &mut ValueCursor,

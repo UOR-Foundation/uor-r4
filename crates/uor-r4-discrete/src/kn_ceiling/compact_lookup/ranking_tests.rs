@@ -153,14 +153,16 @@ fn v3_matches_v2_on_all_orders_escapes_and_refusals() -> Result<()> {
 
         let (r2, a2) = lookup_v2.device_replay_tables(prefix, &global)?;
         let (r3, a3) = lookup_v3.device_replay_tables(prefix, &global)?;
-        assert_eq!(
-            r2.lookup_target(&tok, at, &mut vec![0; 11], &mut vec![0; 11])?,
-            r3.lookup_target(&tok, at, &mut vec![0; 11], &mut vec![0; 11])?
-        );
+        let (mut rc2, mut rt2) = ([0; 11], [0; 11]);
+        let (mut rc3, mut rt3) = ([0; 11], [0; 11]);
+        r2.lookup_target(&tok, at, &mut rc2, &mut rt2)?;
+        r3.lookup_target(&tok, at, &mut rc3, &mut rt3)?;
+        assert_eq!((rc2, rt2), (rc3, rt3));
         assert_eq!(a2.score_target(&tok, at)?, a3.score_target(&tok, at)?);
     }
 
     // Synthetic table exercising parent_deg_esc (>=255), fol_deg_esc (>=256), and esc32 (>65535).
+    #[allow(clippy::type_complexity)]
     let make_order = |order: u32,
                       pairs: Vec<(u128, u16, u32, u32)>|
      -> Result<(
