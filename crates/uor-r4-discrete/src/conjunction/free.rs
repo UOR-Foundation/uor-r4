@@ -139,6 +139,7 @@ impl Asked {
     /// Every place of a reply with its target, the rows it is written under
     /// and the reads that name the target, reading `self.rows` and writing
     /// nothing.
+    #[allow(clippy::type_complexity)]
     fn walk_free(
         &self,
         job: &Job,

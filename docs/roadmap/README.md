@@ -20,10 +20,10 @@ Each item's GitHub issue is generated from its file by `cargo xtask roadmap sync
 
 | Status | Items |
 |---|---|
-| ready | 26 |
+| ready | 25 |
 | held | 15 |
 | decision | 0 |
-| done | 115 |
+| done | 116 |
 | total | 156 |
 
 ## Start here
@@ -33,7 +33,6 @@ These items are ready and open to anyone.
 | Item | Milestone | Issue |
 |---|---|---|
 | [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | M5 | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
-| [Track discrete Clippy drift, PR coverage and the K16 timing instrument](items/discrete-clippy-k16-coverage.md) | infra | [#3168](https://github.com/UOR-Foundation/uor-r4/issues/3168) |
 | [Build a lawful GPU comparator for the historical S1.4 icosian snap replay](items/icosian-snap-parity.md) | research | [#2655](https://github.com/UOR-Foundation/uor-r4/issues/2655) |
 | [Measure M1-class laptop cost on the accepted served model](items/m5-laptop-full-path-measurement.md) | M5 | [#2862](https://github.com/UOR-Foundation/uor-r4/issues/2862) |
 | [Build the library, CLI and browser bit-identity parity harness](items/m7-parity-library-cli-browser.md) | M7 | [#2867](https://github.com/UOR-Foundation/uor-r4/issues/2867) |
@@ -222,9 +221,9 @@ These items are ready and open to anyone.
 
 | Item | Status | Who can take it | GPU | Depends on | Issue |
 |---|---|---|---|---|---|
-| [Track discrete Clippy drift, PR coverage and the K16 timing instrument](items/discrete-clippy-k16-coverage.md) | ready | anyone | no | none | [#3168](https://github.com/UOR-Foundation/uor-r4/issues/3168) |
 | [Maintain the loop harness and shared roadmap registration](items/infra-loop-harness.md) | ready | a lab | no | none | [#2904](https://github.com/UOR-Foundation/uor-r4/issues/2904) |
 | [Preserve RunPod pod cleanup across the API migration](items/runpod-reaper-api.md) | ready | anyone | no | none | [#3957](https://github.com/UOR-Foundation/uor-r4/issues/3957) |
+| [Track discrete Clippy drift, PR coverage and the K16 timing instrument](items/discrete-clippy-k16-coverage.md) | done | anyone | no | none | [#3168](https://github.com/UOR-Foundation/uor-r4/issues/3168) |
 | [Create the separate scanned D37 float training module](items/float-training-module.md) | done | a lab | no | [owner-decision-float-path-scope](items/owner-decision-float-path-scope.md) | [#2823](https://github.com/UOR-Foundation/uor-r4/issues/2823) |
 | [Bench inbox rule: each lab reads the bench messages addressed to it](items/infra-bench-inbox-rule.md) | done | a lab | no | none | [#2955](https://github.com/UOR-Foundation/uor-r4/issues/2955) |
 | [Build the Tauri desktop client against the synthetic stand-in](items/infra-desktop-client-tauri.md) | done | anyone | no | [m7-studio-connect-wasm-engine](items/m7-studio-connect-wasm-engine.md) | [#2826](https://github.com/UOR-Foundation/uor-r4/issues/2826) |

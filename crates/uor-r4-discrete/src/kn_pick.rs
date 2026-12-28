@@ -169,9 +169,9 @@ pub fn repeat_chunks(stream: &[u16], chunk: usize) -> Result<(Vec<u16>, Vec<bool
         out.push(BOS);
         for piece in body.chunks(chunk) {
             out.extend_from_slice(piece);
-            second.extend(std::iter::repeat(false).take(piece.len()));
+            second.extend(std::iter::repeat_n(false, piece.len()));
             out.extend_from_slice(piece);
-            second.extend(std::iter::repeat(true).take(piece.len()));
+            second.extend(std::iter::repeat_n(true, piece.len()));
         }
         out.push(EOS);
         second.push(false);
@@ -220,6 +220,7 @@ mod tests {
             let t = len - 1;
             let dist = |p: usize| -> u32 {
                 let mut d = 0;
+                #[allow(clippy::needless_range_loop)]
                 for b in 0..2 {
                     let x = codes[w[p - 1] as usize][b] ^ codes[w[t - 1] as usize][b];
                     let y = codes[w[p] as usize][b] ^ codes[w[t] as usize][b];

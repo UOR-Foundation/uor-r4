@@ -12,10 +12,11 @@ cuda = ["dep:cudarc"]
 qualification = []
 # Independent raw-count reference for the P1 GPU-to-D11 replay instrument.
 count-oracle = []
-# Not a working feature. It marks two targets whose library support (the kin, told and
-# follows reads of `conjunction`, and the bind training of `native_vector`) is not in this
-# crate since #4139. The sources stay in place unchanged; without this gate a host
-# `cargo test -p uor-r4-discrete` cannot build. Enabling it does not make them compile.
+# Not a working feature. It marks two targets whose sources stay in place unchanged:
+# `kin-probe`, whose library support (the kin, told and follows reads of `conjunction`) is
+# not in this crate since #4139 and which does not compile, and `native_bind_train`, whose
+# device backend is built but never called, so it always trains on the host. The strict
+# Clippy job in `.github/workflows/discrete.yml` names every other feature: add new ones there.
 needs-code-absent-since-4139 = []
 
 [dependencies]

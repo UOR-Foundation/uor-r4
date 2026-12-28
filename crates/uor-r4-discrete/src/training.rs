@@ -3371,7 +3371,8 @@ pub fn visible_answer_admission(
         .collect::<Result<Vec<_>>>()?;
     let mut unique_positions = positions.clone();
     unique_positions.sort_unstable();
-    if source_event_order.len() % 4 != 0 || unique_positions != driver.train().eligible_positions()
+    if !source_event_order.len().is_multiple_of(4)
+        || unique_positions != driver.train().eligible_positions()
     {
         return Err(invalid(
             "visible-answer event order is not a permutation of selected targets",

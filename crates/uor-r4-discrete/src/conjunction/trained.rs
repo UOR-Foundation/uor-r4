@@ -178,8 +178,8 @@ impl Tables {
         slots: usize,
         open: bool,
     ) -> Result<Reader> {
-        if self.forms.len() % FORM_WORDS != 0
-            || self.row_keys.len() % KEY_WORDS != 0
+        if !self.forms.len().is_multiple_of(FORM_WORDS)
+            || !self.row_keys.len().is_multiple_of(KEY_WORDS)
             || self.row_slots.len() != self.row_keys.len() / KEY_WORDS * ROW_WORDS
             || self.pair_rows.len() != self.pair_keys.len() * PAIR_WORDS
         {

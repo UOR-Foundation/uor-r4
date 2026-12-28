@@ -758,8 +758,8 @@ mod tests {
         for highest in [2u32, 3] {
             let tables = raw_tables(&train, highest);
             let whole = tables.lookups(&query).unwrap();
-            for cut in 1..starts.len() {
-                let (a, b) = query.split_at(starts[cut]);
+            for (cut, &start) in starts.iter().enumerate().skip(1) {
+                let (a, b) = query.split_at(start);
                 let (mut counts, mut totals) = tables.lookups(a).unwrap();
                 let (c, t) = tables.lookups(b).unwrap();
                 counts.extend(c);
