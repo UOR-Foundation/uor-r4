@@ -20,10 +20,10 @@ Each item's GitHub issue is generated from its file by `cargo xtask roadmap sync
 
 | Status | Items |
 |---|---|
-| ready | 25 |
+| ready | 23 |
 | held | 15 |
 | decision | 0 |
-| done | 116 |
+| done | 118 |
 | total | 156 |
 
 ## Start here
@@ -32,7 +32,6 @@ These items are ready and open to anyone.
 
 | Item | Milestone | Issue |
 |---|---|---|
-| [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | M5 | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
 | [Build a lawful GPU comparator for the historical S1.4 icosian snap replay](items/icosian-snap-parity.md) | research | [#2655](https://github.com/UOR-Foundation/uor-r4/issues/2655) |
 | [Measure M1-class laptop cost on the accepted served model](items/m5-laptop-full-path-measurement.md) | M5 | [#2862](https://github.com/UOR-Foundation/uor-r4/issues/2862) |
 | [Build the library, CLI and browser bit-identity parity harness](items/m7-parity-library-cli-browser.md) | M7 | [#2867](https://github.com/UOR-Foundation/uor-r4/issues/2867) |
@@ -107,8 +106,8 @@ These items are ready and open to anyone.
 
 | Item | Status | Who can take it | GPU | Depends on | Issue |
 |---|---|---|---|---|---|
-| [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | ready | anyone | no | none | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
 | [Measure M1-class laptop cost on the accepted served model](items/m5-laptop-full-path-measurement.md) | ready | anyone | no | [m4-export-uorlut01-cli](items/m4-export-uorlut01-cli.md) | [#2862](https://github.com/UOR-Foundation/uor-r4/issues/2862) |
+| [Test D5-b address assignment with measured co-access and distance](items/d5b-coaccess-assignment.md) | done | anyone | no | none | [#2657](https://github.com/UOR-Foundation/uor-r4/issues/2657) |
 
 ## M6
 
