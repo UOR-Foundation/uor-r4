@@ -1,0 +1,34 @@
+[
+  {
+    "source": "uor-r4-native/crates/uor-r4-core/Cargo.toml",
+    "target": "r4/uor-r4-native/crates/uor-r4-core/Cargo.toml",
+    "change": "adapt",
+    "author": "Casey Allard",
+    "terms": "MIT for the retained R4 material under the project owner’s authorization for their own contributions. Preserve the source credits.",
+    "verification": "Preserve the package identity and edition. Disable publishing and narrow the description to the extracted tables."
+  },
+  {
+    "source": "uor-r4-native/crates/uor-r4-core/src/hopf2i.rs",
+    "target": "r4/uor-r4-native/crates/uor-r4-core/src/hopf2i.rs",
+    "change": "adapt",
+    "author": "casey-allard",
+    "terms": "MIT for the retained R4 material under the project owner’s authorization for their own contributions. Preserve the source credits.",
+    "verification": "Adapt lines 15–17 and 19–183 with local imports and a total maximum fold. Keep integer 2I products, neighbors and Cayley distances."
+  },
+  {
+    "source": "uor-r4-native/crates/uor-r4-core/src/lib.rs",
+    "target": "r4/uor-r4-native/crates/uor-r4-core/src/lib.rs",
+    "change": "adapt",
+    "author": "casey-allard / Casey Allard (source commit d108f083 credits Claude Opus 5.5 as coauthor. Its v10 declaration is omitted.)",
+    "terms": "MIT for the retained R4 material under the project owner’s authorization for their own contributions. Preserve the source credits.",
+    "verification": "Replace the crate root with a new checked API and synthetic tests. Keep only the hopf2i and weight_codes module choices from lines 7 and 25, both private. Omit the v10 declaration at line 23. Exercise noncommuting products and phase order independently."
+  },
+  {
+    "source": "uor-r4-native/crates/uor-r4-core/src/weight_codes.rs",
+    "target": "r4/uor-r4-native/crates/uor-r4-core/src/weight_codes.rs",
+    "change": "adapt",
+    "author": "Casey Allard",
+    "terms": "MIT for the retained R4 material under the project owner’s authorization for their own contributions. Preserve the source credits.",
+    "verification": "Extract lines 18–26, 30–98, 191–194, 196–230, 232–241, 245–314, 316–321 and 346–370. Remove the cross-device indexing claim and omit quantizers. Correct the left coset label. Clarify the doubled dot product units. Use the existing type B count for the 128 signs. Keep the original right multiplication and phase order."
+  }
+]
