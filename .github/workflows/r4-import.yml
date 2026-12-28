@@ -1,0 +1,116 @@
+name: R4 import review
+on:
+  pull_request:
+  merge_group:
+    types: [checks_requested]
+permissions:
+  contents: read
+concurrency:
+  group: r4-import-${{ github.event_name }}-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+jobs:
+  review:
+    name: R4 import checks
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: ${{ github.sha }}
+          persist-credentials: false
+          fetch-depth: 0
+      - name: Check the proposed merged tree
+        shell: bash
+        env:
+          BASE: ${{ github.event.pull_request.base.sha || github.event.merge_group.base_sha }}
+          TIP: ${{ github.sha }}
+          EXPECTED: ${{ github.event.pull_request.head.sha || github.event.merge_group.head_sha }}
+          EVENT: ${{ github.event_name }}
+        run: |
+          set -euo pipefail
+          for id in "$BASE" "$TIP" "$EXPECTED"; do
+            [[ "$id" =~ ^[0-9a-f]{40}$ ]]
+          done
+          test "$(git rev-parse HEAD)" = "$TIP"
+          git merge-base --is-ancestor "$BASE" "$TIP"
+          case "$EVENT" in
+            pull_request)
+              test "$(git rev-parse "$TIP^1")" = "$BASE"
+              test "$(git rev-parse "$TIP^2")" = "$EXPECTED" ;;
+            merge_group) test "$TIP" = "$EXPECTED" ;;
+            *) exit 1 ;;
+          esac
+          echo "Checking $EVENT base=$BASE tree=$TIP head=$EXPECTED"
+          scratch=$(mktemp -d)
+          git diff --name-only --no-renames -z "$BASE" "$TIP" > "$scratch/changes"
+          root=r4/uor-r4-native
+          native=0
+          wording=0
+          control=0
+          while IFS= read -r -d '' path; do
+            case "$path" in
+              "$root"/*) native=1; wording=1 ;;
+              r4|r4/*|web/r4-studio|web/r4-studio/*)
+                echo 'Expand review coverage before adding a different R4 component.'
+                exit 1 ;;
+              .github/workflows/r4-import.yml) control=1; wording=1 ;;
+              PLAN.md|README.md|docs/*|crates/*/README.md|crates/uor-r4-claim-wording/*)
+                wording=1 ;;
+            esac
+          done < "$scratch/changes"
+          if (( wording == 0 )); then
+            echo 'No incoming R4 component or covered documentation changed.'
+            exit 0
+          fi
+
+          export RUSTUP_TOOLCHAIN=1.97.1
+          if ! rustup run "$RUSTUP_TOOLCHAIN" rustc --version >/dev/null 2>&1; then
+            rustup toolchain install "$RUSTUP_TOOLCHAIN" --profile minimal --no-self-update
+          fi
+          rustc --version
+          # A clean Cargo project outside the repository cannot inherit its workspace or config.
+          check_native() (
+            set -eu
+            cd "$1" || return 1
+            cargo build --workspace --all-targets --locked --offline &&
+              cargo test --workspace --locked --offline
+          )
+          if (( control || native )); then
+            probe="$scratch/probe"
+            mkdir -p "$probe/src"
+            printf '%s\n' '[workspace]' '[package]' 'name="import-probe"' 'version="0.1.0"' 'edition="2021"' > "$probe/Cargo.toml"
+            echo '#[test] fn control() { assert_eq!(1, 1); }' > "$probe/src/lib.rs"
+            (cd "$probe" && cargo generate-lockfile --offline)
+            check_native "$probe"
+            echo 'compile_error!("intentional R4 import rejection");' >> "$probe/src/lib.rs"
+            if check_native "$probe" >"$scratch/rejected" 2>&1; then
+              echo 'The compiler control was accepted unexpectedly.'
+              exit 1
+            fi
+            grep -F 'error: intentional R4 import rejection' "$scratch/rejected"
+            echo "$EVENT accepted a clean fixture and rejected its broken revision."
+          fi
+
+          mkdir -p "$scratch/extra/docs"
+          cp PLAN.md "$scratch/extra/docs/plan.md"
+          if (( native )); then
+            git ls-tree -rz "$TIP" -- "$root" > "$scratch/files"
+            while IFS= read -r -d '' record; do
+              [[ "$record" == '100644 blob '* ]]
+              path=${record#*$'\t'}
+              case "$path" in
+                "$root"/Cargo.toml|"$root"/Cargo.lock|"$root"/README.md|"$root"/crates/r4-bitplanes/Cargo.toml|"$root"/crates/r4-bitplanes/src/*.rs|"$root"/crates/r4-bitplanes/tests/*.rs) ;;
+                *) echo 'Unreviewed native file type or component.'; exit 1 ;;
+              esac
+              target="$scratch/incoming/${path#"$root"/}"
+              mkdir -p "$(dirname "$target")"
+              git cat-file blob "$TIP:$path" > "$target"
+            done < "$scratch/files"
+            test -s "$scratch/incoming/crates/r4-bitplanes/src/lib.rs"
+            test -s "$scratch/incoming/Cargo.lock"
+            cp "$scratch/incoming/README.md" "$scratch/extra/docs/native.md"
+            check_native "$scratch/incoming"
+            echo 'Checked isolated host workspace. No runtime or hardware qualification.'
+          fi
+          cargo run --locked -q -p uor-r4-claim-wording -- .
+          cargo run --locked -q -p uor-r4-claim-wording -- "$scratch/extra"
