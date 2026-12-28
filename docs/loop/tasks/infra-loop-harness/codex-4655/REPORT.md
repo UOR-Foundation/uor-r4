@@ -8,7 +8,7 @@
 
 ## What changed
 
-[codex] Separate dated technical evidence from present scheduling and identify the repository for every stage. The owner decision index remains a separate approval boundary.
+[codex] Separate dated technical evidence from present scheduling and identify the repository for every stage. Casey approved the D98 entry separately. The repair added that entry at e8fa51a46 following this initial check.
 
 ## Measurements
 

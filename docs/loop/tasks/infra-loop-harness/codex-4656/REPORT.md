@@ -16,6 +16,10 @@
 
 [codex] At `e8fa51a46b8773649b6029b264ff218a434f146b`, all 12 CI-equivalent repository checks passed on the pinned Rust toolchain, including stack contract, formatting, wording, task-selection and review checks. GitHub resolved the 12 linked issues and PRs, both pinned repository commits and the source repository. The broader legacy project-management check stalled during history processing. Its buffered retry was stopped and is excluded from the evidence. The resulting head requires its own checks and independent review, recorded on #4654.
 
+## Review follow-up
+
+[codex] At 7a65d6a28c9392ba9b07eb07febeac42238eb9cf all 12 CI-equivalent checks passed again. The link check covered 16 external references and all added local paths. The first open direction selected this transfer. Earlier decisions matched the base byte for byte. Review narrowed the workflow description to this team’s practice and restored explicit continuity of the December design target. The stopped coordination check selected no research action and is not CI evidence. Each new head needs a separate receipt on the PR.
+
 ## Skills used
 
 [codex] Applied the R4 evidence workflow, review of the actual diff, D77 plan selection and repository delivery requirements.

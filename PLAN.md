@@ -14,7 +14,7 @@ are rendered from them, never edited. A route or premise change needs a decision
 
 ### How R4 work continues
 
-[codex] Carry the R4 workflow into UOR-R4 with the plan. Use this plan, the [roadmap board](https://github.com/UOR-Foundation/uor-r4/issues/2028) and linked evidence to choose the next action. Codex coordinates the R4 work, Gemini challenges the design and a separate reviewer checks the implementation. The legacy lab scheduler does not select research tasks or trigger retries. Preserve repository CI, required reviews and the merge queue.
+[codex] **Working practice for the R4 integration team.** This describes how we coordinate this work. It assigns no repository-wide role, removes no charter requirement and imposes no tool on other contributors. Use this plan, the [roadmap board](https://github.com/UOR-Foundation/uor-r4/issues/2028) and linked evidence to choose the next action. Codex coordinates the R4 work, Gemini challenges the design and a separate reviewer checks the implementation. We choose our research tasks and retries from this record instead of taking assignments from the legacy scheduler. Preserve repository CI, required reviews and the merge queue.
 
 Record the exact implementation, decision, evidence, failure limits and next action together. Before a change, check the earlier evidence, test feasibility and effects on the full path from training through recovery and delivery. When a failure identifies a correction, implement it. Reopen an earlier result only when a changed dependency or new evidence could change the decision. Keep a public summary for contributors and protect restricted records. Transfer the active backlog, unresolved decisions and evidence links before changing the working repository.
 
@@ -53,7 +53,7 @@ On an unexplained loss, stop that transfer. Restore through a reviewed forward c
 
 **Owner, 6 Dec 2026, verbatim (only Casey sets the goal):** "a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL / we need a working model first / then we make it frontier". A working model answers prompts coherently, runs on a laptop and is built from the project's geometry; no model does that today.
 
-**Historical snapshot from 13 December.** The wording below records the design at the time. Use the active plan above for current work. The intended harmonic weight structure and the ternary bit planes used in implementation are distinct and both require artifact-specific evidence.
+**Owner design target, 13 December.** The original target below remains in force. D98 changes scheduling only. Use the active section above for the current transfer procedure.
 
 > **The active line since 8 Dec 2026 is R4.** Model work now runs in [`Casey-allard/R4`](https://github.com/Casey-allard/R4), to be merged back here by the owner. On 13 Dec 2026 the owner set R4's target, quoted in fragments: "the pure 4d hopf s3 -> s2 * s1 cl(0,6) weights natively trained", structured Lie growth in nested S³ harmonics, "attention should be caley dickson or spiralcore with a kuramoto clock", "serving over 10k tokens/s without exception. It must run in browser", "at the very least deepseek flash4.1 level intelligence", and a package "less than 1gb" served at once from Hugging Face. R4 is not a ternary design: its chosen weight code is the Hopf S³ → S² × S¹ code. Status of each piece, dated and pinned to commits: [docs/r4-line/README.md](docs/r4-line/README.md). This changes no rule in the charter.
 
