@@ -9,7 +9,7 @@ Setup row: 5 (PR policy workflow maintenance).
 
 ## Scope
 
-Only this order and report. Retain the earlier workflow scope and approval.
+Only this order, its report and the corresponding setup row in the original order. Retain the earlier workflow scope and approval.
 
 ## Owner approval
 

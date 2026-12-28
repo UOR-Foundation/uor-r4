@@ -6,7 +6,7 @@
 
 ## What changed
 
-[codex] Named row 5 for hosted PR policy checks. The original [measurements and limits](../codex-4669/REPORT.md) still apply.
+[codex] Matched both orders to row 5 for hosted PR policy checks. The original [measurements and limits](../codex-4669/REPORT.md) still apply.
 
 ## Measurements
 

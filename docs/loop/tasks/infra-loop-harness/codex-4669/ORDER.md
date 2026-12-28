@@ -1,6 +1,7 @@
 # Extend review to the full R4 transfer
 
 Lab: codex. Item: [infra-loop-harness](../../../../roadmap/items/infra-loop-harness.md). Base: `658acce25a8ae8ff61ac286dab1b1c80242804cb`.
+Setup row: 5 (PR policy workflow maintenance).
 
 ## Goal
 
