@@ -246,7 +246,7 @@ export function sanitizeCasualChatHistory(messages) {
 // What the model worker reported about one reply, kept in memory only. Its id is random: an id
 // made from the content would identify the content.
 export function newTokenTrace({ modelId, artifactSha256 = null }) {
-  return { id: crypto.randomUUID(), modelId, artifactSha256, startedAt: new Date().toISOString(), startMs: performance.now(), stopReason: null, prefixReusedTokens: null, events: [] };
+  return { id: crypto.randomUUID(), modelId, artifactSha256, startedAt: new Date().toISOString(), startMs: performance.now(), stopReason: null, prefixReusedTokens: null, rounds: [], events: [] };
 }
 
 export async function runUorR4AgentTurn({
@@ -325,7 +325,7 @@ export async function runUorR4AgentTurn({
   let weightsMatched = true;
   let toolExecutions = 0;
   let updatedFiles = false;
-  let prefixReusedTokens = 0;
+  let prefixReusedTokens = null;
   let draftProposed = 0;
   let draftAccepted = 0;
   const isV13 = /^((uor-r4:)?qwen3-)/i.test(String(modelId || ''));
@@ -345,9 +345,13 @@ export async function runUorR4AgentTurn({
       ? maxToolRounds
       : MAX_TOOL_ROUNDS;
 
-  // A Build repair runs a second turn into the same trace: its rounds follow the first turn's.
-  const firstRound = trace?.events.length ? trace.events.at(-1).round + 1 : 0;
   for (let round = 0; round <= maxRounds; round += 1) {
+    // Build repairs share this trace. Even a failed round with no tokens owns its index.
+    const index = trace?.rounds.length;
+    if (trace) {
+      trace.stopReason = null;
+      trace.rounds.push({ outcome: 'running', stopReason: null });
+    }
     const roundPrefix = transcript;
     let emitted = 0;
     const genReq = {
@@ -363,24 +367,35 @@ export async function runUorR4AgentTurn({
       onToken: ({ fullText, tokensEmitted = 0, ids = null, chunk = null }) => {
         // The runtime repeats the whole text at the end; only an event with new tokens is recorded.
         if (trace && tokensEmitted > emitted) {
-          trace.events.push({ round: firstRound + round, count: tokensEmitted - emitted, ids, text: chunk, atMs: Math.round(performance.now() - trace.startMs) });
+          trace.events.push({ round: index, count: tokensEmitted - emitted, ids, text: chunk, atMs: Math.round(performance.now() - trace.startMs) });
           emitted = tokensEmitted;
         }
         void onText(roundPrefix + fullText);
       },
     };
-    const gen = hasCustomGenerate
-      ? await generateFn(genReq)
-      : await uorR4Runtime.generate(genReq);
+    let gen;
+    try {
+      gen = hasCustomGenerate ? await generateFn(genReq) : await uorR4Runtime.generate(genReq);
+    } catch (error) {
+      // An optional repair may fail without failing the chat. Never record exception text.
+      if (trace) {
+        const outcome = signal?.aborted || error?.name === 'AbortError' ? 'cancelled' : 'errored';
+        trace.rounds[index] = { outcome, stopReason: null };
+      }
+      throw error;
+    }
+    const reused = Number.isSafeInteger(gen.prefixReusedTokens) && gen.prefixReusedTokens >= 0
+      ? gen.prefixReusedTokens : null;
     if (trace) {
       trace.stopReason = gen.stopReason ?? null;
-      if (gen.prefixReusedTokens != null) trace.prefixReusedTokens = (trace.prefixReusedTokens ?? 0) + gen.prefixReusedTokens;
+      trace.rounds[index] = { outcome: 'completed', stopReason: trace.stopReason };
+      if (reused != null) trace.prefixReusedTokens = (trace.prefixReusedTokens ?? 0) + reused;
     }
     if (!gen.weightsMatched) {
       weightsMatched = false;
     }
     if (round === 0) {
-      prefixReusedTokens = gen.prefixReusedTokens ?? 0;
+      prefixReusedTokens = reused;
     }
     draftProposed += gen.draftProposed ?? 0;
     draftAccepted += gen.draftAccepted ?? 0;

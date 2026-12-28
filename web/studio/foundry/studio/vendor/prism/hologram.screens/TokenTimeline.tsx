@@ -33,7 +33,15 @@ export function TokenTimeline({ trace }: { trace: TokenTrace }) {
         <dd className="break-all font-mono">{trace.artifactSha256 ?? NOT_REPORTED}</dd>
         <dt className="text-muted-foreground">Stopped by</dt>
         <dd>{trace.stopReason ?? NOT_REPORTED}</dd>
-        <dt className="text-muted-foreground">Prompt tokens reused from cache</dt>
+        <dt className="text-muted-foreground">Generation rounds</dt>
+        <dd>
+          <ol>
+            {trace.rounds.map(({ outcome, stopReason }, i) => (
+              <li key={i}>Round {i + 1} · {outcome}{stopReason != null && ` · ${stopReason}`}</li>
+            ))}
+          </ol>
+        </dd>
+        <dt className="text-muted-foreground">Reported prompt tokens reused from cache</dt>
         <dd>{trace.prefixReusedTokens ?? NOT_REPORTED}</dd>
         {/* No engine the Studio lists sends a margin. */}
         <dt className="text-muted-foreground">Token margins</dt>
@@ -49,7 +57,7 @@ export function TokenTimeline({ trace }: { trace: TokenTrace }) {
           <caption className="sr-only">Token events in the order the model worker sent them</caption>
           <thead className="sticky top-0 bg-background text-muted-foreground">
             <tr>
-              {["Tokens", "Received", "Ids", "Text"].map((name) => (
+              {["Tokens", "Round", "Received", "Ids", "Text"].map((name) => (
                 <th key={name} scope="col" className="px-2 py-1 font-medium">{name}</th>
               ))}
             </tr>
@@ -63,6 +71,7 @@ export function TokenTimeline({ trace }: { trace: TokenTrace }) {
                   <th scope="row" className="whitespace-nowrap px-2 py-1 font-normal tabular-nums">
                     {event.count === 1 ? first : `${first}–${shown}`}
                   </th>
+                  <td className="px-2 py-1 tabular-nums">{event.round + 1}</td>
                   <td className="whitespace-nowrap px-2 py-1 tabular-nums">{event.atMs} ms</td>
                   <td className="px-2 py-1 font-mono">{event.ids ? event.ids.join(" ") : NOT_REPORTED}</td>
                   <td className="whitespace-pre-wrap break-words px-2 py-1 font-mono">

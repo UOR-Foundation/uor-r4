@@ -93,8 +93,28 @@ const listeners = new Map();
 const handlers = new Map();
 const seen = new Map();
 let relayWindowEvent=()=>{};
-const emitLocal = (channel, payload) => { const set = listeners.get(channel); if (set) for (const fn of set) { try { fn(payload); } catch (e) { console.error(e); } } };
-const emit = (channel,payload)=>{emitLocal(channel,payload);relayWindowEvent(channel,payload);};
+// Retain only the local in-flight invocation ID for a timeline that remounts.
+// A remote start invalidates it. No token payload or export consent is cached.
+const localTraceStarts = new Map();
+const emitLocal = (channel, payload, originating = false) => {
+  if (channel === "chat:stream:start") {
+    localTraceStarts.delete(payload.chatId);
+    if (originating && payload.invocationRef) {
+      localTraceStarts.set(payload.chatId, { ...payload.invocationRef });
+    }
+  }
+  const set = listeners.get(channel); if (set) for (const fn of set) { try { fn(payload); } catch (e) { console.error(e); } } };
+// Only the turn that installed a local trace may retire it. Relay the
+// existing chat-only end payload unchanged, including for cancelled turns.
+const emit = (channel, payload, endingRef) => {
+  if (channel === "chat:stream:end" && endingRef?.kind === "chat-stream" &&
+      endingRef.entityKey === payload.chatId &&
+      endingRef.operationId === localTraceStarts.get(payload.chatId)?.operationId) {
+    localTraceStarts.delete(payload.chatId);
+  }
+  emitLocal(channel, payload, true);
+  relayWindowEvent(channel, payload);
+};
 
 // ---- the generated core, the addresses and the store come from the shared inference module: one
 // core.wasm, one BLAKE3, one database ("hologram-forge" v2) for the builder's records and the seals.
@@ -2535,7 +2555,7 @@ async function approveTurn(chatId, appId, messages, userId, ref, intentId) {
     if (m.abort === abort) m.abort = null;
     publishChat(chatId, { phase: "finalizing", error, lastCompletion: { intentId, invocationRef: ref, outcome: error ? "errored" : "completed", updatedFiles: false, suppressAutoReview: true, targetAppId: appId } });
     publishChat(chatId, { phase: "idle", invocationRef: null });
-    emit("chat:stream:end", { chatId });
+    emit("chat:stream:end", { chatId }, ref);
   }
 }
 handlers.set("prism:status", async ({ appId }) => (await rulesOf(appId)) || null);
@@ -2578,7 +2598,7 @@ async function publishTurn(chatId, appId, messages, userId, ref, intentId) {
   const finish = () => {
     publishChat(chatId, { phase: "finalizing", error: null, lastCompletion: { intentId, invocationRef: ref, outcome: "completed", updatedFiles: false, suppressAutoReview: true, targetAppId: appId } });
     publishChat(chatId, { phase: "idle", invocationRef: null });
-    emit("chat:stream:end", { chatId });
+    emit("chat:stream:end", { chatId }, ref);
   };
   const rules = await rulesOf(appId);
   const refusal = !rules || !rules.spec ? "This app has no rules to build yet. Tell me what it decides, approve the rules, then say publish."
@@ -2640,8 +2660,9 @@ async function chatTurn(chatId, intent) {
   let provenance = null;
   let trace = null;
   // On its own channel, which is not relayed to other windows: the trace holds the reply's ids and text.
-  const emitTrace = () => emit("chat:token-trace", { chatId, trace: trace && { ...trace, events: [...trace.events] } });
-  emitTrace();
+  const emitTrace = (final = false) => emitLocal("chat:token-trace", {
+    chatId, invocationRef: ref, final, trace: { ...trace, events: [...trace.events], rounds: [...trace.rounds] },
+  });
   const committed = [];
   const onCommit = (oid) => { committed.push(oid); updatedFiles = true; emit("version-created", { appId, oid }); };
   try {
@@ -2906,7 +2927,7 @@ async function chatTurn(chatId, intent) {
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
   if (trace) {
     if (outcome !== "completed") trace.stopReason = outcome;
-    emitTrace();
+    emitTrace(true);
   }
   const warningMessages = [];
   if (provenance && provenance.cut) warningMessages.push("The model ran out of room before it finished; an unfinished file was not written.");
@@ -2915,7 +2936,7 @@ async function chatTurn(chatId, intent) {
   const completion = { intentId: intent.intentId, invocationRef: ref, outcome, updatedFiles, suppressAutoReview: true, targetAppId: appId, ...(summary ? { chatSummary: summary } : {}), ...(error ? { error } : {}), ...(warningMessages.length ? { warningMessages } : {}) };
   publishChat(chatId, { phase: "finalizing", error, lastCompletion: completion });
   publishChat(chatId, { phase: outcome === "errored" ? "errored" : "idle", invocationRef: null });
-  emit("chat:stream:end", { chatId });
+  emit("chat:stream:end", { chatId }, ref);
   if (tm.turn === chatId) tmFlush();
 }
 const queueChannel=typeof BroadcastChannel==="function"?new BroadcastChannel("foundry:chat-queues:v1"):null;
@@ -2936,7 +2957,7 @@ const chatQueue=createChatQueueController({
     publishChat(chatId,{phase:"admitting",invocationRef:intent.invocationRef,error:null});
     try{assertGenerationActive(signal);await chatTurn(chatId,intent);return m.state.lastCompletion?.intentId===intent.intentId?m.state.lastCompletion:{outcome:"errored"};}
     catch(error){if(["invalidChatModelSelection","unsupportedChatProvider"].includes(error?.code))publishChat(chatId,{error:error.code==="unsupportedChatProvider"?"The chat provider is unsupported":"The chat model selection is invalid"});throw error;}
-    finally{signal.removeEventListener("abort",cancel);m.queueRunning=false;m.queueSignal=null;m.abort=null;if(m.state.lastCompletion?.intentId!==intent.intentId){publishChat(chatId,{phase:"finalizing",lastCompletion:{intentId:intent.intentId,invocationRef:intent.invocationRef,outcome:signal.aborted?"cancelled":"errored",targetAppId:intent.appId??null,updatedFiles:false,suppressAutoReview:true}});emit("chat:stream:end",{chatId});}}
+    finally{signal.removeEventListener("abort",cancel);m.queueRunning=false;m.queueSignal=null;m.abort=null;if(m.state.lastCompletion?.intentId!==intent.intentId){publishChat(chatId,{phase:"finalizing",lastCompletion:{intentId:intent.intentId,invocationRef:intent.invocationRef,outcome:signal.aborted?"cancelled":"errored",targetAppId:intent.appId??null,updatedFiles:false,suppressAutoReview:true}});emit("chat:stream:end",{chatId},intent.invocationRef);}}
   },
 });
 queueChannel?.addEventListener("message",event=>{const chatId=event.data?.chatId;if(Number.isSafeInteger(chatId)&&chatId>0)void chatQueue.refresh(chatId).catch(()=>{});});
@@ -3255,6 +3276,10 @@ window.electron = {
         return;
       }
       const n = (seen.get(channel) || 0) + 1; seen.set(channel, n); if (n === 1) console.warn("[host] send:", channel);
+    },
+    activeTraceRef: (chatId) => {
+      const ref = localTraceStarts.get(chatId);
+      return ref ? { ...ref } : null;
     },
     on: (channel, fn) => { if (!listeners.has(channel)) listeners.set(channel, new Set()); listeners.get(channel).add(fn); return () => listeners.get(channel).delete(fn); },
     removeListener: (channel, fn) => { const set = listeners.get(channel); if (set) set.delete(fn); },
@@ -3879,12 +3904,14 @@ handlers.set("home-chat:history", async () => {
   return { messages: Array.isArray(stored) ? stored : [] };
 });
 handlers.set("home-chat:clear", async () => {
-  homeChatEpoch += 1;
+  const clearing = ++homeChatEpoch;
+  emitLocal("home-chat:chunk", { trace: null });
   if (homeChatAbort) {
     homeChatAbort.abort(new Error("Cleared"));
     homeChatAbort = null;
   }
   await put("refs", "home-chat:history", []);
+  if (clearing !== homeChatEpoch) return { outcome: "cancelled", messages: [] };
   emit("home-chat:chunk", { messages: [] });
   emit("home-chat:end", { outcome: "cancelled", messages: [] });
   reloadIfIdle();
@@ -3901,6 +3928,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
   if (!text) throw new Error("Prompt is required");
   homeChatEpoch += 1;
   const myEpoch = homeChatEpoch;
+  emitLocal("home-chat:chunk", { trace: null });
   if (homeChatAbort) {
     homeChatAbort.abort(new Error("Superseded"));
     homeChatAbort = null;
@@ -3947,7 +3975,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
   let error = null;
   let latest = "";
   let trace = null;
-  const shownTrace = () => trace && { ...trace, events: [...trace.events] };
+  const shownTrace = () => trace && { ...trace, events: [...trace.events], rounds: [...trace.rounds] };
   let lastSave = 0;
   let homeTextWork = Promise.resolve();
   const enqueueHomeText = (partial) => {
@@ -4047,6 +4075,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
     return { outcome: "cancelled", messages: [] };
   }
   await put("refs", "home-chat:history", messages);
+  if (myEpoch !== homeChatEpoch) return { outcome: "cancelled", messages: [] };
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
   if (trace && outcome !== "completed") trace.stopReason = outcome;
   emit("home-chat:chunk", { messages, trace: shownTrace() });

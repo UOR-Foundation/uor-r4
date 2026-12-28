@@ -1015,7 +1015,9 @@ async function handleGenerateV13(id, payload) {
             stopReason: last.stop_reason || null,
             float_ops: last.float_ops ?? 0,
             dense_matmul_ops: last.dense_matmul_ops ?? 0,
-            prefixReusedTokens: last.prefix_reused_tokens ?? 0,
+            // Missing telemetry is distinct from a measured cache miss.
+            prefixReusedTokens: Number.isSafeInteger(last.prefix_reused_tokens) && last.prefix_reused_tokens >= 0
+              ? last.prefix_reused_tokens : null,
             draftProposed: last.draft_proposed_total ?? 0,
             draftAccepted: last.draft_accepted_total ?? 0,
             mlpMode: last.mlp_mode || 'DenseExact',

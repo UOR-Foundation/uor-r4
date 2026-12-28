@@ -14,6 +14,7 @@ export function exportTokenTrace(trace, { includeContent = false } = {}) {
     startedAt: trace.startedAt,
     stopReason: trace.stopReason,
     prefixReusedTokens: trace.prefixReusedTokens,
+    rounds: trace.rounds.map(({ outcome, stopReason }) => ({ outcome, stopReason })),
     tokenCount: tokenTotal(trace),
     includesContent: includeContent,
     events: trace.events.map(({ round, count, atMs, ids, text }) => ({
@@ -43,4 +44,32 @@ export function activityView(trace, depth) {
     return { base: place(x, y, 0), at: place(x, y, count / max.count) };
   });
   return { max, points, axes: { origin: place(0, 0, 0), atMs: place(1, 0, 0), tokens: place(0, 1, 0), count: place(0, 0, 1) } };
+}
+
+// Stream starts reach all subscribed windows, even when the host takes an early return.
+// A late subscriber may recover a matching start from the local host only.
+export function watchProjectTrace(ipc, chatId, show) {
+  let active = null;
+  const operation = ({ invocationRef: ref }) =>
+    ref?.kind === "chat-stream" && ref.entityKey === chatId && typeof ref.operationId === "string"
+      ? ref.operationId : null;
+  const start = (payload) => {
+    if (payload?.chatId !== chatId) return;
+    active = operation(payload);
+    show(null);
+  };
+  const receive = (payload) => {
+    if (!active || payload?.chatId !== chatId || operation(payload) !== active) return;
+    if (payload.final) active = null;
+    show(payload.trace ?? null);
+  };
+  active = operation({ invocationRef: ipc.activeTraceRef?.(chatId) });
+  const offStart = ipc.on?.("chat:stream:start", start);
+  const offTrace = ipc.on?.("chat:token-trace", receive);
+  return () => {
+    if (typeof offStart === "function") offStart();
+    else ipc.removeListener?.("chat:stream:start", start);
+    if (typeof offTrace === "function") offTrace();
+    else ipc.removeListener?.("chat:token-trace", receive);
+  };
 }
