@@ -1,5 +1,7 @@
 # Clear the earlier work order from the active schedule
 
+[codex] Historical scope through e8fa51a46. The [current order](../codex-4656/ORDER.md) supersedes this scope and includes the separately approved D98 entry.
+
 ## What did not work
 
 [codex] Instrument check at `07252e83b`. The first open row now names the return, but the D94 schedule still says its task is first. An older snapshot also lacks an explicit source pin. These conditions call for the registered repair.

@@ -1,5 +1,7 @@
 # Resolve the competing schedule and check the transfer references
 
+[codex] Historical scope through e8fa51a46. The [current order](../codex-4656/ORDER.md) supersedes this scope and includes the separately approved D98 entry.
+
 Lab: codex. Item: [infra-loop-harness](../../../../roadmap/items/infra-loop-harness.md). Base: `677c97e0c586a0785e0b18a974086f6d57aa8ead`.
 
 ## Goal

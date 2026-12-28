@@ -1,5 +1,7 @@
 # R4 integration and research priorities
 
+[codex] Historical scope through 07252e83b. The [current order](../codex-4656/ORDER.md) supersedes this scope and includes the separately approved D98 entry.
+
 ## What did not work
 
 [codex] Instrument check before editing the plan. At `677c97e0c` the plan already identifies R4 as the active line and intends its return. The first open owner direction still selects the 8 December conversion proposal. The [task selector](../../../../../crates/uor-r4-harness/src/loopnext.rs) reads the first open direction. This would leave a contributor following the older sequence.
