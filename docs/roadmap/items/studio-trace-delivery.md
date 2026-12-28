@@ -18,9 +18,14 @@ A reader who opts into exporting one reply should never export a later reply by 
 
 The existing [timeline](studio-token-activity-trace.md) needs checks across consecutive replies, cancelled operations, a project view that remounts during a reply and late events from another invocation. Trace the reuse count from the V13 worker through the runtime and agent loop to the view and export. Preserve stop reasons per round.
 
+## Cancel if
+
+Cancel if another merged fix already covers both faults, if reproducing the faults requires private data, or if the repair would expose reply content to a remote relay.
+
 ## Done when
 
-- Reproduce a stale trace or stale export choice before the repair. A new reply clears the old view and starts with metadata-only export. Verify the default file excludes token IDs and text even after the previous reply opted in.
+- Require two separate controls to fail before repair and pass afterward. One detects a late end retiring a newer reply. The other detects missing worker telemetry becoming zero.
+- A new reply clears the old view and starts with metadata-only export. Verify the default file excludes token IDs and text even after the previous reply opted in.
 - Match project and operation together. Check a late event, a late end, an active remount, cancellation and a successful replacement. Keep local trace content out of remote relays.
 - Show and export each completed round's recorded stop reason. Keep interruption distinct from a natural end.
 - Check missing, invalid, zero and positive cache counts through the worker and runtime. Keep an unavailable count unknown and describe a partial sum as reported reuse. Never synthesize token IDs.
