@@ -261,8 +261,8 @@ fn m2_format(args: &[String]) -> Result<(), String> {
             &queries[draw.below(queries.len())],
         );
         let reply = grammar.reply(role, &values[role]);
-        mask.extend(std::iter::repeat(0u8).take(prompt.len()));
-        mask.extend(std::iter::repeat(1u8).take(reply.len()));
+        mask.extend(std::iter::repeat_n(0u8, prompt.len()));
+        mask.extend(std::iter::repeat_n(1u8, reply.len()));
         tokens.extend(prompt);
         tokens.extend(reply);
     }

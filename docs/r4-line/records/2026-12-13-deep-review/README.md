@@ -1,3 +1,4 @@
+<!-- freshness: sources=none -->
 # R4 deep review against the owner's 13 Dec mandate (record)
 
 **Record, kept as delivered.** A read-only review of `Casey-allard/R4` written by a Claude session on 13 December 2026: the original pass at commit `f8a0db3` (01:59 ET) and an update at `dd958c2` (12:50 ET). It is copied here below the rule, unchanged except that one access-control finding about the live Studio API is withheld from this public copy (the owner has the full text), so the [R4 line page](../../README.md) and the [thesis errata](../../thesis-errata.md) can cite it. Nothing in R4 or on wick was changed by the review. The evidence folder holds its logs and the Cl(0,6) closure script; the small TypeScript and Rust parity harnesses it names (`bench.ts`, `parity.ts`, `parity_v8.ts`, `v8_parity_writer.rs`) are not copied. A newer commit, `dabab73` (13:03 ET), is covered on the R4 line page, not here.

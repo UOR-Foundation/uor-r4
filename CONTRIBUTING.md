@@ -1,3 +1,4 @@
+<!-- freshness: sources=CHARTER.md,PLAN.md,docs/STYLE.md,docs/contributing/OUTSIDE.md,docs/harness/README.md,docs/harness/milestones.json,docs/roadmap/README.md,rust-toolchain.toml -->
 # Contributing to UOR-R4
 
 UOR-R4 is open research into a language model that uses geometry and exact memory instead of a

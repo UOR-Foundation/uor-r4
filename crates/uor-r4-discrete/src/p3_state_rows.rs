@@ -81,7 +81,7 @@ mod tests {
             count: 4,
             err_i8: 0,
         };
-        let mut rows = vec![
+        let mut rows = [
             (k1, vec![e_a1, e_r1]),
             (k2, vec![e_a1, e_r1]),
             (k3, vec![e_a2, e_r2]),
@@ -246,7 +246,7 @@ mod tests {
         ovf[48..52].copy_from_slice(&0x8000_0000u32.to_le_bytes());
         ovf[52..56].copy_from_slice(&0x8000_0000u32.to_le_bytes());
         assert!(
-            S4ConjunctionTable::from_bytes(&ovf, train_sha, Sha256::digest(&ovf).into()).is_err()
+            S4ConjunctionTable::from_bytes(&ovf, train_sha, Sha256::digest(ovf).into()).is_err()
         );
 
         let w = BrierS6Weights::uniform(2, 2, train_sha).unwrap();
@@ -338,12 +338,8 @@ mod tests {
         // 200 discordant cases -> band_ceil = 2 * ceil(sqrt(200)) = 30.
         let mut active_low = vec![false; 200];
         let mut control_low = vec![false; 200];
-        for i in 0..109 {
-            active_low[i] = true;
-        }
-        for i in 109..200 {
-            control_low[i] = true;
-        }
+        active_low[..109].fill(true);
+        control_low[109..].fill(true);
         let pb_low = paired_band_compare(&active_low, &control_low).unwrap();
         assert_eq!(pb_low.net_gain, 18);
         assert_eq!(pb_low.band_ceil, 30);

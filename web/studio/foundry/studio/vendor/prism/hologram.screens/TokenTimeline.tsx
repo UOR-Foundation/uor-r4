@@ -1,12 +1,13 @@
-// The tokens the local model's worker reported for the latest Home chat reply, one row per event.
-import { useState } from "react";
+// The tokens the local model's worker reported for the latest reply of a chat, one row per event.
+import { useId, useState } from "react";
 import { Button } from "@/components/ui/button";
-import { exportTokenTrace, tokenTotal, type TokenTrace } from "../hologram.token-trace.mjs";
+import { activityView, exportTokenTrace, tokenTotal, type TokenTrace } from "../hologram.token-trace.mjs";
 
 const NOT_REPORTED = "not reported";
 
 export function TokenTimeline({ trace }: { trace: TokenTrace }) {
   const [includeContent, setIncludeContent] = useState(false);
+  const [showActivity, setShowActivity] = useState(false);
   const total = tokenTotal(trace);
 
   const download = () => {
@@ -32,6 +33,11 @@ export function TokenTimeline({ trace }: { trace: TokenTrace }) {
         <dd className="break-all font-mono">{trace.artifactSha256 ?? NOT_REPORTED}</dd>
         <dt className="text-muted-foreground">Stopped by</dt>
         <dd>{trace.stopReason ?? NOT_REPORTED}</dd>
+        <dt className="text-muted-foreground">Prompt tokens reused from cache</dt>
+        <dd>{trace.prefixReusedTokens ?? NOT_REPORTED}</dd>
+        {/* No engine the Studio lists sends a margin. */}
+        <dt className="text-muted-foreground">Token margins</dt>
+        <dd>{NOT_REPORTED}</dd>
       </dl>
       <div
         className="max-h-56 overflow-auto rounded-lg border border-border/60"
@@ -68,7 +74,11 @@ export function TokenTimeline({ trace }: { trace: TokenTrace }) {
           </tbody>
         </table>
       </div>
+      {showActivity && <ActivityView trace={trace} />}
       <div className="mt-2 flex flex-wrap items-center gap-3">
+        <Button type="button" variant="outline" size="sm" aria-expanded={showActivity} onClick={() => setShowActivity(!showActivity)}>
+          Activity view
+        </Button>
         <Button type="button" variant="outline" size="sm" onClick={download} data-testid="token-timeline-export">
           Export JSON
         </Button>
@@ -78,5 +88,46 @@ export function TokenTimeline({ trace }: { trace: TokenTrace }) {
         </label>
       </div>
     </details>
+  );
+}
+
+// The same events as the table, drawn on three recorded values. Nothing moves unless the reader moves the slider.
+function ActivityView({ trace }: { trace: TokenTrace }) {
+  const [depth, setDepth] = useState(() => (matchMedia("(prefers-reduced-motion: reduce)").matches ? 0 : 60));
+  const slider = useId();
+  const { max, points, axes } = activityView(trace, depth / 100);
+  const x = (p: [number, number]) => 12 + p[0] * 296;
+  const y = (p: [number, number]) => 168 - p[1] * 156;
+  const line = (a: [number, number], b: [number, number]) => ({ x1: x(a), y1: y(a), x2: x(b), y2: y(b) });
+  return (
+    <figure className="mt-2 rounded-lg border border-border/60 p-2" data-testid="token-activity">
+      <svg
+        viewBox="0 0 320 180"
+        className="mx-auto block w-full max-w-xl"
+        role="img"
+        aria-label={`${trace.events.length} token events by time received, tokens so far and tokens in the event. The table above lists the same events.`}
+      >
+        <g className="stroke-muted-foreground" strokeWidth="1">
+          <line {...line(axes.origin, axes.atMs)} />
+          <line {...line(axes.origin, axes.tokens)} />
+          {depth > 0 && <line {...line(axes.origin, axes.count)} strokeDasharray="3 2" />}
+        </g>
+        {points.map(({ base, at }, i) => (
+          <g key={i} className="fill-primary stroke-primary">
+            {depth > 0 && <line {...line(base, at)} strokeWidth="1" opacity="0.4" />}
+            <circle cx={x(at)} cy={y(at)} r="2.5" stroke="none" />
+          </g>
+        ))}
+      </svg>
+      <figcaption className="mt-1 space-y-0.5 text-muted-foreground">
+        <div>Across: time received, 0 to {max.atMs} ms</div>
+        <div>Up: tokens so far, 0 to {max.tokens}</div>
+        <div>{depth > 0 ? `Back (dashed): tokens in the event, 0 to ${max.count}` : "Flat: tokens in the event are not drawn"}</div>
+      </figcaption>
+      <div className="mt-2 flex items-center gap-2">
+        <label htmlFor={slider}>Depth</label>
+        <input id={slider} type="range" min={0} max={100} step={10} value={depth} onChange={(e) => setDepth(Number(e.target.value))} />
+      </div>
+    </figure>
   );
 }
