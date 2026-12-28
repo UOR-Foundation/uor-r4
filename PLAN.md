@@ -6,11 +6,46 @@ step that unblocks the most items on a milestone path. CHARTER is the rule book,
 are rendered from them, never edited. A route or premise change needs a decision row in
 `docs/integration/DECISIONS.md`. This file is written by PR. Newest first inside each table.
 
+## Active plan · R4 integration and research
+
+**28 December 2026 · This sequence supersedes earlier work plans and scheduling instructions.** Use this section to choose work. Earlier schedules, project handoffs and lab plans remain dated evidence. Preserve unresolved work and the reasons for each decision. The [charter](CHARTER.md), owner constraints, approved exceptions and milestone bars continue to apply. A change in priority does not close a mechanism or certify a result.
+
+**Where to contribute.** Coordinate on [the roadmap](https://github.com/UOR-Foundation/uor-r4/issues/2028). Open integration work here against current main. Until the final reconciliation, continue changes to the active model in [R4](https://github.com/Casey-allard/R4) and record the source revision for each transfer. Assign one writer to each path. At cutover switch development, contributor instructions, agents and issue routing to UOR-R4 together. This file remains the one plan throughout and after the move.
+
+### Next work in parallel
+
+- **Research.** For [grounded replies](docs/roadmap/items/m2-train-grounded-replies.md), follow the lowest unpassed rung below. Preserve the mixed-length dispatch and recovery corrections. Trace prediction through packed weights, geometric computation, vocabulary selection, accepted feedback and the natural end of the answer. Keep generated histories independent of reference answers. Separate an excluded token from a token that entered the candidate set and lost. Record complete answers and stop reasons. A context limit fails natural termination. Verify the test can recognize a valid answer before interpreting a failed run.
+- **Architecture.** Track spherical harmonic attention, Lie rotations, geometric expert routing and learned expert weights separately. Preserve the roles of the Hopf maps, Cl(0,6), integer bit planes, bounded memory and one-pass tiling. A changed routing table alone cannot establish learned expert weights. Follow the downstream effects on prediction, stopping, memory, restart and serving cost before changing a component. Keep earlier negative evidence with the exact configuration and known test limitations.
+- **Integration.** Start with preservation and the six contributor PRs [#4648](https://github.com/UOR-Foundation/uor-r4/pull/4648) through [#4653](https://github.com/UOR-Foundation/uor-r4/pull/4653). Check current heads, reviews, dependencies and ownership before acting. Coordinate the [source issue](https://github.com/Casey-allard/R4/issues/11) with its author. Keep useful work credited and independently reviewable.
+
+### Integration order and acceptance
+
+| Stage | Work and responsible group | Evidence needed to advance |
+|---|---|---|
+| 0 · Preserve | Integration maintainers capture both source trees, branches, tags, detached PR heads, releases, conversations and the two deployed sites. Inventory unpublished changes separately. | Restore into empty repositories, verify identities and account for assets and private work. Refresh the inventory before each transfer. |
+| 1 · Establish compatibility | Maintainers reconcile project rules, ownership, component rights and CI at [#2904](https://github.com/UOR-Foundation/uor-r4/issues/2904). Obtain owner rulings for restricted paths, teacher use and exceptions. | Prove a faulty change fails on both pull requests and merge groups. Require substantive checks, rights review and a public-data scan before importing source. |
+| 2 · Import by area | Transfer the pinned R4 snapshot with original attribution and review changes since the snapshot. Start the native line in an isolated `r4/uor-r4-native/` workspace. Preserve the current CLI, public integer engine and format contracts. | Every source path has a destination or an explicit disposition. Every changed target has recovery evidence. Verify independent builds and compatibility before selecting defaults. |
+| 3 · Reconcile WebStudio | [M7](https://github.com/UOR-Foundation/uor-r4/issues/2035) maintainers compare Foundry and R4 at separate origins. Preserve both applications during the comparison. | Exercise model loading, edits, VM recovery, sessions, offline use, streaming, cancellation and reset. Verify browser storage export and import, namespace isolation, cross-origin isolation and fallback. Rehearse coordinated publication of book and Studio. |
+| 4 · Reconcile contributions | Triage open and unmerged work first. Review closed issues and merged PRs for lost requirements, reversions, unique mechanisms and obsolete claims. | Record each item's original link, disposition, evidence and reviewer. Retain viable work with owners. Protect archive and Pages refs. Never infer redundancy from branch age. |
+| 5 · Make the project usable | Documentation and runtime maintainers reconcile setup, architecture, roadmap, agent and contributor guidance, model catalog, book and Studio help. Regenerate derived views from their sources. | A fresh contributor can build and check the supported CPU path and open a public demo without private data or services. Check links, claims and the same active plan from each entry point. |
+| 6 · Switch the home | After a separate release decision, reconcile outstanding commits and jobs, verify the handoff and promote the rehearsed site. | Confirm the intended revision, release artifacts, links and user data. Keep the old origin usable for export. Switch all new development here and retain a source pointer. |
+| 7 · Verify and clean up | Maintainers observe the transition and review proposed removals individually. | Two verified releases and a proposed 30-day observation period precede cleanup review. Delete only specifically approved obsolete copies with verified recovery and no unique work. |
+
+### Evidence and recovery
+
+Keep the [historical R4 record](docs/r4-line/README.md) dated. For each transfer record source commit, path, mode, object, attribution, terms, transformation, destination, owning PR and verification. Keep private corpora, credentials, model artifacts and local agent settings outside public changes. Replace private evidence links with reviewed public summaries. An unanswered rights question holds the affected material.
+
+For [M3](https://github.com/UOR-Foundation/uor-r4/issues/2031) verify memory boundaries and restart. For [M4](https://github.com/UOR-Foundation/uor-r4/issues/2032) and [serving parity](https://github.com/UOR-Foundation/uor-r4/issues/2867) bind one exact image to native, M1 WASM SIMD128 and the actual Studio worker. Compare input IDs, winners, scores, output bytes and stop reasons. Keep the GPU evidence separate. Check continuous and restored execution against the same input order, state and packed file. Preserve the original generation on a mismatch.
+
+Track the [M5 laptop budget](https://github.com/UOR-Foundation/uor-r4/issues/2033), [M6 reasoning and coding](https://github.com/UOR-Foundation/uor-r4/issues/2034) and [M8 release](https://github.com/UOR-Foundation/uor-r4/issues/2036) independently. Record actual browser memory, bytes read and single-stream throughput. The incoming targets include a 5,000-token/s CPU floor, 10,000+ tokens/s goal, 128 KiB per-token non-cache read budget and affordable single-4090 training. These are design targets. This plan changes no qualification hardware or compute authorization.
+
+On an unexplained loss, stop that transfer. Restore through a reviewed forward change from the last verified manifest. On a publishing failure restore the prior site through the same publisher without overwriting newer book content or user storage. Never redirect an in-flight job. After integration, close the migration stages here and keep the research sequence and its unresolved milestones current.
+
 ## Goal
 
 **Owner, 6 Dec 2026, verbatim (only Casey sets the goal):** "a frontier geometric languagemodel that can run locally on a laptop - THAT IS THE END GOAL / we need a working model first / then we make it frontier". A working model answers prompts coherently, runs on a laptop and is built from the project's geometry; no model does that today.
 
-**The active line since 8 Dec 2026 is R4.** Model work now runs in [`Casey-allard/R4`](https://github.com/Casey-allard/R4), to be merged back here by the owner. On 13 Dec 2026 the owner set R4's target, quoted in fragments: "the pure 4d hopf s3 -> s2 * s1 cl(0,6) weights natively trained", structured Lie growth in nested S³ harmonics, "attention should be caley dickson or spiralcore with a kuramoto clock", "serving over 10k tokens/s without exception. It must run in browser", "at the very least deepseek flash4.1 level intelligence", and a package "less than 1gb" served at once from Hugging Face. R4 is not a ternary design: its chosen weight code is the Hopf S³ → S² × S¹ code. Status of each piece, dated and pinned to commits: [docs/r4-line/README.md](docs/r4-line/README.md). This changes no rule in the charter.
+**December design record.** Before the return, model work runs in [`Casey-allard/R4`](https://github.com/Casey-allard/R4), to be merged back here by the owner. On 13 Dec 2026 the owner set R4's target, quoted in fragments: "the pure 4d hopf s3 -> s2 * s1 cl(0,6) weights natively trained", structured Lie growth in nested S³ harmonics, "attention should be caley dickson or spiralcore with a kuramoto clock", "serving over 10k tokens/s without exception. It must run in browser", "at the very least deepseek flash4.1 level intelligence", and a package "less than 1gb" served at once from Hugging Face. The proposed Hopf weight structure and the ternary bit planes used in the research implementation are distinct. Verify the operator and representation for each artifact. For the earlier snapshot see [docs/r4-line/README.md](docs/r4-line/README.md). This changes no rule in the charter.
 
 **The ladder decides what runs.** (1) Synthetic mechanism tests in minutes: copy, induction, multi-query associative recall and paraphrased-key recall at 64, 512 and 4,096 tokens. (2) Beat count tables on text. (3) Answer prompts coherently. (4) Recall told facts. (5) Scale toward frontier. No unit runs above the lowest unpassed rung, which today is rung 1; a mechanism climbs only when the rung below passes. The ladder is the Claude project's working rule, adopted on the owner's 6 Dec request, and a recommendation to the other labs (CHARTER §5.1). Every ORDER names its rung, what it closes toward a working model, its published basis and derivation, and a pre-registered gate that can fail; mathematical claims are checked in Lean (`formal/`). Today's state of each rung and the lines paused or archived under this rule are in [docs/program/OPERATING-MODEL.md](docs/program/OPERATING-MODEL.md). Sequences below that sit above rung 1 are records, not work to pick up.
 
@@ -20,6 +55,8 @@ Pre-alpha: 1 of 8 milestones complete (M1, 30 Oct 2026: a saved D11 model passes
 M1–M8 are issues #2029–#2036; #2028 is the shared board.
 
 ## Native conversation handoff
+
+**Schedule history.** Follow the active plan at the top for current sequencing. The original evidence and applicable constraints remain in force.
 
 On December 2, 2026, Codex served the final four-head Claude-474 file (`bf462fab…3208`), its banded `fa` parent, and the 468 and 471 references through one native Mac client. Across thirteen distinct public histories, 474 ended all thirteen replies and recalled both jobs in the same turn. After two assistant acknowledgments and an intervening home fact it answered “Okay.” twice, as 471 had. In both longer histories, two 474 heads ranked the correct source first, but all four advancing cursors gave their entire effective copy vote to earlier acknowledgments. Claude-468 retained the direct votes and emitted the jobs. See the [ordinary replies and addresses](docs/loop/tasks/end-to-end-integration/codex-4428/OBSERVATIONS.md) and [replay procedure](docs/loop/tasks/end-to-end-integration/codex-4428/REPLAY.md).
 
@@ -47,7 +84,8 @@ Directions from the owner, recorded verbatim with the time (the same day). Statu
 
 | Direction | Status | Date | Note |
 |---|---|---|---|
-| "yes go with your suggestion" | open | 2026-12-08 | Casey, about `2026-12-08T16:55Z`, in the Claude project chat, approving the lab's proposal: build the served model from a converted open mixture-of-experts model (Qwen3-30B-A3B class, about 90 tok/s on the M1) instead of training it from scratch. The lab's reading: this is the D97 path, and the serving rules are unchanged, so every softmax, SiLU and sigmoid gate must be replaced by an integer form before a result counts. Unit claude-536 ([ORDER](docs/loop/tasks/moe-conversion/claude-536/ORDER.md)). [claude] |
+| "MAKE SURE the plan transfers over to uor-r4 correctly and that it is clearly the active plan superceding other plans" | open | 2026-12-28 | Casey, R4 coordination, UTC. Follow the active integration and research plan above. Preserve prior findings and use UOR-R4 for further development after acceptance. |
+| "yes go with your suggestion" | superseded | 2026-12-08 | Superseded as the first task. Preserve the conversion work for review.  Casey, about `2026-12-08T16:55Z`, in the Claude project chat, approving the lab's proposal: build the served model from a converted open mixture-of-experts model (Qwen3-30B-A3B class, about 90 tok/s on the M1) instead of training it from scratch. The lab's reading: this is the D97 path, and the serving rules are unchanged, so every softmax, SiLU and sigmoid gate must be replaced by an integer form before a result counts. Unit claude-536 ([ORDER](docs/loop/tasks/moe-conversion/claude-536/ORDER.md)). [claude] |
 | "I feel like this is giving up, but sure yes lets do it" | open | 2026-12-07 | D97. Casey, `2026-12-07T04:13:22Z` (11:13 PM ET, 6 Dec), in the Claude project chat, to the proposal "Let training use ordinary float math, and keep geometry for the model you run." The lab's reading, not the owner's words: training-only code may use float math, float matmul, straight-through ternary quantization and standard losses; the served model keeps every serving rule (CHARTER §3.14). [claude] |
 | "ok can we please structure our project this way?" | open | 2026-12-06 | Casey, `2026-12-06T18:25:44Z`, in the Claude project chat, on the working pattern he named: a human directs, the model proves an idea on a simplified case and extends it, and a formal checker verifies each step. The lab's reading, not the owner's words: the ladder and the four ORDER lines under "Goal", [docs/program/OPERATING-MODEL.md](docs/program/OPERATING-MODEL.md) v2, the `formal/` Lean package, and the lines paused or archived there. CHARTER is unchanged. [claude] |
 | "yes this is what we keep running into because we are not doing our research and we are not considering the math we need" | open | 2026-12-06 | Casey, `2026-12-06T18:21:20Z`, in the Claude project chat. The lab's reading: every design cites published work with numbers and carries a derivation (kernel, error and capacity bounds) before code. [claude] |
@@ -162,6 +200,8 @@ The historical schedule serialized the first, second and fourth items because th
 
 ## The route M2–M8
 
+**Schedule history.** Follow the active plan at the top for current sequencing. The original evidence and applicable constraints remain in force.
+
 The historical M2 route began with the now-done `m1-trunk-assembly-and-training` (#2844), whose
 position, normalization and Stage T work fed the saved M1 artifact. That artifact does not select
 M2's accepted model. D41's donor pass is released (D86, 15 Nov): gpt-oss-20b on wick, the ~1M-token pilot first. Its production pass (D87, 16 Nov) uses DeepSeek V4.1 Flash on rented pods, keeps the reasoning text, and seals 1B kept tokens first. The routes then run in order:
@@ -176,6 +216,8 @@ Work on a later milestone runs only when the step it needs is done, or when noth
 earlier path is free.
 
 ## Approved sequences
+
+**Schedule history.** Follow the active plan at the top for current sequencing. The original evidence and applicable constraints remain in force.
 
 - **D94 Gate 0 (owner directive, 30 Nov 2026; active, first in order).** The owner's sequence, in order; nothing in it rents a GPU. [claude]
   1. Record D94 and merge it (`claude-456`).

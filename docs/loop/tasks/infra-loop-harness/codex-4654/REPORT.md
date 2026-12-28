@@ -23,3 +23,7 @@
 ## Still open
 
 [codex] Integration, contributor disposition and model qualification remain open. References #2904 and #2028.
+
+## Plan checks
+
+[codex] Confirmed all eight stages, the unchanged owner goal, the first open owner direction, new relative links and the absence of private machine paths in the new text. The claim-wording gate passed. The issue inventory reconciled against the separate pull request inventory. All 24 release assets had their sizes checked and SHA-256 receipts recorded. Git metadata does not include all issue events or review history. Those remain separate preservation work. This PR makes no model-quality or publication claim.
