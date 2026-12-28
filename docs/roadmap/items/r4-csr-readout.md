@@ -3,7 +3,7 @@ id: r4-csr-readout
 title: Transfer integer vocabulary selection and recalled-token scoring from R4
 milestone: M4
 area: serving
-status: ready
+status: done
 open_to: lab
 needs_gpu: false
 depends_on: []
@@ -15,6 +15,10 @@ scope: [r4/uor-r4-native/README.md, r4/uor-r4-native/crates/r4-bitplanes/src/lib
 A token can win through recall even when its cell was never selected. A caller needs to distinguish that outcome from ordinary ranking and from a full scan caused by empty cells.
 
 ## What is missing
+
+**Completed 28 December 2026.** [PR #4664](https://github.com/UOR-Foundation/uor-r4/pull/4664) closed [#4663](https://github.com/UOR-Foundation/uor-r4/issues/4663). The [isolated reader](../../../r4/uor-r4-native/README.md) reports the ordinary winner, the recalled winner and full-scan fallback. See the [constructed comparison](../../loop/tasks/r4-csr-readout/codex-4667/REPORT.md) and the [centroid ordering check](../../loop/tasks/r4-csr-readout/codex-4668/REPORT.md). Model loading, runtime integration, client parity, quality and M4 qualification remain open.
+
+### Original scope
 
 [The packed rows](../../../r4/uor-r4-native/README.md) supply dot products. Transfer the next operation from the pinned R4 source under [D98](../../../PLAN.md). Preserve the original engine and model formats. This is an isolated component of M4.
 
