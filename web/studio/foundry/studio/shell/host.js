@@ -3983,7 +3983,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
       if (myEpoch !== homeChatEpoch) return;
       latest = prism.withoutThinking(partial);
       messages[messages.length - 1] = { ...messages[messages.length - 1], content: latest };
-      emit("home-chat:chunk", { messages: [...messages], trace: shownTrace() });
+      emitLocal("home-chat:chunk", { messages: [...messages], trace: shownTrace() });
       if (Date.now() - lastSave > 200) {
         lastSave = Date.now();
         await put("refs", "home-chat:history", messages).catch(() => {});
@@ -4078,7 +4078,7 @@ handlers.set("home-chat:send", async ({ prompt, modelId, provider: requestedProv
   if (myEpoch !== homeChatEpoch) return { outcome: "cancelled", messages: [] };
   const outcome = abort.signal.aborted ? "cancelled" : error ? "errored" : "completed";
   if (trace && outcome !== "completed") trace.stopReason = outcome;
-  emit("home-chat:chunk", { messages, trace: shownTrace() });
+  emitLocal("home-chat:chunk", { messages, trace: shownTrace() });
   emit("home-chat:end", { outcome, messages, ...(error ? { error } : {}) });
   return { outcome, messages, ...(error ? { error } : {}) };
 });

@@ -109,8 +109,10 @@ test("source wiring keeps content local and gives each trace fresh export consen
   const source = (name) => readFileSync(new URL(name, import.meta.url), "utf8");
   const host = source("../shell/host.js");
   assert.match(host, /emitLocal\("chat:token-trace", \{\s*chatId, invocationRef: ref, final,/);
+  assert.doesNotMatch(host, /\bemit\("home-chat:chunk", [^\n]*trace:/);
   assert.match(host, /emitTrace\(true\)/);
   const home = source("../vendor/prism/hologram.screens/HomeChatSurface.tsx");
+  assert.match(home, /<ProjectReplyTrace key=\{chatId\}/);
   assert.match(home, /watchProjectTrace\(ipc, chatId, setTrace\)/);
   assert.equal(home.match(/<TokenTimeline key=\{trace.id\}/g)?.length, 2);
 });
@@ -157,4 +159,45 @@ test("late or remote stream ends cannot retire a newer local trace", () => {
   emit(start, current);
   emitLocal(start, turn(7, "remote"));
   assert.equal(ipc.activeTraceRef(7), null);
+});
+
+test("a resolving provider cannot complete an aborted round or publish late tokens", async () => {
+  const trace = newTokenTrace({ modelId: "uor-r4:butterfly-v4-c0" });
+  const controller = new AbortController();
+  const visible = [];
+  let send;
+  const run = () => runUorR4AgentTurn({
+    chatId: "c", modelId: trace.modelId, messages: [], userPrompt: "fix", chatMode: "build",
+    trace, signal: controller.signal, onText: text => visible.push(text),
+    uorR4Runtime: { generate: async ({ onToken }) => {
+      send = () => onToken({ tokensEmitted: 1, fullText: "late", chunk: "late" });
+      controller.abort();
+      send();
+      return { fullText: "late", weightsMatched: true, stopReason: "eos" };
+    } },
+  });
+  await assert.rejects(run(), { name: "AbortError" });
+  send();
+  assert.deepEqual(visible, []);
+  assert.deepEqual(trace.events, []);
+  assert.deepEqual(trace.rounds, [{ outcome: "cancelled", stopReason: null }]);
+  assert.equal(trace.stopReason, null);
+});
+
+test("a settled round no longer accepts callbacks even without an abort", async () => {
+  const trace = newTokenTrace({ modelId: "uor-r4:butterfly-v4-c0" });
+  let send;
+  const visible = [];
+  await runUorR4AgentTurn({
+    chatId: "c", modelId: trace.modelId, messages: [], userPrompt: "fix", chatMode: "build",
+    trace, onText: text => visible.push(text),
+    uorR4Runtime: { generate: async ({ onToken }) => {
+      send = onToken;
+      return { fullText: "done", weightsMatched: true, stopReason: "eos" };
+    } },
+  });
+  const before = [...visible];
+  send({ tokensEmitted: 1, fullText: "late", chunk: "late" });
+  assert.deepEqual(visible, before);
+  assert.deepEqual(trace.events, []);
 });

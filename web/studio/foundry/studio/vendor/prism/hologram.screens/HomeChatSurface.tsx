@@ -399,6 +399,10 @@ export function HomeChatThread({
 
 /** The token timeline of a project chat's latest reply. Held here only: leaving the chat drops it. */
 export function ChatTokenTimeline({ chatId }: { chatId: number }) {
+  return <ProjectReplyTrace key={chatId} chatId={chatId} />;
+}
+
+function ProjectReplyTrace({ chatId }: { chatId: number }) {
   const [trace, setTrace] = useState<TokenTrace | null>(null);
   useEffect(() => {
     const ipc = getIpc();

@@ -354,6 +354,7 @@ export async function runUorR4AgentTurn({
     }
     const roundPrefix = transcript;
     let emitted = 0;
+    let accepting = true;
     const genReq = {
       modelId,
       chatId: `${chatId}-r${round}`,
@@ -365,6 +366,7 @@ export async function runUorR4AgentTurn({
       stopSequences: useFoundryPrompt ? (chatMode === 'build' || wantsToolPrompt ? ['</tool_call>'] : []) : undefined,
       signal,
       onToken: ({ fullText, tokensEmitted = 0, ids = null, chunk = null }) => {
+        if (!accepting || signal?.aborted) return;
         // The runtime repeats the whole text at the end; only an event with new tokens is recorded.
         if (trace && tokensEmitted > emitted) {
           trace.events.push({ round: index, count: tokensEmitted - emitted, ids, text: chunk, atMs: Math.round(performance.now() - trace.startMs) });
@@ -375,7 +377,9 @@ export async function runUorR4AgentTurn({
     };
     let gen;
     try {
+      signal?.throwIfAborted();
       gen = hasCustomGenerate ? await generateFn(genReq) : await uorR4Runtime.generate(genReq);
+      signal?.throwIfAborted();
     } catch (error) {
       // An optional repair may fail without failing the chat. Never record exception text.
       if (trace) {
@@ -383,6 +387,8 @@ export async function runUorR4AgentTurn({
         trace.rounds[index] = { outcome, stopReason: null };
       }
       throw error;
+    } finally {
+      accepting = false;
     }
     const reused = Number.isSafeInteger(gen.prefixReusedTokens) && gen.prefixReusedTokens >= 0
       ? gen.prefixReusedTokens : null;
