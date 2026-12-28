@@ -43,24 +43,122 @@ jobs:
           echo "Checking $EVENT base=$BASE tree=$TIP head=$EXPECTED"
           scratch=$(mktemp -d)
           git diff --name-only --no-renames -z "$BASE" "$TIP" > "$scratch/changes"
-          root=r4/uor-r4-native
-          native=0
+          imports=0
+          studio=0
           wording=0
           control=0
           while IFS= read -r -d '' path; do
             case "$path" in
-              "$root"/*) native=1; wording=1 ;;
-              r4|r4/*|web/r4-studio|web/r4-studio/*)
-                echo 'Expand review coverage before adding a different R4 component.'
-                exit 1 ;;
-              .github/workflows/r4-import.yml) control=1; wording=1 ;;
-              PLAN.md|README.md|docs/*|crates/*/README.md|crates/uor-r4-claim-wording/*)
-                wording=1 ;;
+              r4|r4/*) imports=1; wording=1 ;;
+              web/r4-studio|web/r4-studio/*) imports=1; studio=1; wording=1 ;;
+              web/studio|web/studio/*) studio=1; wording=1 ;;
+              .github/workflows/r4-import.yml) control=1; imports=1; studio=1; wording=1 ;;
+              PLAN.md|README.md|docs/*|crates/*/README.md|crates/uor-r4-claim-wording/*) wording=1 ;;
             esac
           done < "$scratch/changes"
           if (( wording == 0 )); then
             echo 'No incoming R4 component or covered documentation changed.'
             exit 0
+          fi
+
+          mkdir -p "$scratch/extra/docs"
+          cp PLAN.md "$scratch/extra/docs/plan.md"
+          if (( imports )); then
+            node - "$scratch" <<'AUDIT'
+          const {execFileSync: run} = require('node:child_process')
+          const {createHash} = require('node:crypto')
+          const {mkdirSync, writeFileSync} = require('node:fs')
+          const assert = require('node:assert/strict')
+          const {TIP} = process.env
+          const git = (...args) => run('git', args, {maxBuffer: 64*1024*1024})
+          const utf8 = b => new TextDecoder('utf8', {fatal:true}).decode(b)
+          const records = b => utf8(b).split('\0').filter(Boolean)
+          const incoming = p => /^(r4|web\/r4-studio)(\/|$)/.test(p)
+          const host = 'r4/uor-r4-native/'
+          const receipt = 'r4/IMPORTS.json'
+          const snapshot = 'r4/SOURCE.json'
+          // Pinned [path, mode, object] array in git ls-tree -rz order, JSON.stringify + LF.
+          // Casey-allard/R4 06a39da972db687e8dcf24b5803355c3c97850a0. No network fetch.
+          const inventory = 'a81699ed30c36cfb5b025892c240d82ba133534ae14d35ec9dd66a687c6b6a6b'
+          const legacy = new Set(['Cargo.lock','Cargo.toml','README.md','crates/r4-bitplanes/Cargo.toml',
+            ...['lib','tests','readout','readout_tests'].map(n=>'crates/r4-bitplanes/src/'+n+'.rs')])
+          function inspect(path, mode, body) {
+            assert.equal(mode,'100644','unexpected file mode')
+            assert(!/[\x00-\x1f\\]|(^|\/)(\.|\.{2}|\.env[^/]*|\.git[^/]*|\.cargo|node_modules|target|\.codex|\.agents|\.gemini|\.ssh)(\/|$)/i.test(path))
+            assert(/\.(rs|toml|lock|md|txt|json|csv|ts|tsx|mts|js|mjs|css|html|svg|wgsl|glsl|cu|cuh|cpp|cc|c|h|hpp|lean|tex|wat|sh)$/i.test(path),'unreviewed file type')
+            const text = utf8(body)
+            assert(!text.includes('\0') && !/version https:\/\/git-lfs\.github\.com\/spec\/|-----BEGIN [A-Z ]*PRIVATE KEY-----|gh[pousr]_[A-Za-z0-9]{36,}/.test(text))
+            if (/\.json$/i.test(path)) JSON.parse(text)
+            if (/\.(mjs|js)$/i.test(path)) run(process.execPath,['--input-type=module','--check'],{input:body})
+            if (path.startsWith(host)) {
+              const f = path.slice(host.length)
+              assert(legacy.has(f) || /^crates\/uor-r4-core\/(Cargo\.toml|(src|examples|tests)\/[\w/-]+\.rs)$/.test(f),'unreviewed host entry')
+            }
+          }
+          function provenance(items, sources, files) {
+            assert(Array.isArray(items))
+            const seen = new Set()
+            for (const r of items) {
+              const {source,target,change,author,terms,verification} = r
+              assert(files.has(target) && !seen.has(target),'stale or duplicate destination')
+              seen.add(target)
+              const original = sources.get(source)
+              assert(original && original.mode==='100644','missing regular source')
+              assert(['copy','adapt'].includes(change))
+              for (const s of [author,terms,verification]) assert(typeof s==='string' && s.trim())
+              if (change==='copy') assert.equal(files.get(target),original.blob,'copy differs from source')
+            }
+            assert.equal(seen.size,files.size,'missing transfer record')
+          }
+          function reject(fn) { assert.throws(fn) }
+          const sample = 'r4/research/example.rs'
+          inspect(sample,'100644',Buffer.from('// source'))
+          reject(()=>inspect(sample,'120000',Buffer.from('other')))
+          reject(()=>inspect(sample,'100644',Buffer.from([0])))
+          reject(()=>inspect('r4/model.bin','100644',Buffer.from('bytes')))
+          const row = {source:'src',target:sample,change:'copy',author:'fixture',terms:'fixture',verification:'fixture'}
+          const origin = new Map([['src',{blob:'a',mode:'100644'}]])
+          const one = new Map([[sample,'a']])
+          provenance([row],origin,one)
+          reject(()=>provenance([],origin,one))
+          reject(()=>provenance([row],origin,new Map([[sample,'b']])))
+          const tree = new Map()
+          for (const line of records(git('ls-tree','-rz',TIP,'--','r4','web/r4-studio'))) {
+            const split = line.indexOf('\t')
+            const [mode,type,blob] = line.slice(0,split).split(' ')
+            const path = line.slice(split+1)
+            assert(incoming(path) && type==='blob' && !tree.has(path))
+            const body = git('cat-file','blob',blob)
+            inspect(path,mode,body)
+            tree.set(path,blob)
+            if (path.startsWith(host)) {
+              const dest=process.argv[2]+'/incoming/'+path.slice(host.length)
+              mkdirSync(require('node:path').dirname(dest),{recursive:true})
+              writeFileSync(dest,body,{flag:'wx'})
+            }
+            if (/\.md$/i.test(path)) {
+              writeFileSync(process.argv[2]+'/extra/docs/'+blob+'.md',body)
+            }
+          }
+          for (const name of ['Cargo.toml','Cargo.lock','README.md','crates/r4-bitplanes/Cargo.toml','crates/r4-bitplanes/src/lib.rs']) {
+            assert(tree.has(host+name),'missing host workspace entry')
+          }
+          const files=new Map([...tree].filter(([p])=>p!==receipt && p!==snapshot &&
+            !(p.startsWith(host) && legacy.has(p.slice(host.length)))))
+          if (files.size || tree.has(receipt) || tree.has(snapshot)) {
+            const index=git('cat-file','blob',tree.get(snapshot))
+            assert.equal(createHash('sha256').update(index).digest('hex'),inventory)
+            const sources=new Map(JSON.parse(utf8(index)).map(([p,mode,blob])=>[p,{mode,blob}]))
+            provenance(JSON.parse(utf8(git('cat-file','blob',tree.get(receipt)))),sources,files)
+          }
+          console.log('Inspected incoming source files:',tree.size,'with transfer records:',files.size)
+          AUDIT
+          fi
+          if (( studio )); then
+            # The existing Foundry interface has runnable Node contracts.
+            # These use public fixtures only. Never publish or install a package.
+            (cd web/studio/foundry/studio
+             node --test tools/token_trace_cache.test.mjs tools/token_trace_lifecycle.test.mjs tools/reader_model_entry.test.mjs)
           fi
 
           export RUSTUP_TOOLCHAIN=1.97.1
@@ -75,7 +173,7 @@ jobs:
             cargo build --workspace --all-targets --locked --offline &&
               cargo test --workspace --locked --offline
           )
-          if (( control || native )); then
+          if (( control || imports )); then
             probe="$scratch/probe"
             mkdir -p "$probe/src"
             printf '%s\n' '[workspace]' '[package]' 'name="import-probe"' 'version="0.1.0"' 'edition="2021"' > "$probe/Cargo.toml"
@@ -91,26 +189,30 @@ jobs:
             echo "$EVENT accepted a clean fixture and rejected its broken revision."
           fi
 
-          mkdir -p "$scratch/extra/docs"
-          cp PLAN.md "$scratch/extra/docs/plan.md"
-          if (( native )); then
-            git ls-tree -rz "$TIP" -- "$root" > "$scratch/files"
-            while IFS= read -r -d '' record; do
-              [[ "$record" == '100644 blob '* ]]
-              path=${record#*$'\t'}
-              case "$path" in
-                "$root"/Cargo.toml|"$root"/Cargo.lock|"$root"/README.md|"$root"/crates/r4-bitplanes/Cargo.toml|"$root"/crates/r4-bitplanes/src/*.rs|"$root"/crates/r4-bitplanes/tests/*.rs) ;;
-                *) echo 'Unreviewed native file type or component.'; exit 1 ;;
-              esac
-              target="$scratch/incoming/${path#"$root"/}"
-              mkdir -p "$(dirname "$target")"
-              git cat-file blob "$TIP:$path" > "$target"
-            done < "$scratch/files"
-            test -s "$scratch/incoming/crates/r4-bitplanes/src/lib.rs"
-            test -s "$scratch/incoming/Cargo.lock"
-            cp "$scratch/incoming/README.md" "$scratch/extra/docs/native.md"
+          if (( imports )); then
+            cd "$scratch/incoming"
+            test -s README.md && test -s Cargo.lock || exit 1
+            cargo metadata --format-version 1 --offline --locked > "$scratch/metadata"
+            node - "$scratch/metadata" <<'MEMBERS'
+          const fs=require('node:fs')
+          const assert=require('node:assert/strict')
+          const m=JSON.parse(fs.readFileSync(process.argv[2]))
+          const names=['r4-bitplanes']
+          if (fs.existsSync('crates/uor-r4-core')) names.push('uor-r4-core')
+          assert.equal(m.packages.length,names.length)
+          assert.equal(m.workspace_members.length,names.length)
+          for (const name of names) {
+            const pkg=m.packages.find(p=>p.name===name)
+            assert(pkg && m.workspace_members.includes(pkg.id) && !pkg.source && !pkg.dependencies.length)
+            const root=process.cwd()+'/crates/'+name
+            assert.equal(pkg.manifest_path,root+'/Cargo.toml')
+            assert(pkg.targets.some(t=>t.kind.includes('lib') && t.src_path===root+'/src/lib.rs' && t.test))
+            assert(pkg.targets.every(t=>t.src_path.startsWith(root+'/') && t.kind.every(k=>['lib','example','test'].includes(k))))
+          }
+          MEMBERS
             check_native "$scratch/incoming"
-            echo 'Checked isolated host workspace. No runtime or hardware qualification.'
+            cd "$GITHUB_WORKSPACE"
+            echo 'Checked isolated host workspace. Other imports received static checks only.'
           fi
           cargo run --locked -q -p uor-r4-claim-wording -- .
           cargo run --locked -q -p uor-r4-claim-wording -- "$scratch/extra"
