@@ -1564,7 +1564,8 @@ export async function generate({
       stopReason: result.stopReason,
       float_ops: result.float_ops ?? 0,
       dense_matmul_ops: result.dense_matmul_ops ?? 0,
-      prefixReusedTokens: result.prefixReusedTokens ?? 0,
+      prefixReusedTokens: Number.isSafeInteger(result.prefixReusedTokens) && result.prefixReusedTokens >= 0
+        ? result.prefixReusedTokens : null,
       draftProposed: result.draftProposed ?? 0,
       draftAccepted: result.draftAccepted ?? 0,
       mlpMode: result.mlpMode || 'DenseExact',

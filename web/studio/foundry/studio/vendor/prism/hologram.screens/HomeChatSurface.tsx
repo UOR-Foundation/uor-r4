@@ -13,7 +13,7 @@ import {
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { cn } from "@/lib/utils";
-import type { TokenTrace } from "../hologram.token-trace.mjs";
+import { watchProjectTrace, type TokenTrace } from "../hologram.token-trace.mjs";
 import { TokenTimeline } from "./TokenTimeline";
 
 export type HomeMode = "chat" | "build";
@@ -47,6 +47,7 @@ export interface HomeHydrationProgress {
 
 type ElectronIpc = {
   invoke: <T = unknown>(channel: string, ...args: unknown[]) => Promise<T>;
+  activeTraceRef?: (chatId: number) => unknown;
   on?: (channel: string, fn: (payload: unknown) => void) => (() => void) | void;
   removeListener?: (channel: string, fn: (payload: unknown) => void) => void;
 };
@@ -123,6 +124,7 @@ export function useHomeChat({
     const ipc = getIpc();
     const clean = prompt.trim();
     if (!ipc || !clean) return false;
+    setTrace(null);
     setError(null);
     setSending(true);
     try {
@@ -148,6 +150,7 @@ export function useHomeChat({
   }, []);
 
   const clear = useCallback(async () => {
+    setTrace(null);
     const ipc = getIpc();
     if (!ipc) return;
     setError(null);
@@ -389,31 +392,27 @@ export function HomeChatThread({
           </div>
         ))}
       </div>
-      {trace && trace.events.length > 0 && <TokenTimeline trace={trace} />}
+      {trace && trace.events.length > 0 && <TokenTimeline key={trace.id} trace={trace} />}
     </div>
   );
 }
 
 /** The token timeline of a project chat's latest reply. Held here only: leaving the chat drops it. */
 export function ChatTokenTimeline({ chatId }: { chatId: number }) {
+  return <ProjectReplyTrace key={chatId} chatId={chatId} />;
+}
+
+function ProjectReplyTrace({ chatId }: { chatId: number }) {
   const [trace, setTrace] = useState<TokenTrace | null>(null);
   useEffect(() => {
     const ipc = getIpc();
     if (!ipc) return;
-    const onTrace = (payload: unknown) => {
-      const data = payload as { chatId: number; trace: TokenTrace | null };
-      if (data.chatId === chatId) setTrace(data.trace);
-    };
-    const off = ipc.on?.("chat:token-trace", onTrace);
-    return () => {
-      if (typeof off === "function") off();
-      else ipc.removeListener?.("chat:token-trace", onTrace);
-    };
+    return watchProjectTrace(ipc, chatId, setTrace);
   }, [chatId]);
   if (!trace?.events.length) return null;
   return (
     <div className="max-h-[45vh] overflow-y-auto px-3 pb-2">
-      <TokenTimeline trace={trace} />
+      <TokenTimeline key={trace.id} trace={trace} />
     </div>
   );
 }
