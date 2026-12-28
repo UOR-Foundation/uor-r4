@@ -3,7 +3,7 @@ id: r4-integer-geometry
 title: Transfer checked integer E8 and binary icosahedral tables from R4
 milestone: M4
 area: mechanism
-status: ready
+status: done
 open_to: lab
 needs_gpu: false
 depends_on: []
@@ -15,6 +15,10 @@ scope: [r4/SOURCE.json, r4/IMPORTS.json, r4/uor-r4-native/Cargo.toml, r4/uor-r4-
 An icosian address encodes both a base and a phase. Reversing their multiplication order can silently change the addressed element. Contributors need a checked way to recover the original address and compare two elements using integer arithmetic.
 
 ## What is missing
+
+**Completed 28 December 2026.** [PR #4668](https://github.com/UOR-Foundation/uor-r4/pull/4668) closed [#4667](https://github.com/UOR-Foundation/uor-r4/issues/4667). The [component report](../../loop/tasks/r4-integer-geometry/codex-4672/REPORT.md) records all 14,400 ordered pairs and controls for reversed multiplication and exchanged phases. [Harmonic attention](r4-harmonic-attention.md) is the next separate transfer. Model behavior and M4 qualification remain open.
+
+### Original scope
 
 Add the table API to the [isolated R4 workspace](../../../r4/uor-r4-native/README.md) under [D98](../../../PLAN.md). Keep the 240 E8 roots and their zero sentinel distinct from the 120 elements of the binary icosahedral group. Preserve the existing bit-plane and vocabulary selection interfaces.
 
