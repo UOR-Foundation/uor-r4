@@ -7,7 +7,7 @@ status: ready
 open_to: lab
 needs_gpu: false
 depends_on: [studio-token-activity-trace]
-scope: [docs/roadmap/items/studio-token-activity-trace.md, web/studio/foundry/studio/shell/host.js, web/studio/foundry/studio/shell/r4-agent-loop.mjs, web/studio/foundry/studio/shell/uor-r4-runtime.mjs, web/studio/foundry/studio/shell/uor-v13-worker.mjs, web/studio/foundry/studio/tools/token_trace_cache.test.mjs, web/studio/foundry/studio/tools/token_trace_lifecycle.test.mjs, web/studio/foundry/studio/vendor/prism/hologram.screens/HomeChatSurface.tsx, web/studio/foundry/studio/vendor/prism/hologram.screens/TokenTimeline.tsx, web/studio/foundry/studio/vendor/prism/hologram.token-trace.d.mts, web/studio/foundry/studio/vendor/prism/hologram.token-trace.mjs, docs/roadmap/items/studio-trace-delivery.md, docs/loop/tasks/studio-trace-delivery/**]
+scope: [web/studio/foundry/studio/shell/host.js, web/studio/foundry/studio/shell/r4-agent-loop.mjs, web/studio/foundry/studio/shell/uor-r4-runtime.mjs, web/studio/foundry/studio/shell/uor-v13-worker.mjs, web/studio/foundry/studio/tools/token_trace_cache.test.mjs, web/studio/foundry/studio/tools/token_trace_lifecycle.test.mjs, web/studio/foundry/studio/vendor/prism/hologram.screens/HomeChatSurface.tsx, web/studio/foundry/studio/vendor/prism/hologram.screens/TokenTimeline.tsx, web/studio/foundry/studio/vendor/prism/hologram.token-trace.d.mts, web/studio/foundry/studio/vendor/prism/hologram.token-trace.mjs, docs/loop/tasks/studio-trace-delivery/**]
 ---
 
 ## Why it matters
