@@ -2,6 +2,7 @@
 
 This isolated Cargo workspace contains one dependency-free Rust library, `r4-bitplanes`.
 It encodes signed integer activations and evaluates one ternary row at a time.
+The readout module combines those rows for vocabulary selection.
 The library uses caller-owned storage and forbids unsafe code. The repository's
 existing engine, model formats and root Cargo workspace remain unchanged.
 
@@ -37,10 +38,27 @@ The source paths below are relative to `uor-r4-native/crates/uor-r4-core/src/`.
 | --- | --- | --- |
 | [model.rs, lines 292–328 and 355–430](https://github.com/Casey-allard/R4/blob/06a39da972db687e8dcf24b5803355c3c97850a0/uor-r4-native/crates/uor-r4-core/src/model.rs#L292-L430) | `b8a6038c67eeaca153ddd5227e11dced9d9b48d0` | Signed Q8 encoding and ternary dot. The word loop replaces the original width-specific cases. |
 | [lib.rs, lines 343–354 and 405–457](https://github.com/Casey-allard/R4/blob/06a39da972db687e8dcf24b5803355c3c97850a0/uor-r4-native/crates/uor-r4-core/src/lib.rs#L343-L457) | `192ce6c540573bc79fd04496faa1f3ef5d99a4cf` | Borrowed row layout, sign encoder and single-row projection. The matrix allocator and fixture generator are omitted. |
+| [p3_csr_distill.rs, lines 55–165 and 248–326](https://github.com/Casey-allard/R4/blob/06a39da972db687e8dcf24b5803355c3c97850a0/uor-r4-native/crates/uor-r4-core/src/p3_csr_distill.rs#L55-L326) | `72697d0dea0fc4d2a79e9303f7f207150fb71232` | Borrowed CSR v1 table checks, two-stage readout and optional recall boost. |
+
+## Vocabulary selection
+
+Pass the CSR version and unpacked fields. Only version 1 is accepted. Supply 256 cell
+rows and a nonempty vocabulary of the same width, divisible by 64. Offsets
+split a permutation of all token IDs. Construction uses one temporary byte per
+token. Neither the input planes nor the permutation are copied.
+
+Both stages evaluate ((dot × scale) >> 8) + bias with a signed shift. Invalid
+shapes, overlapping signs, invalid partitions and overflow of the signed
+32-bit shifted product or biased sum return errors. Choose 1 to 16 cells.
+Lower IDs win ties. Scan all
+tokens if the selected cells are empty. A valid recalled ID competes even when
+it lies outside the selected cells, with a saturating addition of 2048.
+The original routine's empty vocabulary sentinel is outside this interface.
+The decision exposes the winner before recall, the final winner and whether
+the empty selection forced a full scan. The caller supplies the recalled ID.
 
 This component contains no model, corpus, trainer or device implementation.
-It covers arithmetic only. Readout selection, end-to-end serving, device parity
-and performance require separate evidence.
+End-to-end serving, device parity and performance require separate evidence.
 
 ## Local checks
 

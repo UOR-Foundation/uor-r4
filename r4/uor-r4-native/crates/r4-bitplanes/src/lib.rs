@@ -3,6 +3,8 @@
 #![no_std]
 #![forbid(unsafe_code)]
 
+pub mod readout;
+
 /// At most seven signed units per column contribute to a raw dot product.
 pub const MAX_COLUMNS: usize = i32::MAX as usize / 7;
 
