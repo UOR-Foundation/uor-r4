@@ -3,7 +3,7 @@ id: studio-trace-delivery
 title: Keep each Foundry reply trace tied to its invocation and reported cache use
 milestone: M7
 area: tooling
-status: ready
+status: done
 open_to: lab
 needs_gpu: false
 depends_on: [studio-token-activity-trace]
@@ -15,6 +15,10 @@ scope: [web/studio/foundry/studio/shell/host.js, web/studio/foundry/studio/shell
 A reader who opts into exporting one reply should never export a later reply by accident. A missing cache measurement must also remain distinguishable from a reported zero.
 
 ## What is missing
+
+**Completed 28 December 2026.** [PR #4661](https://github.com/UOR-Foundation/uor-r4/pull/4661) closed [#4660](https://github.com/UOR-Foundation/uor-r4/issues/4660). See the [delivery checks](../../loop/tasks/studio-trace-delivery/codex-4664/REPORT.md) and [chat switch repair](../../loop/tasks/studio-trace-delivery/codex-4665/REPORT.md). The browser checks used synthetic events. Live model delivery, multiple windows and deployment remain outside this item.
+
+### Original scope
 
 The existing [timeline](studio-token-activity-trace.md) needs checks across consecutive replies, cancelled operations, a project view that remounts during a reply and late events from another invocation. Trace the reuse count from the V13 worker through the runtime and agent loop to the view and export. Preserve stop reasons per round.
 
