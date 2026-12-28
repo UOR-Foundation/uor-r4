@@ -12,7 +12,7 @@ Only `.github/workflows/r4-import.yml`, this order and report. No delivery or pu
 
 ## Owner approval
 
-[codex] On 28 December 2026 in the R4 coordination thread Casey directed us to “extend it to everything” when asked to expand the existing read-only import check beyond the first library. This covers all incoming areas with no new privileges, deployment, GPU access or private inputs.
+[codex] For `.github/**` Casey answered "extend it to everything" in the R4 coordination thread, confirmed by 2026-12-28T15:52:41Z, when asked to expand the existing read-only import check beyond the first library. This covers all incoming areas with no new privileges, deployment, GPU access or private inputs.
 
 ## Cancel probe
 
