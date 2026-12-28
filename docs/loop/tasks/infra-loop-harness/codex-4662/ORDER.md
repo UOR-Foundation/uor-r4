@@ -1,6 +1,7 @@
 # Separate implementation paths from roadmap maintenance
 
 Lab: codex. Item: [infra-loop-harness](../../../../roadmap/items/infra-loop-harness.md). Base: `5ff7189012902f2d7939b59e74e6d757dbc4cf3e`.
+Setup row: 2 (item-file maintenance).
 
 ## Goal
 
