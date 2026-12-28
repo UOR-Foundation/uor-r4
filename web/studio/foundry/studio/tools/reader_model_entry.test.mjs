@@ -17,7 +17,7 @@ import {
   normalizeUorR4ModelName,
 } from '../shell/chat-model-route.mjs';
 import { newTokenTrace, runUorR4AgentTurn } from '../shell/r4-agent-loop.mjs';
-import { exportTokenTrace, tokenTotal } from '../vendor/prism/hologram.token-trace.mjs';
+import { activityView, exportTokenTrace, tokenTotal } from '../vendor/prism/hologram.token-trace.mjs';
 import * as uorR4 from '../shell/uor-r4-runtime.mjs';
 
 const READER = 'uor-r4:m2-question-reader';
@@ -596,7 +596,7 @@ test('the token trace records what the worker reported, and exports no content u
         const events = calls.shift();
         events.forEach((event) => onToken(event));
         onToken({ fullText: events.at(-1).fullText, tokensEmitted: events.at(-1).tokensEmitted });
-        return { fullText: calls.length ? tool : 'done', stopReason: calls.length ? 'tool' : 'eos', weightsMatched: true };
+        return { fullText: calls.length ? tool : 'done', stopReason: calls.length ? 'tool' : 'eos', prefixReusedTokens: 20, weightsMatched: true };
       },
     },
     mvmHost: {},
@@ -611,13 +611,50 @@ test('the token trace records what the worker reported, and exports no content u
   ]);
   assert.equal(trace.stopReason, 'eos');
   assert.equal(tokenTotal(trace), 5);
+  assert.equal(trace.prefixReusedTokens, 40);
 
   const plain = exportTokenTrace(trace);
-  assert.deepEqual([plain.includesContent, plain.tokenCount, plain.artifactSha256], [false, 5, ARTIFACT_SHA]);
+  assert.deepEqual([plain.includesContent, plain.tokenCount, plain.artifactSha256, plain.prefixReusedTokens], [false, 5, ARTIFACT_SHA, 40]);
   for (const event of plain.events) assert.deepEqual(Object.keys(event), ['round', 'count', 'atMs']);
   assert.doesNotMatch(JSON.stringify(plain), /sec ret/);
   assert.deepEqual(exportTokenTrace(trace, { includeContent: true }).events[1].ids, [8, 9]);
   assert.notEqual(newTokenTrace({ modelId: 'a' }).id, newTokenTrace({ modelId: 'a' }).id);
+
+  // The repair turn of a Build reply goes into the same trace, after the rounds and times of the first.
+  // Its engine reports no cache, so the count stays what the first turn reported.
+  const before = trace.events.at(-1).atMs;
+  await runUorR4AgentTurn({
+    chatId: 'c3-repair',
+    modelId: 'uor-r4:butterfly-v4-c0',
+    messages: [],
+    userPrompt: 'fix it',
+    chatMode: 'build',
+    uorR4Runtime: {
+      generate: async ({ onToken }) => {
+        onToken({ fullText: 'y', tokensEmitted: 1, ids: [5], chunk: 'y' });
+        return { fullText: 'y', stopReason: 'cap', weightsMatched: true };
+      },
+    },
+    mvmHost: {},
+    tools: {},
+    trace,
+    onText: async () => {},
+  });
+  assert.deepEqual([trace.events.at(-1).round, trace.prefixReusedTokens, trace.stopReason], [2, 40, 'cap']);
+  assert.ok(trace.events.at(-1).atMs >= before);
+});
+
+test('the activity view places each event on its three recorded values', () => {
+  const events = [{ atMs: 100, count: 1 }, { atMs: 200, count: 3 }];
+  const flat = activityView({ events }, 0);
+  assert.deepEqual(flat.max, { atMs: 200, tokens: 4, count: 3 });
+  assert.deepEqual(flat.points.map((p) => p.at), [[0.5, 0.25], [1, 1]]);
+  // At full depth an event lies back along the third axis by its share of the largest event.
+  const deep = activityView({ events }, 1);
+  assert.deepEqual(deep.points[1].at, [1, 1]);
+  const share = (p) => (p.at[0] - p.base[0]) / deep.axes.count[0];
+  assert.ok(Math.abs(share(deep.points[0]) - 1 / 3) < 1e-9 && Math.abs(share(deep.points[1]) - 1) < 1e-9);
+  assert.deepEqual(activityView({ events: [{ atMs: 0, count: 1 }] }, 0).points[0].at, [0, 1]);
 });
 
 // Cache Storage, as far as the runtime uses it.
