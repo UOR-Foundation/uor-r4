@@ -1,0 +1,6 @@
+[package]
+name = "uor-r4-core"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "R4 integer E8 and binary icosahedral tables"

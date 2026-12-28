@@ -1,6 +1,26 @@
-# R4 packed ternary rows
+# R4 native libraries
 
-This isolated Cargo workspace contains one dependency-free Rust library, `r4-bitplanes`.
+The isolated Cargo workspace contains two dependency-free libraries. Use `r4-bitplanes` for signed rows and vocabulary selection. Use `uor-r4-core` for the integer tables below. Training, quantization and end-to-end serving remain separate.
+
+## Integer geometry
+
+Construct `uor_r4_core::Tables::default()` once and reuse it. The constructor builds the group and distance tables.
+
+| Operation | Inputs | Result |
+| --- | --- | --- |
+| `root_dot` | E8 address 0–239 and eight signed integers | Twice the dot product. Address 240 is the zero sentinel. |
+| `icosian_dot` | Binary icosahedral address 0–119 and four signed integers | The pair `(a, b)` represents twice the dot product as a + bφ, with φ = (1 + √5)/2. |
+| `base_fiber` and `address` | One icosian address, or a base 0–29 and phase 0–3 | Convert between the two indexings. An invalid base or phase returns `None`. |
+| `relative` | Two icosian addresses a and b | The address of a⁻¹b. |
+| `neighbors` and `distance` | One or two icosian addresses | The 12 neighbors or the fewest steps along those edges. |
+
+Invalid root or icosian addresses return `InvalidAddress`. Each base represents a left coset qC₄. Multiplication on the right by the four elements of C₄ gives the phase order q, qi, −q, −qi.
+
+The [import record](../IMPORTS.json) identifies the adapted source files and credits. The [source inventory](../SOURCE.json) describes the full incoming snapshot. Only the registered subset is included here.
+
+## Packed ternary rows
+
+The following interface and scope apply to `r4-bitplanes`.
 It encodes signed integer activations and evaluates one ternary row at a time.
 The readout module combines those rows for vocabulary selection.
 The library uses caller-owned storage and forbids unsafe code. The repository's
@@ -66,7 +86,7 @@ From this directory with Rust 1.97.1, run
 
 ```sh
 cargo build --locked --offline -p r4-bitplanes --lib
-cargo test --locked --offline -p r4-bitplanes --lib
+cargo test --locked --offline --workspace --lib
 ```
 
 The tests use constructed rows, integer reference sums, rounding boundaries,

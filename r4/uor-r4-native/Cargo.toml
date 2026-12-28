@@ -1,3 +1,3 @@
 [workspace]
-members = ["crates/r4-bitplanes"]
+members = ["crates/r4-bitplanes", "crates/uor-r4-core"]
 resolver = "2"
