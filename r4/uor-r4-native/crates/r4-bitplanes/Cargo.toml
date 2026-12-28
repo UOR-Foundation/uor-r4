@@ -1,0 +1,7 @@
+[package]
+name = "r4-bitplanes"
+version = "0.1.0"
+edition = "2021"
+license = "MIT"
+publish = false
+description = "Checked ternary rows and signed activation planes for R4"
