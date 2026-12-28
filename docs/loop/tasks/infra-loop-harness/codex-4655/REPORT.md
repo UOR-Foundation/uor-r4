@@ -1,0 +1,25 @@
+# Clear the earlier work order from the active schedule
+
+## What did not work
+
+[codex] Instrument check at `07252e83b`. The first open row now names the return, but the D94 schedule still says its task is first. An older snapshot also lacks an explicit source pin. These conditions call for the registered repair.
+
+## What changed
+
+[codex] Separate dated technical evidence from present scheduling and identify the repository for every stage. The owner decision index remains a separate approval boundary.
+
+## Measurements
+
+[codex] No training, inference, model result, release or milestone transition in this unit. The original preservation inventory precedes this PR.
+
+## Checks run at the head
+
+[codex] The final head checks and fresh review belong on the PR so recording the head does not change it.
+
+## Skills used
+
+[codex] Applied D77, the repair procedure and the task selector's first-open-row rule.
+
+## Still open
+
+[codex] References #2904 and #2028. Keep the migration and current research open through acceptance.
