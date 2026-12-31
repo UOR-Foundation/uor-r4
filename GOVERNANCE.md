@@ -21,3 +21,15 @@ For automation context, the Foundation's [neutral Template](https://github.com/U
 describes portable governance and optional Qortara Logic integration.
 These references do not establish a new local gate, tool dependency,
 approval, or attestation.
+
+## Authority
+
+Apply the existing authority and escalation rules in the [Foundation Governance Framework](https://github.com/UOR-Foundation/.github/blob/main/governance/GOVERNANCE.md); existing local roles and accepted decisions remain authoritative. See [MAINTAINERS.md](MAINTAINERS.md). No appointment is created here. The [Charter](CHARTER.md) and owner decision index govern research authority.
+
+## Decisions
+
+Follow the decision and approval requirements of the [Foundation Governance Framework](https://github.com/UOR-Foundation/.github/blob/main/governance/GOVERNANCE.md) and any existing stronger local gate. Use scoped issues, focused pull requests and exact-revision evidence; no check result grants decision authority.
+
+## Changes and amendments
+
+Follow the amendment, exception and escalation rules in the [Foundation Governance Framework](https://github.com/UOR-Foundation/.github/blob/main/governance/GOVERNANCE.md). Preserve accepted repository-specific obligations in [VERIFICATION.md](VERIFICATION.md); changes to policy or protected operations require applicable authority.
