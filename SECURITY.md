@@ -37,3 +37,11 @@ own rule is in [CONTRIBUTING.md](CONTRIBUTING.md) and
 [docs/contributing/HARD-RULES.md](docs/contributing/HARD-RULES.md). If a secret does land in
 a commit, report it privately as above rather than opening a PR that pastes it into the
 conversation.
+
+## Response
+
+The [Foundation security policy](https://github.com/UOR-Foundation/.github/blob/main/SECURITY.md) provides the response timelines, remediation and coordinated disclosure process. Preserve any existing repository-specific response obligations.
+
+## Supported versions
+
+Refer to existing authenticated, published release-support commitments where present. No additional supported version or patch promise is established by this structural alignment; unresolved local version commitments require owner resolution.
