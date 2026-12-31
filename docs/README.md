@@ -94,3 +94,7 @@ The labels follow [formal_vocabulary.md](formal_vocabulary.md), section 2. A pas
 
 - [Repository front page](../README.md) · [Charter](../CHARTER.md) · [Plan](../PLAN.md) · live tracker [#2028](https://github.com/UOR-Foundation/uor-r4/issues/2028)
 - Code: the active model crate [`crates/uor-r4-discrete`](../crates/uor-r4-discrete/README.md) and the integer serving crate [`crates/uor-r4-integer`](../crates/uor-r4-integer/README.md)
+
+## Repository implementation boundaries
+
+- [Repository architecture and source boundaries](architecture/repository-boundaries.md).
